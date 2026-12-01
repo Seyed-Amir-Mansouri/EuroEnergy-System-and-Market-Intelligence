@@ -1,0 +1,252 @@
+"""Historical observations and transparent proxy inputs for the reference run."""
+
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from euroenergy.grid import MARKET_AREA, corridor_ratings
+from euroenergy.sources import COUNTRIES, PRICE_ZONES
+
+
+OFFER_PRICES = {
+    "Wind offshore": -2, "Wind onshore": -2, "Solar": -2, "Hydro Run-of-River": 1,
+    "Geothermal": 12, "Nuclear": 18, "Biomass": 55, "Waste": 58,
+    "Fossil brown coal / lignite": 75, "Fossil hard coal": 85,
+    "Hydro water reservoir": 90, "Fossil gas": 95, "Fossil coal-derived gas": 100,
+    "Hydro pumped storage": 115, "Battery": 120, "Fossil oil": 160,
+    "Others": 125, "Marine": 5,
+}
+AS_OBSERVED = {"Wind offshore", "Wind onshore", "Solar", "Hydro Run-of-River", "Marine"}
+SEPARATE_MARKETS = {"AL", "BA", "CH", "GB", "ME", "MD", "MK", "RS", "UA", "XK"}
+TIME_ZONES = {
+    "AL": "Tirane", "AT": "Vienna", "BA": "Sarajevo", "BE": "Brussels",
+    "BG": "Sofia", "CH": "Zurich", "CZ": "Prague", "DE": "Berlin", "DK": "Copenhagen",
+    "EE": "Tallinn", "ES": "Madrid", "FI": "Helsinki", "FR": "Paris", "GB": "London",
+    "GR": "Athens", "HR": "Zagreb", "HU": "Budapest", "IE": "Dublin", "IT": "Rome",
+    "LT": "Vilnius", "LU": "Luxembourg", "LV": "Riga", "MD": "Chisinau",
+    "ME": "Podgorica", "MK": "Skopje", "NL": "Amsterdam", "NO": "Oslo", "PL": "Warsaw",
+    "PT": "Lisbon", "RO": "Bucharest", "RS": "Belgrade", "SE": "Stockholm",
+    "SI": "Ljubljana", "SK": "Bratislava", "UA": "Kyiv", "XK": "Belgrade",
+}
+OUTSIDE_GRID = ("AD", "BY", "CY", "FO", "GI", "IS", "LI", "MC", "MT", "RU", "SM", "TR", "VA")
+GB_FUELS = {
+    "BIOMASS": "Biomass", "CCGT": "Fossil gas", "OCGT": "Fossil gas",
+    "COAL": "Fossil hard coal", "NUCLEAR": "Nuclear", "OIL": "Fossil oil",
+    "NPSHYD": "Hydro Run-of-River", "PS": "Hydro pumped storage",
+    "SOLAR": "Solar", "WIND": "Wind onshore", "OTHER": "Others",
+}
+COUNTRY_NAMES = {
+    "Albania": "AL", "Austria": "AT", "Belgium": "BE", "Bosnia and Herzegovina": "BA",
+    "Bulgaria": "BG", "Croatia": "HR", "Czech Republic": "CZ", "Czechia": "CZ",
+    "Denmark": "DK", "Estonia": "EE", "Finland": "FI", "France": "FR",
+    "Germany": "DE", "Greece": "GR", "Hungary": "HU", "Ireland": "IE", "Italy": "IT",
+    "Kosovo": "XK", "Latvia": "LV", "Lithuania": "LT", "Luxembourg": "LU",
+    "Moldova": "MD", "Montenegro": "ME", "Netherlands": "NL", "North Macedonia": "MK",
+    "Norway": "NO", "Poland": "PL", "Portugal": "PT", "Romania": "RO",
+    "Serbia": "RS", "Slovakia": "SK", "Slovenia": "SI", "Spain": "ES", "Sweden": "SE",
+    "Switzerland": "CH", "Ukraine": "UA", "United Kingdom": "GB",
+}
+
+
+@dataclass(frozen=True)
+class ReplayInputs:
+    demand: pd.DataFrame
+    demand_imputed: pd.DataFrame
+    offers: pd.DataFrame
+    available: pd.DataFrame
+    corridors: pd.DataFrame
+    reference_exchange: pd.DataFrame
+    prices: dict
+    coverage: pd.DataFrame
+
+
+def _read(path):
+    if path.is_file():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {}
+
+
+def _series_frame(record, payload, timeline):
+    seconds = record.get("unix_seconds", [])
+    if len(seconds) < 2 or not payload:
+        return pd.DataFrame(index=timeline), None
+    index = pd.to_datetime(seconds, unit="s", utc=True)
+    if not index.is_monotonic_increasing or index.has_duplicates:
+        raise ValueError("Source timestamps must be strictly increasing")
+    frame = pd.DataFrame(payload, index=index, dtype=float)
+    minutes = int(index.to_series().diff().dt.total_seconds().dropna().mode().min() / 60)
+    if minutes < 15:
+        frame = frame.resample("15min").mean()
+    # Hold a coarser native value inside its stated interval only.
+    tolerance = pd.Timedelta(minutes=max(minutes, 15), seconds=-1)
+    return frame.reindex(timeline, method="pad", tolerance=tolerance), minutes
+
+
+def _load_prices(folder, timeline):
+    prices = {}
+    for path in (folder / "price").glob("*.json"):
+        record = _read(path)
+        if record.get("price"):
+            frame, native = _series_frame(record, {"price": record["price"]}, timeline)
+            prices[path.stem] = frame.price, native, record.get("license_info", "unspecified")
+    return prices
+
+
+def _load_exchanges(folder, timeline, origins):
+    exchanges = {}
+    for country in origins:
+        record = _read(folder / "cbet" / f"{country}.json")
+        payload = {
+            COUNTRY_NAMES[series["name"]]: series["data"]
+            for series in record.get("countries", []) if series["name"] in COUNTRY_NAMES
+        }
+        frame, _ = _series_frame(record, payload, timeline)
+        for neighbour in frame:
+            origin = MARKET_AREA.get(country, country)
+            destination = MARKET_AREA.get(neighbour, neighbour)
+            if origin == destination:
+                continue
+            a, b = sorted((origin, destination))
+            # Source trading convention is positive net import into the reporter, in GW.
+            value = frame[neighbour] * (-1000 if origin == a else 1000)
+            key = f"{a}--{b}"
+            exchanges[key] = value if key not in exchanges else exchanges[key].combine_first(value)
+    return exchanges
+
+
+def _gb_history(folder, timeline):
+    demand = _read(folder / "gb" / "demand.json").get("result", {}).get("records", [])
+    supply = _read(folder / "gb" / "generation.json")
+    if not demand or not supply:
+        return pd.DataFrame(index=timeline), None
+    demand = pd.DataFrame(demand)
+    midnight = pd.to_datetime(demand.SETTLEMENT_DATE).dt.tz_localize("Europe/London")
+    settlement = pd.to_timedelta((demand.SETTLEMENT_PERIOD - 1) * 30, unit="min")
+    load = pd.Series(demand.ND.to_numpy(), index=midnight.dt.tz_convert("UTC") + settlement, name="Load")
+    fuel = pd.DataFrame(supply)
+    fuel = fuel.sort_values("publishTime").drop_duplicates(["startTime", "fuelType"], keep="last")
+    fuel["fuel"] = fuel.fuelType.map(GB_FUELS)
+    fuel["timestamp"] = pd.to_datetime(fuel.startTime, utc=True)
+    power = fuel.loc[fuel.fuel.notna()].pivot_table(
+        index="timestamp", columns="fuel", values="generation", aggfunc="sum",
+    )
+    native = pd.concat([load, power], axis=1).sort_index()
+    return native.reindex(timeline, method="pad", tolerance=pd.Timedelta(minutes=29)), 30
+
+
+def _interpolate_load(load, max_gap=12):
+    """Interpolate complete interior gaps of at most three hours on the replay clock."""
+    missing = load.isna()
+    run = missing.ne(missing.shift(fill_value=False)).cumsum()
+    size = missing.groupby(run).transform("size")
+    candidate = load.interpolate(method="time", limit_area="inside")
+    return load.where(~missing | size.gt(max_gap), candidate)
+
+
+def load_history(folder, grid, timeline, start):
+    folder = Path(folder)
+    prices = _load_prices(folder, timeline)
+    study = timeline[timeline >= start]
+    calibration = timeline[timeline < start]
+    if not len(calibration) or not len(study):
+        raise ValueError("Both a pre-replay calibration period and a replay period are required")
+
+    demand = {}
+    demand_imputed = {}
+    available = {}
+    offers = []
+    coverage = []
+    included = []
+    grid_counts = grid.buses.country.value_counts()
+    for country in COUNTRIES:
+        area = MARKET_AREA.get(country, country)
+        record = _read(folder / "public_power" / f"{country}.json")
+        series = {
+            entry["name"]: entry["data"] for entry in record.get("production_types", [])
+            if entry["name"] == "Load" or entry["name"] in OFFER_PRICES
+        }
+        frame, native = _series_frame(record, series, timeline)
+        input_source = "Fraunhofer ISE Energy-Charts"
+        if country == "GB" and frame.empty:
+            frame, native = _gb_history(folder, timeline)
+            input_source = "NESO demand and Elexon FUELHH generation"
+        load = frame.get("Load", pd.Series(np.nan, index=timeline))
+        observed_load = load.reindex(study)
+        replay_load = _interpolate_load(load).reindex(study)
+        imputed_load = observed_load.isna() & replay_load.notna()
+        complete_load = replay_load.notna().all() and replay_load.ge(0).all()
+        active = complete_load and grid_counts.get(country, 0) > 0
+        actual_zones = ("DE-LU",) if country == "LU" else PRICE_ZONES.get(country, (country,))
+        coverage.append({
+            "country": country, "model_market_area": area,
+            "market_status": "modelled" if active else "grid_only",
+            "delivery_timezone": f"Europe/{TIME_ZONES[country]}",
+            "native_load_minutes": native,
+            "demand_and_generation_source": input_source if native else "",
+            "load_observed_intervals": int(observed_load.count()),
+            "load_interpolated_intervals": int(imputed_load.sum()),
+            "load_total_intervals": len(study),
+            "price_series": "|".join(zone for zone in actual_zones if zone in prices),
+            "subzone_prices_use_area_proxy": len(actual_zones) > 1,
+            "grid_buses": int(grid_counts.get(country, 0)),
+        })
+        if not active:
+            continue
+        included.append(country)
+        demand[area] = demand.get(area, 0) + replay_load
+        demand_imputed[area] = demand_imputed.get(area, False) | imputed_load
+        for fuel, price in OFFER_PRICES.items():
+            if fuel not in frame:
+                continue
+            values = frame[fuel].clip(lower=0)
+            if fuel in AS_OBSERVED:
+                capacity = values.reindex(study).fillna(0)
+                basis = "realised_production_proxy"
+            else:
+                peak = values.reindex(calibration).max()
+                if pd.isna(peak) or peak <= 0:
+                    continue
+                capacity = pd.Series(peak * 1.10, index=study)
+                basis = "pre_replay_peak_generation_plus_10_percent"
+            identifier = f"{country}/{fuel}"
+            offers.append({"offer": identifier, "area": area, "fuel": fuel,
+                           "country": country, "price": price, "capacity_basis": basis})
+            available[identifier] = capacity
+
+    if not demand or not offers:
+        raise ValueError("Historical inputs contain no complete market area with supply observations")
+    observed_trade = _load_exchanges(folder, timeline, included)
+    corridors = []
+    references = {}
+    for (a, b), rating in corridor_ratings(grid).items():
+        if a not in demand or b not in demand:
+            continue
+        key = f"{a}--{b}"
+        reference = observed_trade.get(key, pd.Series(np.nan, index=timeline))
+        peak = reference.reindex(calibration).abs().max()
+        fixed = a in SEPARATE_MARKETS or b in SEPARATE_MARKETS
+        limit = peak if pd.notna(peak) and peak > 0 else min(rating * 0.30, 2_500)
+        corridors.append({
+            "border": key, "origin": a, "destination": b,
+            "limit_mw": limit, "fixed_trade": fixed,
+            "capacity_basis": ("observed_pre_replay_trade_peak" if pd.notna(peak) and peak > 0
+                               else "30_percent_of_grid_rating_capped_at_2500_mw"),
+        })
+        references[key] = reference.reindex(study)
+    corridor_frame = pd.DataFrame(
+        corridors, columns=["border", "origin", "destination", "limit_mw",
+                            "fixed_trade", "capacity_basis"]
+    ).set_index("border")
+    coverage += [
+        {"country": country, "market_status": "outside_source_grid", "grid_buses": 0, "price_series": ""}
+        for country in OUTSIDE_GRID
+    ]
+    return ReplayInputs(
+        pd.DataFrame(demand, index=study), pd.DataFrame(demand_imputed, index=study),
+        pd.DataFrame(offers).set_index("offer"),
+        pd.DataFrame(available, index=study), corridor_frame,
+        pd.DataFrame(references, index=study), prices, pd.DataFrame(coverage),
+    )

@@ -1,0 +1,65 @@
+# European market and grid replay
+
+## First checkpoint
+
+Reproduce seven days of quarter-hourly market clearing and trace one interval through the physical network. The checkpoint requires an offline example, a run using historical observations, documented source and geographic coverage, and numerical checks for market balance, scheduled exchange bounds, nodal balance, and post-redispatch line ratings.
+
+## Run the replay
+
+Run these commands from the repository root with Python 3.11 or later.
+
+```powershell
+python -m pip install -e '.[test]'
+python -m euroenergy example
+python -m euroenergy download
+python -m euroenergy replay
+python -m pytest -q
+```
+
+The example runs offline. The download command caches the source files and records successful and unavailable requests. The historical replay works offline once the relevant files are cached. The default source window starts on 16 March 2026 at 00:00 UTC. The first seven days provide calibration inputs. The replay covers 23 March at 00:00 UTC through 30 March at 00:00 UTC, exclusive of the end. Use `--grid-interval` to select the quarter-hour for physical flow and redispatch, or `--output` to retain results from different runs.
+
+| File in `outputs/europe-march-2026/` | Contents |
+| --- | --- |
+| `summary.json` | Interval, market and grid counts, balance checks, observed comparison metrics, unmet demand, redispatch and archive manifest checksum |
+| `coverage.csv` | Represented areas, local delivery time zones, native load resolution, observed price series, grid buses and missing coverage |
+| `zonal_clearing.csv` | Quarter-hourly demand, simulated marginal prices, unmet demand and balance residuals by model area |
+| `border_exchanges.csv` | Simulated and observed commercial exchange, assumptions about border capacity and provenance of fixed schedules |
+| `generation_dispatch.csv` | Simulated offer dispatch, marginal cost and available capacity by country and technology |
+| `price_comparison.csv` | Observed and simulated prices with native resolution and the geographic relationship between the observed zone and the model area |
+| `grid_branches.csv`, `grid_redispatch.csv`, `grid_borders.csv` | Physical branch flows, bus adjustments and cross-border flows at the selected quarter-hour |
+
+Positive exchange denotes export from the origin to the destination. A quarter-hour at 100 MW represents 25 MWh. The model uses UTC throughout and includes local delivery timestamps for zonal results. Coarser observations are carried forward only within the source interval. A repeated hourly observation therefore contributes four quarter-hour pairs to an error metric.
+
+## How to interpret the results
+
+- The market clears a linear merit order with fixed demand, technology-level offers and assumed corridor capacities. Price estimates are the HiGHS zonal balance duals. Multiple equivalent marginal prices can exist at an exact tie. Cross-market trades may use observed commercial exchange as a boundary input. Exchange errors exclude those fixed trades.
+- The grid stage spreads area demand and generation over mapped substations using equal site weights. It models alternating-current branches with linearized voltage angles and optimizes controllable direct-current connections within rated limits. Redispatch minimizes total adjustment subject to nodal balance and thermal limits. Load shedding and residual imbalances are penalized and reported.
+- Short interior load gaps of up to three hours are linearly interpolated and flagged in the interval results. If a fixed trade makes a market interval infeasible, a second solve retains that trade and records any unmodelled supply or absorption needed for balance. The interval stays visible and is excluded from price accuracy statistics.
+- Denmark, Italy, Norway and Sweden have national market proxies in this replay. Observed bidding-zone prices within those countries share one simulated national price. The Irish model area is compared with the wider Single Electricity Market as a partial coverage proxy. The matched-area price metric excludes both types of proxy.
+- The observed load and renewable production make this a historical reconstruction. The capacity assumptions, redispatch and unmet demand are model outputs. The latter two do not establish that the same actions or supply shortfalls occurred historically.
+
+## One interval in the offline case
+
+The market schedules 60 MW from area A to B. The border constraint binds, so A clears at €20/MWh and B at €90/MWh. The schedule sends 60 MW through B's internal line, which is rated for 20 MW. Physical redispatch reduces generation in A by 40 MW and raises generation at B's load bus by 40 MW. The internal flow falls to 20 MW and all load is served.
+
+## One interval in the historical replay
+
+At 12:00 UTC on 23 March 2026, the reference run cleared its French area at €18/MWh and its aggregated Italian area at €95/MWh. It scheduled 4,504 MW from France to Italy, versus 3,604 MW in the source trading series. The physical solve put 948.1 MW on branch `merged_way/333332920-225+1` before enforcing line ratings. The redispatch solve brought that branch down to its 502.7 MW rating. Across the modelled grid, it increased and reduced generation by about 1,365 MW each. The 17 modelled overloads cleared while all load passed from the market stage to the grid stage was served.
+
+## Reference run results
+
+| Check | Result for 23-29 March 2026 UTC |
+| --- | --- |
+| Market run | 672 unique quarter-hours per market area, 33 market areas and 69 simulated corridors |
+| Source availability | 115 of 126 archived requests succeeded, including all five network files |
+| Physical network | 6,737 buses and 9,974 branches across 36 countries |
+| Market balance and exchange bounds | Maximum balance residual 2.9e-11 MW. All scheduled exchanges respected their configured bounds. |
+| Delivery calendar | The Netherlands has 92 quarter-hours on the local 29 March clock-change day. Automated tests also cover the 100-quarter-hour autumn day. |
+| Observed prices | 26,480 matched zone-interval pairs at EUR 66.64/MWh mean absolute error. The 14,564 matched-area pairs averaged EUR 64.48/MWh. |
+| Commercial exchange | 28,224 matched pairs on optimized corridors at 1,156 MW mean absolute error |
+| Modelled unmet demand | 38,472 MWh of 60.3 TWh modelled demand. Kosovo, Moldova, Switzerland and Ireland accounted for nearly all of it. |
+| Physical snapshot at 12:00 UTC on 23 March | 17 overloads before redispatch and zero after. The model adjusted 1,365 MW up and 1,365 MW down, with zero unserved load and a maximum nodal balance residual of 2.8e-7 MW. |
+
+Albania and Ukraine had insufficient market inputs and appear as grid-only in the coverage table. The Great Britain market area used the demand and fuel-generation fallback. The grid outputs cover one selected interval. Published market capacities, finer bidding-zone inputs, and observed grid events are the next validation inputs.
+
+See the [source register](data-sources.md) for units, provenance and data terms.
