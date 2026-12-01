@@ -7,7 +7,17 @@ import pytest
 from euroenergy.clearing import Market
 from euroenergy.example import example
 from euroenergy.grid import load_grid
-from euroenergy.history import OFFER_CASES, _interpolate_load, _offer_segments, _series_frame
+from euroenergy.history import (
+    GOSGEN_MARCH_NET_MWH,
+    GOSGEN_NET_MW,
+    GOSGEN_RESTART,
+    OFFER_CASES,
+    SWISS_MARCH_END,
+    _gosgen_recovery_mw,
+    _interpolate_load,
+    _offer_segments,
+    _series_frame,
+)
 from euroenergy.replay import _quarter_hour, run_replay
 
 
@@ -45,6 +55,17 @@ def test_inflexible_offer_can_clear_negative_without_adding_capacity():
     market = Market(["A"], offers, borders)
     assert market.clear([40], capacity, [], []).areas.simulated_price_eur_per_mwh["A"] == -5
     assert market.clear([55], capacity, [], []).areas.simulated_price_eur_per_mwh["A"] == 18
+
+
+def test_gosgen_recovery_starts_at_restart_and_matches_march_net_generation():
+    timeline = pd.date_range(GOSGEN_RESTART - pd.Timedelta(hours=1), SWISS_MARCH_END, freq="15min", inclusive="left")
+    recovered = _gosgen_recovery_mw(timeline)
+
+    assert recovered.loc[recovered.index < GOSGEN_RESTART].eq(0).all()
+    assert 0 < recovered.loc[GOSGEN_RESTART] < GOSGEN_NET_MW
+    assert recovered.diff().dropna().min() >= -1e-8
+    assert recovered.iloc[-1] == pytest.approx(GOSGEN_NET_MW)
+    assert recovered.sum() / 4 == pytest.approx(GOSGEN_MARCH_NET_MWH)
 
 
 def test_hourly_observations_expire_at_native_boundary():

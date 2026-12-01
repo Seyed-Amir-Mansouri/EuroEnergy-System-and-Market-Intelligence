@@ -22,6 +22,12 @@ OFFER_PRICES = {
 AS_OBSERVED = {"Wind offshore", "Wind onshore", "Solar", "Hydro Run-of-River", "Marine"}
 VARIABLE_RENEWABLES = {"Wind offshore", "Wind onshore", "Solar"}
 INFLEXIBLE_FUELS = {"Nuclear", "Waste", "Geothermal"}
+GOSGEN_FIRST_FULL_OUTAGE_DAY = pd.Timestamp("2025-05-25T00:00+02:00").tz_convert("UTC")
+GOSGEN_RESTART = pd.Timestamp("2026-03-23T12:00Z")
+SWISS_MARCH_END = pd.Timestamp("2026-03-31T22:00Z")
+GOSGEN_NET_MW = 1_010.0
+GOSGEN_MARCH_NET_MWH = 173_520.0
+QUARTER_HOUR = pd.Timedelta(minutes=15)
 SEPARATE_MARKETS = {"AL", "BA", "CH", "GB", "ME", "MD", "MK", "RS", "UA", "XK"}
 TIME_ZONES = {
     "AL": "Tirane", "AT": "Vienna", "BA": "Sarajevo", "BE": "Brussels",
@@ -70,6 +76,7 @@ class OfferAssumptions:
     inflexible_price_eur_per_mwh: float | None = None
     renewable_headroom: float = 0.0
     dispatchable_headroom: float = 0.10
+    swiss_nuclear_restart: bool = False
 
 
 OFFER_CASES = {
@@ -78,6 +85,7 @@ OFFER_CASES = {
     "renewable_headroom": OfferAssumptions(renewable_headroom=0.15),
     "inflexible_renewable_headroom": OfferAssumptions(inflexible_price_eur_per_mwh=-5, renewable_headroom=0.15),
     "dispatchable_headroom": OfferAssumptions(dispatchable_headroom=0.25),
+    "swiss_nuclear_restart": OfferAssumptions(swiss_nuclear_restart=True),
 }
 
 
@@ -103,6 +111,23 @@ def _offer_segments(values, calibration, study, fuel, price, assumptions):
         basis = ("pre_replay_peak_generation_plus_10_percent" if assumptions.dispatchable_headroom == 0.10
                  else "pre_replay_peak_generation_plus_assumed_headroom")
         yield "", price, capacity, basis
+
+
+def _gosgen_recovery_mw(study):
+    """Average a linear recovery over each quarter-hour, using the reported monthly energy."""
+    hours = pd.Timedelta(hours=1)
+    available_hours = (SWISS_MARCH_END - GOSGEN_RESTART) / hours
+    ramp_hours = 2 * (available_hours - GOSGEN_MARCH_NET_MWH / GOSGEN_NET_MW)
+
+    def cumulative_mwh(elapsed):
+        ramped = np.clip(elapsed, 0, ramp_hours)
+        full_power_hours = np.clip(elapsed - ramp_hours, 0, None)
+        return GOSGEN_NET_MW * (ramped ** 2 / (2 * ramp_hours) + full_power_hours)
+
+    elapsed = (study - GOSGEN_RESTART) / hours
+    step_hours = QUARTER_HOUR / hours
+    recovery = (cumulative_mwh(elapsed + step_hours) - cumulative_mwh(elapsed)) / step_hours
+    return pd.Series(np.clip(recovery, 0, GOSGEN_NET_MW), index=study)
 
 
 def _read(path):
@@ -195,6 +220,13 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
     calibration = timeline[timeline < start]
     if not len(calibration) or not len(study):
         raise ValueError("Both a pre-replay calibration period and a replay period are required")
+    recovery = None
+    if offer_assumptions.swiss_nuclear_restart:
+        if calibration[0] < GOSGEN_FIRST_FULL_OUTAGE_DAY:
+            raise ValueError("The Swiss nuclear restart case needs calibration during the Gösgen outage")
+        if not study[0] <= GOSGEN_RESTART <= study[-1] < SWISS_MARCH_END:
+            raise ValueError("The Swiss nuclear restart case must include 23 March 12:00 UTC and end within March 2026")
+        recovery = _gosgen_recovery_mw(study)
 
     demand = {}
     demand_imputed = {}
@@ -245,6 +277,9 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
                 continue
             values = frame[fuel].clip(lower=0)
             for suffix, bid, capacity, basis in _offer_segments(values, calibration, study, fuel, price, offer_assumptions):
+                if recovery is not None and country == "CH" and fuel == "Nuclear" and not suffix:
+                    capacity = capacity + recovery
+                    basis = "pre_replay_peak_plus_gosgen_recovery"
                 identifier = f"{country}/{fuel}{suffix}"
                 offers.append({"offer": identifier, "area": area, "fuel": fuel,
                                "country": country, "price": bid, "capacity_basis": basis})
@@ -252,6 +287,8 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
 
     if not demand or not offers:
         raise ValueError("Historical inputs contain no complete market area with supply observations")
+    if recovery is not None and "CH/Nuclear" not in available:
+        raise ValueError("The Swiss nuclear restart case needs archived Swiss nuclear production before the restart")
     observed_trade = _load_exchanges(folder, timeline, included)
     corridors = []
     references = {}

@@ -16,7 +16,21 @@ Archived Swiss nuclear generation exceeded the offer cap by more than 1 MW in 51
 
 Gösgen resumed generation on 23 March at 13:00 local time, after the 16–22 March calibration window the model used to estimate Swiss nuclear capacity. The operator reported that the plant would ramp to full power over the following days. This identifies a capacity change the static proxy could not represent. [Gösgen operator announcement](https://www.kkg.ch/de/uns/medienmitteilungen/kkg-stromproduktion-aufgenommen-755.html)
 
-The targeted follow-up is to test time-varying Swiss nuclear availability from published outage and restart records, then reconcile the remaining fixed flows against compatible market schedules. Swissgrid publishes commercial schedules and available transfer capacity for the four Swiss borders in an annual CSV. [Swissgrid cross-border data](https://www.swissgrid.ch/en/home/operation/grid-data/cross-border-load-flows.html)
+## Replay with time-varying Swiss nuclear capacity
+
+The `swiss_nuclear_restart` case keeps the reference Swiss nuclear capacity at 1,753.73 MW before Gösgen returned. It adds a gradual recovery to Gösgen's 1,010 MW net rating after 12:00 UTC on 23 March. The recovery uses a linear ramp of 60.40 hours. The ramp and subsequent plateau integrate to the operator's reported 173,520 MWh net output through the end of March in Swiss local time. Each market interval uses the mean capacity across that quarter-hour. The source reports the restart and monthly production. The profile between those observations is a model assumption informed by hindsight. [Gösgen March operating report](https://www.kkg.ch/de/uns/medienmitteilungen/betriebsverlauf-maerz-756.html) · [Swiss Federal Office of Energy unit rating](https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/2/extendedHtmlPopup?lang=en) · [ENSI outage and restart record](https://ensi.admin.ch/de/2026/03/23/ensi-erteilt-dem-kkw-goesgen-die-freigabe-zum-wiederanfahren/)
+
+| Metric for 23–29 March 2026 UTC | Reference | Gösgen recovery |
+| --- | ---: | ---: |
+| Swiss scarcity intervals | 59 | 35 |
+| Swiss modelled unmet demand (MWh) | 8,766 | 4,764 |
+| Swiss day-ahead price MAE (EUR/MWh) | 382.09 | 248.12 |
+| Montenegro scarcity intervals | 12 | 12 |
+| Pooled day-ahead price MAE (EUR/MWh) | 64.48 | 58.39 |
+
+Both cases use the same 14,564 matched price pairs and all 17,472 fixed schedule rows are identical. The Swiss count after the restart fell from 51 to 27. The eight pre-restart scarcity intervals were unaffected. Swiss price error still exceeded weekly persistence at 15.79 EUR/MWh.
+
+All 35 remaining Swiss shortfalls disappear in the local balance calculation if positive fixed net exports are removed. A second check raises the ramp case's fuel capacity to observed generation where it was higher and holds the flows fixed. This resolves only one additional Swiss shortfall. The next comparison is to reconcile the fixed flows with like-for-like market schedules. Swissgrid publishes commercial schedules and available transfer capacity for the four Swiss borders in an annual CSV. [Swissgrid cross-border data](https://www.swissgrid.ch/en/home/operation/grid-data/cross-border-load-flows.html)
 
 ## Reproduce the audit
 
@@ -27,3 +41,11 @@ python -m euroenergy scarcity-audit --areas CH ME
 ```
 
 Use `--replay-dir` for another reference output. The command writes `scarcity_audit.csv` with interval-level capacity, exports and counterfactual shortfalls, plus `scarcity_audit.json` with the counts. It excludes intervals flagged for unmodelled supply or absorption and records the number of matched country-fuel generation observations for each interval.
+
+Run the recovery case against the same archive with these commands.
+
+```bash
+python -m euroenergy replay --offer-case swiss_nuclear_restart --output outputs/swiss-nuclear-restart
+python -m euroenergy scorecard --replay-dir outputs/swiss-nuclear-restart
+python -m euroenergy scarcity-audit --replay-dir outputs/swiss-nuclear-restart --areas CH ME
+```
