@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +10,7 @@ import pandas as pd
 
 from euroenergy.clearing import Market
 from euroenergy.grid import MARKET_AREA, bus_weights, load_grid, physical_dispatch
-from euroenergy.history import TIME_ZONES, load_history
+from euroenergy.history import OFFER_CASES, TIME_ZONES, load_history
 from euroenergy.sources import market_folder
 
 
@@ -84,7 +85,8 @@ def _write_rows(path, rows):
 
 
 def run_replay(
-    root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None,
+    root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
+    offer_case="reference",
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -100,7 +102,8 @@ def run_replay(
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
     grid = load_grid(Path(root) / "grid")
     archive = market_folder(root, source_start, source_end)
-    history = load_history(archive, grid, timeline, start)
+    assumptions = OFFER_CASES[offer_case]
+    history = load_history(archive, grid, timeline, start, assumptions)
     market = Market(history.demand.columns, history.offers, history.corridors)
     bounds = history.corridors.limit_mw.to_numpy()
     fixed = history.corridors.fixed_trade.to_numpy(dtype=bool)
@@ -193,6 +196,7 @@ def run_replay(
     manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None
     summary = {
         "study": "historical_reconstruction",
+        "offer_case": offer_case, "offer_assumptions": asdict(assumptions),
         "start": start.isoformat(), "end_exclusive": end.isoformat(),
         "calibration_start": first.isoformat(), "input_archive_end_exclusive": last.isoformat(),
         "market_input_manifest_sha256": manifest_sha256,

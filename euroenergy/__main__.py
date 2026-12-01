@@ -3,10 +3,11 @@
 import argparse
 import json
 
+from euroenergy.example import example
+from euroenergy.history import OFFER_CASES
 from euroenergy.replay import run_replay
 from euroenergy.scorecard import run_scorecard
 from euroenergy.sources import acquire
-from euroenergy.example import example
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -29,7 +30,8 @@ def main():
     replay.add_argument("--start", default=REPLAY_START)
     replay.add_argument("--end", default=SOURCE_END)
     replay.add_argument("--grid-interval")
-    replay.add_argument("--output", default="outputs/europe-march-2026")
+    replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
+    replay.add_argument("--output", help="Results directory. A non-reference offer case requires an explicit path.")
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
     args = parser.parse_args()
     if args.command == "example":
@@ -42,9 +44,11 @@ def main():
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
     elif args.command == "replay":
+        if args.offer_case != "reference" and not args.output:
+            replay.error("--output is required for a non-reference offer case")
         summary = run_replay(
-            args.data, args.output, args.source_start, args.source_end,
-            args.start, args.end, args.grid_interval,
+            args.data, args.output or "outputs/europe-march-2026", args.source_start, args.source_end,
+            args.start, args.end, args.grid_interval, offer_case=args.offer_case,
         )
         print(json.dumps(summary, indent=2))
     else:
