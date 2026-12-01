@@ -63,3 +63,5 @@ At 12:00 UTC on 23 March 2026, the reference run cleared its French area at €1
 Albania and Ukraine had insufficient market inputs and appear as grid-only in the coverage table. The Great Britain market area used the demand and fuel-generation fallback. The grid outputs cover one selected interval. Published market capacities, finer bidding-zone inputs, and observed grid events are the next validation inputs.
 
 See the [source register](data-sources.md) for units, provenance and data terms.
+
+See the [day-ahead price benchmark](price-benchmark.md) for a comparison with previous-day and previous-week prices on matched intervals.

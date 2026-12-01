@@ -1,0 +1,128 @@
+"""Compare reconstruction prices with daily and weekly price persistence."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from euroenergy.history import _load_prices
+from euroenergy.replay import _quarter_hour
+from euroenergy.sources import market_folder
+
+
+OBSERVED = "observed_price_eur_per_mwh"
+RECONSTRUCTION = "simulated_price_eur_per_mwh"
+PREDICTIONS = {
+    "reconstruction": RECONSTRUCTION,
+    "previous_day": "previous_day_eur_per_mwh",
+    "previous_week": "previous_week_eur_per_mwh",
+}
+
+
+def _lagged_prices(history, target, timezone):
+    """Use the same local clock slot, dropping ambiguous reference slots."""
+    local_source = history.index.tz_convert(timezone).tz_localize(None)
+    unique = ~local_source.duplicated(keep=False)
+    lookup = pd.Series(history.to_numpy()[unique], index=local_source[unique])
+    local_target = target.tz_convert(timezone).tz_localize(None)
+    return {
+        column: lookup.reindex(local_target - pd.Timedelta(days=days)).to_numpy()
+        for days, column in ((1, PREDICTIONS["previous_day"]), (7, PREDICTIONS["previous_week"]))
+    }
+
+
+def _metrics(comparable, coverage):
+    rows = []
+    actual = comparable[OBSERVED]
+    actual_negative = actual.lt(0)
+    for model, column in PREDICTIONS.items():
+        estimate = comparable[column]
+        error = estimate - actual
+        estimated_negative = estimate.lt(0)
+        hits = int((estimated_negative & actual_negative).sum())
+        rows.append({
+            **coverage,
+            "model": model,
+            "mae_eur_per_mwh": float(error.abs().mean()) if len(error) else None,
+            "rmse_eur_per_mwh": float(np.sqrt(error.pow(2).mean())) if len(error) else None,
+            "bias_eur_per_mwh": float(error.mean()) if len(error) else None,
+            "observed_negative_intervals": int(actual_negative.sum()),
+            "estimated_negative_intervals": int(estimated_negative.sum()),
+            "negative_price_hits": hits,
+            "negative_price_recall": hits / int(actual_negative.sum()) if actual_negative.any() else None,
+            "negative_price_precision": hits / int(estimated_negative.sum()) if estimated_negative.any() else None,
+        })
+    return rows
+
+
+def run_scorecard(root, replay_dir, source_start, source_end):
+    replay_dir = Path(replay_dir)
+    replay = json.loads((replay_dir / "summary.json").read_text(encoding="utf-8"))
+    first, last = _quarter_hour(source_start), _quarter_hour(source_end)
+    start, end = _quarter_hour(replay["start"]), _quarter_hour(replay["end_exclusive"])
+    if first != _quarter_hour(replay["calibration_start"]) or last != _quarter_hour(replay["input_archive_end_exclusive"]):
+        raise ValueError("The scorecard archive must match the source window in replay summary.json")
+    archive = market_folder(root, source_start, source_end)
+    manifest = archive / "sources.json"
+    expected_hash = replay.get("market_input_manifest_sha256")
+    if expected_hash and (
+        not manifest.is_file() or hashlib.sha256(manifest.read_bytes()).hexdigest() != expected_hash
+    ):
+        raise ValueError("The market archive manifest has changed. Rerun the replay before scoring.")
+    history = _load_prices(archive, pd.date_range(first, end, freq="15min", inclusive="left"))
+    prices = pd.read_csv(replay_dir / "price_comparison.csv")
+    prices["utc_start"] = pd.to_datetime(prices.utc_start, utc=True)
+    zones = pd.read_csv(replay_dir / "zonal_clearing.csv", usecols=["area", "delivery_timezone"])
+    timezones = zones.drop_duplicates().set_index("area", verify_integrity=True).delivery_timezone
+    expected_index = pd.date_range(start, end, freq="15min", inclusive="left")
+    rows = []
+    pooled = []
+    counters = []
+    for zone, records in prices.groupby("observed_zone", sort=True):
+        records = records.set_index("utc_start", verify_integrity=True).sort_index()
+        if not records.index.equals(expected_index):
+            raise ValueError(f"Replay prices do not cover the expected timeline for {zone}")
+        same_area = records.geography_match.eq("same_area")
+        if not same_area.all() or zone not in history or not np.isfinite(records[RECONSTRUCTION]).any():
+            continue
+        (area,) = records.model_market_area.unique()
+        timezone = timezones[area]
+        archived_prices, native, _ = history[zone]
+        if not np.allclose(archived_prices.reindex(records.index), records[OBSERVED], equal_nan=True):
+            raise ValueError(f"Archived observations for {zone} do not match the replay export")
+        estimates = records.assign(**_lagged_prices(archived_prices, records.index, timezone))
+        eligible = (
+            records.diagnostic_interval.eq(False)
+            & np.isfinite(records[OBSERVED]) & np.isfinite(records[RECONSTRUCTION])
+        )
+        daily = np.isfinite(estimates[PREDICTIONS["previous_day"]])
+        weekly = np.isfinite(estimates[PREDICTIONS["previous_week"]])
+        comparable = estimates.loc[eligible & daily & weekly, [OBSERVED, *PREDICTIONS.values()]]
+        counts = {
+            "replay_intervals": len(records),
+            "diagnostic_intervals": int(records.diagnostic_interval.eq(True).sum()),
+            "eligible_intervals": int(eligible.sum()),
+            "missing_daily_reference_intervals": int((eligible & ~daily).sum()),
+            "missing_weekly_reference_intervals": int((eligible & ~weekly).sum()),
+            "common_intervals": len(comparable),
+        }
+        counters.append(counts)
+        pooled.append(comparable)
+        rows.extend(_metrics(comparable, {"zone": zone, "native_minutes": native, **counts}))
+
+    if not pooled or not any(len(frame) for frame in pooled):
+        raise ValueError("No same-area intervals were available for all three methods")
+    totals = {key: sum(count[key] for count in counters) for key in counters[0]}
+    combined = _metrics(pd.concat(pooled), {"zone": "ALL", "native_minutes": None, **totals})
+    summary = {
+        "study": "historical_reconstruction_and_persistence",
+        "start": start.isoformat(), "end_exclusive": end.isoformat(),
+        "market_input_manifest_sha256": expected_hash,
+        "matched_zones": sorted({row["zone"] for row in rows if row["common_intervals"]}),
+        "pooled_metrics": combined,
+    }
+    pd.DataFrame([*combined, *rows]).to_csv(replay_dir / "price_scorecard.csv", index=False)
+    (replay_dir / "price_scorecard.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
