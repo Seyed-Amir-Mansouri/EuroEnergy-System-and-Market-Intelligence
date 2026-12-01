@@ -1,0 +1,29 @@
+# Scarcity audit for Switzerland and Montenegro
+
+The 23–29 March 2026 UTC reference replay produced all 71 of its matched scarcity prices in Switzerland and Montenegro. At these prices the model penalizes unmet demand at EUR 4,000/MWh. Every corridor touching either area had a fixed schedule from the archived commercial exchange series.
+
+## Findings
+
+| Area | Modelled scarcity pairs | Shortfall disappears with positive fixed net exports removed | Shortfall disappears with reported generation as a capacity floor | Shortfall disappears with both adjustments |
+| --- | ---: | ---: | ---: | ---: |
+| Switzerland | 59 | 55 | 23 | 59 |
+| Montenegro | 12 | 12 | 0 | 12 |
+| Total | 71 | 67 | 23 | 71 |
+
+The audit reproduced the exported shortage directly as `max(0, demand + net exports − available generation)`. The export test removes positive fixed **net** exports for the area and preserves any net imports. It holds all other inputs fixed. The resulting 67 resolved pairs show where the original offer stack could serve domestic load but could not also cover the export schedule. The test is a local balance calculation. It does not re-clear neighbouring markets or propose cancelling actual exports.
+
+Archived Swiss nuclear generation exceeded the offer cap by more than 1 MW in 51 of the 59 Swiss scarcity pairs, with a maximum gap of 833 MW. Montenegro had no generation observations above its modeled fuel caps in any of the 12 scarcity pairs. In the capacity test, each fuel's cap is raised to at least its reported output where a matched observation exists. This uses realized generation as a hindsight bound and does not establish available capacity before the auction.
+
+Gösgen resumed generation on 23 March at 13:00 local time, after the 16–22 March calibration window the model used to estimate Swiss nuclear capacity. The operator reported that the plant would ramp to full power over the following days. This identifies a capacity change the static proxy could not represent. [Gösgen operator announcement](https://www.kkg.ch/de/uns/medienmitteilungen/kkg-stromproduktion-aufgenommen-755.html)
+
+The targeted follow-up is to test time-varying Swiss nuclear availability from published outage and restart records, then reconcile the remaining fixed flows against compatible market schedules. Swissgrid publishes commercial schedules and available transfer capacity for the four Swiss borders in an annual CSV. [Swissgrid cross-border data](https://www.swissgrid.ch/en/home/operation/grid-data/cross-border-load-flows.html)
+
+## Reproduce the audit
+
+Generate the [reference replay](replay.md), then run the audit against its default output directory.
+
+```bash
+python -m euroenergy scarcity-audit --areas CH ME
+```
+
+Use `--replay-dir` for another reference output. The command writes `scarcity_audit.csv` with interval-level capacity, exports and counterfactual shortfalls, plus `scarcity_audit.json` with the counts. It excludes intervals flagged for unmodelled supply or absorption and records the number of matched country-fuel generation observations for each interval.
