@@ -1,0 +1,168 @@
+"""Linearized physical power flow and redispatch on the European network."""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import sparse
+from scipy.optimize import linprog
+from scipy.sparse.csgraph import connected_components
+
+
+MARKET_AREA = {"DE": "DE-LU", "LU": "DE-LU"}
+
+
+@dataclass(frozen=True)
+class Grid:
+    buses: pd.DataFrame
+    branches: pd.DataFrame
+    excluded: dict[str, int]
+
+
+def load_grid(folder):
+    """Load the prebuilt network and retain the origin of branch parameters."""
+    folder = Path(folder)
+    buses = pd.read_csv(folder / "buses.csv", quotechar="'", usecols=[
+        "bus_id", "voltage", "dc", "under_construction", "country", "x", "y"
+    ]).set_index("bus_id", verify_integrity=True)
+    buses = buses.loc[buses.under_construction.ne("t")].copy()
+    buses["area"] = buses.country.replace(MARKET_AREA)
+    buses["is_ac"] = buses.dc.eq("f")
+    tables = []
+    excluded = {}
+    types = [
+        ("lines", "line_id", "s_nom", ["voltage", "x", "under_construction"]),
+        ("transformers", "transformer_id", "s_nom", []),
+        ("links", "link_id", "p_nom", ["under_construction"]),
+        ("converters", "converter_id", "p_nom", []),
+    ]
+    for kind, identifier, rating, extra in types:
+        raw = pd.read_csv(folder / f"{kind}.csv", quotechar="'", usecols=[
+            identifier, "bus0", "bus1", rating, *extra
+        ])
+        raw[rating] = pd.to_numeric(raw[rating], errors="coerce")
+        valid = (
+            raw.bus0.isin(buses.index) & raw.bus1.isin(buses.index)
+            & raw.bus0.ne(raw.bus1) & raw[rating].gt(0)
+        )
+        if "under_construction" in raw:
+            valid &= raw.under_construction.ne("t")
+        if kind == "lines":
+            raw["x"] = pd.to_numeric(raw.x, errors="coerce")
+            raw["voltage"] = pd.to_numeric(raw.voltage, errors="coerce")
+            valid &= raw.x.gt(0) & raw.voltage.gt(0)
+        branch = raw.loc[valid, [identifier, "bus0", "bus1", rating]].rename(
+            columns={identifier: "branch", rating: "rating_mw"}
+        )
+        branch["kind"] = kind
+        branch["susceptance_mw"] = np.nan
+        if kind == "lines":
+            branch["susceptance_mw"] = raw.loc[valid, "voltage"].pow(2) / raw.loc[valid, "x"]
+        if kind == "transformers":
+            branch["susceptance_mw"] = branch.rating_mw / 0.12
+        excluded[kind] = len(raw) - len(branch)
+        tables.append(branch)
+    branches = pd.concat(tables, ignore_index=True).set_index("branch", verify_integrity=True)
+    return Grid(buses, branches, excluded)
+
+
+def corridor_ratings(grid):
+    """Sum source ratings of cross-area branches as an engineering proxy."""
+    physical = grid.branches
+    border = pd.DataFrame({
+        "area0": physical.bus0.map(grid.buses.area),
+        "area1": physical.bus1.map(grid.buses.area),
+        "rating_mw": physical.rating_mw,
+    }).dropna()
+    border = border.loc[border.area0.ne(border.area1)]
+    area0, area1 = np.sort(border[["area0", "area1"]], axis=1).T
+    border = border.assign(area0=area0, area1=area1)
+    return border.groupby(["area0", "area1"]).rating_mw.sum()
+
+
+def bus_weights(grid):
+    """Allocate area totals across the voltage levels of mapped AC substations."""
+    endpoints = pd.Index(pd.unique(grid.branches[["bus0", "bus1"]].to_numpy().ravel()))
+    buses = grid.buses.loc[grid.buses.index.isin(endpoints) & grid.buses.is_ac].copy()
+    sites = buses.sort_values("voltage", ascending=False).drop_duplicates(
+        ["area", "x", "y"]
+    )
+    counts = sites.groupby("area").area.transform("size")
+    return (1 / counts).rename("weight")
+
+
+def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal):
+    """Find feasible flows with minimum energy adjustments from the schedule."""
+    branches = grid.branches
+    n_bus, n_branch = len(grid.buses), len(branches)
+    bus0 = grid.buses.index.get_indexer(branches.bus0)
+    bus1 = grid.buses.index.get_indexer(branches.bus1)
+    branch_ids = np.arange(n_branch)
+    incidence = sparse.csc_matrix(
+        (np.r_[np.ones(n_branch), -np.ones(n_branch)],
+         (np.r_[bus0, bus1], np.tile(branch_ids, 2))),
+        shape=(n_bus, n_branch),
+    )
+    ac = np.flatnonzero(branches.susceptance_mw.notna())
+    ac_bus0, ac_bus1 = bus0[ac], bus1[ac]
+    adjacency = sparse.csr_matrix(
+        (np.ones(len(ac)), (ac_bus0, ac_bus1)), shape=(n_bus, n_bus)
+    )
+    _, components = connected_components(adjacency, directed=False)
+    reference = set(np.unique(components, return_index=True)[1])
+    # Express the angle variables in milliradians for the solver.
+    susceptance = branches.susceptance_mw.to_numpy()[ac] / 1000
+    angle_rows = sparse.csr_matrix(
+        (np.r_[-susceptance, susceptance],
+         (np.tile(np.arange(len(ac)), 2), np.r_[ac_bus0, ac_bus1])),
+        shape=(len(ac), n_bus),
+    )
+    flow_rows = sparse.csr_matrix(
+        (np.ones(len(ac)), (np.arange(len(ac)), ac)), shape=(len(ac), n_branch)
+    )
+    identity = sparse.eye(n_bus, format="csr")
+    zero_bus = sparse.csr_matrix((n_bus, n_bus))
+    zero_angle = sparse.csr_matrix((len(ac), n_bus))
+    # Variables are branch flows, bus angles, up/down redispatch, shed load,
+    # and residual imbalance. Residual imbalance is penalized and reported.
+    coefficients = sparse.bmat([
+        [incidence, zero_bus, -identity, identity, -identity, -identity, identity],
+        [flow_rows, angle_rows, zero_angle, zero_angle, zero_angle, zero_angle, zero_angle],
+    ], format="csc")
+    limits = []
+    for kind, rating in zip(branches.kind, branches.rating_mw, strict=True):
+        bound = rating if enforce_thermal or kind in ("links", "converters") else None
+        limits.append((-bound, bound) if bound is not None else (None, None))
+    limits += [(0, 0) if i in reference else (None, None) for i in range(n_bus)]
+    for maximum in (up_limit, down_limit, load):
+        limits += [(0, value) for value in maximum]
+    limits += [(0, None)] * (2 * n_bus)
+    objective = np.r_[np.zeros(n_branch + n_bus),
+                      np.repeat([1.0, 1.0, 10_000.0, 100_000.0, 100_000.0], n_bus)]
+    targets = np.r_[injections, np.zeros(len(ac))]
+    result = linprog(
+        objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ds",
+    )
+    if result.status == 4:
+        result = linprog(
+            objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ipm",
+        )
+    if not result.success:
+        raise ValueError(f"Physical dispatch failed: {result.message}")
+    if np.max(np.abs(coefficients @ result.x - targets)) > 1e-4:
+        raise ValueError("Physical dispatch failed the balance or flow-equation check")
+    offsets = n_branch + n_bus
+    up, down, shed, residual_plus, residual_minus = result.x[offsets:].reshape(5, n_bus)
+    outflow = incidence @ result.x[:n_branch]
+    net_injection = injections + up - down + shed + residual_plus - residual_minus
+    buses = pd.DataFrame({
+        "scheduled_injection_mw": injections,
+        "up_mw": up,
+        "down_mw": down,
+        "unserved_mw": shed,
+        "unmodelled_injection_mw": residual_plus,
+        "unmodelled_withdrawal_mw": residual_minus,
+        "balance_residual_mw": outflow - net_injection,
+    }, index=grid.buses.index)
+    return pd.Series(result.x[:n_branch], index=branches.index), buses

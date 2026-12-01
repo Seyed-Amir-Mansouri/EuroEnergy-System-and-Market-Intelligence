@@ -12,4 +12,16 @@ The investment application is designed to compare solar, standalone batteries, a
 
 ## Development status
 
-The first milestone is a reproducible historical replay that compares simulated prices and scheduled exchanges with observed results and documents the coverage of the market and grid data.
+The reference implementation includes an offline example and a historical market replay with a nodal grid snapshot. The investment application is planned. See the [replay guide](docs/replay.md) for what the model covers and the [data source register](docs/data-sources.md) for provenance and terms of use.
+
+## Quick start
+
+Install Python 3.11 or later, then run these commands from the repository root.
+
+```bash
+python -m pip install -e ".[test]"
+python -m euroenergy example
+python -m pytest -q
+```
+
+The example shows how an interconnector limit separates zonal prices and how redispatch resolves an internal line overload. To run the historical case, use `python -m euroenergy download` followed by `python -m euroenergy replay`.

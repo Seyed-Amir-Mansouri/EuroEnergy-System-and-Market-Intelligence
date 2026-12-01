@@ -1,0 +1,227 @@
+"""Replay a European market window and trace one interval through the grid."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from euroenergy.clearing import Market
+from euroenergy.grid import MARKET_AREA, bus_weights, load_grid, physical_dispatch
+from euroenergy.history import TIME_ZONES, load_history
+from euroenergy.sources import market_folder
+
+
+PRICE_OUTPUT_COLUMNS = [
+    "observed_price_eur_per_mwh", "simulated_price_eur_per_mwh", "utc_start",
+    "observed_zone", "model_market_area", "native_minutes", "source_license", "geography_match",
+    "diagnostic_interval",
+]
+
+
+def _quarter_hour(value):
+    timestamp = pd.Timestamp(value)
+    if timestamp.tzinfo is None or timestamp.utcoffset().total_seconds() != 0:
+        raise ValueError(f"Expected an explicit UTC timestamp, got {value}")
+    if timestamp != timestamp.floor("15min"):
+        raise ValueError(f"Expected a quarter-hour boundary, got {value}")
+    return timestamp.tz_convert("UTC")
+
+
+def _grid_interval(grid, markets, cleared, available):
+    weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
+    areas = grid.buses.area
+    dispatch = cleared.dispatch.groupby(markets.offers.area).sum()
+    capacity = available.groupby(markets.offers.area).sum()
+    # Site demand and available generation are distributed by substation weight.
+    # A missing area has zero scheduled injections and still carries transit flows.
+    demand = cleared.areas.demand_mw - cleared.areas.unserved_mw
+    load = (areas.map(demand).fillna(0) * weights).to_numpy()
+    generation = (areas.map(dispatch).fillna(0) * weights).to_numpy()
+    extra_supply = (areas.map(cleared.areas.unmodelled_generation_mw).fillna(0) * weights).to_numpy()
+    extra_demand = (areas.map(cleared.areas.unmodelled_absorption_mw).fillna(0) * weights).to_numpy()
+    injection = generation + extra_supply - load - extra_demand
+    headroom = (capacity - dispatch).clip(lower=0)
+    up_limit = (areas.map(headroom).fillna(0) * weights).to_numpy()
+    baseline, base_bus = physical_dispatch(
+        grid, injection, up_limit, generation, load, enforce_thermal=False,
+    )
+    constrained, constrained_bus = physical_dispatch(
+        grid, injection, up_limit, generation, load, enforce_thermal=True,
+    )
+    branches = grid.branches.assign(
+        area0=grid.branches.bus0.map(areas), area1=grid.branches.bus1.map(areas),
+        unconstrained_flow_mw=baseline, constrained_flow_mw=constrained,
+        unconstrained_excess_mw=(baseline.abs() - grid.branches.rating_mw).clip(lower=0),
+        constrained_excess_mw=(constrained.abs() - grid.branches.rating_mw).clip(lower=0),
+    )
+    buses = grid.buses[["country", "area", "voltage", "x", "y"]].assign(
+        demand_mw=load, market_generation_mw=generation,
+        market_unmodelled_generation_mw=extra_supply, market_unmodelled_absorption_mw=extra_demand,
+    ).join(base_bus.add_prefix("base_")).join(constrained_bus)
+    return branches, buses
+
+
+def _physical_exchanges(grid_branches, market_borders):
+    output = market_borders.copy()
+    crossings = grid_branches.loc[
+        grid_branches.area0.notna() & grid_branches.area1.notna()
+        & grid_branches.area0.ne(grid_branches.area1)
+    ]
+    for kind in ("unconstrained", "constrained"):
+        ordered = crossings.area0 < crossings.area1
+        sign = np.where(ordered, 1, -1)
+        a = crossings.area0.where(ordered, crossings.area1)
+        b = crossings.area1.where(ordered, crossings.area0)
+        physical = crossings[f"{kind}_flow_mw"].mul(sign).groupby(a + "--" + b).sum()
+        output[f"physical_{kind}_mw"] = physical
+    return output
+
+
+def _write_rows(path, rows):
+    pd.concat(rows, ignore_index=True).to_csv(path, index=False)
+
+
+def run_replay(
+    root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None,
+):
+    start = _quarter_hour(replay_start)
+    end = _quarter_hour(replay_end)
+    first = _quarter_hour(source_start)
+    last = _quarter_hour(source_end)
+    if not first < start < end <= last:
+        raise ValueError("Expected source_start < replay_start < replay_end <= source_end")
+    selected = _quarter_hour(grid_timestamp) if grid_timestamp else min(
+        start + pd.Timedelta(hours=12), end - pd.Timedelta(minutes=15),
+    )
+    if not start <= selected < end:
+        raise ValueError("Grid timestamp must fall inside the replay period")
+    timeline = pd.date_range(first, end, freq="15min", inclusive="left")
+    grid = load_grid(Path(root) / "grid")
+    archive = market_folder(root, source_start, source_end)
+    history = load_history(archive, grid, timeline, start)
+    market = Market(history.demand.columns, history.offers, history.corridors)
+    bounds = history.corridors.limit_mw.to_numpy()
+    fixed = history.corridors.fixed_trade.to_numpy(dtype=bool)
+    market_rows, border_rows, dispatch_rows = [], [], []
+    comparison = {}
+    diagnostic_periods = set()
+    latest = None
+    for period, demand in history.demand.iterrows():
+        available = history.available.loc[period]
+        observed = history.reference_exchange.loc[period]
+        fixed_schedule = observed.fillna(0).to_numpy()
+        lower = np.where(fixed, fixed_schedule, -bounds)
+        upper = np.where(fixed, fixed_schedule, bounds)
+        try:
+            cleared = market.clear(demand, available, lower, upper)
+        except ValueError as error:
+            raise ValueError(f"{period.isoformat()}: {error}") from error
+        external = cleared.areas.unmodelled_generation_mw + cleared.areas.unmodelled_absorption_mw
+        if external.gt(1e-5).any():
+            diagnostic_periods.add(period)
+        market_rows.append(cleared.areas.assign(
+            utc_start=period, demand_interpolated=history.demand_imputed.loc[period],
+            diagnostic_interval=period in diagnostic_periods,
+        ).reset_index())
+        border_rows.append(history.corridors.assign(
+            utc_start=period, simulated_exchange_mw=cleared.exchanges,
+            observed_exchange_mw=observed, lower_mw=lower, upper_mw=upper,
+            fixed_trade_source=np.where(fixed, np.where(observed.notna(), "observed", "assumed_zero"), ""),
+        ).reset_index())
+        dispatch_rows.append(history.offers.assign(
+            utc_start=period, generation_mw=cleared.dispatch, available_mw=available,
+        ).reset_index())
+        comparison[period] = cleared.areas.simulated_price_eur_per_mwh
+        if period == selected:
+            latest = cleared, available, border_rows[-1].set_index("border")
+    if latest is None:
+        raise ValueError("No market result was available for the grid interval")
+    cleared, available, market_borders = latest
+    branches, buses = _grid_interval(grid, market, cleared, available)
+    observed_rows = []
+    simulated = pd.DataFrame.from_dict(comparison, orient="index")
+    observed_to_area = {}
+    for entry in history.coverage.itertuples():
+        for zone in entry.price_series.split("|"):
+            if zone:
+                relationship = "aggregated_area_proxy" if entry.subzone_prices_use_area_proxy else "same_area"
+                if zone == "IE(SEM)":
+                    relationship = "partial_area_proxy"
+                observed_to_area[zone] = entry.model_market_area, relationship
+    for zone, (series, native, license_info) in history.prices.items():
+        area, relationship = observed_to_area.get(zone, (None, "unmapped_zone"))
+        report = pd.DataFrame({
+            "observed_price_eur_per_mwh": series.reindex(simulated.index),
+            "simulated_price_eur_per_mwh": simulated[area] if area in simulated else np.nan,
+        })
+        observed_rows.append(report.assign(
+            utc_start=simulated.index, observed_zone=zone, model_market_area=area,
+            native_minutes=native, source_license=license_info, geography_match=relationship,
+            diagnostic_interval=simulated.index.isin(diagnostic_periods),
+        ))
+
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    zonal = pd.concat(market_rows, ignore_index=True)
+    area_timezone = {MARKET_AREA.get(k, k): f"Europe/{v}" for k, v in TIME_ZONES.items()}
+    zonal["delivery_timezone"] = zonal.area.map(area_timezone)
+    zonal["local_delivery_start"] = [
+        stamp.tz_convert(zone).isoformat()
+        for stamp, zone in zip(zonal.utc_start, zonal.delivery_timezone, strict=True)
+    ]
+    zonal.to_csv(output / "zonal_clearing.csv", index=False)
+    borders = pd.concat(border_rows, ignore_index=True)
+    borders.to_csv(output / "border_exchanges.csv", index=False)
+    _write_rows(output / "generation_dispatch.csv", dispatch_rows)
+    observations = pd.concat(observed_rows, ignore_index=True) if observed_rows else pd.DataFrame(
+        columns=PRICE_OUTPUT_COLUMNS,
+    )
+    observations.to_csv(output / "price_comparison.csv", index=False)
+    history.coverage.to_csv(output / "coverage.csv", index=False)
+    branches.assign(utc_start=selected).to_csv(output / "grid_branches.csv")
+    buses.assign(utc_start=selected).to_csv(output / "grid_redispatch.csv")
+    _physical_exchanges(branches, market_borders).to_csv(output / "grid_borders.csv")
+    priced = observations.loc[observations.diagnostic_interval.eq(False)]
+    price_errors = (priced.simulated_price_eur_per_mwh - priced.observed_price_eur_per_mwh).abs()
+    same_area_errors = price_errors.loc[priced.geography_match.eq("same_area")]
+    free_exchange = borders.loc[~borders.fixed_trade.astype(bool)]
+    exchange_errors = (free_exchange.simulated_exchange_mw - free_exchange.observed_exchange_mw).abs()
+    market_unserved = zonal.groupby("area").unserved_mw.sum() / 4
+    manifest = archive / "sources.json"
+    manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None
+    summary = {
+        "study": "historical_reconstruction",
+        "start": start.isoformat(), "end_exclusive": end.isoformat(),
+        "calibration_start": first.isoformat(), "input_archive_end_exclusive": last.isoformat(),
+        "market_input_manifest_sha256": manifest_sha256,
+        "grid_interval": selected.isoformat(), "replay_intervals": len(market_rows),
+        "market_areas": list(market.areas), "market_corridors": len(history.corridors),
+        "interpolated_market_demand_intervals": int(history.demand_imputed.to_numpy().sum()),
+        "market_diagnostic_intervals": len(diagnostic_periods),
+        "market_unmodelled_balance_mwh": float(
+            (zonal.unmodelled_generation_mw.sum() + zonal.unmodelled_absorption_mw.sum()) / 4
+        ),
+        "network_countries": sorted(grid.buses.country.dropna().unique()),
+        "network_buses": len(grid.buses), "network_branches": len(branches),
+        "excluded_network_branches": grid.excluded,
+        "observed_price_zones": len(observed_rows),
+        "matched_price_intervals": int(price_errors.count()),
+        "mean_absolute_price_error_eur_per_mwh": float(price_errors.mean()) if price_errors.count() else None,
+        "same_area_price_intervals": int(same_area_errors.count()),
+        "same_area_price_mae_eur_per_mwh": float(same_area_errors.mean()) if same_area_errors.count() else None,
+        "matched_free_exchange_intervals": int(exchange_errors.count()),
+        "free_exchange_mae_mw": float(exchange_errors.mean()) if exchange_errors.count() else None,
+        "market_balance_max_abs_mw": float(zonal.balance_residual_mw.abs().max()),
+        "grid_balance_max_abs_mw": float(buses.balance_residual_mw.abs().max()),
+        "market_unserved_mwh": float(market_unserved.sum()),
+        "market_unserved_mwh_by_area": market_unserved.loc[market_unserved.gt(1e-5)].to_dict(),
+        "unconstrained_overloaded_branches": int(branches.unconstrained_excess_mw.gt(1e-5).sum()),
+        "constrained_overloaded_branches": int(branches.constrained_excess_mw.gt(1e-5).sum()),
+        "grid_up_mw": float(buses.up_mw.sum()), "grid_down_mw": float(buses.down_mw.sum()),
+        "grid_unserved_mw": float(buses.unserved_mw.sum()),
+        "grid_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
+    }
+    (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
