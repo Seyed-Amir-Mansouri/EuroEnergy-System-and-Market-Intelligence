@@ -45,7 +45,24 @@ The Swissgrid 2026 CSV supplied all four border schedules for each of the 672 st
 
 Swissgrid shows lower imports from France in all 20 material differences. The Swiss and French reporters in the archived exchange source report the same values for those intervals after sign conversion. Four of the differences fall in the 35 original shortfall intervals. They increase Swiss net exports by approximately 500 MW each.
 
-Holding Swiss demand and available generation fixed, the Swissgrid schedules leave the same 35 shortfall intervals among 662 non-diagnostic quarter-hours. Total modelled unmet demand rises from 4,764 to 5,263 MWh. The comparison evaluates the Swiss balance with the published schedules. A full market re-clear would also change the neighbouring balances. The next diagnostic is to reconcile Swiss demand and generation coverage with day-ahead-only schedules before changing the supply assumptions again.
+Holding Swiss demand and available generation fixed, the Swissgrid schedules leave the same 35 shortfall intervals among 662 non-diagnostic quarter-hours. Total modelled unmet demand rises from 4,764 to 5,263 MWh. The comparison evaluates the Swiss balance with the published schedules. A full market re-clear would also change the neighbouring balances.
+
+## Metered power balance
+
+Swissgrid's 2026 energy-statistics workbook supplies total Swiss control-block consumption, metered generation fed into the network and cross-border exchange, each in quarter-hour kWh. The audit converts those quantities to average MW and uses the workbook's own directional exchange columns to form its net export. Total consumption includes pumped storage, plant own-use and grid losses. The Swiss control block includes Liechtenstein and small areas across the Swiss border, so its coverage differs from national boundaries. [Swissgrid production and consumption](https://www.swissgrid.ch/en/home/operation/grid-data/generation.html) · [Swiss control-block data](https://www.swissgrid.ch/de/home/customers/topics/energy-data-ch)
+
+The other balance combines the archived hourly load, archived generation summed by fuel, and the fixed commercial net exports used by the replay. The residual is consumption plus net exports minus generation. Both balances cover all 672 replay quarter-hours.
+
+| Measure (MW) | Full week | 35 non-diagnostic shortfall intervals |
+| --- | ---: | ---: |
+| Archived balance mean absolute residual | 952.5 | 1,556.0 |
+| Swissgrid workbook mean absolute residual | 4.3 | 3.4 |
+| Swissgrid generation minus archived generation, mean | -337.9 | +1,334.0 |
+| Archived load minus Swissgrid total consumption, mean | +698.3 | +277.9 |
+
+In the shortfall intervals, Swissgrid reports substantially more generation than the archived fuel totals. Over the full week the gap reverses on average. A uniform capacity uplift would miss that variation. The residual also reflects the use of commercial schedules with observed power and differences in temporal and geographic coverage. These comparisons do not attribute the generation gap to an individual fuel or establish the availability known at auction time.
+
+The ENTSO-E day-ahead schedule request could not connect from this workspace. The next source comparison still requires the separate day-ahead-horizon series for the four borders. ENTSO-E defines that series as the commercial schedules through the day-ahead nomination cut-off, including earlier nominations. [ENTSO-E Scheduled Commercial Exchanges](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583853635092-Scheduled-Commercial-Exchanges-12-1-F)
 
 ## Reproduce the audit
 
@@ -72,3 +89,12 @@ python -m euroenergy swiss-schedule-audit --swissgrid-csv data/raw/swissgrid/Gre
 ```
 
 The command writes `swissgrid_schedule_audit.json`, `swissgrid_border_comparison.csv` and `swissgrid_shortfall_comparison.csv` under the replay directory. The JSON includes the SHA-256 checksum of the source CSV. The two CSVs retain the interval-level comparisons, including unpaired and diagnostic rows.
+
+Download the Swissgrid 2026 energy-statistics workbook and run the balance audit against the same recovery replay.
+
+```bash
+python -m pip install -e ".[metered]"
+python -m euroenergy swiss-balance-audit --swissgrid-xlsx data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx
+```
+
+The command writes `swissgrid_balance_audit.json` with the source checksums and statistics, and `swissgrid_balance_comparison.csv` with the interval-level inputs and residuals.

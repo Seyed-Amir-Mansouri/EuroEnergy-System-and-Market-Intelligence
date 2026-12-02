@@ -9,6 +9,7 @@ from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scorecard import run_scorecard
 from euroenergy.sources import acquire
+from euroenergy.swiss_balance import run_swiss_balance_audit
 from euroenergy.swiss_schedule import run_swiss_schedule_audit
 
 
@@ -25,8 +26,9 @@ def main():
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
     scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
     swiss = commands.add_parser("swiss-schedule-audit", help="Compare fixed Swiss schedules with the Swissgrid CSV")
+    balance = commands.add_parser("swiss-balance-audit", help="Compare Swiss demand and generation with metered energy")
     commands.add_parser("example", help="Run the illustrative offline case")
-    for command in (download, replay, scorecard, scarcity):
+    for command in (download, replay, scorecard, scarcity, balance):
         command.add_argument("--data", default="data", help="Local data directory")
         command.add_argument("--source-start", default=SOURCE_START)
         command.add_argument("--source-end", default=SOURCE_END)
@@ -41,6 +43,8 @@ def main():
     scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
     swiss.add_argument("--swissgrid-csv", required=True, help="Swissgrid annual cross-border commercial schedule CSV")
     swiss.add_argument("--replay-dir", default="outputs/swiss-nuclear-restart")
+    balance.add_argument("--swissgrid-xlsx", required=True, help="Swissgrid annual energy statistics workbook")
+    balance.add_argument("--replay-dir", default="outputs/swiss-nuclear-restart")
     args = parser.parse_args()
     if args.command == "example":
         print(json.dumps(example(), indent=2))
@@ -64,8 +68,11 @@ def main():
     elif args.command == "scarcity-audit":
         summary = run_scarcity_audit(args.data, args.replay_dir, args.source_start, args.source_end, args.areas)
         print(json.dumps(summary, indent=2))
-    else:
+    elif args.command == "swiss-schedule-audit":
         print(json.dumps(run_swiss_schedule_audit(args.swissgrid_csv, args.replay_dir), indent=2))
+    else:
+        summary = run_swiss_balance_audit(args.data, args.replay_dir, args.source_start, args.source_end, args.swissgrid_xlsx)
+        print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
