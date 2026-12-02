@@ -17,7 +17,7 @@ EXPORT_COLUMNS = [f"Cross Border Exchange CH->{area}" for area in ("AT", "DE", "
 IMPORT_COLUMNS = [f"Cross Border Exchange {area}->CH" for area in ("AT", "DE", "FR", "IT")]
 
 
-def _read_swissgrid_balance(path, timeline):
+def _read_swissgrid_power(path, timeline, fields):
     try:
         from openpyxl import load_workbook
     except ImportError as error:
@@ -26,7 +26,6 @@ def _read_swissgrid_balance(path, timeline):
     workbook = load_workbook(path, read_only=True, data_only=True)
     local_days = timeline.tz_convert("Europe/Zurich").tz_localize(None).normalize()
     start, end = local_days.min(), local_days.max() + pd.Timedelta(days=1)
-    fields = [SWISSGRID_LOAD, SWISSGRID_GENERATION, *EXPORT_COLUMNS, *IMPORT_COLUMNS]
     try:
         sheet = workbook["Zeitreihen0h15"]
         records = sheet.iter_rows(values_only=True)
@@ -51,7 +50,12 @@ def _read_swissgrid_balance(path, timeline):
     if not clock.is_unique or not clock.is_monotonic_increasing or not clock.equals(clock.floor("15min")):
         raise ValueError("Expected ordered, unique Swissgrid quarter-hours")
     energy = pd.DataFrame(quantities, index=clock, columns=fields, dtype=float)
-    power = energy.reindex(timeline) / 250  # quarter-hour kWh to mean MW
+    return energy.reindex(timeline) / 250  # quarter-hour kWh to mean MW
+
+
+def _read_swissgrid_balance(path, timeline):
+    fields = [SWISSGRID_LOAD, SWISSGRID_GENERATION, *EXPORT_COLUMNS, *IMPORT_COLUMNS]
+    power = _read_swissgrid_power(path, timeline, fields)
     by_border = {
         f"physical_{area}_mw": power[exported] - power[imported]
         for area, exported, imported in zip(("AT", "DE", "FR", "IT"), EXPORT_COLUMNS, IMPORT_COLUMNS, strict=True)

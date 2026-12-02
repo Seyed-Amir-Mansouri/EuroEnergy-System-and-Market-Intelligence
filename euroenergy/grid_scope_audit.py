@@ -53,19 +53,45 @@ def compare_swiss_grid_scopes(regional_dir, europe_dir, output):
     europe_summary, europe = _read_scope(europe_dir)
     if regional_summary.get("network_scope", "regional") != "regional" or europe_summary.get("network_scope") != "europe":
         raise ValueError("The audit requires one regional and one European grid replay")
+    allocation_fields = {"swiss_allocation": "uniform", "canton_component": "both", "canton_boundaries_sha256": None}
+    if any(regional_summary.get(key, default) != europe_summary.get(key, default)
+           for key, default in allocation_fields.items()):
+        raise ValueError("The two grid scopes must use the same Swiss allocation method")
+    return _compare_flows((regional_summary, regional), (europe_summary, europe), ("regional", "europe"),
+                          "grid_scope_comparison", output)
+
+
+def compare_swiss_grid_allocations(uniform_dir, canton_dir, output):
+    uniform_summary, uniform = _read_scope(uniform_dir)
+    canton_summary, canton = _read_scope(canton_dir)
+    if (uniform_summary.get("network_scope") != "europe" or canton_summary.get("network_scope") != "europe"
+            or uniform_summary.get("swiss_allocation", "uniform") != "uniform"
+            or canton_summary.get("swiss_allocation") != "cantons"):
+        raise ValueError("The audit requires uniform and canton allocation runs on the European network")
+    if any(uniform_summary[key] != canton_summary[key] for key in ("areas", "buses", "branches")):
+        raise ValueError("The allocation runs must use the same grid footprint")
+    return _compare_flows((uniform_summary, uniform), (canton_summary, canton), ("uniform", "canton"),
+                          "grid_allocation_comparison", output)
+
+
+def _compare_flows(reference_run, experiment_run, names, filename, output):
+    reference_summary, reference = reference_run
+    experiment_summary, experiment = experiment_run
+    reference_name, experiment_name = names
     common = ("start", "end_exclusive", "resolution_minutes", "market_manifest_sha256", "operator_sha256")
-    if any(regional_summary.get(key) != europe_summary.get(key) for key in common):
+    if any(reference_summary.get(key) != experiment_summary.get(key) for key in common):
         raise ValueError("Grid replays must use the same time window, market archive and operator inputs")
     for column in (OBSERVED, SCHEDULE):
-        if not np.allclose(regional[column], europe[column], rtol=0, atol=1e-8, equal_nan=True):
+        if not np.allclose(reference[column], experiment[column], rtol=0, atol=1e-8, equal_nan=True):
             raise ValueError("Observed flows and market schedules must match across the two grid replays")
     before, after = FLOW_COLUMNS
     estimates = pd.DataFrame({
-        "commercial_schedule": regional[SCHEDULE], "regional_before": regional[before],
-        "regional_after": regional[after], "europe_before": europe[before], "europe_after": europe[after],
+        "commercial_schedule": reference[SCHEDULE],
+        f"{reference_name}_before": reference[before], f"{reference_name}_after": reference[after],
+        f"{experiment_name}_before": experiment[before], f"{experiment_name}_after": experiment[after],
     })
-    observed = regional[OBSERVED].where(np.isfinite(regional[OBSERVED]))
-    both_clean = regional.eligible_for_scoring & europe.eligible_for_scoring
+    observed = reference[OBSERVED].where(np.isfinite(reference[OBSERVED]))
+    both_clean = reference.eligible_for_scoring & experiment.eligible_for_scoring
     records, samples = [], {}
     for label, eligible in (("all_periods", pd.Series(True, index=observed.index)), ("both_without_diagnostics", both_clean)):
         scores = {}
@@ -80,13 +106,13 @@ def compare_swiss_grid_scopes(regional_dir, europe_dir, output):
                 })
         samples[label] = scores
     summary = {
-        **{key: regional_summary[key] for key in common},
-        "regional_grid_diagnostic_periods": regional_summary["grid_diagnostic_periods"],
-        "europe_grid_diagnostic_periods": europe_summary["grid_diagnostic_periods"],
+        **{key: reference_summary[key] for key in common},
+        f"{reference_name}_grid_diagnostic_periods": reference_summary["grid_diagnostic_periods"],
+        f"{experiment_name}_grid_diagnostic_periods": experiment_summary["grid_diagnostic_periods"],
         "samples": samples,
     }
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(records).to_csv(output / "grid_scope_comparison.csv", index=False)
-    (output / "grid_scope_comparison.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    pd.DataFrame(records).to_csv(output / f"{filename}.csv", index=False)
+    (output / f"{filename}.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
