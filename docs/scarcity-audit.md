@@ -62,7 +62,13 @@ The other balance combines the archived hourly load, archived generation summed 
 
 In the shortfall intervals, Swissgrid reports substantially more generation than the archived fuel totals. Over the full week the gap reverses on average. A uniform capacity uplift would miss that variation. The residual also reflects the use of commercial schedules with observed power and differences in temporal and geographic coverage. These comparisons do not attribute the generation gap to an individual fuel or establish the availability known at auction time.
 
-The ENTSO-E day-ahead schedule request could not connect from this workspace. The next source comparison still requires the separate day-ahead-horizon series for the four borders. ENTSO-E defines that series as the commercial schedules through the day-ahead nomination cut-off, including earlier nominations. [ENTSO-E Scheduled Commercial Exchanges](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583853635092-Scheduled-Commercial-Exchanges-12-1-F)
+## Day-ahead schedule comparison
+
+The day-ahead audit requests ENTSO-E scheduled commercial exchanges (`A09`, contract `A01`) in both directions for each Swiss border. It uses Italy North for the Italian boundary. ENTSO-E defines this horizon as the schedules through the day-ahead nomination cut-off, including earlier nominations. [ENTSO-E Scheduled Commercial Exchanges](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583853635092-Scheduled-Commercial-Exchanges-12-1-F)
+
+The command caches eight directional XML responses under `data/raw/entsoe/swiss-dayahead/`, grouped by replay window. It maps hourly and half-hourly quantities to the quarter-hours within their published periods and keeps missing data blank. It compares Swiss net exports and recalculates the Swiss shortfall with the replay's demand and supply assumptions. Complete comparisons require both directions at all four borders. The reports record the source hashes and use the `entsoe_dayahead_` prefix.
+
+The live API connection failed from this workspace. The import and comparison have been verified with synthetic directional schedules. The effect on the 35 historical residual shortfalls remains open pending official day-ahead responses.
 
 ## Reproduce the audit
 
@@ -98,3 +104,11 @@ python -m euroenergy swiss-balance-audit --swissgrid-xlsx data/raw/swissgrid/Ene
 ```
 
 The command writes `swissgrid_balance_audit.json` with the source checksums and statistics, and `swissgrid_balance_comparison.csv` with the interval-level inputs and residuals.
+
+On a connection that can reach the ENTSO-E API, set `ENTSOE_API_KEY` in the environment and run the day-ahead audit.
+
+```bash
+python -m euroenergy swiss-dayahead-audit
+```
+
+Add `--offline` to use only cached official responses. Use `--replay-dir` when the recovery replay is stored elsewhere.
