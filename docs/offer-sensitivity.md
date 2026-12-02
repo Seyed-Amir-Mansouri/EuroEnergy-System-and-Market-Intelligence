@@ -36,6 +36,8 @@ An earlier check on 20–22 March used capacity information from 16–19 March. 
 
 The reference remains the default. The results justify testing published installed capacity, outage information, and border capacities before changing the dispatchable assumptions. OMIE's historical supply and demand curves give a way to test actual low-priced bid volumes in Iberia. [ENTSO-E installed capacity](https://transparencyplatform.zendesk.com/hc/en-us/articles/16648300912916-Installed-Generation-Capacity-Aggregated-14-1-A) · [OMIE day-ahead curves](https://www.omie.es/en/file-access-list?realdir=curva_pbc_uof)
 
+The [scarcity audit](scarcity-audit.md) traces the reference spikes to fixed net exports and a stale Swiss nuclear capacity limit.
+
 ## Reproduce the benchmark week
 
 Use the [historical archive](replay.md), then run the following in PowerShell. Use `--start 2026-03-20T00:00Z --end 2026-03-23T00:00Z` and a different output directory to rerun an earlier structural case. The scorecard command requires enough data for both persistence benchmarks.

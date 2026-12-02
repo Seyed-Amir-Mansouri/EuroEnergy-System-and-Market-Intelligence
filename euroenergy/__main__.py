@@ -6,6 +6,7 @@ import json
 from euroenergy.example import example
 from euroenergy.history import OFFER_CASES
 from euroenergy.replay import run_replay
+from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scorecard import run_scorecard
 from euroenergy.sources import acquire
 
@@ -21,8 +22,9 @@ def main():
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
+    scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
     commands.add_parser("example", help="Run the illustrative offline case")
-    for command in (download, replay, scorecard):
+    for command in (download, replay, scorecard, scarcity):
         command.add_argument("--data", default="data", help="Local data directory")
         command.add_argument("--source-start", default=SOURCE_START)
         command.add_argument("--source-end", default=SOURCE_END)
@@ -33,6 +35,8 @@ def main():
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
     replay.add_argument("--output", help="Results directory. A non-reference offer case requires an explicit path.")
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
+    scarcity.add_argument("--replay-dir", default="outputs/europe-march-2026")
+    scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
     args = parser.parse_args()
     if args.command == "example":
         print(json.dumps(example(), indent=2))
@@ -51,8 +55,11 @@ def main():
             args.start, args.end, args.grid_interval, offer_case=args.offer_case,
         )
         print(json.dumps(summary, indent=2))
-    else:
+    elif args.command == "scorecard":
         print(json.dumps(run_scorecard(args.data, args.replay_dir, args.source_start, args.source_end), indent=2))
+    else:
+        summary = run_scarcity_audit(args.data, args.replay_dir, args.source_start, args.source_end, args.areas)
+        print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
