@@ -1,11 +1,12 @@
 import json
 
+import numpy as np
 import pandas as pd
 import pytest
 
 from euroenergy.grid import Grid
 from euroenergy.grid_scope_audit import compare_swiss_grid_scopes
-from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid, _scale_ac_ratings
+from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid, _scale_ac_ratings, _solve_chunk
 
 
 def test_regional_cut_reweights_detached_bus_without_losing_scheduled_trade():
@@ -48,6 +49,23 @@ def test_ac_rating_sensitivity_preserves_reactances_and_controllable_limits():
     assert adjusted.branches.rating_mw.tolist() == pytest.approx([110, 220, 300, 400])
     pd.testing.assert_series_equal(adjusted.branches.susceptance_mw, branches.susceptance_mw)
     assert grid.branches.rating_mw.tolist() == [100, 200, 300, 400]
+
+
+def test_unserved_load_export_distinguishes_thermal_limit_shortfall():
+    buses = pd.DataFrame({"area": ["CH", "AT", "DE-LU", "FR", "IT"]}, index=["ch", "at", "de", "fr", "it"])
+    branches = pd.DataFrame({
+        "bus0": "ch", "bus1": ["at", "de", "fr", "it"],
+        "rating_mw": [100, 100, 20, 100], "kind": "lines", "susceptance_mw": 1000,
+    })
+    period = pd.Timestamp("2026-03-19T00:00Z")
+    generation = np.array([40, 0, 0, 0, 0])
+    load = np.array([0, 0, 0, 40, 0])
+    powers = [(generation - load, np.zeros(5), generation, load)]
+
+    intervals, _, unserved = _solve_chunk(Grid(buses, branches, {}), [period], powers)
+
+    assert intervals[0]["regional_unserved_mw"] == pytest.approx(20)
+    assert unserved == [(period, "fr", "FR", 40, 0, 0, 20, 0)]
 
 
 def test_scope_comparison_uses_common_diagnostic_mask_and_separates_net_flow_error(tmp_path):

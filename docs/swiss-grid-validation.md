@@ -19,6 +19,7 @@ The hourly study averages the four quarter-hour market inputs **before** the phy
 | --- | --- |
 | `nodal_intervals.csv` | Overloads, redispatch, balance residuals, and diagnostic flags per modeled period |
 | `nodal_border_comparison.csv` | Market schedule, published commercial schedule, observed physical exchange and modeled physical exchange before and after redispatch |
+| `nodal_unserved_load.csv` | Bus-level shortfall in periods where either physical solve sheds load, with scheduled demand, scheduled generation, upward headroom and the shortfall under relaxed AC limits |
 | `nodal_scorecard.json` | Coverage, input provenance, mean absolute error and bias, and model metrics for the dates of published redispatch events |
 
 The scorecard reports all matched periods and the subset without market fallbacks, modelled load shedding, or artificial balancing inside the region. Reconciliation with the commercial schedules checks an input that was fixed at Swiss borders. For physical flows, the commercial schedule is a benchmark against the independently metered exchange.
@@ -168,3 +169,18 @@ All values are mean absolute errors against metered flows. Guidance lowered pool
 | Maximum nodal balance residual (MW) | 0.0000078 | 0.0000065 |
 
 The guided case used 3.364 GWh more redispatch across Europe and respected the 5% hourly allowance within solver tolerance. Modeled unserved load describes the replay under its input and operating assumptions. The comparison uses Swissgrid's observations of border flows and does not include operator records of redispatch volumes or service interruptions.
+
+## Trace the modeled unserved load
+
+Reproduce the standard 19-22 March run to export `nodal_unserved_load.csv`. Compare `unserved_mw` with `ac_limits_relaxed_unserved_mw` at the interval and bus levels. The relaxed solve keeps the network connections, DC link and converter limits, and the same available generation as standard redispatch. It lifts the AC line and transformer power limits. The CSV keeps hourly or quarter-hourly power in MW. Multiply by interval duration to report MWh.
+
+To cross-check the physical solve, group buses by AC connectivity using lines and transformers. For each AC component, sum the ratings of the controllable branches with exactly one endpoint inside it. This gives an upper bound on imports into the component. Sum the market-derived nodal demand and available generation over the same buses, including any fixed net injections. Any positive gap between net demand and available generation plus maximum imports is a lower bound on modeled unserved load.
+
+In the 96-hour replay, only the Ireland and Northern Ireland AC component had a positive gap. Its 62 buses connect to the rest of the model through two 500 MW converter limits. The component balance reproduced the full shortfall to within `1e-7 MW` in every hour. The ten affected hours totaled 248.9 MWh and peaked at 47.8 MW.
+
+| Physical solve | Modeled unserved load (MWh) | Hours with shortfall |
+| --- | ---: | ---: |
+| Standard AC limits | 248.9 | 10 |
+| Relaxed AC limits | 248.9 | 10 |
+
+The constrained solve assigned the shortfall to three buses in the Irish market area. Relaxing the AC limits changed which buses the solver selected within the component. The component total is the relevant quantity for this diagnosis. The snapshot models 1,000 MW of import capacity and omits the separate 500 MW Greenlink interconnector that entered commercial operation in 2025. The comparison diagnoses the modeled shortfall and uses no observations of outages or service interruptions. [Irish government announcement](https://www.gov.ie/en/department-of-climate-energy-and-the-environment/press-releases/minister-obrien-welcomes-new-electricity-interconnector-as-it-begins-powering-irelands-and-the-uks-energy-grids/)
