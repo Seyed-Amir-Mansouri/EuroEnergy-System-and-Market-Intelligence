@@ -3,6 +3,7 @@ import pytest
 
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedConstraints, FlowBasedDomain
+from euroenergy.flow_based_audit import run_flow_based_audit
 
 
 def test_flow_based_domain_limits_simultaneous_exports(tmp_path):
@@ -46,3 +47,38 @@ def test_flow_based_constraint_remains_active_during_diagnostic_clearing():
     prohibited = FlowBasedConstraints(coefficients, pd.Series([79.0], index=coefficients.index))
     with pytest.raises(ValueError, match="Market clearing failed"):
         market.clear([10, 100], [50, 100], [80], [80], flow_based=prohibited)
+
+
+def test_flow_based_audit_checks_signed_positions_and_requires_virtual_hubs(tmp_path):
+    domain = tmp_path / "domain.csv"
+    positions = tmp_path / "positions.csv"
+    output = tmp_path / "audit"
+    start, end = "2026-03-23T12:00Z", "2026-03-23T12:30Z"
+    domain.write_text(
+        "utc_start,constraint,area,ptdf,ram_mw\n"
+        "2026-03-23T12:00Z,line,A,0.5,80\n"
+        "2026-03-23T12:00Z,line,VIRTUAL,-0.5,80\n"
+        "2026-03-23T12:15Z,line,A,0.5,80\n"
+        "2026-03-23T12:15Z,line,VIRTUAL,-0.5,80\n",
+        encoding="utf-8",
+    )
+    observations = (
+        "utc_start,area,net_position_mw\n"
+        "2026-03-23T12:00Z,A,81\n"
+        "2026-03-23T12:00Z,VIRTUAL,-80\n"
+        "2026-03-23T12:15Z,A,84\n"
+    )
+    positions.write_text(observations + "2026-03-23T12:15Z,VIRTUAL,-84\n", encoding="utf-8")
+
+    report = run_flow_based_audit(domain, positions, output, start, end)
+
+    assert report["audit_periods"] == report["constraint_periods"] == 2
+    assert report["constraints_over_tolerance"] == report["periods_over_tolerance"] == 1
+    assert report["max_excess_mw"] == pytest.approx(4.0)
+    rows = pd.read_csv(output / "flow_based_position_audit.csv")
+    assert rows.ptdf_weighted_net_export_mw.tolist() == pytest.approx([80.5, 84.0])
+    assert rows.exceeds_tolerance.tolist() == [False, True]
+
+    positions.write_text(observations, encoding="utf-8")
+    with pytest.raises(ValueError, match="missing net positions for VIRTUAL"):
+        run_flow_based_audit(domain, positions, tmp_path / "incomplete", start, end)

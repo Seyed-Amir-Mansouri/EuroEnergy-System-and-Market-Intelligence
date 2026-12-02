@@ -5,6 +5,7 @@ import json
 
 from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
 from euroenergy.example import example
+from euroenergy.flow_based_audit import run_flow_based_audit
 from euroenergy.history import OFFER_CASES, TRANSFER_CASES
 from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
@@ -28,6 +29,7 @@ def main():
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
     transfer_audit = commands.add_parser("transfer-audit", help="Compare border outcomes from two replay transfer cases")
+    flow_audit = commands.add_parser("flow-based-audit", help="Check net positions against normalized PTDF and margin inputs")
     scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
     swiss = commands.add_parser("swiss-schedule-audit", help="Compare fixed Swiss schedules with the Swissgrid CSV")
     balance = commands.add_parser("swiss-balance-audit", help="Compare Swiss demand and generation with metered energy")
@@ -53,6 +55,12 @@ def main():
     transfer_audit.add_argument("--reference", required=True, help="Reference replay directory")
     transfer_audit.add_argument("--experiment", required=True, help="Experiment replay directory")
     transfer_audit.add_argument("--output", required=True, help="Comparison output directory")
+    flow_audit.add_argument("--domain", required=True, help="Normalized flow-based domain CSV")
+    flow_audit.add_argument("--positions", required=True, help="CSV with utc_start, area and net_position_mw columns")
+    flow_audit.add_argument("--start", required=True)
+    flow_audit.add_argument("--end", required=True, help="Exclusive audit end in UTC")
+    flow_audit.add_argument("--output", required=True)
+    flow_audit.add_argument("--tolerance-mw", type=float, default=1.0)
     scarcity.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
     swiss.add_argument("--swissgrid-csv", required=True, help="Swissgrid annual cross-border commercial schedule CSV")
@@ -101,6 +109,14 @@ def main():
             summary = run_transfer_audit(args.reference, args.experiment, args.output)
         except ValueError as error:
             transfer_audit.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "flow-based-audit":
+        try:
+            summary = run_flow_based_audit(
+                args.domain, args.positions, args.output, args.start, args.end, tolerance_mw=args.tolerance_mw,
+            )
+        except (OSError, ValueError) as error:
+            flow_audit.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scarcity-audit":
         summary = run_scarcity_audit(args.data, args.replay_dir, args.source_start, args.source_end, args.areas)

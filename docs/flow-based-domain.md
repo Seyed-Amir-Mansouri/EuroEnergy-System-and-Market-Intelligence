@@ -33,4 +33,25 @@ The replay writes weighted net export, margin, slack and marginal value per cons
 
 ## Published Core data
 
-For a historical Core validation, obtain the final day-ahead capacity calculation data from the Core Publication Tool. The publication handbook describes CSV and XML exports. The Core methodology defines the PTDFs and remaining margins and treats long-term nominations explicitly. Normalization must match the publication's direction, market time unit, net-position definition, hubs and treatment of long-term nominations to the replay. The current replay applies its bilateral proxy limits alongside the supplied constraints. Historical validation with a published domain is pending. [JAO Core publication handbook](https://www.jao.eu/sites/default/files/2022-06/CORE%20-%20Publication%20Tool%20for%20DA%20CCM%20Publication%20Handbook%201.7_0.pdf) · [ENTSO-E Core day-ahead capacity methodology](https://eepublicdownloads.entsoe.eu/clean-documents/nc-tasks/Core%20DA%20CCM%203rd%20RfA%20-%20Clean%20version.pdf)
+The March study window is `[2026-03-23T00:00Z, 2026-03-30T00:00Z)`. Save the original exports and check UTC timestamps for all 672 replay periods. Local delivery days 23–30 March cover that UTC window. The spring clock change occurs within the window, so use the timestamps in the exports when matching records. The Core Publication Tool offers CSV and XML exports. [JAO Core publication handbook](https://publicationtool.jao.eu/PublicationHandbook/Core_PublicationTool_Handbook_v2.2.pdf)
+
+| Core publication | Use |
+| --- | --- |
+| Final Computation | Retrieve the final PTDFs and RAM after long-term nominations. Identify which constraints enter the coupling domain. Preserve each direction and distinct remedial-action row. |
+| Net Position | Retrieve the post-coupling Core positions, in MW. Preserve the hub coordinates, including the ALEGrO virtual hubs. |
+| Final Bilateral Exchange Restrictions, LTA, LTN and Allocation Constraints | Identify the other capacity inputs and their long-term nomination conventions. |
+| Alpha Factor from MCP and Spanning/DFP | Identify periods that draw capacity from the LTA domain or use fallback parameters. |
+
+Use the **Final Computation** domain and observed positions in the same hub and nomination convention. Start with periods where published alpha equals one and the publication indicates normal calculation. A point above a standalone flow-based margin can still be admissible in periods where the auction combines the flow-based and long-term allocation (LTA) domains. Examine those periods separately. MaxBex values are single-exchange limits with other positions held at zero. The full set of limits is a joint feasibility problem. [JAO Core publication handbook](https://publicationtool.jao.eu/PublicationHandbook/Core_PublicationTool_Handbook_v2.2.pdf) · [ENTSO-E Core day-ahead capacity methodology](https://eepublicdownloads.entsoe.eu/clean-documents/nc-tasks/Core%20DA%20CCM%203rd%20RfA%20-%20Clean%20version.pdf)
+
+## Check net positions before replay
+
+The audit accepts the normalized domain format above and a separate CSV with `utc_start,area,net_position_mw`. Use the same zone or hub labels in both files and positive MW for net export. Supply one observed position per period for every hub named by that period's domain. The audit can use the original hub labels before their representation in the market replay is decided.
+
+```bash
+python -m euroenergy flow-based-audit --domain data/raw/jao/march-domain.csv --positions data/raw/jao/march-positions.csv --start 2026-03-23T00:00Z --end 2026-03-30T00:00Z --output outputs/core-march-position-audit
+```
+
+The audit writes each weighted net position, margin and amount above the margin to `flow_based_position_audit.csv`. The JSON summarizes coverage, exceedances above the tolerance and both input checksums. The default comparison tolerance is 1 MW. Missing periods and named hub positions stop the audit. Review elevated excesses against the source's sign, nomination, hub and allocation conventions before comparing price accuracy.
+
+The current replay combines supplied constraints with its bilateral proxy limits. Its `BE--DE-LU` commercial corridor aggregates cross-border capacity. A Core replay needs a separate representation of the ALEGrO transfer and its equal-and-opposite `ALBE` and `ALDE` positions, plus a matched definition of the physical bidding-zone positions. Historical validation is pending access to the March exports. [JAO Core publication handbook](https://publicationtool.jao.eu/PublicationHandbook/Core_PublicationTool_Handbook_v2.2.pdf)
