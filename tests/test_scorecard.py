@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from euroenergy.scorecard import OBSERVED, PREDICTIONS, RECONSTRUCTION, _lagged_prices, run_scorecard
+from euroenergy.scorecard import OBSERVED, PREDICTIONS, RECONSTRUCTION, _lagged_prices, _metrics, run_scorecard
 from euroenergy.sources import market_folder
 
 
@@ -20,6 +20,21 @@ def test_persistence_excludes_an_ambiguous_reference_slot():
     utc = pd.date_range("2026-10-25T00:00Z", periods=12, freq="15min")
     result = _lagged_prices(pd.Series(1, index=utc), pd.DatetimeIndex(["2026-10-26T01:00Z"]), "Europe/Amsterdam")
     assert pd.isna(result[PREDICTIONS["previous_day"]][0])
+
+
+def test_native_hourly_price_error_averages_complete_quarter_hour_groups():
+    utc = pd.date_range("2026-03-23T00:00Z", periods=7, freq="15min")
+    prices = pd.DataFrame({
+        OBSERVED: 40,
+        RECONSTRUCTION: [20, 40, 60, 40, 100, 100, 100],
+        PREDICTIONS["previous_day"]: 50,
+        PREDICTIONS["previous_week"]: 45,
+    }, index=utc)
+
+    result = _metrics(prices, {"native_minutes": 60})
+
+    assert [row["complete_native_periods"] for row in result] == [1, 1, 1]
+    assert [row["native_mae_eur_per_mwh"] for row in result] == pytest.approx([0, 10, 5])
 
 
 def test_scorecard_compares_all_methods_on_the_same_intervals(tmp_path):

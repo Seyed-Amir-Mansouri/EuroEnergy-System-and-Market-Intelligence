@@ -24,6 +24,8 @@ VARIABLE_RENEWABLES = {"Wind offshore", "Wind onshore", "Solar"}
 INFLEXIBLE_FUELS = {"Nuclear", "Waste", "Geothermal"}
 GOSGEN_FIRST_FULL_OUTAGE_DAY = pd.Timestamp("2025-05-25T00:00+02:00").tz_convert("UTC")
 GOSGEN_RESTART = pd.Timestamp("2026-03-23T12:00Z")
+GOSGEN_NOTICE = pd.Timestamp("2026-03-23T16:10+01:00").tz_convert("UTC")
+GOSGEN_ASSUMED_RAMP_HOURS = 72.0
 SWISS_MARCH_END = pd.Timestamp("2026-03-31T22:00Z")
 GOSGEN_NET_MW = 1_010.0
 GOSGEN_MARCH_NET_MWH = 173_520.0
@@ -77,6 +79,8 @@ class OfferAssumptions:
     renewable_headroom: float = 0.0
     dispatchable_headroom: float = 0.10
     swiss_nuclear_restart: bool = False
+    swiss_lagged_inputs: bool = False
+    swiss_restart_notice: bool = False
 
 
 OFFER_CASES = {
@@ -86,6 +90,8 @@ OFFER_CASES = {
     "inflexible_renewable_headroom": OfferAssumptions(inflexible_price_eur_per_mwh=-5, renewable_headroom=0.15),
     "dispatchable_headroom": OfferAssumptions(dispatchable_headroom=0.25),
     "swiss_nuclear_restart": OfferAssumptions(swiss_nuclear_restart=True),
+    "swiss_lagged_inputs": OfferAssumptions(swiss_lagged_inputs=True),
+    "swiss_lagged_inputs_restart_notice": OfferAssumptions(swiss_lagged_inputs=True, swiss_restart_notice=True),
 }
 
 
@@ -118,6 +124,11 @@ def _gosgen_recovery_mw(study):
     hours = pd.Timedelta(hours=1)
     available_hours = (SWISS_MARCH_END - GOSGEN_RESTART) / hours
     ramp_hours = 2 * (available_hours - GOSGEN_MARCH_NET_MWH / GOSGEN_NET_MW)
+    return _linear_gosgen_recovery_mw(study, ramp_hours)
+
+
+def _linear_gosgen_recovery_mw(study, ramp_hours):
+    hours = pd.Timedelta(hours=1)
 
     def cumulative_mwh(elapsed):
         ramped = np.clip(elapsed, 0, ramp_hours)
@@ -128,6 +139,22 @@ def _gosgen_recovery_mw(study):
     step_hours = QUARTER_HOUR / hours
     recovery = (cumulative_mwh(elapsed + step_hours) - cumulative_mwh(elapsed)) / step_hours
     return pd.Series(np.clip(recovery, 0, GOSGEN_NET_MW), index=study)
+
+
+def _swiss_auction_cutoffs(study):
+    timezone = "Europe/Zurich"
+    delivery = study.tz_convert(timezone).tz_localize(None).normalize()
+    cutoff = delivery - pd.Timedelta(days=1) + pd.Timedelta(hours=11)
+    return cutoff.tz_localize(timezone).tz_convert("UTC")
+
+
+def _swiss_previous_week_profile(frame, study):
+    timezone = "Europe/Zurich"
+    source = frame.index.tz_convert(timezone).tz_localize(None)
+    unique = ~source.duplicated(keep=False)
+    local_study = study.tz_convert(timezone).tz_localize(None)
+    profile = frame.loc[unique].set_axis(source[unique]).reindex(local_study - pd.Timedelta(days=7))
+    return profile.set_axis(study)
 
 
 def _read(path):
@@ -227,6 +254,17 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
         if not study[0] <= GOSGEN_RESTART <= study[-1] < SWISS_MARCH_END:
             raise ValueError("The Swiss nuclear restart case must include 23 March 12:00 UTC and end within March 2026")
         recovery = _gosgen_recovery_mw(study)
+    if offer_assumptions.swiss_lagged_inputs:
+        swiss_cutoffs = _swiss_auction_cutoffs(study)
+        swiss_calibration = calibration[calibration < swiss_cutoffs.min() - pd.Timedelta(hours=1)]
+        if not len(swiss_calibration):
+            raise ValueError("The Swiss chronological case needs archived generation before the first auction")
+        if offer_assumptions.swiss_restart_notice:
+            if not GOSGEN_FIRST_FULL_OUTAGE_DAY <= swiss_calibration[0] < swiss_cutoffs.min() < GOSGEN_RESTART:
+                raise ValueError("The Swiss restart notice case needs calibration during the Gösgen outage")
+            if not study[0] <= GOSGEN_RESTART <= study[-1] < SWISS_MARCH_END:
+                raise ValueError("The Swiss restart notice case must cover the March 2026 restart")
+            recovery = _linear_gosgen_recovery_mw(study, GOSGEN_ASSUMED_RAMP_HOURS).where(swiss_cutoffs >= GOSGEN_NOTICE, 0)
 
     demand = {}
     demand_imputed = {}
@@ -251,6 +289,17 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
         observed_load = load.reindex(study)
         replay_load = _interpolate_load(load).reindex(study)
         imputed_load = observed_load.isna() & replay_load.notna()
+        lagged = country == "CH" and offer_assumptions.swiss_lagged_inputs
+        offer_calibration = swiss_calibration if lagged else calibration
+        if lagged:
+            lagged_fuels = sorted(AS_OBSERVED & set(frame.columns))
+            if "Load" not in frame:
+                raise ValueError("The Swiss chronological case needs archived Swiss load")
+            profiles = _swiss_previous_week_profile(frame[["Load", *lagged_fuels]], study)
+            if profiles.isna().any().any():
+                raise ValueError("The Swiss chronological case needs complete prior-week load and generation profiles")
+            replay_load = profiles.Load
+            imputed_load = pd.Series(False, index=study)
         complete_load = replay_load.notna().all() and replay_load.ge(0).all()
         active = complete_load and grid_counts.get(country, 0) > 0
         actual_zones = ("DE-LU",) if country == "LU" else PRICE_ZONES.get(country, (country,))
@@ -260,6 +309,7 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
             "delivery_timezone": f"Europe/{TIME_ZONES[country]}",
             "native_load_minutes": native,
             "demand_and_generation_source": input_source if native else "",
+            **({"load_basis": "same_local_slot_previous_week"} if lagged else {}),
             "load_observed_intervals": int(observed_load.count()),
             "load_interpolated_intervals": int(imputed_load.sum()),
             "load_total_intervals": len(study),
@@ -276,10 +326,14 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
             if fuel not in frame:
                 continue
             values = frame[fuel].clip(lower=0)
-            for suffix, bid, capacity, basis in _offer_segments(values, calibration, study, fuel, price, offer_assumptions):
+            if lagged and fuel in AS_OBSERVED:
+                values = profiles[fuel].clip(lower=0)
+            for suffix, bid, capacity, basis in _offer_segments(values, offer_calibration, study, fuel, price, offer_assumptions):
+                if lagged:
+                    basis = "previous_week_production_profile" if fuel in AS_OBSERVED else "pre_first_auction_peak_plus_10_percent"
                 if recovery is not None and country == "CH" and fuel == "Nuclear" and not suffix:
                     capacity = capacity + recovery
-                    basis = "pre_replay_peak_plus_gosgen_recovery"
+                    basis = "pre_auction_peak_plus_gosgen_notice_recovery" if lagged else "pre_replay_peak_plus_gosgen_recovery"
                 identifier = f"{country}/{fuel}{suffix}"
                 offers.append({"offer": identifier, "area": area, "fuel": fuel,
                                "country": country, "price": bid, "capacity_basis": basis})
@@ -287,6 +341,8 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
 
     if not demand or not offers:
         raise ValueError("Historical inputs contain no complete market area with supply observations")
+    if offer_assumptions.swiss_lagged_inputs and "CH" not in demand:
+        raise ValueError("The Swiss chronological case needs Swiss market coverage")
     if recovery is not None and "CH/Nuclear" not in available:
         raise ValueError("The Swiss nuclear restart case needs archived Swiss nuclear production before the restart")
     observed_trade = _load_exchanges(folder, timeline, included)

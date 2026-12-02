@@ -37,6 +37,12 @@ def _metrics(comparable, coverage):
     rows = []
     actual = comparable[OBSERVED]
     actual_negative = actual.lt(0)
+    native = None
+    minutes = coverage["native_minutes"]
+    if minutes in (15, 30, 60):
+        blocks = comparable.resample(f"{minutes}min")
+        complete = blocks.size().eq(minutes // 15)
+        native = blocks.mean().loc[complete]
     for model, column in PREDICTIONS.items():
         estimate = comparable[column]
         error = estimate - actual
@@ -46,6 +52,10 @@ def _metrics(comparable, coverage):
             **coverage,
             "model": model,
             "mae_eur_per_mwh": float(error.abs().mean()) if len(error) else None,
+            "complete_native_periods": len(native) if native is not None else None,
+            "native_mae_eur_per_mwh": (
+                float((native[column] - native[OBSERVED]).abs().mean()) if native is not None and len(native) else None
+            ),
             "rmse_eur_per_mwh": float(np.sqrt(error.pow(2).mean())) if len(error) else None,
             "bias_eur_per_mwh": float(error.mean()) if len(error) else None,
             "observed_negative_intervals": int(actual_negative.sum()),

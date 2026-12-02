@@ -83,6 +83,27 @@ The command caches eight directional XML responses under `data/raw/entsoe/swiss-
 
 The live API connection failed from this workspace. The import and comparison have been verified with synthetic directional schedules. The effect on the 35 historical residual shortfalls remains open pending official day-ahead responses.
 
+## Short-term goal — chronological Swiss input benchmark
+
+The goal is to compare two Swiss domestic input cases on the same March replay, verify that they exclude delivery-day measurements, and check whether either case beats price persistence. This is a Swiss input experiment with archived trade schedules and other market areas held fixed.
+
+`swiss_lagged_inputs` uses the same local quarter-hour from the previous week for Swiss load and for generation technologies previously driven by realized output. Dispatchable capacity remains a peak-plus-10% proxy. The Swiss peak uses archive intervals that ended at least one hour before the first Swiss auction cutoff. The test uses an 11:00 Swiss local cutoff on the day before delivery. [EPEX SPOT trading brochure](https://www.epexspot.com/sites/default/files/2024-02/Trading%20brochure%202024.pdf)
+
+`swiss_lagged_inputs_restart_notice` uses the same inputs and applies the published Gösgen restart notice only after it would have been visible at the auction cutoff. The notice appeared at 16:10 Swiss time on 23 March, so the first eligible delivery day is 25 March. The ramp is a fixed 72-hour assumption based on the announcement's broad timing. It uses no realized monthly generation. [Gösgen operator notice](https://www.kkg.ch/de/uns/medienmitteilungen/kkg-stromproduktion-aufgenommen-755.html)
+
+Swiss prices in March were hourly. The scorecard now reports native-period MAE by zone as well as quarter-hour MAE. Native scores average the simulated quarter-hour prices within each complete observation period, then compute the error. This gives 164 common Swiss hours. Shortfalls use the 662 matched quarter-hours. [EPEX SPOT Swiss auction product change](https://www.epexspot.com/sites/default/files/download_center_files/2026-11-05_EPEXSPOT_Press%20Release_Swiss%2015MTU_final_1.pdf)
+
+| Swiss case | Shortfall intervals | Modelled unmet demand (MWh) | Hourly price MAE (EUR/MWh) |
+| --- | ---: | ---: | ---: |
+| Original replay | 59 | 8,766 | 384.86 |
+| Gösgen recovery fitted to reported monthly output | 35 | 4,764 | 249.99 |
+| Previous-week Swiss inputs and pre-auction capacity | 39 | 8,046 | 275.63 |
+| Previous-week inputs plus published restart notice | 35 | 6,265 | 256.92 |
+| Previous-day price persistence | — | — | 22.86 |
+| Previous-week price persistence | — | — | 15.72 |
+
+The notice reduced unmet energy by about 22% within the chronological pair. Previous-week price persistence still led. The Swiss load proxy had a 595 MW mean absolute error against the archived Swiss load. All 17,472 replay rows with a fixed trade schedule were identical across the four structural cases. Archive revision timestamps are unavailable, so the test verifies the ordering of delivery times and the restart publication time. It does not reconstruct the full set of information available before each auction. Keep the two cases as experiments and use the persistence results as the benchmark for the next forecasting goal.
+
 ## Reproduce the audit
 
 Generate the [reference replay](replay.md), then run the audit against its default output directory.
@@ -133,3 +154,12 @@ python -m euroenergy swiss-dayahead-audit
 ```
 
 Add `--offline` to use only cached official responses. Use `--replay-dir` when the recovery replay is stored elsewhere.
+
+Reproduce the two chronological Swiss input cases and read the Swiss row with `model=reconstruction` in each `price_scorecard.csv`.
+
+```bash
+python -m euroenergy replay --offer-case swiss_lagged_inputs --output outputs/swiss_lagged_inputs
+python -m euroenergy scorecard --replay-dir outputs/swiss_lagged_inputs
+python -m euroenergy replay --offer-case swiss_lagged_inputs_restart_notice --output outputs/swiss_lagged_inputs_restart_notice
+python -m euroenergy scorecard --replay-dir outputs/swiss_lagged_inputs_restart_notice
+```
