@@ -57,3 +57,28 @@ The full network solved all 168 hours with 6,737 buses and 9,974 branches. The 1
 | Switzerland–France, 168 hours | 906.6 | 1,369.2 | 1,260.7 |
 
 Across the full week, total Swiss net exchange had a 129 MW mean absolute error after European redispatch. Differences in that total account for 0.47% of the squared border errors. The model still differs substantially from the observed distribution of flow among the four borders. The commercial schedule retained the lowest error on each border.
+
+## Test where Swiss generation and demand enter the grid
+
+The canton experiment uses the Swissgrid workbook's metered production and consumption shares at each quarter-hour. The replay applies these shares to its existing total Swiss generation and served demand before averaging the resulting injections to hourly power. It divides each group's share among mapped substations in that group. Cross-canton quantities, foreign territory quantities and groups without eligible substations use the uniform allocation. The grid topology and redispatch headroom assumptions are common to all runs. The measured physical crossings are used for scoring. This is a historical reconstruction with metered spatial inputs. [Swissgrid energy statistics](https://www.swissgrid.ch/en/home/customers/topics/energy-data-ch.html)
+
+Save the boundary file as `data/raw/swissgrid/cantons-2025.geojson`. Its Git blob hash is `1f70217ab96030e2e8e3be2f7f3b2b24c8a00741`. It uses longitude and latitude and the `canton` property contains the two-letter abbreviation. Each substation needs exactly one matching polygon to receive a canton assignment. [Canton boundary file derived from the federal statistical office's 2025 boundaries](https://github.com/samkhavandi/Swiss_Geography_Look_Ups/blob/13003f4d6a15079092cf9ba60d50a756f0031d3c/geometries/canton.geojson)
+
+```powershell
+python -m euroenergy swiss-grid-replay --schedules data/raw/swissgrid/Grenzfluesse-2026.csv --metered data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx --resolution 60 --network-scope europe --swiss-cantons data/raw/swissgrid/cantons-2025.geojson --workers 8 --output outputs/swiss-grid-canton-week
+python -m euroenergy swiss-grid-compare --uniform-europe outputs/swiss-grid-europe-week --europe outputs/swiss-grid-canton-week --output outputs/swiss-grid-canton-comparison
+```
+
+For the individual placement tests add `--canton-component generation` or `--canton-component demand` and use separate output directories for each case. The audit writes `grid_allocation_comparison.csv` and `grid_allocation_comparison.json`. These use the same physical observations, schedule benchmark and diagnostic intersection as the network-scope test.
+
+The March study matched 185 of 193 allocation substations to cantons. The mean fallback shares were 5.94% for production and 6.82% for consumption. Each case solved 168 hours with zero grid diagnostic hours. Four market diagnostic hours were common to all cases.
+
+| Estimate | All four borders MAE (MW) | All four borders, 164 hours free of diagnostics (MW) | Switzerland–France MAE (MW) |
+| --- | ---: | ---: | ---: |
+| Commercial schedule | 633.8 | 636.0 | 906.6 |
+| Uniform nodal allocation, after redispatch | 851.8 | 857.1 | 1,260.7 |
+| Canton generation, after redispatch | 902.0 | 906.3 | 1,296.1 |
+| Canton demand, after redispatch | 857.8 | 862.7 | 1,337.9 |
+| Canton generation and demand, after redispatch | 902.1 | 906.3 | 1,378.4 |
+
+Canton demand lowered the Switzerland–Germany/Luxembourg MAE from 999.2 to 895.1 MW. Uniform allocation gave the lowest pooled and France-border error among the nodal cases in this week. Swiss spatial detail alone leaves a substantial gap to the commercial schedule benchmark.

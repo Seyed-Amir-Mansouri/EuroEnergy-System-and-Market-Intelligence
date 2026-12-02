@@ -6,7 +6,7 @@ import json
 from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
 from euroenergy.example import example
 from euroenergy.flow_based_audit import run_flow_based_audit
-from euroenergy.grid_scope_audit import compare_swiss_grid_scopes
+from euroenergy.grid_scope_audit import compare_swiss_grid_allocations, compare_swiss_grid_scopes
 from euroenergy.history import OFFER_CASES, TRANSFER_CASES
 from euroenergy.regional_grid import run_swiss_grid_replay
 from euroenergy.replay import run_replay
@@ -31,7 +31,7 @@ def main():
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     swiss_grid = commands.add_parser("swiss-grid-replay", help="Replay the Swiss region and score four observed borders")
-    grid_scopes = commands.add_parser("swiss-grid-compare", help="Compare regional and European Swiss border flow errors")
+    grid_scopes = commands.add_parser("swiss-grid-compare", help="Compare Swiss border flow errors across grid setups")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
     sites = commands.add_parser("site-comparison", help="Compare solar and solar-plus-battery dispatch at candidate sites")
     transfer_audit = commands.add_parser("transfer-audit", help="Compare border outcomes from two replay transfer cases")
@@ -64,12 +64,17 @@ def main():
     swiss_grid.add_argument("--resolution", type=int, choices=(15, 60), default=60, help="Physical replay minutes per period")
     swiss_grid.add_argument("--network-scope", choices=("regional", "europe"), default="regional",
                             help="Physical network footprint for the Swiss border comparison")
+    swiss_grid.add_argument("--swiss-cantons", help="Canton boundary GeoJSON for metered Swiss spatial allocation")
+    swiss_grid.add_argument("--canton-component", choices=("both", "generation", "demand"), default="both",
+                            help="Swiss market quantities to distribute using canton shares")
     swiss_grid.add_argument("--workers", type=int, default=1)
     swiss_grid.add_argument("--start", help="Optional aligned UTC study start")
     swiss_grid.add_argument("--end", help="Optional exclusive UTC study end")
     swiss_grid.add_argument("--redispatch-day", action="append", default=[], help="Published redispatch date in Swiss local time")
     swiss_grid.add_argument("--output", required=True)
-    grid_scopes.add_argument("--regional", required=True, help="Regional grid replay output directory")
+    grid_reference = grid_scopes.add_mutually_exclusive_group(required=True)
+    grid_reference.add_argument("--regional", help="Regional grid replay output directory")
+    grid_reference.add_argument("--uniform-europe", help="Full grid replay using uniform Swiss allocation")
     grid_scopes.add_argument("--europe", required=True, help="European grid replay output directory")
     grid_scopes.add_argument("--output", required=True)
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
@@ -141,14 +146,17 @@ def main():
             summary = run_swiss_grid_replay(
                 args.data, args.replay_dir, args.schedules, args.metered, args.output, resolution=args.resolution,
                 workers=args.workers, start=args.start, end=args.end, redispatch_days=args.redispatch_day,
-                network_scope=args.network_scope,
+                network_scope=args.network_scope, swiss_cantons=args.swiss_cantons, canton_component=args.canton_component,
             )
         except (OSError, ValueError) as error:
             swiss_grid.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "swiss-grid-compare":
         try:
-            summary = compare_swiss_grid_scopes(args.regional, args.europe, args.output)
+            if args.regional is not None:
+                summary = compare_swiss_grid_scopes(args.regional, args.europe, args.output)
+            else:
+                summary = compare_swiss_grid_allocations(args.uniform_europe, args.europe, args.output)
         except (OSError, ValueError) as error:
             grid_scopes.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

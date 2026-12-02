@@ -16,6 +16,7 @@ from euroenergy.grid import Grid, bus_weights, load_grid, physical_dispatch
 from euroenergy.replay import _quarter_hour
 from euroenergy.swiss_balance import _read_swissgrid_balance
 from euroenergy.swiss_schedule import _read_swissgrid_schedules
+from euroenergy.swiss_spatial import load_swiss_spatial_weights
 
 
 TIMESTAMP = "utc_start"
@@ -148,11 +149,14 @@ def _redispatch_day_check(status, days, resolution):
 
 
 def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output, *, resolution=60,
-                          workers=1, start=None, end=None, redispatch_days=(), network_scope="regional"):
+                          workers=1, start=None, end=None, redispatch_days=(), network_scope="regional",
+                          swiss_cantons=None, canton_component="both"):
     if resolution not in (15, 60) or workers < 1:
         raise ValueError("Use a 15- or 60-minute resolution and at least one worker")
     if network_scope not in ("regional", "europe"):
         raise ValueError("The grid scope must be regional or europe")
+    if canton_component not in ("both", "generation", "demand") or (swiss_cantons is None and canton_component != "both"):
+        raise ValueError("Choose both, generation or demand with a Swiss canton boundary file")
     replay_dir = Path(replay_dir)
     replay = json.loads((replay_dir / "summary.json").read_text(encoding="utf-8"))
     archived_first, archived_last = map(_quarter_hour, (replay["start"], replay["end_exclusive"]))
@@ -192,6 +196,17 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     node_weights = allocation.T.to_numpy()
     nodal_load = _mean_blocks(loads, resolution).to_numpy() @ node_weights
     nodal_generation = _mean_blocks(generation, resolution).to_numpy() @ node_weights
+    spatial_provenance = {}
+    if swiss_cantons is not None:
+        swiss_mask = allocation["CH"].gt(0)
+        prod_shape, demand_shape, spatial_provenance = load_swiss_spatial_weights(
+            swiss_cantons, metered_path, timeline, region.buses.loc[swiss_mask], allocation.loc[swiss_mask, "CH"],
+        )
+        if canton_component in ("both", "demand"):
+            nodal_load[:, swiss_mask.to_numpy()] = _mean_blocks(demand_shape.mul(loads["CH"], axis=0), resolution)
+        if canton_component in ("both", "generation"):
+            nodal_generation[:, swiss_mask.to_numpy()] = _mean_blocks(prod_shape.mul(generation["CH"], axis=0), resolution)
+        spatial_provenance["canton_component"] = canton_component
     injection = (
         nodal_generation - nodal_load + _mean_blocks(extra, resolution).to_numpy() @ node_weights
         + _mean_blocks(scheduled_cut, resolution).to_numpy() @ cut.T.to_numpy()
@@ -247,6 +262,8 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
         "start": first.isoformat(), "end_exclusive": last.isoformat(), "resolution_minutes": resolution,
         "market_manifest_sha256": replay.get("market_input_manifest_sha256"), "periods_solved": len(status),
         "network_scope": network_scope, "areas": areas, "buses": len(region.buses),
+        "swiss_allocation": "cantons" if swiss_cantons is not None else "uniform",
+        **spatial_provenance,
         "branches": len(region.branches), "detached_buses": detached,
         "outer_boundaries_with_market_schedules": len(cut.columns), "outer_boundaries": cut_borders,
         "max_scheduled_regional_imbalance_mw": mismatch, "scoreable_periods": int(eligible.sum()),
