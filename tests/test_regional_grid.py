@@ -5,7 +5,7 @@ import pytest
 
 from euroenergy.grid import Grid
 from euroenergy.grid_scope_audit import compare_swiss_grid_scopes
-from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid
+from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid, _scale_ac_ratings
 
 
 def test_regional_cut_reweights_detached_bus_without_losing_scheduled_trade():
@@ -33,6 +33,21 @@ def test_hourly_observation_requires_all_four_quarters():
     averaged = _mean_blocks(values, 60)
     assert averaged.flow.iloc[0] == 50
     assert pd.isna(averaged.flow.iloc[1])
+
+
+def test_ac_rating_sensitivity_preserves_reactances_and_controllable_limits():
+    branches = pd.DataFrame({
+        "kind": ["lines", "transformers", "links", "converters"],
+        "rating_mw": [100, 200, 300, 400],
+        "susceptance_mw": [50, 60, None, None],
+    })
+    grid = Grid(pd.DataFrame(), branches, {})
+
+    adjusted = _scale_ac_ratings(grid, 1.1)
+
+    assert adjusted.branches.rating_mw.tolist() == pytest.approx([110, 220, 300, 400])
+    pd.testing.assert_series_equal(adjusted.branches.susceptance_mw, branches.susceptance_mw)
+    assert grid.branches.rating_mw.tolist() == [100, 200, 300, 400]
 
 
 def test_scope_comparison_uses_common_diagnostic_mask_and_separates_net_flow_error(tmp_path):
