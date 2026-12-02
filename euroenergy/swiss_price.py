@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -9,6 +10,7 @@ import pandas as pd
 
 from euroenergy.history import AS_OBSERVED, OFFER_PRICES, _read, _series_frame, _swiss_lagged_profile
 from euroenergy.replay import _quarter_hour
+from euroenergy.sources import MARKET_URL, Download, download, market_folder
 
 
 TIMEZONE = "Europe/Zurich"
@@ -64,28 +66,70 @@ def _ridge_correction(train, test, features):
     return test.previous_week_eur_per_mwh + intercept + predict @ weights
 
 
-def run_swiss_price_forecast(archive, output, train_start, holdout_start, holdout_end):
-    first, split, end = map(_quarter_hour, (train_start, holdout_start, holdout_end))
-    if not first < split < end or any(stamp != stamp.floor("h") for stamp in (first, split, end)):
-        raise ValueError("Expected ordered UTC hour boundaries for training and holdout")
-    archive = Path(archive)
-    price_path, power_path = archive / "price" / "CH.json", archive / "public_power" / "CH.json"
+def _hourly_inputs(price_path, power_path, first, end):
     price_raw, power_raw = _read(price_path), _read(power_path)
     if not price_raw or not power_raw:
         raise ValueError("The archive needs Swiss price/CH.json and public_power/CH.json")
-    grid = pd.date_range(first - pd.Timedelta(days=8), end, freq="15min", inclusive="left")
-    prices, native = _series_frame(price_raw, {"price": price_raw["price"]}, grid)
-    raw_columns = {item["name"]: item["data"] for item in power_raw["production_types"]
+    grid = pd.date_range(first, end, freq="15min", inclusive="left")
+    prices, native = _series_frame(price_raw, {"price": price_raw.get("price", [])}, grid)
+    raw_columns = {item["name"]: item["data"] for item in power_raw.get("production_types", [])
                    if item["name"] == "Load" or item["name"] in OFFER_PRICES}
     power, _ = _series_frame(power_raw, raw_columns, grid)
     if "price" not in prices or "Load" not in power:
         raise ValueError("The Swiss archive contains no usable price or load series")
     generation = power.columns.difference(["Load"])
     power[generation] = power[generation].clip(lower=0)
-    prices = _complete_hourly(prices).price
+    return _complete_hourly(prices).price, _complete_hourly(power), native
+
+
+def acquire_swiss_price_data(data, start, end):
+    first, stop = map(_quarter_hour, (start, end))
+    if first >= stop or any(stamp != stamp.floor("h") for stamp in (first, stop)):
+        raise ValueError("Expected ordered UTC hour boundaries for the Swiss archive")
+    start, end = (stamp.strftime("%Y-%m-%dT%H:%MZ") for stamp in (first, stop))
+    archive = market_folder(data, start, end)
+    price_path, power_path = archive / "price" / "CH.json", archive / "public_power" / "CH.json"
+    parameters = {"start": start, "end": end}
+    sources = (
+        Download(price_path, f"{MARKET_URL}/price", {**parameters, "bzn": "CH"}),
+        Download(power_path, f"{MARKET_URL}/public_power", {**parameters, "country": "ch"}),
+    )
+    with ThreadPoolExecutor(max_workers=len(sources)) as pool:
+        receipts = list(pool.map(download, sources))
+    coverage = {
+        "archive": str(archive), "requested_hours": int((stop - first) / pd.Timedelta(hours=1)),
+        "sources": receipts,
+    }
+    if any(receipt["status"] != "available" for receipt in receipts):
+        return {**coverage, "status": "unavailable"}
+    try:
+        prices, power, native = _hourly_inputs(price_path, power_path, first, stop)
+    except (OSError, ValueError) as error:
+        return {**coverage, "status": "invalid", "detail": str(error)}
+    dispatchable = set(power.columns) - AS_OBSERVED - {"Load"}
+    variable = AS_OBSERVED.intersection(power.columns)
+    power_hours = {column: int(count) for column, count in power.count().items()}
+    usable_power = power_hours["Load"] and any(power_hours[column] for column in variable) and any(
+        power_hours[column] for column in dispatchable
+    )
+    complete_price = bool(prices.notna().all())
+    return {
+        **coverage, "status": "available" if complete_price and usable_power else "incomplete",
+        "observed_price_hours": int(prices.count()), "observed_price_native_minutes": native,
+        "observed_power_hours_by_series": power_hours,
+    }
+
+
+def run_swiss_price_forecast(archive, output, train_start, holdout_start, holdout_end, *, train_end=None):
+    first, fit_end, split, end = map(_quarter_hour, (train_start, train_end or holdout_start, holdout_start, holdout_end))
+    if not first < fit_end <= split < end or any(stamp != stamp.floor("h") for stamp in (first, fit_end, split, end)):
+        raise ValueError("Expected ordered UTC hour boundaries for training and holdout")
+    archive = Path(archive)
+    price_path, power_path = archive / "price" / "CH.json", archive / "public_power" / "CH.json"
+    prices, power, native = _hourly_inputs(price_path, power_path, first - pd.Timedelta(days=8), end)
     targets = pd.date_range(first, end, freq="h", inclusive="left", name="utc_start")
-    rows = _features(prices, _complete_hourly(power), targets)
-    train = rows.loc[rows.index < split].dropna()
+    rows = _features(prices, power, targets)
+    train = rows.loc[rows.index < fit_end].dropna()
     requested = rows.loc[rows.index >= split]
     absent = int(requested.observed_eur_per_mwh.isna().sum())
     if absent:
@@ -103,7 +147,8 @@ def run_swiss_price_forecast(archive, output, train_start, holdout_start, holdou
         error = test[f"{model}_eur_per_mwh"] - test.observed_eur_per_mwh
         scores[model] = {"mae_eur_per_mwh": float(error.abs().mean()), "rmse_eur_per_mwh": float(np.sqrt(error.pow(2).mean()))}
     summary = {
-        "train_start": first.isoformat(), "holdout_start": split.isoformat(), "holdout_end_exclusive": end.isoformat(),
+        "train_start": first.isoformat(), "train_end_exclusive": fit_end.isoformat(),
+        "holdout_start": split.isoformat(), "holdout_end_exclusive": end.isoformat(),
         "train_hours": len(train), "holdout_requested_hours": len(requested), "holdout_hours": len(test),
         "holdout_hours_missing_inputs": len(requested) - len(test), "observed_price_native_minutes": native,
         "ridge_strength": RIDGE_STRENGTH, "scores": scores,
