@@ -129,3 +129,42 @@ Each rating case solved 168 hours with zero post-redispatch overloads, unserved 
 | 10% higher | 871.3 | 1,298.8 | 143.5 | -35.5% |
 
 Across these cases, redispatch varied from 143.5 to 335.5 GWh while pooled border-flow error varied from 848.8 to 871.3 MW. The commercial schedule benchmark was 633.8 MW. For this week, the tested rating range had a much larger relative effect on estimated redispatch than on Swiss border-flow accuracy. The redispatch volumes are model estimates, with no operator volume observations in this comparison.
+
+## Check schedule guidance on a separate March window
+
+The 19-22 March 2026 UTC study tests the standard nodal dispatch and the previously tested 5% schedule-guided option on 96 hours outside the reference week. The market replay uses 16-18 March UTC for its calibration and the same reference assumptions. Both grid runs use the full European network, original AC ratings and uniform Swiss allocation. The guided case aims at the archived market schedules within each hour's redispatch limit. Swissgrid's metered flows provide the independent observations for scoring.
+
+```powershell
+python -m euroenergy replay --start 2026-03-19T00:00Z --end 2026-03-23T00:00Z --output outputs/europe-march-19-22-2026
+$gridArgs = @('swiss-grid-replay', '--replay-dir', 'outputs/europe-march-19-22-2026', '--schedules', 'data/raw/swissgrid/Grenzfluesse-2026.csv', '--metered', 'data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx', '--resolution', '60', '--network-scope', 'europe', '--workers', '6')
+python -m euroenergy @gridArgs --output outputs/swiss-grid-baseline-march-19-22
+python -m euroenergy @gridArgs --anchor-swiss-schedules --anchor-redispatch-allowance-pct 5 --output outputs/swiss-grid-anchor-5-march-19-22
+python -m euroenergy swiss-grid-compare --unanchored-europe outputs/swiss-grid-baseline-march-19-22 --europe outputs/swiss-grid-anchor-5-march-19-22 --output outputs/swiss-grid-anchor-comparison-march-19-22
+```
+
+Both runs solved all 96 hours and matched 384 Swissgrid observations across the four borders. The archived schedules used by the guided model differed from Swissgrid's published schedules by 0.064 MW on average and at most 0.8 MW. The commercial benchmark below uses the published schedules.
+
+| Border or sample | Published commercial schedule (MW) | Standard redispatch (MW) | Guided redispatch with a 5% allowance (MW) |
+| --- | ---: | ---: | ---: |
+| Switzerland-Austria | 483.5 | 697.6 | 628.4 |
+| Switzerland-Germany/Luxembourg | 507.4 | 1,187.1 | 1,105.5 |
+| Switzerland-France | 818.0 | 1,352.5 | 1,337.6 |
+| Switzerland-Italy | 550.9 | 836.0 | 704.6 |
+| All four borders, 96 hours | 589.9 | 1,018.3 | 944.0 |
+| All four borders, 86 hours free of diagnostics in both runs | 578.0 | 1,005.0 | 941.6 |
+
+All values are mean absolute errors against metered flows. Guidance lowered pooled error by 7.3% over the full window and by 6.3% on the common sample free of diagnostics. It reduced error on each border and brought the flows closer to the published schedules, from 825.7 to 741.7 MW of average absolute deviation. The published commercial schedules gave the closest estimate of metered flows on every border.
+
+| Grid check | Standard redispatch | Guided redispatch with a 5% allowance |
+| --- | ---: | ---: |
+| European upward redispatch (GWh) | 33.517 | 35.199 |
+| European downward redispatch (GWh) | 33.766 | 35.448 |
+| European upward plus downward redispatch (GWh) | 67.283 | 70.647 |
+| Swiss upward plus downward redispatch (GWh) | 0.068 | 0.047 |
+| Post-redispatch line overloads | 0 | 0 |
+| Hours with modeled unserved load | 10 | 10 |
+| Modeled unserved load (MWh) | 248.9 | 248.9 |
+| Artificial balancing (MWh) | 0 | 0 |
+| Maximum nodal balance residual (MW) | 0.0000078 | 0.0000065 |
+
+The guided case used 3.364 GWh more redispatch across Europe and respected the 5% hourly allowance within solver tolerance. Modeled unserved load describes the replay under its input and operating assumptions. The comparison uses Swissgrid's observations of border flows and does not include operator records of redispatch volumes or service interruptions.
