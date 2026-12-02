@@ -2,7 +2,7 @@
 
 ## Short-term goal
 
-Test whether load and generation availability estimates improve on previous-week price persistence. Fit once using the earlier sample and score all methods on the same hourly intervals from 30 March through 5 April 2026 UTC. This week follows the March replay. It requires an archive covering the training history and the full test window.
+Test whether load and generation availability estimates improve on previous-week price persistence. Fit on 23–26 March and score all methods on the same hourly intervals from 30 March through 5 April 2026 UTC. This week follows the March replay. It requires an archive covering the training history and the full test window.
 
 ## Methods
 
@@ -30,4 +30,13 @@ The estimated load and capacity did not improve on either the previous-week benc
 python -m euroenergy swiss-price-forecast --archive data/market/2026-03-16T0000Z_2026-03-30T0000Z --train-start 2026-03-23T00:00Z --holdout-start 2026-03-27T00:00Z --holdout-end 2026-03-30T00:00Z --output outputs/swiss-price-forecast-development
 ```
 
-For the independent week use `--holdout-start 2026-03-30T00:00Z --holdout-end 2026-04-06T00:00Z` and an extended archive with `price/CH.json` and `public_power/CH.json` in Energy-Charts format. The command writes `swiss_price_forecast.csv` with matched hourly forecasts and `swiss_price_forecast.json` with errors, coverage and source checksums. [Energy-Charts API](https://api.energy-charts.info/)
+For the independent week, fetch the two Swiss files and run the benchmark with the original training dates.
+
+```bash
+python -m euroenergy swiss-price-data --start 2026-03-16T00:00Z --end 2026-04-06T00:00Z
+python -m euroenergy swiss-price-forecast --archive data/market/2026-03-16T0000Z_2026-04-06T0000Z --train-start 2026-03-23T00:00Z --train-end 2026-03-27T00:00Z --holdout-start 2026-03-30T00:00Z --holdout-end 2026-04-06T00:00Z --output outputs/swiss-price-forecast-holdout
+```
+
+The download command reports price coverage and hourly coverage by power series, along with the source checksums. It reuses any files already present for the requested period. If a cached file is incomplete, use a fresh directory with `--data` and point `--archive` to the new path. [Energy-Charts API](https://api.energy-charts.info/)
+
+The forecast command writes `swiss_price_forecast.csv` with matched hourly forecasts and `swiss_price_forecast.json` with errors, coverage and source checksums.
