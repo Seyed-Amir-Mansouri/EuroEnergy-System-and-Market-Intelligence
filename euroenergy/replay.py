@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from euroenergy.clearing import Market
+from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.grid import MARKET_AREA, bus_weights, load_grid, physical_dispatch
 from euroenergy.history import OFFER_CASES, TIME_ZONES, load_history
 from euroenergy.sources import market_folder
@@ -86,7 +87,7 @@ def _write_rows(path, rows):
 
 def run_replay(
     root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
-    offer_case="reference", transfer_case="symmetric_peak",
+    offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -105,10 +106,15 @@ def run_replay(
     assumptions = OFFER_CASES[offer_case]
     history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
     market = Market(history.demand.columns, history.offers, history.corridors)
+    domain = (
+        FlowBasedDomain(flow_based_domain, history.demand.index, market.areas)
+        if flow_based_domain is not None else None
+    )
     reverse = history.corridors.reverse_limit_mw.to_numpy()
     forward = history.corridors.forward_limit_mw.to_numpy()
     fixed = history.corridors.fixed_trade.to_numpy(dtype=bool)
     market_rows, border_rows, dispatch_rows = [], [], []
+    flow_rows = []
     comparison = {}
     diagnostic_periods = set()
     latest = None
@@ -119,9 +125,12 @@ def run_replay(
         lower = np.where(fixed, fixed_schedule, -reverse)
         upper = np.where(fixed, fixed_schedule, forward)
         try:
-            cleared = market.clear(demand, available, lower, upper)
+            constraints = domain.at(period) if domain is not None else None
+            cleared = market.clear(demand, available, lower, upper, flow_based=constraints)
         except ValueError as error:
             raise ValueError(f"{period.isoformat()}: {error}") from error
+        if cleared.flow_based is not None:
+            flow_rows.append(cleared.flow_based.assign(utc_start=period).reset_index())
         external = cleared.areas.unmodelled_generation_mw + cleared.areas.unmodelled_absorption_mw
         if external.gt(1e-5).any():
             diagnostic_periods.add(period)
@@ -228,5 +237,14 @@ def run_replay(
         "grid_unserved_mw": float(buses.unserved_mw.sum()),
         "grid_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
     }
+    if domain is not None:
+        flows = pd.concat(flow_rows, ignore_index=True)
+        flows.to_csv(output / "flow_based_constraints.csv", index=False)
+        summary["flow_based_domain"] = {
+            "sha256": domain.sha256,
+            "constraint_periods": len(flows),
+            "binding_constraint_periods": int(flows.slack_mw.abs().le(1e-5).sum()),
+            "max_violation_mw": max(0.0, float(-flows.slack_mw.min())),
+        }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
