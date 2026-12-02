@@ -69,7 +69,7 @@ class Market:
         trades = sparse.csc_matrix(coefficients) @ self.net_exports
         return sparse.hstack((sparse.csc_matrix((len(ram), supply_columns)), trades), format="csc"), margins
 
-    def clear(self, demand, availability, lower, upper, *, flow_based=None):
+    def clear(self, demand, availability, lower, upper, *, flow_based=None, offer_prices=None):
         demand = np.asarray(demand, dtype=float)
         availability = np.asarray(availability, dtype=float)
         lower = np.asarray(lower, dtype=float)
@@ -80,6 +80,13 @@ class Market:
         if (not np.isfinite(np.r_[demand, availability, lower, upper]).all()
                 or (demand < 0).any() or (availability < 0).any() or (lower > upper).any()):
             raise ValueError("Clearing inputs require finite demand, availability and valid border bounds")
+        objective = self.objective
+        if offer_prices is not None:
+            offer_prices = np.asarray(offer_prices, dtype=float)
+            if offer_prices.shape != availability.shape or not np.isfinite(offer_prices).all():
+                raise ValueError("Clearing inputs need one finite price per offer")
+            objective = objective.copy()
+            objective[:len(offer_prices)] = offer_prices
         bounds = np.column_stack((
             np.r_[np.zeros(len(availability) + len(demand)), lower],
             np.r_[availability, demand, upper],
@@ -88,7 +95,7 @@ class Market:
         if flow_based is not None:
             flow_rows, margins = self._flow_based_rows(flow_based, len(availability) + len(demand))
         result = linprog(
-            self.objective, A_eq=self.balance, b_eq=demand, A_ub=flow_rows, b_ub=margins, bounds=bounds, method="highs",
+            objective, A_eq=self.balance, b_eq=demand, A_ub=flow_rows, b_ub=margins, bounds=bounds, method="highs",
         )
         n_area = len(self.areas)
         variable_count = len(self.objective)
@@ -102,7 +109,7 @@ class Market:
             if flow_rows is not None:
                 extended_flows = sparse.hstack((flow_rows, sparse.csc_matrix((len(margins), 2 * n_area))), format="csc")
             result = linprog(
-                np.r_[self.objective, np.full(2 * n_area, UNMODELLED_BALANCE_COST)],
+                np.r_[objective, np.full(2 * n_area, UNMODELLED_BALANCE_COST)],
                 A_eq=balance, b_eq=demand,
                 A_ub=extended_flows, b_ub=margins,
                 bounds=np.vstack((bounds, np.tile((0, np.inf), (2 * n_area, 1)))),

@@ -134,6 +134,8 @@ def _compare_flows(reference_run, experiment_run, names, filename, output):
     common = ("start", "end_exclusive", "resolution_minutes", "market_manifest_sha256", "operator_sha256")
     if any(reference_summary.get(key) != experiment_summary.get(key) for key in common):
         raise ValueError("Grid replays must use the same time window, market archive and operator inputs")
+    if reference_summary.get("supplemental_hvdc_sha256") != experiment_summary.get("supplemental_hvdc_sha256"):
+        raise ValueError("Grid replays must use the same supplemental HVDC links")
     for column in (OBSERVED, SCHEDULE):
         if not np.allclose(reference[column], experiment[column], rtol=0, atol=1e-8, equal_nan=True):
             raise ValueError("Observed flows and market schedules must match across the two grid replays")

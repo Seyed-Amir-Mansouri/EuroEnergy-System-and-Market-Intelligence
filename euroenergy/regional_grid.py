@@ -4,6 +4,7 @@ import hashlib
 import json
 from concurrent.futures import ProcessPoolExecutor
 from datetime import date
+from io import BytesIO
 from itertools import repeat
 from pathlib import Path
 
@@ -12,7 +13,7 @@ import pandas as pd
 from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 
-from euroenergy.grid import Grid, bus_weights, load_grid, physical_dispatch
+from euroenergy.grid import Grid, add_hvdc_links, bus_weights, load_grid, physical_dispatch
 from euroenergy.replay import _quarter_hour
 from euroenergy.swiss_balance import _read_swissgrid_balance
 from euroenergy.swiss_schedule import _read_swissgrid_schedules
@@ -99,7 +100,8 @@ def _scale_ac_ratings(grid, factor):
     return Grid(grid.buses, grid.branches.assign(rating_mw=ratings), grid.excluded)
 
 
-def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch_allowance_pct=0.0):
+def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch_allowance_pct=0.0,
+                 supplemental_links=()):
     intervals, borders, unserved = [], [], []
     swiss_buses = region.buses.area.eq("CH")
     area0, area1 = (region.branches[column].map(region.buses.area) for column in ("bus0", "bus1"))
@@ -142,6 +144,9 @@ def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch
             "regional_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
             "max_nodal_residual_mw": float(buses.balance_residual_mw.abs().max()),
         })
+        for branch in supplemental_links:
+            intervals[-1][f"hvdc_{branch}_before_mw"] = float(baseline[branch])
+            intervals[-1][f"hvdc_{branch}_after_mw"] = float(constrained[branch])
         for border, direction in border_direction.items():
             borders.append({
                 TIMESTAMP: period, "border": border,
@@ -177,13 +182,15 @@ def _redispatch_day_check(status, days, resolution):
 def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output, *, resolution=60,
                           workers=1, start=None, end=None, redispatch_days=(), network_scope="regional",
                           swiss_cantons=None, canton_component="both", anchor_swiss_schedules=False,
-                          anchor_redispatch_allowance_pct=0.0, ac_rating_factor=1.0):
+                          anchor_redispatch_allowance_pct=0.0, ac_rating_factor=1.0, hvdc_links=None):
     if resolution not in (15, 60) or workers < 1:
         raise ValueError("Use a 15- or 60-minute resolution and at least one worker")
     if network_scope not in ("regional", "europe"):
         raise ValueError("The grid scope must be regional or europe")
     if ac_rating_factor != 1 and network_scope != "europe":
         raise ValueError("AC rating sensitivity requires the European network")
+    if hvdc_links is not None and network_scope != "europe":
+        raise ValueError("Supplemental HVDC links require the European network")
     if canton_component not in ("both", "generation", "demand") or (swiss_cantons is None and canton_component != "both"):
         raise ValueError("Choose both, generation or demand with a Swiss canton boundary file")
     if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
@@ -213,6 +220,22 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
         allocation = _nodal_allocation(grid, grid.buses, areas)
         cut = pd.DataFrame(index=grid.buses.index)
         cut_borders = detached = 0
+
+    hvdc_provenance = {}
+    supplemental_links = ()
+    if hvdc_links is not None:
+        contents = Path(hvdc_links).read_bytes()
+        links = pd.read_csv(
+            BytesIO(contents), dtype={"branch": str, "bus0": str, "bus1": str},
+            usecols=["branch", "bus0", "bus1", "rating_mw"],
+        )
+        region = add_hvdc_links(region, links)
+        supplemental_links = tuple(links.branch)
+        link_parameters = region.branches.loc[list(supplemental_links), ["bus0", "bus1", "rating_mw"]]
+        hvdc_provenance = {
+            "supplemental_hvdc_sha256": hashlib.sha256(contents).hexdigest(),
+            "supplemental_hvdc_links": link_parameters.to_dict(orient="index"),
+        }
 
     def area_values(frame, field):
         return frame[field].reindex(columns=areas)
@@ -253,7 +276,8 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     scheduled["AT--CH"] *= -1
     border_targets = scheduled.to_numpy(dtype=float) if anchor_swiss_schedules else None
     if workers == 1:
-        solved = [_solve_chunk(region, intervals, powers, border_targets, anchor_redispatch_allowance_pct)]
+        solved = [_solve_chunk(region, intervals, powers, border_targets, anchor_redispatch_allowance_pct,
+                               supplemental_links)]
     else:
         partitions = np.array_split(np.arange(len(intervals)), min(workers, len(intervals)))
         with ProcessPoolExecutor(max_workers=len(partitions)) as pool:
@@ -261,7 +285,7 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
                 _solve_chunk, repeat(region), [intervals[part] for part in partitions],
                 [powers[part] for part in partitions],
                 [border_targets[part] if border_targets is not None else None for part in partitions],
-                repeat(anchor_redispatch_allowance_pct),
+                repeat(anchor_redispatch_allowance_pct), repeat(supplemental_links),
             ))
     status = pd.DataFrame([row for region_rows, _, _ in solved for row in region_rows]).set_index(TIMESTAMP)
     physics = pd.DataFrame([row for _, border_rows, _ in solved for row in border_rows])
@@ -302,6 +326,7 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
         "swiss_schedule_anchor": anchor_swiss_schedules,
         "swiss_schedule_redispatch_allowance_pct": anchor_redispatch_allowance_pct,
         "ac_rating_factor": ac_rating_factor,
+        **hvdc_provenance,
         **spatial_provenance,
         "branches": len(region.branches), "detached_buses": detached,
         "outer_boundaries_with_market_schedules": len(cut.columns), "outer_boundaries": cut_borders,

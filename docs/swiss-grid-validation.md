@@ -184,3 +184,26 @@ In the 96-hour replay, only the Ireland and Northern Ireland AC component had a 
 | Relaxed AC limits | 248.9 | 10 |
 
 The constrained solve assigned the shortfall to three buses in the Irish market area. Relaxing the AC limits changed which buses the solver selected within the component. The component total is the relevant quantity for this diagnosis. The snapshot models 1,000 MW of import capacity and omits the separate 500 MW Greenlink interconnector that entered commercial operation in 2025. The comparison diagnoses the modeled shortfall and uses no observations of outages or service interruptions. [Irish government announcement](https://www.gov.ie/en/department-of-climate-energy-and-the-environment/press-releases/minister-obrien-welcomes-new-electricity-interconnector-as-it-begins-powering-irelands-and-the-uks-energy-grids/)
+
+## Replay the shortfall hours with Greenlink
+
+The European physical replay accepts an optional CSV of supplemental HVDC links with columns `branch`, `bus0`, `bus1` and `rating_mw`. Each row assigns a lossless, bidirectional transfer limit between two existing AC buses. The Greenlink case connects Pembroke 400 kV in Wales to Great Island 220 kV in Ireland. It assumes the nominal 500 MW capacity is available throughout the study window. The physical replay uses the same archived market dispatch, commercial schedules, and nodal allocation as the reference case. [Greenlink technical details](https://greenlink.ie/greenlink-interconnector/) · [EirGrid connection diagram](https://cms.eirgrid.ie/sites/default/files/publications/SOEF-Advisory-Council-Meeting-9-Presentation-24-September-2024.pdf#page=94)
+
+```powershell
+python -m euroenergy swiss-grid-replay --replay-dir outputs/europe-march-19-22-2026 --schedules data/raw/swissgrid/Grenzfluesse-2026.csv --metered data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx --resolution 60 --network-scope europe --hvdc-links data/greenlink-hvdc.csv --workers 6 --output outputs/swiss-grid-greenlink-march-19-22
+```
+
+In `nodal_intervals.csv`, positive `hvdc_greenlink_before_mw` and `hvdc_greenlink_after_mw` indicate flow from Wales to Ireland. The scorecard records the supplement's SHA-256 digest and link parameters. The modelled flows reflect dispatch under the stated capacity assumption.
+
+Both cases solved all 96 hours from 19 to 22 March 2026 UTC using the same market archive and Swissgrid observations. The nominal-capacity case removed the modeled shortfall in all ten affected hours. Modeled Greenlink imports after redispatch were 496.5 to 500 MW during those hours.
+
+| Metric | Original network | With Greenlink |
+| --- | ---: | ---: |
+| Hours with modeled unserved load | 10 | 0 |
+| Modeled unserved load (MWh) | 248.9 | 0.0 |
+| European upward plus downward redispatch (GWh) | 67.28 | 60.54 |
+| Post-redispatch line overloads | 0 | 0 |
+| Swiss border-flow MAE, all 384 observations (MW) | 1,018.3 | 1,005.9 |
+| Swiss border-flow MAE, 344 observations free of diagnostics in both cases (MW) | 1,005.0 | 991.2 |
+
+The published commercial schedule had a mean absolute error of 589.9 MW against metered Swiss border flows over all 384 observations. The Greenlink case tests how the missing connection affects the physical replay. It uses no Greenlink availability or metered flow series and makes no changes to market clearing.

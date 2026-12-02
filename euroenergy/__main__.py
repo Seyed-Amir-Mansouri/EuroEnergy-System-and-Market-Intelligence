@@ -3,6 +3,7 @@
 import argparse
 import json
 
+from euroenergy.day_ahead import run_day_ahead_forecast
 from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
 from euroenergy.example import example
 from euroenergy.flow_based_audit import run_flow_based_audit
@@ -35,6 +36,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
+    day_ahead = commands.add_parser("day-ahead-forecast", help="Clear the market from pre-auction input vintages")
     swiss_grid = commands.add_parser("swiss-grid-replay", help="Replay the Swiss region and score four observed borders")
     grid_scopes = commands.add_parser("swiss-grid-compare", help="Compare Swiss border flow errors across grid setups")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
@@ -62,6 +64,12 @@ def main():
     replay.add_argument("--flow-based-domain", help="Normalized CSV of time-varying zonal PTDFs and remaining available margins")
     replay.add_argument("--alegro-limits", help="CSV of separate directional limits for ALEGrO and the rest of the BE–DE-LU border")
     replay.add_argument("--output", help="Results directory. Required for experimental market settings.")
+    day_ahead.add_argument("--inputs", required=True, help="Directory containing the market and forecast inputs")
+    day_ahead.add_argument("--as-of", required=True, help="UTC information cutoff before the auction")
+    day_ahead.add_argument("--auction-close", required=True, help="UTC auction gate closure")
+    day_ahead.add_argument("--start", required=True, help="First UTC delivery quarter-hour")
+    day_ahead.add_argument("--end", required=True, help="Exclusive UTC delivery end")
+    day_ahead.add_argument("--output", required=True)
     swiss_grid.add_argument("--data", default="data", help="Local data directory")
     swiss_grid.add_argument("--replay-dir", default="outputs/europe-march-2026")
     swiss_grid.add_argument("--schedules", required=True, help="Swissgrid commercial exchange CSV")
@@ -78,6 +86,7 @@ def main():
                             help="Extra redispatch allowed as a percentage of the minimum")
     swiss_grid.add_argument("--ac-rating-factor", type=float, default=1.0,
                             help="Multiply AC line and transformer limits in the European physical replay")
+    swiss_grid.add_argument("--hvdc-links", help="CSV of supplemental HVDC links for the European physical replay")
     swiss_grid.add_argument("--workers", type=int, default=1)
     swiss_grid.add_argument("--start", help="Optional aligned UTC study start")
     swiss_grid.add_argument("--end", help="Optional exclusive UTC study end")
@@ -154,6 +163,13 @@ def main():
             flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits,
         )
         print(json.dumps(summary, indent=2))
+    elif args.command == "day-ahead-forecast":
+        try:
+            summary = run_day_ahead_forecast(args.inputs, args.output, args.start, args.end, args.as_of,
+                                             args.auction_close)
+        except (OSError, ValueError) as error:
+            day_ahead.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
     elif args.command == "swiss-grid-replay":
         try:
             summary = run_swiss_grid_replay(
@@ -162,7 +178,7 @@ def main():
                 network_scope=args.network_scope, swiss_cantons=args.swiss_cantons, canton_component=args.canton_component,
                 anchor_swiss_schedules=args.anchor_swiss_schedules,
                 anchor_redispatch_allowance_pct=args.anchor_redispatch_allowance_pct,
-                ac_rating_factor=args.ac_rating_factor,
+                ac_rating_factor=args.ac_rating_factor, hvdc_links=args.hvdc_links,
             )
         except (OSError, ValueError) as error:
             swiss_grid.exit(1, f"{error}\n")
