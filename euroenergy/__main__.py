@@ -6,7 +6,7 @@ import json
 from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
 from euroenergy.example import example
 from euroenergy.flow_based_audit import run_flow_based_audit
-from euroenergy.grid_scope_audit import compare_swiss_grid_allocations, compare_swiss_grid_scopes
+from euroenergy.grid_scope_audit import compare_swiss_grid_allocations, compare_swiss_grid_anchors, compare_swiss_grid_scopes
 from euroenergy.history import OFFER_CASES, TRANSFER_CASES
 from euroenergy.regional_grid import run_swiss_grid_replay
 from euroenergy.replay import run_replay
@@ -67,6 +67,10 @@ def main():
     swiss_grid.add_argument("--swiss-cantons", help="Canton boundary GeoJSON for metered Swiss spatial allocation")
     swiss_grid.add_argument("--canton-component", choices=("both", "generation", "demand"), default="both",
                             help="Swiss market quantities to distribute using canton shares")
+    swiss_grid.add_argument("--anchor-swiss-schedules", action="store_true",
+                            help="Prefer Swiss commercial schedules subject to a redispatch budget")
+    swiss_grid.add_argument("--anchor-redispatch-allowance-pct", type=float, default=0.0,
+                            help="Extra redispatch allowed as a percentage of the minimum")
     swiss_grid.add_argument("--workers", type=int, default=1)
     swiss_grid.add_argument("--start", help="Optional aligned UTC study start")
     swiss_grid.add_argument("--end", help="Optional exclusive UTC study end")
@@ -75,6 +79,7 @@ def main():
     grid_reference = grid_scopes.add_mutually_exclusive_group(required=True)
     grid_reference.add_argument("--regional", help="Regional grid replay output directory")
     grid_reference.add_argument("--uniform-europe", help="Full grid replay using uniform Swiss allocation")
+    grid_reference.add_argument("--unanchored-europe", help="Full grid replay without a Swiss schedule anchor")
     grid_scopes.add_argument("--europe", required=True, help="European grid replay output directory")
     grid_scopes.add_argument("--output", required=True)
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
@@ -147,6 +152,8 @@ def main():
                 args.data, args.replay_dir, args.schedules, args.metered, args.output, resolution=args.resolution,
                 workers=args.workers, start=args.start, end=args.end, redispatch_days=args.redispatch_day,
                 network_scope=args.network_scope, swiss_cantons=args.swiss_cantons, canton_component=args.canton_component,
+                anchor_swiss_schedules=args.anchor_swiss_schedules,
+                anchor_redispatch_allowance_pct=args.anchor_redispatch_allowance_pct,
             )
         except (OSError, ValueError) as error:
             swiss_grid.exit(1, f"{error}\n")
@@ -155,8 +162,10 @@ def main():
         try:
             if args.regional is not None:
                 summary = compare_swiss_grid_scopes(args.regional, args.europe, args.output)
-            else:
+            elif args.uniform_europe is not None:
                 summary = compare_swiss_grid_allocations(args.uniform_europe, args.europe, args.output)
+            else:
+                summary = compare_swiss_grid_anchors(args.unanchored_europe, args.europe, args.output)
         except (OSError, ValueError) as error:
             grid_scopes.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
