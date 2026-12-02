@@ -148,12 +148,12 @@ def _swiss_auction_cutoffs(study):
     return cutoff.tz_localize(timezone).tz_convert("UTC")
 
 
-def _swiss_previous_week_profile(frame, study):
+def _swiss_lagged_profile(frame, study, days):
     timezone = "Europe/Zurich"
     source = frame.index.tz_convert(timezone).tz_localize(None)
     unique = ~source.duplicated(keep=False)
     local_study = study.tz_convert(timezone).tz_localize(None)
-    profile = frame.loc[unique].set_axis(source[unique]).reindex(local_study - pd.Timedelta(days=7))
+    profile = frame.loc[unique].set_axis(source[unique]).reindex(local_study - pd.Timedelta(days=days))
     return profile.set_axis(study)
 
 
@@ -295,7 +295,7 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
             lagged_fuels = sorted(AS_OBSERVED & set(frame.columns))
             if "Load" not in frame:
                 raise ValueError("The Swiss chronological case needs archived Swiss load")
-            profiles = _swiss_previous_week_profile(frame[["Load", *lagged_fuels]], study)
+            profiles = _swiss_lagged_profile(frame[["Load", *lagged_fuels]], study, days=7)
             if profiles.isna().any().any():
                 raise ValueError("The Swiss chronological case needs complete prior-week load and generation profiles")
             replay_load = profiles.Load

@@ -11,6 +11,7 @@ from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scorecard import run_scorecard
 from euroenergy.sources import acquire
 from euroenergy.swiss_balance import run_swiss_balance_audit, run_swiss_input_sensitivity
+from euroenergy.swiss_price import run_swiss_price_forecast
 from euroenergy.swiss_schedule import run_swiss_schedule_audit
 
 
@@ -29,6 +30,7 @@ def main():
     swiss = commands.add_parser("swiss-schedule-audit", help="Compare fixed Swiss schedules with the Swissgrid CSV")
     balance = commands.add_parser("swiss-balance-audit", help="Compare Swiss demand and generation with metered energy")
     sensitivity = commands.add_parser("swiss-input-sensitivity", help="Test Swiss shortfalls with metered demand and a generation floor")
+    forecast = commands.add_parser("swiss-price-forecast", help="Test a fixed-fit Swiss price model on a chronological holdout")
     dayahead = commands.add_parser("swiss-dayahead-audit", help="Compare Swiss replay exchanges with ENTSO-E day-ahead schedules")
     commands.add_parser("example", help="Run the illustrative offline case")
     for command in (download, replay, scorecard, scarcity, balance):
@@ -49,6 +51,11 @@ def main():
     balance.add_argument("--swissgrid-xlsx", required=True, help="Swissgrid annual energy statistics workbook")
     balance.add_argument("--replay-dir", default="outputs/swiss-nuclear-restart")
     sensitivity.add_argument("--replay-dir", default="outputs/swiss-nuclear-restart")
+    forecast.add_argument("--archive", required=True, help="Market archive folder containing the Swiss price and power files")
+    forecast.add_argument("--train-start", required=True)
+    forecast.add_argument("--holdout-start", required=True)
+    forecast.add_argument("--holdout-end", required=True)
+    forecast.add_argument("--output", required=True)
     dayahead.add_argument("--replay-dir", default="outputs/swiss-nuclear-restart")
     dayahead.add_argument("--cache-dir", default="data/raw/entsoe/swiss-dayahead")
     dayahead.add_argument("--offline", action="store_true", help="Read cached official XML responses only")
@@ -82,6 +89,12 @@ def main():
         print(json.dumps(summary, indent=2))
     elif args.command == "swiss-input-sensitivity":
         print(json.dumps(run_swiss_input_sensitivity(args.replay_dir), indent=2))
+    elif args.command == "swiss-price-forecast":
+        try:
+            summary = run_swiss_price_forecast(args.archive, args.output, args.train_start, args.holdout_start, args.holdout_end)
+        except ValueError as error:
+            forecast.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
     else:
         try:
             summary = run_swiss_dayahead_audit(args.replay_dir, args.cache_dir, offline=args.offline)

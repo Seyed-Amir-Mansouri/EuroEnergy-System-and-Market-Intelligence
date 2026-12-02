@@ -104,6 +104,8 @@ Swiss prices in March were hourly. The scorecard now reports native-period MAE b
 
 The notice reduced unmet energy by about 22% within the chronological pair. Previous-week price persistence still led. The Swiss load proxy had a 595 MW mean absolute error against the archived Swiss load. All 17,472 replay rows with a fixed trade schedule were identical across the four structural cases. Archive revision timestamps are unavailable, so the test verifies the ordering of delivery times and the restart publication time. It does not reconstruct the full set of information available before each auction. Keep the two cases as experiments and use the persistence results as the benchmark for the next forecasting goal.
 
+The [Swiss price forecast benchmark](swiss-price-forecast.md) tests whether the load and availability estimates add predictive value to price persistence.
+
 ## Reproduce the audit
 
 Generate the [reference replay](replay.md), then run the audit against its default output directory.
