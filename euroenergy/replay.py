@@ -86,7 +86,7 @@ def _write_rows(path, rows):
 
 def run_replay(
     root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
-    offer_case="reference",
+    offer_case="reference", transfer_case="symmetric_peak",
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -103,9 +103,10 @@ def run_replay(
     grid = load_grid(Path(root) / "grid")
     archive = market_folder(root, source_start, source_end)
     assumptions = OFFER_CASES[offer_case]
-    history = load_history(archive, grid, timeline, start, assumptions)
+    history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
     market = Market(history.demand.columns, history.offers, history.corridors)
-    bounds = history.corridors.limit_mw.to_numpy()
+    reverse = history.corridors.reverse_limit_mw.to_numpy()
+    forward = history.corridors.forward_limit_mw.to_numpy()
     fixed = history.corridors.fixed_trade.to_numpy(dtype=bool)
     market_rows, border_rows, dispatch_rows = [], [], []
     comparison = {}
@@ -115,8 +116,8 @@ def run_replay(
         available = history.available.loc[period]
         observed = history.reference_exchange.loc[period]
         fixed_schedule = observed.fillna(0).to_numpy()
-        lower = np.where(fixed, fixed_schedule, -bounds)
-        upper = np.where(fixed, fixed_schedule, bounds)
+        lower = np.where(fixed, fixed_schedule, -reverse)
+        upper = np.where(fixed, fixed_schedule, forward)
         try:
             cleared = market.clear(demand, available, lower, upper)
         except ValueError as error:
@@ -196,7 +197,7 @@ def run_replay(
     manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None
     summary = {
         "study": "historical_reconstruction",
-        "offer_case": offer_case, "offer_assumptions": asdict(assumptions),
+        "offer_case": offer_case, "offer_assumptions": asdict(assumptions), "transfer_case": transfer_case,
         "start": start.isoformat(), "end_exclusive": end.isoformat(),
         "calibration_start": first.isoformat(), "input_archive_end_exclusive": last.isoformat(),
         "market_input_manifest_sha256": manifest_sha256,

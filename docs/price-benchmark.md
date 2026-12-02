@@ -64,3 +64,5 @@ The Swiss nuclear-restart case reduced spread MAE on all three scored Swiss bord
 | Switzerland–France | 400.76 | 264.01 | **38.49** (previous week) |
 
 The restart case identified the higher-priced side less often than the reference case on each of these borders. Switzerland–Italy lacked a same-area Italian price in the replay. These one-week reconstruction results measure wholesale price differences. Validation of physical congestion requires grid observations.
+
+See the [transfer limit sensitivity](transfer-sensitivity.md) for a paired test of why the model misses separation on optimized borders.

@@ -19,6 +19,7 @@ from euroenergy.history import (
     _series_frame,
     _swiss_auction_cutoffs,
     _swiss_lagged_profile,
+    _transfer_limits,
 )
 from euroenergy.replay import _quarter_hour, run_replay
 
@@ -96,6 +97,15 @@ def test_load_interpolation_keeps_large_and_unbounded_gaps_missing():
     assert interpolated.iloc[2] == 30
     assert interpolated.iloc[4:18].isna().all()
     assert pd.isna(interpolated.iloc[0]) and pd.isna(interpolated.iloc[-1])
+
+
+def test_directional_transfer_limits_use_observed_peaks_in_both_directions():
+    history = pd.Series([-50.0, 100.0] * 48)
+    assert _transfer_limits(history, 1000, directional=True) == (50, 100, "directional_pre_replay_trade_peaks")
+    assert _transfer_limits(history, 1000) == (100, 100, "observed_pre_replay_trade_peak")
+    assert _transfer_limits(history.iloc[:-1], 1000, directional=True)[:2] == (100, 100)
+    assert _transfer_limits(history.clip(lower=0), 1000, directional=True)[:2] == (100, 100)
+    assert _transfer_limits(history * 0, 1000, directional=True)[:2] == (300, 300)
 
 
 @pytest.mark.parametrize(
