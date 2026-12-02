@@ -12,7 +12,7 @@ The investment application is designed to compare solar, standalone batteries, a
 
 ## Development status
 
-The reference implementation includes an offline example and a historical market replay with a nodal grid snapshot. The investment application is planned. See the [replay guide](docs/replay.md) for what the model covers and the [data source register](docs/data-sources.md) for provenance and terms of use.
+The reference implementation includes an offline example and a historical market replay with a nodal grid snapshot. A [site comparison prototype](docs/site-comparison.md) evaluates solar and solar-plus-storage dispatch with site-specific generation profiles, connection limits, and tariffs. See the [replay guide](docs/replay.md) for what the model covers and the [data source register](docs/data-sources.md) for provenance and terms of use.
 
 ## Quick start
 
