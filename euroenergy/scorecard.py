@@ -19,6 +19,8 @@ PREDICTIONS = {
     "previous_day": "previous_day_eur_per_mwh",
     "previous_week": "previous_week_eur_per_mwh",
 }
+SPREAD_PREDICTIONS = {**PREDICTIONS, "zero_spread": "zero_spread_eur_per_mwh"}
+SPREAD_DIRECTION_THRESHOLD = 1.0
 
 
 def _lagged_prices(history, target, timezone):
@@ -67,7 +69,77 @@ def _metrics(comparable, coverage):
     return rows
 
 
-def run_scorecard(root, replay_dir, source_start, source_end):
+def _matched_spreads(origin, destination, minutes):
+    spread = origin.subtract(destination).dropna()
+    blocks = spread.resample(f"{minutes}min")
+    return blocks.mean().loc[blocks.size().eq(minutes // 15)].assign(
+        zero_spread_eur_per_mwh=0.0,
+    )
+
+
+def _spread_metrics(spreads, border, minutes, expected_periods):
+    actual = spreads[OBSERVED]
+    separated = actual.abs().gt(SPREAD_DIRECTION_THRESHOLD)
+    observed_directions = np.sign(actual.loc[separated])
+    for model, column in SPREAD_PREDICTIONS.items():
+        estimate = spreads[column]
+        distance = (estimate - actual).abs()
+        direction = np.sign(estimate.where(estimate.abs().gt(SPREAD_DIRECTION_THRESHOLD), 0.0))
+        hits = int(direction.loc[separated].eq(observed_directions).sum())
+        yield {
+            "border": border.border, "origin": border.origin, "destination": border.destination,
+            "fixed_trade_in_replay": bool(border.fixed_trade),
+            "native_minutes": minutes, "expected_periods": expected_periods,
+            "common_periods": len(spreads), "model": model,
+            "spread_mae_eur_per_mwh": float(distance.mean()) if len(spreads) else None,
+            "observed_separated_periods": int(separated.sum()),
+            "estimated_separated_periods": int(direction.ne(0).sum()),
+            "direction_hits": hits,
+            "direction_accuracy_on_separated_periods": hits / int(separated.sum()) if separated.any() else None,
+        }
+
+
+def _write_border_scorecard(replay_dir, by_area, expected_index, provenance):
+    columns = ["border", "origin", "destination", "fixed_trade"]
+    borders = pd.read_csv(replay_dir / "border_exchanges.csv", usecols=columns).drop_duplicates()
+    if borders.border.duplicated().any():
+        raise ValueError("Replay border definitions must be consistent across delivery periods")
+    rows = []
+    excluded = {}
+    for border in borders.sort_values("border").itertuples(index=False):
+        if border.origin not in by_area or border.destination not in by_area:
+            excluded[border.border] = "missing_same_area_price_series"
+            continue
+        origin, origin_minutes = by_area[border.origin]
+        destination, destination_minutes = by_area[border.destination]
+        if origin_minutes not in (15, 30, 60) or destination_minutes not in (15, 30, 60):
+            excluded[border.border] = "unsupported_native_resolution"
+            continue
+        minutes = max(origin_minutes, destination_minutes)
+        expected_blocks = pd.Series(1, index=expected_index).resample(f"{minutes}min").count()
+        expected_periods = int(expected_blocks.eq(minutes // 15).sum())
+        spreads = _matched_spreads(origin, destination, minutes)
+        if spreads.empty:
+            excluded[border.border] = "no_complete_common_periods"
+            continue
+        rows.extend(_spread_metrics(spreads, border, minutes, expected_periods))
+    if not rows:
+        raise ValueError("No borders had complete periods with comparable prices at both endpoints")
+    summary = {
+        "study": "historical_border_price_spread_reconstruction",
+        **provenance,
+        "spread_convention": "origin_price_minus_destination_price",
+        "direction_threshold_eur_per_mwh": SPREAD_DIRECTION_THRESHOLD,
+        "replay_borders": len(borders),
+        "matched_borders": len(rows) // len(SPREAD_PREDICTIONS),
+        "excluded_borders": excluded,
+    }
+    pd.DataFrame(rows).to_csv(replay_dir / "border_spread_scorecard.csv", index=False)
+    (replay_dir / "border_spread_scorecard.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def run_scorecard(root, replay_dir, source_start, source_end, *, border_spreads=False):
     replay_dir = Path(replay_dir)
     replay = json.loads((replay_dir / "summary.json").read_text(encoding="utf-8"))
     first, last = _quarter_hour(source_start), _quarter_hour(source_end)
@@ -90,6 +162,7 @@ def run_scorecard(root, replay_dir, source_start, source_end):
     rows = []
     pooled = []
     counters = []
+    by_area = {}
     for zone, records in prices.groupby("observed_zone", sort=True):
         records = records.set_index("utc_start", verify_integrity=True).sort_index()
         if not records.index.equals(expected_index):
@@ -110,6 +183,10 @@ def run_scorecard(root, replay_dir, source_start, source_end):
         daily = np.isfinite(estimates[PREDICTIONS["previous_day"]])
         weekly = np.isfinite(estimates[PREDICTIONS["previous_week"]])
         comparable = estimates.loc[eligible & daily & weekly, [OBSERVED, *PREDICTIONS.values()]]
+        if border_spreads:
+            if area in by_area:
+                raise ValueError(f"Multiple same-area price series for {area}")
+            by_area[area] = (comparable, native)
         counts = {
             "replay_intervals": len(records),
             "diagnostic_intervals": int(records.diagnostic_interval.eq(True).sum()),
@@ -126,13 +203,18 @@ def run_scorecard(root, replay_dir, source_start, source_end):
         raise ValueError("No same-area intervals were available for all three methods")
     totals = {key: sum(count[key] for count in counters) for key in counters[0]}
     combined = _metrics(pd.concat(pooled), {"zone": "ALL", "native_minutes": None, **totals})
-    summary = {
-        "study": "historical_reconstruction_and_persistence",
+    provenance = {
         "start": start.isoformat(), "end_exclusive": end.isoformat(),
         "market_input_manifest_sha256": expected_hash,
+    }
+    summary = {
+        "study": "historical_reconstruction_and_persistence",
+        **provenance,
         "matched_zones": sorted({row["zone"] for row in rows if row["common_intervals"]}),
         "pooled_metrics": combined,
     }
+    if border_spreads:
+        summary["border_spreads"] = _write_border_scorecard(replay_dir, by_area, expected_index, provenance)
     pd.DataFrame([*combined, *rows]).to_csv(replay_dir / "price_scorecard.csv", index=False)
     (replay_dir / "price_scorecard.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary

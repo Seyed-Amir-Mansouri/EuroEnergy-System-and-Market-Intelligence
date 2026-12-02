@@ -45,6 +45,7 @@ def main():
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
     replay.add_argument("--output", help="Results directory. A non-reference offer case requires an explicit path.")
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
+    scorecard.add_argument("--border-spreads", action="store_true", help="Also score spreads between directly connected price zones")
     scarcity.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
     swiss.add_argument("--swissgrid-csv", required=True, help="Swissgrid annual cross-border commercial schedule CSV")
@@ -83,7 +84,9 @@ def main():
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scorecard":
-        print(json.dumps(run_scorecard(args.data, args.replay_dir, args.source_start, args.source_end), indent=2))
+        print(json.dumps(run_scorecard(
+            args.data, args.replay_dir, args.source_start, args.source_end, border_spreads=args.border_spreads,
+        ), indent=2))
     elif args.command == "scarcity-audit":
         summary = run_scarcity_audit(args.data, args.replay_dir, args.source_start, args.source_end, args.areas)
         print(json.dumps(summary, indent=2))
