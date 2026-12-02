@@ -18,6 +18,8 @@ python -m pytest -q
 
 The example runs offline. The download command caches the source files and records successful and unavailable requests. The historical replay works offline once the relevant files are cached. The default source window starts on 16 March 2026 at 00:00 UTC. The first seven days provide calibration inputs. The replay covers 23 March at 00:00 UTC through 30 March at 00:00 UTC, exclusive of the end. Use `--grid-interval` to select the quarter-hour for physical flow and redispatch, or `--output` to retain results from different runs.
 
+The [Swiss regional grid replay](swiss-grid-validation.md) extends the physical solve across the study window and compares four Swiss borders with operator records.
+
 | File in `outputs/europe-march-2026/` | Contents |
 | --- | --- |
 | `summary.json` | Interval, market and grid counts, balance checks, observed comparison metrics, unmet demand, redispatch and archive manifest checksum |

@@ -1,0 +1,38 @@
+# Swiss regional grid replay
+
+The regional replay takes the European market results for each delivery period and solves nodal power flow and redispatch over Switzerland, Austria, France, Germany/Luxembourg, and Italy. Its four Swiss border flows are determined inside the regional network. At the outer cut it uses the market's commercial schedules and allocates them to the retained boundary terminals by branch rating.
+
+The replay retains the largest connected component of the regional cut and reallocates any detached substation's zonal share. It preserves the served load and generation passed from the market stage and the scheduled power across each outer border. The existing voltage-angle model uses linear AC flow equations, controllable DC links, proxy ratings, and substation allocation weights.
+
+## Reproduce the March week
+
+Run the [European market replay](replay.md), then use the Swissgrid commercial cross-border CSV and Swiss energy statistics workbook. Keep the two sources separate. The workbook contains metered exchange energy for each direction at each Swiss border. The replay converts it to signed average MW. Positive values indicate Swiss net export. [Swissgrid energy statistics](https://www.swissgrid.ch/en/home/customers/topics/energy-data-ch.html)
+
+```powershell
+python -m pip install -e '.[metered]'
+python -m euroenergy swiss-grid-replay --schedules data/raw/swissgrid/Grenzfluesse-2026.csv --metered data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx --resolution 60 --workers 6 --redispatch-day 2026-03-23 --redispatch-day 2026-03-25 --redispatch-day 2026-03-26 --output outputs/swiss-grid-march-week
+```
+
+The hourly study averages the four quarter-hour market inputs **before** the physical solve. The observed exchange average is available only if all four underlying records are present. Use `--resolution 15` for separate quarter-hour solves. Both modes use UTC and can replay a shorter aligned window with `--start` and `--end`.
+
+| Output | Contents |
+| --- | --- |
+| `nodal_intervals.csv` | Overloads, redispatch, balance residuals, and diagnostic flags per modeled period |
+| `nodal_border_comparison.csv` | Market schedule, published commercial schedule, observed physical exchange and modeled physical exchange before and after redispatch |
+| `nodal_scorecard.json` | Coverage, input provenance, mean absolute error and bias, and model metrics for the dates of published redispatch events |
+
+The scorecard reports all matched periods and the subset without market fallbacks, modelled load shedding, or artificial balancing inside the region. Reconciliation with the commercial schedules checks an input that was fixed at Swiss borders. For physical flows, the commercial schedule is a benchmark against the independently metered exchange.
+
+Swissgrid's public event list shows four international redispatch entries across 23, 25 and 26 March 2026. The optional day screen counts Swiss model adjustments on those local dates. Event-level volumes, participating plants and causes are outside this comparison. [Swissgrid redispatch measures](https://www.swissgrid.ch/en/home/customers/topics/redispatch.html)
+
+## Result for 23–29 March 2026 UTC
+
+The run solved all 168 hourly periods and matched 672 measured border-hours. The network contained 2,916 buses and 4,533 branches. All modeled post-redispatch flows respected their branch limits. Artificial balancing reached 1 MW in 141 hours, and modeled load shedding occurred in one hour. The scorecard retains these hours and also reports 26 hours free of market and grid diagnostics.
+
+| Compared with metered physical exchange | All border-hours MAE (MW) | MAE without diagnostics (MW) |
+| --- | ---: | ---: |
+| Commercial schedule | 633.8 | 619.8 |
+| Nodal flow before redispatch | 978.3 | 1,032.8 |
+| Nodal flow after redispatch | 921.4 | 938.4 |
+
+The commercial schedule had lower flow error on each of the four borders. France had the largest post-redispatch error at 1,369 MW across the full week. The replay produced Swiss adjustments on two of the three dates with published redispatch. That day-level overlap leaves action volume, activation timing and congestion location to be validated.

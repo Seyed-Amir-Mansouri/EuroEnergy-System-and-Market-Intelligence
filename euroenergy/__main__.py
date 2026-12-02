@@ -7,6 +7,7 @@ from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
 from euroenergy.example import example
 from euroenergy.flow_based_audit import run_flow_based_audit
 from euroenergy.history import OFFER_CASES, TRANSFER_CASES
+from euroenergy.regional_grid import run_swiss_grid_replay
 from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scorecard import run_scorecard
@@ -28,6 +29,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
+    swiss_grid = commands.add_parser("swiss-grid-replay", help="Replay the Swiss region and score four observed borders")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
     sites = commands.add_parser("site-comparison", help="Compare solar and solar-plus-battery dispatch at candidate sites")
     transfer_audit = commands.add_parser("transfer-audit", help="Compare border outcomes from two replay transfer cases")
@@ -53,6 +55,16 @@ def main():
     replay.add_argument("--flow-based-domain", help="Normalized CSV of time-varying zonal PTDFs and remaining available margins")
     replay.add_argument("--alegro-limits", help="CSV of separate directional limits for ALEGrO and the rest of the BE–DE-LU border")
     replay.add_argument("--output", help="Results directory. Required for experimental market settings.")
+    swiss_grid.add_argument("--data", default="data", help="Local data directory")
+    swiss_grid.add_argument("--replay-dir", default="outputs/europe-march-2026")
+    swiss_grid.add_argument("--schedules", required=True, help="Swissgrid commercial exchange CSV")
+    swiss_grid.add_argument("--metered", required=True, help="Swissgrid energy statistics workbook")
+    swiss_grid.add_argument("--resolution", type=int, choices=(15, 60), default=60, help="Physical replay minutes per period")
+    swiss_grid.add_argument("--workers", type=int, default=1)
+    swiss_grid.add_argument("--start", help="Optional aligned UTC study start")
+    swiss_grid.add_argument("--end", help="Optional exclusive UTC study end")
+    swiss_grid.add_argument("--redispatch-day", action="append", default=[], help="Published redispatch date in Swiss local time")
+    swiss_grid.add_argument("--output", required=True)
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scorecard.add_argument("--border-spreads", action="store_true", help="Also score spreads between directly connected price zones")
     sites.add_argument("--replay-dir", default="outputs/europe-march-2026")
@@ -116,6 +128,15 @@ def main():
             args.start, args.end, args.grid_interval, offer_case=args.offer_case, transfer_case=args.transfer_case,
             flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits,
         )
+        print(json.dumps(summary, indent=2))
+    elif args.command == "swiss-grid-replay":
+        try:
+            summary = run_swiss_grid_replay(
+                args.data, args.replay_dir, args.schedules, args.metered, args.output, resolution=args.resolution,
+                workers=args.workers, start=args.start, end=args.end, redispatch_days=args.redispatch_day,
+            )
+        except (OSError, ValueError) as error:
+            swiss_grid.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scorecard":
         print(json.dumps(run_scorecard(

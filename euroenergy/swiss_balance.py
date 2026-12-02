@@ -52,6 +52,10 @@ def _read_swissgrid_balance(path, timeline):
         raise ValueError("Expected ordered, unique Swissgrid quarter-hours")
     energy = pd.DataFrame(quantities, index=clock, columns=fields, dtype=float)
     power = energy.reindex(timeline) / 250  # quarter-hour kWh to mean MW
+    by_border = {
+        f"physical_{area}_mw": power[exported] - power[imported]
+        for area, exported, imported in zip(("AT", "DE", "FR", "IT"), EXPORT_COLUMNS, IMPORT_COLUMNS, strict=True)
+    }
     return pd.DataFrame({
         "swissgrid_load_mw": power[SWISSGRID_LOAD],
         "swissgrid_generation_mw": power[SWISSGRID_GENERATION],
@@ -59,6 +63,7 @@ def _read_swissgrid_balance(path, timeline):
             power[EXPORT_COLUMNS].sum(axis=1, min_count=len(EXPORT_COLUMNS))
             - power[IMPORT_COLUMNS].sum(axis=1, min_count=len(IMPORT_COLUMNS))
         ),
+        **by_border,
     })
 
 
