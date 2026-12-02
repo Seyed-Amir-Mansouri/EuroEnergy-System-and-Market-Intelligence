@@ -17,6 +17,7 @@ class ClearingResult:
     areas: pd.DataFrame
     dispatch: pd.Series
     exchanges: pd.Series
+    flow_based: pd.DataFrame | None = None
 
 
 class Market:
@@ -42,8 +43,21 @@ class Market:
             shape=(n_area, n_offer + n_area + n_corridor),
         )
         self.objective = np.r_[offers.price, np.full(n_area, VALUE_OF_LOST_LOAD), np.zeros(n_corridor)]
+        self.net_exports = -self.balance[:, n_offer + n_area:]
 
-    def clear(self, demand, availability, lower, upper):
+    def _flow_based_rows(self, constraints, supply_columns):
+        ptdf, ram = constraints.ptdf, constraints.ram_mw
+        if (ptdf.empty or not ptdf.index.is_unique or not ptdf.columns.is_unique
+                or not ptdf.index.equals(ram.index) or not ptdf.columns.isin(self.areas).all()):
+            raise ValueError("Flow-based coefficients must match the margin rows and refer to known market areas")
+        coefficients = ptdf.reindex(columns=self.areas, fill_value=0).to_numpy(dtype=float)
+        margins = ram.to_numpy(dtype=float)
+        if not np.isfinite(coefficients).all() or not np.isfinite(margins).all():
+            raise ValueError("Flow-based coefficients and margins must be finite")
+        trades = sparse.csc_matrix(coefficients) @ self.net_exports
+        return sparse.hstack((sparse.csc_matrix((len(ram), supply_columns)), trades), format="csc"), margins
+
+    def clear(self, demand, availability, lower, upper, *, flow_based=None):
         demand = np.asarray(demand, dtype=float)
         availability = np.asarray(availability, dtype=float)
         lower = np.asarray(lower, dtype=float)
@@ -58,8 +72,11 @@ class Market:
             np.r_[np.zeros(len(availability) + len(demand)), lower],
             np.r_[availability, demand, upper],
         ))
+        flow_rows, margins = (None, None)
+        if flow_based is not None:
+            flow_rows, margins = self._flow_based_rows(flow_based, len(availability) + len(demand))
         result = linprog(
-            self.objective, A_eq=self.balance, b_eq=demand, bounds=bounds, method="highs",
+            self.objective, A_eq=self.balance, b_eq=demand, A_ub=flow_rows, b_ub=margins, bounds=bounds, method="highs",
         )
         n_area = len(self.areas)
         variable_count = len(self.objective)
@@ -69,9 +86,13 @@ class Market:
             # Preserve the input schedules and expose inconsistent external balances.
             identity = sparse.eye(n_area, format="csc")
             balance = sparse.hstack((self.balance, identity, -identity), format="csc")
+            extended_flows = None
+            if flow_rows is not None:
+                extended_flows = sparse.hstack((flow_rows, sparse.csc_matrix((len(margins), 2 * n_area))), format="csc")
             result = linprog(
                 np.r_[self.objective, np.full(2 * n_area, UNMODELLED_BALANCE_COST)],
                 A_eq=balance, b_eq=demand,
+                A_ub=extended_flows, b_ub=margins,
                 bounds=np.vstack((bounds, np.tile((0, np.inf), (2 * n_area, 1)))),
                 method="highs",
             )
@@ -89,8 +110,18 @@ class Market:
             "unmodelled_absorption_mw": external[1],
             "balance_residual_mw": balance @ result.x - demand,
         }, index=self.areas)
+        flow_report = None
+        if flow_rows is not None:
+            used = flow_rows @ result.x[:variable_count]
+            flow_report = pd.DataFrame({
+                "ptdf_weighted_net_export_mw": used,
+                "ram_mw": margins,
+                "slack_mw": margins - used,
+                "marginal_value_eur_per_mwh": -result.ineqlin.marginals,
+            }, index=flow_based.ram_mw.index.rename("constraint"))
         return ClearingResult(
             values,
             pd.Series(result.x[:generation_end], index=self.offers.index, name="generation_mw"),
             pd.Series(result.x[demand_end:variable_count], index=self.corridors.index, name="exchange_mw"),
+            flow_report,
         )
