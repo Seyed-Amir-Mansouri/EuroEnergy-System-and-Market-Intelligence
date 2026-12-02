@@ -24,6 +24,14 @@ SWISS_BORDERS = {"AT--CH": "AT", "CH--DE-LU": "DE", "CH--FR": "FR", "CH--IT": "I
 TOLERANCE_MW = 1e-5
 
 
+def _nodal_allocation(grid, buses, areas):
+    allocation = pd.get_dummies(buses.area, dtype=float).reindex(columns=areas, fill_value=0)
+    allocation = allocation.mul(bus_weights(grid).reindex(buses.index, fill_value=0), axis=0)
+    if allocation.sum().le(0).any():
+        raise ValueError("The grid needs at least one allocated substation in every market area")
+    return allocation.div(allocation.sum(axis=0), axis=1)
+
+
 def _regional_grid(grid, corridors):
     endpoints = grid.branches[["bus0", "bus1"]].assign(
         area0=grid.branches.bus0.map(grid.buses.area), area1=grid.branches.bus1.map(grid.buses.area),
@@ -56,11 +64,7 @@ def _regional_grid(grid, corridors):
     transfer_weights = covered.pivot_table(
         index="inside_bus", columns="border", values="signed_weight", aggfunc="sum",
     ).reindex(index=region.buses.index, fill_value=0).fillna(0)
-    allocation = pd.get_dummies(region.buses.area, dtype=float).reindex(columns=REGION, fill_value=0)
-    allocation = allocation.mul(bus_weights(grid).reindex(region.buses.index, fill_value=0), axis=0)
-    if allocation.sum().le(0).any():
-        raise ValueError("The connected region needs at least one allocated substation in every market area")
-    allocation = allocation.div(allocation.sum(axis=0), axis=1)
+    allocation = _nodal_allocation(grid, region.buses, REGION)
     return region, allocation, transfer_weights, cut.border.dropna().nunique(), detached_buses
 
 
@@ -89,7 +93,7 @@ def _solve_chunk(region, indices, powers):
         for border, neighbour in zip(SWISS_BORDERS, ("AT", "DE-LU", "FR", "IT"), strict=True)
     }
     if any(not direction.any() for direction in border_direction.values()):
-        raise ValueError("The reduced grid needs physical branches at all four Swiss borders")
+        raise ValueError("The grid needs physical branches at all four Swiss borders")
     thermal = region.branches.rating_mw.to_numpy()
     swiss_branches = area0.eq("CH") | area1.eq("CH")
     for period, (injection, up, generation, load) in zip(indices, powers, strict=True):
@@ -144,9 +148,11 @@ def _redispatch_day_check(status, days, resolution):
 
 
 def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output, *, resolution=60,
-                          workers=1, start=None, end=None, redispatch_days=()):
+                          workers=1, start=None, end=None, redispatch_days=(), network_scope="regional"):
     if resolution not in (15, 60) or workers < 1:
         raise ValueError("Use a 15- or 60-minute resolution and at least one worker")
+    if network_scope not in ("regional", "europe"):
+        raise ValueError("The grid scope must be regional or europe")
     replay_dir = Path(replay_dir)
     replay = json.loads((replay_dir / "summary.json").read_text(encoding="utf-8"))
     archived_first, archived_last = map(_quarter_hour, (replay["start"], replay["end_exclusive"]))
@@ -163,10 +169,17 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     exchanges = _quarterly(replay_dir / "border_exchanges.csv", timeline, "border", ["simulated_exchange_mw"])
     exchanges = exchanges["simulated_exchange_mw"]
     grid = load_grid(Path(data) / "grid")
-    region, allocation, cut, cut_borders, detached = _regional_grid(grid, exchanges.columns)
+    if network_scope == "regional":
+        region, allocation, cut, cut_borders, detached = _regional_grid(grid, exchanges.columns)
+        areas = REGION
+    else:
+        region, areas = grid, replay["market_areas"]
+        allocation = _nodal_allocation(grid, grid.buses, areas)
+        cut = pd.DataFrame(index=grid.buses.index)
+        cut_borders = detached = 0
 
     def area_values(frame, field):
-        return frame[field].reindex(columns=REGION)
+        return frame[field].reindex(columns=areas)
 
     generation = area_values(supply, "generation_mw")
     loads = area_values(zonal, "demand_mw") - area_values(zonal, "unserved_mw")
@@ -175,7 +188,7 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     scheduled_cut = exchanges[cut.columns]
     required = (generation, loads, extra, spare, scheduled_cut, exchanges.reindex(columns=SWISS_BORDERS))
     if any(frame.isna().any().any() for frame in required):
-        raise ValueError("The market replay does not cover every regional input quarter-hour")
+        raise ValueError("The market replay does not cover every grid input quarter-hour")
     node_weights = allocation.T.to_numpy()
     nodal_load = _mean_blocks(loads, resolution).to_numpy() @ node_weights
     nodal_generation = _mean_blocks(generation, resolution).to_numpy() @ node_weights
@@ -185,7 +198,7 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     )
     mismatch = float(np.abs(injection.sum(axis=1)).max())
     if mismatch > 1e-4:
-        raise ValueError(f"Regional market injections and boundary schedules differ by up to {mismatch:.3f} MW")
+        raise ValueError(f"Market injections and boundary schedules differ by up to {mismatch:.3f} MW")
     headroom = _mean_blocks(spare, resolution).to_numpy() @ node_weights
     powers = np.stack((injection, headroom, nodal_generation, nodal_load), axis=1)
     intervals = pd.date_range(first, last, freq=f"{resolution}min", inclusive="left", name=TIMESTAMP)
@@ -233,7 +246,8 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     summary = {
         "start": first.isoformat(), "end_exclusive": last.isoformat(), "resolution_minutes": resolution,
         "market_manifest_sha256": replay.get("market_input_manifest_sha256"), "periods_solved": len(status),
-        "areas": REGION, "buses": len(region.buses), "branches": len(region.branches), "detached_buses": detached,
+        "network_scope": network_scope, "areas": areas, "buses": len(region.buses),
+        "branches": len(region.branches), "detached_buses": detached,
         "outer_boundaries_with_market_schedules": len(cut.columns), "outer_boundaries": cut_borders,
         "max_scheduled_regional_imbalance_mw": mismatch, "scoreable_periods": int(eligible.sum()),
         "market_diagnostic_periods": int(status.market_diagnostic.sum()),

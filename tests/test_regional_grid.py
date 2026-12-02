@@ -1,7 +1,11 @@
+import json
+
 import pandas as pd
+import pytest
 
 from euroenergy.grid import Grid
-from euroenergy.regional_grid import _mean_blocks, _regional_grid
+from euroenergy.grid_scope_audit import compare_swiss_grid_scopes
+from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid
 
 
 def test_regional_cut_reweights_detached_bus_without_losing_scheduled_trade():
@@ -29,3 +33,34 @@ def test_hourly_observation_requires_all_four_quarters():
     averaged = _mean_blocks(values, 60)
     assert averaged.flow.iloc[0] == 50
     assert pd.isna(averaged.flow.iloc[1])
+
+
+def test_scope_comparison_uses_common_diagnostic_mask_and_separates_net_flow_error(tmp_path):
+    start, end = "2026-03-23T00:00Z", "2026-03-23T02:00Z"
+    timeline = pd.date_range(start, end, freq="h", inclusive="left")
+    keys = pd.MultiIndex.from_product([timeline, SWISS_BORDERS], names=["utc_start", "border"]).to_frame(index=False)
+    pattern = [2, -2, 2, -2]
+    for scope, after, eligible in (
+        ("regional", [2] * 4 + pattern, [True] * 8),
+        ("europe", pattern * 2, [True] * 4 + [False] * 4),
+    ):
+        folder = tmp_path / scope
+        folder.mkdir()
+        (folder / "nodal_scorecard.json").write_text(json.dumps({
+            "network_scope": scope, "start": start, "end_exclusive": end, "resolution_minutes": 60,
+            "market_manifest_sha256": "same market", "operator_sha256": {"physical": "same observations"},
+            "grid_diagnostic_periods": 0 if scope == "regional" else 1,
+        }), encoding="utf-8")
+        keys.assign(
+            swissgrid_physical_mw=0.0, market_schedule_mw=1.0, model_before_mw=3.0, model_after_mw=after,
+            eligible_for_scoring=eligible,
+        ).to_csv(folder / "nodal_border_comparison.csv", index=False)
+
+    report = compare_swiss_grid_scopes(tmp_path / "regional", tmp_path / "europe", tmp_path / "results")
+    all_periods = report["samples"]["all_periods"]
+    assert all_periods["regional_after"]["net_component_of_squared_error"] == pytest.approx(0.5)
+    assert all_periods["europe_after"]["net_component_of_squared_error"] == pytest.approx(0.0)
+    clean = report["samples"]["both_without_diagnostics"]
+    assert clean["regional_after"]["matched_periods"] == clean["europe_after"]["matched_periods"] == 4
+    assert clean["regional_after"]["net_exchange_mae_mw"] == 8
+    assert clean["europe_after"]["net_exchange_mae_mw"] == 0

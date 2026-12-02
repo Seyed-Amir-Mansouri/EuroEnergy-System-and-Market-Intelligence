@@ -36,3 +36,24 @@ The run solved all 168 hourly periods and matched 672 measured border-hours. The
 | Nodal flow after redispatch | 921.4 | 938.4 |
 
 The commercial schedule had lower flow error on each of the four borders. France had the largest post-redispatch error at 1,369 MW across the full week. The replay produced Swiss adjustments on two of the three dates with published redispatch. That day-level overlap leaves action volume, activation timing and congestion location to be validated.
+
+## Test the effect of the regional cut
+
+The European case keeps the full physical network and takes zonal injections from the same market replay. It uses no regional cut injections. The comparison validates the timestamps and checks that the two runs contain the same commercial schedules and metered flows.
+
+```powershell
+python -m euroenergy swiss-grid-replay --schedules data/raw/swissgrid/Grenzfluesse-2026.csv --metered data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx --resolution 60 --network-scope europe --workers 8 --redispatch-day 2026-03-23 --redispatch-day 2026-03-25 --redispatch-day 2026-03-26 --output outputs/swiss-grid-europe-week
+python -m euroenergy swiss-grid-compare --regional outputs/swiss-grid-march-week --europe outputs/swiss-grid-europe-week --output outputs/swiss-grid-scope-comparison
+```
+
+`grid_scope_comparison.csv` reports mean absolute error and bias for each border and the four borders pooled. The JSON also reports the error in total Swiss exchange and the share of squared border error associated with that total. The latter is the squared projection of the four border errors onto their common mean. The remaining squared error measures disagreement in the distribution of flow across borders. Both comparisons use all observed periods and the intersection of periods that are free of market or grid diagnostics in both runs.
+
+The full network solved all 168 hours with 6,737 buses and 9,974 branches. The 141 grid diagnostic hours in the regional case fell to zero. Four hours still had market diagnostics. The table shows physical flow MAE in MW on identical samples.
+
+| Observations | Commercial schedule | Regional after redispatch | Europe after redispatch |
+| --- | ---: | ---: | ---: |
+| All four borders, 168 hours | 633.8 | 921.4 | 851.8 |
+| All four borders, 26 hours free of diagnostics in both runs | 619.8 | 938.4 | 885.3 |
+| Switzerland–France, 168 hours | 906.6 | 1,369.2 | 1,260.7 |
+
+Across the full week, total Swiss net exchange had a 129 MW mean absolute error after European redispatch. Differences in that total account for 0.47% of the squared border errors. The model still differs substantially from the observed distribution of flow among the four borders. The commercial schedule retained the lowest error on each border.
