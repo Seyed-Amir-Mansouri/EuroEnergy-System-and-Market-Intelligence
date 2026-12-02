@@ -31,6 +31,7 @@ GOSGEN_NET_MW = 1_010.0
 GOSGEN_MARCH_NET_MWH = 173_520.0
 QUARTER_HOUR = pd.Timedelta(minutes=15)
 SEPARATE_MARKETS = {"AL", "BA", "CH", "GB", "ME", "MD", "MK", "RS", "UA", "XK"}
+TRANSFER_CASES = ("symmetric_peak", "directional_peak")
 TIME_ZONES = {
     "AL": "Tirane", "AT": "Vienna", "BA": "Sarajevo", "BE": "Brussels",
     "BG": "Sofia", "CH": "Zurich", "CZ": "Prague", "DE": "Berlin", "DK": "Copenhagen",
@@ -240,7 +241,22 @@ def _interpolate_load(load, max_gap=12):
     return load.where(~missing | size.gt(max_gap), candidate)
 
 
-def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["reference"]):
+def _transfer_limits(calibration_trade, rating, *, directional=False):
+    low, high = calibration_trade.min(), calibration_trade.max()
+    if directional and calibration_trade.count() >= 96 and low < 0 < high:
+        return -low, high, "directional_pre_replay_trade_peaks"
+    if pd.notna(low) and max(-low, high) > 0:
+        peak = max(-low, high)
+        return peak, peak, "observed_pre_replay_trade_peak"
+    fallback = min(rating * 0.30, 2_500)
+    return fallback, fallback, "30_percent_of_grid_rating_capped_at_2500_mw"
+
+
+def load_history(
+    folder, grid, timeline, start, offer_assumptions=OFFER_CASES["reference"], *, transfer_case="symmetric_peak",
+):
+    if transfer_case not in TRANSFER_CASES:
+        raise ValueError(f"Unknown transfer case: {transfer_case}")
     folder = Path(folder)
     prices = _load_prices(folder, timeline)
     study = timeline[timeline >= start]
@@ -353,19 +369,19 @@ def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["r
             continue
         key = f"{a}--{b}"
         reference = observed_trade.get(key, pd.Series(np.nan, index=timeline))
-        peak = reference.reindex(calibration).abs().max()
         fixed = a in SEPARATE_MARKETS or b in SEPARATE_MARKETS
-        limit = peak if pd.notna(peak) and peak > 0 else min(rating * 0.30, 2_500)
+        reverse, forward, basis = _transfer_limits(
+            reference.reindex(calibration), rating, directional=transfer_case == "directional_peak" and not fixed,
+        )
         corridors.append({
             "border": key, "origin": a, "destination": b,
-            "limit_mw": limit, "fixed_trade": fixed,
-            "capacity_basis": ("observed_pre_replay_trade_peak" if pd.notna(peak) and peak > 0
-                               else "30_percent_of_grid_rating_capped_at_2500_mw"),
+            "limit_mw": max(reverse, forward), "fixed_trade": fixed,
+            "capacity_basis": basis, "reverse_limit_mw": reverse, "forward_limit_mw": forward,
         })
         references[key] = reference.reindex(study)
     corridor_frame = pd.DataFrame(
         corridors, columns=["border", "origin", "destination", "limit_mw",
-                            "fixed_trade", "capacity_basis"]
+                            "fixed_trade", "capacity_basis", "reverse_limit_mw", "forward_limit_mw"],
     ).set_index("border")
     coverage += [
         {"country": country, "market_status": "outside_source_grid", "grid_buses": 0, "price_series": ""}

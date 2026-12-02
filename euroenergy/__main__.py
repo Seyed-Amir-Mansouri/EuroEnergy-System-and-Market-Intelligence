@@ -5,7 +5,7 @@ import json
 
 from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
 from euroenergy.example import example
-from euroenergy.history import OFFER_CASES
+from euroenergy.history import OFFER_CASES, TRANSFER_CASES
 from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scorecard import run_scorecard
@@ -13,6 +13,7 @@ from euroenergy.sources import acquire
 from euroenergy.swiss_balance import run_swiss_balance_audit, run_swiss_input_sensitivity
 from euroenergy.swiss_price import acquire_swiss_price_data, run_swiss_price_forecast
 from euroenergy.swiss_schedule import run_swiss_schedule_audit
+from euroenergy.transfer_audit import run_transfer_audit
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -26,6 +27,7 @@ def main():
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
+    transfer_audit = commands.add_parser("transfer-audit", help="Compare border outcomes from two replay transfer cases")
     scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
     swiss = commands.add_parser("swiss-schedule-audit", help="Compare fixed Swiss schedules with the Swissgrid CSV")
     balance = commands.add_parser("swiss-balance-audit", help="Compare Swiss demand and generation with metered energy")
@@ -43,9 +45,13 @@ def main():
     replay.add_argument("--end", default=SOURCE_END)
     replay.add_argument("--grid-interval")
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
-    replay.add_argument("--output", help="Results directory. A non-reference offer case requires an explicit path.")
+    replay.add_argument("--transfer-case", choices=TRANSFER_CASES, default="symmetric_peak")
+    replay.add_argument("--output", help="Results directory. Required for an alternative offer or transfer case.")
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scorecard.add_argument("--border-spreads", action="store_true", help="Also score spreads between directly connected price zones")
+    transfer_audit.add_argument("--reference", required=True, help="Reference replay directory")
+    transfer_audit.add_argument("--experiment", required=True, help="Experiment replay directory")
+    transfer_audit.add_argument("--output", required=True, help="Comparison output directory")
     scarcity.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
     swiss.add_argument("--swissgrid-csv", required=True, help="Swissgrid annual cross-border commercial schedule CSV")
@@ -76,17 +82,23 @@ def main():
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
     elif args.command == "replay":
-        if args.offer_case != "reference" and not args.output:
-            replay.error("--output is required for a non-reference offer case")
+        if (args.offer_case != "reference" or args.transfer_case != "symmetric_peak") and not args.output:
+            replay.error("--output is required for an alternative offer or transfer case")
         summary = run_replay(
             args.data, args.output or "outputs/europe-march-2026", args.source_start, args.source_end,
-            args.start, args.end, args.grid_interval, offer_case=args.offer_case,
+            args.start, args.end, args.grid_interval, offer_case=args.offer_case, transfer_case=args.transfer_case,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scorecard":
         print(json.dumps(run_scorecard(
             args.data, args.replay_dir, args.source_start, args.source_end, border_spreads=args.border_spreads,
         ), indent=2))
+    elif args.command == "transfer-audit":
+        try:
+            summary = run_transfer_audit(args.reference, args.experiment, args.output)
+        except ValueError as error:
+            transfer_audit.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
     elif args.command == "scarcity-audit":
         summary = run_scarcity_audit(args.data, args.replay_dir, args.source_start, args.source_end, args.areas)
         print(json.dumps(summary, indent=2))
