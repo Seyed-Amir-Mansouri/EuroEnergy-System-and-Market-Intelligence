@@ -33,3 +33,34 @@ The comparison retained 14,564 zone-interval pairs and excluded 220 diagnostic p
 The reconstruction missed all 577 observed negative-price pairs. Daily persistence identified 376 and weekly persistence identified 209. The structural model also reached its load-shortage price in some areas. These results identify two targets for the next experiment: test better supply availability and boundary capacity assumptions for scarcity intervals, and test offer behaviour in negative-price intervals. Keep the two persistence benchmarks in the evaluation.
 
 See the [offer and capacity sensitivity study](offer-sensitivity.md) for the first tests of those mechanisms.
+
+## Cross-border price spreads
+
+```bash
+python -m euroenergy scorecard --border-spreads
+python -m euroenergy replay --offer-case swiss_nuclear_restart --output outputs/swiss-nuclear-restart
+python -m euroenergy scorecard --replay-dir outputs/swiss-nuclear-restart --border-spreads
+```
+
+The optional scorecard subtracts the destination price from the origin price for each border in the market replay. It requires observed prices at both modelled geographies and compares reconstruction, daily persistence, weekly persistence and a zero-spread baseline. Each border uses the coarser of its two native price intervals. A period is scored only when every quarter-hour is eligible for all methods at both endpoints. Direction accuracy is measured on observed spreads larger than EUR 1/MWh in absolute value. An estimated spread within EUR 1/MWh counts as no price separation.
+
+The CSV `border_spread_scorecard.csv` records errors, direction accuracy and sample sizes by border and method. The JSON `border_spread_scorecard.json` records the source manifest, the sign convention and why borders were excluded.
+
+The reference replay matched 34 of 69 borders. The remaining 35 lacked an eligible price series at one or both endpoints. The table shows the median of the individual border MAEs in EUR/MWh.
+
+| Exchange treatment in replay | Borders | Reconstruction | Previous day | Previous week | Zero spread |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Optimized | 26 | 14.51 | 19.61 | 17.43 | **14.41** |
+| Fixed | 8 | 65.88 | 39.11 | 34.00 | **33.29** |
+
+On borders with optimized exchanges, the reconstruction identified the higher-priced side in 11.8% of the 9,772 separated periods. Weekly persistence identified it in 54.0%. Weekly persistence was better at identifying the higher-priced side despite its larger median MAE.
+
+The Swiss nuclear-restart case reduced spread MAE on all three scored Swiss borders. Both runs used the same 164 hourly periods on each border. The table compares the restart case with the reference reconstruction and the lowest-error simple benchmark on each border.
+
+| Border | Reference | Swiss nuclear restart | Best simple benchmark |
+| --- | ---: | ---: | ---: |
+| Austria–Switzerland | 377.75 | 239.66 | **22.44** (zero spread) |
+| Switzerland–Germany/Luxembourg | 396.79 | 259.90 | **38.89** (previous week) |
+| Switzerland–France | 400.76 | 264.01 | **38.49** (previous week) |
+
+The restart case identified the higher-priced side less often than the reference case on each of these borders. Switzerland–Italy lacked a same-area Italian price in the replay. These one-week reconstruction results measure wholesale price differences. Validation of physical congestion requires grid observations.

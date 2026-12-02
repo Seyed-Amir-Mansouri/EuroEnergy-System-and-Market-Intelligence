@@ -3,7 +3,15 @@ import json
 import pandas as pd
 import pytest
 
-from euroenergy.scorecard import OBSERVED, PREDICTIONS, RECONSTRUCTION, _lagged_prices, _metrics, run_scorecard
+from euroenergy.scorecard import (
+    OBSERVED,
+    PREDICTIONS,
+    RECONSTRUCTION,
+    _lagged_prices,
+    _metrics,
+    _write_border_scorecard,
+    run_scorecard,
+)
 from euroenergy.sources import market_folder
 
 
@@ -77,3 +85,31 @@ def test_scorecard_compares_all_methods_on_the_same_intervals(tmp_path):
     assert scores["reconstruction"]["negative_price_recall"] == 1
     assert [row["mae_eur_per_mwh"] for row in scores.values()] == pytest.approx([2, 30, 40])
     assert len(pd.read_csv(replay_dir / "price_scorecard.csv")) == 6
+
+
+def test_border_scorecard_uses_the_coarser_resolution_and_requires_complete_periods(tmp_path):
+    utc = pd.date_range("2026-03-23T00:00Z", periods=8, freq="15min")
+    origin = pd.DataFrame({
+        OBSERVED: [50, 70] * 4,
+        RECONSTRUCTION: [48, 52] * 4,
+        PREDICTIONS["previous_day"]: 60.0,
+        PREDICTIONS["previous_week"]: 45.0,
+    }, index=utc)
+    destination = pd.DataFrame(50.0, columns=origin.columns, index=utc[:-1])
+    pd.DataFrame({
+        "border": ["AT--CH", "AT--CH", "CH--IT"],
+        "origin": ["AT", "AT", "CH"],
+        "destination": ["CH", "CH", "IT"],
+        "fixed_trade": [True, True, True],
+    }).to_csv(tmp_path / "border_exchanges.csv", index=False)
+
+    report = _write_border_scorecard(tmp_path, {"AT": (origin, 15), "CH": (destination, 60)}, utc, {})
+    assert report["matched_borders"] == 1
+    assert report["excluded_borders"] == {"CH--IT": "missing_same_area_price_series"}
+    rows = pd.read_csv(tmp_path / "border_spread_scorecard.csv").set_index("model")
+    assert rows["native_minutes"].eq(60).all()
+    assert rows["expected_periods"].eq(2).all()
+    assert rows["common_periods"].eq(1).all()
+    assert rows["fixed_trade_in_replay"].all()
+    assert rows["spread_mae_eur_per_mwh"].tolist() == pytest.approx([10, 0, 15, 10])
+    assert rows["direction_hits"].tolist() == [0, 1, 0, 0]
