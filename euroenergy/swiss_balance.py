@@ -7,7 +7,7 @@ from pathlib import Path
 import pandas as pd
 
 from euroenergy.history import OFFER_PRICES, _read, _series_frame
-from euroenergy.scarcity import TOLERANCE_MW, _net_exports
+from euroenergy.scarcity import TOLERANCE_MW, _net_exports, _shortfall
 from euroenergy.sources import market_folder
 
 
@@ -121,4 +121,77 @@ def run_swiss_balance_audit(root, replay_dir, source_start, source_end, swissgri
     }
     rows.to_csv(replay_dir / "swissgrid_balance_comparison.csv")
     (replay_dir / "swissgrid_balance_audit.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
+
+
+def run_swiss_input_sensitivity(replay_dir):
+    replay_dir = Path(replay_dir)
+    balance_path = replay_dir / "swissgrid_balance_comparison.csv"
+    schedule_path = replay_dir / "swissgrid_shortfall_comparison.csv"
+    balance = pd.read_csv(balance_path, parse_dates=["utc_start"]).set_index("utc_start", verify_integrity=True).sort_index()
+    schedule = pd.read_csv(schedule_path, parse_dates=["utc_start"]).set_index("utc_start", verify_integrity=True).sort_index()
+    pairs = {
+        "archived_load_mw": "demand_mw",
+        "archived_scheduled_net_export_mw": "archived_net_export_mw",
+        "replay_shortfall_mw": "unserved_mw",
+    }
+    if not balance.index.equals(schedule.index) or not balance.diagnostic_interval.equals(schedule.diagnostic_interval):
+        raise ValueError("The balance and schedule audits must come from the same Swiss replay")
+    for left, right in pairs.items():
+        if not (balance[left] - schedule[right]).abs().le(TOLERANCE_MW).all():
+            raise ValueError(f"The balance and schedule audits disagree on {left}")
+
+    measured = ["swissgrid_load_mw", "swissgrid_generation_mw", "swissgrid_net_export_mw"]
+    rows = balance[[*pairs, "swissgrid_load_mw", "swissgrid_generation_mw", "diagnostic_interval"]].join(
+        schedule[["available_mw", "swissgrid_net_export_mw"]],
+    )
+    eligible = rows.loc[~rows.diagnostic_interval]
+    matched = eligible.dropna(subset=["available_mw", *measured]).copy()
+    if matched.empty:
+        raise ValueError("There are no complete non-diagnostic Swiss intervals for the sensitivity")
+    available = matched.available_mw
+    archived_shortfall = _shortfall(matched.archived_load_mw, available, matched.archived_scheduled_net_export_mw)
+    if not (archived_shortfall - matched.replay_shortfall_mw).abs().le(TOLERANCE_MW).all():
+        raise ValueError("Archived load, capacity and schedules do not reproduce the replay shortfalls")
+    metered_floor = matched.swissgrid_generation_mw.clip(lower=available)
+    matched["metered_generation_floor_mw"] = metered_floor
+    input_cases = {
+        "replay_inputs": (matched.archived_load_mw, available),
+        "metered_load": (matched.swissgrid_load_mw, available),
+        "metered_generation_floor": (matched.archived_load_mw, metered_floor),
+        "both_metered_inputs": (matched.swissgrid_load_mw, metered_floor),
+    }
+    schedules = {
+        "archived_schedule": matched.archived_scheduled_net_export_mw,
+        "swissgrid_intraday_schedule": matched.swissgrid_net_export_mw,
+    }
+    results = {}
+    original = matched.replay_shortfall_mw.gt(TOLERANCE_MW)
+    for schedule_name, exports in schedules.items():
+        baseline = _shortfall(matched.archived_load_mw, available, exports).gt(TOLERANCE_MW)
+        cases = {}
+        for case_name, (load, supply) in input_cases.items():
+            deficit = _shortfall(load, supply, exports)
+            is_shortfall = deficit.gt(TOLERANCE_MW)
+            matched[f"{schedule_name}_{case_name}_shortfall_mw"] = deficit
+            cases[case_name] = {
+                "shortfall_intervals": int(is_shortfall.sum()),
+                "shortfall_mwh": float(deficit.sum() / 4),
+                "shortfalls_removed": int((baseline & ~is_shortfall).sum()),
+                "shortfalls_added": int((~baseline & is_shortfall).sum()),
+            }
+        results[schedule_name] = cases
+
+    summary = {
+        "inputs_sha256": {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in (balance_path, schedule_path)},
+        "replay_intervals": len(rows),
+        "diagnostic_intervals": len(rows) - len(eligible),
+        "missing_input_intervals": len(eligible) - len(matched),
+        "matched_nondiagnostic_intervals": len(matched),
+        "original_shortfall_intervals": int(original.sum()),
+        "metered_generation_above_capacity_intervals": int((metered_floor - available).gt(TOLERANCE_MW).sum()),
+        "cases_by_schedule": results,
+    }
+    matched.to_csv(replay_dir / "swiss_input_sensitivity.csv")
+    (replay_dir / "swiss_input_sensitivity.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary

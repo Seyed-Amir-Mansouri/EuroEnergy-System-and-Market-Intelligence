@@ -62,6 +62,19 @@ The other balance combines the archived hourly load, archived generation summed 
 
 In the shortfall intervals, Swissgrid reports substantially more generation than the archived fuel totals. Over the full week the gap reverses on average. A uniform capacity uplift would miss that variation. The residual also reflects the use of commercial schedules with observed power and differences in temporal and geographic coverage. These comparisons do not attribute the generation gap to an individual fuel or establish the availability known at auction time.
 
+## Demand and generation sensitivity
+
+The sensitivity evaluates the Gösgen recovery replay over 662 common quarter-hours after excluding 10 diagnostic intervals. Within each set of schedules, it holds net exports fixed and recomputes the Swiss balance with the original inputs, Swissgrid metered total consumption, and a floor equal to metered generation. The floor only raises the market capacity proxy where observed generation exceeded it, in 26 intervals.
+
+| Load and generation inputs | Archived schedules, shortfalls | Archived schedules, unmet MWh | Swissgrid intraday, shortfalls | Swissgrid intraday, unmet MWh |
+| --- | ---: | ---: | ---: | ---: |
+| Recovery replay | 35 | 4,764 | 35 | 5,263 |
+| Metered load | 24 | 3,233 | 27 | 3,295 |
+| Metered generation floor | 27 | 1,786 | 27 | 2,285 |
+| Both metered inputs | 8 | 30 | 10 | 39 |
+
+The two domestic input changes remove more than 99% of modelled unmet energy under either schedule source. They introduce no new shortfall intervals in this sample. The generation floor uses realized output after delivery and does not change any fuel-specific offers. This local balance sensitivity establishes the importance of consistent Swiss input coverage. It does not re-clear neighbouring markets or validate a day-ahead forecast.
+
 ## Day-ahead schedule comparison
 
 The day-ahead audit requests ENTSO-E scheduled commercial exchanges (`A09`, contract `A01`) in both directions for each Swiss border. It uses Italy North for the Italian boundary. ENTSO-E defines this horizon as the schedules through the day-ahead nomination cut-off, including earlier nominations. [ENTSO-E Scheduled Commercial Exchanges](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583853635092-Scheduled-Commercial-Exchanges-12-1-F)
@@ -104,6 +117,14 @@ python -m euroenergy swiss-balance-audit --swissgrid-xlsx data/raw/swissgrid/Ene
 ```
 
 The command writes `swissgrid_balance_audit.json` with the source checksums and statistics, and `swissgrid_balance_comparison.csv` with the interval-level inputs and residuals.
+
+After both Swissgrid audits have run on the same recovery replay, run the domestic input sensitivity.
+
+```bash
+python -m euroenergy swiss-input-sensitivity
+```
+
+It writes `swiss_input_sensitivity.json` and `swiss_input_sensitivity.csv` in the replay directory. The JSON includes source report hashes, coverage and shortfalls introduced or removed by each case. The CSV contains the matched quarter-hours for all eight cases.
 
 On a connection that can reach the ENTSO-E API, set `ENTSOE_API_KEY` in the environment and run the day-ahead audit.
 
