@@ -7,7 +7,7 @@ import pytest
 from euroenergy.clearing import Market
 from euroenergy.example import example
 from euroenergy.grid import load_grid
-from euroenergy.history import _interpolate_load, _series_frame
+from euroenergy.history import OFFER_CASES, _interpolate_load, _offer_segments, _series_frame
 from euroenergy.replay import _quarter_hour, run_replay
 
 
@@ -30,6 +30,21 @@ def test_inconsistent_fixed_trade_preserves_schedule_and_exposes_missing_supply(
     assert result.areas.loc["A", "unmodelled_generation_mw"] == pytest.approx(30)
     assert result.areas.loc["B", "unmodelled_generation_mw"] == pytest.approx(0)
     assert result.areas.balance_residual_mw.abs().max() < 1e-8
+
+
+def test_inflexible_offer_can_clear_negative_without_adding_capacity():
+    index = pd.date_range("2026-03-16T00:00Z", periods=4, freq="15min")
+    generation = pd.Series([50, 50, 60, 200], index=index)
+    segments = list(_offer_segments(
+        generation, index[:3], index[3:], "Nuclear", 18, OFFER_CASES["inflexible"],
+    ))
+    offers = pd.DataFrame({"area": ["A", "A"], "price": [segment[1] for segment in segments]})
+    capacity = [segment[2] for segment in segments]
+    assert capacity == pytest.approx([50, 16])
+    borders = pd.DataFrame(columns=["origin", "destination"])
+    market = Market(["A"], offers, borders)
+    assert market.clear([40], capacity, [], []).areas.simulated_price_eur_per_mwh["A"] == -5
+    assert market.clear([55], capacity, [], []).areas.simulated_price_eur_per_mwh["A"] == 18
 
 
 def test_hourly_observations_expire_at_native_boundary():

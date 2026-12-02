@@ -31,3 +31,5 @@ Mean absolute error in EUR/MWh. Each row compares the methods on identical inter
 The comparison retained 14,564 zone-interval pairs and excluded 220 diagnostic pairs in the matched geography. Both persistence references were available for all retained pairs. Weekly persistence had the lowest mean absolute error in 14 zones, daily persistence in six, and the structural reconstruction in two.
 
 The reconstruction missed all 577 observed negative-price pairs. Daily persistence identified 376 and weekly persistence identified 209. The structural model also reached its load-shortage price in some areas. These results identify two targets for the next experiment: test better supply availability and boundary capacity assumptions for scarcity intervals, and test offer behaviour in negative-price intervals. Keep the two persistence benchmarks in the evaluation.
+
+See the [offer and capacity sensitivity study](offer-sensitivity.md) for the first tests of those mechanisms.

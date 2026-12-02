@@ -20,6 +20,8 @@ OFFER_PRICES = {
     "Others": 125, "Marine": 5,
 }
 AS_OBSERVED = {"Wind offshore", "Wind onshore", "Solar", "Hydro Run-of-River", "Marine"}
+VARIABLE_RENEWABLES = {"Wind offshore", "Wind onshore", "Solar"}
+INFLEXIBLE_FUELS = {"Nuclear", "Waste", "Geothermal"}
 SEPARATE_MARKETS = {"AL", "BA", "CH", "GB", "ME", "MD", "MK", "RS", "UA", "XK"}
 TIME_ZONES = {
     "AL": "Tirane", "AT": "Vienna", "BA": "Sarajevo", "BE": "Brussels",
@@ -61,6 +63,46 @@ class ReplayInputs:
     reference_exchange: pd.DataFrame
     prices: dict
     coverage: pd.DataFrame
+
+
+@dataclass(frozen=True)
+class OfferAssumptions:
+    inflexible_price_eur_per_mwh: float | None = None
+    renewable_headroom: float = 0.0
+    dispatchable_headroom: float = 0.10
+
+
+OFFER_CASES = {
+    "reference": OfferAssumptions(),
+    "inflexible": OfferAssumptions(inflexible_price_eur_per_mwh=-5),
+    "renewable_headroom": OfferAssumptions(renewable_headroom=0.15),
+    "inflexible_renewable_headroom": OfferAssumptions(inflexible_price_eur_per_mwh=-5, renewable_headroom=0.15),
+    "dispatchable_headroom": OfferAssumptions(dispatchable_headroom=0.25),
+}
+
+
+def _offer_segments(values, calibration, study, fuel, price, assumptions):
+    if fuel in AS_OBSERVED:
+        headroom = assumptions.renewable_headroom if fuel in VARIABLE_RENEWABLES else 0
+        capacity = values.reindex(study).fillna(0) * (1 + headroom)
+        basis = "realised_production_plus_assumed_headroom" if headroom else "realised_production_proxy"
+        yield "", price, capacity, basis
+        return
+
+    earlier = values.reindex(calibration)
+    peak = earlier.max()
+    if pd.isna(peak) or peak <= 0:
+        return
+    capacity = peak * (1 + assumptions.dispatchable_headroom)
+    bid = assumptions.inflexible_price_eur_per_mwh
+    inflexible = earlier.quantile(0.10) if bid is not None and fuel in INFLEXIBLE_FUELS else 0
+    if inflexible > 0:
+        yield "/inflexible", bid, inflexible, "pre_replay_generation_p10"
+        yield "", price, capacity - inflexible, "dispatchable_capacity_net_of_inflexible_segment"
+    else:
+        basis = ("pre_replay_peak_generation_plus_10_percent" if assumptions.dispatchable_headroom == 0.10
+                 else "pre_replay_peak_generation_plus_assumed_headroom")
+        yield "", price, capacity, basis
 
 
 def _read(path):
@@ -146,7 +188,7 @@ def _interpolate_load(load, max_gap=12):
     return load.where(~missing | size.gt(max_gap), candidate)
 
 
-def load_history(folder, grid, timeline, start):
+def load_history(folder, grid, timeline, start, offer_assumptions=OFFER_CASES["reference"]):
     folder = Path(folder)
     prices = _load_prices(folder, timeline)
     study = timeline[timeline >= start]
@@ -202,19 +244,11 @@ def load_history(folder, grid, timeline, start):
             if fuel not in frame:
                 continue
             values = frame[fuel].clip(lower=0)
-            if fuel in AS_OBSERVED:
-                capacity = values.reindex(study).fillna(0)
-                basis = "realised_production_proxy"
-            else:
-                peak = values.reindex(calibration).max()
-                if pd.isna(peak) or peak <= 0:
-                    continue
-                capacity = pd.Series(peak * 1.10, index=study)
-                basis = "pre_replay_peak_generation_plus_10_percent"
-            identifier = f"{country}/{fuel}"
-            offers.append({"offer": identifier, "area": area, "fuel": fuel,
-                           "country": country, "price": price, "capacity_basis": basis})
-            available[identifier] = capacity
+            for suffix, bid, capacity, basis in _offer_segments(values, calibration, study, fuel, price, offer_assumptions):
+                identifier = f"{country}/{fuel}{suffix}"
+                offers.append({"offer": identifier, "area": area, "fuel": fuel,
+                               "country": country, "price": bid, "capacity_basis": basis})
+                available[identifier] = capacity
 
     if not demand or not offers:
         raise ValueError("Historical inputs contain no complete market area with supply observations")
