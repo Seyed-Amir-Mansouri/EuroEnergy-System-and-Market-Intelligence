@@ -23,6 +23,8 @@ TIMESTAMP = "utc_start"
 REGION = ["AT", "CH", "DE-LU", "FR", "IT"]
 SWISS_BORDERS = {"AT--CH": "AT", "CH--DE-LU": "DE", "CH--FR": "FR", "CH--IT": "IT"}
 TOLERANCE_MW = 1e-5
+UNSERVED_COLUMNS = [TIMESTAMP, "bus_id", "area", "scheduled_load_mw", "scheduled_generation_mw",
+                    "upward_headroom_mw", "unserved_mw", "ac_limits_relaxed_unserved_mw"]
 
 
 def _nodal_allocation(grid, buses, areas):
@@ -98,7 +100,7 @@ def _scale_ac_ratings(grid, factor):
 
 
 def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch_allowance_pct=0.0):
-    intervals, borders = [], []
+    intervals, borders, unserved = [], [], []
     swiss_buses = region.buses.area.eq("CH")
     area0, area1 = (region.branches[column].map(region.buses.area) for column in ("bus0", "bus1"))
     border_direction = {
@@ -114,7 +116,7 @@ def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch
     for step, (period, (injection, up, generation, load)) in enumerate(zip(indices, powers, strict=True)):
         anchor = (directions, border_targets[step]) if border_targets is not None else None
         try:
-            baseline, _ = physical_dispatch(region, injection, up, generation, load, enforce_thermal=False)
+            baseline, relaxed_buses = physical_dispatch(region, injection, up, generation, load, enforce_thermal=False)
             constrained, buses = physical_dispatch(
                 region, injection, up, generation, load, enforce_thermal=True, border_anchor=anchor,
                 anchor_redispatch_allowance_pct=anchor_redispatch_allowance_pct,
@@ -124,13 +126,19 @@ def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch
         unconstrained_overloads = np.abs(baseline.to_numpy()) > thermal + TOLERANCE_MW
         remaining_overloads = np.abs(constrained.to_numpy()) > thermal + TOLERANCE_MW
         swiss = buses.loc[swiss_buses]
+        after = buses.unserved_mw.to_numpy()
+        relaxed = relaxed_buses.unserved_mw.to_numpy()
+        if max(after.sum(), relaxed.sum()) > TOLERANCE_MW:
+            for position in np.flatnonzero((after > 0) | (relaxed > 0)):
+                unserved.append((period, region.buses.index[position], region.buses.area.iloc[position],
+                                 load[position], generation[position], up[position], after[position], relaxed[position]))
         intervals.append({
             TIMESTAMP: period, "regional_pre_redispatch_overloads": int(unconstrained_overloads.sum()),
             "regional_post_redispatch_overloads": int(remaining_overloads.sum()),
             "swiss_pre_redispatch_overloads": int((unconstrained_overloads & swiss_branches).sum()),
             "swiss_up_mw": float(swiss.up_mw.sum()), "swiss_down_mw": float(swiss.down_mw.sum()),
             "regional_up_mw": float(buses.up_mw.sum()), "regional_down_mw": float(buses.down_mw.sum()),
-            "regional_unserved_mw": float(buses.unserved_mw.sum()),
+            "regional_unserved_mw": float(after.sum()),
             "regional_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
             "max_nodal_residual_mw": float(buses.balance_residual_mw.abs().max()),
         })
@@ -140,7 +148,7 @@ def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch
                 "model_before_mw": float(direction @ baseline.to_numpy()),
                 "model_after_mw": float(direction @ constrained.to_numpy()),
             })
-    return intervals, borders
+    return intervals, borders, unserved
 
 
 def _errors(expected, actual, eligible):
@@ -255,8 +263,9 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
                 [border_targets[part] if border_targets is not None else None for part in partitions],
                 repeat(anchor_redispatch_allowance_pct),
             ))
-    status = pd.DataFrame([row for region_rows, _ in solved for row in region_rows]).set_index(TIMESTAMP)
-    physics = pd.DataFrame([row for _, border_rows in solved for row in border_rows])
+    status = pd.DataFrame([row for region_rows, _, _ in solved for row in region_rows]).set_index(TIMESTAMP)
+    physics = pd.DataFrame([row for _, border_rows, _ in solved for row in border_rows])
+    unserved = pd.DataFrame([row for _, _, unserved_rows in solved for row in unserved_rows], columns=UNSERVED_COLUMNS)
     diagnostic = zonal["diagnostic_interval"].ne(False).any(axis=1).resample(f"{resolution}min").max()
     status["market_diagnostic"] = diagnostic
     status["grid_diagnostic"] = status.regional_unserved_mw.gt(TOLERANCE_MW) | status.regional_unmodelled_mw.gt(TOLERANCE_MW)
@@ -317,5 +326,6 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     output.mkdir(parents=True, exist_ok=True)
     status.to_csv(output / "nodal_intervals.csv")
     pd.concat(comparisons, ignore_index=True).to_csv(output / "nodal_border_comparison.csv", index=False)
+    unserved.to_csv(output / "nodal_unserved_load.csv", index=False)
     (output / "nodal_scorecard.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary
