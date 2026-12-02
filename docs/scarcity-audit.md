@@ -30,7 +30,22 @@ The `swiss_nuclear_restart` case keeps the reference Swiss nuclear capacity at 1
 
 Both cases use the same 14,564 matched price pairs and all 17,472 fixed schedule rows are identical. The Swiss count after the restart fell from 51 to 27. The eight pre-restart scarcity intervals were unaffected. Swiss price error still exceeded weekly persistence at 15.79 EUR/MWh.
 
-All 35 remaining Swiss shortfalls disappear in the local balance calculation if positive fixed net exports are removed. A second check raises the ramp case's fuel capacity to observed generation where it was higher and holds the flows fixed. This resolves only one additional Swiss shortfall. The next comparison is to reconcile the fixed flows with like-for-like market schedules. Swissgrid publishes commercial schedules and available transfer capacity for the four Swiss borders in an annual CSV. [Swissgrid cross-border data](https://www.swissgrid.ch/en/home/operation/grid-data/cross-border-load-flows.html)
+All 35 remaining Swiss shortfalls disappear in the local balance calculation if positive fixed net exports are removed. A second check raises the ramp case's fuel capacity to observed generation where it was higher and holds the flows fixed. This resolves only one additional Swiss shortfall.
+
+## Comparison with Swissgrid schedules
+
+The Swissgrid 2026 CSV supplied all four border schedules for each of the 672 study quarter-hours. The audit converts Swiss local timestamps to UTC and orients both sources so that positive values are Swiss exports. It checks the sum of the four borders against Swissgrid's published net position. Swissgrid describes the series as intraday commercial schedules. [Swissgrid cross-border data](https://www.swissgrid.ch/en/home/operation/grid-data/cross-border-load-flows.html)
+
+| Swiss border | Mean absolute difference (MW) | Maximum absolute difference (MW) | Intervals above 1 MW |
+| --- | ---: | ---: | ---: |
+| Austria | 0.11 | 0.50 | 0 |
+| Germany | 0.07 | 0.50 | 0 |
+| France | 32.66 | 1,700 | 20 |
+| Italy | 0.03 | 0.50 | 0 |
+
+Swissgrid shows lower imports from France in all 20 material differences. The Swiss and French reporters in the archived exchange source report the same values for those intervals after sign conversion. Four of the differences fall in the 35 original shortfall intervals. They increase Swiss net exports by approximately 500 MW each.
+
+Holding Swiss demand and available generation fixed, the Swissgrid schedules leave the same 35 shortfall intervals among 662 non-diagnostic quarter-hours. Total modelled unmet demand rises from 4,764 to 5,263 MWh. The comparison evaluates the Swiss balance with the published schedules. A full market re-clear would also change the neighbouring balances. The next diagnostic is to reconcile Swiss demand and generation coverage with day-ahead-only schedules before changing the supply assumptions again.
 
 ## Reproduce the audit
 
@@ -49,3 +64,11 @@ python -m euroenergy replay --offer-case swiss_nuclear_restart --output outputs/
 python -m euroenergy scorecard --replay-dir outputs/swiss-nuclear-restart
 python -m euroenergy scarcity-audit --replay-dir outputs/swiss-nuclear-restart --areas CH ME
 ```
+
+Download the Swissgrid 2026 CSV from the source above and run the schedule comparison against the same recovery replay.
+
+```bash
+python -m euroenergy swiss-schedule-audit --swissgrid-csv data/raw/swissgrid/Grenzfluesse-2026.csv
+```
+
+The command writes `swissgrid_schedule_audit.json`, `swissgrid_border_comparison.csv` and `swissgrid_shortfall_comparison.csv` under the replay directory. The JSON includes the SHA-256 checksum of the source CSV. The two CSVs retain the interval-level comparisons, including unpaired and diagnostic rows.
