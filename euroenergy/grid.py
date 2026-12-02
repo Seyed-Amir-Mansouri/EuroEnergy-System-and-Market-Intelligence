@@ -148,6 +148,11 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
         result = linprog(
             objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ipm",
         )
+    if result.status == 4:
+        result = linprog(
+            objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ds",
+            options={"presolve": False},
+        )
     if not result.success:
         raise ValueError(f"Physical dispatch failed: {result.message}")
     if np.max(np.abs(coefficients @ result.x - targets)) > 1e-4:

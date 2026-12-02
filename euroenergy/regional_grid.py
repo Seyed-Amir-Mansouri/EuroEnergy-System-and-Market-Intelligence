@@ -1,0 +1,260 @@
+"""Chronological Swiss nodal replay with observed border comparisons."""
+
+import hashlib
+import json
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date
+from itertools import repeat
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import sparse
+from scipy.sparse.csgraph import connected_components
+
+from euroenergy.grid import Grid, bus_weights, load_grid, physical_dispatch
+from euroenergy.replay import _quarter_hour
+from euroenergy.swiss_balance import _read_swissgrid_balance
+from euroenergy.swiss_schedule import _read_swissgrid_schedules
+
+
+TIMESTAMP = "utc_start"
+REGION = ["AT", "CH", "DE-LU", "FR", "IT"]
+SWISS_BORDERS = {"AT--CH": "AT", "CH--DE-LU": "DE", "CH--FR": "FR", "CH--IT": "IT"}
+TOLERANCE_MW = 1e-5
+
+
+def _regional_grid(grid, corridors):
+    endpoints = grid.branches[["bus0", "bus1"]].assign(
+        area0=grid.branches.bus0.map(grid.buses.area), area1=grid.branches.bus1.map(grid.buses.area),
+    )
+    inside0, inside1 = (endpoints[column].isin(REGION) for column in ("area0", "area1"))
+    buses = grid.buses.loc[grid.buses.area.isin(REGION)]
+    inner = endpoints.loc[inside0 & inside1]
+    neighbors = tuple(buses.index.get_indexer(inner[column]) for column in ("bus0", "bus1"))
+    graph = sparse.csr_matrix((np.ones(len(inner)), neighbors), shape=(len(buses), len(buses)))
+    _, component = connected_components(graph, directed=False)
+    connected = buses.loc[component == np.bincount(component).argmax()]
+    branch_mask = inner.bus0.isin(connected.index) & inner.bus1.isin(connected.index)
+    region = Grid(connected, grid.branches.loc[inner.index[branch_mask]], grid.excluded)
+    detached_buses = len(buses) - len(connected)
+    cut = endpoints.loc[inside0 ^ inside1].copy()
+    cut["inside_bus"] = cut.bus0.where(inside0, cut.bus1)
+    cut["inside_area"] = cut.area0.where(inside0, cut.area1)
+    ordered = cut.area0 < cut.area1
+    cut["origin"] = cut.area0.where(ordered, cut.area1)
+    cut["border"] = cut.origin + "--" + cut.area1.where(ordered, cut.area0)
+    scheduled_borders = cut.border.loc[cut.border.isin(corridors)]
+    covered = cut.loc[cut.border.isin(corridors) & cut.inside_bus.isin(connected.index)].copy()
+    if set(scheduled_borders) != set(covered.border):
+        raise ValueError("The connected region must retain at least one endpoint for each scheduled cut border")
+    cut_rating = grid.branches.rating_mw.reindex(covered.index)
+    covered["signed_weight"] = (
+        cut_rating / cut_rating.groupby(covered.border).transform("sum")
+        * np.where(covered.inside_area.eq(covered.origin), -1, 1)
+    )
+    transfer_weights = covered.pivot_table(
+        index="inside_bus", columns="border", values="signed_weight", aggfunc="sum",
+    ).reindex(index=region.buses.index, fill_value=0).fillna(0)
+    allocation = pd.get_dummies(region.buses.area, dtype=float).reindex(columns=REGION, fill_value=0)
+    allocation = allocation.mul(bus_weights(grid).reindex(region.buses.index, fill_value=0), axis=0)
+    if allocation.sum().le(0).any():
+        raise ValueError("The connected region needs at least one allocated substation in every market area")
+    allocation = allocation.div(allocation.sum(axis=0), axis=1)
+    return region, allocation, transfer_weights, cut.border.dropna().nunique(), detached_buses
+
+
+def _quarterly(path, timeline, key, columns, *, total=False):
+    rows = pd.read_csv(path, usecols=[TIMESTAMP, key, *columns], parse_dates=[TIMESTAMP])
+    rows = rows.loc[rows[TIMESTAMP].isin(timeline)]
+    if not np.isfinite(rows[columns].to_numpy(dtype=float)).all():
+        raise ValueError(f"{path.name} contains missing or non-finite study inputs")
+    if total:
+        rows = rows.groupby([TIMESTAMP, key], as_index=False)[columns].sum()
+    return rows.pivot(index=TIMESTAMP, columns=key, values=columns).reindex(timeline)
+
+
+def _mean_blocks(frame, resolution):
+    blocks = frame.resample(f"{resolution}min")
+    return blocks.mean().where(blocks.count().eq(resolution // 15))
+
+
+def _solve_chunk(region, indices, powers):
+    intervals, borders = [], []
+    swiss_buses = region.buses.area.eq("CH")
+    area0, area1 = (region.branches[column].map(region.buses.area) for column in ("bus0", "bus1"))
+    border_direction = {
+        border: ((area0.eq("CH") & area1.eq(neighbour)).astype(int)
+                 - (area1.eq("CH") & area0.eq(neighbour)).astype(int)).to_numpy()
+        for border, neighbour in zip(SWISS_BORDERS, ("AT", "DE-LU", "FR", "IT"), strict=True)
+    }
+    if any(not direction.any() for direction in border_direction.values()):
+        raise ValueError("The reduced grid needs physical branches at all four Swiss borders")
+    thermal = region.branches.rating_mw.to_numpy()
+    swiss_branches = area0.eq("CH") | area1.eq("CH")
+    for period, (injection, up, generation, load) in zip(indices, powers, strict=True):
+        try:
+            baseline, _ = physical_dispatch(region, injection, up, generation, load, enforce_thermal=False)
+            constrained, buses = physical_dispatch(region, injection, up, generation, load, enforce_thermal=True)
+        except ValueError as error:
+            raise ValueError(f"{period.isoformat()}: {error}") from error
+        unconstrained_overloads = np.abs(baseline.to_numpy()) > thermal + TOLERANCE_MW
+        remaining_overloads = np.abs(constrained.to_numpy()) > thermal + TOLERANCE_MW
+        swiss = buses.loc[swiss_buses]
+        intervals.append({
+            TIMESTAMP: period, "regional_pre_redispatch_overloads": int(unconstrained_overloads.sum()),
+            "regional_post_redispatch_overloads": int(remaining_overloads.sum()),
+            "swiss_pre_redispatch_overloads": int((unconstrained_overloads & swiss_branches).sum()),
+            "swiss_up_mw": float(swiss.up_mw.sum()), "swiss_down_mw": float(swiss.down_mw.sum()),
+            "regional_up_mw": float(buses.up_mw.sum()), "regional_down_mw": float(buses.down_mw.sum()),
+            "regional_unserved_mw": float(buses.unserved_mw.sum()),
+            "regional_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
+            "max_nodal_residual_mw": float(buses.balance_residual_mw.abs().max()),
+        })
+        for border, direction in border_direction.items():
+            borders.append({
+                TIMESTAMP: period, "border": border,
+                "model_before_mw": float(direction @ baseline.to_numpy()),
+                "model_after_mw": float(direction @ constrained.to_numpy()),
+            })
+    return intervals, borders
+
+
+def _errors(expected, actual, eligible):
+    errors = (expected - actual).loc[eligible].dropna()
+    return {
+        "matched_periods": len(errors),
+        "mae_mw": float(errors.abs().mean()) if len(errors) else None,
+        "bias_mw": float(errors.mean()) if len(errors) else None,
+    }
+
+
+def _redispatch_day_check(status, days, resolution):
+    local_days = status.index.tz_convert("Europe/Zurich").date
+    result = {}
+    for day in sorted({date.fromisoformat(day) for day in days}):
+        periods = status.loc[local_days == day]
+        result[day.isoformat()] = {
+            "modelled_periods": len(periods),
+            "periods_with_swiss_adjustment": int(periods.swiss_up_mw.add(periods.swiss_down_mw).gt(TOLERANCE_MW).sum()),
+            "swiss_up_mwh": float(periods.swiss_up_mw.sum() * resolution / 60),
+            "swiss_down_mwh": float(periods.swiss_down_mw.sum() * resolution / 60),
+        }
+    return result
+
+
+def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output, *, resolution=60,
+                          workers=1, start=None, end=None, redispatch_days=()):
+    if resolution not in (15, 60) or workers < 1:
+        raise ValueError("Use a 15- or 60-minute resolution and at least one worker")
+    replay_dir = Path(replay_dir)
+    replay = json.loads((replay_dir / "summary.json").read_text(encoding="utf-8"))
+    archived_first, archived_last = map(_quarter_hour, (replay["start"], replay["end_exclusive"]))
+    first, last = _quarter_hour(start or archived_first), _quarter_hour(end or archived_last)
+    if (not archived_first <= first < last <= archived_last
+            or first != first.floor(f"{resolution}min") or last != last.floor(f"{resolution}min")):
+        raise ValueError("The requested window must align with the resolution and fit the market replay")
+    timeline = pd.date_range(first, last, freq="15min", inclusive="left", name=TIMESTAMP)
+    market_columns = ["demand_mw", "unserved_mw", "unmodelled_generation_mw", "unmodelled_absorption_mw",
+                      "diagnostic_interval"]
+    zonal = _quarterly(replay_dir / "zonal_clearing.csv", timeline, "area", market_columns)
+    supply = _quarterly(replay_dir / "generation_dispatch.csv", timeline, "area",
+                        ["generation_mw", "available_mw"], total=True)
+    exchanges = _quarterly(replay_dir / "border_exchanges.csv", timeline, "border", ["simulated_exchange_mw"])
+    exchanges = exchanges["simulated_exchange_mw"]
+    grid = load_grid(Path(data) / "grid")
+    region, allocation, cut, cut_borders, detached = _regional_grid(grid, exchanges.columns)
+
+    def area_values(frame, field):
+        return frame[field].reindex(columns=REGION)
+
+    generation = area_values(supply, "generation_mw")
+    loads = area_values(zonal, "demand_mw") - area_values(zonal, "unserved_mw")
+    extra = area_values(zonal, "unmodelled_generation_mw") - area_values(zonal, "unmodelled_absorption_mw")
+    spare = (area_values(supply, "available_mw") - generation).clip(lower=0)
+    scheduled_cut = exchanges[cut.columns]
+    required = (generation, loads, extra, spare, scheduled_cut, exchanges.reindex(columns=SWISS_BORDERS))
+    if any(frame.isna().any().any() for frame in required):
+        raise ValueError("The market replay does not cover every regional input quarter-hour")
+    node_weights = allocation.T.to_numpy()
+    nodal_load = _mean_blocks(loads, resolution).to_numpy() @ node_weights
+    nodal_generation = _mean_blocks(generation, resolution).to_numpy() @ node_weights
+    injection = (
+        nodal_generation - nodal_load + _mean_blocks(extra, resolution).to_numpy() @ node_weights
+        + _mean_blocks(scheduled_cut, resolution).to_numpy() @ cut.T.to_numpy()
+    )
+    mismatch = float(np.abs(injection.sum(axis=1)).max())
+    if mismatch > 1e-4:
+        raise ValueError(f"Regional market injections and boundary schedules differ by up to {mismatch:.3f} MW")
+    headroom = _mean_blocks(spare, resolution).to_numpy() @ node_weights
+    powers = np.stack((injection, headroom, nodal_generation, nodal_load), axis=1)
+    intervals = pd.date_range(first, last, freq=f"{resolution}min", inclusive="left", name=TIMESTAMP)
+    if workers == 1:
+        solved = [_solve_chunk(region, intervals, powers)]
+    else:
+        partitions = np.array_split(np.arange(len(intervals)), min(workers, len(intervals)))
+        with ProcessPoolExecutor(max_workers=len(partitions)) as pool:
+            solved = list(pool.map(
+                _solve_chunk, repeat(region), [intervals[part] for part in partitions],
+                [powers[part] for part in partitions],
+            ))
+    status = pd.DataFrame([row for region_rows, _ in solved for row in region_rows]).set_index(TIMESTAMP)
+    physics = pd.DataFrame([row for _, border_rows in solved for row in border_rows])
+    diagnostic = zonal["diagnostic_interval"].ne(False).any(axis=1).resample(f"{resolution}min").max()
+    status["market_diagnostic"] = diagnostic
+    status["grid_diagnostic"] = status.regional_unserved_mw.gt(TOLERANCE_MW) | status.regional_unmodelled_mw.gt(TOLERANCE_MW)
+    eligible = ~(status.market_diagnostic | status.grid_diagnostic)
+    all_periods = pd.Series(True, index=status.index)
+
+    operator_schedule = _mean_blocks(_read_swissgrid_schedules(schedules_path).reindex(timeline)[list(SWISS_BORDERS)], resolution)
+    metered = _read_swissgrid_balance(metered_path, timeline)
+    metered = _mean_blocks(metered[[f"physical_{country}_mw" for country in SWISS_BORDERS.values()]], resolution)
+    scheduled = _mean_blocks(exchanges[list(SWISS_BORDERS)], resolution)
+    scheduled["AT--CH"] *= -1
+    metrics, comparisons = {}, []
+    for border, neighbour in SWISS_BORDERS.items():
+        period = physics.loc[physics.border.eq(border)].set_index(TIMESTAMP).assign(
+            market_schedule_mw=scheduled[border], swissgrid_commercial_mw=operator_schedule[border],
+            swissgrid_physical_mw=metered[f"physical_{neighbour}_mw"], eligible_for_scoring=eligible,
+        )
+        comparisons.append(period.reset_index())
+        paired = {
+            "market_vs_commercial": (period.market_schedule_mw, period.swissgrid_commercial_mw),
+            "market_vs_physical": (period.market_schedule_mw, period.swissgrid_physical_mw),
+            "nodal_before_vs_physical": (period.model_before_mw, period.swissgrid_physical_mw),
+            "nodal_after_vs_physical": (period.model_after_mw, period.swissgrid_physical_mw),
+        }
+        metrics[border] = {
+            "commercial_observations": int(period.swissgrid_commercial_mw.count()),
+            "physical_observations": int(period.swissgrid_physical_mw.count()),
+            "all_periods": {name: _errors(*values, all_periods) for name, values in paired.items()},
+            "without_diagnostics": {name: _errors(*values, eligible) for name, values in paired.items()},
+        }
+    summary = {
+        "start": first.isoformat(), "end_exclusive": last.isoformat(), "resolution_minutes": resolution,
+        "market_manifest_sha256": replay.get("market_input_manifest_sha256"), "periods_solved": len(status),
+        "areas": REGION, "buses": len(region.buses), "branches": len(region.branches), "detached_buses": detached,
+        "outer_boundaries_with_market_schedules": len(cut.columns), "outer_boundaries": cut_borders,
+        "max_scheduled_regional_imbalance_mw": mismatch, "scoreable_periods": int(eligible.sum()),
+        "market_diagnostic_periods": int(status.market_diagnostic.sum()),
+        "grid_diagnostic_periods": int(status.grid_diagnostic.sum()),
+        "regional_unmodelled_mwh": float(status.regional_unmodelled_mw.sum() * resolution / 60),
+        "regional_unserved_mwh": float(status.regional_unserved_mw.sum() * resolution / 60),
+        "max_nodal_residual_mw": float(status.max_nodal_residual_mw.max()),
+        "post_redispatch_overloaded_branch_periods": int(status.regional_post_redispatch_overloads.sum()),
+        "swiss_up_mwh": float(status.swiss_up_mw.sum() * resolution / 60),
+        "swiss_down_mwh": float(status.swiss_down_mw.sum() * resolution / 60),
+        "observed_redispatch_volumes": "not_loaded",
+        "redispatch_day_screen": _redispatch_day_check(status, redispatch_days, resolution),
+        "operator_sha256": {
+            "commercial": hashlib.sha256(Path(schedules_path).read_bytes()).hexdigest(),
+            "physical": hashlib.sha256(Path(metered_path).read_bytes()).hexdigest(),
+        },
+        "borders": metrics,
+    }
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    status.to_csv(output / "nodal_intervals.csv")
+    pd.concat(comparisons, ignore_index=True).to_csv(output / "nodal_border_comparison.csv", index=False)
+    (output / "nodal_scorecard.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return summary
