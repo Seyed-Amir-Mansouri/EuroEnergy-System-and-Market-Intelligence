@@ -73,10 +73,13 @@ def run_transfer_audit(reference_dir, experiment_dir, output):
     keys = ("start", "end_exclusive", "calibration_start", "input_archive_end_exclusive",
             "market_input_manifest_sha256", "offer_case", "offer_assumptions")
     shared = {key: replays["reference"].get(key) for key in keys}
-    shared_domain = replays["reference"].get("flow_based_domain", {}).get("sha256")
-    experiment_domain = replays["experiment"].get("flow_based_domain", {}).get("sha256")
-    if shared_domain != experiment_domain or any(replays["experiment"].get(key) != value for key, value in shared.items()):
-        raise ValueError("Transfer audit requires the same window, market archive, supply assumptions and flow-based domain")
+    optional_inputs = ("flow_based_domain", "alegro_route_limits")
+    checksums = {
+        case: {key: replay.get(key, {}).get("sha256") for key in optional_inputs} for case, replay in replays.items()
+    }
+    if (checksums["reference"] != checksums["experiment"]
+            or any(replays["experiment"].get(key) != value for key, value in shared.items())):
+        raise ValueError("Transfer audit requires the same window, market archive, supply assumptions and Core inputs")
     reference, experiment = map(_quarter_hour_spreads, (reference_dir, experiment_dir))
     columns = ["observed_spread", "simulated_spread", EXCHANGE, REFERENCE_EXCHANGE, "touches_limit"]
     paired = reference[columns].join(experiment[columns], how="inner", lsuffix="_reference", rsuffix="_experiment")
@@ -103,7 +106,8 @@ def run_transfer_audit(reference_dir, experiment_dir, output):
         "study": "paired_optimized_border_transfer_sensitivity",
         "price_spread_convention": "origin_price_minus_destination_price",
         "direction_threshold_eur_per_mwh": SPREAD_DIRECTION_THRESHOLD,
-        "flow_based_domain_sha256": shared_domain,
+        "flow_based_domain_sha256": checksums["reference"]["flow_based_domain"],
+        "alegro_route_limits_sha256": checksums["reference"]["alegro_route_limits"],
         "included_borders": sorted(paired.index.get_level_values("border").unique().tolist()),
         "eligible_before_matching": {"reference": len(reference), "experiment": len(experiment)},
         "case_metrics": metrics,
