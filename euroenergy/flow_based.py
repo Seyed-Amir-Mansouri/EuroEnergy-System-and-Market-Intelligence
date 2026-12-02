@@ -15,20 +15,23 @@ class FlowBasedConstraints:
     ram_mw: pd.Series
 
 
+def _read_period_csv(path, timeline, columns, label):
+    source = Path(path).read_bytes()
+    text_columns = {"utc_start", "constraint", "area"} & set(columns)
+    rows = pd.read_csv(io.BytesIO(source), usecols=columns, dtype={column: "string" for column in text_columns})
+    if not rows.utc_start.str.endswith(("Z", "+00:00"), na=False).all():
+        raise ValueError(f"{label} timestamps need an explicit UTC offset")
+    rows["utc_start"] = pd.to_datetime(rows.utc_start, format="ISO8601", utc=True)
+    if not rows.utc_start.eq(rows.utc_start.dt.floor("15min")).all():
+        raise ValueError(f"{label} timestamps must be on the UTC quarter-hour clock")
+    rows = rows.loc[rows.utc_start.isin(timeline)]
+    return rows, hashlib.sha256(source).hexdigest()
+
+
 class FlowBasedDomain:
     def __init__(self, path, timeline, areas):
-        source = Path(path).read_bytes()
-        self.sha256 = hashlib.sha256(source).hexdigest()
         columns = ["utc_start", "constraint", "area", "ptdf", "ram_mw"]
-        rows = pd.read_csv(io.BytesIO(source), usecols=columns, dtype={
-            "utc_start": "string", "constraint": "string", "area": "string",
-        })
-        if not rows.utc_start.str.endswith(("Z", "+00:00"), na=False).all():
-            raise ValueError("Flow-based domain timestamps need an explicit UTC offset")
-        rows["utc_start"] = pd.to_datetime(rows.utc_start, format="ISO8601", utc=True)
-        if not rows.utc_start.eq(rows.utc_start.dt.floor("15min")).all():
-            raise ValueError("Flow-based domain timestamps must be on the UTC quarter-hour clock")
-        rows = rows.loc[rows.utc_start.isin(timeline)]
+        rows, self.sha256 = _read_period_csv(path, timeline, columns, "Flow-based domain")
         if rows[["constraint", "area"]].isna().any().any():
             raise ValueError("Flow-based domain rows need both a constraint and a market area")
         if rows.duplicated(["utc_start", "constraint", "area"]).any():
