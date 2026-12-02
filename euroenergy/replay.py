@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from euroenergy.alegro import BORDER as ALEGRO_BORDER, ROUTE as ALEGRO_ROUTE, AlegroRoutes
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.grid import MARKET_AREA, bus_weights, load_grid, physical_dispatch
@@ -87,7 +88,7 @@ def _write_rows(path, rows):
 
 def run_replay(
     root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
-    offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None,
+    offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None, alegro_limits=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -105,16 +106,21 @@ def run_replay(
     archive = market_folder(root, source_start, source_end)
     assumptions = OFFER_CASES[offer_case]
     history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
-    market = Market(history.demand.columns, history.offers, history.corridors)
+    routes = None
+    corridors, positions = history.corridors, None
+    if alegro_limits is not None:
+        routes = AlegroRoutes(alegro_limits, history.demand.index, corridors, history.demand.columns)
+        corridors, positions = routes.corridors, routes.positions
+    market = Market(history.demand.columns, history.offers, corridors, flow_based_positions=positions)
     domain = (
-        FlowBasedDomain(flow_based_domain, history.demand.index, market.areas)
+        FlowBasedDomain(flow_based_domain, history.demand.index, market.flow_based_areas)
         if flow_based_domain is not None else None
     )
     reverse = history.corridors.reverse_limit_mw.to_numpy()
     forward = history.corridors.forward_limit_mw.to_numpy()
     fixed = history.corridors.fixed_trade.to_numpy(dtype=bool)
     market_rows, border_rows, dispatch_rows = [], [], []
-    flow_rows = []
+    flow_rows, route_rows, core_positions = [], [], []
     comparison = {}
     diagnostic_periods = set()
     latest = None
@@ -124,6 +130,8 @@ def run_replay(
         fixed_schedule = observed.fillna(0).to_numpy()
         lower = np.where(fixed, fixed_schedule, -reverse)
         upper = np.where(fixed, fixed_schedule, forward)
+        if routes is not None:
+            lower, upper = routes.bounds(period, lower, upper)
         try:
             constraints = domain.at(period) if domain is not None else None
             cleared = market.clear(demand, available, lower, upper, flow_based=constraints)
@@ -138,11 +146,33 @@ def run_replay(
             utc_start=period, demand_interpolated=history.demand_imputed.loc[period],
             diagnostic_interval=period in diagnostic_periods,
         ).reset_index())
-        border_rows.append(history.corridors.assign(
+        border_count = len(history.corridors)
+        border_report = history.corridors.assign(
             utc_start=period, simulated_exchange_mw=cleared.exchanges,
-            observed_exchange_mw=observed, lower_mw=lower, upper_mw=upper,
+            observed_exchange_mw=observed, lower_mw=lower[:border_count], upper_mw=upper[:border_count],
             fixed_trade_source=np.where(fixed, np.where(observed.notna(), "observed", "assumed_zero"), ""),
-        ).reset_index())
+        )
+        if routes is not None:
+            component_indices = [routes.border_index, -1]
+            component_exchanges = cleared.exchanges.loc[[ALEGRO_BORDER, ALEGRO_ROUTE]].to_numpy()
+            route_rows.append(pd.DataFrame({
+                "utc_start": period, "route": ["other", ALEGRO_ROUTE],
+                "simulated_exchange_mw": component_exchanges,
+                "lower_mw": lower[component_indices], "upper_mw": upper[component_indices],
+            }))
+            reverse_limit = -lower[component_indices].sum()
+            forward_limit = upper[component_indices].sum()
+            border_report.loc[ALEGRO_BORDER, [
+                "simulated_exchange_mw", "lower_mw", "upper_mw", "reverse_limit_mw", "forward_limit_mw", "limit_mw",
+            ]] = (
+                component_exchanges.sum(), -reverse_limit, forward_limit,
+                reverse_limit, forward_limit, max(reverse_limit, forward_limit),
+            )
+            border_report.loc[ALEGRO_BORDER, "capacity_basis"] = "supplied_separate_route_limits"
+            core_positions.append(
+                market.flow_based_net_positions(cleared.exchanges).rename_axis("area").reset_index().assign(utc_start=period)
+            )
+        border_rows.append(border_report.reset_index())
         dispatch_rows.append(history.offers.assign(
             utc_start=period, generation_mw=cleared.dispatch, available_mw=available,
         ).reset_index())
@@ -245,6 +275,13 @@ def run_replay(
             "constraint_periods": len(flows),
             "binding_constraint_periods": int(flows.slack_mw.abs().le(1e-5).sum()),
             "max_violation_mw": max(0.0, float(-flows.slack_mw.min())),
+        }
+    if routes is not None:
+        _write_rows(output / "alegro_transfers.csv", route_rows)
+        _write_rows(output / "core_net_positions.csv", core_positions)
+        summary["alegro_route_limits"] = {
+            "sha256": routes.sha256, "route_periods": len(route_rows),
+            "positions": market.flow_based_areas.tolist(),
         }
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return summary

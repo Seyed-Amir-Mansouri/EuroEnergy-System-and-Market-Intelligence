@@ -1,6 +1,6 @@
 # Flow-based market constraints
 
-The market replay can add time-varying flow-based constraints to its bilateral transfer bounds. Each row limits a weighted sum of zonal net exports to a remaining available margin (RAM). For each zone the replay calculates net exports as outgoing scheduled trades minus incoming scheduled trades. Positive net export is measured in MW. The power transfer distribution factors (PTDFs) are dimensionless.
+The market replay can add time-varying flow-based constraints to its bilateral transfer bounds. Each row limits a weighted sum of net positions to a remaining available margin (RAM). The default position is a zone's outgoing scheduled trades minus incoming scheduled trades. Positive net export is measured in MW. The power transfer distribution factors (PTDFs) are dimensionless.
 
 ## Input
 
@@ -54,4 +54,26 @@ python -m euroenergy flow-based-audit --domain data/raw/jao/march-domain.csv --p
 
 The audit writes each weighted net position, margin and amount above the margin to `flow_based_position_audit.csv`. The JSON summarizes coverage, exceedances above the tolerance and both input checksums. The default comparison tolerance is 1 MW. Missing periods and named hub positions stop the audit. Review elevated excesses against the source's sign, nomination, hub and allocation conventions before comparing price accuracy.
 
-The current replay combines supplied constraints with its bilateral proxy limits. Its `BE--DE-LU` commercial corridor aggregates cross-border capacity. A Core replay needs a separate representation of the ALEGrO transfer and its equal-and-opposite `ALBE` and `ALDE` positions, plus a matched definition of the physical bidding-zone positions. Historical validation is pending access to the March exports. [JAO Core publication handbook](https://publicationtool.jao.eu/PublicationHandbook/Core_PublicationTool_Handbook_v2.2.pdf)
+## Replay with separate ALEGrO positions
+
+The reference replay represents Belgium–Germany/Luxembourg as one commercial border. For a Core experiment, pass `--alegro-limits` with a CSV that sets independent hourly or subhourly source limits on the replay's quarter-hour clock. Supply one row per replay quarter-hour, in UTC, with all four limits in nonnegative MW. Forward means Belgium to Germany/Luxembourg. `other` covers the represented commercial transfer between these zones apart from ALEGrO.
+
+```csv
+utc_start,other_forward_mw,other_reverse_mw,alegro_forward_mw,alegro_reverse_mw
+2026-03-23T12:00Z,200,200,1000,1000
+```
+
+In this mode, the position basis includes only commercial exchanges between Core zones. The optimizer assigns the ALEGrO route to virtual hubs `ALBE` and `ALDE` with equal and opposite signs. The physical bidding-zone positions exclude that route. Use `DE-LU` for the normalized Germany/Luxembourg model coordinate. `core_net_positions.csv` can be passed directly to the net-position audit. The border export retains a single combined `BE--DE-LU` row, and `alegro_transfers.csv` reports both routes. [JAO Core publication handbook](https://publicationtool.jao.eu/PublicationHandbook/Core_PublicationTool_Handbook_v2.2.pdf)
+
+For an illustrative one-period check, save the route limits above as `outputs/illustrative-alegro-limits.csv` and the following normalized domain as `outputs/illustrative-alegro-domain.csv`. The numbers are illustrative assumptions.
+
+```csv
+utc_start,constraint,area,ptdf,ram_mw
+2026-03-23T12:00Z,illustrative_dc_export,ALDE,1,150
+```
+
+```bash
+python -m euroenergy replay --start 2026-03-23T12:00Z --end 2026-03-23T12:15Z --alegro-limits outputs/illustrative-alegro-limits.csv --flow-based-domain outputs/illustrative-alegro-domain.csv --output outputs/alegro-example
+```
+
+The route split applies to the market model. The replay still uses proxy limits for other borders, with the supplied flow-based constraints added to those limits. Historical validation and the full treatment of the Core allocation domains are pending.

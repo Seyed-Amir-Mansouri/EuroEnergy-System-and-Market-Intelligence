@@ -49,6 +49,7 @@ def main():
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
     replay.add_argument("--transfer-case", choices=TRANSFER_CASES, default="symmetric_peak")
     replay.add_argument("--flow-based-domain", help="Normalized CSV of time-varying zonal PTDFs and remaining available margins")
+    replay.add_argument("--alegro-limits", help="CSV of separate directional limits for ALEGrO and the rest of the BE–DE-LU border")
     replay.add_argument("--output", help="Results directory. Required for experimental market settings.")
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scorecard.add_argument("--border-spreads", action="store_true", help="Also score spreads between directly connected price zones")
@@ -91,13 +92,16 @@ def main():
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
     elif args.command == "replay":
-        experiment = args.offer_case != "reference" or args.transfer_case != "symmetric_peak" or args.flow_based_domain
+        experiment = (
+            args.offer_case != "reference" or args.transfer_case != "symmetric_peak"
+            or args.flow_based_domain or args.alegro_limits
+        )
         if experiment and not args.output:
             replay.error("--output is required for experimental market settings")
         summary = run_replay(
             args.data, args.output or "outputs/europe-march-2026", args.source_start, args.source_end,
             args.start, args.end, args.grid_interval, offer_case=args.offer_case, transfer_case=args.transfer_case,
-            flow_based_domain=args.flow_based_domain,
+            flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scorecard":

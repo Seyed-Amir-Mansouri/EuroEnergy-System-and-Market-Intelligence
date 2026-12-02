@@ -21,11 +21,12 @@ class ClearingResult:
 
 
 class Market:
-    def __init__(self, areas, offers, corridors):
+    def __init__(self, areas, offers, corridors, *, flow_based_positions=None):
         """
         Areas index the balance rows. Offers have area and price columns.
         Corridors have origin and destination columns, with positive export
         from the origin. A fixed trade is represented by equal lower/upper bounds.
+        Optional flow-based positions map corridor flows to the coordinates of the domain.
         """
         self.areas = pd.Index(areas, name="area")
         self.offers = offers
@@ -43,14 +44,25 @@ class Market:
             shape=(n_area, n_offer + n_area + n_corridor),
         )
         self.objective = np.r_[offers.price, np.full(n_area, VALUE_OF_LOST_LOAD), np.zeros(n_corridor)]
+        self.flow_based_areas = self.areas
         self.net_exports = -self.balance[:, n_offer + n_area:]
+        if flow_based_positions is not None:
+            if (not flow_based_positions.index.is_unique or not flow_based_positions.columns.equals(corridors.index)
+                    or not np.isfinite(flow_based_positions.to_numpy(dtype=float)).all()):
+                raise ValueError("Flow-based positions need distinct coordinates and one finite column per corridor")
+            self.flow_based_areas = flow_based_positions.index
+            self.net_exports = sparse.csc_matrix(flow_based_positions.to_numpy(dtype=float))
+
+    def flow_based_net_positions(self, exchanges):
+        positions = self.net_exports @ exchanges.reindex(self.corridors.index).to_numpy()
+        return pd.Series(positions, index=self.flow_based_areas, name="net_position_mw")
 
     def _flow_based_rows(self, constraints, supply_columns):
         ptdf, ram = constraints.ptdf, constraints.ram_mw
         if (ptdf.empty or not ptdf.index.is_unique or not ptdf.columns.is_unique
-                or not ptdf.index.equals(ram.index) or not ptdf.columns.isin(self.areas).all()):
-            raise ValueError("Flow-based coefficients must match the margin rows and refer to known market areas")
-        coefficients = ptdf.reindex(columns=self.areas, fill_value=0).to_numpy(dtype=float)
+                or not ptdf.index.equals(ram.index) or not ptdf.columns.isin(self.flow_based_areas).all()):
+            raise ValueError("Flow-based coefficients must match the margin rows and refer to known positions")
+        coefficients = ptdf.reindex(columns=self.flow_based_areas, fill_value=0).to_numpy(dtype=float)
         margins = ram.to_numpy(dtype=float)
         if not np.isfinite(coefficients).all() or not np.isfinite(margins).all():
             raise ValueError("Flow-based coefficients and margins must be finite")

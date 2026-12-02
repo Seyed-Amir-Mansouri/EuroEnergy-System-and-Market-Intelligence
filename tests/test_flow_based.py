@@ -1,6 +1,7 @@
 import pandas as pd
 import pytest
 
+from euroenergy.alegro import AlegroRoutes
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedConstraints, FlowBasedDomain
 from euroenergy.flow_based_audit import run_flow_based_audit
@@ -82,3 +83,35 @@ def test_flow_based_audit_checks_signed_positions_and_requires_virtual_hubs(tmp_
     positions.write_text(observations, encoding="utf-8")
     with pytest.raises(ValueError, match="missing net positions for VIRTUAL"):
         run_flow_based_audit(domain, positions, tmp_path / "incomplete", start, end)
+
+
+def test_alegro_and_other_core_exchanges_have_separate_positions_and_limits(tmp_path):
+    period = pd.Timestamp("2026-03-23T12:00Z")
+    timeline = pd.DatetimeIndex([period])
+    limits_file = tmp_path / "route_limits.csv"
+    limits_file.write_text(
+        "utc_start,other_forward_mw,other_reverse_mw,alegro_forward_mw,alegro_reverse_mw\n"
+        "2026-03-23T12:00Z,10,40,20,60\n", encoding="utf-8",
+    )
+    domain_file = tmp_path / "domain.csv"
+    domain_file.write_text(
+        "utc_start,constraint,area,ptdf,ram_mw\n"
+        "2026-03-23T12:00Z,dc_margin,ALDE,1,45\n", encoding="utf-8",
+    )
+    areas = ["BE", "DE-LU", "CH"]
+    offers = pd.DataFrame({"area": areas, "price": [80, 10, 5]})
+    corridors = pd.DataFrame({
+        "origin": ["BE", "CH"], "destination": ["DE-LU", "DE-LU"], "fixed_trade": [False, True],
+    }, index=["BE--DE-LU", "CH--DE-LU"])
+    routes = AlegroRoutes(limits_file, timeline, corridors, areas)
+    market = Market(areas, offers, routes.corridors, flow_based_positions=routes.positions)
+    domain = FlowBasedDomain(domain_file, timeline, market.flow_based_areas)
+    lower, upper = routes.bounds(period, pd.Series([-100, 20]).to_numpy(), pd.Series([100, 20]).to_numpy())
+    solved = market.clear([120, 0, 0], [200, 160, 100], lower, upper, flow_based=domain.at(period))
+
+    assert solved.exchanges.to_dict() == pytest.approx({"BE--DE-LU": -40, "CH--DE-LU": 20, "ALEGrO": -45})
+    assert market.flow_based_net_positions(solved.exchanges).to_dict() == pytest.approx({
+        "BE": -40, "DE-LU": 40, "ALBE": -45, "ALDE": 45,
+    })
+    assert solved.dispatch.tolist() == pytest.approx([35, 65, 20])
+    assert solved.flow_based.loc["dc_margin", "slack_mw"] == pytest.approx(0)
