@@ -84,6 +84,19 @@ def _mean_blocks(frame, resolution):
     return blocks.mean().where(blocks.count().eq(resolution // 15))
 
 
+def _scale_ac_ratings(grid, factor):
+    if not np.isfinite(factor) or factor <= 0:
+        raise ValueError("The AC rating factor must be finite and positive")
+    if factor == 1:
+        return grid
+    ac = grid.branches.kind.isin(("lines", "transformers"))
+    ratings = grid.branches.rating_mw.astype(float)
+    ratings.loc[ac] *= factor
+    if not np.isfinite(ratings).all() or ratings.le(0).any():
+        raise ValueError("The AC rating factor produced invalid branch ratings")
+    return Grid(grid.buses, grid.branches.assign(rating_mw=ratings), grid.excluded)
+
+
 def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch_allowance_pct=0.0):
     intervals, borders = [], []
     swiss_buses = region.buses.area.eq("CH")
@@ -156,11 +169,13 @@ def _redispatch_day_check(status, days, resolution):
 def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output, *, resolution=60,
                           workers=1, start=None, end=None, redispatch_days=(), network_scope="regional",
                           swiss_cantons=None, canton_component="both", anchor_swiss_schedules=False,
-                          anchor_redispatch_allowance_pct=0.0):
+                          anchor_redispatch_allowance_pct=0.0, ac_rating_factor=1.0):
     if resolution not in (15, 60) or workers < 1:
         raise ValueError("Use a 15- or 60-minute resolution and at least one worker")
     if network_scope not in ("regional", "europe"):
         raise ValueError("The grid scope must be regional or europe")
+    if ac_rating_factor != 1 and network_scope != "europe":
+        raise ValueError("AC rating sensitivity requires the European network")
     if canton_component not in ("both", "generation", "demand") or (swiss_cantons is None and canton_component != "both"):
         raise ValueError("Choose both, generation or demand with a Swiss canton boundary file")
     if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
@@ -186,7 +201,7 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
         region, allocation, cut, cut_borders, detached = _regional_grid(grid, exchanges.columns)
         areas = REGION
     else:
-        region, areas = grid, replay["market_areas"]
+        region, areas = _scale_ac_ratings(grid, ac_rating_factor), replay["market_areas"]
         allocation = _nodal_allocation(grid, grid.buses, areas)
         cut = pd.DataFrame(index=grid.buses.index)
         cut_borders = detached = 0
@@ -277,6 +292,7 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
         "swiss_allocation": "cantons" if swiss_cantons is not None else "uniform",
         "swiss_schedule_anchor": anchor_swiss_schedules,
         "swiss_schedule_redispatch_allowance_pct": anchor_redispatch_allowance_pct,
+        "ac_rating_factor": ac_rating_factor,
         **spatial_provenance,
         "branches": len(region.branches), "detached_buses": detached,
         "outer_boundaries_with_market_schedules": len(cut.columns), "outer_boundaries": cut_borders,

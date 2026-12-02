@@ -106,3 +106,26 @@ The 23–29 March 2026 UTC replay used the 6,737-bus European network and unifor
 | Schedule anchor with a 5% redispatch allowance | 813.5 | 817.9 | 576.8 | 1,236.8 |
 
 At minimum redispatch, the anchor lowered pooled metered-flow error by 0.5%, with a small increase on the France border. With a 5% allowance, the anchor lowered error on all four borders and reduced pooled error by 4.5%. That case used 11.13 GWh more upward plus downward redispatch across the European grid. The commercial schedule had the lowest metered-flow error on each border for this week. Both anchor cases remain optional.
+
+## Test sensitivity to AC branch rating proxies
+
+Multiply the source AC line and transformer limits by 0.9 or 1.1 in the European physical replay. Both cases use the standard AC flow coefficients, controllable-link and converter limits, market dispatch and nodal allocation. This range tests sensitivity to the static proxies. The factor applies to the physical replay and defaults to 1.0.
+
+```powershell
+foreach ($factor in @('0.9', '1.1')) {
+    python -m euroenergy swiss-grid-replay --schedules data/raw/swissgrid/Grenzfluesse-2026.csv --metered data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx --resolution 60 --network-scope europe --ac-rating-factor $factor --workers 6 --output "outputs/swiss-grid-ac-$factor"
+    python -m euroenergy swiss-grid-compare --baseline-ac-ratings outputs/swiss-grid-europe-week --europe "outputs/swiss-grid-ac-$factor" --output "outputs/swiss-grid-ac-$factor-comparison"
+}
+```
+
+The audit checks pre-redispatch border flows against the original-rating case. It writes `grid_ac_rating_comparison.csv` and `grid_ac_rating_comparison.json` with scores on the same border observations, including the hours free of diagnostics in both replay cases.
+
+Each rating case solved 168 hours with zero post-redispatch overloads, unserved load or artificial balancing. The comparison matched 672 measured border-hours, of which 656 were free of market diagnostics. European redispatch sums upward and downward adjustments from `nodal_intervals.csv` and multiplies by the duration of a model interval.
+
+| AC rating case | Metered-flow MAE, all four borders (MW) | Metered-flow MAE, Switzerland-France (MW) | European redispatch (GWh) | Change in European redispatch |
+| --- | ---: | ---: | ---: | ---: |
+| 10% lower | 848.8 | 1,244.0 | 335.5 | +50.7% |
+| Original | 851.8 | 1,260.7 | 222.6 | Reference |
+| 10% higher | 871.3 | 1,298.8 | 143.5 | -35.5% |
+
+Across these cases, redispatch varied from 143.5 to 335.5 GWh while pooled border-flow error varied from 848.8 to 871.3 MW. The commercial schedule benchmark was 633.8 MW. For this week, the tested rating range had a much larger relative effect on estimated redispatch than on Swiss border-flow accuracy. The redispatch volumes are model estimates, with no operator volume observations in this comparison.
