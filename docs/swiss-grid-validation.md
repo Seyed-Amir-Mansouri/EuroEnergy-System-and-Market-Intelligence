@@ -82,3 +82,27 @@ The March study matched 185 of 193 allocation substations to cantons. The mean f
 | Canton generation and demand, after redispatch | 902.1 | 906.3 | 1,378.4 |
 
 Canton demand lowered the Switzerland–Germany/Luxembourg MAE from 999.2 to 895.1 MW. Uniform allocation gave the lowest pooled and France-border error among the nodal cases in this week. Swiss spatial detail alone leaves a substantial gap to the commercial schedule benchmark.
+
+## Test commercial schedules as a secondary objective
+
+The schedule-anchor experiment first solves the standard redispatch model. It then minimizes total absolute deviation from the four Swiss commercial border schedules. The second solve retains nodal balance, branch limits and the original bounds on each action. Its caps use the original totals for upward plus downward redispatch, unserved load and artificial balancing, with numerical tolerances. The archived market schedules supply the targets. Swissgrid's metered physical flows supply the independent comparison.
+
+```powershell
+python -m euroenergy swiss-grid-replay --schedules data/raw/swissgrid/Grenzfluesse-2026.csv --metered data/raw/swissgrid/EnergieUebersichtCH-2026.xlsx --resolution 60 --network-scope europe --anchor-swiss-schedules --workers 8 --output outputs/swiss-grid-anchor-week
+python -m euroenergy swiss-grid-compare --unanchored-europe outputs/swiss-grid-europe-week --europe outputs/swiss-grid-anchor-week --output outputs/swiss-grid-anchor-comparison
+```
+
+The comparison reports mean absolute error against measured flows and mean absolute deviation from schedules for the same border-hours. The two values can move in different directions because a commercial schedule supplies a trading target and measured power follows all available network paths.
+
+Use `--anchor-redispatch-allowance-pct 5` and a separate output directory to test a 5% increase in allowed total redispatch per hour. This relaxes the upward-plus-downward cap. The caps on unserved load and artificial balancing use the baseline totals.
+
+The 23–29 March 2026 UTC replay used the 6,737-bus European network and uniform Swiss allocation. All three nodal cases solved 168 hours with no grid diagnostic hours, post-redispatch overloads, unserved load or artificial balancing. The market replay flagged four hours in every case.
+
+| Estimate | Metered-flow MAE, all four borders (MW) | Metered-flow MAE, 164 hours free of diagnostics (MW) | Deviation from schedules, all four borders (MW) | Metered-flow MAE, Switzerland–France (MW) |
+| --- | ---: | ---: | ---: | ---: |
+| Commercial schedule | 633.8 | 636.0 | 0.0 | 906.6 |
+| Standard nodal redispatch | 851.8 | 857.1 | 635.8 | 1,260.7 |
+| Schedule anchor at minimum redispatch | 847.5 | 852.6 | 626.3 | 1,264.9 |
+| Schedule anchor with a 5% redispatch allowance | 813.5 | 817.9 | 576.8 | 1,236.8 |
+
+At minimum redispatch, the anchor lowered pooled metered-flow error by 0.5%, with a small increase on the France border. With a 5% allowance, the anchor lowered error on all four borders and reduced pooled error by 4.5%. That case used 11.13 GWh more upward plus downward redispatch across the European grid. The commercial schedule had the lowest metered-flow error on each border for this week. Both anchor cases remain optional.

@@ -92,8 +92,63 @@ def bus_weights(grid):
     return (1 / counts).rename("weight")
 
 
-def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal):
+def _solve_grid_lp(objective, *, retry_infeasible=False, **constraints):
+    retry_status = (2, 4) if retry_infeasible else (4,)
+    for method, options in (("highs-ds", None), ("highs-ipm", None), ("highs-ds", {"presolve": False})):
+        result = linprog(objective, method=method, options=options, **constraints)
+        if result.status not in retry_status:
+            break
+    if not result.success:
+        raise ValueError(f"Physical dispatch failed: {result.message}")
+    return result.x
+
+
+def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n_bus, anchor, allowance_pct):
+    directions, scheduled_mw = anchor
+    directions = sparse.csc_matrix(directions)
+    scheduled_mw = np.asarray(scheduled_mw, dtype=float)
+    n_border = directions.shape[0]
+    if (directions.shape[1] != n_branch or n_border == 0 or scheduled_mw.shape != (n_border,)
+            or not np.isfinite(directions.data).all() or not np.isfinite(scheduled_mw).all()):
+        raise ValueError("Invalid physical border schedule targets")
+
+    n_original = len(primary)
+    first_adjustment = n_branch + n_bus
+    # One cap for up plus down, one for load shedding, and one for artificial power.
+    budget_rows = sparse.csc_matrix((
+        np.ones(5 * n_bus), (np.repeat([0, 0, 1, 2, 2], n_bus), np.arange(first_adjustment, n_original)),
+    ), shape=(3, n_original))
+    primary_totals = np.maximum(0, budget_rows @ primary)
+    allowed_totals = primary_totals + [1e-4, 0.0, 0.0]
+    allowed_totals[0] += primary_totals[0] * (allowance_pct / 100)
+    allowed_totals[1:] += np.where(primary_totals[1:] > 1e-7, 1e-6, 0.0)
+    if not np.isfinite(allowed_totals).all():
+        raise ValueError("The schedule anchor requires finite action limits")
+    flow_rows = sparse.hstack((directions, sparse.csc_matrix((n_border, n_original - n_branch))))
+    deviations = -sparse.eye(n_border, format="csc")
+    inequalities = sparse.bmat([[flow_rows, deviations], [-flow_rows, deviations], [budget_rows, None]], format="csc")
+    inequality_targets = np.r_[scheduled_mw, -scheduled_mw, allowed_totals]
+    expanded_eq = sparse.hstack((coefficients, sparse.csc_matrix((len(targets), n_border))), format="csc")
+    refined = _solve_grid_lp(
+        np.r_[np.zeros(n_original), np.ones(n_border)], retry_infeasible=True,
+        A_eq=expanded_eq, b_eq=targets, A_ub=inequalities, b_ub=inequality_targets,
+        bounds=[*limits, *([(0, None)] * n_border)],
+    )
+    if np.max(inequalities @ refined - inequality_targets) > 1e-4:
+        raise ValueError("Schedule refinement exceeded its redispatch or flow-deviation bounds")
+    deviation_before = np.abs(flow_rows @ primary - scheduled_mw).sum()
+    deviation_after = np.abs(flow_rows @ refined[:n_original] - scheduled_mw).sum()
+    if deviation_after > deviation_before + 1e-4:
+        raise ValueError("Schedule refinement increased the deviation from commercial schedules")
+    return refined[:n_original]
+
+
+def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal, *,
+                      border_anchor=None, anchor_redispatch_allowance_pct=0.0):
     """Find feasible flows with minimum energy adjustments from the schedule."""
+    if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
+            or (border_anchor is None and anchor_redispatch_allowance_pct != 0)):
+        raise ValueError("A redispatch allowance requires an anchor and a finite nonnegative percentage")
     branches = grid.branches
     n_bus, n_branch = len(grid.buses), len(branches)
     bus0 = grid.buses.index.get_indexer(branches.bus0)
@@ -141,25 +196,16 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
     objective = np.r_[np.zeros(n_branch + n_bus),
                       np.repeat([1.0, 1.0, 10_000.0, 100_000.0, 100_000.0], n_bus)]
     targets = np.r_[injections, np.zeros(len(ac))]
-    result = linprog(
-        objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ds",
-    )
-    if result.status == 4:
-        result = linprog(
-            objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ipm",
+    solution = _solve_grid_lp(objective, A_eq=coefficients, b_eq=targets, bounds=limits)
+    if border_anchor is not None:
+        solution = _closest_border_schedule(
+            solution, coefficients, targets, limits, n_branch, n_bus, border_anchor, anchor_redispatch_allowance_pct,
         )
-    if result.status == 4:
-        result = linprog(
-            objective, A_eq=coefficients, b_eq=targets, bounds=limits, method="highs-ds",
-            options={"presolve": False},
-        )
-    if not result.success:
-        raise ValueError(f"Physical dispatch failed: {result.message}")
-    if np.max(np.abs(coefficients @ result.x - targets)) > 1e-4:
+    if np.max(np.abs(coefficients @ solution - targets)) > 1e-4:
         raise ValueError("Physical dispatch failed the balance or flow-equation check")
     offsets = n_branch + n_bus
-    up, down, shed, residual_plus, residual_minus = result.x[offsets:].reshape(5, n_bus)
-    outflow = incidence @ result.x[:n_branch]
+    up, down, shed, residual_plus, residual_minus = solution[offsets:].reshape(5, n_bus)
+    outflow = incidence @ solution[:n_branch]
     net_injection = injections + up - down + shed + residual_plus - residual_minus
     buses = pd.DataFrame({
         "scheduled_injection_mw": injections,
@@ -170,4 +216,4 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
         "unmodelled_withdrawal_mw": residual_minus,
         "balance_residual_mw": outflow - net_injection,
     }, index=grid.buses.index)
-    return pd.Series(result.x[:n_branch], index=branches.index), buses
+    return pd.Series(solution[:n_branch], index=branches.index), buses

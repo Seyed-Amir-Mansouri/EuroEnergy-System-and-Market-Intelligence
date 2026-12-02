@@ -48,15 +48,27 @@ def _net_position_error(estimate, observed):
     }
 
 
+def _same_swiss_allocation(first, second):
+    fields = {"swiss_allocation": "uniform", "canton_component": "both", "canton_boundaries_sha256": None}
+    return all(first.get(key, default) == second.get(key, default) for key, default in fields.items())
+
+
+def _anchor_settings(summary):
+    return {
+        "enabled": summary.get("swiss_schedule_anchor", False),
+        "redispatch_allowance_pct": summary.get("swiss_schedule_redispatch_allowance_pct", 0.0),
+    }
+
+
 def compare_swiss_grid_scopes(regional_dir, europe_dir, output):
     regional_summary, regional = _read_scope(regional_dir)
     europe_summary, europe = _read_scope(europe_dir)
     if regional_summary.get("network_scope", "regional") != "regional" or europe_summary.get("network_scope") != "europe":
         raise ValueError("The audit requires one regional and one European grid replay")
-    allocation_fields = {"swiss_allocation": "uniform", "canton_component": "both", "canton_boundaries_sha256": None}
-    if any(regional_summary.get(key, default) != europe_summary.get(key, default)
-           for key, default in allocation_fields.items()):
+    if not _same_swiss_allocation(regional_summary, europe_summary):
         raise ValueError("The two grid scopes must use the same Swiss allocation method")
+    if _anchor_settings(regional_summary) != _anchor_settings(europe_summary):
+        raise ValueError("The two grid scopes must use the same schedule anchor setting")
     return _compare_flows((regional_summary, regional), (europe_summary, europe), ("regional", "europe"),
                           "grid_scope_comparison", output)
 
@@ -70,8 +82,23 @@ def compare_swiss_grid_allocations(uniform_dir, canton_dir, output):
         raise ValueError("The audit requires uniform and canton allocation runs on the European network")
     if any(uniform_summary[key] != canton_summary[key] for key in ("areas", "buses", "branches")):
         raise ValueError("The allocation runs must use the same grid footprint")
+    if _anchor_settings(uniform_summary) != _anchor_settings(canton_summary):
+        raise ValueError("The allocation runs must use the same schedule anchor setting")
     return _compare_flows((uniform_summary, uniform), (canton_summary, canton), ("uniform", "canton"),
                           "grid_allocation_comparison", output)
+
+
+def compare_swiss_grid_anchors(unanchored_dir, anchored_dir, output):
+    baseline_summary, baseline = _read_scope(unanchored_dir)
+    anchored_summary, anchored = _read_scope(anchored_dir)
+    if (baseline_summary.get("network_scope") != "europe" or anchored_summary.get("network_scope") != "europe"
+            or baseline_summary.get("swiss_schedule_anchor", False) or not anchored_summary.get("swiss_schedule_anchor")):
+        raise ValueError("The audit requires standard and schedule-anchored runs on the European network")
+    if (not _same_swiss_allocation(baseline_summary, anchored_summary)
+            or any(baseline_summary[key] != anchored_summary[key] for key in ("areas", "buses", "branches"))):
+        raise ValueError("The anchor runs must use the same grid footprint and Swiss allocation")
+    return _compare_flows((baseline_summary, baseline), (anchored_summary, anchored), ("baseline", "anchored"),
+                          "grid_anchor_comparison", output)
 
 
 def _compare_flows(reference_run, experiment_run, names, filename, output):
@@ -97,18 +124,25 @@ def _compare_flows(reference_run, experiment_run, names, filename, output):
         scores = {}
         for case in estimates:
             metrics = _errors(estimates[case], observed, eligible)
+            metrics["schedule_mae_mw"] = _errors(
+                estimates[case], reference[SCHEDULE], eligible & observed.notna(),
+            )["mae_mw"]
             scores[case] = {**metrics, **_net_position_error(estimates.loc[eligible, case], observed.loc[eligible])}
             records.append({"sample": label, "border": "ALL", "estimate": case, **metrics})
             for border in SWISS_BORDERS:
                 mask = eligible & (estimates.index.get_level_values("border") == border)
+                schedule_error = _errors(estimates[case], reference[SCHEDULE], mask & observed.notna())
                 records.append({
                     "sample": label, "border": border, "estimate": case, **_errors(estimates[case], observed, mask),
+                    "schedule_mae_mw": schedule_error["mae_mw"],
                 })
         samples[label] = scores
     summary = {
         **{key: reference_summary[key] for key in common},
         f"{reference_name}_grid_diagnostic_periods": reference_summary["grid_diagnostic_periods"],
         f"{experiment_name}_grid_diagnostic_periods": experiment_summary["grid_diagnostic_periods"],
+        "schedule_anchors": {reference_name: _anchor_settings(reference_summary),
+                             experiment_name: _anchor_settings(experiment_summary)},
         "samples": samples,
     }
     output = Path(output)

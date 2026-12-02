@@ -84,7 +84,7 @@ def _mean_blocks(frame, resolution):
     return blocks.mean().where(blocks.count().eq(resolution // 15))
 
 
-def _solve_chunk(region, indices, powers):
+def _solve_chunk(region, indices, powers, border_targets=None, anchor_redispatch_allowance_pct=0.0):
     intervals, borders = [], []
     swiss_buses = region.buses.area.eq("CH")
     area0, area1 = (region.branches[column].map(region.buses.area) for column in ("bus0", "bus1"))
@@ -97,10 +97,15 @@ def _solve_chunk(region, indices, powers):
         raise ValueError("The grid needs physical branches at all four Swiss borders")
     thermal = region.branches.rating_mw.to_numpy()
     swiss_branches = area0.eq("CH") | area1.eq("CH")
-    for period, (injection, up, generation, load) in zip(indices, powers, strict=True):
+    directions = np.stack(list(border_direction.values()))
+    for step, (period, (injection, up, generation, load)) in enumerate(zip(indices, powers, strict=True)):
+        anchor = (directions, border_targets[step]) if border_targets is not None else None
         try:
             baseline, _ = physical_dispatch(region, injection, up, generation, load, enforce_thermal=False)
-            constrained, buses = physical_dispatch(region, injection, up, generation, load, enforce_thermal=True)
+            constrained, buses = physical_dispatch(
+                region, injection, up, generation, load, enforce_thermal=True, border_anchor=anchor,
+                anchor_redispatch_allowance_pct=anchor_redispatch_allowance_pct,
+            )
         except ValueError as error:
             raise ValueError(f"{period.isoformat()}: {error}") from error
         unconstrained_overloads = np.abs(baseline.to_numpy()) > thermal + TOLERANCE_MW
@@ -150,13 +155,17 @@ def _redispatch_day_check(status, days, resolution):
 
 def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output, *, resolution=60,
                           workers=1, start=None, end=None, redispatch_days=(), network_scope="regional",
-                          swiss_cantons=None, canton_component="both"):
+                          swiss_cantons=None, canton_component="both", anchor_swiss_schedules=False,
+                          anchor_redispatch_allowance_pct=0.0):
     if resolution not in (15, 60) or workers < 1:
         raise ValueError("Use a 15- or 60-minute resolution and at least one worker")
     if network_scope not in ("regional", "europe"):
         raise ValueError("The grid scope must be regional or europe")
     if canton_component not in ("both", "generation", "demand") or (swiss_cantons is None and canton_component != "both"):
         raise ValueError("Choose both, generation or demand with a Swiss canton boundary file")
+    if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
+            or (not anchor_swiss_schedules and anchor_redispatch_allowance_pct != 0)):
+        raise ValueError("A redispatch allowance requires an anchor and a finite nonnegative percentage")
     replay_dir = Path(replay_dir)
     replay = json.loads((replay_dir / "summary.json").read_text(encoding="utf-8"))
     archived_first, archived_last = map(_quarter_hour, (replay["start"], replay["end_exclusive"]))
@@ -217,14 +226,19 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     headroom = _mean_blocks(spare, resolution).to_numpy() @ node_weights
     powers = np.stack((injection, headroom, nodal_generation, nodal_load), axis=1)
     intervals = pd.date_range(first, last, freq=f"{resolution}min", inclusive="left", name=TIMESTAMP)
+    scheduled = _mean_blocks(exchanges[list(SWISS_BORDERS)], resolution)
+    scheduled["AT--CH"] *= -1
+    border_targets = scheduled.to_numpy(dtype=float) if anchor_swiss_schedules else None
     if workers == 1:
-        solved = [_solve_chunk(region, intervals, powers)]
+        solved = [_solve_chunk(region, intervals, powers, border_targets, anchor_redispatch_allowance_pct)]
     else:
         partitions = np.array_split(np.arange(len(intervals)), min(workers, len(intervals)))
         with ProcessPoolExecutor(max_workers=len(partitions)) as pool:
             solved = list(pool.map(
                 _solve_chunk, repeat(region), [intervals[part] for part in partitions],
                 [powers[part] for part in partitions],
+                [border_targets[part] if border_targets is not None else None for part in partitions],
+                repeat(anchor_redispatch_allowance_pct),
             ))
     status = pd.DataFrame([row for region_rows, _ in solved for row in region_rows]).set_index(TIMESTAMP)
     physics = pd.DataFrame([row for _, border_rows in solved for row in border_rows])
@@ -237,8 +251,6 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
     operator_schedule = _mean_blocks(_read_swissgrid_schedules(schedules_path).reindex(timeline)[list(SWISS_BORDERS)], resolution)
     metered = _read_swissgrid_balance(metered_path, timeline)
     metered = _mean_blocks(metered[[f"physical_{country}_mw" for country in SWISS_BORDERS.values()]], resolution)
-    scheduled = _mean_blocks(exchanges[list(SWISS_BORDERS)], resolution)
-    scheduled["AT--CH"] *= -1
     metrics, comparisons = {}, []
     for border, neighbour in SWISS_BORDERS.items():
         period = physics.loc[physics.border.eq(border)].set_index(TIMESTAMP).assign(
@@ -263,6 +275,8 @@ def run_swiss_grid_replay(data, replay_dir, schedules_path, metered_path, output
         "market_manifest_sha256": replay.get("market_input_manifest_sha256"), "periods_solved": len(status),
         "network_scope": network_scope, "areas": areas, "buses": len(region.buses),
         "swiss_allocation": "cantons" if swiss_cantons is not None else "uniform",
+        "swiss_schedule_anchor": anchor_swiss_schedules,
+        "swiss_schedule_redispatch_allowance_pct": anchor_redispatch_allowance_pct,
         **spatial_provenance,
         "branches": len(region.branches), "detached_buses": detached,
         "outer_boundaries_with_market_schedules": len(cut.columns), "outer_boundaries": cut_borders,
