@@ -17,6 +17,8 @@ from euroenergy.history import (
     _interpolate_load,
     _offer_segments,
     _series_frame,
+    _swiss_auction_cutoffs,
+    _swiss_previous_week_profile,
 )
 from euroenergy.replay import _quarter_hour, run_replay
 
@@ -66,6 +68,13 @@ def test_gosgen_recovery_starts_at_restart_and_matches_march_net_generation():
     assert recovered.diff().dropna().min() >= -1e-8
     assert recovered.iloc[-1] == pytest.approx(GOSGEN_NET_MW)
     assert recovered.sum() / 4 == pytest.approx(GOSGEN_MARCH_NET_MWH)
+
+
+def test_swiss_chronological_inputs_preserve_local_clock_at_dst():
+    targets = pd.DatetimeIndex(["2026-03-29T10:00Z", "2026-03-30T10:00Z"])
+    archived = pd.DataFrame({"Load": [100, 200]}, index=pd.DatetimeIndex(["2026-03-22T11:00Z", "2026-03-23T11:00Z"]))
+    assert _swiss_previous_week_profile(archived, targets).Load.tolist() == [100, 200]
+    assert _swiss_auction_cutoffs(targets).equals(pd.DatetimeIndex(["2026-03-28T10:00Z", "2026-03-29T09:00Z"]))
 
 
 def test_hourly_observations_expire_at_native_boundary():
