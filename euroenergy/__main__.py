@@ -10,6 +10,7 @@ from euroenergy.history import OFFER_CASES, TRANSFER_CASES
 from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scorecard import run_scorecard
+from euroenergy.site_comparison import Battery, run_site_comparison
 from euroenergy.sources import acquire
 from euroenergy.swiss_balance import run_swiss_balance_audit, run_swiss_input_sensitivity
 from euroenergy.swiss_price import acquire_swiss_price_data, run_swiss_price_forecast
@@ -28,6 +29,7 @@ def main():
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
+    sites = commands.add_parser("site-comparison", help="Compare solar and solar-plus-battery dispatch at candidate sites")
     transfer_audit = commands.add_parser("transfer-audit", help="Compare border outcomes from two replay transfer cases")
     flow_audit = commands.add_parser("flow-based-audit", help="Check net positions against normalized PTDF and margin inputs")
     scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
@@ -53,6 +55,17 @@ def main():
     replay.add_argument("--output", help="Results directory. Required for experimental market settings.")
     scorecard.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scorecard.add_argument("--border-spreads", action="store_true", help="Also score spreads between directly connected price zones")
+    sites.add_argument("--replay-dir", default="outputs/europe-march-2026")
+    sites.add_argument("--profiles", required=True, help="CSV of solar output, connection limits and tariffs by site")
+    sites.add_argument("--zone", required=True, help="Shared observed market bidding zone")
+    sites.add_argument("--start", required=True)
+    sites.add_argument("--end", required=True, help="Exclusive study end in UTC")
+    sites.add_argument("--battery-power-mw", type=float, required=True)
+    sites.add_argument("--battery-energy-mwh", type=float, required=True)
+    sites.add_argument("--charge-efficiency", type=float, default=0.95)
+    sites.add_argument("--discharge-efficiency", type=float, default=0.95)
+    sites.add_argument("--discharge-cost-eur-per-mwh", type=float, default=2.0)
+    sites.add_argument("--output", required=True)
     transfer_audit.add_argument("--reference", required=True, help="Reference replay directory")
     transfer_audit.add_argument("--experiment", required=True, help="Experiment replay directory")
     transfer_audit.add_argument("--output", required=True, help="Comparison output directory")
@@ -108,6 +121,18 @@ def main():
         print(json.dumps(run_scorecard(
             args.data, args.replay_dir, args.source_start, args.source_end, border_spreads=args.border_spreads,
         ), indent=2))
+    elif args.command == "site-comparison":
+        try:
+            battery = Battery(
+                args.battery_power_mw, args.battery_energy_mwh, args.charge_efficiency,
+                args.discharge_efficiency, args.discharge_cost_eur_per_mwh,
+            )
+            summary = run_site_comparison(
+                args.replay_dir, args.profiles, args.output, args.zone, args.start, args.end, battery,
+            )
+        except (OSError, ValueError) as error:
+            sites.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
     elif args.command == "transfer-audit":
         try:
             summary = run_transfer_audit(args.reference, args.experiment, args.output)
