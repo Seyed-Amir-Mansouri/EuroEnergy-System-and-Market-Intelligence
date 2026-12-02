@@ -1,6 +1,6 @@
 # Replay data sources
 
-## Sources used or supported
+## Sources used in the reference replay
 
 | Source | Inputs and geography | Resolution, delivery time and revisions | Attribution and reuse |
 | --- | --- | --- | --- |
@@ -10,12 +10,16 @@
 
 The downloader keeps source files under `data/grid/` and `data/market/`. Each archive's `sources.json` records request URLs, parameters, availability, and SHA-256 digests where available. The analysis exports stay local with the source files. A manifest checksum in `summary.json` identifies the archived inputs used for a run.
 
-## Sources for later milestones
+## Sources used in validation and sensitivity studies
+
+The [README source index](../README.md#data-sources) lists the providers. The [Swiss grid validation](swiss-grid-validation.md) documents the Swissgrid commercial and metered inputs, the canton boundaries, and the Greenlink extension. The [Swiss scarcity audit](scarcity-audit.md) documents the Gösgen operating records, unit rating, and EPEX SPOT auction conventions. The Swiss price benchmark uses the Energy-Charts archive.
+
+## Additional sources and integration status
 
 | Input | Candidate source | Use and current status |
 | --- | --- | --- |
-| Published capacity, auction prices and scheduled exchange | [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/) and [OMIE](https://www.omie.es/en/file-access-list) | Required to replace corridor assumptions and verify schedules consistently. Check data-product-specific re-use terms and issue times. |
-| Core day-ahead flow-based domain | [JAO Core Publication Tool](https://publicationtool.jao.eu/core/) | Final computation data, including zonal PTDFs and remaining margins. Verify the net-position convention and normalize the delivery clock and area mapping before use. The [flow-based replay input](flow-based-domain.md) accepts normalized CSV. |
+| Published capacity, auction prices and scheduled exchange | [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/) and [OMIE](https://www.omie.es/en/file-access-list) | The Swiss schedule audit supports ENTSO-E XML. Its historical comparison awaits official API responses. OMIE supply and demand curves are candidates for the Iberian offer calibration. Check reuse terms and publication times before integration. |
+| Core day-ahead flow-based domain | [JAO Core Publication Tool](https://publicationtool.jao.eu/core/) | The [flow-based replay input](flow-based-domain.md) accepts normalized PTDF and margin CSVs and has been tested with illustrative inputs. Historical validation with the final computation data is pending. |
 | Congestion and redispatch observations | [Red Eléctrica eSIOS](https://www.esios.ree.es/en/market-and-prices) and other system operators | Required to validate whether estimated redispatch aligns with operator observations. Compare at the published time and location resolution. |
 | Site-specific weather and solar irradiance | [European Commission PVGIS](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en) and [Copernicus Climate Data Store](https://cds.climate.copernicus.eu/) | Needed for site-specific yield. Record product, spatial grid, temporal cadence, version, units and licence before use. |
 | Plant attributes and future build-out | [ENTSO-E Ten-Year Network Development Plan](https://www.entsoe.eu/outlooks/tyndp/) and operator or project records | The baseline uses technology-level capacity proxies. Plant-level availability, network changes and future system scenarios require separate inputs. |

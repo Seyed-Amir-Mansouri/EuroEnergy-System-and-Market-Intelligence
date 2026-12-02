@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from euroenergy.grid import Grid
+from euroenergy.grid import Grid, add_hvdc_links, physical_dispatch
 from euroenergy.grid_scope_audit import compare_swiss_grid_scopes
 from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid, _scale_ac_ratings, _solve_chunk
 
@@ -49,6 +49,28 @@ def test_ac_rating_sensitivity_preserves_reactances_and_controllable_limits():
     assert adjusted.branches.rating_mw.tolist() == pytest.approx([110, 220, 300, 400])
     pd.testing.assert_series_equal(adjusted.branches.susceptance_mw, branches.susceptance_mw)
     assert grid.branches.rating_mw.tolist() == [100, 200, 300, 400]
+
+
+def test_supplemental_hvdc_links_transfer_in_both_directions_with_ac_limits_relaxed():
+    buses = pd.DataFrame({"is_ac": True}, index=["gb-interior", "gb", "ie"])
+    branches = pd.DataFrame([{
+        "bus0": "gb-interior", "bus1": "gb", "rating_mw": 600, "kind": "lines", "susceptance_mw": 1000.0,
+    }], index=["gb-line"])
+    grid = Grid(buses, branches, {})
+    links = pd.DataFrame([{"branch": "greenlink", "bus0": "gb", "bus1": "ie", "rating_mw": 500}])
+    augmented = add_hvdc_links(grid, links)
+
+    for injection, expected_flow in ((np.array([550, 0, -550]), 500), (np.array([-550, 0, 550]), -500)):
+        generation = injection.clip(min=0)
+        load = (-injection).clip(min=0)
+        flows, dispatch = physical_dispatch(augmented, injection, np.zeros(3), generation, load, enforce_thermal=False)
+
+        assert flows["greenlink"] == pytest.approx(expected_flow)
+        assert dispatch.unserved_mw.sum() == pytest.approx(50)
+
+    assert grid.branches.index.tolist() == ["gb-line"]
+    with pytest.raises(ValueError, match="new, nonempty branch IDs"):
+        add_hvdc_links(augmented, links)
 
 
 def test_unserved_load_export_distinguishes_thermal_limit_shortfall():

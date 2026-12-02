@@ -67,6 +67,21 @@ def load_grid(folder):
     return Grid(buses, branches, excluded)
 
 
+def add_hvdc_links(grid, links):
+    """Add lossless bidirectional HVDC links between existing AC terminals."""
+    links = links[["branch", "bus0", "bus1", "rating_mw"]].set_index("branch", verify_integrity=True)
+    if links.empty or links.index.isna().any() or links.index.isin(grid.branches.index).any():
+        raise ValueError("Supplemental HVDC links need new, nonempty branch IDs")
+    ac_buses = grid.buses.index[grid.buses.is_ac]
+    if not (links.bus0.isin(ac_buses) & links.bus1.isin(ac_buses) & links.bus0.ne(links.bus1)).all():
+        raise ValueError("Supplemental HVDC links need two distinct AC terminals in the grid")
+    ratings = pd.to_numeric(links.rating_mw)
+    if not (np.isfinite(ratings) & ratings.gt(0)).all():
+        raise ValueError("Supplemental HVDC ratings must be finite and positive")
+    branches = pd.concat([grid.branches, links.assign(rating_mw=ratings, kind="links", susceptance_mw=np.nan)])
+    return Grid(grid.buses, branches, grid.excluded)
+
+
 def corridor_ratings(grid):
     """Sum source ratings of cross-area branches as an engineering proxy."""
     physical = grid.branches
