@@ -1,5 +1,6 @@
 """Normalize the published constraints in JAO Core Final Computation exports."""
 
+import gzip
 import json
 from contextlib import ExitStack
 from pathlib import Path
@@ -19,19 +20,40 @@ PTDF_PREFIX = "Ptdf_"
 TRANSPARENCY_ONLY_HUBS = {"Ptdf_CH"}
 
 
+def _read_api_export(source):
+    opener = gzip.open if source.suffix.lower() == ".gz" else open
+    with opener(source, "rt", encoding="utf-8-sig") as stream:
+        payload = json.load(stream)
+    if not isinstance(payload, dict) or payload.get("rejected") is not False:
+        raise ValueError("A JAO Final Computation response must be a successful JSON export")
+    rows = payload.get("data")
+    if (not isinstance(rows, list) or not rows or len(rows) != payload.get("totalRowsWithFilter")
+            or payload.get("skip") != 0):
+        raise ValueError("A JAO JSON export must contain the complete result set")
+    rows = pd.DataFrame.from_records(rows)
+    names = {"id": "Id", "dateTimeUtc": "DateTimeUtc", "presolved": "Presolved", "ram": "Ram"}
+    names.update({field: PTDF_PREFIX + field.removeprefix("ptdf_") for field in rows if field.startswith("ptdf_")})
+    return rows.rename(columns=names).astype("string"), payload.get("lastModifiedOn")
+
+
 def _read_presolved(source):
     counts, constraints = {}, []
+    api_last_modified = None
     with ExitStack() as stack:
-        if source.suffix.lower() == ".zip":
-            archive = stack.enter_context(ZipFile(source))
-            members = [member for member in archive.infolist() if not member.is_dir()]
-            if len(members) != 1 or not members[0].filename.lower().endswith(".csv"):
-                raise ValueError("A JAO export ZIP must contain a single CSV")
-            stream = stack.enter_context(archive.open(members[0]))
+        if source.name.lower().endswith((".json", ".json.gz")):
+            rows, api_last_modified = _read_api_export(source)
+            chunks = (rows,)
         else:
-            stream = stack.enter_context(source.open("rb"))
-        chunks = pd.read_csv(stream, sep=";", encoding="utf-8-sig", dtype="string", chunksize=50_000,
-                             usecols=lambda col: col in REQUIRED or col.startswith(PTDF_PREFIX))
+            if source.suffix.lower() == ".zip":
+                archive = stack.enter_context(ZipFile(source))
+                members = [member for member in archive.infolist() if not member.is_dir()]
+                if len(members) != 1 or not members[0].filename.lower().endswith(".csv"):
+                    raise ValueError("A JAO export ZIP must contain a single CSV")
+                stream = stack.enter_context(archive.open(members[0]))
+            else:
+                stream = stack.enter_context(source.open("rb"))
+            chunks = pd.read_csv(stream, sep=";", encoding="utf-8-sig", dtype="string", chunksize=50_000,
+                                 usecols=lambda col: col in REQUIRED or col.startswith(PTDF_PREFIX))
         for rows in chunks:
             ptdf_columns = [name for name in rows if name.startswith(PTDF_PREFIX)]
             if not REQUIRED.issubset(rows) or not ptdf_columns:
@@ -48,7 +70,7 @@ def _read_presolved(source):
             constraints.append(rows.loc[flags.eq("true"), [DELIVERY, "Id", "Ram", *ptdf_columns]])
     if not counts:
         raise ValueError("The JAO export contains no delivery rows")
-    return pd.concat(constraints, ignore_index=True), counts
+    return pd.concat(constraints, ignore_index=True), counts, api_last_modified
 
 
 def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=False):
@@ -58,7 +80,7 @@ def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=Fa
         pd.Series([captured_at_utc], dtype="string"), "JAO snapshot time",
     ).iat[0]
     try:
-        rows, raw_counts = _read_presolved(source)
+        rows, raw_counts, api_last_modified = _read_presolved(source)
     except BadZipFile as error:
         raise ValueError(f"Invalid JAO ZIP file {source.name}") from error
     if hourly_capacity and any(period.minute for period in raw_counts):
@@ -102,6 +124,8 @@ def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=Fa
         "source_minutes": 60 if hourly_capacity else None,
         "exported_periods": len(coverage) * (4 if hourly_capacity else 1),
     }
+    if api_last_modified is not None:
+        result["api_response_last_modified"] = api_last_modified
     domain = pd.concat(tables, ignore_index=True)[FLOW_COLUMNS]
     if hourly_capacity:
         offsets = pd.to_timedelta(np.tile([0, 15, 30, 45], len(domain)), unit="min")

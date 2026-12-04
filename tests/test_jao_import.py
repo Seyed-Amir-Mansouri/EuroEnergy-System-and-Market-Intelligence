@@ -1,3 +1,5 @@
+import gzip
+import json
 from zipfile import ZipFile
 
 import pandas as pd
@@ -5,6 +7,36 @@ import pytest
 
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.jao_import import import_jao_final
+
+
+@pytest.mark.parametrize("compressed", [False, True])
+def test_jao_api_export_requires_complete_pages_and_keeps_response_clock_as_metadata(tmp_path, compressed):
+    row = {"id": 17, "dateTimeUtc": "2026-03-18T23:00:00Z", "presolved": True,
+           "ram": 50, "ptdf_DE": 0.2, "ptdf_FR": -0.1, "ptdf_CH": 0.3}
+    payload = {"data": [row], "lastModifiedOn": "2026-03-18T08:50:45.99Z", "rejected": False,
+               "skip": 0, "totalRowsWithFilter": 2}
+    source = tmp_path / ("final.json.gz" if compressed else "final.json")
+    output = tmp_path / "domain"
+
+    def write_source():
+        raw = json.dumps(payload).encode()
+        source.write_bytes(gzip.compress(raw) if compressed else raw)
+
+    write_source()
+    with pytest.raises(ValueError, match="complete result set"):
+        import_jao_final(source, output, hourly_capacity=True)
+    assert not output.exists()
+
+    payload["totalRowsWithFilter"] = 1
+    write_source()
+    result = import_jao_final(source, output, hourly_capacity=True)
+    frame = pd.read_csv(output / "flow_based.csv")
+    assert result["snapshot_utc"] is None
+    assert result["api_response_last_modified"] == payload["lastModifiedOn"]
+    assert result["exported_periods"] == 4
+    assert result["periods"][0]["transparency_only_hubs"] == ["CH"]
+    assert set(frame) == {"utc_start", "constraint", "ram_mw", "area", "ptdf"}
+    assert frame.groupby("area").ptdf.first().to_dict() == {"DE": 0.2, "FR": -0.1}
 
 
 def test_jao_conversion_preserves_source_periods_hub_signs_and_snapshot(tmp_path):

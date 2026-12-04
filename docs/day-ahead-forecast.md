@@ -19,6 +19,8 @@ For versioned inputs add `source_ref,published_at_utc,revision_id,native_minutes
 
 Use `--flow-based-domain` with a CSV containing `utc_start,available_at_utc,constraint,area,ptdf,ram_mw`. All rows for a delivery period in a full publication must share its availability timestamp. The command keeps the latest complete publication supplied by the adapter per period, including any removed constraints. A revision after the forecast cutoff is ineligible.
 
+Use `jao-import` to normalize a Core Final Computation CSV, ZIP or complete API response in JSON or JSON.gz. Add `--hourly-capacity` when the source provides native hourly limits for quarter-hour delivery. Inspect the reported API response timestamp and obtain independent publication evidence for the exact snapshot before supplying its time with `--captured-at-utc`. A development import without a verified capture time writes a domain without an availability column.
+
 Every declared entity needs an eligible row each quarter-hour, including explicit zero capacity or availability where appropriate. A market with no corridors uses an empty object in `market.json` and a header-only `corridors.csv`. A positive corridor flow means export from the first listed area to the second. Missing inputs and tied latest vintages cause the run to fail before any results are written.
 
 ```powershell

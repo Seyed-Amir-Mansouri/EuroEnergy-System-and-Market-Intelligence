@@ -342,7 +342,7 @@ def main():
     flow_audit.add_argument("--end", required=True, help="Exclusive audit end in UTC")
     flow_audit.add_argument("--output", required=True)
     flow_audit.add_argument("--tolerance-mw", type=float, default=1.0)
-    jao.add_argument("--input", required=True, help="Original JAO Core Final Computation CSV or ZIP")
+    jao.add_argument("--input", required=True, help="JAO Core Final Computation CSV, ZIP, JSON or JSON.gz")
     jao.add_argument("--output", required=True)
     jao.add_argument("--captured-at-utc", help="Documented UTC snapshot time for the exact exported domain")
     jao.add_argument("--hourly-capacity", action="store_true", help="Apply each native hourly Core matrix to its four quarters")
