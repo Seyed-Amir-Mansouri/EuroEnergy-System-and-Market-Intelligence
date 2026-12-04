@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 import pandas as pd
@@ -5,6 +6,8 @@ import pytest
 import requests
 
 from euroenergy.entsoe_schedule import EIC, NEIGHBOURS, _download_direction, _read_direction, run_swiss_dayahead_audit
+from euroenergy.hvdc_metered import compare_hvdc_metered
+from euroenergy.montenegro_schedule import run_montenegro_schedule_audit
 
 
 def _xml(origin, destination, points, *, curve="A01", resolution="PT15M"):
@@ -22,6 +25,62 @@ def _point(position, quantity):
     return f"<Point><position>{position}</position>{value}</Point>"
 
 
+def test_montenegro_audit_matches_both_reporters_and_requires_both_official_directions(tmp_path):
+    calibration = pd.Timestamp("2026-03-28T23:00Z")
+    start = pd.Timestamp("2026-03-29T00:00Z")
+    end = pd.Timestamp("2026-03-29T02:00Z")
+    market = tmp_path / "market"
+    (market / "cbet").mkdir(parents=True)
+    receipts = []
+    for country, neighbour, native, values in (
+        ("IT", "Montenegro", "15min", [0.6] * 4 + [0.59] * 4 + [-0.2] * 4),
+        ("ME", "Italy", "1h", [-0.6, -0.59, 0.2]),
+    ):
+        starts = pd.date_range(calibration, end, freq=native, inclusive="left")
+        raw = json.dumps({"unix_seconds": [stamp.timestamp() for stamp in starts],
+                          "countries": [{"name": neighbour, "data": values}]}).encode()
+        (market / "cbet" / f"{country}.json").write_bytes(raw)
+        receipts.append({"url": "https://api.energy-charts.info/cbet", "status": "available",
+                         "parameters": {"country": country.lower()}, "sha256": hashlib.sha256(raw).hexdigest()})
+    manifest = json.dumps(receipts).encode()
+    (market / "sources.json").write_bytes(manifest)
+
+    replay = tmp_path / "replay"
+    replay.mkdir()
+    (replay / "summary.json").write_text(json.dumps({
+        "calibration_start": calibration.isoformat(), "start": start.isoformat(), "end_exclusive": end.isoformat(),
+        "market_input_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
+    }), encoding="utf-8")
+    pd.DataFrame({
+        "utc_start": pd.date_range(start, end, freq="15min", inclusive="left"), "border": "IT--ME",
+        "fixed_trade_source": "observed", "observed_exchange_mw": [-590] * 4 + [200] * 4,
+        "simulated_exchange_mw": [-590] * 4 + [200] * 4, "limit_mw": 600,
+    }).to_csv(replay / "border_exchanges.csv", index=False)
+
+    cache = tmp_path / "cache" / "20260329T0000Z_20260329T0200Z"
+    cache.mkdir(parents=True)
+    (cache / "IT-CSUD-to-ME.xml").write_bytes(_xml("IT-CSUD", "ME", _point(1, 40) + _point(2, 200), resolution="PT60M"))
+    output = tmp_path / "audit"
+    one_direction = run_montenegro_schedule_audit(replay, market, output, official_cache=cache.parent)
+    assert one_direction["entsoe_agreement"]["matched_quarters"] == 0
+    (cache / "ME-to-IT-CSUD.xml").write_bytes(_xml("ME", "IT-CSUD", _point(1, 630), resolution="PT60M"))
+    result = run_montenegro_schedule_audit(replay, market, output, official_cache=cache.parent)
+    assert result["energy_charts_sources"]["ME"]["native_minutes"] == 60
+    assert result["energy_charts_reporter_agreement"]["matched_quarters"] == 12
+    assert result["energy_charts_reporter_agreement"]["mae_mw"] == 0
+    assert result["energy_charts_calibration"]["montenegro_export_600mw_quarters"] == 4
+    assert result["energy_charts_replay_period"]["montenegro_to_italy_mwh"] == 590
+    assert result["replay_schedule_agreement"]["matched_quarters"] == 8
+    assert result["entsoe_agreement"]["matched_quarters"] == 4
+    assert result["entsoe_agreement"]["mae_mw"] == 0
+    quarters = pd.read_csv(output / "schedule_quarters.csv")
+    assert quarters["entsoe_net_dayahead_mw"].dropna().tolist() == [-590] * 4
+
+    (market / "cbet" / "IT.json").write_bytes(b"{}")
+    with pytest.raises(ValueError, match="receipt does not match IT.json"):
+        run_montenegro_schedule_audit(replay, market, output)
+
+
 def test_native_hourly_blocks_and_explicit_missing_values_are_preserved():
     raw = _xml("CH", "AT", _point(1, 50), resolution="PT60M")
     fixed = _read_direction(raw, "CH", "AT")
@@ -34,6 +93,34 @@ def test_native_hourly_blocks_and_explicit_missing_values_are_preserved():
     assert variable.iloc[4:].isna().all()
     with pytest.raises(ValueError, match="bidding-zone codes"):
         _read_direction(raw, "AT", "CH")
+
+
+def test_metered_hvdc_scores_model_averages_at_native_resolution(tmp_path):
+    grid = tmp_path / "grid"
+    grid.mkdir()
+    first, end = "2026-03-29T00:00Z", "2026-03-29T02:00Z"
+    (grid / "summary.json").write_text(json.dumps({
+        "positive_direction": ["IT", "ME"], "border": "IT--ME", "branch": "cable", "start": first, "end_exclusive": end,
+    }))
+    pd.DataFrame({
+        "utc_start": pd.date_range(first, end, freq="15min", inclusive="left"),
+        "schedule_mw": [-25] * 4 + [25] * 4, "fixed_flow_mw": [-25] * 4 + [25] * 4,
+        "free_flow_mw": [-60, 10, -60, 10, 0, 0, 0, 0], "market_diagnostic": [False] * 7 + [True],
+    }).to_csv(grid / "hvdc_grid_quarters.csv", index=False)
+    forward, reverse = tmp_path / "forward.xml", tmp_path / "reverse.xml"
+    for path, origin, destination, values in ((forward, "IT", "ME", [0, 25]), (reverse, "ME", "IT", [25, 0])):
+        points = "".join(_point(i, value) for i, value in enumerate(values, 1))
+        raw = _xml(origin, destination, points, resolution="PT60M")
+        path.write_bytes(raw.replace(b"<type>A09</type>", b"<type>A11</type>").replace(
+            b"<TimeSeries>", b"<TimeSeries><businessType>A66</businessType>",
+        ))
+    result = compare_hvdc_metered(grid, forward, reverse, tmp_path / "comparison")
+    assert result["native_minutes"] == [60]
+    assert result["matched_intervals"] == 2
+    assert result["diagnostic_free_intervals"] == 1
+    assert result["scores"]["free_flow_mw"] == {"mae_mw": 12.5, "bias_mw": -12.5, "net_energy_error_mwh": -25.0}
+    assert result["scores_without_market_diagnostics"]["free_flow_mw"]["mae_mw"] == 0
+    assert result["scores"]["fixed_flow_mw"]["mae_mw"] == 0
 
 
 def test_offline_day_ahead_audit_uses_both_directions_at_all_four_borders(tmp_path):

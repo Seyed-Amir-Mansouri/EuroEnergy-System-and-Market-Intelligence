@@ -3,10 +3,26 @@ import json
 import numpy as np
 import pandas as pd
 import pytest
+from scipy.optimize import OptimizeResult
 
-from euroenergy.grid import Grid, add_hvdc_links, physical_dispatch
+from euroenergy.grid import Grid, _solve_grid_lp, add_hvdc_links, apply_hvdc_ratings, physical_dispatch
 from euroenergy.grid_scope_audit import compare_swiss_grid_scopes
+from euroenergy.hvdc_replay import _compare_chunk, _read_schedule
 from euroenergy.regional_grid import SWISS_BORDERS, _mean_blocks, _regional_grid, _scale_ac_ratings, _solve_chunk
+
+
+def test_grid_solver_retries_an_optimal_result_with_invalid_residual(monkeypatch):
+    methods = []
+
+    def solve(_, *, method, **kwargs):
+        methods.append(method)
+        value = 5.00016 if method == "highs-ds" else 5.0
+        return OptimizeResult(success=True, status=0, x=np.array([value]))
+
+    monkeypatch.setattr("euroenergy.grid.linprog", solve)
+    result = _solve_grid_lp(np.array([1.0]), A_eq=np.array([[1.0]]), b_eq=np.array([5.0]))
+    assert result.tolist() == [5.0]
+    assert methods == ["highs-ds", "highs-ipm"]
 
 
 def test_regional_cut_reweights_detached_bus_without_losing_scheduled_trade():
@@ -71,6 +87,87 @@ def test_supplemental_hvdc_links_transfer_in_both_directions_with_ac_limits_rela
     assert grid.branches.index.tolist() == ["gb-line"]
     with pytest.raises(ValueError, match="new, nonempty branch IDs"):
         add_hvdc_links(augmented, links)
+
+
+def test_dated_hvdc_cap_binds_in_both_directions_and_stays_within_its_validity(tmp_path):
+    buses = pd.DataFrame(index=["it", "me"])
+    branches = pd.DataFrame({
+        "bus0": ["it"], "bus1": ["me"], "rating_mw": [1200], "kind": ["links"],
+        "susceptance_mw": [np.nan],
+    }, index=["monita"])
+    grid = Grid(buses, branches, {})
+    start = pd.Timestamp("2026-03-23T12:00Z")
+    end = pd.Timestamp("2026-03-23T12:15Z")
+    path = tmp_path / "ratings.csv"
+    pd.DataFrame({
+        "branch": ["monita"], "rating_mw": [600.5], "valid_from_utc": [start.isoformat()],
+        "valid_to_utc": [end.isoformat()], "source": ["Published engineering rating"],
+    }).to_csv(path, index=False)
+
+    adjusted, provenance = apply_hvdc_ratings(grid, path, start, end)
+    assert provenance["hvdc_operating_ratings"]["monita"]["original_rating_mw"] == 1200
+    assert grid.branches.loc["monita", "rating_mw"] == 1200
+    for flow in (700, -700):
+        injection = np.array([flow, -flow])
+        for enforce_thermal in (False, True):
+            flows, dispatch = physical_dispatch(
+                adjusted, injection, np.zeros(2), injection.clip(min=0), (-injection).clip(min=0), enforce_thermal,
+            )
+            assert flows["monita"] == pytest.approx(np.sign(flow) * 600.5)
+            assert dispatch.unserved_mw.sum() == pytest.approx(99.5)
+    with pytest.raises(ValueError, match="entire physical check window"):
+        apply_hvdc_ratings(grid, path, end, end + pd.Timedelta(minutes=15))
+    with pytest.raises(ValueError, match="existing links or converters"):
+        apply_hvdc_ratings(Grid(buses, branches.assign(kind="lines"), {}), path, start, end)
+
+
+def test_hvdc_schedule_replay_flips_the_branch_direction_and_reports_infeasible_schedules(tmp_path):
+    buses = pd.DataFrame({"area": ["IT", "ME"]}, index=["it", "me"])
+    branches = pd.DataFrame({
+        "bus0": ["me"], "bus1": ["it"], "rating_mw": [100], "kind": ["links"],
+        "susceptance_mw": [np.nan],
+    }, index=["cable"])
+    grid = Grid(buses, branches, {})
+    timeline = pd.date_range("2026-03-23T12:00Z", periods=3, freq="15min", name="utc_start")
+    path = tmp_path / "border_exchanges.csv"
+    pd.DataFrame({
+        "utc_start": timeline, "border": "IT--ME", "origin": "IT", "destination": "ME",
+        "simulated_exchange_mw": [50, 50, 101], "fixed_trade_source": "observed",
+    }).to_csv(path, index=False)
+    targets, border, direction = _read_schedule(path, timeline, grid, "cable")
+    powers = np.tile([[80, -80], [0, 30], [80, 0], [0, 80]], (len(timeline), 1, 1))
+    powers[1, 1] = 0
+    rows = _compare_chunk(grid, "cable", direction, timeline, targets.simulated_exchange_mw, powers)
+    assert border == "IT--ME"
+    assert rows[0]["free_flow_mw"] == pytest.approx(80)
+    assert rows[0]["fixed_flow_mw"] == pytest.approx(50)
+    assert rows[0]["fixed_redispatch_up_mw"] == pytest.approx(30)
+    assert rows[0]["status"] == "scheduled"
+    assert rows[1]["fixed_unserved_mw"] == pytest.approx(30)
+    assert rows[1]["status"] == "additional_shortfall"
+    assert rows[2]["status"] == "above_rating"
+    assert rows[2]["fixed_flow_mw"] is None
+    with pytest.raises(ValueError, match="within the ratings"):
+        physical_dispatch(grid, *powers[0], enforce_thermal=True, hvdc_setpoints={"cable": -101})
+
+
+def test_hvdc_headroom_stress_preserves_the_setpoint_and_exposes_a_local_shortfall():
+    buses = pd.DataFrame({"area": ["IT", "ME"]}, index=["it", "me"])
+    branches = pd.DataFrame({
+        "bus0": ["it"], "bus1": ["me"], "rating_mw": [100], "kind": ["links"],
+        "susceptance_mw": [np.nan],
+    }, index=["cable"])
+    grid = Grid(buses, branches, {})
+    at = pd.Timestamp("2026-03-23T12:00Z")
+    powers = np.array([[[80, -80], [25, 30], [80, 0], [0, 80]]])
+    row, = _compare_chunk(grid, "cable", 1, [at], [50], powers, ("ME", 0.5))
+
+    assert row["fixed_flow_mw"] == row["stress_flow_mw"] == 50
+    assert row["fixed_unserved_mw"] == 0
+    assert row["area_nominal_redispatch_up_mw"] == pytest.approx(30)
+    assert row["area_stress_headroom_mw"] == row["area_stress_redispatch_up_mw"] == pytest.approx(15)
+    assert row["stress_unserved_mw"] == pytest.approx(15)
+    assert row["status"] == "grid_shortfall"
 
 
 def test_unserved_load_export_distinguishes_thermal_limit_shortfall():

@@ -11,7 +11,7 @@ import pandas as pd
 from euroenergy.alegro import BORDER as ALEGRO_BORDER, ROUTE as ALEGRO_ROUTE, AlegroRoutes
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
-from euroenergy.grid import MARKET_AREA, bus_weights, load_grid, physical_dispatch
+from euroenergy.grid import MARKET_AREA, apply_hvdc_ratings, bus_weights, load_grid, physical_dispatch
 from euroenergy.history import OFFER_CASES, TIME_ZONES, load_history
 from euroenergy.sources import market_folder
 
@@ -32,11 +32,11 @@ def _quarter_hour(value):
     return timestamp.tz_convert("UTC")
 
 
-def _grid_interval(grid, markets, cleared, available):
+def _grid_interval(grid, offers, cleared, available):
     weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
     areas = grid.buses.area
-    dispatch = cleared.dispatch.groupby(markets.offers.area).sum()
-    capacity = available.groupby(markets.offers.area).sum()
+    dispatch = cleared.dispatch.groupby(offers.area).sum()
+    capacity = available.groupby(offers.area).sum()
     # Site demand and available generation are distributed by substation weight.
     # A missing area has zero scheduled injections and still carries transit flows.
     demand = cleared.areas.demand_mw - cleared.areas.unserved_mw
@@ -56,6 +56,8 @@ def _grid_interval(grid, markets, cleared, available):
     branches = grid.branches.assign(
         area0=grid.branches.bus0.map(areas), area1=grid.branches.bus1.map(areas),
         unconstrained_flow_mw=baseline, constrained_flow_mw=constrained,
+        unconstrained_loading_pct=100 * baseline.abs() / grid.branches.rating_mw,
+        constrained_loading_pct=100 * constrained.abs() / grid.branches.rating_mw,
         unconstrained_excess_mw=(baseline.abs() - grid.branches.rating_mw).clip(lower=0),
         constrained_excess_mw=(constrained.abs() - grid.branches.rating_mw).clip(lower=0),
     )
@@ -89,6 +91,7 @@ def _write_rows(path, rows):
 def run_replay(
     root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
     offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None, alegro_limits=None,
+    hvdc_ratings=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -103,6 +106,7 @@ def run_replay(
         raise ValueError("Grid timestamp must fall inside the replay period")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
     grid = load_grid(Path(root) / "grid")
+    physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     archive = market_folder(root, source_start, source_end)
     assumptions = OFFER_CASES[offer_case]
     history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
@@ -182,7 +186,7 @@ def run_replay(
     if latest is None:
         raise ValueError("No market result was available for the grid interval")
     cleared, available, market_borders = latest
-    branches, buses = _grid_interval(grid, market, cleared, available)
+    branches, buses = _grid_interval(physical_grid, market.offers, cleared, available)
     observed_rows = []
     simulated = pd.DataFrame.from_dict(comparison, orient="index")
     observed_to_area = {}
@@ -236,6 +240,7 @@ def run_replay(
     manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None
     summary = {
         "study": "historical_reconstruction",
+        **rating_provenance,
         "offer_case": offer_case, "offer_assumptions": asdict(assumptions), "transfer_case": transfer_case,
         "start": start.isoformat(), "end_exclusive": end.isoformat(),
         "calibration_start": first.isoformat(), "input_archive_end_exclusive": last.isoformat(),

@@ -1,6 +1,8 @@
 """Linearized physical power flow and redispatch on the European network."""
 
+import hashlib
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +13,7 @@ from scipy.sparse.csgraph import connected_components
 
 
 MARKET_AREA = {"DE": "DE-LU", "LU": "DE-LU"}
+EQUATION_TOLERANCE_MW = 1e-4
 
 
 @dataclass(frozen=True)
@@ -82,6 +85,41 @@ def add_hvdc_links(grid, links):
     return Grid(grid.buses, branches, grid.excluded)
 
 
+def apply_hvdc_ratings(grid, path, start, end):
+    """Apply documented HVDC operating ratings valid throughout a physical check."""
+    if path is None:
+        return grid, {}
+    raw = Path(path).read_bytes()
+    columns = ["branch", "rating_mw", "valid_from_utc", "valid_to_utc", "source"]
+    rows = pd.read_csv(BytesIO(raw), usecols=columns, dtype="string").set_index("branch", verify_integrity=True)
+    if rows.empty or rows.isna().any().any():
+        raise ValueError("An HVDC rating file needs complete branch, rating, validity and source fields")
+    if not grid.branches.kind.reindex(rows.index).isin(("links", "converters")).all():
+        raise ValueError("HVDC ratings must identify existing links or converters")
+    ratings = pd.to_numeric(rows.rating_mw)
+    if not (np.isfinite(ratings) & ratings.gt(0)).all():
+        raise ValueError("HVDC operating ratings must be finite and positive")
+    for column in ("valid_from_utc", "valid_to_utc"):
+        if not rows[column].str.endswith(("Z", "+00:00")).all():
+            raise ValueError("HVDC rating validity timestamps must explicitly use UTC")
+        rows[column] = pd.to_datetime(rows[column], format="ISO8601", utc=True)
+        if rows[column].isna().any() or not rows[column].eq(rows[column].dt.floor("15min")).all():
+            raise ValueError("HVDC rating validity timestamps must align with quarter-hours")
+    if not (rows.valid_from_utc.le(start) & rows.valid_to_utc.ge(end)).all():
+        raise ValueError("HVDC operating ratings must cover the entire physical check window")
+    branches = grid.branches.copy()
+    original = grid.branches.loc[ratings.index, "rating_mw"]
+    branches["rating_mw"] = branches.rating_mw.astype(float)
+    branches.loc[ratings.index, "rating_mw"] = ratings.astype(float)
+    provenance = rows.assign(rating_mw=ratings, original_rating_mw=original)
+    for column in ("valid_from_utc", "valid_to_utc"):
+        provenance[column] = provenance[column].map(pd.Timestamp.isoformat)
+    return Grid(grid.buses, branches, grid.excluded), {
+        "hvdc_ratings_sha256": hashlib.sha256(raw).hexdigest(),
+        "hvdc_operating_ratings": provenance.to_dict(orient="index"),
+    }
+
+
 def corridor_ratings(grid):
     """Sum source ratings of cross-area branches as an engineering proxy."""
     physical = grid.branches
@@ -107,15 +145,26 @@ def bus_weights(grid):
     return (1 / counts).rename("weight")
 
 
-def _solve_grid_lp(objective, *, retry_infeasible=False, **constraints):
+def _solve_grid_lp(objective, *, retry_infeasible=False, prefer_ipm=False, **constraints):
     retry_status = (2, 4) if retry_infeasible else (4,)
-    for method, options in (("highs-ds", None), ("highs-ipm", None), ("highs-ds", {"presolve": False})):
+    rejected_residual = None
+    methods = ("highs-ipm", "highs-ds") if prefer_ipm else ("highs-ds", "highs-ipm")
+    attempts = [(name, None) for name in methods] + [("highs-ds", {"presolve": False})]
+    for method, options in attempts:
         result = linprog(objective, method=method, options=options, **constraints)
-        if result.status not in retry_status:
+        if result.success:
+            balance = np.abs(constraints["A_eq"] @ result.x - constraints["b_eq"]).max(initial=0.0)
+            excess = 0.0
+            if "A_ub" in constraints:
+                excess = (constraints["A_ub"] @ result.x - constraints["b_ub"]).max(initial=0.0)
+            if np.isfinite([balance, excess]).all() and max(balance, excess) <= EQUATION_TOLERANCE_MW:
+                return result.x
+            rejected_residual = max(balance, excess)
+        elif result.status not in retry_status and rejected_residual is None:
             break
-    if not result.success:
-        raise ValueError(f"Physical dispatch failed: {result.message}")
-    return result.x
+    if rejected_residual is not None:
+        raise ValueError(f"Physical dispatch failed the constraint check with residual {rejected_residual:.6g} MW")
+    raise ValueError(f"Physical dispatch failed: {result.message}")
 
 
 def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n_bus, anchor, allowance_pct):
@@ -149,8 +198,6 @@ def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n
         A_eq=expanded_eq, b_eq=targets, A_ub=inequalities, b_ub=inequality_targets,
         bounds=[*limits, *([(0, None)] * n_border)],
     )
-    if np.max(inequalities @ refined - inequality_targets) > 1e-4:
-        raise ValueError("Schedule refinement exceeded its redispatch or flow-deviation bounds")
     deviation_before = np.abs(flow_rows @ primary - scheduled_mw).sum()
     deviation_after = np.abs(flow_rows @ refined[:n_original] - scheduled_mw).sum()
     if deviation_after > deviation_before + 1e-4:
@@ -159,12 +206,18 @@ def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n
 
 
 def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal, *,
-                      border_anchor=None, anchor_redispatch_allowance_pct=0.0):
+                      border_anchor=None, anchor_redispatch_allowance_pct=0.0, hvdc_setpoints=None,
+                      prefer_ipm=False):
     """Find feasible flows with minimum energy adjustments from the schedule."""
     if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
             or (border_anchor is None and anchor_redispatch_allowance_pct != 0)):
         raise ValueError("A redispatch allowance requires an anchor and a finite nonnegative percentage")
     branches = grid.branches
+    setpoints = pd.Series(hvdc_setpoints, dtype=float)
+    setpoint_branches = branches.reindex(setpoints.index)
+    if (not setpoints.index.is_unique or not setpoint_branches.kind.eq("links").all()
+            or not np.isfinite(setpoints).all() or setpoints.abs().gt(setpoint_branches.rating_mw).any()):
+        raise ValueError("HVDC setpoints must be finite and within the ratings of existing links")
     n_bus, n_branch = len(grid.buses), len(branches)
     bus0 = grid.buses.index.get_indexer(branches.bus0)
     bus1 = grid.buses.index.get_indexer(branches.bus1)
@@ -204,6 +257,8 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
     for kind, rating in zip(branches.kind, branches.rating_mw, strict=True):
         bound = rating if enforce_thermal or kind in ("links", "converters") else None
         limits.append((-bound, bound) if bound is not None else (None, None))
+    for index, value in zip(branches.index.get_indexer(setpoints.index), setpoints, strict=True):
+        limits[index] = (value, value)
     limits += [(0, 0) if i in reference else (None, None) for i in range(n_bus)]
     for maximum in (up_limit, down_limit, load):
         limits += [(0, value) for value in maximum]
@@ -211,13 +266,11 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
     objective = np.r_[np.zeros(n_branch + n_bus),
                       np.repeat([1.0, 1.0, 10_000.0, 100_000.0, 100_000.0], n_bus)]
     targets = np.r_[injections, np.zeros(len(ac))]
-    solution = _solve_grid_lp(objective, A_eq=coefficients, b_eq=targets, bounds=limits)
+    solution = _solve_grid_lp(objective, A_eq=coefficients, b_eq=targets, bounds=limits, prefer_ipm=prefer_ipm)
     if border_anchor is not None:
         solution = _closest_border_schedule(
             solution, coefficients, targets, limits, n_branch, n_bus, border_anchor, anchor_redispatch_allowance_pct,
         )
-    if np.max(np.abs(coefficients @ solution - targets)) > 1e-4:
-        raise ValueError("Physical dispatch failed the balance or flow-equation check")
     offsets = n_branch + n_bus
     up, down, shed, residual_plus, residual_minus = solution[offsets:].reshape(5, n_bus)
     outflow = incidence @ solution[:n_branch]

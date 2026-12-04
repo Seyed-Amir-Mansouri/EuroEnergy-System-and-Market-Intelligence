@@ -3,10 +3,18 @@
 import argparse
 import json
 
-from euroenergy.day_ahead import run_day_ahead_forecast
+from euroenergy.day_ahead import run_day_ahead_forecast, run_forecast_archive
+from euroenergy.entsoe_import import import_entsoe_exports
 from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
+from euroenergy.entsoe_units import run_unit_availability
+from euroenergy.eraa_bridge import ANCHORS, import_eraa_anchor
 from euroenergy.example import example
 from euroenergy.flow_based_audit import run_flow_based_audit
+from euroenergy.forecast_benchmark import run_forecast_benchmark
+from euroenergy.forecast_development import run_de_lu_development
+from euroenergy.forecast_preflight import run_forecast_preflight
+from euroenergy.gfs_archive import archive_gfs_weather
+from euroenergy.jao_import import import_jao_final
 from euroenergy.grid_scope_audit import (
     compare_swiss_ac_ratings,
     compare_swiss_grid_allocations,
@@ -14,16 +22,30 @@ from euroenergy.grid_scope_audit import (
     compare_swiss_grid_scopes,
 )
 from euroenergy.history import OFFER_CASES, TRANSFER_CASES
+from euroenergy.hvdc_metered import compare_hvdc_metered
+from euroenergy.hvdc_replay import run_hvdc_grid_replay
+from euroenergy.montenegro_schedule import run_montenegro_schedule_audit
+from euroenergy.price_drivers import run_price_driver_study
 from euroenergy.regional_grid import run_swiss_grid_replay
 from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
+from euroenergy.scenario_adequacy import screen_scenario_adequacy
+from euroenergy.scenario_compare import compare_scenarios
+from euroenergy.scenario_grid import run_forecast_grid_check, run_scenario_grid_check, seed_scenario_from_replay
+from euroenergy.scenario_run import export_scenario_archive, run_chronological_scenario
 from euroenergy.scorecard import run_scorecard
 from euroenergy.site_comparison import Battery, run_site_comparison
+from euroenergy.smard_prices import import_smard_prices
 from euroenergy.sources import acquire
 from euroenergy.swiss_balance import run_swiss_balance_audit, run_swiss_input_sensitivity
 from euroenergy.swiss_price import acquire_swiss_price_data, run_swiss_price_forecast
 from euroenergy.swiss_schedule import run_swiss_schedule_audit
 from euroenergy.transfer_audit import run_transfer_audit
+from euroenergy.tyndp_hourly import import_tyndp_hourly
+from euroenergy.tyndp_kpi import compare_tyndp_kpis
+from euroenergy.tyndp_reference import YEARS, import_tyndp_reference, import_tyndp_weather
+from euroenergy.tyndp_scenario import build_tyndp_scenario
+from euroenergy.tyndp_supply import import_tyndp_supply
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -36,13 +58,40 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     download = commands.add_parser("download", help="Fetch grid and market inputs")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
+    drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
+    scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
+    extract = commands.add_parser("scenario-export", help="Export a window of a compact scenario archive to CSV")
+    compare = commands.add_parser("scenario-compare", help="Compare paired compact scenarios by market area")
+    adequacy = commands.add_parser("scenario-adequacy", help="Screen a compact scenario for local supply shortfalls")
+    seed = commands.add_parser("scenario-seed", help="Build illustrative scenario inputs from a replay day or week")
+    scenario_grid = commands.add_parser("scenario-grid-check", help="Check solved scenario intervals on the nodal grid")
+    tyndp = commands.add_parser("tyndp-reference", help="Import TYNDP 2026 electricity market demand and transfer limits")
+    tyndp_weather = commands.add_parser("tyndp-weather", help="Import TYNDP 2026 PECD factors and hydro data")
+    tyndp_supply = commands.add_parser("tyndp-supply", help="Import TYNDP 2026 generation and storage capacities")
+    tyndp_case = commands.add_parser("tyndp-scenario", help="Assemble a TYNDP electricity-market dispatch case")
+    tyndp_hourly = commands.add_parser("tyndp-hourly", help="Import the official hourly NT+ dispatch dashboard")
+    tyndp_kpi = commands.add_parser("tyndp-kpi", help="Compare a modeled calendar year with published TYNDP KPIs")
+    eraa = commands.add_parser("eraa-anchor", help="Import ERAA near-term demand, transfer limits and capacity")
     day_ahead = commands.add_parser("day-ahead-forecast", help="Clear the market from pre-auction input vintages")
+    unit_availability = commands.add_parser("unit-availability", help="Apply published outage notices to registered units")
+    forecast_grid = commands.add_parser("forecast-grid-check", help="Check a pre-auction forecast on the nodal grid")
+    forecast_archive = commands.add_parser("forecast-archive", help="Run a calendar of pre-auction forecasts")
+    entsoe_import = commands.add_parser("entsoe-import", help="Import timestamped ENTSO-E prices or day-ahead load")
+    smard_import = commands.add_parser("smard-prices", help="Import German day-ahead prices for holdout scoring")
+    forecast_preflight = commands.add_parser("forecast-preflight", help="Check archive coverage before a forecast backtest")
+    benchmark = commands.add_parser("forecast-benchmark", help="Backtest pre-auction prices on a chronological holdout")
+    development = commands.add_parser("forecast-development", help="Compare DE-LU models using recorded archive times")
+    forecast_weather = commands.add_parser("forecast-weather-gfs", help="Archive original GFS weather fields for DE-LU")
     swiss_grid = commands.add_parser("swiss-grid-replay", help="Replay the Swiss region and score four observed borders")
     grid_scopes = commands.add_parser("swiss-grid-compare", help="Compare Swiss border flow errors across grid setups")
     scorecard = commands.add_parser("scorecard", help="Compare reconstructed prices with persistence")
     sites = commands.add_parser("site-comparison", help="Compare solar and solar-plus-battery dispatch at candidate sites")
     transfer_audit = commands.add_parser("transfer-audit", help="Compare border outcomes from two replay transfer cases")
+    montenegro = commands.add_parser("montenegro-schedule-audit", help="Audit the archived Italy–Montenegro schedules")
+    hvdc = commands.add_parser("hvdc-grid-replay", help="Measure the grid cost of following an archived HVDC schedule")
+    hvdc_metered = commands.add_parser("hvdc-metered-compare", help="Score HVDC flows against measured ENTSO-E power")
     flow_audit = commands.add_parser("flow-based-audit", help="Check net positions against normalized PTDF and margin inputs")
+    jao = commands.add_parser("jao-import", help="Normalize a JAO Core Final Computation CSV or ZIP")
     scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
     swiss = commands.add_parser("swiss-schedule-audit", help="Compare fixed Swiss schedules with the Swissgrid CSV")
     balance = commands.add_parser("swiss-balance-audit", help="Compare Swiss demand and generation with metered energy")
@@ -59,17 +108,164 @@ def main():
     replay.add_argument("--start", default=REPLAY_START)
     replay.add_argument("--end", default=SOURCE_END)
     replay.add_argument("--grid-interval")
+    replay.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid interval")
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
     replay.add_argument("--transfer-case", choices=TRANSFER_CASES, default="symmetric_peak")
     replay.add_argument("--flow-based-domain", help="Normalized CSV of time-varying zonal PTDFs and remaining available margins")
     replay.add_argument("--alegro-limits", help="CSV of separate directional limits for ALEGrO and the rest of the BE–DE-LU border")
     replay.add_argument("--output", help="Results directory. Required for experimental market settings.")
+    drivers.add_argument("--replay-dir", required=True)
+    for source_import in (tyndp, tyndp_weather, tyndp_supply):
+        source_import.add_argument("--archive-root", required=True, help="Directory with the original TYNDP 2026 ZIP files")
+        source_import.add_argument("--year", type=int, choices=YEARS, required=True)
+        source_import.add_argument("--output", required=True)
+    for source_import in (tyndp, tyndp_weather):
+        source_import.add_argument("--weather", required=True, help="Source weather scenario ID, for example WS003")
+    tyndp.add_argument("--prosumer-loads", action="store_true",
+                       help="Import zonal prosumer demand used to apportion national net exchanges")
+    tyndp_case.add_argument("--reference-root", required=True, help="Directory with normalized TYNDP reference cases")
+    tyndp_case.add_argument("--years", nargs="+", type=int, choices=YEARS, default=YEARS)
+    tyndp_case.add_argument("--eraa-bridge", action="store_true", help="Prepend the normalized 2026 and 2028 ERAA anchors")
+    tyndp_case.add_argument("--condition-on-nt-plus", action="store_true", help="Use published hourly NT+ fixed loads and nuclear dispatch limits")
+    tyndp_case.add_argument("--hourly-root", help="Use normalized hourly dashboard cases from a separate directory")
+    tyndp_case.add_argument("--weekly-reservoir-checkpoints", action="store_true",
+                           help="Apply published weekly reservoir levels in the first hour of each source week")
+    tyndp_case.add_argument("--daily-demand-response", action="store_true",
+                           help="Include TYNDP demand-response bands with published daily activation limits")
+    tyndp_case.add_argument("--output", required=True)
+    tyndp_hourly.add_argument("--archive", required=True)
+    tyndp_hourly.add_argument("--year", type=int, choices=YEARS, required=True)
+    tyndp_hourly.add_argument("--output", required=True)
+    tyndp_kpi.add_argument("--scenario-dir", required=True)
+    tyndp_kpi.add_argument("--inputs", required=True)
+    tyndp_kpi.add_argument("--workbook", required=True)
+    tyndp_kpi.add_argument("--hourly-reference", help="Include hourly price comparisons from an imported NT+ dashboard")
+    tyndp_kpi.add_argument("--year", type=int, choices=YEARS, required=True)
+    tyndp_kpi.add_argument("--overlap-only", action="store_true", help="Score an incomplete UTC year on the overlap")
+    tyndp_kpi.add_argument("--output", required=True)
+    eraa.add_argument("--archive-root", required=True, help="Directory with the original ERAA ZIP files")
+    eraa.add_argument("--year", type=int, choices=ANCHORS, required=True)
+    eraa.add_argument("--output", required=True)
+    drivers.add_argument("--cases", required=True, help="JSON file describing individual and combined changes")
+    drivers.add_argument("--flow-based-domain")
+    drivers.add_argument("--grid-dir", help="Grid directory for an optional physical check")
+    drivers.add_argument("--grid-interval", help="Single UTC delivery interval for the physical check")
+    drivers.add_argument("--output", required=True)
+    scenario.add_argument("--inputs", required=True, help="Scenario JSON including dated market and weather assumptions")
+    scenario.add_argument("--start", required=True)
+    scenario.add_argument("--end", required=True, help="Exclusive UTC end of the scenario")
+    scenario.add_argument("--lookahead-hours", type=int, default=48)
+    scenario.add_argument("--no-cache", action="store_true", help="Solve repeated windows independently for benchmarking")
+    scenario.add_argument("--resume-from", help="Resume a compact scenario from a saved solver checkpoint")
+    scenario.add_argument("--variant", action="append", default=[], help="Apply a named change from the scenario JSON")
+    scenario.add_argument("--output", required=True)
+    seed.add_argument("--replay-dir", required=True)
+    seed.add_argument("--template-date", required=True, help="UTC midnight starting the replay day or Monday-starting week")
+    seed.add_argument("--template-days", choices=(1, 7), type=int, default=1)
+    seed.add_argument("--start", required=True, help="First valid UTC quarter-hour for the scenario")
+    seed.add_argument("--output", required=True, help="Scenario configuration file")
+    scenario.add_argument("--compact", action="store_true", help="Write an exact window archive with a UTC index")
+    extract.add_argument("--scenario-dir", required=True, help="Compact scenario archive directory")
+    extract.add_argument("--inputs", required=True, help="Original scenario configuration file")
+    extract.add_argument("--start", required=True)
+    extract.add_argument("--end", required=True, help="Exclusive UTC end of the export window")
+    extract.add_argument("--output", required=True)
+    compare.add_argument("--baseline", required=True, help="Baseline compact scenario archive directory")
+    compare.add_argument("--candidate", required=True, help="Alternative compact scenario archive directory")
+    compare.add_argument("--start", help="First UTC quarter to compare, defaults to the archive start")
+    compare.add_argument("--end", help="Exclusive UTC end of the compared period, defaults to the archive end")
+    compare.add_argument("--output", required=True)
+    adequacy.add_argument("--scenario-dir", required=True, help="Compact scenario archive directory")
+    adequacy.add_argument("--inputs", required=True, help="Original scenario configuration file")
+    adequacy.add_argument("--output", required=True)
+    scenario_grid.add_argument("--scenario-dir", required=True)
+    scenario_grid.add_argument("--inputs", required=True, help="Original scenario configuration file")
+    scenario_grid.add_argument("--grid-dir", required=True)
+    window = scenario_grid.add_mutually_exclusive_group(required=True)
+    window.add_argument("--at", help="UTC quarter-hour to check")
+    window.add_argument("--start", help="First UTC quarter-hour in a continuous grid check")
+    scenario_grid.add_argument("--end", help="Exclusive UTC end of the grid check started with --start")
+    scenario_grid.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid window")
+    scenario_grid.add_argument("--output", required=True)
     day_ahead.add_argument("--inputs", required=True, help="Directory containing the market and forecast inputs")
     day_ahead.add_argument("--as-of", required=True, help="UTC information cutoff before the auction")
     day_ahead.add_argument("--auction-close", required=True, help="UTC auction gate closure")
     day_ahead.add_argument("--start", required=True, help="First UTC delivery quarter-hour")
     day_ahead.add_argument("--end", required=True, help="Exclusive UTC delivery end")
+    day_ahead.add_argument("--flow-based-domain", help="CSV of timestamped Core domain revisions")
+    day_ahead.add_argument("--unit-availability", help="CSV of timestamped capacity limits keyed by generation unit")
     day_ahead.add_argument("--output", required=True)
+    unit_availability.add_argument("--archive-root", required=True, help="Directory with the generation-outages ZIPs")
+    unit_availability.add_argument("--register", required=True, help="Original ENTSO-E Production and Generation Units export")
+    unit_availability.add_argument("--area", required=True, help="Model bidding-zone ID")
+    unit_availability.add_argument("--as-of", required=True, help="UTC information cutoff before delivery")
+    unit_availability.add_argument("--start", required=True)
+    unit_availability.add_argument("--end", required=True)
+    unit_availability.add_argument("--output", required=True)
+    registry_evidence = unit_availability.add_mutually_exclusive_group(required=True)
+    registry_evidence.add_argument("--registry-snapshot-utc", help="Documented capture time of the register")
+    registry_evidence.add_argument("--verified-registry-update-times", action="store_true",
+                                   help="Use times checked against the original register publications")
+    forecast_grid.add_argument("--forecast-dir", required=True, help="Output directory from day-ahead-forecast")
+    forecast_grid.add_argument("--grid-dir", required=True)
+    forecast_grid.add_argument("--start", help="First UTC interval, defaults to the first forecast interval")
+    forecast_grid.add_argument("--end", help="Exclusive UTC end, defaults to the end of forecast delivery")
+    forecast_grid.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid window")
+    forecast_grid.add_argument("--output", required=True)
+    forecast_archive.add_argument("--calendar", required=True, help="CSV of auction cutoffs and input folders")
+    forecast_archive.add_argument("--output", required=True)
+    entsoe_import.add_argument("--kind", choices=("prices", "load"), required=True)
+    entsoe_import.add_argument("--area", required=True, help="Model bidding-zone ID")
+    entsoe_import.add_argument("--area-code", help="ENTSO-E EIC code for an area without a built-in mapping")
+    entsoe_import.add_argument("--price-sequence", type=int, help="Use an explicitly identified day-ahead price sequence")
+    entsoe_import.add_argument("--input", nargs="+", required=True, help="Original File Library exports")
+    entsoe_import.add_argument("--output", required=True, help="Normalized revision CSV")
+    evidence = entsoe_import.add_mutually_exclusive_group(required=True)
+    evidence.add_argument("--verified-update-times", action="store_true",
+                          help="Use row update times verified against original publications")
+    evidence.add_argument("--snapshot-utc", help="Documented UTC time when all supplied values were accessible")
+    smard_import.add_argument("--input", required=True, help="English SMARD quarter-hour price CSV")
+    smard_import.add_argument("--output", required=True, help="UTC evaluation prices CSV")
+    forecast_preflight.add_argument("--calendar", required=True, help="CSV of auction cutoffs and input folders")
+    forecast_preflight.add_argument("--actual-revisions", required=True, help="CSV of observed prices with publication times")
+    forecast_preflight.add_argument("--evaluation-prices", help="Optional separate observed prices for holdout scoring")
+    forecast_preflight.add_argument("--start", required=True, help="First UTC interval to check")
+    forecast_preflight.add_argument("--end", required=True, help="Exclusive UTC end of the delivery window")
+    forecast_preflight.add_argument("--area", required=True, help="Bidding zone to check")
+    forecast_preflight.add_argument("--min-lead-minutes", type=int, default=0,
+                                    help="Minimum number of minutes between forecast cutoff and auction close")
+    forecast_preflight.add_argument("--output", required=True, help="JSON readiness report file")
+    benchmark.add_argument("--forecasts", required=True, help="Combined day-ahead forecast CSV")
+    benchmark.add_argument("--actual-revisions", required=True, help="CSV of observed prices with publication times")
+    benchmark.add_argument("--evaluation-prices", help="Optional separate observed prices for holdout scoring")
+    benchmark.add_argument("--holdout-start", required=True)
+    benchmark.add_argument("--holdout-end", required=True)
+    benchmark.add_argument("--training-start", help="First UTC delivery interval eligible for training")
+    benchmark.add_argument("--required-area", help="Bidding zone that must be present in the holdout")
+    benchmark.add_argument("--min-lead-minutes", type=int, default=0,
+                           help="Minimum number of minutes between forecast cutoff and auction close")
+    benchmark.add_argument("--market-timezone", default="UTC",
+                           help="IANA time zone for calendar features and daily spreads")
+    candidate_choice = benchmark.add_mutually_exclusive_group()
+    candidate_choice.add_argument("--candidate", help="Model declared for holdout acceptance (defaults to structural)")
+    candidate_choice.add_argument("--selection-start", help="UTC start of pre-holdout model selection in --required-area")
+    benchmark.add_argument("--borders", help="CSV of origin and destination areas for spread scoring")
+    benchmark.add_argument("--commercial", help="Optional archived vendor price forecasts with publication times")
+    benchmark.add_argument("--feature-archive", help="Optional versioned numeric market or weather features")
+    benchmark.add_argument("--output", required=True)
+    development.add_argument("--archive-root", required=True, help="Directory with original ENTSO-E ZIPs")
+    development.add_argument("--evaluation-prices", required=True, help="CSV of observed prices for development scoring")
+    development.add_argument("--include-outages", action="store_true", help="Test features from ENTSO-E generation notices")
+    development.add_argument("--walk-forward", action="store_true", help="Test daily refits within the development period")
+    development.add_argument("--include-merit-order", action="store_true", help="Test a DE-LU market-clearing proxy fitted on earlier vintages")
+    development.add_argument("--feature-archive", help="Test additional features on the common development intervals")
+    development.add_argument("--price-sequence", type=int, help="Use an explicitly identified day-ahead price sequence")
+    development.add_argument("--output", required=True)
+    forecast_weather.add_argument("--archive-root", required=True, help="Cache for original GRIB fields and S3 receipts")
+    forecast_weather.add_argument("--start", required=True, help="First delivery quarter in UTC")
+    forecast_weather.add_argument("--end", required=True, help="Exclusive end in UTC")
+    forecast_weather.add_argument("--workers", type=int, default=4)
+    forecast_weather.add_argument("--output", required=True)
     swiss_grid.add_argument("--data", default="data", help="Local data directory")
     swiss_grid.add_argument("--replay-dir", default="outputs/europe-march-2026")
     swiss_grid.add_argument("--schedules", required=True, help="Swissgrid commercial exchange CSV")
@@ -115,12 +311,35 @@ def main():
     transfer_audit.add_argument("--reference", required=True, help="Reference replay directory")
     transfer_audit.add_argument("--experiment", required=True, help="Experiment replay directory")
     transfer_audit.add_argument("--output", required=True, help="Comparison output directory")
+    montenegro.add_argument("--replay-dir", required=True)
+    montenegro.add_argument("--market-data", required=True, help="Market archive folder containing sources.json")
+    montenegro.add_argument("--official-cache", help="Cache directory for directional ENTSO-E day-ahead XML")
+    montenegro.add_argument("--fetch-official", action="store_true", help="Request missing ENTSO-E XML")
+    montenegro.add_argument("--output", required=True)
+    hvdc.add_argument("--replay-dir", required=True)
+    hvdc.add_argument("--grid-dir", required=True)
+    hvdc.add_argument("--branch", required=True, help="ID of the single physical HVDC link crossing the market border")
+    hvdc.add_argument("--start", required=True)
+    hvdc.add_argument("--end", required=True, help="Exclusive end in UTC")
+    hvdc.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings")
+    hvdc.add_argument("--headroom-area", help="Compare fixed schedules with and without spare generation in this market area")
+    hvdc.add_argument("--headroom-fraction", type=float, help="Fraction of upward redispatch headroom retained (default 0)")
+    hvdc.add_argument("--workers", type=int, default=1)
+    hvdc.add_argument("--output", required=True)
+    hvdc_metered.add_argument("--grid-replay", required=True, help="Free-flow and schedule-fixed HVDC replay directory")
+    hvdc_metered.add_argument("--forward-xml", required=True, help="A11 physical flow in the replay's positive direction")
+    hvdc_metered.add_argument("--reverse-xml", required=True, help="A11 physical flow in the opposite direction")
+    hvdc_metered.add_argument("--output", required=True)
     flow_audit.add_argument("--domain", required=True, help="Normalized flow-based domain CSV")
     flow_audit.add_argument("--positions", required=True, help="CSV with utc_start, area and net_position_mw columns")
     flow_audit.add_argument("--start", required=True)
     flow_audit.add_argument("--end", required=True, help="Exclusive audit end in UTC")
     flow_audit.add_argument("--output", required=True)
     flow_audit.add_argument("--tolerance-mw", type=float, default=1.0)
+    jao.add_argument("--input", required=True, help="Original JAO Core Final Computation CSV or ZIP")
+    jao.add_argument("--output", required=True)
+    jao.add_argument("--captured-at-utc", help="Documented UTC snapshot time for the exact exported domain")
+    jao.add_argument("--hourly-capacity", action="store_true", help="Apply each native hourly Core matrix to its four quarters")
     scarcity.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
     swiss.add_argument("--swissgrid-csv", required=True, help="Swissgrid annual cross-border commercial schedule CSV")
@@ -153,23 +372,159 @@ def main():
     elif args.command == "replay":
         experiment = (
             args.offer_case != "reference" or args.transfer_case != "symmetric_peak"
-            or args.flow_based_domain or args.alegro_limits
+            or args.flow_based_domain or args.alegro_limits or args.hvdc_ratings
         )
         if experiment and not args.output:
-            replay.error("--output is required for experimental market settings")
+            replay.error("--output is required for experimental settings")
         summary = run_replay(
             args.data, args.output or "outputs/europe-march-2026", args.source_start, args.source_end,
             args.start, args.end, args.grid_interval, offer_case=args.offer_case, transfer_case=args.transfer_case,
-            flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits,
+            flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits, hvdc_ratings=args.hvdc_ratings,
         )
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-seed":
+        try:
+            summary = seed_scenario_from_replay(args.replay_dir, args.template_date, args.start, args.output,
+                                                template_days=args.template_days)
+        except (OSError, ValueError, KeyError) as error:
+            seed.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-grid-check":
+        if (args.start is None) != (args.end is None):
+            scenario_grid.error("--start and --end must be supplied together")
+        try:
+            summary = run_scenario_grid_check(
+                args.scenario_dir, args.inputs, args.grid_dir, args.at or args.start, args.output,
+                end_exclusive=args.end, hvdc_ratings=args.hvdc_ratings,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            scenario_grid.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario":
+        try:
+            summary = run_chronological_scenario(
+                args.inputs, args.output, args.start, args.end, lookahead_hours=args.lookahead_hours,
+                use_cache=not args.no_cache, variants=args.variant, compact=args.compact, resume_from=args.resume_from,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            scenario.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-export":
+        try:
+            summary = export_scenario_archive(args.scenario_dir, args.inputs, args.output, args.start, args.end)
+        except (OSError, ValueError, KeyError) as error:
+            extract.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-compare":
+        try:
+            summary = compare_scenarios(args.baseline, args.candidate, args.output, start=args.start, end=args.end)
+        except (OSError, ValueError, KeyError) as error:
+            compare.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-adequacy":
+        try:
+            summary = screen_scenario_adequacy(args.scenario_dir, args.inputs, args.output)
+        except (OSError, ValueError, KeyError) as error:
+            adequacy.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "price-drivers":
+        try:
+            summary = run_price_driver_study(
+                args.replay_dir, args.cases, args.output, flow_based=args.flow_based_domain,
+                grid_dir=args.grid_dir, grid_interval=args.grid_interval,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            drivers.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "day-ahead-forecast":
         try:
             summary = run_day_ahead_forecast(args.inputs, args.output, args.start, args.end, args.as_of,
-                                             args.auction_close)
+                                             args.auction_close, flow_based=args.flow_based_domain,
+                                             unit_availability=args.unit_availability)
         except (OSError, ValueError) as error:
             day_ahead.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
+    elif args.command == "unit-availability":
+        try:
+            summary = run_unit_availability(
+                args.archive_root, args.register, args.output, args.start, args.end, args.as_of, area=args.area,
+                registry_snapshot_utc=args.registry_snapshot_utc,
+                verified_registry_update_times=args.verified_registry_update_times,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            unit_availability.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "forecast-grid-check":
+        try:
+            summary = run_forecast_grid_check(
+                args.forecast_dir, args.grid_dir, args.output, start=args.start, end_exclusive=args.end,
+                hvdc_ratings=args.hvdc_ratings,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            forecast_grid.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "forecast-archive":
+        try:
+            summary = run_forecast_archive(args.calendar, args.output)
+        except (OSError, ValueError, KeyError) as error:
+            forecast_archive.exit(1, f"{error}\n")
+        print(json.dumps({key: value for key, value in summary.items() if key != "daily"}, indent=2))
+    elif args.command == "entsoe-import":
+        try:
+            summary = import_entsoe_exports(
+                args.input, args.output, kind=args.kind, area=args.area, area_code=args.area_code,
+                verified_update_times=args.verified_update_times, snapshot_utc=args.snapshot_utc,
+                price_sequence=args.price_sequence,
+            )
+        except (OSError, ValueError) as error:
+            entsoe_import.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "smard-prices":
+        try:
+            summary = import_smard_prices(args.input, args.output)
+        except (OSError, ValueError, KeyError) as error:
+            smard_import.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "forecast-preflight":
+        try:
+            summary = run_forecast_preflight(
+                args.calendar, args.actual_revisions, args.output, args.start, args.end,
+                area=args.area, min_lead_minutes=args.min_lead_minutes, evaluation_path=args.evaluation_prices,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            forecast_preflight.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+        if not summary["ready"]:
+            forecast_preflight.exit(1)
+    elif args.command == "forecast-benchmark":
+        try:
+            summary = run_forecast_benchmark(args.forecasts, args.actual_revisions, args.output,
+                                             args.holdout_start, args.holdout_end, candidate=args.candidate,
+                                             borders=args.borders, commercial=args.commercial,
+                                             feature_archive=args.feature_archive, training_start=args.training_start,
+                                             required_area=args.required_area, min_lead_minutes=args.min_lead_minutes,
+                                             market_timezone=args.market_timezone, selection_start=args.selection_start,
+                                             evaluation_path=args.evaluation_prices)
+        except (OSError, ValueError, KeyError) as error:
+            benchmark.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "forecast-development":
+        try:
+            summary = run_de_lu_development(args.archive_root, args.evaluation_prices, args.output,
+                                            include_outages=args.include_outages, walk_forward=args.walk_forward,
+                                            include_merit_order=args.include_merit_order,
+                                            feature_archive=args.feature_archive, price_sequence=args.price_sequence)
+        except (OSError, ValueError, KeyError) as error:
+            development.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "forecast-weather-gfs":
+        try:
+            summary = archive_gfs_weather(args.archive_root, args.output, args.start, args.end, workers=args.workers)
+        except (OSError, ValueError, KeyError) as error:
+            forecast_weather.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+        if summary["issues"]:
+            forecast_weather.exit(1)
     elif args.command == "swiss-grid-replay":
         try:
             summary = run_swiss_grid_replay(
@@ -217,6 +572,82 @@ def main():
             summary = run_transfer_audit(args.reference, args.experiment, args.output)
         except ValueError as error:
             transfer_audit.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "montenegro-schedule-audit":
+        try:
+            summary = run_montenegro_schedule_audit(
+                args.replay_dir, args.market_data, args.output, official_cache=args.official_cache,
+                fetch=args.fetch_official,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            montenegro.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "hvdc-grid-replay":
+        try:
+            summary = run_hvdc_grid_replay(
+                args.replay_dir, args.grid_dir, args.branch, args.start, args.end, args.output,
+                hvdc_ratings=args.hvdc_ratings, workers=args.workers,
+                headroom_area=args.headroom_area, headroom_fraction=args.headroom_fraction,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            hvdc.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "hvdc-metered-compare":
+        try:
+            summary = compare_hvdc_metered(args.grid_replay, args.forward_xml, args.reverse_xml, args.output)
+        except (OSError, ValueError, KeyError) as error:
+            hvdc_metered.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command in ("tyndp-reference", "tyndp-weather"):
+        source_import, run_import = (tyndp, import_tyndp_reference) if args.command == "tyndp-reference" else (
+            tyndp_weather, import_tyndp_weather,
+        )
+        try:
+            options = {"prosumer_loads": True} if getattr(args, "prosumer_loads", False) else {}
+            summary = run_import(args.archive_root, args.output, args.year, args.weather, **options)
+        except (OSError, ValueError, KeyError) as error:
+            source_import.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "tyndp-supply":
+        try:
+            summary = import_tyndp_supply(args.archive_root, args.output, args.year)
+        except (OSError, ValueError, KeyError) as error:
+            tyndp_supply.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "tyndp-scenario":
+        try:
+            summary = build_tyndp_scenario(args.reference_root, args.output, args.years,
+                                           eraa_bridge=args.eraa_bridge, conditioned=args.condition_on_nt_plus,
+                                           hourly_root=args.hourly_root, weekly_checkpoints=args.weekly_reservoir_checkpoints,
+                                           daily_demand_response=args.daily_demand_response)
+        except (OSError, ValueError, KeyError) as error:
+            tyndp_case.exit(1, f"{error}\n")
+        print(json.dumps({key: value for key, value in summary.items() if key != "annual_inputs"}, indent=2))
+    elif args.command == "tyndp-hourly":
+        try:
+            summary = import_tyndp_hourly(args.archive, args.output, args.year)
+        except (OSError, ValueError, KeyError) as error:
+            tyndp_hourly.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "tyndp-kpi":
+        try:
+            summary = compare_tyndp_kpis(args.scenario_dir, args.inputs, args.workbook, args.year, args.output,
+                                         hourly_reference=args.hourly_reference, overlap_only=args.overlap_only)
+        except (OSError, ValueError, KeyError) as error:
+            tyndp_kpi.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "eraa-anchor":
+        try:
+            summary = import_eraa_anchor(args.archive_root, args.output, args.year)
+        except (OSError, ValueError, KeyError) as error:
+            eraa.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "jao-import":
+        try:
+            summary = import_jao_final(args.input, args.output, captured_at_utc=args.captured_at_utc,
+                                       hourly_capacity=args.hourly_capacity)
+        except (OSError, ValueError, KeyError) as error:
+            jao.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "flow-based-audit":
         try:

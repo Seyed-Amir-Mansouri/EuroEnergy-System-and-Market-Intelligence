@@ -1,0 +1,30 @@
+{
+  "drivers": {
+    "spanish_wind": [{"field": "available_mw", "area": "ES", "fuel": "Wind onshore", "multiply": 1.4}],
+    "spanish_solar": [{"field": "available_mw", "area": "ES", "fuel": "Solar", "multiply": 1.4}],
+    "spanish_demand": [{"field": "demand_mw", "ids": ["ES"], "multiply": 1.05}],
+    "french_nuclear_outage": [{"field": "available_mw", "area": "FR", "fuel": "Nuclear", "add": -1000}],
+    "gas_fuel_cost": [{"field": "price", "fuel": "Fossil gas", "add": 20}],
+    "carbon_cost": [
+      {"field": "price", "fuel": "Fossil gas", "add": 10},
+      {"field": "price", "fuel": "Fossil hard coal", "add": 22.5},
+      {"field": "price", "fuel": "Fossil brown coal / lignite", "add": 27.5},
+      {"field": "price", "fuel": "Fossil oil", "add": 18.75}
+    ],
+    "reservoir_headroom": [{"field": "available_mw", "fuel": "Hydro water reservoir", "multiply": 1.1}],
+    "renewable_offer": [
+      {"field": "price", "fuel": "Solar", "add": -15},
+      {"field": "price", "fuel": "Wind onshore", "add": -15}
+    ],
+    "fr_es_transfer": [
+      {"field": "lower_mw", "ids": ["ES--FR"], "add": -1000},
+      {"field": "upper_mw", "ids": ["ES--FR"], "add": 1000}
+    ]
+  },
+  "combinations": [
+    ["spanish_wind", "fr_es_transfer"],
+    ["spanish_solar", "fr_es_transfer"],
+    ["french_nuclear_outage", "gas_fuel_cost"],
+    ["gas_fuel_cost", "carbon_cost"]
+  ]
+}
