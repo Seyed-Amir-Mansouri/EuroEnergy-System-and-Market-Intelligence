@@ -16,7 +16,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import numpy as np
 import pandas as pd
 
-from euroenergy.chronological import ChronologicalMarket, DailyActivationLimit, DEMAND_RESPONSE_MIP_REL_GAP, HOURS
+from euroenergy.chronological import (
+    ChronologicalMarket, DailyActivationLimit, DailyWeightedActivationLimit, DEMAND_RESPONSE_MIP_REL_GAP, HOURS,
+)
 from euroenergy.clearing import Market, VALUE_OF_LOST_LOAD
 from euroenergy.day_ahead import _market_structure
 from euroenergy.replay import _quarter_hour
@@ -225,7 +227,8 @@ def _reconcile_storage_roundoff(minimum, maximum, inflow, charge, initial, effic
 
 
 def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir_targets=None, terminal_value=None,
-                           daily_activation_limits=(), certify_demand_response_with_lp=False):
+                           daily_activation_limits=(), certify_demand_response_with_lp=False,
+                           daily_weighted_activation_limits=()):
     """Use an hourly LP bound when the dispatch expands into feasible quarters."""
     quarters = 4
     periods = len(arrays[0])
@@ -255,12 +258,18 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
         hourly_limits = tuple(DailyActivationLimit(limit.start // quarters, limit.stop // quarters,
                                                    limit.offer, limit.quarters // quarters)
                               for limit in daily_activation_limits)
+    if any(limit.start % quarters or limit.stop % quarters for limit in daily_weighted_activation_limits):
+        return None
+    weighted_hourly_limits = tuple(DailyWeightedActivationLimit(limit.start // quarters, limit.stop // quarters,
+                                                               limit.offer, limit.hours)
+                                   for limit in daily_weighted_activation_limits)
     try:
         hourly = optimizer.solve(*(value[::quarters] for value in arrays), initial,
                                  storage_bounds=hourly_bounds, reservoir_targets=hourly_targets,
                                  terminal_value=terminal_value, step_hours=1.0, allow_repricing=False,
                                  daily_activation_limits=hourly_limits,
-                                 certify_demand_response_with_lp=bool(hourly_limits))
+                                 certify_demand_response_with_lp=bool(hourly_limits),
+                                 daily_weighted_activation_limits=weighted_hourly_limits)
     except ValueError:
         return None
     if hourly is None:
@@ -275,6 +284,9 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
         return None
     if any(limit.active_quarters(result["generation"]) > limit.quarters for limit in daily_activation_limits):
         return None
+    if any(limit.used_hours(result["generation"], arrays[1], HOURS) > limit.hours + 1e-6
+           for limit in daily_weighted_activation_limits):
+        return None
     if hourly_targets is not None:
         deficit = np.zeros_like(result["energy"])
         deficit[quarters - 1::quarters] = hourly["reservoir_minimum_deficit_mwh"]
@@ -285,13 +297,25 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
     return result
 
 
-def _daily_activation_limits(profiles, quarters, daily_hours, used):
+def _daily_activation_limits(profiles, quarters, daily_hours, used, limit_type=DailyActivationLimit):
     day_starts = np.r_[0, 1 + np.flatnonzero(quarters[1:] == 0)]
     return tuple(
-        DailyActivationLimit(start, stop, offer, cap - (used.get(offer, 0) if start == 0 else 0))
+        limit_type(start, stop, offer, max(0, cap - (used.get(offer, 0) if start == 0 else 0)))
         for start, stop in zip(day_starts, np.r_[day_starts[1:], len(quarters)], strict=True)
         for offer, cap in daily_hours.get(profiles[start], {}).items()
     )
+
+
+def _daily_hours_by_profile(declared, profiles, offers, response_offers, step_hours):
+    limits = {}
+    for label, overrides in declared.items():
+        values = pd.Series(overrides, dtype=float)
+        if (label not in profiles or not values.index.isin(response_offers).all()
+                or not np.isfinite(values).all() or not values.between(0, 24).all()):
+            raise ValueError(f"{label}: daily demand-response limits require known offers and hours between 0 and 24")
+        budgets = values if step_hours is None else (values / step_hours).astype(int)
+        limits[label] = dict(zip(offers.get_indexer(values.index).tolist(), budgets.tolist(), strict=True))
+    return limits
 
 
 def _export_periods(streams, periods, data, market, stores, demand, available, lower, upper):
@@ -420,18 +444,16 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     quarter = hour * 4 + minute // 15
     response_types = ("demand response", "administrative demand response")
     response_offers = offers.index[offers.technology.str.lower().isin(response_types)]
-    declared_daily_hours = config.get("demand_response_max_daily_hours_by_profile", {})
     certify_response = config.get("certify_demand_response_with_lp", False)
-    daily_hours = {}
-    for label, overrides in declared_daily_hours.items():
-        values = pd.Series(overrides, dtype=float)
-        if (label not in profiles or not values.index.isin(response_offers).all()
-                or not np.isfinite(values).all() or not values.between(0, 24).all()):
-            raise ValueError(f"{label}: daily demand-response limits require known offers and hours between 0 and 24")
-        daily_hours[label] = dict(zip(offers.index.get_indexer(values.index).tolist(),
-                                     (values / HOURS).astype(int).tolist(), strict=True))
+    daily_hours = _daily_hours_by_profile(config.get("demand_response_max_daily_hours_by_profile", {}),
+                                         profiles, offers.index, response_offers, HOURS)
+    weighted_daily_hours = _daily_hours_by_profile(config.get("demand_response_max_daily_weighted_hours_by_profile", {}),
+                                                  profiles, offers.index, response_offers, None)
+    if any(daily_hours.get(label, {}).keys() & weighted_daily_hours.get(label, {}).keys() for label in profiles):
+        raise ValueError("A demand-response offer needs a single daily budget per profile")
     for i in np.flatnonzero((profile_names[1:] != profile_names[:-1]) & (quarter[1:] != 0)) + 1:
-        if daily_hours.get(profile_names[i], {}) != daily_hours.get(profile_names[i - 1], {}):
+        if any(limits.get(profile_names[i], {}) != limits.get(profile_names[i - 1], {})
+               for limits in (daily_hours, weighted_daily_hours)):
             raise ValueError(f"Daily demand-response limits must change at UTC midnight: {timeline[i].isoformat()}")
     day = timeline.dayofyear.to_numpy() - 1
     leap = timeline.is_leap_year
@@ -472,8 +494,12 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     response_bands = {kind: types.eq(kind).to_numpy() for kind in response_types if kind in set(types)}
     response_mwh = progress.get("response_mwh", dict.fromkeys(response_bands, 0.0))
     used_daily_quarters = {int(offer): count for offer, count in progress.get("used_daily_quarters", {}).items()}
+    used_daily_weighted_hours = {int(offer): hours for offer, hours in progress.get("used_daily_weighted_hours", {}).items()}
     limited_hours = progress.get("limited_demand_response_hours", {
         offers.index[offer]: 0.0 for caps in daily_hours.values() for offer in caps
+    })
+    weighted_hours = progress.get("weighted_demand_response_hours", {
+        offers.index[offer]: 0.0 for caps in weighted_daily_hours.values() for offer in caps
     })
     zone_for_offer = market.areas.get_indexer(offers.area)
     with TemporaryDirectory(prefix="scenario-", dir=output) as temp:
@@ -536,25 +562,29 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                     raise ValueError(f"Invalid scenario limits or inflows at {timeline[offset].isoformat()}")
                 daily_limits = (_daily_activation_limits(profile_names[indices], quarter[indices], daily_hours,
                                                          used_daily_quarters) if daily_hours else ())
+                weighted_limits = (_daily_activation_limits(profile_names[indices], quarter[indices], weighted_daily_hours,
+                                                             used_daily_weighted_hours, DailyWeightedActivationLimit)
+                                   if weighted_daily_hours else ())
                 key = (len(indices), initial.tobytes(), *(array.tobytes() for array in inputs)) if use_cache else None
                 if use_cache and (len(target_penalties) or water_values):
                     key += (targets[0].tobytes() if targets is not None else None,
                             terminal_value.tobytes() if terminal_value is not None else None)
-                if use_cache and daily_limits:
-                    key += (daily_limits,)
+                if use_cache and (daily_limits or weighted_limits):
+                    key += (daily_limits, weighted_limits)
                 cached = cache.get(key) if use_cache else None
                 if cached is None:
                     result = None
                     if use_hourly_equivalence and timeline[offset].minute == 0:
                         result = _solve_identical_hours(optimizer, inputs[:6], initial, storage_bounds, targets,
-                                                        terminal_value, daily_limits, certify_response)
+                                                        terminal_value, daily_limits, certify_response, weighted_limits)
                         hourly_windows += int(result is not None)
                     if result is None:
                         try:
                             result = optimizer.solve(*inputs[:6], initial, storage_bounds=storage_bounds,
                                                      reservoir_targets=targets, terminal_value=terminal_value,
                                                      daily_activation_limits=daily_limits,
-                                                     certify_demand_response_with_lp=certify_response)
+                                                     certify_demand_response_with_lp=certify_response,
+                                                     daily_weighted_activation_limits=weighted_limits)
                         except ValueError as error:
                             if dated_storage:
                                 failure = output / f"failed-window-{timeline[offset].strftime('%Y%m%dT%H%MZ')}.npz"
@@ -566,6 +596,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                     snapshots["reservoir_terminal_value_eur_per_mwh"] = terminal_value
                                 if daily_limits:
                                     snapshots["daily_activation_limits"] = np.asarray(daily_limits)
+                                if weighted_limits:
+                                    snapshots["daily_weighted_activation_limits"] = np.asarray(weighted_limits)
                                 np.savez_compressed(failure, **snapshots, initial_mwh=initial,
                                                     scenario_sha256=settings["scenario_sha256"])
                             recovery = ""
@@ -578,6 +610,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                     "artificial_intervals": artificial_intervals, "renewable_mwh": renewable_mwh,
                                     "renewable_value": renewable_value, "response_mwh": response_mwh,
                                     "used_daily_quarters": used_daily_quarters, "limited_demand_response_hours": limited_hours,
+                                    "used_daily_weighted_hours": used_daily_weighted_hours,
+                                    "weighted_demand_response_hours": weighted_hours,
                                     "maximum_integer_gap": maximum_integer_gap,
                                     "certified_response_windows": certified_response_windows,
                                     "storage_roundoff": storage_roundoff, "target_deficit": target_deficit.tolist(),
@@ -650,6 +684,16 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         earlier = used_daily_quarters.get(limit.offer, 0) if limit.start == 0 else 0
                         next_daily_quarters[limit.offer] = earlier + committed
                 used_daily_quarters = next_daily_quarters
+                next_weighted_hours = {}
+                for limit in weighted_limits:
+                    if limit.start >= n:
+                        break
+                    committed = limit._replace(stop=min(limit.stop, n)).used_hours(data["generation"], availability[:n], HOURS)
+                    weighted_hours[offers.index[limit.offer]] += committed
+                    if n < limit.stop:
+                        earlier = used_daily_weighted_hours.get(limit.offer, 0) if limit.start == 0 else 0
+                        next_weighted_hours[limit.offer] = earlier + committed
+                used_daily_weighted_hours = next_weighted_hours
         report = {
             "study": "conditional_chronological_scenario", "name": config["name"], "basis": config["basis"],
             "variants": list(variants),
@@ -695,6 +739,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
             report["demand_response_lp_certified_windows"] = certified_response_windows
             report["demand_response_mip_relative_gap_tolerance"] = DEMAND_RESPONSE_MIP_REL_GAP
             report["maximum_integer_objective_gap_eur"] = maximum_integer_gap
+        if weighted_hours:
+            report["weighted_demand_response_hours"] = weighted_hours
+            report["demand_response_daily_clock"] = "UTC"
         (temp / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         for name in (*filenames, "summary.json"):
             (temp / name).replace(output / name)

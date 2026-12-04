@@ -424,13 +424,14 @@ def _bridge_inputs(root, year):
 
 
 def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, conditioned=False, hourly_root=None,
-                         weekly_checkpoints=False, daily_demand_response=False):
+                         weekly_checkpoints=False, daily_demand_response=False, weighted_daily_demand_response=False):
     """Assemble a planning-year dispatch prototype and report unmatched official inputs."""
     root, output = Path(reference_root), Path(output)
     years = sorted(set(years))
     if not years or set(years) - set(YEARS):
         raise ValueError("Select one or more TYNDP planning years")
     hourly_root = Path(hourly_root) if hourly_root is not None else root
+    daily_demand_response = daily_demand_response or weighted_daily_demand_response
     year_inputs = [_year_inputs(root, year, hourly_root=hourly_root if conditioned else None,
                                 weekly_checkpoints=weekly_checkpoints,
                                 daily_demand_response=daily_demand_response) for year in years]
@@ -477,13 +478,21 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
     response_assumption = ("Demand-response bands with 24-hour availability enter at their published activation price. "
                            "The source's administrative bands are labeled separately.")
     if daily_demand_response:
-        config["certify_demand_response_with_lp"] = True
-        config["demand_response_max_daily_hours_by_profile"] = {
+        if not weighted_daily_demand_response:
+            config["certify_demand_response_with_lp"] = True
+        budget_key = ("demand_response_max_daily_weighted_hours_by_profile" if weighted_daily_demand_response
+                      else "demand_response_max_daily_hours_by_profile")
+        config[budget_key] = {
             str(year): inputs[-1]["demand_response_max_daily_hours"]
             for year, inputs in zip(years, year_inputs, strict=True) if "demand_response_max_daily_hours" in inputs[-1]
         }
-        response_assumption += (" TYNDP bands with shorter limits enter at their published activation price, "
-                                "with every active quarter charged to the corresponding UTC source day's time budget.")
+        if weighted_daily_demand_response:
+            response_assumption += (" TYNDP bands with shorter limits enter at their published activation price. "
+                                    "Each UTC day's budget counts an interval in proportion to the share of "
+                                    "available capacity dispatched.")
+        else:
+            response_assumption += (" TYNDP bands with shorter limits enter at their published activation price, "
+                                    "with every active quarter charged to the corresponding UTC source day's time budget.")
     else:
         response_assumption += " Bands subject to stricter daily use limits are omitted."
     coverage = {"planning_years": years, "source_hours_per_weather_year": len(HOURS), "areas": len(areas),

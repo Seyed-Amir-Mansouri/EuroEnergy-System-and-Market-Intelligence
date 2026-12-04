@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from euroenergy.chronological import ChronologicalMarket, DailyActivationLimit
+from euroenergy.chronological import ChronologicalMarket, DailyActivationLimit, DailyWeightedActivationLimit
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.forecast_benchmark import ACTUAL, STRUCTURAL, _score, run_forecast_benchmark
@@ -141,6 +141,19 @@ def test_demand_response_counts_partial_dispatch_as_a_full_quarter():
     assert result["price"][1:, 0].tolist() == [50., 30.]
 
 
+def test_weighted_demand_response_uses_fraction_of_each_intervals_availability():
+    offers = pd.DataFrame({"area": ["A", "A"], "price": [0., 0.]}, index=["response", "gas"])
+    corridors = pd.DataFrame(columns=["origin", "destination"])
+    optimizer = ChronologicalMarket(Market(["A"], offers, corridors), _stores({}))
+    empty = np.empty((3, 0))
+    available = np.array([[10., 10.], [4., 10.], [0., 10.]])
+    result = optimizer.solve(np.array([[4.], [4.], [4.]]), available,
+                             np.array([[10., 100.], [10., 50.], [10., 30.]]), empty, empty, empty, np.empty(0),
+                             daily_weighted_activation_limits=[DailyWeightedActivationLimit(0, 3, 0, 0.25)])
+    np.testing.assert_allclose(result["generation"], [[4., 0.], [2.4, 1.6], [0., 4.]])
+    assert not result["repriced"]
+
+
 @pytest.mark.parametrize("reject_first_relaxation", [False, True])
 def test_duration_can_be_certified_by_feasible_dispatch_and_lp_bound(monkeypatch, reject_first_relaxation):
     from euroenergy import chronological
@@ -171,7 +184,8 @@ def test_duration_can_be_certified_by_feasible_dispatch_and_lp_bound(monkeypatch
     assert bounded_calls == ([True, True, False, True, False] if reject_first_relaxation else [True, False])
 
 
-def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, monkeypatch):
+@pytest.mark.parametrize("weighted", [False, True])
+def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, monkeypatch, weighted):
     start, stop = "2030-01-01T23:00Z", "2030-01-03T01:00Z"
     gas_prices = [0.] * 96
     gas_prices[0], gas_prices[92] = 100., 40.
@@ -184,8 +198,9 @@ def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, mon
                              "offer_eur_per_mwh": {"response": 1, "gas": gas_prices},
                              "lower_mw": {}, "upper_mw": {}, "inflow_mw": {}}},
         "phases": [{"from_utc": start, "profiles_by_month": ["year"] * 12}],
-        "demand_response_max_daily_hours_by_profile": {"year": {"response": 0.25}},
     }
+    key = "demand_response_max_daily_weighted_hours_by_profile" if weighted else "demand_response_max_daily_hours_by_profile"
+    config[key] = {"year": {"response": 0.25}}
     source = tmp_path / "scenario.json"
     source.write_text(json.dumps(config), encoding="utf-8")
     baseline, output = tmp_path / "baseline", tmp_path / "interrupted"
@@ -203,18 +218,18 @@ def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, mon
             run_chronological_scenario(source, output, start, stop, compact=True, use_cache=False)
     checkpoint, = output.glob("scenario-checkpoint-*")
     actual = run_chronological_scenario(source, output, start, stop, compact=True, use_cache=False, resume_from=checkpoint)
-    assert actual["duration_limited_demand_response_hours"] == expected["duration_limited_demand_response_hours"] == {
-        "response": 0.75
-    }
+    hours_key = "weighted_demand_response_hours" if weighted else "duration_limited_demand_response_hours"
+    assert actual[hours_key] == expected[hours_key] == {"response": 0.5 if weighted else 0.75}
     with ZipFile(output / "scenario_windows.zip") as resumed, ZipFile(baseline / "scenario_windows.zip") as full:
         for member in full.namelist():
             assert resumed.read(member) == full.read(member)
     export_scenario_archive(output, source, tmp_path / "csv", start, stop)
     generation = pd.read_csv(tmp_path / "csv" / "generation.csv.gz")
-    assert pd.to_datetime(generation.loc[generation.offer.eq("response") & generation.generation_mw.gt(0), "utc_start"],
-                          utc=True).tolist() == pd.to_datetime(
-                              ["2030-01-01T23:00Z", "2030-01-02T00:00Z", "2030-01-03T00:00Z"], utc=True,
-                          ).tolist()
+    dispatch_times = ["2030-01-01T23:00Z", "2030-01-02T00:00Z", "2030-01-03T00:00Z"]
+    if weighted:
+        dispatch_times.insert(2, "2030-01-02T23:00Z")
+    response = generation.loc[generation.offer.eq("response") & generation.generation_mw.gt(0), "utc_start"]
+    assert pd.to_datetime(response, utc=True).tolist() == pd.to_datetime(dispatch_times, utc=True).tolist()
 
 
 def test_compact_scenario_resumes_with_the_same_committed_dispatch(tmp_path, monkeypatch):

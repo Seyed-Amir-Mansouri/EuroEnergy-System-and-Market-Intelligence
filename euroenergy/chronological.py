@@ -24,6 +24,19 @@ class DailyActivationLimit(NamedTuple):
         return int(np.count_nonzero(generation[self.start:self.stop, self.offer] > POWER_TOLERANCE))
 
 
+class DailyWeightedActivationLimit(NamedTuple):
+    start: int
+    stop: int
+    offer: int
+    hours: float
+
+    def used_hours(self, generation, available, step_hours):
+        dispatched = generation[self.start:self.stop, self.offer]
+        capacity = available[self.start:self.stop, self.offer]
+        fractions = np.divide(dispatched, capacity, out=np.zeros_like(dispatched), where=capacity > POWER_TOLERANCE)
+        return float(fractions.sum() * step_hours)
+
+
 def _dispatch_modes(matrix, rhs, cost, bounds, charge, discharge, charge_limit, discharge_limit, groups):
     """Choose storage and demand-response modes, then fix them for LP pricing."""
     variables = len(cost)
@@ -89,6 +102,24 @@ def _activation_relaxation(groups, bounds):
             [cap for _, cap in groups])
 
 
+def _include_weighted_activation(matrix, rhs, objective, bounds, limits, width, step_hours):
+    groups = []
+    for start, stop, offer, hours in limits:
+        columns = np.arange(start, stop) * width + offer
+        columns = columns[bounds[columns, 1] > POWER_TOLERANCE]
+        if hours < len(columns) * step_hours:
+            groups.append((columns, hours))
+    if not groups:
+        return matrix, rhs, objective, bounds
+    rows, hours = _activation_relaxation(groups, bounds)
+    count = len(groups)
+    # Nonnegative slack keeps the budget in every LP and integer repricing path.
+    matrix = sparse.bmat([[matrix, sparse.csc_matrix((len(rhs), count))],
+                          [rows * step_hours, sparse.eye(count, format="csc")]], format="csc")
+    return (matrix, np.r_[rhs, hours], np.r_[objective, np.zeros(count)],
+            np.vstack([bounds, np.tile((0, np.inf), (count, 1))]))
+
+
 def _rounded_activation_bounds(groups, bounds, solution):
     proposed = bounds.copy()
     for columns, cap in groups:
@@ -152,7 +183,7 @@ class ChronologicalMarket:
 
     def solve(self, demand, available, offer_price, lower, upper, inflow, initial, *, storage_bounds=None,
               reservoir_targets=None, terminal_value=None, step_hours=HOURS, allow_repricing=True,
-              daily_activation_limits=(), certify_demand_response_with_lp=False):
+              daily_activation_limits=(), certify_demand_response_with_lp=False, daily_weighted_activation_limits=()):
         if reservoir_targets is not None and storage_bounds is None:
             raise ValueError("Reservoir targets require dated storage bounds")
         periods = len(demand)
@@ -211,6 +242,10 @@ class ChronologicalMarket:
             rhs = np.r_[rhs, target_energy]
             objective = np.r_[objective, penalty[store], np.zeros(count)]
             bounds = np.vstack([bounds, np.tile((0, np.inf), (2 * count, 1))])
+        if daily_weighted_activation_limits:
+            matrix, rhs, objective, bounds = _include_weighted_activation(
+                matrix, rhs, objective, bounds, daily_weighted_activation_limits, self.width, step_hours,
+            )
         balance_variables_start = len(objective)
         activation_groups = _activation_groups(daily_activation_limits, bounds, self.width)
 
@@ -326,6 +361,9 @@ class ChronologicalMarket:
             raise ValueError("Chronological dispatch has simultaneous storage charging and discharge")
         if exceeds_duration(values):
             raise ValueError("Chronological dispatch exceeds a demand-response daily activation limit")
+        if any(limit.used_hours(values, available, step_hours) > limit.hours + 1e-6
+               for limit in daily_weighted_activation_limits):
+            raise ValueError("Chronological dispatch exceeds a weighted demand-response daily activation limit")
 
         external = (solution.x[balance_variables_start:].reshape(2, periods, areas)
                     if len(objective) > balance_variables_start else np.zeros((2, periods, areas)))

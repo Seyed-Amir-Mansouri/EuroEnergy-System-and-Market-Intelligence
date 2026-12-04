@@ -132,6 +132,8 @@ def main():
                            help="Apply published weekly reservoir levels in the first hour of each source week")
     tyndp_case.add_argument("--daily-demand-response", action="store_true",
                            help="Include TYNDP demand-response bands with published daily activation limits")
+    tyndp_case.add_argument("--weighted-daily-demand-response", action="store_true",
+                           help="Include daily demand-response limits weighted by the share of available capacity used")
     tyndp_case.add_argument("--output", required=True)
     tyndp_hourly.add_argument("--archive", required=True)
     tyndp_hourly.add_argument("--year", type=int, choices=YEARS, required=True)
@@ -628,7 +630,8 @@ def main():
             summary = build_tyndp_scenario(args.reference_root, args.output, args.years,
                                            eraa_bridge=args.eraa_bridge, conditioned=args.condition_on_nt_plus,
                                            hourly_root=args.hourly_root, weekly_checkpoints=args.weekly_reservoir_checkpoints,
-                                           daily_demand_response=args.daily_demand_response)
+                                           daily_demand_response=args.daily_demand_response,
+                                           weighted_daily_demand_response=args.weighted_daily_demand_response)
         except (OSError, ValueError, KeyError) as error:
             tyndp_case.exit(1, f"{error}\n")
         print(json.dumps({key: value for key, value in summary.items() if key != "annual_inputs"}, indent=2))
