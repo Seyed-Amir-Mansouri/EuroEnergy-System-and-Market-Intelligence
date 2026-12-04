@@ -475,6 +475,8 @@ The same four quarters replayed the official 320, 313, 296 and 296 MW A09/A01 se
 
 Use the official DE-LU–NO2 measurement and schedule domains for the link represented as DE-LU–NO in the market replay. The direction is Germany to Norway in both. The commands keep the original market files and record the hashes of the two supplied schedules and meter series. [ENTSO-E zone identifiers](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC) · [Statnett NordLink specifications](https://www.statnett.no/en/The-power-system/interconnectors/)
 
+The official day-ahead replay also completed for all 192 quarters from 23 March at 00:00 UTC through 25 March at 00:00 UTC exclusive. Every official setpoint was feasible without grid overload, unserved demand or artificial balancing. The fixed flow had 81.60 MW MAE against both meters. The free-dispatch flows were identical to the archived market replay and retained 357.23 MW MAE. Following the official schedule added 163.55 MWh of upward and 163.55 MWh of downward redispatch. See `nordlink-march/direct-cli-dayahead-two-days/independent-two-meter-audit.json`.
+
 ```powershell
 $nordlink = 'outputs/pilot/verification-2026-12-04/nordlink-march/reproduced-dayahead-sample'
 $raw = 'data/raw/entsoe/nordlink-march-2026'
