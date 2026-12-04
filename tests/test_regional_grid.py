@@ -121,18 +121,27 @@ def test_dated_hvdc_cap_binds_in_both_directions_and_stays_within_its_validity(t
         apply_hvdc_ratings(Grid(buses, branches.assign(kind="lines"), {}), path, start, end)
 
 
-def test_hvdc_schedule_replay_flips_the_branch_direction_and_reports_infeasible_schedules(tmp_path):
+def test_hvdc_schedule_replay_flips_the_branch_direction_and_reports_infeasible_schedules(tmp_path, monkeypatch):
+    from euroenergy import hvdc_replay
+
+    setpoints = []
+
+    def trace_dispatch(*args, **kwargs):
+        setpoints.append(kwargs.get("hvdc_setpoints"))
+        return physical_dispatch(*args, **kwargs)
+
+    monkeypatch.setattr(hvdc_replay, "physical_dispatch", trace_dispatch)
     buses = pd.DataFrame({"area": ["IT", "ME"]}, index=["it", "me"])
     branches = pd.DataFrame({
         "bus0": ["me"], "bus1": ["it"], "rating_mw": [100], "kind": ["links"],
         "susceptance_mw": [np.nan],
     }, index=["cable"])
     grid = Grid(buses, branches, {})
-    timeline = pd.date_range("2026-03-23T12:00Z", periods=3, freq="15min", name="utc_start")
+    timeline = pd.date_range("2026-03-23T12:00Z", periods=4, freq="15min", name="utc_start")
     path = tmp_path / "border_exchanges.csv"
     pd.DataFrame({
         "utc_start": timeline, "border": "IT--ME", "origin": "IT", "destination": "ME",
-        "simulated_exchange_mw": [50, 50, 101], "fixed_trade_source": "observed",
+        "simulated_exchange_mw": [50, 50, 101, 80], "fixed_trade_source": "observed",
     }).to_csv(path, index=False)
     targets, border, direction = _read_schedule(path, timeline, grid, "cable")
     powers = np.tile([[80, -80], [0, 30], [80, 0], [0, 80]], (len(timeline), 1, 1))
@@ -147,6 +156,9 @@ def test_hvdc_schedule_replay_flips_the_branch_direction_and_reports_infeasible_
     assert rows[1]["status"] == "additional_shortfall"
     assert rows[2]["status"] == "above_rating"
     assert rows[2]["fixed_flow_mw"] is None
+    assert rows[3]["fixed_flow_mw"] == rows[3]["free_flow_mw"] == 80
+    assert rows[3]["status"] == "scheduled"
+    assert setpoints == [None, {"cable": -50}, None, {"cable": -50}, None, None]
     with pytest.raises(ValueError, match="within the ratings"):
         physical_dispatch(grid, *powers[0], enforce_thermal=True, hvdc_setpoints={"cable": -101})
 

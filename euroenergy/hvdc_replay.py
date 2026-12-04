@@ -64,10 +64,13 @@ def _compare_chunk(grid, branch, direction, times, targets, powers, headroom_tes
             fixed = dict.fromkeys(free, None)
             status = "above_rating"
             if abs(target) <= rating:
-                flow, buses = physical_dispatch(
-                    grid, *injections, enforce_thermal=True, hvdc_setpoints={branch: direction * target},
-                )
-                fixed = _dispatch_metrics(grid, flow, buses, branch, direction)
+                # The free optimum is also optimal with a setpoint it already meets.
+                fixed = free
+                if free["flow_mw"] != target:
+                    flow, buses = physical_dispatch(
+                        grid, *injections, enforce_thermal=True, hvdc_setpoints={branch: direction * target},
+                    )
+                    fixed = _dispatch_metrics(grid, flow, buses, branch, direction)
                 status = "additional_shortfall" if (
                     fixed["unserved_mw"] > free["unserved_mw"] + TOLERANCE_MW
                     or fixed["artificial_mw"] > free["artificial_mw"] + TOLERANCE_MW
