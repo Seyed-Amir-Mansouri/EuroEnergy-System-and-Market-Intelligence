@@ -1,0 +1,120 @@
+"""Normalize the published constraints in JAO Core Final Computation exports."""
+
+import json
+from contextlib import ExitStack
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import BadZipFile, ZipFile
+
+import numpy as np
+import pandas as pd
+
+from euroenergy.day_ahead import AVAILABLE, DELIVERY, _utc
+from euroenergy.flow_based import FLOW_COLUMNS
+from euroenergy.sources import _sha256
+
+
+REQUIRED = {"Id", "DateTimeUtc", "Presolved", "Ram"}
+PTDF_PREFIX = "Ptdf_"
+TRANSPARENCY_ONLY_HUBS = {"Ptdf_CH"}
+
+
+def _read_presolved(source):
+    counts, constraints = {}, []
+    with ExitStack() as stack:
+        if source.suffix.lower() == ".zip":
+            archive = stack.enter_context(ZipFile(source))
+            members = [member for member in archive.infolist() if not member.is_dir()]
+            if len(members) != 1 or not members[0].filename.lower().endswith(".csv"):
+                raise ValueError("A JAO export ZIP must contain a single CSV")
+            stream = stack.enter_context(archive.open(members[0]))
+        else:
+            stream = stack.enter_context(source.open("rb"))
+        chunks = pd.read_csv(stream, sep=";", encoding="utf-8-sig", dtype="string", chunksize=50_000,
+                             usecols=lambda col: col in REQUIRED or col.startswith(PTDF_PREFIX))
+        for rows in chunks:
+            ptdf_columns = [name for name in rows if name.startswith(PTDF_PREFIX)]
+            if not REQUIRED.issubset(rows) or not ptdf_columns:
+                raise ValueError("A JAO export needs Id, DateTimeUtc, Presolved, Ram, and Ptdf_ columns")
+            flags = rows.Presolved.str.strip().str.lower()
+            if not flags.isin(("true", "false")).all():
+                raise ValueError("JAO Presolved needs a true or false flag for every row")
+            rows[DELIVERY] = pd.to_datetime(rows.DateTimeUtc.str.replace("/", "-", regex=False),
+                                            format="ISO8601", utc=True)
+            if rows[DELIVERY].isna().any() or not rows[DELIVERY].eq(rows[DELIVERY].dt.floor("15min")).all():
+                raise ValueError("JAO DateTimeUtc needs valid delivery timestamps on the UTC quarter-hour clock")
+            for period, count in rows[DELIVERY].value_counts().items():
+                counts[period] = counts.get(period, 0) + int(count)
+            constraints.append(rows.loc[flags.eq("true"), [DELIVERY, "Id", "Ram", *ptdf_columns]])
+    if not counts:
+        raise ValueError("The JAO export contains no delivery rows")
+    return pd.concat(constraints, ignore_index=True), counts
+
+
+def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=False):
+    """Normalize Core constraints and optionally apply each native hour to its four quarters."""
+    source, output = map(Path, (source, output))
+    capture = None if captured_at_utc is None else _utc(
+        pd.Series([captured_at_utc], dtype="string"), "JAO snapshot time",
+    ).iat[0]
+    try:
+        rows, raw_counts = _read_presolved(source)
+    except BadZipFile as error:
+        raise ValueError(f"Invalid JAO ZIP file {source.name}") from error
+    if hourly_capacity and any(period.minute for period in raw_counts):
+        raise ValueError("An hourly JAO capacity export needs timestamps on the UTC hour")
+    rows = rows.rename(columns={"Id": "constraint", "Ram": "ram_mw"})
+    if rows.constraint.str.strip().fillna("").eq("").any() or rows.duplicated([DELIVERY, "constraint"]).any():
+        raise ValueError("Presolved JAO rows need a distinct constraint ID per delivery period")
+    rows["ram_mw"] = pd.to_numeric(rows.ram_mw).astype(float)
+    ptdf_columns = [name for name in rows if name.startswith(PTDF_PREFIX)]
+    by_period = rows.groupby(DELIVERY)
+    tables, coverage = [], []
+    for period, count in sorted(raw_counts.items()):
+        if period not in by_period.indices:
+            raise ValueError(f"No Presolved constraints at {period.isoformat()}")
+        frame = by_period.get_group(period)
+        pt = frame[ptdf_columns]
+        populated = pt.columns[pt.notna().any()]
+        # Swiss sensitivities are published for transparency. Core clearing uses its own hubs.
+        columns = [col for col in populated if col not in TRANSPARENCY_ONLY_HUBS]
+        if not columns or pt[columns].isna().any().any():
+            raise ValueError(f"Incomplete PTDF coefficients for one or more reported hubs at {period.isoformat()}")
+        normalized = frame.melt(id_vars=[DELIVERY, "constraint", "ram_mw"], value_vars=columns,
+                                var_name="area", value_name="ptdf")
+        normalized["area"] = normalized.area.str.removeprefix(PTDF_PREFIX)
+        normalized["ptdf"] = pd.to_numeric(normalized.ptdf).astype(float)
+        if not np.isfinite(normalized[["ptdf", "ram_mw"]]).all().all():
+            raise ValueError(f"Non-finite PTDF or RAM in JAO delivery period {period.isoformat()}")
+        tables.append(normalized)
+        coverage.append({
+            DELIVERY: period.isoformat(), "source_rows": count, "presolved_constraints": len(frame),
+            "reported_hubs": [col.removeprefix(PTDF_PREFIX) for col in populated],
+            "clearing_hubs": [col.removeprefix(PTDF_PREFIX) for col in columns],
+            "transparency_only_hubs": [col.removeprefix(PTDF_PREFIX) for col in populated if col not in columns],
+            "empty_hub_columns": [col.removeprefix(PTDF_PREFIX) for col in pt if col not in populated],
+        })
+
+    result = {
+        "study": "jao_core_final_computation_import", "source": str(source), "source_sha256": _sha256(source),
+        "snapshot_utc": capture.isoformat() if capture is not None else None,
+        "periods": coverage, "source_periods": len(coverage), "presolved_constraints": len(rows),
+        "source_minutes": 60 if hourly_capacity else None,
+        "exported_periods": len(coverage) * (4 if hourly_capacity else 1),
+    }
+    domain = pd.concat(tables, ignore_index=True)[FLOW_COLUMNS]
+    if hourly_capacity:
+        offsets = pd.to_timedelta(np.tile([0, 15, 30, 45], len(domain)), unit="min")
+        domain = domain.loc[domain.index.repeat(4)].reset_index(drop=True)
+        domain[DELIVERY] += offsets
+    if capture is not None:
+        domain[AVAILABLE] = capture
+    output.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output) as temp:
+        csv_path, manifest = Path(temp) / "flow_based.csv", Path(temp) / "jao_import.json"
+        domain.to_csv(csv_path, index=False)
+        result["output_sha256"] = _sha256(csv_path)
+        manifest.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        csv_path.replace(output / csv_path.name)
+        manifest.replace(output / manifest.name)
+    return result

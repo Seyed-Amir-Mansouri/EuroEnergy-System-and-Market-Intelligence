@@ -1,0 +1,317 @@
+"""Chronological price backtesting with revision-aware persistence and training labels."""
+
+import hashlib
+import json
+from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+import numpy as np
+import pandas as pd
+
+from euroenergy.day_ahead import AVAILABLE, DELIVERY, _utc
+from euroenergy.replay import _quarter_hour
+
+
+KEY = ["area", DELIVERY]
+ACTUAL = "observed_price_eur_per_mwh"
+STRUCTURAL = "forecast_price_eur_per_mwh"
+AS_OF = "as_of_utc"
+GATE = "auction_close_utc"
+MODEL_FEATURES = ("previous_day", "previous_week", "hour_sin", "hour_cos", "weekend", "demand_mw")
+MODELS = (STRUCTURAL, "ridge", "gradient_boosting", "hybrid")
+PERSISTENCE = ("previous_day", "previous_week")
+
+
+def _read_csv(path, time_columns, number_columns, *, delivery_window=None):
+    string_fields = (*time_columns, "area")
+    if delivery_window is not None:
+        string_fields += tuple(number_columns)
+    rows = pd.read_csv(path, dtype=dict.fromkeys(string_fields, "string"))
+    for column in time_columns:
+        rows[column] = _utc(rows[column], f"{Path(path).name} {column}")
+    if delivery_window is not None:
+        start, stop = delivery_window
+        rows = rows.loc[rows[DELIVERY].ge(start) & rows[DELIVERY].lt(stop)].copy()
+    if rows.area.isna().any() or not rows[DELIVERY].eq(rows[DELIVERY].dt.floor("15min")).all():
+        raise ValueError(f"{Path(path).name} requires area IDs and quarter-hour delivery timestamps")
+    rows[number_columns] = rows[number_columns].apply(pd.to_numeric)
+    if not np.isfinite(rows[number_columns].to_numpy(dtype=float)).all():
+        raise ValueError(f"{Path(path).name} contains non-finite numeric inputs")
+    return rows
+
+
+def _read_evaluation_prices(path, *, delivery_window=None):
+    rows = _read_csv(path, [DELIVERY], [ACTUAL], delivery_window=delivery_window)
+    if rows.duplicated(KEY).any():
+        raise ValueError("Evaluation prices must have one observation per area and delivery interval")
+    return rows[KEY + [ACTUAL]]
+
+
+def _as_of_price(keys, revisions, field, lag, *, recorded_at=None):
+    lookup = keys[KEY + [AS_OF]].assign(_row=np.arange(len(keys))).copy()
+    lookup[DELIVERY] -= lag
+    available = revisions[KEY + [AVAILABLE, ACTUAL]].sort_values(AVAILABLE)
+    joined = pd.merge_asof(
+        lookup.sort_values(AS_OF), available, left_on=AS_OF, right_on=AVAILABLE, by=KEY, direction="backward",
+    ).sort_values("_row")
+    columns = {field: joined[ACTUAL].to_numpy()}
+    if recorded_at is not None:
+        columns[recorded_at] = joined[AVAILABLE].array
+    return keys.assign(**columns)
+
+
+def _archived_features(path, forecasts, reserved):
+    rows = _read_csv(path, [DELIVERY, AVAILABLE, "published_at_utc"], ["value", "native_minutes"])
+    labels = rows.feature.astype("string")
+    names = sorted(labels.dropna().unique())
+    if (not names or not labels.str.fullmatch(r"[A-Za-z][A-Za-z0-9_]*").fillna(False).all()
+            or set(names) & reserved or rows.duplicated([*KEY, "feature", AVAILABLE]).any()):
+        raise ValueError("Archived features need distinct names and unique area, interval, and availability keys")
+    if (rows.published_at_utc.gt(rows[AVAILABLE]).any() or rows.native_minutes.le(0).any()
+            or rows.native_minutes.mod(1).ne(0).any()
+            or any(not rows[part].astype("string").str.strip().fillna("").ne("").all()
+                   for part in ("source_ref", "revision_id"))):
+        raise ValueError("Archived features require valid publication, resolution, source, and revision metadata")
+    for name in names:
+        revisions = rows.loc[labels.eq(name), [*KEY, AVAILABLE, "value"]].rename(columns={"value": ACTUAL})
+        forecasts = _as_of_price(forecasts, revisions, name, pd.Timedelta(0))
+    return forecasts, names
+
+
+def _score(rows, forecast, spike, market_zone):
+    actual, predicted = rows[ACTUAL], rows[forecast]
+    absolute = predicted.sub(actual).abs()
+    negative, marked = actual.lt(0), predicted.lt(0)
+    extreme = actual.abs().ge(spike)
+    days = rows[DELIVERY].dt.tz_convert(market_zone).dt.tz_localize(None).dt.normalize()
+    daily = rows.groupby(days)[[ACTUAL, forecast]]
+    spread = daily.max() - daily.min()
+    starts = spread.index.tz_localize(market_zone, ambiguous=True, nonexistent="shift_forward")
+    ends = (spread.index + pd.Timedelta(days=1)).tz_localize(market_zone, ambiguous=True, nonexistent="shift_forward")
+    spread = spread.loc[daily.size().eq((ends - starts) / pd.Timedelta(minutes=15))]
+    return {
+        "intervals": len(rows),
+        "mae_eur_per_mwh": float(absolute.mean()),
+        "rmse_eur_per_mwh": float(np.sqrt(np.mean(absolute**2))),
+        "negative_intervals": int(negative.sum()),
+        "negative_hits": int((negative & marked).sum()),
+        "negative_false_alarms": int((~negative & marked).sum()),
+        "spike_intervals": int(extreme.sum()),
+        "spike_mae_eur_per_mwh": float(absolute[extreme].mean()) if extreme.any() else None,
+        "daily_spread_days": len(spread),
+        "daily_spread_mae_eur_per_mwh": float(spread[ACTUAL].sub(spread[forecast]).abs().mean()) if len(spread) else None,
+    }
+
+
+def _border_scores(predictions, path, candidates):
+    borders = pd.read_csv(path, usecols=["origin", "destination"], dtype="string")
+    if borders.isna().any().any() or borders.duplicated().any() or borders.origin.eq(borders.destination).any():
+        raise ValueError("Spread evaluation needs distinct, identified endpoints")
+    columns = [ACTUAL, *candidates]
+    estimates = predictions.set_index(KEY)
+    scores = []
+    for origin, destination in borders.itertuples(index=False, name=None):
+        if origin not in estimates.index.get_level_values("area") or destination not in estimates.index.get_level_values("area"):
+            scores.append({"origin": origin, "destination": destination, "matched_intervals": 0})
+            continue
+        left, right = estimates.loc[origin], estimates.loc[destination]
+        same_time = left.index.intersection(right.index)
+        same_cutoff = left.loc[same_time, AS_OF].eq(right.loc[same_time, AS_OF])
+        periods = same_time[same_cutoff.to_numpy()]
+        spreads = left.loc[periods, columns] - right.loc[periods, columns]
+        scores.append({
+            "origin": origin, "destination": destination, "matched_intervals": len(spreads),
+            "mae_eur_per_mwh": {model: float(spreads[model].sub(spreads[ACTUAL]).abs().mean()) for model in candidates}
+            if len(spreads) else {},
+        })
+    return scores
+
+
+def _calendar_features(forecasts, market_zone):
+    local = forecasts[DELIVERY].dt.tz_convert(market_zone)
+    angle = 2 * np.pi * (local.dt.hour * 60 + local.dt.minute) / (24 * 60)
+    forecasts["hour_sin"], forecasts["hour_cos"] = np.sin(angle), np.cos(angle)
+    forecasts["weekend"] = local.dt.dayofweek.ge(5).astype(float)
+
+
+def _fit_prices(learn, target, features, *, include_hybrid=True):
+    try:
+        from sklearn.ensemble import HistGradientBoostingRegressor
+        from sklearn.linear_model import Ridge
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+    except ImportError:
+        raise ValueError('Install the forecasting benchmark dependencies with pip install -e ".[benchmark]"') from None
+    inputs = learn[features]
+    target_inputs = target[features]
+    ridge = make_pipeline(StandardScaler(), Ridge(alpha=10.0))
+    ridge.fit(inputs, learn[ACTUAL])
+    target["ridge"] = ridge.predict(target_inputs)
+    boosted = HistGradientBoostingRegressor(max_iter=100, max_leaf_nodes=15, random_state=0, early_stopping=False)
+    boosted.fit(inputs, learn[ACTUAL])
+    target["gradient_boosting"] = boosted.predict(target_inputs)
+    if include_hybrid:
+        _fit_hybrid(learn, target, features)
+
+
+def _fit_hybrid(learn, target, features):
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    inputs = [*features, STRUCTURAL]
+    hybrid = make_pipeline(StandardScaler(), Ridge(alpha=10.0))
+    hybrid.fit(learn[inputs], learn[ACTUAL] - learn[STRUCTURAL])
+    target["hybrid"] = target[STRUCTURAL] + hybrid.predict(target[inputs])
+
+
+def _price_snapshot(revisions, cutoff=None):
+    eligible = revisions if cutoff is None else revisions.loc[revisions[AVAILABLE].le(cutoff)]
+    return eligible.sort_values(AVAILABLE).drop_duplicates(KEY, keep="last")[KEY + [ACTUAL]]
+
+
+def _select_candidate(development, revisions, area, features, start, end, decision_cutoff):
+    market = development.loc[development.area.eq(area)]
+    tuning = market.loc[market[DELIVERY].ge(start)]
+    expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
+    if len(tuning) != expected:
+        raise ValueError(f"{area} model selection needs {expected} earlier forecast intervals, found {len(tuning)}")
+    training_cutoff = tuning[AS_OF].min()
+    fit = market.loc[market[DELIVERY].lt(start) & market[AS_OF].lt(training_cutoff)]
+    fit = fit.merge(_price_snapshot(revisions, training_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
+    tuning = tuning.merge(_price_snapshot(revisions, decision_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
+    if len(fit) < 96 or len(tuning) != expected:
+        raise ValueError(f"{area} model selection needs at least 96 training intervals and all {expected} matched "
+                         f"validation intervals, found {len(fit)} and {len(tuning)}")
+    _fit_prices(fit, tuning, features)
+    mae = {name: float(tuning[name].sub(tuning[ACTUAL]).abs().mean()) for name in (*PERSISTENCE, *MODELS)}
+    return min(MODELS, key=mae.__getitem__), {
+        "area": area, "start_utc": start.isoformat(), "end_exclusive_utc": end.isoformat(),
+        "matched_intervals": len(tuning), "training_intervals": len(fit),
+        "training_labels_available_as_of_utc": training_cutoff.isoformat(),
+        "validation_labels_available_as_of_utc": decision_cutoff.isoformat(), "mae_eur_per_mwh": mae,
+    }
+
+
+def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, holdout_end, *,
+                           spike=200.0, candidate=None, borders=None, commercial=None, feature_archive=None,
+                           training_start=None, required_area=None, min_lead_minutes=0, market_timezone="UTC",
+                           selection_start=None, evaluation_path=None):
+    start, end = map(_quarter_hour, (holdout_start, holdout_end))
+    if end <= start or not np.isfinite(spike) or spike <= 0:
+        raise ValueError("Provide a nonempty holdout window and a positive spike threshold")
+    first_training = _quarter_hour(training_start) if training_start is not None else None
+    if first_training is not None and first_training >= start:
+        raise ValueError("The training start must be before the holdout")
+    selection = _quarter_hour(selection_start) if selection_start is not None else None
+    if selection is not None:
+        if candidate is not None or not required_area:
+            raise ValueError("Automatic model selection requires a bidding zone and cannot use a declared candidate")
+        if selection >= start or (first_training is not None and first_training >= selection):
+            raise ValueError("The model selection window must follow the training start and precede the holdout")
+    elif candidate is None:
+        candidate = STRUCTURAL
+    if not isinstance(min_lead_minutes, int) or min_lead_minutes < 0:
+        raise ValueError("The minimum forecast lead must be a nonnegative number of minutes")
+    try:
+        market_zone = ZoneInfo(market_timezone)
+    except (ValueError, ZoneInfoNotFoundError):
+        raise ValueError(f"Unknown market time zone: {market_timezone}") from None
+    if candidate is not None and candidate not in MODELS:
+        raise ValueError("Select a candidate from structural forecast, ridge, gradient_boosting, or hybrid before scoring")
+    forecast = _read_csv(forecast_path, [DELIVERY, AS_OF, GATE], [STRUCTURAL, "demand_mw"])
+    revisions = _read_csv(actual_path, [DELIVERY, AVAILABLE], [ACTUAL])
+    if forecast.duplicated(KEY).any() or revisions.duplicated([*KEY, AVAILABLE]).any():
+        raise ValueError("Forecast intervals and actual price revisions must have unique identifiers")
+    if (not (forecast[AS_OF].lt(forecast[GATE]) & forecast[GATE].lt(forecast[DELIVERY])).all()
+            or forecast.demand_mw.lt(0).any()):
+        raise ValueError("Require the forecast cutoff before gate closure, before delivery, and nonnegative demand")
+    if (forecast[GATE] - forecast[AS_OF]).lt(pd.Timedelta(minutes=min_lead_minutes)).any():
+        raise ValueError(f"Forecasts must be available at least {min_lead_minutes} minutes before gate closure")
+    dated_revisions = revisions[[*KEY, AVAILABLE]].merge(forecast[[*KEY, GATE]], on=KEY)
+    if dated_revisions[AVAILABLE].lt(dated_revisions[GATE]).any():
+        raise ValueError("Observed price revisions predate auction closure")
+    forecast = forecast.sort_values(KEY, ignore_index=True)
+    for name, days in zip(PERSISTENCE, (1, 7)):
+        forecast = _as_of_price(forecast, revisions, name, pd.Timedelta(days=days))
+    additional = []
+    if feature_archive is not None:
+        reserved = set(forecast.columns) | {ACTUAL, "commercial", *MODEL_FEATURES, *MODELS}
+        forecast, additional = _archived_features(feature_archive, forecast, reserved)
+    _calendar_features(forecast, market_zone)
+    features = [*MODEL_FEATURES, *additional]
+    holdout = forecast.loc[forecast[DELIVERY].ge(start) & forecast[DELIVERY].lt(end)].copy()
+    if holdout.empty:
+        raise ValueError("No price forecasts in the requested holdout")
+    if required_area is not None and not holdout.area.eq(required_area).any():
+        raise ValueError(f"No {required_area} price forecasts in the requested holdout")
+    fit_cutoff = holdout[AS_OF].min()
+    development = forecast.loc[forecast[DELIVERY].lt(start) & forecast[AS_OF].lt(fit_cutoff)]
+    if first_training is not None:
+        development = development.loc[development[DELIVERY].ge(first_training)]
+    selection_metrics = None
+    if selection is not None:
+        candidate, selection_metrics = _select_candidate(
+            development, revisions, required_area, features, selection, start, fit_cutoff,
+        )
+    training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
+    evaluation = _price_snapshot(revisions) if evaluation_path is None else _read_evaluation_prices(evaluation_path)
+    holdout = holdout.merge(evaluation, on=KEY, how="left")
+    if commercial is not None:
+        vendor = _read_csv(commercial, [DELIVERY, AVAILABLE], [STRUCTURAL]).rename(columns={STRUCTURAL: ACTUAL})
+        if vendor.duplicated([*KEY, AVAILABLE]).any():
+            raise ValueError("Commercial forecasts must have unique vintages per delivery interval and area")
+        holdout = _as_of_price(holdout, vendor, "commercial", pd.Timedelta(0))
+
+    candidates = (*PERSISTENCE, *MODELS)
+    report, forecasts = {}, []
+    expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
+    for area, target in holdout.groupby("area", sort=False):
+        learn = training.loc[training.area.eq(area)]
+        matched = target.dropna(subset=[*features, ACTUAL]).copy()
+        if len(learn) < 96 or matched.empty:
+            report[area] = {"expected_intervals": expected, "matched_intervals": len(matched), "training_intervals": len(learn),
+                            "accepted": False, "reason": "Insufficient matched training or holdout intervals"}
+            continue
+        _fit_prices(learn, matched, features)
+        metrics = {name: _score(matched, name, spike, market_zone) for name in candidates}
+        best = min(candidates[2:], key=lambda name: metrics[name]["mae_eur_per_mwh"])
+        error = metrics[candidate]["mae_eur_per_mwh"]
+        report[area] = {
+            "expected_intervals": expected, "matched_intervals": len(matched), "training_intervals": len(learn),
+            "best_model_on_holdout_for_reporting": best, "metrics": metrics,
+            "accepted": len(matched) == expected and error <= 25
+                        and all(error < metrics[name]["mae_eur_per_mwh"] for name in candidates[:2]),
+        }
+        optional = []
+        if commercial is not None:
+            optional.append("commercial")
+            shared = matched.dropna(subset=["commercial"])
+            report[area]["commercial_comparison"] = {
+                name: _score(shared, name, spike, market_zone) for name in (*candidates, "commercial")
+            } if len(shared) else {}
+        forecasts.append(matched[KEY + [AS_OF, GATE, ACTUAL, *candidates, *optional, *additional]])
+    predictions = pd.concat(forecasts, ignore_index=True) if forecasts else pd.DataFrame()
+    sources = {"forecast": forecast_path, "actual_revisions": actual_path, "borders": borders,
+               "evaluation_prices": evaluation_path,
+               "commercial": commercial, "feature_archive": feature_archive}
+    result = {
+        "holdout_start_utc": start.isoformat(), "holdout_end_exclusive_utc": end.isoformat(),
+        "training_start_utc": first_training.isoformat() if first_training is not None else None,
+        "required_holdout_area": required_area, "minimum_lead_minutes": min_lead_minutes,
+        "market_timezone": market_timezone,
+        "declared_acceptance_candidate": candidate,
+        "pre_holdout_model_selection": selection_metrics,
+        "training_labels_available_as_of_utc": fit_cutoff.isoformat(), "persistence_clock": "UTC",
+        "additional_forecast_features": additional,
+        "absolute_price_spike_threshold_eur_per_mwh": spike, "areas": report,
+        "border_spreads": _border_scores(predictions, borders, candidates) if borders is not None and len(predictions) else [],
+        "source_sha256": {name: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          for name, path in sources.items() if path is not None},
+    }
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    if len(predictions):
+        predictions.to_csv(output / "forecast_comparison.csv", index=False)
+    (output / "forecast_metrics.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return result
