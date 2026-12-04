@@ -5,7 +5,7 @@ import json
 
 from euroenergy.day_ahead import run_day_ahead_forecast, run_forecast_archive
 from euroenergy.entsoe_import import import_entsoe_exports
-from euroenergy.entsoe_schedule import run_swiss_dayahead_audit
+from euroenergy.entsoe_schedule import EIC, run_swiss_dayahead_audit
 from euroenergy.entsoe_units import run_unit_availability
 from euroenergy.eraa_bridge import ANCHORS, import_eraa_anchor
 from euroenergy.example import example
@@ -322,6 +322,10 @@ def main():
     hvdc.add_argument("--start", required=True)
     hvdc.add_argument("--end", required=True, help="Exclusive end in UTC")
     hvdc.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings")
+    hvdc.add_argument("--dayahead-xml", nargs=2, metavar=("FORWARD_XML", "REVERSE_XML"),
+                      help="Apply directional ENTSO-E A09/A01 schedules to the archived market injections")
+    hvdc.add_argument("--entsoe-zones", nargs=2, choices=sorted(EIC), metavar=("ORIGIN", "DESTINATION"),
+                      help="Source bidding zones in the replay's positive direction")
     hvdc.add_argument("--headroom-area", help="Compare fixed schedules with and without spare generation in this market area")
     hvdc.add_argument("--headroom-fraction", type=float, help="Fraction of upward redispatch headroom retained (default 0)")
     hvdc.add_argument("--workers", type=int, default=1)
@@ -329,6 +333,8 @@ def main():
     hvdc_metered.add_argument("--grid-replay", required=True, help="Free-flow and schedule-fixed HVDC replay directory")
     hvdc_metered.add_argument("--forward-xml", required=True, help="A11 physical flow in the replay's positive direction")
     hvdc_metered.add_argument("--reverse-xml", required=True, help="A11 physical flow in the opposite direction")
+    hvdc_metered.add_argument("--entsoe-zones", nargs=2, choices=sorted(EIC), metavar=("ORIGIN", "DESTINATION"),
+                              help="Source bidding zones in the replay's positive direction")
     hvdc_metered.add_argument("--output", required=True)
     flow_audit.add_argument("--domain", required=True, help="Normalized flow-based domain CSV")
     flow_audit.add_argument("--positions", required=True, help="CSV with utc_start, area and net_position_mw columns")
@@ -588,13 +594,16 @@ def main():
                 args.replay_dir, args.grid_dir, args.branch, args.start, args.end, args.output,
                 hvdc_ratings=args.hvdc_ratings, workers=args.workers,
                 headroom_area=args.headroom_area, headroom_fraction=args.headroom_fraction,
+                dayahead_xml=args.dayahead_xml, entsoe_zones=args.entsoe_zones,
             )
         except (OSError, ValueError, KeyError) as error:
             hvdc.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "hvdc-metered-compare":
         try:
-            summary = compare_hvdc_metered(args.grid_replay, args.forward_xml, args.reverse_xml, args.output)
+            summary = compare_hvdc_metered(
+                args.grid_replay, args.forward_xml, args.reverse_xml, args.output, entsoe_zones=args.entsoe_zones,
+            )
         except (OSError, ValueError, KeyError) as error:
             hvdc_metered.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

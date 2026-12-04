@@ -24,6 +24,7 @@ EIC = {
     "IT-NORD": "10Y1001A1001A73I",
     "IT-CSUD": "10Y1001A1001A71M",
     "ME": "10YCS-CG-TSO---S",
+    "NO2": "10YNO-2--------T",
 }
 NEIGHBOURS = {"AT--CH": "AT", "CH--DE-LU": "DE-LU", "CH--FR": "FR", "CH--IT": "IT-NORD"}
 STEP = pd.Timedelta(minutes=15)

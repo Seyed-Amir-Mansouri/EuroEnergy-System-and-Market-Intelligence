@@ -1,5 +1,6 @@
 """Compare independently optimized and scheduled HVDC dispatch over a market replay."""
 
+import hashlib
 import json
 from concurrent.futures import ProcessPoolExecutor
 from itertools import repeat
@@ -8,6 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from euroenergy.entsoe_schedule import API_URL, EIC, _read_direction
 from euroenergy.grid import apply_hvdc_ratings, load_grid, physical_dispatch
 from euroenergy.regional_grid import _nodal_allocation, _quarterly
 from euroenergy.replay import _quarter_hour
@@ -38,6 +40,24 @@ def _read_schedule(path, timeline, grid, branch):
         raise ValueError(f"Expected a complete and consistently signed {border} market schedule")
     forward = (origin, destination) == tuple(endpoints.iloc[0])
     return rows, border, 1 if forward else -1
+
+
+def _read_dayahead_setpoints(paths, zones, timeline):
+    forward_path, reverse_path = map(Path, paths)
+    origin, destination = zones
+    forward_bytes, reverse_bytes = forward_path.read_bytes(), reverse_path.read_bytes()
+    forward = _read_direction(forward_bytes, origin, destination).reindex(timeline)
+    reverse = _read_direction(reverse_bytes, destination, origin).reindex(timeline)
+    if not np.isfinite(forward).all() or not np.isfinite(reverse).all():
+        raise ValueError("Both ENTSO-E day-ahead schedules must cover every replay quarter-hour")
+    if forward.lt(0).any() or reverse.lt(0).any():
+        raise ValueError("Expected nonnegative directional ENTSO-E day-ahead schedules")
+    return forward - reverse, {
+        "endpoint": API_URL, "document_type": "A09", "contract_type": "A01",
+        "positive_direction": list(zones), "out_domain": EIC[origin], "in_domain": EIC[destination],
+        "forward_sha256": hashlib.sha256(forward_bytes).hexdigest(),
+        "reverse_sha256": hashlib.sha256(reverse_bytes).hexdigest(),
+    }
 
 
 def _dispatch_metrics(grid, flow, buses, branch, direction):
@@ -122,7 +142,7 @@ def _headroom_chunk(grid, branch, direction, times, targets, powers, headroom_te
 
 
 def run_hvdc_grid_replay(replay_dir, grid_dir, branch, start, end, output, *, hvdc_ratings=None, workers=1,
-                         headroom_area=None, headroom_fraction=None):
+                         headroom_area=None, headroom_fraction=None, dayahead_xml=None, entsoe_zones=None):
     root, output = Path(replay_dir), Path(output)
     if output.resolve() == root.resolve():
         raise ValueError("The HVDC comparison output must differ from the market replay directory")
@@ -134,6 +154,15 @@ def run_hvdc_grid_replay(replay_dir, grid_dir, branch, start, end, output, *, hv
     grid, provenance = apply_hvdc_ratings(load_grid(grid_dir), hvdc_ratings, start, end)
     border_path = root / "border_exchanges.csv"
     schedule, border, direction = _read_schedule(border_path, timeline, grid, branch)
+    positive_direction = schedule.iloc[0][["origin", "destination"]].tolist()
+    targets, schedule_source = schedule.simulated_exchange_mw, schedule.fixed_trade_source
+    if entsoe_zones is not None and dayahead_xml is None:
+        raise ValueError("ENTSO-E zones require directional day-ahead XML files")
+    if dayahead_xml is not None:
+        zones = positive_direction if entsoe_zones is None else entsoe_zones
+        targets, schedule_provenance = _read_dayahead_setpoints(dayahead_xml, zones, timeline)
+        provenance["dayahead_schedule"] = schedule_provenance
+        schedule_source = "ENTSO-E A09/A01"
     areas = replay["market_areas"]
     if headroom_area is not None and headroom_fraction is None:
         headroom_fraction = 0.0
@@ -160,7 +189,7 @@ def run_hvdc_grid_replay(replay_dir, grid_dir, branch, start, end, output, *, hv
     powers = np.stack((generation - load + extra, up, generation, load), axis=1)
     if not np.isfinite(powers).all() or np.abs(powers[:, 0].sum(axis=1)).max() > 1e-4:
         raise ValueError("The archive must supply finite, balanced nodal injections")
-    targets = schedule.simulated_exchange_mw.to_numpy()
+    targets = targets.to_numpy()
     partitions = np.array_split(np.arange(len(timeline)), min(workers, len(timeline)))
     if len(partitions) == 1:
         comparisons = _compare_chunk(grid, branch, direction, timeline, targets, powers, headroom_test)
@@ -171,14 +200,14 @@ def run_hvdc_grid_replay(replay_dir, grid_dir, branch, start, end, output, *, hv
                               [powers[i] for i in partitions], repeat(headroom_test))
             comparisons = [row for chunk in chunks for row in chunk]
     result = pd.DataFrame(comparisons).set_index("utc_start")
-    result["market_schedule_source"] = schedule.fixed_trade_source
+    result["market_schedule_source"] = schedule_source
     result["market_diagnostic"] = zonal["diagnostic_interval"].ne(False).any(axis=1)
     reference, experiment = ("fixed", "stress") if headroom_test is not None else ("free", "fixed")
     result["extra_redispatch_up_mw"] = result[f"{experiment}_redispatch_up_mw"] - result[f"{reference}_redispatch_up_mw"]
     paired = result.loc[result.fixed_flow_mw.notna()]
     summary = {
         "border": border, "branch": branch, "rating_mw": float(grid.branches.at[branch, "rating_mw"]),
-        "positive_direction": schedule.iloc[0][["origin", "destination"]].tolist(),
+        "positive_direction": positive_direction,
         "start": start.isoformat(), "end_exclusive": end.isoformat(), "quarters": len(result),
         "paired_quarters": len(paired), "status_counts": result.status.value_counts().to_dict(),
         "market_diagnostic_quarters": int(result.market_diagnostic.sum()),

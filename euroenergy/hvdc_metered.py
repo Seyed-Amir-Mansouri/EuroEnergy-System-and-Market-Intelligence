@@ -43,14 +43,15 @@ def _errors(rows, models):
     return scores
 
 
-def compare_hvdc_metered(grid_dir, forward_xml, reverse_xml, output):
+def compare_hvdc_metered(grid_dir, forward_xml, reverse_xml, output, *, entsoe_zones=None):
     """Score the schedule and modeled flows on common native measurement intervals."""
     grid_dir, forward_xml, reverse_xml, output = map(Path, (grid_dir, forward_xml, reverse_xml, output))
     if grid_dir.resolve() == output.resolve():
         raise ValueError("The metered comparison output must differ from the HVDC replay directory")
     summary_path, quarters_path = grid_dir / "summary.json", grid_dir / "hvdc_grid_quarters.csv"
     replay = json.loads(summary_path.read_bytes())
-    origin, destination = replay["positive_direction"]
+    zones = replay["positive_direction"] if entsoe_zones is None else entsoe_zones
+    origin, destination = zones
     begin, end = map(_quarter_hour, (replay["start"], replay["end_exclusive"]))
     timeline = pd.date_range(begin, end, freq=STEP, inclusive="left", name="utc_start")
     models = ["schedule_mw", "free_flow_mw", "fixed_flow_mw"]
@@ -98,6 +99,8 @@ def compare_hvdc_metered(grid_dir, forward_xml, reverse_xml, output):
                                "out_domain": EIC[origin], "in_domain": EIC[destination]},
         "input_sha256": {str(path): _sha256(path) for path in (summary_path, quarters_path, forward_xml, reverse_xml)},
     }
+    if list(zones) != replay["positive_direction"]:
+        summary["measurement_source"]["positive_direction"] = list(zones)
     output.mkdir(parents=True, exist_ok=True)
     periods.to_csv(output / "hvdc_metered_intervals.csv", index=False)
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")

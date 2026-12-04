@@ -7,6 +7,7 @@ import requests
 
 from euroenergy.entsoe_schedule import EIC, NEIGHBOURS, _download_direction, _read_direction, run_swiss_dayahead_audit
 from euroenergy.hvdc_metered import compare_hvdc_metered
+from euroenergy.hvdc_replay import _read_dayahead_setpoints
 from euroenergy.montenegro_schedule import run_montenegro_schedule_audit
 
 
@@ -95,12 +96,36 @@ def test_native_hourly_blocks_and_explicit_missing_values_are_preserved():
         _read_direction(raw, "AT", "CH")
 
 
-def test_metered_hvdc_scores_model_averages_at_native_resolution(tmp_path):
+def test_official_hvdc_setpoints_use_both_directions_on_the_exact_delivery_window(tmp_path):
+    timeline = pd.date_range("2026-03-29T00:00Z", periods=8, freq="15min")
+    forward, reverse = tmp_path / "forward.xml", tmp_path / "reverse.xml"
+    forward.write_bytes(_xml("DE-LU", "NO2", _point(1, 25) + _point(2, 0), resolution="PT60M"))
+    reverse.write_bytes(_xml("NO2", "DE-LU", _point(1, 0) + _point(2, 40), resolution="PT60M"))
+
+    targets, source = _read_dayahead_setpoints((forward, reverse), ("DE-LU", "NO2"), timeline)
+    assert targets.tolist() == [25] * 4 + [-40] * 4
+    assert source["out_domain"] == "10Y1001A1001A82H"
+    assert source["in_domain"] == "10YNO-2--------T"
+    assert source["forward_sha256"] == hashlib.sha256(forward.read_bytes()).hexdigest()
+
+    with pytest.raises(ValueError, match="bidding-zone codes"):
+        _read_dayahead_setpoints((reverse, forward), ("DE-LU", "NO2"), timeline)
+    reverse.write_bytes(_xml("NO2", "DE-LU", _point(1, 0), resolution="PT60M"))
+    with pytest.raises(ValueError, match="cover every replay quarter-hour"):
+        _read_dayahead_setpoints((forward, reverse), ("DE-LU", "NO2"), timeline)
+
+
+@pytest.mark.parametrize(("model_zones", "meter_zones"), [
+    (("IT", "ME"), None),
+    (("DE-LU", "NO"), ("DE-LU", "NO2")),
+])
+def test_metered_hvdc_scores_model_averages_at_native_resolution(tmp_path, model_zones, meter_zones):
     grid = tmp_path / "grid"
     grid.mkdir()
     first, end = "2026-03-29T00:00Z", "2026-03-29T02:00Z"
     (grid / "summary.json").write_text(json.dumps({
-        "positive_direction": ["IT", "ME"], "border": "IT--ME", "branch": "cable", "start": first, "end_exclusive": end,
+        "positive_direction": list(model_zones), "border": "--".join(model_zones),
+        "branch": "cable", "start": first, "end_exclusive": end,
     }))
     pd.DataFrame({
         "utc_start": pd.date_range(first, end, freq="15min", inclusive="left"),
@@ -108,13 +133,19 @@ def test_metered_hvdc_scores_model_averages_at_native_resolution(tmp_path):
         "free_flow_mw": [-60, 10, -60, 10, 0, 0, 0, 0], "market_diagnostic": [False] * 7 + [True],
     }).to_csv(grid / "hvdc_grid_quarters.csv", index=False)
     forward, reverse = tmp_path / "forward.xml", tmp_path / "reverse.xml"
-    for path, origin, destination, values in ((forward, "IT", "ME", [0, 25]), (reverse, "ME", "IT", [25, 0])):
+    left, right = meter_zones or model_zones
+    for path, origin, destination, values in ((forward, left, right, [0, 25]), (reverse, right, left, [25, 0])):
         points = "".join(_point(i, value) for i, value in enumerate(values, 1))
         raw = _xml(origin, destination, points, resolution="PT60M")
         path.write_bytes(raw.replace(b"<type>A09</type>", b"<type>A11</type>").replace(
             b"<TimeSeries>", b"<TimeSeries><businessType>A66</businessType>",
         ))
-    result = compare_hvdc_metered(grid, forward, reverse, tmp_path / "comparison")
+    result = compare_hvdc_metered(grid, forward, reverse, tmp_path / "comparison", entsoe_zones=meter_zones)
+    assert result["positive_direction"] == list(model_zones)
+    assert result["measurement_source"]["out_domain"] == EIC[left]
+    assert result["measurement_source"]["in_domain"] == EIC[right]
+    if meter_zones is not None:
+        assert result["measurement_source"]["positive_direction"] == list(meter_zones)
     assert result["native_minutes"] == [60]
     assert result["matched_intervals"] == 2
     assert result["diagnostic_free_intervals"] == 1
