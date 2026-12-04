@@ -141,7 +141,21 @@ def test_demand_response_counts_partial_dispatch_as_a_full_quarter():
     assert result["price"][1:, 0].tolist() == [50., 30.]
 
 
-def test_duration_can_be_certified_by_feasible_dispatch_and_lp_bound():
+@pytest.mark.parametrize("reject_first_relaxation", [False, True])
+def test_duration_can_be_certified_by_feasible_dispatch_and_lp_bound(monkeypatch, reject_first_relaxation):
+    from euroenergy import chronological
+
+    original = chronological.linprog
+    bounded_calls = []
+
+    def solver(*args, **kwargs):
+        bounded = "A_ub" in kwargs
+        bounded_calls.append(bounded)
+        if reject_first_relaxation and bounded and len(bounded_calls) <= 2:
+            return SimpleNamespace(success=False, status=2)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(chronological, "linprog", solver)
     offers = pd.DataFrame({"area": ["A", "A"], "price": [0.0, 0.0]}, index=["response", "gas"])
     corridors = pd.DataFrame(columns=["origin", "destination"])
     optimizer = ChronologicalMarket(Market(["A"], offers, corridors), _stores({}))
@@ -154,6 +168,7 @@ def test_duration_can_be_certified_by_feasible_dispatch_and_lp_bound():
     assert not result["repriced"]
     assert result["integer_objective_gap_eur"] == pytest.approx(0.00225)
     np.testing.assert_array_equal(result["generation"], [[9.9999, 0.], [0., 0.0001]])
+    assert bounded_calls == ([True, True, False, True, False] if reject_first_relaxation else [True, False])
 
 
 def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, monkeypatch):

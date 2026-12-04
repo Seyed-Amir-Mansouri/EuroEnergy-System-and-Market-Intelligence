@@ -241,13 +241,23 @@ class ChronologicalMarket:
             objective = np.r_[objective, np.full(2 * market_rows, step_hours * UNMODELLED_BALANCE_COST)]
             bounds = np.vstack([bounds, np.tile((0, np.inf), (2 * market_rows, 1))])
 
-        solution = solve_lp("physical dispatch", allow_infeasible=True)
-        if solution.status == 2:
-            add_balance_repair()
-            solution = solve_lp("balance repair")
-        values = solution.x[:physical_variables].reshape(periods, self.width)
+        solution = None
         lower_bound = None
-        if activation_groups and exceeds_duration(values):
+        if certify_demand_response_with_lp and activation_groups:
+            relaxation = _activation_relaxation(activation_groups, bounds)
+            try:
+                limited = solve_lp("relaxed demand-response duration", allow_infeasible=True, upper_bound=relaxation)
+            except ValueError:
+                limited = None
+            if limited is not None and limited.success:
+                solution, lower_bound = limited, limited.fun
+        if solution is None:
+            solution = solve_lp("physical dispatch", allow_infeasible=True)
+            if solution.status == 2:
+                add_balance_repair()
+                solution = solve_lp("balance repair")
+        values = solution.x[:physical_variables].reshape(periods, self.width)
+        if lower_bound is None and activation_groups and exceeds_duration(values):
             relaxation = _activation_relaxation(activation_groups, bounds)
             # A coupled dispatch can require external balance when the duration budget binds.
             limited = solve_lp("relaxed demand-response duration", allow_infeasible=True, upper_bound=relaxation)
