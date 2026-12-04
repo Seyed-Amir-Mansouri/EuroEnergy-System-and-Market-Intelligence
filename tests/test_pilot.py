@@ -456,6 +456,20 @@ def test_penalized_reservoir_target_preserves_physical_balance_and_exports_defic
     np.testing.assert_allclose(storage.end_energy_mwh, [7.5, 5, 2.5, 0])
     np.testing.assert_allclose(storage.reservoir_minimum_deficit_mwh, [0, 0, 0, 10])
 
+    config["profiles"]["year"]["minimum_energy_mwh"]["reservoir"] = 4
+    config["reservoir_minimum_target_mwh_by_profile"] = {"year": {"reservoir": [0, 0, 0, 8] + [0] * 92}}
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    archive = tmp_path / "separate"
+    separate = run_chronological_scenario(inputs, archive, start, stop, compact=True)
+    assert separate["market_unserved_mwh"] == pytest.approx(4)
+    assert separate["end_storage_mwh"]["reservoir"] == pytest.approx(4)
+    assert separate["reservoir_minimum_targets"]["reservoir"]["total_checkpoint_deficit_mwh"] == pytest.approx(4)
+    assert separate["equivalent_hourly_lp_windows"] == 1
+    with ZipFile(archive / "scenario_windows.zip") as windows:
+        with np.load(BytesIO(windows.read("windows/1.npz")), allow_pickle=False) as data:
+            np.testing.assert_allclose(data["minimum_energy_mwh"][:, 0], [4, 4, 4, 4])
+            np.testing.assert_allclose(data["reservoir_minimum_target_mwh"][:, 0], [0, 0, 0, 8])
+
 
 def test_scenario_selects_the_terminal_water_value_from_the_last_lookahead_profile(tmp_path):
     start, boundary, stop = "2030-01-01T00:00Z", "2030-01-02T00:00Z", "2030-01-03T00:00Z"

@@ -426,6 +426,21 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     if dated_storage:
         fields.update(dict.fromkeys(DATED_STORAGE_FIELDS, stores.index))
     profiles = _profiles(config["profiles"], fields)
+    declared_targets = config.get("reservoir_minimum_target_mwh_by_profile", {})
+    explicit_targets = {}
+    explicit_stores = {name for targets in declared_targets.values() for name in targets}
+    if declared_targets:
+        if not (declared_targets.keys() <= profiles.keys() and explicit_stores <= set(target_penalties.index)):
+            raise ValueError("Explicit reservoir targets require a known profile and a reservoir minimum penalty")
+        explicit_targets = _profiles(
+            {label: {"target": {name: declared_targets.get(label, {}).get(name, 0.0) for name in stores.index}}
+             for label in profiles},
+            {"target": stores.index},
+        )
+        if any(np.any(vector < 0) for (columns,) in explicit_targets.values() for vector in columns):
+            raise ValueError("Explicit reservoir targets must be nonnegative")
+    # Explicit targets leave the dated physical minimum intact in every phase for that reservoir.
+    legacy_target_columns = target_columns & ~stores.index.isin(explicit_stores)
     declared_water_values = config.get("reservoir_terminal_value_eur_per_mwh_by_profile", {})
     water_values = {}
     for label, overrides in declared_water_values.items():
@@ -466,7 +481,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
               365 * 24: annual_365 // 4, 366 * 24: annual_366 // 4,
               365 * PER_DAY: annual_365, 366 * PER_DAY: annual_366}
     reservoir_reserve = (_storage_minimum_envelope(profiles, profile_names, clocks, timeline, stores,
-                                                   storage_interpolation, target_penalties.index)
+                                                   storage_interpolation, stores.index[legacy_target_columns])
                          if dated_storage else None)
     storage_profiles = {label: values[5:] for label, values in profiles.items()} if storage_interpolation is not None else {}
 
@@ -547,8 +562,11 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         initial[reservoir] = (minimum[0, reservoir] + energy[0, reservoir]) / 2
                         initial[~reservoir] = minimum[0, ~reservoir]
                     if len(target_penalties):
-                        target = np.where(target_columns & (minute[indices, None] == 45), minimum, 0.0)
-                        minimum[:, target_columns] = 0.0
+                        target = np.where(legacy_target_columns & (minute[indices, None] == 45), minimum, 0.0)
+                        minimum[:, legacy_target_columns] = 0.0
+                        if explicit_targets:
+                            (profile_target,) = _slice_inputs(indices, profile_names, explicit_targets, clocks)
+                            target += profile_target
                         if np.any(target):
                             targets = target, target_cost
                     storage_roundoff = max(storage_roundoff, _reconcile_storage_roundoff(
