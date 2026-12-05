@@ -74,3 +74,42 @@ def test_scenario_audit_cli_rejects_a_dated_power_violation_with_balanced_energy
     assert failure.value.code == 1
     assert "storage power bound" in capsys.readouterr().err
     assert not output.exists()
+
+
+@pytest.mark.parametrize("mode,budget", [("duration", 0.25), ("weighted", 0.125)])
+def test_scenario_audit_rejects_balanced_dispatch_over_one_utc_daily_budget(tmp_path, mode, budget):
+    start, stop = "2035-01-01T23:00Z", "2035-01-03T00:00Z"
+    key = ("demand_response_max_daily_weighted_hours_by_profile" if mode == "weighted"
+           else "demand_response_max_daily_hours_by_profile")
+    config = {
+        "name": "split response day", "basis": "Illustrative UTC demand-response day",
+        "market": {"available_at_utc": start, "areas": ["A"], "offers": {"response": "A"}, "corridors": {}},
+        "technology": {"response": "demand response"},
+        "profiles": {"normal": {"demand_mw": {"A": 0}, "available_mw": {"response": 1},
+                                "offer_eur_per_mwh": {"response": 1}, "lower_mw": {}, "upper_mw": {}, "inflow_mw": {}}},
+        "phases": [{"from_utc": start, "profiles_by_month": ["normal"] * 12}],
+        key: {"normal": {"response": budget}},
+    }
+    inputs = tmp_path / "inputs.json"
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    archive = tmp_path / "archive"
+    run_chronological_scenario(inputs, archive, start, stop, compact=True, use_cache=False)
+    source = archive / ARCHIVE_NAME
+    replacement = tmp_path / "changed_windows.zip"
+    positions = {"windows/1.npz": 95, "windows/2.npz": 0}
+    with ZipFile(source) as original, ZipFile(replacement, "w") as changed:
+        assert set(original.namelist()) == set(positions)
+        for member, position in positions.items():
+            with np.load(BytesIO(original.read(member)), allow_pickle=False) as payload:
+                data = dict(payload)
+            # Keep each market balance exact while using the same offer across a 23:00 commit boundary.
+            data["demand"][position, 0] = data["generation"][position, 0] = 0.5
+            altered = BytesIO()
+            np.savez(altered, **data)
+            changed.writestr(member, altered.getvalue())
+    replacement.replace(source)
+
+    output = tmp_path / "audit.json"
+    with pytest.raises(ValueError, match=f"{mode} demand-response budget for response on 2035-01-02 UTC exceeded"):
+        audit_scenario_archive(archive, inputs, output)
+    assert not output.exists()

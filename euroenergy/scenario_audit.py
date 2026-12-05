@@ -16,6 +16,7 @@ from euroenergy.chronological import HOURS
 from euroenergy.clearing import Market
 from euroenergy.day_ahead import _market_structure
 from euroenergy.replay import _quarter_hour
+from euroenergy.scenario_response_audit import BUDGET_KEYS, DemandResponseAudit
 from euroenergy.scenario_run import (
     ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, _apply_variants,
     _load_archive_window, _read_archive_index, _stores,
@@ -135,6 +136,9 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     if dated:
         widths.update(dict.fromkeys(DATED_STORAGE_FIELDS, len(stores)))
     stored_artificial = any(f"market_{ENERGY_TOTALS[name]}" in summary for name in BALANCE_FIELDS)
+    response = None
+    if any(config.get(key) for key in BUDGET_KEYS):
+        response = DemandResponseAudit(config, offers.index, index.utc_start.iat[0], index.utc_end.iat[-1])
     maximum = dict.fromkeys(METRICS, 0.0)
     totals = dict.fromkeys(ENERGY_TOTALS, 0.0)
     previous = None
@@ -146,12 +150,13 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                 data["initial_mwh"], data["energy"][-1].copy(),
                 _window_metrics(data, market, stores, storage_area, dated),
                 {name: float(data[name].sum()) * HOURS for name in ENERGY_TOTALS},
+                response.usage(data) if response is not None else None,
             )
 
         for row in index.itertuples(index=False):
             label = f"Scenario window {row.window} at {row.utc_start.isoformat()}"
             try:
-                initial, closing, metrics, energy_totals = audit_window(row.window, row.intervals)
+                initial, closing, metrics, energy_totals, usage = audit_window(row.window, row.intervals)
             except (BadZipFile, KeyError, ValueError) as error:
                 raise ValueError(f"{label}: {error}") from error
             if previous is not None:
@@ -167,11 +172,14 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                     raise ValueError(f"{label}: {description} residual {value:g} {unit} exceeds {TOLERANCE:g} {unit}")
             for name, value in energy_totals.items():
                 totals[name] += value
+            if response is not None:
+                response.append(row.utc_start, usage)
     for name, amount in totals.items():
         key = f"market_{ENERGY_TOTALS[name]}"
         declared = summary[key] if name == "unserved" or stored_artificial else 0
         if not isclose(amount, declared, rel_tol=1e-12, abs_tol=1e-6):
             raise ValueError(f"Recomputed {key} {amount:g} MWh differs from the declared {declared:g} MWh")
+    response_report = response.report(summary) if response is not None else None
 
     report = {
         "study": "committed_scenario_physical_audit",
@@ -182,6 +190,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
         **maximum, "market_unserved_mwh": totals["unserved"],
         "market_artificial_mwh": {ENERGY_TOTALS[name]: totals[name] for name in BALANCE_FIELDS},
     }
+    if response_report is not None:
+        report["demand_response_budgets"] = response_report
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
         report_path = Path(temp) / "scenario-audit.json"

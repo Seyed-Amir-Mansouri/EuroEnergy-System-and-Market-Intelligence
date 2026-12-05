@@ -11,6 +11,7 @@ from euroenergy.clearing import UNMODELLED_BALANCE_COST, VALUE_OF_LOST_LOAD
 
 HOURS = 0.25
 POWER_TOLERANCE = 1e-6
+WEIGHTED_RESPONSE_HOURS_TOLERANCE = 1e-6
 DEMAND_RESPONSE_MIP_REL_GAP = 1e-4
 
 
@@ -362,7 +363,7 @@ class ChronologicalMarket:
             raise ValueError("Chronological dispatch has simultaneous storage charging and discharge")
         if exceeds_duration(values):
             raise ValueError("Chronological dispatch exceeds a demand-response daily activation limit")
-        if any(limit.used_hours(values, available, step_hours) > limit.hours + 1e-6
+        if any(limit.used_hours(values, available, step_hours) > limit.hours + WEIGHTED_RESPONSE_HOURS_TOLERANCE
                for limit in daily_weighted_activation_limits):
             raise ValueError("Chronological dispatch exceeds a weighted demand-response daily activation limit")
 

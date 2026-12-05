@@ -15,6 +15,7 @@ from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.forecast_benchmark import ACTUAL, STRUCTURAL, _score, run_forecast_benchmark
 from euroenergy.grid import Grid
 from euroenergy.price_drivers import run_price_driver_study
+from euroenergy.scenario_audit import audit_scenario_archive
 from euroenergy.scenario_grid import run_scenario_grid_check, seed_scenario_from_replay
 from euroenergy.scenario_run import (
     _solve_identical_hours, _storage_minimum_envelope, _stores, export_scenario_archive, run_chronological_scenario,
@@ -220,6 +221,11 @@ def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, mon
     actual = run_chronological_scenario(source, output, start, stop, compact=True, use_cache=False, resume_from=checkpoint)
     hours_key = "weighted_demand_response_hours" if weighted else "duration_limited_demand_response_hours"
     assert actual[hours_key] == expected[hours_key] == {"response": 0.5 if weighted else 0.75}
+    audit = audit_scenario_archive(output, source, tmp_path / "audit.json")["demand_response_budgets"]
+    checked = audit["weighted" if weighted else "duration"]
+    assert checked["used_hours_by_offer"] == actual[hours_key]
+    assert checked["checked_offer_days"] == 3
+    assert audit["partial_utc_days"] == ["2030-01-01", "2030-01-03"]
     with ZipFile(output / "scenario_windows.zip") as resumed, ZipFile(baseline / "scenario_windows.zip") as full:
         for member in full.namelist():
             assert resumed.read(member) == full.read(member)

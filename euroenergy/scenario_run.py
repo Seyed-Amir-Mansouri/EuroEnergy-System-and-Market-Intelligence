@@ -18,6 +18,7 @@ import pandas as pd
 
 from euroenergy.chronological import (
     ChronologicalMarket, DailyActivationLimit, DailyWeightedActivationLimit, DEMAND_RESPONSE_MIP_REL_GAP, HOURS,
+    WEIGHTED_RESPONSE_HOURS_TOLERANCE,
 )
 from euroenergy.clearing import Market, VALUE_OF_LOST_LOAD
 from euroenergy.day_ahead import _market_structure
@@ -42,6 +43,7 @@ STORE_COLUMNS = [
 ]
 DATED_STORAGE_FIELDS = ("charge_limit_mw", "discharge_limit_mw", "minimum_energy_mwh", "maximum_energy_mwh")
 STORAGE_ROUNDOFF_MWH = 1e-5
+RESPONSE_TYPES = ("demand response", "administrative demand response")
 STORAGE_CARRY_ROUNDOFF_MWH = 1e-4
 
 
@@ -300,7 +302,7 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
         return None
     if any(limit.active_quarters(result["generation"]) > limit.quarters for limit in daily_activation_limits):
         return None
-    if any(limit.used_hours(result["generation"], arrays[1], HOURS) > limit.hours + 1e-6
+    if any(limit.used_hours(result["generation"], arrays[1], HOURS) > limit.hours + WEIGHTED_RESPONSE_HOURS_TOLERANCE
            for limit in daily_weighted_activation_limits):
         return None
     if hourly_targets is not None:
@@ -332,6 +334,22 @@ def _daily_hours_by_profile(declared, profiles, offers, response_offers, step_ho
         budgets = values if step_hours is None else (values / step_hours).astype(int)
         limits[label] = dict(zip(offers.get_indexer(values.index).tolist(), budgets.tolist(), strict=True))
     return limits
+
+
+def _response_budgets(config, offers, profiles, timeline, profile_names, quarter):
+    technology = pd.Series(config["technology"]).reindex(offers)
+    response_offers = offers[technology.str.lower().isin(RESPONSE_TYPES)]
+    duration = _daily_hours_by_profile(config.get("demand_response_max_daily_hours_by_profile", {}),
+                                      profiles, offers, response_offers, HOURS)
+    weighted = _daily_hours_by_profile(config.get("demand_response_max_daily_weighted_hours_by_profile", {}),
+                                      profiles, offers, response_offers, None)
+    if any(duration.get(label, {}).keys() & weighted.get(label, {}).keys() for label in profiles):
+        raise ValueError("A demand-response offer needs a single daily budget per profile")
+    for i in np.flatnonzero((profile_names[1:] != profile_names[:-1]) & (quarter[1:] != 0)) + 1:
+        if any(limits.get(profile_names[i], {}) != limits.get(profile_names[i - 1], {})
+               for limits in (duration, weighted)):
+            raise ValueError(f"Daily demand-response limits must change at UTC midnight: {timeline[i].isoformat()}")
+    return duration, weighted
 
 
 def _export_periods(streams, periods, data, market, stores, demand, available, lower, upper):
@@ -490,19 +508,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     minute = timeline.minute.to_numpy()
     clocks = _profile_clocks(timeline)
     quarter = clocks[PER_DAY]
-    response_types = ("demand response", "administrative demand response")
-    response_offers = offers.index[offers.technology.str.lower().isin(response_types)]
     certify_response = config.get("certify_demand_response_with_lp", False)
-    daily_hours = _daily_hours_by_profile(config.get("demand_response_max_daily_hours_by_profile", {}),
-                                         profiles, offers.index, response_offers, HOURS)
-    weighted_daily_hours = _daily_hours_by_profile(config.get("demand_response_max_daily_weighted_hours_by_profile", {}),
-                                                  profiles, offers.index, response_offers, None)
-    if any(daily_hours.get(label, {}).keys() & weighted_daily_hours.get(label, {}).keys() for label in profiles):
-        raise ValueError("A demand-response offer needs a single daily budget per profile")
-    for i in np.flatnonzero((profile_names[1:] != profile_names[:-1]) & (quarter[1:] != 0)) + 1:
-        if any(limits.get(profile_names[i], {}) != limits.get(profile_names[i - 1], {})
-               for limits in (daily_hours, weighted_daily_hours)):
-            raise ValueError(f"Daily demand-response limits must change at UTC midnight: {timeline[i].isoformat()}")
+    daily_hours, weighted_daily_hours = _response_budgets(config, offers.index, profiles, timeline, profile_names, quarter)
     envelope = config.get("storage_minimum_envelope_utc")
     reserve_timeline = timeline
     if envelope is not None:
@@ -549,7 +556,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                                    for key in ("solved", "reused", "mixed_integer", "hourly_windows"))
     types = offers.technology.str.lower()
     renewable = types.isin(["wind", "solar"]).to_numpy()
-    response_bands = {kind: types.eq(kind).to_numpy() for kind in response_types if kind in set(types)}
+    response_bands = {kind: types.eq(kind).to_numpy() for kind in RESPONSE_TYPES if kind in set(types)}
     response_mwh = progress.get("response_mwh", dict.fromkeys(response_bands, 0.0))
     used_daily_quarters = {int(offer): count for offer, count in progress.get("used_daily_quarters", {}).items()}
     used_daily_weighted_hours = {int(offer): hours for offer, hours in progress.get("used_daily_weighted_hours", {}).items()}
