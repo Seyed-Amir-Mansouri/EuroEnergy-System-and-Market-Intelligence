@@ -1,4 +1,4 @@
-"""Retrieve directional ENTSO-E day-ahead schedules."""
+"""Read directional ENTSO-E exchanges and retrieve day-ahead schedules."""
 
 import hashlib
 import json
@@ -30,7 +30,7 @@ NEIGHBOURS = {"AT--CH": "AT", "CH--DE-LU": "DE-LU", "CH--FR": "FR", "CH--IT": "I
 STEP = pd.Timedelta(minutes=15)
 
 
-def _exchange_periods(raw, origin, destination, document_type):
+def _exchange_periods(raw, origin, destination, document_type, *, contract_type="A01"):
     try:
         root = ElementTree.fromstring(raw)
     except ElementTree.ParseError:
@@ -42,8 +42,10 @@ def _exchange_periods(raw, origin, destination, document_type):
                 or series.findtext("{*}in_Domain.mRID") != EIC[destination]):
             raise ValueError("An ENTSO-E schedule has unexpected bidding-zone codes")
         contract = series.findtext("{*}contract_MarketAgreement.type")
-        if document_type == "A09" and contract not in (None, "A01"):
-            raise ValueError("Expected an ENTSO-E day-ahead contract (A01)")
+        if document_type == "A09":
+            valid_contracts = (None, "A01") if contract_type == "A01" else (contract_type,)
+            if contract not in valid_contracts:
+                raise ValueError(f"Expected an ENTSO-E schedule contract ({contract_type})")
         if document_type == "A11" and series.findtext("{*}businessType") != "A66":
             raise ValueError("Expected an ENTSO-E physical flow (A66)")
         curve = series.findtext("{*}curveType")
@@ -72,10 +74,10 @@ def _exchange_periods(raw, origin, destination, document_type):
             yield start, end, step, native.to_numpy()
 
 
-def _read_direction(raw, origin, destination):
+def _read_direction(raw, origin, destination, *, contract_type="A01"):
     periods = [
         pd.Series(np.repeat(native, step // STEP), index=pd.date_range(start, end, freq=STEP, inclusive="left"))
-        for start, end, step, native in _exchange_periods(raw, origin, destination, "A09")
+        for start, end, step, native in _exchange_periods(raw, origin, destination, "A09", contract_type=contract_type)
     ]
     if not periods:
         raise ValueError("The ENTSO-E response contains no scheduled exchange periods")

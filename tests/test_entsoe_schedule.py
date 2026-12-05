@@ -11,11 +11,11 @@ from euroenergy.hvdc_replay import _read_dayahead_setpoints
 from euroenergy.montenegro_schedule import run_montenegro_schedule_audit
 
 
-def _xml(origin, destination, points, *, curve="A01", resolution="PT15M"):
+def _xml(origin, destination, points, *, curve="A01", resolution="PT15M", contract="A01"):
     return f"""<Publication_MarketDocument xmlns="urn:test">
     <type>A09</type><TimeSeries><out_Domain.mRID>{EIC[origin]}</out_Domain.mRID>
     <in_Domain.mRID>{EIC[destination]}</in_Domain.mRID>
-    <contract_MarketAgreement.type>A01</contract_MarketAgreement.type>
+    <contract_MarketAgreement.type>{contract}</contract_MarketAgreement.type>
     <quantity_Measure_Unit.name>MAW</quantity_Measure_Unit.name><curveType>{curve}</curveType>
     <Period><timeInterval><start>2026-03-29T00:00Z</start><end>2026-03-29T02:00Z</end></timeInterval>
     <resolution>{resolution}</resolution>{points}</Period></TimeSeries></Publication_MarketDocument>""".encode()
@@ -94,6 +94,16 @@ def test_native_hourly_blocks_and_explicit_missing_values_are_preserved():
     assert variable.iloc[4:].isna().all()
     with pytest.raises(ValueError, match="bidding-zone codes"):
         _read_direction(raw, "AT", "CH")
+
+
+def test_total_schedule_requires_explicit_a05_contract():
+    total = _xml("CH", "AT", _point(1, 50) + _point(2, 20), resolution="PT60M", contract="A05")
+    assert _read_direction(total, "CH", "AT", contract_type="A05").tolist() == [50] * 4 + [20] * 4
+    with pytest.raises(ValueError, match=r"contract \(A01\)"):
+        _read_direction(total, "CH", "AT")
+    unlabelled = total.replace(b"<contract_MarketAgreement.type>A05</contract_MarketAgreement.type>", b"")
+    with pytest.raises(ValueError, match=r"contract \(A05\)"):
+        _read_direction(unlabelled, "CH", "AT", contract_type="A05")
 
 
 def test_official_hvdc_setpoints_use_both_directions_on_the_exact_delivery_window(tmp_path):
