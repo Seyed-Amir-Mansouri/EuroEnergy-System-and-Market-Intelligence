@@ -269,6 +269,8 @@ def main():
     benchmark.add_argument("--feature-archive", help="Optional versioned numeric market or weather features")
     benchmark.add_argument("--persistence-weather-features", nargs="+", default=(),
                            help="Enable weather-adjusted persistence with these archived feature names")
+    benchmark.add_argument("--boosted-weather-residual", action="store_true",
+                           help="Also test boosted price residuals using the archived persistence weather features")
     benchmark.add_argument("--output", required=True)
     development.add_argument("--archive-root", required=True, help="Directory with original ENTSO-E ZIPs")
     development.add_argument("--evaluation-prices", required=True, help="CSV of observed prices for development scoring")
@@ -543,7 +545,8 @@ def main():
                                              required_area=args.required_area, min_lead_minutes=args.min_lead_minutes,
                                              market_timezone=args.market_timezone, selection_start=args.selection_start,
                                              evaluation_path=args.evaluation_prices,
-                                             persistence_weather_features=args.persistence_weather_features)
+                                             persistence_weather_features=args.persistence_weather_features,
+                                             boosted_weather_residual=args.boosted_weather_residual)
         except (OSError, ValueError, KeyError) as error:
             benchmark.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

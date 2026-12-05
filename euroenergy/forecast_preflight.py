@@ -9,7 +9,8 @@ from euroenergy.clearing import Market
 from euroenergy.day_ahead import AVAILABLE, DELIVERY, _forecast_curves, _market_structure, _read_auction_calendar
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.forecast_benchmark import (
-    ACTUAL, AS_OF, GATE, KEY, MINIMUM_TRAINING_QUARTERS, MODELS, MODEL_FEATURES, WEATHER_PERSISTENCE,
+    ACTUAL, AS_OF, BOOSTED_WEATHER_RESIDUAL, GATE, KEY, MINIMUM_TRAINING_QUARTERS, MODELS, MODEL_FEATURES,
+    WEATHER_PERSISTENCE,
     _archived_features, _as_of_price, _read_csv, _read_evaluation_prices, _selection_labels,
 )
 from euroenergy.replay import _quarter_hour
@@ -174,7 +175,9 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
             issues.append(f"Missing archived forecast features: {feature_archive}")
         elif not keys.empty:
             try:
-                reserved = set(keys.columns) | {ACTUAL, "commercial", WEATHER_PERSISTENCE, *MODEL_FEATURES, *MODELS}
+                reserved = set(keys.columns) | {
+                    ACTUAL, "commercial", WEATHER_PERSISTENCE, BOOSTED_WEATHER_RESIDUAL, *MODEL_FEATURES, *MODELS,
+                }
                 selected, names = _archived_features(feature_archive, keys, reserved)
                 missing = selected[names].isna()
                 feature_coverage["all_features_available_intervals"] = int((~missing.any(axis=1)).sum())

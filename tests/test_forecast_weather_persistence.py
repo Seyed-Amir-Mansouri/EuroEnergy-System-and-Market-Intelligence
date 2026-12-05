@@ -4,7 +4,7 @@ import pytest
 
 from euroenergy.day_ahead import AVAILABLE, DELIVERY
 from euroenergy.forecast_benchmark import (
-    ACTUAL, AS_OF, GATE, STRUCTURAL, WEATHER_PERSISTENCE,
+    ACTUAL, AS_OF, BOOSTED_WEATHER_RESIDUAL, GATE, STRUCTURAL, WEATHER_PERSISTENCE,
     _persistence_weather_changes, run_forecast_benchmark,
 )
 
@@ -24,7 +24,8 @@ def test_persistence_changes_stay_in_zone_and_skip_late_prior_forecasts():
     assert forecast.loc[[0, 1, 3], changes].isna().all().all()
 
 
-def test_benchmark_selects_weather_adjusted_persistence_before_holdout(tmp_path):
+@pytest.mark.parametrize("boosted_residual", [False, True])
+def test_benchmark_selects_weather_adjusted_persistence_before_holdout(tmp_path, boosted_residual):
     pytest.importorskip("sklearn")
     intervals = pd.date_range("2026-01-01", periods=21 * 96, freq="15min", tz="UTC")
     gate = intervals.floor("d") - pd.Timedelta(hours=12)
@@ -54,6 +55,7 @@ def test_benchmark_selects_weather_adjusted_persistence_before_holdout(tmp_path)
         forecasts, actuals, output, "2026-01-19T00:00Z", "2026-01-22T00:00Z", required_area="A",
         training_start="2026-01-08T00:00Z", selection_start="2026-01-15T00:00Z",
         feature_archive=feature_path, evaluation_path=evaluation, persistence_weather_features=["wind"],
+        boosted_weather_residual=boosted_residual,
     )
     result = report["areas"]["A"]
     assert report["declared_acceptance_candidate"] == WEATHER_PERSISTENCE
@@ -62,4 +64,12 @@ def test_benchmark_selects_weather_adjusted_persistence_before_holdout(tmp_path)
     assert result[WEATHER_PERSISTENCE]["training_intervals_with_load"] == 11 * 96
     assert result["metrics"][WEATHER_PERSISTENCE]["mae_eur_per_mwh"] < 1
     assert result["accepted"]
-    assert WEATHER_PERSISTENCE in pd.read_csv(output / "forecast_comparison.csv")
+    comparison = pd.read_csv(output / "forecast_comparison.csv")
+    assert WEATHER_PERSISTENCE in comparison
+    assert (BOOSTED_WEATHER_RESIDUAL in comparison) == boosted_residual
+    if boosted_residual:
+        selection = report["pre_holdout_model_selection"]
+        assert selection[BOOSTED_WEATHER_RESIDUAL]["training_intervals"] == 7 * 96
+        assert result[BOOSTED_WEATHER_RESIDUAL]["training_intervals"] == 11 * 96
+        assert result[BOOSTED_WEATHER_RESIDUAL]["corrected_intervals"] == 3 * 96
+        assert result["metrics"][BOOSTED_WEATHER_RESIDUAL]["mae_eur_per_mwh"] < 25

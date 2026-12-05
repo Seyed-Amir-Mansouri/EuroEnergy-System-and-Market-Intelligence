@@ -21,6 +21,7 @@ MODEL_FEATURES = ("previous_day", "previous_week", "hour_sin", "hour_cos", "week
 MODELS = (STRUCTURAL, "ridge", "gradient_boosting", "hybrid")
 PERSISTENCE = ("previous_day", "previous_week")
 WEATHER_PERSISTENCE = "weather_adjusted_persistence"
+BOOSTED_WEATHER_RESIDUAL = "boosted_weather_residual"
 MINIMUM_TRAINING_QUARTERS = 96
 
 
@@ -174,6 +175,27 @@ def _fit_weather_adjusted_persistence(learn, target, changes):
     return diagnostics
 
 
+def _fit_boosted_weather_residual(learn, target, weather, changes):
+    from sklearn.ensemble import HistGradientBoostingRegressor
+
+    required = ["previous_day", *weather]
+    fields = ["previous_day", *MODEL_FEATURES[2:], *weather, *changes]
+    fitting = learn.dropna(subset=[*required, ACTUAL])
+    eligible = target[required].notna().all(axis=1)
+    if len(fitting) < MINIMUM_TRAINING_QUARTERS:
+        eligible[:] = False
+    target[BOOSTED_WEATHER_RESIDUAL] = target["previous_day"]
+    if eligible.any():
+        model = HistGradientBoostingRegressor(
+            loss="absolute_error", max_iter=125, max_leaf_nodes=15, min_samples_leaf=48,
+            l2_regularization=1, learning_rate=0.075, early_stopping=False, random_state=0,
+        )
+        model.fit(fitting[fields], fitting[ACTUAL] - fitting["previous_day"])
+        target.loc[eligible, BOOSTED_WEATHER_RESIDUAL] += model.predict(target.loc[eligible, fields])
+    return {"training_intervals": len(fitting), "corrected_intervals": int(eligible.sum()),
+            "uncorrected_intervals": int((~eligible).sum())}
+
+
 def _fit_prices(learn, target, features, *, include_hybrid=True):
     try:
         from sklearn.ensemble import HistGradientBoostingRegressor
@@ -222,7 +244,8 @@ def _selection_labels(market, revisions, area, start, end, decision_cutoff):
     return labels, validation, training_cutoff, expected
 
 
-def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=()):
+def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=(),
+                      boosted_weather=()):
     market = development.loc[development.area.eq(area)]
     labels, validation, training_cutoff, expected = _selection_labels(
         market, revisions, area, start, end, decision_cutoff,
@@ -243,6 +266,9 @@ def _select_candidate(development, revisions, area, features, start, end, decisi
     if persistence_changes:
         models += (WEATHER_PERSISTENCE,)
         report[WEATHER_PERSISTENCE] = _fit_weather_adjusted_persistence(labels, tuning, persistence_changes)
+    if boosted_weather:
+        models += (BOOSTED_WEATHER_RESIDUAL,)
+        report[BOOSTED_WEATHER_RESIDUAL] = _fit_boosted_weather_residual(labels, tuning, boosted_weather, persistence_changes)
     mae = {name: float(tuning[name].sub(tuning[ACTUAL]).abs().mean()) for name in (*PERSISTENCE, *models)}
     report["mae_eur_per_mwh"] = mae
     return min(models, key=mae.__getitem__), report
@@ -251,7 +277,8 @@ def _select_candidate(development, revisions, area, features, start, end, decisi
 def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, holdout_end, *,
                            spike=200.0, candidate=None, borders=None, commercial=None, feature_archive=None,
                            training_start=None, required_area=None, min_lead_minutes=0, market_timezone="UTC",
-                           selection_start=None, evaluation_path=None, persistence_weather_features=()):
+                           selection_start=None, evaluation_path=None, persistence_weather_features=(),
+                           boosted_weather_residual=False):
     start, end = map(_quarter_hour, (holdout_start, holdout_end))
     if end <= start or not np.isfinite(spike) or spike <= 0:
         raise ValueError("Provide a nonempty holdout window and a positive spike threshold")
@@ -276,6 +303,11 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     models = (*MODELS, WEATHER_PERSISTENCE) if weather_features else MODELS
     if weather_features and (feature_archive is None or len(weather_features) != len(set(weather_features))):
         raise ValueError("Select distinct weather-adjusted persistence features from an archived feature file")
+    if boosted_weather_residual and not weather_features:
+        raise ValueError("Boosted weather residuals require archived persistence weather features")
+    boosted_weather = weather_features if boosted_weather_residual else ()
+    if boosted_weather:
+        models += (BOOSTED_WEATHER_RESIDUAL,)
     if candidate is not None and candidate not in models:
         raise ValueError("Select an enabled model as the acceptance candidate before scoring")
     forecast = _read_csv(forecast_path, [DELIVERY, AS_OF, GATE], [STRUCTURAL, "demand_mw"])
@@ -317,7 +349,7 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     if selection is not None:
         candidate, selection_metrics = _select_candidate(
             development, revisions, required_area, features, selection, start, fit_cutoff,
-            persistence_changes=persistence_changes,
+            persistence_changes=persistence_changes, boosted_weather=boosted_weather,
         )
     training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY)
     evaluation = _price_snapshot(revisions) if evaluation_path is None else _read_evaluation_prices(evaluation_path)
@@ -343,6 +375,9 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         persistence_diagnostics = None
         if persistence_changes:
             persistence_diagnostics = _fit_weather_adjusted_persistence(labels, matched, persistence_changes)
+        boosted_diagnostics = None
+        if boosted_weather:
+            boosted_diagnostics = _fit_boosted_weather_residual(labels, matched, boosted_weather, persistence_changes)
         metrics = {name: _score(matched, name, spike, market_zone) for name in candidates}
         best = min(candidates[2:], key=lambda name: metrics[name]["mae_eur_per_mwh"])
         error = metrics[candidate]["mae_eur_per_mwh"]
@@ -354,6 +389,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         }
         if persistence_diagnostics is not None:
             report[area][WEATHER_PERSISTENCE] = persistence_diagnostics
+        if boosted_diagnostics is not None:
+            report[area][BOOSTED_WEATHER_RESIDUAL] = boosted_diagnostics
         optional = []
         if commercial is not None:
             optional.append("commercial")
