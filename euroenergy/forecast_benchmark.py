@@ -22,6 +22,7 @@ MODELS = (STRUCTURAL, "ridge", "gradient_boosting", "hybrid")
 PERSISTENCE = ("previous_day", "previous_week")
 WEATHER_PERSISTENCE = "weather_adjusted_persistence"
 BOOSTED_WEATHER_RESIDUAL = "boosted_weather_residual"
+WEATHER_PRICE_BLEND = "weather_price_blend"
 MINIMUM_TRAINING_QUARTERS = 96
 
 
@@ -175,9 +176,16 @@ def _fit_weather_adjusted_persistence(learn, target, changes):
     return diagnostics
 
 
-def _fit_boosted_weather_residual(learn, target, weather, changes):
+def _weather_boosting_regressor(loss):
     from sklearn.ensemble import HistGradientBoostingRegressor
 
+    return HistGradientBoostingRegressor(
+        loss=loss, max_iter=125, max_leaf_nodes=15, min_samples_leaf=48,
+        l2_regularization=1, learning_rate=0.075, early_stopping=False, random_state=0,
+    )
+
+
+def _fit_boosted_weather_residual(learn, target, weather, changes):
     required = ["previous_day", *weather]
     fields = ["previous_day", *MODEL_FEATURES[2:], *weather, *changes]
     fitting = learn.dropna(subset=[*required, ACTUAL])
@@ -186,14 +194,29 @@ def _fit_boosted_weather_residual(learn, target, weather, changes):
         eligible[:] = False
     target[BOOSTED_WEATHER_RESIDUAL] = target["previous_day"]
     if eligible.any():
-        model = HistGradientBoostingRegressor(
-            loss="absolute_error", max_iter=125, max_leaf_nodes=15, min_samples_leaf=48,
-            l2_regularization=1, learning_rate=0.075, early_stopping=False, random_state=0,
-        )
+        model = _weather_boosting_regressor("absolute_error")
         model.fit(fitting[fields], fitting[ACTUAL] - fitting["previous_day"])
         target.loc[eligible, BOOSTED_WEATHER_RESIDUAL] += model.predict(target.loc[eligible, fields])
     return {"training_intervals": len(fitting), "corrected_intervals": int(eligible.sum()),
             "uncorrected_intervals": int((~eligible).sum())}
+
+
+def _fit_weather_price_blend(learn, target, weather, changes):
+    required = ["previous_day", *weather]
+    fields = ["previous_day", *MODEL_FEATURES[2:], *weather, *changes]
+    fitting = learn.dropna(subset=[*required, ACTUAL])
+    eligible = target[required].notna().all(axis=1) & target[WEATHER_PERSISTENCE].notna()
+    target[WEATHER_PRICE_BLEND] = target[WEATHER_PERSISTENCE]
+    if len(fitting) < MINIMUM_TRAINING_QUARTERS:
+        eligible[:] = False
+    if eligible.any():
+        model = _weather_boosting_regressor("squared_error")
+        model.fit(fitting[fields], fitting[ACTUAL])
+        target.loc[eligible, WEATHER_PRICE_BLEND] = (
+            target.loc[eligible, WEATHER_PERSISTENCE] + model.predict(target.loc[eligible, fields])
+        ) / 2
+    return {"training_intervals": len(fitting), "blended_intervals": int(eligible.sum()),
+            "fallback_intervals": int((~eligible).sum())}
 
 
 def _fit_prices(learn, target, features, *, include_hybrid=True):
@@ -245,7 +268,7 @@ def _selection_labels(market, revisions, area, start, end, decision_cutoff):
 
 
 def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=(),
-                      boosted_weather=()):
+                      boosted_weather=(), blended_weather=()):
     market = development.loc[development.area.eq(area)]
     labels, validation, training_cutoff, expected = _selection_labels(
         market, revisions, area, start, end, decision_cutoff,
@@ -269,6 +292,9 @@ def _select_candidate(development, revisions, area, features, start, end, decisi
     if boosted_weather:
         models += (BOOSTED_WEATHER_RESIDUAL,)
         report[BOOSTED_WEATHER_RESIDUAL] = _fit_boosted_weather_residual(labels, tuning, boosted_weather, persistence_changes)
+    if blended_weather:
+        models += (WEATHER_PRICE_BLEND,)
+        report[WEATHER_PRICE_BLEND] = _fit_weather_price_blend(labels, tuning, blended_weather, persistence_changes)
     mae = {name: float(tuning[name].sub(tuning[ACTUAL]).abs().mean()) for name in (*PERSISTENCE, *models)}
     report["mae_eur_per_mwh"] = mae
     return min(models, key=mae.__getitem__), report
@@ -278,7 +304,7 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
                            spike=200.0, candidate=None, borders=None, commercial=None, feature_archive=None,
                            training_start=None, required_area=None, min_lead_minutes=0, market_timezone="UTC",
                            selection_start=None, evaluation_path=None, persistence_weather_features=(),
-                           boosted_weather_residual=False):
+                           boosted_weather_residual=False, weather_price_blend=False):
     start, end = map(_quarter_hour, (holdout_start, holdout_end))
     if end <= start or not np.isfinite(spike) or spike <= 0:
         raise ValueError("Provide a nonempty holdout window and a positive spike threshold")
@@ -305,9 +331,14 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         raise ValueError("Select distinct weather-adjusted persistence features from an archived feature file")
     if boosted_weather_residual and not weather_features:
         raise ValueError("Boosted weather residuals require archived persistence weather features")
+    if weather_price_blend and not weather_features:
+        raise ValueError("The weather price blend requires archived persistence weather features")
     boosted_weather = weather_features if boosted_weather_residual else ()
+    blended_weather = weather_features if weather_price_blend else ()
     if boosted_weather:
         models += (BOOSTED_WEATHER_RESIDUAL,)
+    if blended_weather:
+        models += (WEATHER_PRICE_BLEND,)
     if candidate is not None and candidate not in models:
         raise ValueError("Select an enabled model as the acceptance candidate before scoring")
     forecast = _read_csv(forecast_path, [DELIVERY, AS_OF, GATE], [STRUCTURAL, "demand_mw"])
@@ -349,7 +380,7 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     if selection is not None:
         candidate, selection_metrics = _select_candidate(
             development, revisions, required_area, features, selection, start, fit_cutoff,
-            persistence_changes=persistence_changes, boosted_weather=boosted_weather,
+            persistence_changes=persistence_changes, boosted_weather=boosted_weather, blended_weather=blended_weather,
         )
     training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY)
     evaluation = _price_snapshot(revisions) if evaluation_path is None else _read_evaluation_prices(evaluation_path)
@@ -378,6 +409,9 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         boosted_diagnostics = None
         if boosted_weather:
             boosted_diagnostics = _fit_boosted_weather_residual(labels, matched, boosted_weather, persistence_changes)
+        blend_diagnostics = None
+        if blended_weather:
+            blend_diagnostics = _fit_weather_price_blend(labels, matched, blended_weather, persistence_changes)
         metrics = {name: _score(matched, name, spike, market_zone) for name in candidates}
         best = min(candidates[2:], key=lambda name: metrics[name]["mae_eur_per_mwh"])
         error = metrics[candidate]["mae_eur_per_mwh"]
@@ -391,6 +425,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
             report[area][WEATHER_PERSISTENCE] = persistence_diagnostics
         if boosted_diagnostics is not None:
             report[area][BOOSTED_WEATHER_RESIDUAL] = boosted_diagnostics
+        if blend_diagnostics is not None:
+            report[area][WEATHER_PRICE_BLEND] = blend_diagnostics
         optional = []
         if commercial is not None:
             optional.append("commercial")
