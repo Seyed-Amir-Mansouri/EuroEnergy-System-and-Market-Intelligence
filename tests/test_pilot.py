@@ -489,6 +489,11 @@ def test_penalized_reservoir_target_preserves_physical_balance_and_exports_defic
     assert soft["market_artificial_balance_intervals"] == 0
     assert soft["equivalent_hourly_lp_windows"] == 1
     assert soft["reservoir_minimum_targets"]["reservoir"]["total_checkpoint_deficit_mwh"] == pytest.approx(10)
+    audit = audit_scenario_archive(archive, inputs, tmp_path / "legacy-reservoir-audit.json")
+    assert audit["reservoir_target_checks"]["reservoir"] == {
+        "checkpoints": 1, "penalty_eur_per_mwh": 3600, "total_checkpoint_deficit_mwh": pytest.approx(10),
+        "maximum_checkpoint_deficit_mwh": pytest.approx(10), "checkpoint_penalty_eur": pytest.approx(36000),
+    }
     export_scenario_archive(archive, inputs, export, start, stop)
     storage = pd.read_csv(export / "storage.csv.gz")
     np.testing.assert_allclose(storage.end_energy_mwh, [7.5, 5, 2.5, 0])
@@ -516,6 +521,8 @@ def test_penalized_reservoir_target_preserves_physical_balance_and_exports_defic
         inputs, archive, "2030-12-31T23:00Z", "2031-01-02T00:00Z", compact=True,
     )
     assert annual["reservoir_minimum_target_year_by_profile"] == {"year": 2030}
+    audit = audit_scenario_archive(archive, inputs, tmp_path / "calendar-reservoir-audit.json")
+    assert audit["reservoir_target_checks"]["reservoir"]["checkpoints"] == 1
     with ZipFile(archive / "scenario_windows.zip") as windows:
         with np.load(BytesIO(windows.read("windows/1.npz")), allow_pickle=False) as data:
             np.testing.assert_array_equal(data["minimum_energy_mwh"][:, 0], np.full(100, 4))
@@ -543,6 +550,32 @@ def test_penalized_reservoir_target_preserves_physical_balance_and_exports_defic
             penalty = np.zeros(100)
             penalty[[3, 99]] = [3600, 15]
             np.testing.assert_array_equal(data["reservoir_minimum_penalty_eur_per_mwh"][:, 0], penalty)
+
+    audit = audit_scenario_archive(archive, inputs, tmp_path / "profile-penalty-audit.json")
+    checked = audit["reservoir_target_checks"]["reservoir"]
+    assert checked["checkpoints"] == 2
+    assert checked["total_checkpoint_deficit_mwh"] == pytest.approx(4)
+    assert checked["checkpoint_penalty_eur"] == pytest.approx(4 * 15)
+
+    source = archive / "scenario_windows.zip"
+    replacement = tmp_path / "changed-target.zip"
+    with ZipFile(source) as original, ZipFile(replacement, "w") as changed:
+        for member in original.namelist():
+            contents = original.read(member)
+            if member == "windows/2.npz":
+                with np.load(BytesIO(contents), allow_pickle=False) as data:
+                    arrays = dict(data)
+                arrays["reservoir_minimum_target_mwh"][-1, 0] += 1
+                arrays["reservoir_minimum_deficit_mwh"][-1, 0] += 1
+                buffer = BytesIO()
+                np.savez(buffer, **arrays)
+                contents = buffer.getvalue()
+            changed.writestr(member, contents)
+    replacement.replace(source)
+    output = tmp_path / "incorrect-checkpoint-audit.json"
+    with pytest.raises(ValueError, match="reservoir_minimum_target_mwh for reservoir at 2031-01-01T23:45"):
+        audit_scenario_archive(archive, inputs, output)
+    assert not output.exists()
 
     config["reservoir_minimum_target_year_by_profile"] = {"missing": 2030}
     inputs.write_text(json.dumps(config), encoding="utf-8")

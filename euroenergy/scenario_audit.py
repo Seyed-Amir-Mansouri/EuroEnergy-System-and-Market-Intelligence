@@ -21,6 +21,7 @@ from euroenergy.scenario_run import (
     ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, _apply_variants,
     _load_archive_window, _read_archive_index, _stores,
 )
+from euroenergy.scenario_target_audit import PENALTY, ReservoirTargetAudit
 from euroenergy.sources import _sha256
 
 
@@ -104,7 +105,7 @@ def _window_metrics(data, market, stores, storage_area, dated):
 
 
 def audit_scenario_archive(scenario_dir, input_path, output):
-    """Check committed market and storage balance without rerunning the dispatch."""
+    """Check committed dispatch and constraints without rerunning the scenario."""
     root, input_path, output = map(Path, (scenario_dir, input_path, output))
     archive_path, index_path, summary_path = (root / name for name in (ARCHIVE_NAME, INDEX_NAME, "summary.json"))
     if output.resolve() in {path.resolve() for path in (root, archive_path, index_path, summary_path, input_path)}:
@@ -135,6 +136,9 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                   upper=len(corridors), exchange=len(corridors))
     if dated:
         widths.update(dict.fromkeys(DATED_STORAGE_FIELDS, len(stores)))
+    targets = ReservoirTargetAudit(config, stores) if config.get(PENALTY) else None
+    if targets is not None:
+        widths.update(dict.fromkeys(targets.archive_fields, len(stores)))
     stored_artificial = any(f"market_{ENERGY_TOTALS[name]}" in summary for name in BALANCE_FIELDS)
     response = None
     if any(config.get(key) for key in BUDGET_KEYS):
@@ -151,12 +155,13 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                 _window_metrics(data, market, stores, storage_area, dated),
                 {name: float(data[name].sum()) * HOURS for name in ENERGY_TOTALS},
                 response.usage(data) if response is not None else None,
+                targets.payload(data) if targets is not None else None,
             )
 
         for row in index.itertuples(index=False):
             label = f"Scenario window {row.window} at {row.utc_start.isoformat()}"
             try:
-                initial, closing, metrics, energy_totals, usage = audit_window(row.window, row.intervals)
+                initial, closing, metrics, energy_totals, usage, target_payload = audit_window(row.window, row.intervals)
             except (BadZipFile, KeyError, ValueError) as error:
                 raise ValueError(f"{label}: {error}") from error
             if previous is not None:
@@ -174,6 +179,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                 totals[name] += value
             if response is not None:
                 response.append(row.utc_start, usage)
+            if targets is not None:
+                targets.append(row.utc_start, target_payload)
     for name, amount in totals.items():
         key = f"market_{ENERGY_TOTALS[name]}"
         declared = summary[key] if name == "unserved" or stored_artificial else 0
@@ -192,6 +199,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     }
     if response_report is not None:
         report["demand_response_budgets"] = response_report
+    if targets is not None:
+        report["reservoir_target_checks"] = targets.report(summary)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
         report_path = Path(temp) / "scenario-audit.json"

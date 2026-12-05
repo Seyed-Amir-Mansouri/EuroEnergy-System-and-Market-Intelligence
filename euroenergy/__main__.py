@@ -64,7 +64,7 @@ def main():
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
     extract = commands.add_parser("scenario-export", help="Export a window of a compact scenario archive to CSV")
-    audit = commands.add_parser("scenario-audit", help="Verify the physical balance of a compact scenario archive")
+    audit = commands.add_parser("scenario-audit", help="Verify committed dispatch and constraints in a compact scenario archive")
     compare = commands.add_parser("scenario-compare", help="Compare paired compact scenarios by market area")
     adequacy = commands.add_parser("scenario-adequacy", help="Screen a compact scenario for local supply shortfalls")
     seed = commands.add_parser("scenario-seed", help="Build illustrative scenario inputs from a replay day or week")
