@@ -21,7 +21,7 @@ from euroenergy.history import (
     _swiss_lagged_profile,
     _transfer_limits,
 )
-from euroenergy.replay import _quarter_hour, run_replay
+from euroenergy.replay import _day_ahead_exchange_overrides, _quarter_hour, run_replay
 
 
 def test_offline_case_separates_prices_and_resolves_congestion():
@@ -125,15 +125,51 @@ def test_replay_requires_aligned_explicit_utc(value):
         _quarter_hour(value)
 
 
-def test_real_archive_replay_conserves_power(tmp_path):
+def test_day_ahead_exchange_overrides_validate_coverage_and_orientation(tmp_path):
+    timeline = pd.date_range("2026-03-23T12:00Z", periods=2, freq="15min")
+    border = pd.DataFrame({"origin": ["DE-LU"], "destination": ["NL"]}, index=["DE-LU--NL"])
+    source = tmp_path / "dayahead.csv"
+    heading = "utc_start,origin,destination,exchange_mw\n"
+    forward = "2026-03-23T12:00Z,DE-LU,NL,10\n"
+    reverse = "2026-03-23T12:15Z,NL,DE-LU,20\n"
+    source.write_text(heading + forward + reverse, encoding="utf-8")
+    values, receipt = _day_ahead_exchange_overrides(source, border, timeline)
+    assert values.index.equals(timeline)
+    assert values["DE-LU--NL"].tolist() == [10, -20]
+    assert receipt["quarters_per_border"] == 2
+    assert receipt["borders"] == ["DE-LU--NL"]
+    source.write_text(heading + forward, encoding="utf-8")
+    with pytest.raises(ValueError, match="every replay quarter"):
+        _day_ahead_exchange_overrides(source, border, timeline)
+    source.write_text(heading + forward + reverse + reverse.replace("NL,DE-LU,20", "DE-LU,NL,-20"), encoding="utf-8")
+    with pytest.raises(ValueError, match="exactly one row"):
+        _day_ahead_exchange_overrides(source, border, timeline)
+
+
+@pytest.mark.parametrize("scheduled", [False, True])
+def test_real_archive_replay_conserves_power(tmp_path, scheduled):
     root = Path("data")
     source_start, source_end = "2026-03-16T00:00Z", "2026-03-30T00:00Z"
     if not (root / "market" / "2026-03-16T0000Z_2026-03-30T0000Z" / "sources.json").exists():
         pytest.skip("Run the download command to enable the real-data test")
     replay_time = "2026-03-23T12:00Z"
+    exchange_file = tmp_path / "dayahead.csv" if scheduled else None
+    if exchange_file is not None:
+        exchange_file.write_text("utc_start,origin,destination,exchange_mw\n2026-03-23T12:00Z,NL,DE-LU,250\n",
+                                 encoding="utf-8")
     report = run_replay(
         root, tmp_path, source_start, source_end, replay_time, "2026-03-23T12:15Z", replay_time,
+        day_ahead_exchanges=exchange_file,
     )
+    if scheduled:
+        exchanges = pd.read_csv(tmp_path / "border_exchanges.csv", index_col="border")
+        conditioned = exchanges.loc["DE-LU--NL"]
+        assert conditioned.simulated_exchange_mw == pytest.approx(-250)
+        assert conditioned.fixed_trade
+        assert conditioned.fixed_trade_source == "supplied_day_ahead"
+        assert report["day_ahead_exchange_overrides"]["borders"] == ["DE-LU--NL"]
+    else:
+        assert "day_ahead_exchange_overrides" not in report
     assert report["replay_intervals"] == 1
     assert len(report["network_countries"]) == 36
     assert len(report["market_areas"]) >= 25
