@@ -244,6 +244,8 @@ def main():
     forecast_preflight.add_argument("--feature-archive", help="Optional versioned features to verify at each auction cutoff")
     forecast_preflight.add_argument("--start", required=True, help="First UTC interval to check")
     forecast_preflight.add_argument("--end", required=True, help="Exclusive UTC end of the delivery window")
+    forecast_preflight.add_argument("--selection-start", help="UTC start for checking pre-holdout model-selection labels")
+    forecast_preflight.add_argument("--holdout-start", help="UTC holdout start for the model-selection label cutoff")
     forecast_preflight.add_argument("--area", required=True, help="Bidding zone to check")
     forecast_preflight.add_argument("--min-lead-minutes", type=int, default=0,
                                     help="Minimum number of minutes between forecast cutoff and auction close")
@@ -525,6 +527,7 @@ def main():
                 args.calendar, args.actual_revisions, args.output, args.start, args.end,
                 area=args.area, min_lead_minutes=args.min_lead_minutes, evaluation_path=args.evaluation_prices,
                 feature_archive=args.feature_archive,
+                selection_start=args.selection_start, holdout_start=args.holdout_start,
             )
         except (OSError, ValueError, KeyError) as error:
             forecast_preflight.exit(1, f"{error}\n")

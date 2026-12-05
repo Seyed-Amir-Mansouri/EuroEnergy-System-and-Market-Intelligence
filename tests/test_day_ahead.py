@@ -251,3 +251,45 @@ def test_forecast_preflight_checks_price_and_auction_availability(forecast_input
     report = run_forecast_preflight(*args, area="A", min_lead_minutes=60)
     assert report["calendar_intervals"] == 0
     assert any("demand.csv lacks 1 pre-cutoff inputs" in issue for issue in report["issues"])
+
+
+def test_preflight_seals_evaluation_until_validation_price_labels_are_eligible(tmp_path, monkeypatch):
+    start = pd.Timestamp("2026-03-22T00:00Z")
+    selection = pd.Timestamp("2026-03-24T00:00Z")
+    holdout = pd.Timestamp("2026-03-26T00:00Z")
+    end = pd.Timestamp("2026-03-27T00:00Z")
+    deliveries = pd.date_range(start, end, freq="15min", inclusive="left")
+    auction = deliveries.floor("d") - pd.Timedelta(hours=12)
+    keys = pd.DataFrame({
+        "area": pd.Series("A", index=range(len(deliveries)), dtype="string"), "utc_start": deliveries,
+        "as_of_utc": auction - pd.Timedelta(hours=1), "auction_close_utc": auction,
+    })
+    keys.loc[keys.utc_start.eq(holdout), "as_of_utc"] = pd.Timestamp("2026-03-25T09:00Z")
+    monkeypatch.setattr("euroenergy.forecast_preflight._calendar_keys", lambda *_: keys)
+    history = pd.date_range(start - pd.Timedelta(days=7), end, freq="15min", inclusive="left")
+    revisions = pd.DataFrame({"area": "A", "utc_start": history,
+                              "available_at_utc": history.floor("d") - pd.Timedelta(hours=11),
+                              "observed_price_eur_per_mwh": 50.0})
+    changed = revisions.utc_start.eq(pd.Timestamp("2026-03-25T10:00Z"))
+    revisions.loc[changed, "available_at_utc"] = pd.Timestamp("2026-03-25T10:00Z")
+    prices = tmp_path / "revisions.csv"
+    revisions.to_csv(prices, index=False)
+    args = (tmp_path / "calendar.csv", prices, tmp_path / "report.json", start, end)
+    assert run_forecast_preflight(*args, area="A")["ready"]
+
+    evaluation = tmp_path / "sealed.csv"
+    report = run_forecast_preflight(*args, area="A", evaluation_path=evaluation,
+                                    selection_start=selection, holdout_start=holdout)
+    coverage = report["pre_holdout_model_selection"]
+    assert coverage["initial_training_price_intervals"] == 192
+    assert coverage["validation_price_intervals"] == 191
+    assert coverage["validation_labels_available_as_of_utc"] == "2026-03-25T09:00:00+00:00"
+    assert report["evaluation_price_intervals"] is None
+    assert not report["ready"]
+    assert all(str(evaluation) not in issue for issue in report["issues"])
+
+    revisions.loc[changed, "available_at_utc"] = pd.Timestamp("2026-03-25T08:00Z")
+    revisions.to_csv(prices, index=False)
+    verified = run_forecast_preflight(*args, area="A", selection_start=selection, holdout_start=holdout)
+    assert verified["ready"]
+    assert verified["pre_holdout_model_selection"]["validation_price_intervals"] == 192

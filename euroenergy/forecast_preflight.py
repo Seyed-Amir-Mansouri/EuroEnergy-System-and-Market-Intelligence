@@ -9,8 +9,8 @@ from euroenergy.clearing import Market
 from euroenergy.day_ahead import AVAILABLE, DELIVERY, _forecast_curves, _market_structure, _read_auction_calendar
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.forecast_benchmark import (
-    ACTUAL, AS_OF, GATE, KEY, MODELS, MODEL_FEATURES, WEATHER_PERSISTENCE,
-    _archived_features, _as_of_price, _read_csv, _read_evaluation_prices,
+    ACTUAL, AS_OF, GATE, KEY, MINIMUM_TRAINING_QUARTERS, MODELS, MODEL_FEATURES, WEATHER_PERSISTENCE,
+    _archived_features, _as_of_price, _read_csv, _read_evaluation_prices, _selection_labels,
 )
 from euroenergy.replay import _quarter_hour
 
@@ -79,8 +79,32 @@ def _calendar_keys(path, area, start, end, lead, issues):
     return keys.loc[~repeated]
 
 
+def _check_selection_labels(keys, prices, area, selection, holdout, end, coverage, issues):
+    holdout_forecasts = keys.loc[keys[DELIVERY].ge(holdout)]
+    if len(holdout_forecasts) != len(pd.date_range(holdout, end, freq="15min", inclusive="left")):
+        return
+    decision_cutoff = holdout_forecasts[AS_OF].min()
+    development = keys.loc[keys[DELIVERY].lt(holdout) & keys[AS_OF].lt(decision_cutoff)]
+    coverage["validation_labels_available_as_of_utc"] = decision_cutoff.isoformat()
+    try:
+        training, validation, fit_cutoff, expected = _selection_labels(
+            development, prices, area, selection, holdout, decision_cutoff,
+        )
+    except ValueError as error:
+        issues.append(str(error))
+        return
+    coverage.update(training_labels_available_as_of_utc=fit_cutoff.isoformat(),
+                    initial_training_price_intervals=len(training), validation_price_intervals=len(validation))
+    if len(training) < MINIMUM_TRAINING_QUARTERS:
+        issues.append(f"{area} model selection has {len(training)} initial training price labels by its cutoff "
+                      f"and needs at least {MINIMUM_TRAINING_QUARTERS}")
+    if len(validation) < expected:
+        issues.append(f"No eligible {area} model-selection price labels for {expected - len(validation)} intervals "
+                      "by the first holdout forecast cutoff")
+
+
 def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, area, min_lead_minutes=0,
-                           evaluation_path=None, feature_archive=None):
+                           evaluation_path=None, feature_archive=None, selection_start=None, holdout_start=None):
     """Check coverage and availability of the declared forecast inputs."""
     calendar_path, actual_path, output = map(Path, (calendar_path, actual_path, output))
     inputs = {calendar_path.resolve(), actual_path.resolve()}
@@ -94,6 +118,19 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
     start, end = map(_quarter_hour, (start, end))
     if end <= start or not isinstance(min_lead_minutes, int) or min_lead_minutes < 0:
         raise ValueError("Provide a nonempty delivery window and a nonnegative minimum forecast lead")
+    selection_coverage = None
+    if selection_start is not None or holdout_start is not None:
+        if selection_start is None or holdout_start is None:
+            raise ValueError("Provide both selection and holdout starts to check model-selection price labels")
+        selection, holdout = map(_quarter_hour, (selection_start, holdout_start))
+        if not start < selection < holdout < end:
+            raise ValueError("Model selection and holdout must follow a nonempty training period inside the delivery window")
+        selection_coverage = {
+            "selection_start_utc": selection.isoformat(), "holdout_start_utc": holdout.isoformat(),
+            "expected_validation_intervals": len(pd.date_range(selection, holdout, freq="15min", inclusive="left")),
+            "initial_training_price_intervals": None, "validation_price_intervals": None,
+            "training_labels_available_as_of_utc": None, "validation_labels_available_as_of_utc": None,
+        }
     expected = pd.date_range(start, end, freq="15min", inclusive="left")
     issues = []
     keys = _calendar_keys(calendar_path, area, start, end, pd.Timedelta(minutes=min_lead_minutes), issues)
@@ -122,6 +159,8 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
                 missing_lags[name] = missing
                 if missing:
                     issues.append(f"No eligible {name.replace('_', ' ')} price for {missing} forecast intervals")
+            if selection_coverage is not None:
+                _check_selection_labels(keys, prices, area, selection, holdout, end, selection_coverage, issues)
     except FileNotFoundError:
         issues.append(f"Missing observed price revisions: {actual_path}")
     except (OSError, ValueError, KeyError) as error:
@@ -167,6 +206,8 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
     }
     if feature_coverage is not None:
         result["archived_feature_coverage"] = feature_coverage
+    if selection_coverage is not None:
+        result["pre_holdout_model_selection"] = selection_coverage
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result

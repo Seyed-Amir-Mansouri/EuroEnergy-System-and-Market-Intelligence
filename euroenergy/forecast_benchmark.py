@@ -21,6 +21,7 @@ MODEL_FEATURES = ("previous_day", "previous_week", "hour_sin", "hour_cos", "week
 MODELS = (STRUCTURAL, "ridge", "gradient_boosting", "hybrid")
 PERSISTENCE = ("previous_day", "previous_week")
 WEATHER_PERSISTENCE = "weather_adjusted_persistence"
+MINIMUM_TRAINING_QUARTERS = 96
 
 
 def _read_csv(path, time_columns, number_columns, *, delivery_window=None):
@@ -159,7 +160,7 @@ def _fit_weather_adjusted_persistence(learn, target, changes):
     for label, inputs in (("with_load", changes), ("weather_only", changes[1:])):
         fitting = learn.dropna(subset=[*inputs, "previous_day", ACTUAL])
         eligible = ~corrected & target[inputs].notna().all(axis=1).to_numpy()
-        if len(fitting) < 96:
+        if len(fitting) < MINIMUM_TRAINING_QUARTERS:
             eligible[:] = False
         if eligible.any():
             model = make_pipeline(StandardScaler(with_mean=False), Ridge(alpha=10.0, fit_intercept=False))
@@ -209,8 +210,7 @@ def _price_snapshot(revisions, cutoff=None):
     return eligible.sort_values(AVAILABLE).drop_duplicates(KEY, keep="last")[KEY + [ACTUAL]]
 
 
-def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=()):
-    market = development.loc[development.area.eq(area)]
+def _selection_labels(market, revisions, area, start, end, decision_cutoff):
     tuning = market.loc[market[DELIVERY].ge(start)]
     expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
     if len(tuning) != expected:
@@ -218,11 +218,20 @@ def _select_candidate(development, revisions, area, features, start, end, decisi
     training_cutoff = tuning[AS_OF].min()
     fit = market.loc[market[DELIVERY].lt(start) & market[AS_OF].lt(training_cutoff)]
     labels = fit.merge(_price_snapshot(revisions, training_cutoff), on=KEY)
+    validation = tuning.merge(_price_snapshot(revisions, decision_cutoff), on=KEY)
+    return labels, validation, training_cutoff, expected
+
+
+def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=()):
+    market = development.loc[development.area.eq(area)]
+    labels, validation, training_cutoff, expected = _selection_labels(
+        market, revisions, area, start, end, decision_cutoff,
+    )
     fit = labels.dropna(subset=[*features, ACTUAL])
-    tuning = tuning.merge(_price_snapshot(revisions, decision_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
-    if len(fit) < 96 or len(tuning) != expected:
-        raise ValueError(f"{area} model selection needs at least 96 training intervals and all {expected} matched "
-                         f"validation intervals, found {len(fit)} and {len(tuning)}")
+    tuning = validation.dropna(subset=[*features, ACTUAL])
+    if len(fit) < MINIMUM_TRAINING_QUARTERS or len(tuning) != expected:
+        raise ValueError(f"{area} model selection needs at least {MINIMUM_TRAINING_QUARTERS} training intervals and "
+                         f"all {expected} matched validation intervals, found {len(fit)} and {len(tuning)}")
     _fit_prices(fit, tuning, features)
     models = MODELS
     report = {
@@ -326,7 +335,7 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         labels = training.loc[training.area.eq(area)]
         learn = labels.dropna(subset=[*features, ACTUAL])
         matched = target.dropna(subset=[*features, ACTUAL]).copy()
-        if len(learn) < 96 or matched.empty:
+        if len(learn) < MINIMUM_TRAINING_QUARTERS or matched.empty:
             report[area] = {"expected_intervals": expected, "matched_intervals": len(matched), "training_intervals": len(learn),
                             "accepted": False, "reason": "Insufficient matched training or holdout intervals"}
             continue
