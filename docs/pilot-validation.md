@@ -16,7 +16,7 @@ The pilot is ready for release when the frozen holdout meets the price criteria 
 
 The latest preflight still requires verified DE-LU auction revisions and a gate calendar. The holdout remains sealed. The meter and controlled price-driver checks reproduced locally. Both earlier conditioned European dispatch cases ran all 844,224 quarter-hours through 2050. The latest standalone 2050 reserve comparison passed its independent physical audit and improved adequacy. Its error against the published prices increased slightly, and calibration of the continuous case remains open.
 
-The live reserve replay passed the full 2030 calendar-year checks and crossed into 2031. The reserve carryover increased unserved energy by 11.36 GWh in the first quarter of 2031 and lowered it by 18.52 GWh over the first half. A separate soft-target trial through 20 November 2050 increased price MAE by 0.28 EUR/MWh and unserved energy by 131.98 GWh. The first 192 quarters of the German–Dutch replay passed the nodal balance and thermal checks. The modeled national flow had higher MAE than the day-ahead schedule against the meters. The longer replays remain in progress.
+The live reserve replay passed the full 2030 calendar-year checks and crossed into 2031. The reserve carryover increased unserved energy by 11.36 GWh in the first quarter of 2031 and lowered it by 18.52 GWh over the first half. A separate 2050 soft-target trial completed the full planning-year comparison and increased price MAE by 0.27 EUR/MWh and unserved energy by 131.98 GWh. Adding a northern Norway target in the May sensitivity matched the original control's unserved energy and lowered its price MAE by 0.37 EUR/MWh. The first 192 quarters of the German–Dutch replay passed the nodal balance and thermal checks. The modeled national flow had higher MAE than the day-ahead schedule against the meters. The longer replays remain in progress.
 
 The latest TYNDP imports add duration-limited demand response, fixed generation reductions, zonal prosumer input profiles and dated electrolyzer connection limits. The duration-only and thermal-plus-prosumer cases and the revised electrolyzer allocation have passed the 2050 calendar-year balance and duration audits. The revised allocation reduced annual shortfall, with a price gap remaining against the published hourly reference. The corresponding continuous replay is still running.
 
@@ -1361,6 +1361,8 @@ The first-half comparison extended to 17,376 quarters and found an 18.52 GWh net
 
 Independent balance scans verified those same 17,376 quarters in each case across 120 areas and 141 storage assets. The maximum market-balance residual was 0.000000000054 MW and the maximum storage-balance residual was 0.0000000070 MWh. See the `independent-balance-audit.json` reports in both `2031-first-half-balance` extracts.
 
+The September checkpoint extended the matched comparison to 26,208 quarters. Both runs served all modeled load from July through September, so the first-half difference of 18.52 GWh was unchanged. Over the nine months, modeled demand-weighted price was 59.38 EUR/MWh in the control and 58.33 EUR/MWh in the carryover case. See `continuous-calendar-reserve-through-2031-10-01-carryover-audit.json`.
+
 An independent balance scan of the live 2030 calendar year covered 35,040 quarters across 120 areas and 141 storage assets. It found 52.87 GWh of modeled unserved energy and zero artificial balancing. Maximum market- and storage-balance residuals were 0.00000000028 MW and 0.0000000131 MWh. The full-year comparison with the published hourly reference yielded 14.54 EUR/MWh of EU27 native-load-weighted price MAE across 38 price zones. The modeled and published means on those same weights were 57.03 and 60.13 EUR/MWh. See the independent balance audit and KPI comparison under `continuous-calendar-reserve-integrated-2030-verified/`.
 
 ```powershell
@@ -1395,24 +1397,33 @@ For both May days, a fresh 48-hour solve reproduced every archived dispatch fiel
 
 With the same soft targets, replacing only the northern Norway reservoir opening with its control value removed the committed shortfall on both days, including the 24 May shortfall in northern Sweden. The difference in northern Norway opening stock was 276.54 GWh on 24 May and 60.22 GWh on 30 May. Restoring only the northern Sweden opening, or the two directly targeted reservoir openings together, left both shortfalls unchanged. The substitutions test how much these fixed starting states can supply under the shared network constraints. See `continuous-2050-calendar-soft-reserve-bridge-largest-shortfall-days-opening-by-area.json`.
 
-The May sensitivity begins with the archived trial's 141 opening stocks and keeps its existing soft targets. It adds 31 end-of-day targets for NON1 at the control's archived closing stocks, with a penalty of 30 EUR per MWh below target. The first 480 matched quarters verified the target locations, penalties, weighted demand-response limits and physical storage envelope. NON1 closed 211.29 GWh higher on 5 May. Both cases recorded 67.61 MWh of modeled unserved energy and zero artificial balancing. EU27 native-load-weighted price MAE fell from 21.79 to 21.58 EUR/MWh. This experiment uses modeled stocks from the same month and will be compared over all May quarters. See `continuous-2050-calendar-soft-reserve-bridge-non1-may-stock-sensitivity.receipt.json` and `continuous-2050-calendar-soft-reserve-bridge-non1-may-stock-sensitivity-through-2050-05-06-audit.json`.
+The May sensitivity begins with the archived trial's 141 opening stocks and keeps its existing soft targets. It adds 31 end-of-day targets for NON1 at the control's archived closing stocks, with a penalty of 30 EUR per MWh below target. The first 480 matched quarters verified the target locations, penalties, weighted demand-response limits and physical storage envelope. NON1 closed 211.29 GWh higher on 5 May. Both cases recorded 67.61 MWh of modeled unserved energy and zero artificial balancing. EU27 native-load-weighted price MAE fell from 21.79 to 21.58 EUR/MWh. See `continuous-2050-calendar-soft-reserve-bridge-non1-may-stock-sensitivity.receipt.json` and `continuous-2050-calendar-soft-reserve-bridge-non1-may-stock-sensitivity-through-2050-05-06-audit.json`.
+
+The completed May comparison covered 2,976 quarters. At the same opening stocks, adding the NON1 targets to the archived trial reduced modeled unserved energy from 70.97 to 0.28 GWh and EU27 native-load-weighted price MAE from 24.18 to 22.76 EUR/MWh. The original no-target control had the same 0.28 GWh of unserved energy and a price MAE of 23.13 EUR/MWh. An independent scan verified market and storage balance across all 3,168 quarters in the sensitivity run, which included two additional days to preserve the May lookahead. The targets use modeled reservoir stocks from the same weather year. See `continuous-2050-calendar-soft-reserve-bridge-non1-may-stock-sensitivity-through-2050-06-01-audit.json`, the `-original-control-May-audit.json` receipt and the case's `independent-balance-audit.json`.
 
 The matched audit through 31 August verified 23,328 quarters and 5,103 weighted demand-response band-day limits in each case. The soft targets reduced EU27 native-load-weighted price MAE from 35.53 to 35.18 EUR/MWh and increased modeled unserved energy from 218.61 to 303.43 GWh. Both cases used zero artificial balancing. Rebuilding the common physical envelope verified its archived effective lower bounds, with the largest reachability correction below 0.000030 MWh. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-09-01T0000-audit.json`.
 
 The audit through 20 November extended to 31,104 quarters and 6,804 weighted demand-response band-day limits in each case. EU27 native-load-weighted price MAE rose from 36.20 to 36.48 EUR/MWh with the additional targets, and modeled unserved energy rose from 246.73 to 378.71 GWh. Both cases again used zero artificial balancing and reproduced the effective lower bounds from the common physical envelope. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-11-21T0000-audit.json`.
 
+The completed 2050 comparison matched 35,036 planning-year quarters through Berlin year-end and checked 7,665 weighted band-day limits per case. The original Finnish and Norwegian targets increased EU27 native-load-weighted price MAE from 35.26 to 35.53 EUR/MWh and modeled unserved energy from 246.76 to 378.74 GWh. Independent physical audits covered each complete archive, including the opening day on 31 December 2049, for 35,132 quarters across 120 areas and 141 storage assets. Both passed with zero artificial balancing. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-12-31T2300-audit.json` and both cases' `independent-balance-audit.json` reports.
+
+The annual NON1 sensitivity uses the same archived opening and preserves the physical limits, 48-hour lookahead and existing soft targets of the original trial. It adds 365 NON1 closing targets from the independently audited control and verifies that it uses the same 31 daily target stocks as the May sensitivity. Its final target is at 22:45 UTC on 31 December. The first 480 planning-year quarters matched the no-target control's physical bounds and verified five targets per reservoir plus 105 weighted band-day limits. Both cases served all load with zero artificial balancing. The three-target case had 43.75 EUR/MWh of price MAE compared with 45.28 for the no-target case on that prefix. The full comparison is in progress. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity.receipt.json` and `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-01-06T0000-audit.json`.
+
 ```powershell
 $localPython = "import sys,runpy; from pathlib import Path; p=Path(sys.argv.pop(1)).absolute(); sys.path.insert(0, chr(92)*2+chr(63)+chr(92)+str(p.parent)); runpy.run_path(str(p),run_name='__main__')"
+$balanceAudit = 'outputs/pilot/verification-2026-12-04/verify_continuous_archive.py'
 $prefix = "$root/continuous-2050-calendar-soft-reserve-bridge"
 if (!(Test-Path -LiteralPath "$prefix.receipt.json")) { python -c $localPython "$root/build_2050_continuous_soft_reserves.py" }
 foreach ($role in @('control', 'trial')) {
     $case = "$prefix-$role"
     python -m euroenergy scenario --inputs "$case.json" --start 2049-12-31T00:00Z --end 2050-12-31T23:00Z --lookahead-hours 48 --compact --no-cache --output "$case"
+    python -c $localPython $balanceAudit --scenario "$case" --inputs "$case.json" --output "$case/independent-balance-audit.json"
 }
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-01-15T00:00Z
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-07-01T00:00Z --verify-hard-envelope
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-09-01T00:00Z --verify-hard-envelope
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-11-21T00:00Z --verify-hard-envelope
+python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-12-31T23:00Z --verify-hard-envelope
 python -c $localPython "$root/audit_2050_soft_reserve_shortfall.py"
 python -c $localPython "$root/trace_2050_soft_reserve_shortfall.py"
 python -c $localPython "$root/replay_2050_reserve_fixed_opening_crossover.py"
@@ -1420,7 +1431,15 @@ python -c $localPython "$root/replay_2050_reserve_opening_by_area.py"
 $stockCase = "$prefix-non1-may-stock-sensitivity"
 if (!(Test-Path -LiteralPath "$stockCase.receipt.json")) { python -c $localPython "$root/build_2050_non1_may_stock_sensitivity.py" }
 python -m euroenergy scenario --inputs "$stockCase.json" --start 2050-05-01T00:00Z --end 2050-06-03T00:00Z --lookahead-hours 48 --compact --no-cache --output "$stockCase"
+python -c $localPython $balanceAudit --scenario "$stockCase" --inputs "$stockCase.json" --output "$stockCase/independent-balance-audit.json"
 python -c $localPython "$root/audit_2050_non1_may_stock_sensitivity.py" --until 2050-05-06T00:00Z
+python -c $localPython "$root/audit_2050_non1_may_stock_sensitivity.py"
+python -c $localPython "$root/score_2050_non1_may_controls.py"
+$annualStockCase = "$prefix-non1-full-year-stock-sensitivity"
+if (!(Test-Path -LiteralPath "$annualStockCase.receipt.json")) { python -c $localPython "$root/build_2050_non1_full_year_stock_sensitivity.py" }
+python -m euroenergy scenario --inputs "$annualStockCase.json" --start 2049-12-31T00:00Z --end 2050-12-31T23:00Z --lookahead-hours 48 --compact --no-cache --output "$annualStockCase"
+python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py" --until 2050-01-06T00:00Z
+python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py"
 ```
 
 Both continuous cases then passed independent balance and duration checks for the same 480 quarters across the actual January 2030 transition. Their NOS3 opening reservoir states and unserved energy matched, with 62.02 GWh unserved in each case. Each dispatched 1.49 GWh from the duration-limited bands, met all 72 band-day limits and used zero artificial balancing. See `continuous-paired-first-tyndp-transition-audit.json`.
