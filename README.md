@@ -4,6 +4,16 @@
 
 EuroEnergy is designed to link **zonal day-ahead market clearing** with **nodal transmission modelling**. The market model estimates 15-minute wholesale prices and scheduled cross-border exchanges. The grid model uses substations and transmission lines to estimate physical flows, identify congestion, and assess redispatch where network data support that level of detail. Together, the two models can show how new generation, storage, and grid reinforcements affect prices and network constraints.
 
+## Pilot status
+
+**Technical preview for demos, research, and scenario analysis.** The offline example runs without downloaded data. Historical replays and full scenarios use the source archives described in the project guides.
+
+- **European scenarios.** Two continuous 15-minute runs passed verification through Berlin year-end 2050, covering 844,224 intervals each.
+- **Historical grid and price drivers.** The German–Dutch grid comparison covered 672 metered quarter-hours. All 14 controlled price-driver comparisons reproduced.
+- **Germany–Luxembourg day-ahead forecast.** The 13 April–10 May 2026 holdout is sealed pending verified auction closure logs and original price publication records. The forecast must reach a mean absolute error of €25/MWh or lower and beat both 24-hour and 168-hour persistence on all 2,688 quarters. [Day-ahead forecast guide](docs/day-ahead-forecast.md)
+
+See the [pilot validation log](docs/pilot-validation.md) and [historical replay guide](docs/replay.md) for run instructions and checks. A [site comparison prototype](docs/site-comparison.md) evaluates solar and solar-plus-storage dispatch with supplied generation profiles, connection limits, and tariffs.
+
 ## European coverage
 
 The base **transmission network covers 36 countries and territories**, with 6,737 buses and 9,974 branches.
@@ -32,10 +42,6 @@ The [data source register](docs/data-sources.md) records provenance, reuse terms
 Projects in the same bidding zone can face the same wholesale prices and earn different returns. **Site-specific solar irradiance** helps estimate when and how much a solar project can generate. For a battery, price spreads, charging costs, and permitted import and export capacity shape the value of dispatch. Local congestion, connection terms, and applicable grid tariffs affect how much energy either asset can trade and at what cost.
 
 The investment application is designed to compare solar, standalone batteries, and co-located solar-plus-storage under the same scenarios. It will estimate delivered energy, solar capture prices, and project cash flows. It will also test whether a delayed reinforcement, tighter export limit, or change in network charges could change the preferred site or design.
-
-## Development status
-
-The reference implementation includes an offline example, a historical market replay with a nodal grid snapshot, and a [day-ahead clearing command](docs/day-ahead-forecast.md) for timestamped pre-auction inputs. A [site comparison prototype](docs/site-comparison.md) evaluates solar and solar-plus-storage dispatch with supplied generation profiles, connection limits, and tariffs.
 
 ## Quick start
 
