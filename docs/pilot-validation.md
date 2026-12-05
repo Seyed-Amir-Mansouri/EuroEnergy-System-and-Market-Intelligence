@@ -617,6 +617,8 @@ The regression run after adding the A44 importer and development option passed a
 
 The regression run after adding weather-adjusted persistence and feature preflight passed all 129 tests. It exercised model selection before a synthetic holdout, previous-day feature timing by area and withholding evaluation inputs when a weather forecast misses its cutoff.
 
+After adding the model-selection label check to preflight, all 130 tests passed. The added regression covers a revision that is available for a historical lag but unavailable at the first holdout forecast cutoff. Preflight leaves the evaluation path unopened until that selection label is available on time.
+
 A focused run of the grid, schedule-anchor and replay tests passed all 29 tests after the dated outage and redispatch checks.
 
 The 5 December price-driver reruns reproduced all five CSVs and the summary byte for byte across 14 cases and 672 quarters from 23 through 29 March 2026 UTC. See `price-drivers-local-checkpoint-2026-12-05/sha256-comparison.json` and `price-drivers-calendar-reserve-checkpoint/sha256-comparison.json`.
@@ -731,6 +733,8 @@ The first two UTC days covered 192 quarters and reproduced four preselected snap
 The first three UTC days covered 288 quarters, including four preselected snapshots. The modeled national MAE was 750.07 MW, compared with 781.03 MW for the day-ahead schedule and 1,018.49 MW for total nominations. On the 53 quarters free of market shortfall and artificial balancing, the national model and total nominations had MAE of 999.47 and 1,136.67 MW. Across the full prefix, the market solve recorded shortfall in 230 quarters and used artificial balancing in five. The nodal solve had zero shortfall or artificial balancing, all branches met thermal limits, and maximum balance residual was below 0.000048 MW. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-288-quarters.json`.
 
 The first four UTC days covered 384 quarters and reproduced eight preselected snapshots. The national MAE was 719.05 MW for the model, 810.73 MW for the day-ahead schedule and 999.36 MW for total nominations. The market solve had shortfall in 322 quarters and artificial balancing in five. All branches met their thermal limits and the nodal solve had zero shortfall and zero artificial balancing. The national model and total nominations scored 995.15 and 1,083.86 MW on the 57 quarters free of market shortfall and artificial balancing. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-384-quarters.json`.
+
+The first five UTC days, 23–27 March 2026, covered 480 quarters and reproduced eight preselected snapshots. Against the national border meter, MAE was 775.44 MW for modeled post-redispatch flow, 771.23 MW for the day-ahead schedule and 935.05 MW for total nominations. The nodal solve met all thermal limits with zero shortfall and artificial balancing. The commercial market solve had shortfall in 418 quarters and artificial balancing in five. The week comparison requires all 672 quarters. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-480-quarters.json`.
 
 ```powershell
 $sample = Get-Content -Raw -LiteralPath "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-area-national-sample-replay.json" | ConvertFrom-Json
@@ -1469,6 +1473,10 @@ The audit through 31 July covered 20,352 quarters and 4,452 band-day limits per 
 The audit through 31 August extended to 23,328 quarters and 5,103 band-day limits per case. The three-target case lowered MAE from 35.53 to 34.86 EUR/MWh and modeled unserved energy from 218.61 to 218.20 GWh. Both cases again used zero artificial balancing and reproduced the hard reserve envelope. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-09-01T0000-audit.json`.
 
 The audit through 30 September covered 26,208 quarters and 5,733 weighted demand-response band-day limits in each case. The three-target case lowered price MAE from 34.92 to 34.26 EUR/MWh and modeled unserved energy from 218.67 to 218.26 GWh. The audit verified 273 dated targets per store, the common hard reserve envelope and zero artificial balancing. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-10-01T0000-audit.json`.
+
+The audit through 31 October covered 29,184 quarters and 6,384 weighted demand-response band-day limits in each case. The three-target case lowered price MAE from 34.79 to 34.43 EUR/MWh and modeled unserved energy from 218.74 to 218.33 GWh. Both cases used zero artificial balancing. The audit verified 304 dated targets per store and the common hard reserve envelope. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-11-01T0000-audit.json`.
+
+The completed three-target archive covers 35,132 quarters from its 31 December 2049 opening window to 1 January 2051 at 00:00 Berlin time. An independent check of 120 market areas and 141 stores verified market and storage balance, market corridor and storage limits, and carryover across all 366 committed windows. The maximum balance residuals were below 0.000000001 MW for the market and 0.00000001 MWh for storage. The full archive recorded 243.44 GWh of modeled unserved energy and zero artificial balancing. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity/independent-balance-audit.json`.
 
 ```powershell
 $localPython = "import sys,runpy; from pathlib import Path; p=Path(sys.argv.pop(1)).absolute(); sys.path.insert(0, chr(92)*2+chr(63)+chr(92)+str(p.parent)); runpy.run_path(str(p),run_name='__main__')"
