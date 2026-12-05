@@ -982,6 +982,26 @@ def test_benchmark_uses_only_available_price_revisions(tmp_path):
     with pytest.raises(ValueError, match="needs 288 earlier forecast intervals, found 287"):
         run_forecast_benchmark(*args, required_area="A", selection_start="2026-01-13T00:00Z")
 
+    sealed = tmp_path / "sealed-evaluation.csv"
+    first_holdout = pd.Timestamp("2026-01-16T00:00Z")
+    missing_forecast = forecast.area.eq("A") & forecast.utc_start.eq(first_holdout)
+    forecast.loc[~missing_forecast].to_csv(forecast_file, index=False)
+    with pytest.raises(ValueError, match="holdout needs all 288 forecast intervals.*found 287"):
+        run_forecast_benchmark(*args, required_area="A", selection_start="2026-01-13T00:00Z",
+                               evaluation_path=sealed)
+
+    forecast.to_csv(forecast_file, index=False)
+    late_weekly_lag = observations.area.eq("A") & observations.utc_start.eq(first_holdout - pd.Timedelta(days=7))
+    available = "available_at_utc"
+    delayed = observations.copy()
+    delayed.loc[late_weekly_lag & observations[available].lt(first_holdout), available] = (
+        pd.Timestamp("2026-01-15T11:01Z")
+    )
+    delayed.to_csv(actual_file, index=False)
+    with pytest.raises(ValueError, match="holdout needs all 288 forecast intervals.*found 287"):
+        run_forecast_benchmark(*args, required_area="A", selection_start="2026-01-13T00:00Z",
+                               evaluation_path=sealed)
+
 
 @pytest.mark.parametrize(("start", "end", "quarters"), [
     ("2026-03-29", "2026-03-30", 92),

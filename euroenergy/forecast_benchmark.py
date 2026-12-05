@@ -434,6 +434,13 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         raise ValueError("No price forecasts in the requested holdout")
     if required_area is not None and not holdout.area.eq(required_area).any():
         raise ValueError(f"No {required_area} price forecasts in the requested holdout")
+    expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
+    if selection is not None:
+        target = holdout.loc[holdout.area.eq(required_area)]
+        eligible = len(target.dropna(subset=features))
+        if eligible != expected:
+            raise ValueError(f"{required_area} holdout needs all {expected} forecast intervals "
+                             f"with eligible benchmark inputs, found {eligible}")
     fit_cutoff = holdout[AS_OF].min()
     development = forecast.loc[forecast[DELIVERY].lt(start) & forecast[AS_OF].lt(fit_cutoff)]
     if first_training is not None:
@@ -456,7 +463,6 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
 
     candidates = (*PERSISTENCE, *models)
     report, forecasts = {}, []
-    expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
     for area, target in holdout.groupby("area", sort=False):
         labels = training.loc[training.area.eq(area)]
         learn = labels.dropna(subset=[*features, ACTUAL])
