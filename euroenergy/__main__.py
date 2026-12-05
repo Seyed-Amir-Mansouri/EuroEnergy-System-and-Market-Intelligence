@@ -366,7 +366,10 @@ def main():
     flow_audit.add_argument("--tolerance-mw", type=float, default=1.0)
     jao.add_argument("--input", required=True, help="JAO Core Final Computation CSV, ZIP, JSON or JSON.gz")
     jao.add_argument("--output", required=True)
-    jao.add_argument("--captured-at-utc", help="Documented UTC snapshot time for the exact exported domain")
+    jao_availability = jao.add_mutually_exclusive_group()
+    jao_availability.add_argument("--captured-at-utc", help="Documented UTC snapshot time for the exact exported domain")
+    jao_availability.add_argument("--publication-monitoring",
+                                  help="Core monitoring JSON used with the exported domain's modification timestamp")
     jao.add_argument("--hourly-capacity", action="store_true", help="Apply each native hourly Core matrix to its four quarters")
     scarcity.add_argument("--replay-dir", default="outputs/europe-march-2026")
     scarcity.add_argument("--areas", nargs="+", default=["CH", "ME"], help="Model market areas to audit")
@@ -693,7 +696,8 @@ def main():
     elif args.command == "jao-import":
         try:
             summary = import_jao_final(args.input, args.output, captured_at_utc=args.captured_at_utc,
-                                       hourly_capacity=args.hourly_capacity)
+                                       hourly_capacity=args.hourly_capacity,
+                                       publication_monitoring=args.publication_monitoring)
         except (OSError, ValueError, KeyError) as error:
             jao.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

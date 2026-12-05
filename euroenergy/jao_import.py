@@ -1,6 +1,7 @@
 """Normalize the published constraints in JAO Core Final Computation exports."""
 
 import gzip
+import hashlib
 import json
 from contextlib import ExitStack
 from pathlib import Path
@@ -73,9 +74,45 @@ def _read_presolved(source):
     return pd.concat(constraints, ignore_index=True), counts, api_last_modified
 
 
-def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=False):
+def _publication_evidence(path, delivery_periods, api_last_modified):
+    if api_last_modified is None:
+        raise ValueError("JAO publication monitoring requires a JSON domain with a response modification timestamp")
+    days = pd.DatetimeIndex(delivery_periods).tz_convert("Europe/Berlin").normalize().tz_convert("UTC").unique()
+    if len(days) != 1:
+        raise ValueError("JAO publication monitoring applies to one Berlin delivery day per domain")
+    raw = Path(path).read_bytes()
+    monitor = json.loads(raw)
+    if (not isinstance(monitor, dict) or monitor.get("rejected") is not False
+            or not isinstance(monitor.get("data"), list)):
+        raise ValueError("Supply a successful JAO Core monitoring JSON response")
+    rows = pd.DataFrame.from_records(monitor["data"])
+    fields = {"page", "businessDayUtc", "status", "lastModifiedOn"}
+    if not fields.issubset(rows):
+        raise ValueError("JAO Core monitoring rows need delivery day, page, status and modification time")
+    final = rows.loc[rows.page.eq("Final Computation")]
+    delivery = _utc(final.businessDayUtc, "JAO monitoring business day")
+    found = final.loc[delivery.eq(days[0])]
+    if len(found) != 1 or not found.status.eq("Received").all():
+        raise ValueError(f"JAO monitoring needs one Received Final Computation record for {days[0].isoformat()}")
+    changed = _utc(pd.Series([api_last_modified], dtype="string"), "JAO data modification time").iat[0]
+    stamp = found.lastModifiedOn.astype("string")
+    if not stamp.str.contains(r"(?:Z|[+-]\d{2}:\d{2})$", na=False).all():
+        raise ValueError("JAO monitoring status modification time needs an explicit UTC offset")
+    received = pd.to_datetime(stamp, format="ISO8601", utc=True).iat[0]
+    available = max(changed, received)
+    return available, {
+        "available_at_utc": available.isoformat(),
+        "data_last_modified_utc": changed.isoformat(),
+        "received_status_last_modified_utc": received.isoformat(),
+        "monitoring_sha256": hashlib.sha256(raw).hexdigest(),
+    }
+
+
+def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=False, publication_monitoring=None):
     """Normalize Core constraints and optionally apply each native hour to its four quarters."""
     source, output = map(Path, (source, output))
+    if captured_at_utc is not None and publication_monitoring is not None:
+        raise ValueError("Supply either an exact JAO capture time or a publication monitoring response")
     capture = None if captured_at_utc is None else _utc(
         pd.Series([captured_at_utc], dtype="string"), "JAO snapshot time",
     ).iat[0]
@@ -85,6 +122,10 @@ def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=Fa
         raise ValueError(f"Invalid JAO ZIP file {source.name}") from error
     if hourly_capacity and any(period.minute for period in raw_counts):
         raise ValueError("An hourly JAO capacity export needs timestamps on the UTC hour")
+    publication = None
+    available = capture
+    if publication_monitoring is not None:
+        available, publication = _publication_evidence(publication_monitoring, raw_counts, api_last_modified)
     rows = rows.rename(columns={"Id": "constraint", "Ram": "ram_mw"})
     if rows.constraint.str.strip().fillna("").eq("").any() or rows.duplicated([DELIVERY, "constraint"]).any():
         raise ValueError("Presolved JAO rows need a distinct constraint ID per delivery period")
@@ -126,13 +167,15 @@ def import_jao_final(source, output, *, captured_at_utc=None, hourly_capacity=Fa
     }
     if api_last_modified is not None:
         result["api_response_last_modified"] = api_last_modified
+    if publication is not None:
+        result["publication_monitoring"] = publication
     domain = pd.concat(tables, ignore_index=True)[FLOW_COLUMNS]
     if hourly_capacity:
         offsets = pd.to_timedelta(np.tile([0, 15, 30, 45], len(domain)), unit="min")
         domain = domain.loc[domain.index.repeat(4)].reset_index(drop=True)
         domain[DELIVERY] += offsets
-    if capture is not None:
-        domain[AVAILABLE] = capture
+    if available is not None:
+        domain[AVAILABLE] = available
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         csv_path, manifest = Path(temp) / "flow_based.csv", Path(temp) / "jao_import.json"

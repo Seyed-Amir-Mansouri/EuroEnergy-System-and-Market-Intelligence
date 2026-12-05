@@ -39,6 +39,39 @@ def test_jao_api_export_requires_complete_pages_and_keeps_response_clock_as_meta
     assert frame.groupby("area").ptdf.first().to_dict() == {"DE": 0.2, "FR": -0.1}
 
 
+@pytest.mark.parametrize(("changed", "available"), [
+    ("2026-03-18T08:50:45.99Z", "2026-03-18T09:03:00Z"),
+    ("2026-03-18T09:15:00Z", "2026-03-18T09:15:00Z"),
+])
+def test_jao_monitoring_uses_the_later_publication_clock(tmp_path, changed, available):
+    domain = tmp_path / "final.json"
+    payload = {
+        "data": [{"id": 17, "dateTimeUtc": "2026-03-18T23:00:00Z", "presolved": True,
+                  "ram": 50, "ptdf_DE": 0.2, "ptdf_FR": -0.1}],
+        "lastModifiedOn": changed, "rejected": False, "skip": 0, "totalRowsWithFilter": 1,
+    }
+    domain.write_text(json.dumps(payload), encoding="utf-8")
+    monitoring = tmp_path / "monitoring.json"
+    status = {"businessDayUtc": "2026-03-18T23:00:00Z", "page": "Final Computation",
+              "status": "Received", "lastModifiedOn": "2026-03-18T10:03:00+01:00"}
+    unrelated = dict(status, page="Pre-Final Computation (Early Publication)", lastModifiedOn="2026-03-18T08:00:00+01:00")
+    monitoring.write_text(json.dumps({"data": [unrelated, status], "rejected": False}), encoding="utf-8")
+    output = tmp_path / "domain"
+    result = import_jao_final(domain, output, hourly_capacity=True, publication_monitoring=monitoring)
+    receipts = result["publication_monitoring"]
+    expected = pd.Timestamp(available)
+    data = pd.read_csv(output / "flow_based.csv")
+    assert result["snapshot_utc"] is None
+    assert receipts["received_status_last_modified_utc"] == "2026-03-18T09:03:00+00:00"
+    assert receipts["available_at_utc"] == expected.isoformat()
+    assert pd.to_datetime(data.available_at_utc, utc=True).eq(expected).all()
+
+    status["status"] = "Pending"
+    monitoring.write_text(json.dumps({"data": [unrelated, status], "rejected": False}), encoding="utf-8")
+    with pytest.raises(ValueError, match="one Received Final Computation"):
+        import_jao_final(domain, tmp_path / "pending", publication_monitoring=monitoring)
+
+
 def test_jao_conversion_preserves_source_periods_hub_signs_and_snapshot(tmp_path):
     raw = "Id;DateTimeUtc;Presolved;Ram;Ptdf_DE;Ptdf_ALDE;Ptdf_optional\n" + (
         "01;2026/03/18 23:00:00;True;50;0.2;-0.1;\n"
