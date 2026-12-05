@@ -73,10 +73,24 @@ Run the holdout benchmark after the preflight reports `ready: true`. Acceptance 
 
 For the weekly price lag at the start of training, include archived price vintages from 25 December 2025 onward. Use an 11:00 local forecast cutoff for a standard 12:00 gate on the preceding day. Verify actual gate closures and use a cutoff at least one hour earlier for any earlier auctions.
 
-Normalize the original December 2025 through May 2026 ENTSO-E monthly files with [the price and demand importer](day-ahead-forecast.md#entso-e-price-and-demand-exports). December contains the weekly price lag and the first UTC delivery slots of 1 January local time. Verify the availability of the exact revisions. Prepare the remainder of the timestamped auction inputs and calendar as described in the [day-ahead workflow](day-ahead-forecast.md), then run:
+Normalize the original December 2025 through May 2026 ENTSO-E monthly files with [the price and demand importer](day-ahead-forecast.md#entso-e-price-and-demand-exports). December contains the weekly price lag and the first UTC delivery slots of 1 January local time. Verify the availability of the exact revisions. Prepare the remaining timestamped auction inputs and calendar using the [day-ahead workflow](day-ahead-forecast.md).
+
+The release command fixes the candidate set before scoring. It includes the structural, ridge, gradient boosting and hybrid forecasts plus weather-adjusted persistence, the weather price blend and its price-analog variant. The weather models use ECMWF solar and GFS temperature and wind. On the 2,592 matched development quarters the analog blend scored 24.35 EUR/MWh MAE and the standard blend scored 25.05 EUR/MWh. The benchmark selects the candidate on the complete pre-holdout selection window.
 
 ```powershell
-$preflight = @('--calendar', 'data/local/de-lu-auction-calendar.csv', '--actual-revisions', 'data/local/de-lu-observed-prices.csv', '--start', '2025-12-31T23:00Z', '--selection-start', '2026-03-15T23:00Z', '--holdout-start', '2026-04-12T22:00Z', '--end', '2026-05-10T22:00Z', '--area', 'DE-LU', '--min-lead-minutes', '60', '--output', 'outputs/pilot/de-lu-preflight.json')
+$weather = 'outputs/pilot/verification-2026-12-04/de-lu-ifs-solar-gfs-pilot-inputs/features.csv'
+$preflight = @(
+  '--calendar', 'data/local/de-lu-auction-calendar.csv',
+  '--actual-revisions', 'data/local/de-lu-observed-prices.csv',
+  '--start', '2025-12-31T23:00Z',
+  '--selection-start', '2026-03-15T23:00Z',
+  '--holdout-start', '2026-04-12T22:00Z',
+  '--end', '2026-05-10T22:00Z',
+  '--area', 'DE-LU',
+  '--min-lead-minutes', '60',
+  '--feature-archive', $weather,
+  '--output', 'outputs/pilot/de-lu-preflight.json'
+)
 python -m euroenergy forecast-preflight @preflight
 if ($LASTEXITCODE -ne 0) { throw 'Forecast input preflight failed. Keep the holdout sealed.' }
 python -m euroenergy forecast-archive --calendar data/local/de-lu-auction-calendar.csv --output outputs/pilot/de-lu-forecast
@@ -85,18 +99,39 @@ python -m euroenergy smard-prices --input data/raw/smard/Day-ahead_prices_202512
 if ($LASTEXITCODE -ne 0) { throw 'SMARD outcome import failed.' }
 python -m euroenergy forecast-preflight @preflight --evaluation-prices data/local/de-lu-smard-evaluation-prices.csv
 if ($LASTEXITCODE -ne 0) { throw 'Forecast evaluation coverage check failed.' }
-python -m euroenergy forecast-benchmark --forecasts outputs/pilot/de-lu-forecast/forecasts.csv --actual-revisions data/local/de-lu-observed-prices.csv --evaluation-prices data/local/de-lu-smard-evaluation-prices.csv --training-start 2025-12-31T23:00Z --selection-start 2026-03-15T23:00Z --required-area DE-LU --min-lead-minutes 60 --market-timezone Europe/Berlin --holdout-start 2026-04-12T22:00Z --holdout-end 2026-05-10T22:00Z --output outputs/pilot/de-lu-holdout
+$benchmark = @(
+  '--forecasts', 'outputs/pilot/de-lu-forecast/forecasts.csv',
+  '--actual-revisions', 'data/local/de-lu-observed-prices.csv',
+  '--evaluation-prices', 'data/local/de-lu-smard-evaluation-prices.csv',
+  '--training-start', '2025-12-31T23:00Z',
+  '--selection-start', '2026-03-15T23:00Z',
+  '--required-area', 'DE-LU',
+  '--min-lead-minutes', '60',
+  '--market-timezone', 'Europe/Berlin',
+  '--holdout-start', '2026-04-12T22:00Z',
+  '--holdout-end', '2026-05-10T22:00Z',
+  '--feature-archive', $weather,
+  '--persistence-weather-features', 'ifs_shortwave_w_per_m2', 'gfs_temperature_c', 'gfs_wind_speed_cubed',
+  '--weather-analog-price',
+  '--weather-analog-holiday', '2026-01-01',
+  '--weather-analog-holiday', '2026-04-03',
+  '--weather-analog-holiday', '2026-04-06',
+  '--weather-analog-holiday', '2026-05-01',
+  '--output', 'outputs/pilot/de-lu-holdout'
+)
+python -m euroenergy forecast-benchmark @benchmark
+if ($LASTEXITCODE -ne 0) { throw 'Forecast benchmark failed.' }
+$report = Get-Content -LiteralPath 'outputs/pilot/de-lu-holdout/forecast_metrics.json' -Raw | ConvertFrom-Json
+if ($report.areas.'DE-LU'.accepted -ne $true) { throw 'The DE-LU forecast missed the release acceptance criteria.' }
 ```
 
-To include the weather-adjusted persistence candidate in selection, add `--feature-archive outputs/pilot/verification-2026-12-04/de-lu-gfs-pilot-inputs/features.csv` to both preflight calls and the benchmark. Also pass `--persistence-weather-features gfs_shortwave_w_per_m2 gfs_temperature_c gfs_wind_speed_cubed` to the benchmark. Preflight must pass using the actual calendar cutoffs, and selection and acceptance still require the complete matched quarters and the two persistence benchmarks above.
+The release weather archive contains issued forecasts. Its coverage and file hash are recorded in `de-lu-ifs-solar-gfs-pilot-inputs/summary.json`. Both release preflight calls check feature availability against the actual auction cutoffs.
 
-To compare the boosted weather residual candidate on the same selection quarters, add `--boosted-weather-residual` to the benchmark alongside those archived weather arguments. Declare the candidate set before scoring the holdout.
+The documented command exercised all seven candidates and both persistence comparisons on 2,684 selection and 2,688 holdout quarters with generated data. It rejected a simulated failed benchmark. The real input-only command stopped at the missing auction calendar and price vintages before evaluation. See `release-runbook-recheck/verification.json`.
 
-The capacity-weighted development comparison supplies an alternate feature archive at `outputs/pilot/verification-2026-12-04/de-lu-gfs-capacity-weighted-pilot-inputs/features.csv`. Use the same feature names with that archive for both preflight and benchmarking. Add `--weather-price-blend` to include the fixed average of weather-adjusted persistence and a direct boosted price forecast in model selection. The acceptance window and criteria above still apply.
+The price-analog feature takes the median of the three closest earlier price observations from the same Berlin quarter and day type in the preceding 28 local days. Weather distance uses the interquartile range fitted before model selection. Each price revision must have been available at the corresponding forecast cutoff. The benchmark reports the analog values and matched coverage.
 
-The ECMWF solar variant uses `outputs/pilot/verification-2026-12-04/de-lu-ifs-solar-gfs-pilot-inputs/features.csv` with `--persistence-weather-features ifs_shortwave_w_per_m2 gfs_temperature_c gfs_wind_speed_cubed`. The archive contains only issued weather forecasts. Run the same preflight with the actual auction calendar for the selected feature archive before opening evaluation prices.
-
-After preflight passes, add `--weather-analog-price` to include both weather blends in pre-holdout selection. For the DE-LU pilot, supply `--weather-analog-holiday 2026-01-01 --weather-analog-holiday 2026-04-03 --weather-analog-holiday 2026-04-06 --weather-analog-holiday 2026-05-01`. The feature takes the median of the three closest earlier price observations from the same Berlin quarter and day type in the preceding 28 local days. Weather distance uses the interquartile range fitted before model selection. Each price revision must have been available at the corresponding forecast cutoff. The benchmark reports the analog values and matched coverage.
+To reproduce the all-GFS development comparisons, use `de-lu-gfs-pilot-inputs/features.csv` or `de-lu-gfs-capacity-weighted-pilot-inputs/features.csv` under `outputs/pilot/verification-2026-12-04/`, with `--persistence-weather-features gfs_shortwave_w_per_m2 gfs_temperature_c gfs_wind_speed_cubed`. The benchmark flags `--boosted-weather-residual` and `--weather-price-blend` select the variants used in those development comparisons.
 
 Preflight also checks the historical labels needed for automatic selection before evaluation outcomes can be read. The check uses the first selection cutoff for initial training labels and the first holdout cutoff for all 2,684 selection labels. The real input-only check found no calendar cutoffs to assess and 7,392 observed-price quarters. The label-availability and evaluation counts remain unset. See `de-lu-public-snapshot-metadata/de-lu-selection-input-only-preflight.json`.
 
@@ -1091,6 +1126,8 @@ ENGIE now links a 2026 DE-LU 15-minute price table at the same annual PDF addres
 Volue Data and Forecasts and the separate Montel Web API spot catalogues both returned HTTP 401 during the metadata checks for original DE-LU quarter-hour prices for 25 December 2025–10 May 2026. Volue documents historical corrections but keeps no history for its curve modification timestamp. Montel's documented historical query selects delivery dates, and its live stream pushes corrections only for the prior three days. The checks leave authenticated historical revision coverage unverified. Only access metadata was retained. See `data/raw/pilot-provider-metadata/volue-montel-web-catalogue-revision-access.json`. [Volue revision guidance](https://docs.volue.com/data-and-forecasts/timeseries-api/guides/best-practice) · [Montel Web API](https://support.montel.energy/hubfs/Montel_webapi_userguide.pdf#page=21)
 
 The public Tinkerforge WARP service returns a rolling DE-LU price window and offers no historical delivery query. Its pinned pre-holdout source requests ENTSO-E sequence 1, and its committed tests use synthetic prices. The exact German and Luxembourg quarter-hour endpoint URLs returned no Internet Archive captures in the checks from 30 December 2025 through 10 April 2026. A separate Fluxora request for 19 March 2026 DE-LU historical prices returned HTTP 401 and requires an API key. Its public control returned 96 current quarters, and its published historical schema has no as-of parameter. Neither check supplied additional original price versions for the 25 December 2025–10 May 2026 input period. See `data/raw/tinkerforge/de-lu-price-vintage-probe/` and `data/raw/fluxora/de-lu-price-vintage-probe/`. [Tinkerforge pinned API source](https://github.com/Tinkerforge/api.warp-charger.com/blob/573ce7c7fb141e44f5db10de4ce00faf10baea07/services/day_ahead_prices.py) · [Fluxora public API documentation](https://fluxaris.net/api/docs)
+
+The `euroenergy.live` historical DE-LU price endpoint returned HTTP 451 to a HEAD request on 5 December 2026. Its API documentation attributes the restriction to pending redistribution rights for the ENTSO-E data. This route supplied zero verified original price revisions for 25 December 2025–10 May 2026 delivery. [Historical API restrictions](https://euroenergy.live/en/api#why-the-price-routes-answer-with-451) · [Data methodology](https://euroenergy.live/en/methodology#the-day-ahead-price)
 
 The EPEX SFTP specification identifies `auction_spot_15_prices_<market area>_YYYY.csv` in the DE day-ahead `Quarter-hourly/{Current,Historical}/Prices_Volumes/` tree. It describes a UTC timestamp on the annual file header and an approximate daily update time. An authenticated current annual file would still need dated snapshots or source revision evidence tying each value to the forecast cutoff. The request covers December 2025 and January–May 2026 deliveries through 10 May. [EPEX SFTP price file specification](https://www.epexspot.com/sites/default/files/download_center_files/EPEXSPOT_SFTP_file_specifications_2025-10a.pdf#page=13)
 
