@@ -8,7 +8,10 @@ import pandas as pd
 from euroenergy.clearing import Market
 from euroenergy.day_ahead import AVAILABLE, DELIVERY, _forecast_curves, _market_structure, _read_auction_calendar
 from euroenergy.flow_based import FlowBasedDomain
-from euroenergy.forecast_benchmark import ACTUAL, AS_OF, GATE, KEY, _as_of_price, _read_csv, _read_evaluation_prices
+from euroenergy.forecast_benchmark import (
+    ACTUAL, AS_OF, GATE, KEY, MODELS, MODEL_FEATURES, WEATHER_PERSISTENCE,
+    _archived_features, _as_of_price, _read_csv, _read_evaluation_prices,
+)
 from euroenergy.replay import _quarter_hour
 
 
@@ -77,12 +80,15 @@ def _calendar_keys(path, area, start, end, lead, issues):
 
 
 def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, area, min_lead_minutes=0,
-                           evaluation_path=None):
-    """Check declared auction coverage, input files, and eligible price revisions."""
+                           evaluation_path=None, feature_archive=None):
+    """Check coverage and availability of the declared forecast inputs."""
     calendar_path, actual_path, output = map(Path, (calendar_path, actual_path, output))
     inputs = {calendar_path.resolve(), actual_path.resolve()}
     if evaluation_path is not None:
         inputs.add(Path(evaluation_path).resolve())
+    if feature_archive is not None:
+        feature_archive = Path(feature_archive)
+        inputs.add(feature_archive.resolve())
     if output.resolve() in inputs:
         raise ValueError("The readiness report must be separate from the input files")
     start, end = map(_quarter_hour, (start, end))
@@ -121,6 +127,25 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
     except (OSError, ValueError, KeyError) as error:
         issues.append(f"{actual_path}: {error}")
 
+    feature_coverage = None
+    if feature_archive is not None:
+        feature_coverage = {"calendar_intervals_checked": len(keys), "all_features_available_intervals": None,
+                            "missing_by_feature": None}
+        if not feature_archive.is_file():
+            issues.append(f"Missing archived forecast features: {feature_archive}")
+        elif not keys.empty:
+            try:
+                reserved = set(keys.columns) | {ACTUAL, "commercial", WEATHER_PERSISTENCE, *MODEL_FEATURES, *MODELS}
+                selected, names = _archived_features(feature_archive, keys, reserved)
+                missing = selected[names].isna()
+                feature_coverage["all_features_available_intervals"] = int((~missing.any(axis=1)).sum())
+                feature_coverage["missing_by_feature"] = {name: int(missing[name].sum()) for name in names}
+                for name, count in feature_coverage["missing_by_feature"].items():
+                    if count:
+                        issues.append(f"No eligible {name} feature for {count} forecast intervals")
+            except (OSError, ValueError, KeyError) as error:
+                issues.append(f"{feature_archive}: {error}")
+
     evaluation_periods = None
     if evaluation_path is not None and not issues:
         evaluation_periods = 0
@@ -140,6 +165,8 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
         "first_missing_calendar_intervals": [stamp.isoformat() for stamp in missing_calendar[:5]],
         "issues": issues,
     }
+    if feature_coverage is not None:
+        result["archived_feature_coverage"] = feature_coverage
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return result

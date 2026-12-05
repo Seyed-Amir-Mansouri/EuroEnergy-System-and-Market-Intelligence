@@ -241,6 +241,7 @@ def main():
     forecast_preflight.add_argument("--calendar", required=True, help="CSV of auction cutoffs and input folders")
     forecast_preflight.add_argument("--actual-revisions", required=True, help="CSV of observed prices with publication times")
     forecast_preflight.add_argument("--evaluation-prices", help="Optional separate observed prices for holdout scoring")
+    forecast_preflight.add_argument("--feature-archive", help="Optional versioned features to verify at each auction cutoff")
     forecast_preflight.add_argument("--start", required=True, help="First UTC interval to check")
     forecast_preflight.add_argument("--end", required=True, help="Exclusive UTC end of the delivery window")
     forecast_preflight.add_argument("--area", required=True, help="Bidding zone to check")
@@ -264,6 +265,8 @@ def main():
     benchmark.add_argument("--borders", help="CSV of origin and destination areas for spread scoring")
     benchmark.add_argument("--commercial", help="Optional archived vendor price forecasts with publication times")
     benchmark.add_argument("--feature-archive", help="Optional versioned numeric market or weather features")
+    benchmark.add_argument("--persistence-weather-features", nargs="+", default=(),
+                           help="Enable weather-adjusted persistence with these archived feature names")
     benchmark.add_argument("--output", required=True)
     development.add_argument("--archive-root", required=True, help="Directory with original ENTSO-E ZIPs")
     development.add_argument("--evaluation-prices", required=True, help="CSV of observed prices for development scoring")
@@ -521,6 +524,7 @@ def main():
             summary = run_forecast_preflight(
                 args.calendar, args.actual_revisions, args.output, args.start, args.end,
                 area=args.area, min_lead_minutes=args.min_lead_minutes, evaluation_path=args.evaluation_prices,
+                feature_archive=args.feature_archive,
             )
         except (OSError, ValueError, KeyError) as error:
             forecast_preflight.exit(1, f"{error}\n")
@@ -535,7 +539,8 @@ def main():
                                              feature_archive=args.feature_archive, training_start=args.training_start,
                                              required_area=args.required_area, min_lead_minutes=args.min_lead_minutes,
                                              market_timezone=args.market_timezone, selection_start=args.selection_start,
-                                             evaluation_path=args.evaluation_prices)
+                                             evaluation_path=args.evaluation_prices,
+                                             persistence_weather_features=args.persistence_weather_features)
         except (OSError, ValueError, KeyError) as error:
             benchmark.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

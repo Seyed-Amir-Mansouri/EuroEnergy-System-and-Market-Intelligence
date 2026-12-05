@@ -20,6 +20,7 @@ GATE = "auction_close_utc"
 MODEL_FEATURES = ("previous_day", "previous_week", "hour_sin", "hour_cos", "weekend", "demand_mw")
 MODELS = (STRUCTURAL, "ridge", "gradient_boosting", "hybrid")
 PERSISTENCE = ("previous_day", "previous_week")
+WEATHER_PERSISTENCE = "weather_adjusted_persistence"
 
 
 def _read_csv(path, time_columns, number_columns, *, delivery_window=None):
@@ -134,6 +135,44 @@ def _calendar_features(forecasts, market_zone):
     forecasts["weekend"] = local.dt.dayofweek.ge(5).astype(float)
 
 
+def _persistence_weather_changes(forecast, weather_features):
+    drivers = ["demand_mw", "weekend", *weather_features]
+    changes = [f"_persistence_change_{feature}" for feature in drivers]
+    if set(changes) & set(forecast.columns):
+        raise ValueError("Forecast inputs overlap internal weather-adjusted persistence columns")
+    previous_keys = pd.MultiIndex.from_arrays([forecast.area, forecast[DELIVERY] - pd.Timedelta(days=1)])
+    previous = forecast.set_index(KEY)[[AS_OF, *drivers]].reindex(previous_keys).set_axis(forecast.index)
+    eligible = previous[AS_OF].le(forecast[AS_OF])
+    differences = forecast[drivers].sub(previous[drivers]).where(eligible, np.nan, axis=0)
+    forecast[changes] = differences.to_numpy()
+    return changes
+
+
+def _fit_weather_adjusted_persistence(learn, target, changes):
+    from sklearn.linear_model import Ridge
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    prediction = target["previous_day"].to_numpy(copy=True, dtype=float)
+    corrected = np.zeros(len(target), dtype=bool)
+    diagnostics = {}
+    for label, inputs in (("with_load", changes), ("weather_only", changes[1:])):
+        fitting = learn.dropna(subset=[*inputs, "previous_day", ACTUAL])
+        eligible = ~corrected & target[inputs].notna().all(axis=1).to_numpy()
+        if len(fitting) < 96:
+            eligible[:] = False
+        if eligible.any():
+            model = make_pipeline(StandardScaler(with_mean=False), Ridge(alpha=10.0, fit_intercept=False))
+            model.fit(fitting[inputs], fitting[ACTUAL] - fitting["previous_day"])
+            prediction[eligible] += model.predict(target.loc[eligible, inputs])
+            corrected |= eligible
+        diagnostics[f"training_intervals_{label}"] = len(fitting)
+        diagnostics[f"corrected_intervals_{label}"] = int(eligible.sum())
+    target[WEATHER_PERSISTENCE] = prediction
+    diagnostics["uncorrected_intervals"] = int((~corrected).sum())
+    return diagnostics
+
+
 def _fit_prices(learn, target, features, *, include_hybrid=True):
     try:
         from sklearn.ensemble import HistGradientBoostingRegressor
@@ -170,7 +209,7 @@ def _price_snapshot(revisions, cutoff=None):
     return eligible.sort_values(AVAILABLE).drop_duplicates(KEY, keep="last")[KEY + [ACTUAL]]
 
 
-def _select_candidate(development, revisions, area, features, start, end, decision_cutoff):
+def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=()):
     market = development.loc[development.area.eq(area)]
     tuning = market.loc[market[DELIVERY].ge(start)]
     expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
@@ -178,25 +217,32 @@ def _select_candidate(development, revisions, area, features, start, end, decisi
         raise ValueError(f"{area} model selection needs {expected} earlier forecast intervals, found {len(tuning)}")
     training_cutoff = tuning[AS_OF].min()
     fit = market.loc[market[DELIVERY].lt(start) & market[AS_OF].lt(training_cutoff)]
-    fit = fit.merge(_price_snapshot(revisions, training_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
+    labels = fit.merge(_price_snapshot(revisions, training_cutoff), on=KEY)
+    fit = labels.dropna(subset=[*features, ACTUAL])
     tuning = tuning.merge(_price_snapshot(revisions, decision_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
     if len(fit) < 96 or len(tuning) != expected:
         raise ValueError(f"{area} model selection needs at least 96 training intervals and all {expected} matched "
                          f"validation intervals, found {len(fit)} and {len(tuning)}")
     _fit_prices(fit, tuning, features)
-    mae = {name: float(tuning[name].sub(tuning[ACTUAL]).abs().mean()) for name in (*PERSISTENCE, *MODELS)}
-    return min(MODELS, key=mae.__getitem__), {
+    models = MODELS
+    report = {
         "area": area, "start_utc": start.isoformat(), "end_exclusive_utc": end.isoformat(),
         "matched_intervals": len(tuning), "training_intervals": len(fit),
         "training_labels_available_as_of_utc": training_cutoff.isoformat(),
-        "validation_labels_available_as_of_utc": decision_cutoff.isoformat(), "mae_eur_per_mwh": mae,
+        "validation_labels_available_as_of_utc": decision_cutoff.isoformat(),
     }
+    if persistence_changes:
+        models += (WEATHER_PERSISTENCE,)
+        report[WEATHER_PERSISTENCE] = _fit_weather_adjusted_persistence(labels, tuning, persistence_changes)
+    mae = {name: float(tuning[name].sub(tuning[ACTUAL]).abs().mean()) for name in (*PERSISTENCE, *models)}
+    report["mae_eur_per_mwh"] = mae
+    return min(models, key=mae.__getitem__), report
 
 
 def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, holdout_end, *,
                            spike=200.0, candidate=None, borders=None, commercial=None, feature_archive=None,
                            training_start=None, required_area=None, min_lead_minutes=0, market_timezone="UTC",
-                           selection_start=None, evaluation_path=None):
+                           selection_start=None, evaluation_path=None, persistence_weather_features=()):
     start, end = map(_quarter_hour, (holdout_start, holdout_end))
     if end <= start or not np.isfinite(spike) or spike <= 0:
         raise ValueError("Provide a nonempty holdout window and a positive spike threshold")
@@ -217,8 +263,12 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         market_zone = ZoneInfo(market_timezone)
     except (ValueError, ZoneInfoNotFoundError):
         raise ValueError(f"Unknown market time zone: {market_timezone}") from None
-    if candidate is not None and candidate not in MODELS:
-        raise ValueError("Select a candidate from structural forecast, ridge, gradient_boosting, or hybrid before scoring")
+    weather_features = tuple(persistence_weather_features)
+    models = (*MODELS, WEATHER_PERSISTENCE) if weather_features else MODELS
+    if weather_features and (feature_archive is None or len(weather_features) != len(set(weather_features))):
+        raise ValueError("Select distinct weather-adjusted persistence features from an archived feature file")
+    if candidate is not None and candidate not in models:
+        raise ValueError("Select an enabled model as the acceptance candidate before scoring")
     forecast = _read_csv(forecast_path, [DELIVERY, AS_OF, GATE], [STRUCTURAL, "demand_mw"])
     revisions = _read_csv(actual_path, [DELIVERY, AVAILABLE], [ACTUAL])
     if forecast.duplicated(KEY).any() or revisions.duplicated([*KEY, AVAILABLE]).any():
@@ -236,10 +286,15 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         forecast = _as_of_price(forecast, revisions, name, pd.Timedelta(days=days))
     additional = []
     if feature_archive is not None:
-        reserved = set(forecast.columns) | {ACTUAL, "commercial", *MODEL_FEATURES, *MODELS}
+        reserved = set(forecast.columns) | {ACTUAL, "commercial", *MODEL_FEATURES, *models}
         forecast, additional = _archived_features(feature_archive, forecast, reserved)
     _calendar_features(forecast, market_zone)
     features = [*MODEL_FEATURES, *additional]
+    persistence_changes = ()
+    if weather_features:
+        if not set(weather_features) <= set(additional):
+            raise ValueError("Every weather-adjusted persistence feature must be present in the feature archive")
+        persistence_changes = _persistence_weather_changes(forecast, weather_features)
     holdout = forecast.loc[forecast[DELIVERY].ge(start) & forecast[DELIVERY].lt(end)].copy()
     if holdout.empty:
         raise ValueError("No price forecasts in the requested holdout")
@@ -253,8 +308,9 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     if selection is not None:
         candidate, selection_metrics = _select_candidate(
             development, revisions, required_area, features, selection, start, fit_cutoff,
+            persistence_changes=persistence_changes,
         )
-    training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY).dropna(subset=[*features, ACTUAL])
+    training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY)
     evaluation = _price_snapshot(revisions) if evaluation_path is None else _read_evaluation_prices(evaluation_path)
     holdout = holdout.merge(evaluation, on=KEY, how="left")
     if commercial is not None:
@@ -263,17 +319,21 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
             raise ValueError("Commercial forecasts must have unique vintages per delivery interval and area")
         holdout = _as_of_price(holdout, vendor, "commercial", pd.Timedelta(0))
 
-    candidates = (*PERSISTENCE, *MODELS)
+    candidates = (*PERSISTENCE, *models)
     report, forecasts = {}, []
     expected = len(pd.date_range(start, end, freq="15min", inclusive="left"))
     for area, target in holdout.groupby("area", sort=False):
-        learn = training.loc[training.area.eq(area)]
+        labels = training.loc[training.area.eq(area)]
+        learn = labels.dropna(subset=[*features, ACTUAL])
         matched = target.dropna(subset=[*features, ACTUAL]).copy()
         if len(learn) < 96 or matched.empty:
             report[area] = {"expected_intervals": expected, "matched_intervals": len(matched), "training_intervals": len(learn),
                             "accepted": False, "reason": "Insufficient matched training or holdout intervals"}
             continue
         _fit_prices(learn, matched, features)
+        persistence_diagnostics = None
+        if persistence_changes:
+            persistence_diagnostics = _fit_weather_adjusted_persistence(labels, matched, persistence_changes)
         metrics = {name: _score(matched, name, spike, market_zone) for name in candidates}
         best = min(candidates[2:], key=lambda name: metrics[name]["mae_eur_per_mwh"])
         error = metrics[candidate]["mae_eur_per_mwh"]
@@ -283,6 +343,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
             "accepted": len(matched) == expected and error <= 25
                         and all(error < metrics[name]["mae_eur_per_mwh"] for name in candidates[:2]),
         }
+        if persistence_diagnostics is not None:
+            report[area][WEATHER_PERSISTENCE] = persistence_diagnostics
         optional = []
         if commercial is not None:
             optional.append("commercial")
@@ -309,6 +371,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         "source_sha256": {name: hashlib.sha256(Path(path).read_bytes()).hexdigest()
                           for name, path in sources.items() if path is not None},
     }
+    if weather_features:
+        result["persistence_weather_features"] = list(weather_features)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     if len(predictions):

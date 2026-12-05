@@ -215,6 +215,23 @@ def test_forecast_preflight_checks_price_and_auction_availability(forecast_input
     assert missing_outcome_report["evaluation_price_intervals"] == 0
     assert any(str(evaluation) in issue for issue in missing_outcome_report["issues"])
 
+    features = forecast_inputs / "features.csv"
+    weather = pd.DataFrame({
+        "utc_start": [START], "area": ["A"], "value": [20.0], "native_minutes": [15],
+        "feature": ["wind"], "source_ref": ["test-weather"], "revision_id": ["1"],
+        "available_at_utc": ["2026-03-22T11:01Z"], "published_at_utc": [CUTOFF],
+    })
+    weather.to_csv(features, index=False)
+    delayed_weather = run_forecast_preflight(*args, area="A", min_lead_minutes=60, evaluation_path=evaluation,
+                                             feature_archive=features)
+    assert not delayed_weather["ready"]
+    assert delayed_weather["archived_feature_coverage"]["missing_by_feature"] == {"wind": 1}
+    assert delayed_weather["evaluation_price_intervals"] is None
+    assert all(str(evaluation) not in issue for issue in delayed_weather["issues"])
+    weather["available_at_utc"] = CUTOFF
+    weather.to_csv(features, index=False)
+    assert run_forecast_preflight(*args, area="A", min_lead_minutes=60, feature_archive=features)["ready"]
+
     revisions.loc[0, "available_at_utc"] = "2026-03-22T11:01Z"
     revisions.loc[2, "available_at_utc"] = "2026-03-22T11:59Z"
     revisions.to_csv(prices, index=False)
