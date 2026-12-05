@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -23,6 +24,10 @@ PERSISTENCE = ("previous_day", "previous_week")
 WEATHER_PERSISTENCE = "weather_adjusted_persistence"
 BOOSTED_WEATHER_RESIDUAL = "boosted_weather_residual"
 WEATHER_PRICE_BLEND = "weather_price_blend"
+WEATHER_ANALOG_BLEND = "weather_analog_price_blend"
+WEATHER_ANALOG = "weather_analog_price"
+ANALOG_LOOKBACK_DAYS = 28
+ANALOG_NEIGHBORS = 3
 MINIMUM_TRAINING_QUARTERS = 96
 
 
@@ -138,6 +143,41 @@ def _calendar_features(forecasts, market_zone):
     forecasts["weekend"] = local.dt.dayofweek.ge(5).astype(float)
 
 
+def _weather_analog_prices(forecast, revisions, weather, market_zone, scale_end, holidays):
+    analog = pd.Series(np.nan, index=forecast.index, dtype=float)
+    for _, market in forecast.groupby("area", sort=False):
+        scale_cutoff = market.loc[market[DELIVERY].ge(scale_end), AS_OF].min()
+        fit = market.loc[market[DELIVERY].lt(scale_end) & market[AS_OF].lt(scale_cutoff), list(weather)]
+        spread = fit.quantile(.75) - fit.quantile(.25)
+        spread = spread.loc[np.isfinite(spread) & spread.gt(0)]
+        if spread.empty:
+            continue
+        fields = spread.index
+        local = market[DELIVERY].dt.tz_convert(market_zone).dt.tz_localize(None)
+        non_working = local.dt.dayofweek.ge(5) | local.dt.date.isin(holidays)
+        history = market.set_index(DELIVERY)[[AS_OF, *fields]].assign(non_working=non_working.to_numpy())
+        candidates = []
+        for days in range(1, ANALOG_LOOKBACK_DAYS + 1):
+            preceding = (local - pd.Timedelta(days=days)).dt.tz_localize(
+                market_zone, ambiguous="NaT", nonexistent="NaT",
+            ).dt.tz_convert("UTC")
+            past = history.reindex(preceding).set_axis(market.index)
+            gap = market[fields].sub(past[fields]).div(spread).abs().sum(axis=1, min_count=len(fields))
+            eligible = preceding.lt(market[DELIVERY]) & past[AS_OF].lt(market[AS_OF])
+            eligible &= past.non_working.eq(non_working) & np.isfinite(gap)
+            if not eligible.any():
+                continue
+            lookup = market.loc[eligible, KEY + [AS_OF]].assign(**{DELIVERY: preceding.loc[eligible]})
+            priced = _as_of_price(lookup, revisions, WEATHER_ANALOG, pd.Timedelta(0))
+            candidates.append(priced[[WEATHER_ANALOG]].assign(row=priced.index, distance=gap.loc[eligible], age=days))
+        if candidates:
+            neighbors = pd.concat(candidates).dropna(subset=[WEATHER_ANALOG]).sort_values(["row", "distance", "age"])
+            closest = neighbors.groupby("row", sort=False).head(ANALOG_NEIGHBORS)
+            prices = closest.groupby("row")[WEATHER_ANALOG].agg(["median", "count"])
+            analog.loc[prices.index] = prices["median"].where(prices["count"].eq(ANALOG_NEIGHBORS))
+    return analog
+
+
 def _persistence_weather_changes(forecast, weather_features):
     drivers = ["demand_mw", "weekend", *weather_features]
     changes = [f"_persistence_change_{feature}" for feature in drivers]
@@ -201,22 +241,29 @@ def _fit_boosted_weather_residual(learn, target, weather, changes):
             "uncorrected_intervals": int((~eligible).sum())}
 
 
-def _fit_weather_price_blend(learn, target, weather, changes):
+def _fit_weather_price_blend(learn, target, weather, changes, *, analog=False):
     required = ["previous_day", *weather]
     fields = ["previous_day", *MODEL_FEATURES[2:], *weather, *changes]
+    output = WEATHER_ANALOG_BLEND if analog else WEATHER_PRICE_BLEND
+    if analog:
+        fields.append(WEATHER_ANALOG)
     fitting = learn.dropna(subset=[*required, ACTUAL])
     eligible = target[required].notna().all(axis=1) & target[WEATHER_PERSISTENCE].notna()
-    target[WEATHER_PRICE_BLEND] = target[WEATHER_PERSISTENCE]
+    target[output] = target[WEATHER_PERSISTENCE]
     if len(fitting) < MINIMUM_TRAINING_QUARTERS:
         eligible[:] = False
     if eligible.any():
         model = _weather_boosting_regressor("squared_error")
         model.fit(fitting[fields], fitting[ACTUAL])
-        target.loc[eligible, WEATHER_PRICE_BLEND] = (
+        target.loc[eligible, output] = (
             target.loc[eligible, WEATHER_PERSISTENCE] + model.predict(target.loc[eligible, fields])
         ) / 2
-    return {"training_intervals": len(fitting), "blended_intervals": int(eligible.sum()),
-            "fallback_intervals": int((~eligible).sum())}
+    report = {"training_intervals": len(fitting), "blended_intervals": int(eligible.sum()),
+              "fallback_intervals": int((~eligible).sum())}
+    if analog:
+        report["training_analog_intervals"] = int(fitting[WEATHER_ANALOG].notna().sum())
+        report["forecast_analog_intervals"] = int(target.loc[eligible, WEATHER_ANALOG].notna().sum())
+    return report
 
 
 def _fit_prices(learn, target, features, *, include_hybrid=True):
@@ -268,7 +315,7 @@ def _selection_labels(market, revisions, area, start, end, decision_cutoff):
 
 
 def _select_candidate(development, revisions, area, features, start, end, decision_cutoff, *, persistence_changes=(),
-                      boosted_weather=(), blended_weather=()):
+                      boosted_weather=(), blended_weather=(), analog_blend=False):
     market = development.loc[development.area.eq(area)]
     labels, validation, training_cutoff, expected = _selection_labels(
         market, revisions, area, start, end, decision_cutoff,
@@ -295,6 +342,9 @@ def _select_candidate(development, revisions, area, features, start, end, decisi
     if blended_weather:
         models += (WEATHER_PRICE_BLEND,)
         report[WEATHER_PRICE_BLEND] = _fit_weather_price_blend(labels, tuning, blended_weather, persistence_changes)
+    if analog_blend:
+        models += (WEATHER_ANALOG_BLEND,)
+        report[WEATHER_ANALOG_BLEND] = _fit_weather_price_blend(labels, tuning, blended_weather, persistence_changes, analog=True)
     mae = {name: float(tuning[name].sub(tuning[ACTUAL]).abs().mean()) for name in (*PERSISTENCE, *models)}
     report["mae_eur_per_mwh"] = mae
     return min(models, key=mae.__getitem__), report
@@ -304,7 +354,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
                            spike=200.0, candidate=None, borders=None, commercial=None, feature_archive=None,
                            training_start=None, required_area=None, min_lead_minutes=0, market_timezone="UTC",
                            selection_start=None, evaluation_path=None, persistence_weather_features=(),
-                           boosted_weather_residual=False, weather_price_blend=False):
+                           boosted_weather_residual=False, weather_price_blend=False, weather_analog_price=False,
+                           weather_analog_holidays=()):
     start, end = map(_quarter_hour, (holdout_start, holdout_end))
     if end <= start or not np.isfinite(spike) or spike <= 0:
         raise ValueError("Provide a nonempty holdout window and a positive spike threshold")
@@ -331,14 +382,19 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         raise ValueError("Select distinct weather-adjusted persistence features from an archived feature file")
     if boosted_weather_residual and not weather_features:
         raise ValueError("Boosted weather residuals require archived persistence weather features")
-    if weather_price_blend and not weather_features:
+    if (weather_price_blend or weather_analog_price) and not weather_features:
         raise ValueError("The weather price blend requires archived persistence weather features")
+    if weather_analog_holidays and not weather_analog_price:
+        raise ValueError("Weather analog holiday dates require the weather analog price candidate")
+    holidays = {date.fromisoformat(value) for value in weather_analog_holidays}
     boosted_weather = weather_features if boosted_weather_residual else ()
-    blended_weather = weather_features if weather_price_blend else ()
+    blended_weather = weather_features if weather_price_blend or weather_analog_price else ()
     if boosted_weather:
         models += (BOOSTED_WEATHER_RESIDUAL,)
     if blended_weather:
         models += (WEATHER_PRICE_BLEND,)
+    if weather_analog_price:
+        models += (WEATHER_ANALOG_BLEND,)
     if candidate is not None and candidate not in models:
         raise ValueError("Select an enabled model as the acceptance candidate before scoring")
     forecast = _read_csv(forecast_path, [DELIVERY, AS_OF, GATE], [STRUCTURAL, "demand_mw"])
@@ -359,6 +415,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     additional = []
     if feature_archive is not None:
         reserved = set(forecast.columns) | {ACTUAL, "commercial", *MODEL_FEATURES, *models}
+        if weather_analog_price:
+            reserved.add(WEATHER_ANALOG)
         forecast, additional = _archived_features(feature_archive, forecast, reserved)
     _calendar_features(forecast, market_zone)
     features = [*MODEL_FEATURES, *additional]
@@ -367,6 +425,10 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         if not set(weather_features) <= set(additional):
             raise ValueError("Every weather-adjusted persistence feature must be present in the feature archive")
         persistence_changes = _persistence_weather_changes(forecast, weather_features)
+    if weather_analog_price:
+        forecast[WEATHER_ANALOG] = _weather_analog_prices(
+            forecast, revisions, weather_features, market_zone, selection or start, holidays,
+        )
     holdout = forecast.loc[forecast[DELIVERY].ge(start) & forecast[DELIVERY].lt(end)].copy()
     if holdout.empty:
         raise ValueError("No price forecasts in the requested holdout")
@@ -381,6 +443,7 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         candidate, selection_metrics = _select_candidate(
             development, revisions, required_area, features, selection, start, fit_cutoff,
             persistence_changes=persistence_changes, boosted_weather=boosted_weather, blended_weather=blended_weather,
+            analog_blend=weather_analog_price,
         )
     training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY)
     evaluation = _price_snapshot(revisions) if evaluation_path is None else _read_evaluation_prices(evaluation_path)
@@ -412,6 +475,9 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         blend_diagnostics = None
         if blended_weather:
             blend_diagnostics = _fit_weather_price_blend(labels, matched, blended_weather, persistence_changes)
+        analog_diagnostics = None
+        if weather_analog_price:
+            analog_diagnostics = _fit_weather_price_blend(labels, matched, blended_weather, persistence_changes, analog=True)
         metrics = {name: _score(matched, name, spike, market_zone) for name in candidates}
         best = min(candidates[2:], key=lambda name: metrics[name]["mae_eur_per_mwh"])
         error = metrics[candidate]["mae_eur_per_mwh"]
@@ -428,6 +494,9 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         if blend_diagnostics is not None:
             report[area][WEATHER_PRICE_BLEND] = blend_diagnostics
         optional = []
+        if analog_diagnostics is not None:
+            report[area][WEATHER_ANALOG_BLEND] = analog_diagnostics
+            optional.append(WEATHER_ANALOG)
         if commercial is not None:
             optional.append("commercial")
             shared = matched.dropna(subset=["commercial"])
@@ -455,6 +524,12 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     }
     if weather_features:
         result["persistence_weather_features"] = list(weather_features)
+    if weather_analog_price:
+        result["weather_analog"] = {
+            "lookback_calendar_days": ANALOG_LOOKBACK_DAYS, "neighbors": ANALOG_NEIGHBORS,
+            "non_working_dates": sorted(value.isoformat() for value in holidays),
+            "weather_scale_delivery_end_exclusive_utc": (selection or start).isoformat(),
+        }
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     if len(predictions):
