@@ -84,6 +84,22 @@ python -m euroenergy entsoe-import --kind load --area DE-LU --verified-update-ti
 
 Use `de-lu-observed-prices.csv` for preflight and benchmarking. The load export provides the DE-LU rows for the auction input folder's `demand.csv`. Include demand rows for every other modeled zone in that folder's market definition. The separate [wind and solar export](https://transparencyplatform.zendesk.com/hc/en-us/articles/36495298181649-GenerationForecastsForWindAndSolar-14-1-D-r3) groups multiple forecast horizons alongside one update field. Use publication evidence for the specific forecast value before adding it to a pre-auction archive.
 
+### Dated ENTSO-E A44 price captures
+
+Use the original A44 XML files with a manifest that records each file's documented public availability time and SHA-256. Paths in the manifest are relative to its directory. The delivery bounds are UTC, and the end is exclusive.
+
+```csv
+file,delivery_start_utc,delivery_end_utc,available_at_utc,sha256,source_ref
+```
+
+Set `--start` and `--end` to the permitted delivery window. The importer validates the manifest's windows before opening any XML file. It checks the checksum, bidding zone, auction sequence, document creation time and full native quarter-hour coverage before writing the revision CSV. Variable-block values carry forward from each declared starting interval. A capture time establishes when the captured value was available. It leaves the original market publication time unknown. [ENTSO-E time-series curve specification](https://www.entsoe.eu/Documents/EDI/Library/Introduction_of_different_time_series_v1.4.1.pdf#page=12)
+
+```powershell
+python -m euroenergy entsoe-price-snapshots --manifest data/local/price-captures.csv --area DE-LU --price-sequence 1 --start 2025-12-24T23:00Z --end 2026-04-12T22:00Z --output outputs/pilot/de-lu-development-price-revisions.csv
+```
+
+Pass the normalized revision CSV to `forecast-development --price-revisions` for pre-holdout comparisons. With `--include-merit-order`, use `--merit-calibration-end` to set the UTC split between offer-curve fitting and the separate residual fitting period. The input-only preflight reports any coverage gaps before the release benchmark.
+
 ### Model comparison
 
 The optional `--evaluation-prices` file supplies `area,utc_start,observed_price_eur_per_mwh` for holdout scoring. Use `smard-prices` to normalize an English DE-LU quarter-hour SMARD export. The scoring file has no input availability timestamps. Lagged prices, training labels and candidate selection continue to use `--actual-revisions` and the relevant cutoff times. Preflight can check evaluation coverage independently of revision coverage.

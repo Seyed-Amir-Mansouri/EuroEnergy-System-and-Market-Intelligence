@@ -15,8 +15,9 @@ from euroenergy.entsoe_outages import FEATURES as OUTAGE_FEATURES, reconstruct_o
 from euroenergy.entsoe_schedule import EIC
 from euroenergy.forecast_benchmark import (
     ACTUAL, AS_OF, KEY, MODELS, MODEL_FEATURES, PERSISTENCE, STRUCTURAL, _archived_features, _as_of_price,
-    _calendar_features, _fit_hybrid, _fit_prices, _price_snapshot, _read_evaluation_prices, _score,
+    _calendar_features, _fit_hybrid, _fit_prices, _price_snapshot, _read_csv, _read_evaluation_prices, _score,
 )
+from euroenergy.replay import _quarter_hour
 
 
 AREA = "DE-LU"
@@ -115,10 +116,10 @@ def _clear_merit_order(rows, offers):
     return prices
 
 
-def _compare_merit_order(fit, prices, training, matched):
-    observed, cutoff = _merit_order_inputs(fit, prices, MERIT_CALIBRATION_END)
+def _compare_merit_order(fit, prices, training, matched, calibration_end=MERIT_CALIBRATION_END):
+    observed, cutoff = _merit_order_inputs(fit, prices, calibration_end)
     bids = _estimate_offers(observed)
-    residual_training = training.loc[training[DELIVERY].ge(MERIT_CALIBRATION_END)
+    residual_training = training.loc[training[DELIVERY].ge(calibration_end)
                                      & training[AS_OF].ge(cutoff)].copy()
     if len(residual_training) < 96:
         raise ValueError("The merit-order hybrid needs 96 earlier residual training intervals")
@@ -133,7 +134,7 @@ def _compare_merit_order(fit, prices, training, matched):
     omitted = (gain.sum() - daily["sum"]) / (len(gain) - daily["size"]).replace(0, np.nan)
     return bids.assign(calibrated_as_of_utc=cutoff), {
         "basis": "Monotone zonal offer blocks inferred from earlier recorded demand and price pairs",
-        "calibration_delivery_end_exclusive_utc": MERIT_CALIBRATION_END.isoformat(),
+        "calibration_delivery_end_exclusive_utc": calibration_end.isoformat(),
         "calibration_labels_available_as_of_utc": cutoff.isoformat(),
         "calibration_intervals": len(observed), "hybrid_training_intervals": len(residual_training),
         "hybrid_vs_ridge": {
@@ -146,15 +147,34 @@ def _compare_merit_order(fit, prices, training, matched):
 
 
 def run_de_lu_development(archive_root, evaluation_prices, output, *, include_outages=False, walk_forward=False,
-                          include_merit_order=False, feature_archive=None, price_sequence=None):
+                          include_merit_order=False, feature_archive=None, price_sequence=None, price_revisions=None,
+                          merit_calibration_end=None):
     """Compare models on development dates under the recorded timestamp assumptions."""
     archive_root, output = map(Path, (archive_root, output))
     if price_sequence is not None and price_sequence < 1:
         raise ValueError("Select a positive auction sequence")
-    prices, price_sources = _read_revisions(archive_root, "prices", SOURCE_UPDATE, FIT_START - pd.Timedelta(days=7),
-                                            price_sequence=price_sequence)
-    if price_sequence is not None:
-        price_sources["price_sequence"] = price_sequence
+    calibration_end = MERIT_CALIBRATION_END
+    if merit_calibration_end is not None:
+        calibration_end = _quarter_hour(merit_calibration_end)
+        if not include_merit_order or not FIT_START < calibration_end < DEVELOPMENT_START:
+            raise ValueError("Choose a merit-order calibration split strictly inside the initial fitting period")
+    if price_revisions is None:
+        prices, price_sources = _read_revisions(
+            archive_root, "prices", SOURCE_UPDATE, FIT_START - pd.Timedelta(days=7), price_sequence=price_sequence,
+        )
+        price_basis = "recorded UpdateTime(UTC)"
+        if price_sequence is not None:
+            price_sources["price_sequence"] = price_sequence
+    else:
+        if price_sequence is not None:
+            raise ValueError("Select the auction sequence when preparing the normalized price revisions")
+        price_path = Path(price_revisions)
+        prices = _read_csv(price_path, [DELIVERY, AVAILABLE], [ACTUAL])
+        if (not prices.area.eq(AREA).all() or prices[DELIVERY].ge(DEVELOPMENT_END).any()
+                or prices[AVAILABLE].ge(DEVELOPMENT_END).any() or prices.duplicated([*KEY, AVAILABLE]).any()):
+            raise ValueError("Supply unique DE-LU price revisions and availability times from before the holdout")
+        price_sources = {"inputs": [{"path": str(price_path), "sha256": hashlib.sha256(price_path.read_bytes()).hexdigest()}]}
+        price_basis = "declared availability in the normalized revision archive"
     pre_gate_prices = prices[AVAILABLE].lt(_day_before(prices[DELIVERY], 12))
     price_sources["removed_pre_gate_rows"] = int(pre_gate_prices.sum())
     prices = prices.loc[~pre_gate_prices]
@@ -210,7 +230,7 @@ def run_de_lu_development(archive_root, evaluation_prices, output, *, include_ou
         matched = matched.join(rolling, validate="one_to_one")
         models += tuple(rolling.columns)
     if include_merit_order:
-        bids, merit_order = _compare_merit_order(fit, prices, training, matched)
+        bids, merit_order = _compare_merit_order(fit, prices, training, matched, calibration_end)
         models += ("merit_order_proxy", "merit_order_hybrid")
     report = {
         "study": "de_lu_statistical_development",
@@ -228,7 +248,7 @@ def run_de_lu_development(archive_root, evaluation_prices, output, *, include_ou
         "development_intervals": len(matched),
         "holdout_scored": False,
         "availability_basis": {
-            "prices": "recorded UpdateTime(UTC)",
+            "prices": price_basis,
             "demand": "recorded EvolutionDateTime(UTC)",
             "publication_semantics_verified": False,
             "auction_gate_exceptions_verified": False,

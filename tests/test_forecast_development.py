@@ -1,4 +1,5 @@
 import pandas as pd
+import pytest
 
 from euroenergy import forecast_development
 from euroenergy.day_ahead import AVAILABLE, DELIVERY
@@ -17,6 +18,21 @@ def test_development_evaluation_leaves_holdout_prices_unparsed(tmp_path):
     observations = _read_evaluation_prices(source, delivery_window=window)
 
     assert observations[ACTUAL].tolist() == [25]
+
+
+def test_development_price_capture_must_be_available_before_the_holdout(tmp_path):
+    source = tmp_path / "revisions.csv"
+    pd.DataFrame({
+        "area": ["DE-LU"],
+        DELIVERY: ["2026-04-12T21:45Z"],
+        AVAILABLE: ["2026-04-12T22:00Z"],
+        ACTUAL: [25.0],
+    }).to_csv(source, index=False)
+
+    with pytest.raises(ValueError, match="before the holdout"):
+        forecast_development.run_de_lu_development(
+            tmp_path, tmp_path / "outcomes.csv", tmp_path / "results", price_revisions=source,
+        )
 
 
 def test_daily_refit_uses_only_labels_recorded_by_that_forecast_cutoff(monkeypatch):

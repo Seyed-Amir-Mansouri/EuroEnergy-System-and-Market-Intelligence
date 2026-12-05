@@ -5,6 +5,7 @@ import json
 
 from euroenergy.day_ahead import run_day_ahead_forecast, run_forecast_archive
 from euroenergy.entsoe_import import import_entsoe_exports
+from euroenergy.entsoe_price_snapshots import import_price_snapshots
 from euroenergy.entsoe_schedule import EIC, run_swiss_dayahead_audit
 from euroenergy.entsoe_units import run_unit_availability
 from euroenergy.eraa_bridge import ANCHORS, import_eraa_anchor
@@ -77,6 +78,7 @@ def main():
     forecast_grid = commands.add_parser("forecast-grid-check", help="Check a pre-auction forecast on the nodal grid")
     forecast_archive = commands.add_parser("forecast-archive", help="Run a calendar of pre-auction forecasts")
     entsoe_import = commands.add_parser("entsoe-import", help="Import timestamped ENTSO-E prices or day-ahead load")
+    entsoe_snapshots = commands.add_parser("entsoe-price-snapshots", help="Import dated ENTSO-E A44 price captures")
     smard_import = commands.add_parser("smard-prices", help="Import German day-ahead prices for holdout scoring")
     forecast_preflight = commands.add_parser("forecast-preflight", help="Check archive coverage before a forecast backtest")
     benchmark = commands.add_parser("forecast-benchmark", help="Backtest pre-auction prices on a chronological holdout")
@@ -227,6 +229,13 @@ def main():
     evidence.add_argument("--verified-update-times", action="store_true",
                           help="Use row update times verified against original publications")
     evidence.add_argument("--snapshot-utc", help="Documented UTC time when all supplied values were accessible")
+    entsoe_snapshots.add_argument("--manifest", required=True, help="CSV of verified capture times, files and checksums")
+    entsoe_snapshots.add_argument("--area", required=True, help="Bidding zone to import")
+    entsoe_snapshots.add_argument("--area-code", help="ENTSO-E EIC code for an area without a built-in mapping")
+    entsoe_snapshots.add_argument("--price-sequence", type=int, required=True, help="Identified day-ahead price sequence")
+    entsoe_snapshots.add_argument("--start", required=True, help="First permitted UTC delivery quarter")
+    entsoe_snapshots.add_argument("--end", required=True, help="Exclusive permitted UTC delivery end")
+    entsoe_snapshots.add_argument("--output", required=True, help="Normalized revision CSV")
     smard_import.add_argument("--input", required=True, help="English SMARD quarter-hour price CSV")
     smard_import.add_argument("--output", required=True, help="UTC evaluation prices CSV")
     forecast_preflight.add_argument("--calendar", required=True, help="CSV of auction cutoffs and input folders")
@@ -261,8 +270,11 @@ def main():
     development.add_argument("--include-outages", action="store_true", help="Test features from ENTSO-E generation notices")
     development.add_argument("--walk-forward", action="store_true", help="Test daily refits within the development period")
     development.add_argument("--include-merit-order", action="store_true", help="Test a DE-LU market-clearing proxy fitted on earlier vintages")
+    development.add_argument("--merit-calibration-end", help="Exclusive UTC end of the proxy's offer-curve fitting period")
     development.add_argument("--feature-archive", help="Test additional features on the common development intervals")
-    development.add_argument("--price-sequence", type=int, help="Use an explicitly identified day-ahead price sequence")
+    development_prices = development.add_mutually_exclusive_group()
+    development_prices.add_argument("--price-sequence", type=int, help="Use an explicitly identified day-ahead price sequence")
+    development_prices.add_argument("--price-revisions", help="Use a normalized pre-holdout price revision CSV")
     development.add_argument("--output", required=True)
     forecast_weather.add_argument("--archive-root", required=True, help="Cache for original GRIB fields and S3 receipts")
     forecast_weather.add_argument("--start", required=True, help="First delivery quarter in UTC")
@@ -489,6 +501,15 @@ def main():
         except (OSError, ValueError) as error:
             entsoe_import.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
+    elif args.command == "entsoe-price-snapshots":
+        try:
+            summary = import_price_snapshots(
+                args.manifest, args.output, args.start, args.end, area=args.area,
+                sequence=args.price_sequence, area_code=args.area_code,
+            )
+        except (OSError, ValueError) as error:
+            entsoe_snapshots.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
     elif args.command == "smard-prices":
         try:
             summary = import_smard_prices(args.input, args.output)
@@ -523,7 +544,9 @@ def main():
             summary = run_de_lu_development(args.archive_root, args.evaluation_prices, args.output,
                                             include_outages=args.include_outages, walk_forward=args.walk_forward,
                                             include_merit_order=args.include_merit_order,
-                                            feature_archive=args.feature_archive, price_sequence=args.price_sequence)
+                                            feature_archive=args.feature_archive, price_sequence=args.price_sequence,
+                                            price_revisions=args.price_revisions,
+                                            merit_calibration_end=args.merit_calibration_end)
         except (OSError, ValueError, KeyError) as error:
             development.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
