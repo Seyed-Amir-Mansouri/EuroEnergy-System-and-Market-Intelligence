@@ -16,7 +16,7 @@ The pilot is ready for release when the frozen holdout meets the price criteria 
 
 The Luxembourg open-data captures supply timestamped DE-LU prices for 7,392 of the 12,476 quarters in the preflight window. The input-only preflight still requires the remaining observed revisions and the verified auction calendar, and the holdout remains sealed. The meter and controlled price-driver checks reproduced locally. Both earlier conditioned European dispatch cases ran all 844,224 quarter-hours through 2050. Calibration of the continuous case remains open.
 
-The live reserve replay passed the full 2030 and 2031 calendar-year balance checks. Reserve carryover lowered modeled unserved energy by 183.28 GWh over 2031. A separate 2050 soft-target trial completed the full planning-year comparison and increased price MAE by 0.27 EUR/MWh and unserved energy by 131.98 GWh. Adding a northern Norway target in the May sensitivity matched the original control's unserved energy and lowered its price MAE by 0.37 EUR/MWh. The first 288 quarters of the German–Dutch replay passed the nodal balance and thermal checks, with national MAE of 750 MW against the meter compared with 781 MW for the day-ahead schedule. The longer replays remain in progress.
+The live reserve replay passed the full 2030 and 2031 calendar-year balance checks. Reserve carryover lowered modeled unserved energy by 183.28 GWh over 2031. The original two-target 2050 trial increased full-year price MAE by 0.27 EUR/MWh and unserved energy by 131.98 GWh. The trial with a third target in northern Norway lowered price MAE by 0.66 EUR/MWh through September and reduced unserved energy by 0.41 GWh. The first 384 quarters of the German–Dutch replay passed the nodal balance and thermal checks, with national MAE of 719 MW against the meter compared with 811 MW for the day-ahead schedule. The longer replays remain in progress.
 
 The latest TYNDP imports add duration-limited demand response, fixed generation reductions, zonal prosumer input profiles and dated electrolyzer connection limits. The duration-only and thermal-plus-prosumer cases and the revised electrolyzer allocation have passed the 2050 calendar-year balance and duration audits. The revised allocation reduced annual shortfall, with a price gap remaining against the published hourly reference. The corresponding continuous replay is still running.
 
@@ -89,6 +89,8 @@ python -m euroenergy forecast-preflight @preflight --evaluation-prices data/loca
 if ($LASTEXITCODE -ne 0) { throw 'Forecast evaluation coverage check failed.' }
 python -m euroenergy forecast-benchmark --forecasts outputs/pilot/de-lu-forecast/forecasts.csv --actual-revisions data/local/de-lu-observed-prices.csv --evaluation-prices data/local/de-lu-smard-evaluation-prices.csv --training-start 2025-12-31T23:00Z --selection-start 2026-03-15T23:00Z --required-area DE-LU --min-lead-minutes 60 --market-timezone Europe/Berlin --holdout-start 2026-04-12T22:00Z --holdout-end 2026-05-10T22:00Z --output outputs/pilot/de-lu-holdout
 ```
+
+To include the weather-adjusted persistence candidate in selection, add `--feature-archive outputs/pilot/verification-2026-12-04/de-lu-gfs-pilot-inputs/features.csv` to both preflight calls and the benchmark. Also pass `--persistence-weather-features gfs_shortwave_w_per_m2 gfs_temperature_c gfs_wind_speed_cubed` to the benchmark. Preflight must pass using the actual calendar cutoffs, and selection and acceptance still require the complete matched quarters and the two persistence benchmarks above.
 
 The 3 December 2026 preflight verified SMARD observations for all 12,476 expected delivery intervals, including all 2,688 holdout intervals. The import maps the native local clock to UTC and preserves the 92-quarter-hour spring clock-change day. The SMARD file supplies holdout outcomes. Training, model selection, and persistence still require publication times for earlier prices. The remaining files are `data/local/de-lu-auction-calendar.csv` and `data/local/de-lu-observed-prices.csv`. The readiness result is in `outputs/pilot/de-lu-preflight.json`. [SMARD time conventions](https://www.smard.de/en/switch-to-summer-time-on-smard-216450)
 
@@ -611,9 +613,13 @@ The latest full regression run passed all 122 tests with `python -m pytest -q`. 
 
 The regression run after adding the A44 importer and development option passed all 127 tests. The new tests cover variable-block expansion across the 92-quarter daylight-saving day, capture timestamps, fixed-block completeness and rejection of XML deliveries outside the permitted window. Joblib reported the same Windows warning.
 
+The regression run after adding weather-adjusted persistence and feature preflight passed all 129 tests. It exercised model selection before a synthetic holdout, previous-day feature timing by area and withholding evaluation inputs when a weather forecast misses its cutoff.
+
 A focused run of the grid, schedule-anchor and replay tests passed all 29 tests after the dated outage and redispatch checks.
 
 The 5 December price-driver reruns reproduced all five CSVs and the summary byte for byte across 14 cases and 672 quarters from 23 through 29 March 2026 UTC. See `price-drivers-local-checkpoint-2026-12-05/sha256-comparison.json` and `price-drivers-calendar-reserve-checkpoint/sha256-comparison.json`.
+
+The rerun after the A44 changes matched those same six files byte for byte. See `price-drivers-a44-checkpoint/sha256-comparison.json`.
 
 A fresh default market replay supplied the same price-driver inputs over the same week. All five price-driver CSVs matched byte for byte and all summary results were identical. The summary records new source hashes for the replay summary and border table because the current replay includes extra offer and transfer metadata and directional limit columns. The audit verified both sets of source hashes and all 46,368 common exchange rows. See `dutch-schedule-regression/result-reproduction-audit.json`.
 
@@ -710,6 +716,7 @@ $gridJournal = "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-
 python -c $gridPython "$gridChecks/replay_dutch_control_area_metered.py" --full-week --regional --german-schedules > $gridJournal
 python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --quarters 192
 python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --quarters 288
+python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --quarters 384
 python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --require-full-week
 ```
 
@@ -720,6 +727,8 @@ The first 132 quarters through 09:00 UTC on 24 March passed the nodal balance an
 The first two UTC days covered 192 quarters and reproduced four preselected snapshots. All branches met their thermal limits and maximum nodal imbalance was below 0.000008 MW. The market solve recorded unserved energy in 166 quarters, with zero nodal shortfall or artificial balancing. Against the meters, national MAE was 715.21 MW for modeled flow, 604.86 MW for the day-ahead schedule and 747.05 MW for total nominations. Modeled MAE was 652.25 MW for TenneT Germany and 725.54 MW for Amprion. Both were lower than their respective day-ahead errors. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-192-quarters.json`.
 
 The first three UTC days covered 288 quarters, including four preselected snapshots. The modeled national MAE was 750.07 MW, compared with 781.03 MW for the day-ahead schedule and 1,018.49 MW for total nominations. On the 53 quarters free of market shortfall and artificial balancing, the national model and total nominations had MAE of 999.47 and 1,136.67 MW. Across the full prefix, the market solve recorded shortfall in 230 quarters and used artificial balancing in five. The nodal solve had zero shortfall or artificial balancing, all branches met thermal limits, and maximum balance residual was below 0.000048 MW. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-288-quarters.json`.
+
+The first four UTC days covered 384 quarters and reproduced eight preselected snapshots. The national MAE was 719.05 MW for the model, 810.73 MW for the day-ahead schedule and 999.36 MW for total nominations. The market solve had shortfall in 322 quarters and artificial balancing in five. All branches met their thermal limits and the nodal solve had zero shortfall and zero artificial balancing. The national model and total nominations scored 995.15 and 1,083.86 MW on the 57 quarters free of market shortfall and artificial balancing. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-384-quarters.json`.
 
 ```powershell
 $sample = Get-Content -Raw -LiteralPath "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-area-national-sample-replay.json" | ConvertFrom-Json
@@ -806,6 +815,12 @@ The capture-based development comparison fitted the statistical models on 3,744 
 
 A separate fixed-fit model adjusted the previous-day price for day-to-day changes in forecast demand and weather. It fitted 4,512 earlier quarters using labels available by 15 March at 10:00 UTC. On the same 580 development quarters, the lag with ridge correction scored 22.46 EUR/MWh, and the lag with gradient-boosted correction scored 24.14 EUR/MWh. Both beat the two persistence benchmarks on these seven development days. Omitting each delivery day in turn gave ridge-correction MAEs from 18.81 to 24.17 EUR/MWh. Over the broader 1,632 quarters with an eligible previous-day price, ridge correction scored 33.38 EUR/MWh against 43.10 for previous-day persistence. A separately fitted weather-only correction for the 384 quarters with incomplete load inputs lowered that broader MAE to 28.94 EUR/MWh. The calendar preflight and acceptance benchmark remain pending. See `de-lu-price-capture-lag-correction-development/metrics.json`.
 
+The benchmark implementation reproduced both archived ridge-correction samples to within 0.000000000001 EUR/MWh per quarter. The combined GFS feature file contains all three predictors for each of the 12,476 pilot quarters. The benchmark selected them all by the standard 11:00 Berlin cutoff, with the latest available at least 186.95 minutes earlier. The input-only preflight with the weather archive still found zero calendar cutoffs to check and 7,392 observed-price quarters. No holdout outcome files were opened. See `de-lu-price-capture-lag-correction-development/benchmark-model-reproduction.json`, `de-lu-gfs-pilot-inputs/coverage-audit.json` and `de-lu-public-snapshot-metadata/luxembourg-and-gfs-input-only-preflight.json`.
+
+The ENTSO-E `DayAheadTotalLoadForecast_6.1.B_ValueHistory_r3` archive contains forecasts for the four German control areas and Creos Luxembourg. At the standard cutoff, their sum matched the zone forecast within 1 MW on 11,327 of 11,328 overlapping quarters. The complete sum was unavailable for every quarter where the zone forecast was unavailable. The date-by-date receipt lists the 1,148 missing quarters and the component revisions. See `de-lu-control-area-load-vintages/coverage-audit.json`. [ENTSO-E's day-ahead load series](https://transparencyplatform.zendesk.com/hc/en-us/articles/16647979768084-Actual-Total-Load-Day-ahead-Per-Bidding-Zone-6-1-A-B)
+
+The 288 acceptance-period load gaps fall on 19–21 April 2026. All four other control areas had earlier forecasts on those dates. The first recorded TransnetBW versions for those three delivery days were at 09:16:54, 12:54:19 and 17:45:13 UTC on 20 April. TransnetBW's public Total Load export is described as operational measurements and its Vertical Network Load is a separate series. Both April export HEAD requests returned HTTP 200. HEAD requests for the 18–20 April early TransnetBW load runs from Spotmarket-Forecast returned HTTP 503. The missing original day-ahead records were excluded. See `de-lu-control-area-load-vintages/transnetbw-official-product-audit.json` and `transnetbw-alternative-access.json`. [TransnetBW transparency figures](https://www.transnetbw.de/en/transparency/market-data/key-figures) · [Spotmarket-Forecast API](https://spotmarket-forecast.de/#api)
+
 ```powershell
 $verify = 'outputs/pilot/verification-2026-12-04'
 $meta = "$verify/de-lu-public-snapshot-metadata"
@@ -817,6 +832,9 @@ python -m euroenergy entsoe-price-snapshots --manifest "$meta/luxembourg-price-d
 python -c $localPython "$meta/audit_luxembourg_development_price_captures.py"
 python -m euroenergy forecast-development --archive-root data/raw/entsoe --evaluation-prices "$meta/development-outcomes-only.csv" --price-revisions "$meta/luxembourg-price-development-revisions.csv" --feature-archive "$verify/de-lu-gfs-development/features.csv" --include-merit-order --merit-calibration-end 2026-02-15T23:00Z --output "$verify/de-lu-luxembourg-price-capture-development"
 python -c $localPython "$verify/develop_de_lu_price_capture_lag_correction.py"
+python -c $localPython "$verify/verify_de_lu_weather_persistence_candidate.py"
+python -c $localPython "$verify/combine_de_lu_pilot_weather_inputs.py"
+python -c $localPython "$verify/audit_de_lu_control_area_load_vintages.py"
 python -m euroenergy forecast-preflight --calendar data/local/de-lu-auction-calendar.csv --actual-revisions "$meta/luxembourg-price-development-revisions.csv" --area DE-LU --start 2025-12-31T23:00Z --end 2026-05-10T22:00Z --min-lead-minutes 60 --output "$meta/luxembourg-price-captures-input-only-preflight.json"
 ```
 
@@ -1442,6 +1460,12 @@ The first-quarter annual NON1 comparison covered 8,640 quarters, 90 checkpoints 
 
 The audit through 31 May extended to 14,496 quarters and 3,171 weighted demand-response band-day limits per case. The three-target case matched the no-target control's 494.43 MWh of modeled unserved load and lowered price MAE from 40.05 to 39.32 EUR/MWh. Both cases used zero artificial balancing. The audit verified 151 daily targets for each of the three stores and reproduced the hard limit envelope in both cases. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-06-01T0000-audit.json`.
 
+The audit through 31 July covered 20,352 quarters and 4,452 band-day limits per case. The three-target case lowered MAE from 36.36 to 35.63 EUR/MWh and modeled unserved energy from 218.36 to 217.95 GWh. Both runs had zero artificial balancing. The audit verified the hard envelope and 212 dated targets for each store. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-08-01T0000-audit.json`.
+
+The audit through 31 August extended to 23,328 quarters and 5,103 band-day limits per case. The three-target case lowered MAE from 35.53 to 34.86 EUR/MWh and modeled unserved energy from 218.61 to 218.20 GWh. Both cases again used zero artificial balancing and reproduced the hard reserve envelope. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-09-01T0000-audit.json`.
+
+The audit through 30 September covered 26,208 quarters and 5,733 weighted demand-response band-day limits in each case. The three-target case lowered price MAE from 34.92 to 34.26 EUR/MWh and modeled unserved energy from 218.67 to 218.26 GWh. The audit verified 273 dated targets per store, the common hard reserve envelope and zero artificial balancing. See `continuous-2050-calendar-soft-reserve-bridge-non1-full-year-stock-sensitivity-through-2050-10-01T0000-audit.json`.
+
 ```powershell
 $localPython = "import sys,runpy; from pathlib import Path; p=Path(sys.argv.pop(1)).absolute(); sys.path.insert(0, chr(92)*2+chr(63)+chr(92)+str(p.parent)); runpy.run_path(str(p),run_name='__main__')"
 $balanceAudit = 'outputs/pilot/verification-2026-12-04/verify_continuous_archive.py'
@@ -1473,6 +1497,9 @@ if (!(Test-Path -LiteralPath "$annualStockCase.receipt.json")) { python -c $loca
 python -m euroenergy scenario --inputs "$annualStockCase.json" --start 2049-12-31T00:00Z --end 2050-12-31T23:00Z --lookahead-hours 48 --compact --no-cache --output "$annualStockCase"
 python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py" --until 2050-01-06T00:00Z
 python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py" --until 2050-06-01T00:00Z
+python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py" --until 2050-08-01T00:00Z
+python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py" --until 2050-09-01T00:00Z
+python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py" --until 2050-10-01T00:00Z
 python -c $localPython "$root/audit_2050_non1_full_year_stock_sensitivity.py"
 ```
 
