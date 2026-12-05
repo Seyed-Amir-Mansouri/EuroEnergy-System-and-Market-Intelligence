@@ -160,6 +160,21 @@ def _storage_interpolation(phases, timeline):
     return next_profiles, weights
 
 
+def _profile_clocks(timeline):
+    hour = timeline.hour.to_numpy()
+    quarter = hour * 4 + timeline.minute.to_numpy() // 15
+    day = timeline.dayofyear.to_numpy() - 1
+    leap = timeline.is_leap_year
+    past_feb = timeline.month.to_numpy() > 2
+    leap_day = (timeline.month.to_numpy() == 2) & (timeline.day.to_numpy() == 29)
+    annual_365 = (day - (leap & (past_feb | leap_day))) * PER_DAY + quarter
+    annual_366 = (day + (~leap & past_feb)) * PER_DAY + quarter
+    return {1: np.zeros(len(timeline), dtype=int), 24: hour, PER_DAY: quarter,
+            PER_WEEK: timeline.dayofweek.to_numpy() * PER_DAY + quarter,
+            365 * 24: annual_365 // 4, 366 * 24: annual_366 // 4,
+            365 * PER_DAY: annual_365, 366 * PER_DAY: annual_366}
+
+
 def _slice_inputs(indices, names, profiles, clocks):
     n = len(indices)
     first = next(iter(profiles.values()))
@@ -247,7 +262,8 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
         target, penalty = reservoir_targets
         if np.any(target.reshape(-1, quarters, len(initial))[:, :-1]):
             return None
-        hourly_targets = target[quarters - 1::quarters], penalty
+        hourly_penalty = penalty[quarters - 1::quarters] if penalty.ndim == 2 else penalty
+        hourly_targets = target[quarters - 1::quarters], hourly_penalty
     hourly_limits = ()
     if certify_demand_response_with_lp and all(
         limit.start % quarters == limit.stop % quarters == limit.quarters % quarters == 0
@@ -427,6 +443,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         fields.update(dict.fromkeys(DATED_STORAGE_FIELDS, stores.index))
     profiles = _profiles(config["profiles"], fields)
     declared_targets = config.get("reservoir_minimum_target_mwh_by_profile", {})
+    target_years = config.get("reservoir_minimum_target_year_by_profile", {})
+    if (not isinstance(target_years, dict) or target_years.keys() - declared_targets.keys()
+            or any(type(year) is not int or not 1 <= year <= 9999 for year in target_years.values())):
+        raise ValueError("Reservoir target years require an explicit target profile and a UTC calendar year")
     explicit_targets = {}
     explicit_stores = {name for targets in declared_targets.values() for name in targets}
     if declared_targets:
@@ -439,6 +459,14 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         )
         if any(np.any(vector < 0) for (columns,) in explicit_targets.values() for vector in columns):
             raise ValueError("Explicit reservoir targets must be nonnegative")
+    declared_target_costs = config.get("reservoir_minimum_penalty_eur_per_mwh_by_profile", {})
+    target_costs_by_profile = {}
+    for label, overrides in declared_target_costs.items():
+        values = pd.Series(overrides, dtype=float)
+        if (label not in declared_targets or not set(values.index) <= declared_targets[label].keys()
+                or not ((values > 0) & (values < VALUE_OF_LOST_LOAD)).all()):
+            raise ValueError(f"{label}: reservoir penalty overrides require explicit targets and penalties below the value of lost load")
+        target_costs_by_profile[label] = values.combine_first(target_penalties).reindex(stores.index, fill_value=0).to_numpy()
     # Explicit targets leave the dated physical minimum intact in every phase for that reservoir.
     legacy_target_columns = target_columns & ~stores.index.isin(explicit_stores)
     declared_water_values = config.get("reservoir_terminal_value_eur_per_mwh_by_profile", {})
@@ -452,11 +480,16 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     use_hourly_equivalence = config.get("aggregate_identical_hours", False)
     signed_market_demand = config.get("signed_market_demand", False)
     profile_names = _timeline_profiles(config["phases"], profiles, timeline)
+    target_active = np.ones(len(timeline), dtype=bool)
+    if target_years:
+        years = timeline.year.to_numpy()
+        for label, year in target_years.items():
+            target_active[(profile_names == label) & (years != year)] = False
     storage_interpolation = (_storage_interpolation(config["phases"], timeline)
                              if dated_storage and config.get("interpolate_dated_storage") else None)
-    hour = timeline.hour.to_numpy()
     minute = timeline.minute.to_numpy()
-    quarter = hour * 4 + minute // 15
+    clocks = _profile_clocks(timeline)
+    quarter = clocks[PER_DAY]
     response_types = ("demand response", "administrative demand response")
     response_offers = offers.index[offers.technology.str.lower().isin(response_types)]
     certify_response = config.get("certify_demand_response_with_lp", False)
@@ -470,19 +503,29 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         if any(limits.get(profile_names[i], {}) != limits.get(profile_names[i - 1], {})
                for limits in (daily_hours, weighted_daily_hours)):
             raise ValueError(f"Daily demand-response limits must change at UTC midnight: {timeline[i].isoformat()}")
-    day = timeline.dayofyear.to_numpy() - 1
-    leap = timeline.is_leap_year
-    past_feb = timeline.month.to_numpy() > 2
-    leap_day = (timeline.month.to_numpy() == 2) & (timeline.day.to_numpy() == 29)
-    annual_365 = (day - (leap & (past_feb | leap_day))) * PER_DAY + quarter
-    annual_366 = (day + (~leap & past_feb)) * PER_DAY + quarter
-    clocks = {1: np.zeros(len(timeline), dtype=int), 24: hour, PER_DAY: quarter,
-              PER_WEEK: timeline.dayofweek.to_numpy() * PER_DAY + quarter,
-              365 * 24: annual_365 // 4, 366 * 24: annual_366 // 4,
-              365 * PER_DAY: annual_365, 366 * PER_DAY: annual_366}
-    reservoir_reserve = (_storage_minimum_envelope(profiles, profile_names, clocks, timeline, stores,
-                                                   storage_interpolation, stores.index[legacy_target_columns])
-                         if dated_storage else None)
+    envelope = config.get("storage_minimum_envelope_utc")
+    reserve_timeline = timeline
+    if envelope is not None:
+        if not dated_storage or not isinstance(envelope, dict) or set(envelope) != {"start", "end_exclusive"}:
+            raise ValueError("A storage minimum envelope requires dated storage and UTC start and end bounds")
+        reserve_start, reserve_end = map(_quarter_hour, (envelope["start"], envelope["end_exclusive"]))
+        if reserve_start > start or reserve_end < stop:
+            raise ValueError("The storage minimum envelope must cover the whole dispatch window")
+        if (reserve_start, reserve_end) != (start, stop):
+            reserve_timeline = pd.date_range(reserve_start, reserve_end, freq="15min", inclusive="left", name="utc_start")
+    reservoir_reserve = None
+    if dated_storage:
+        reserve_names, reserve_clocks, reserve_interpolation = profile_names, clocks, storage_interpolation
+        if reserve_timeline is not timeline:
+            reserve_names = _timeline_profiles(config["phases"], profiles, reserve_timeline)
+            reserve_clocks = _profile_clocks(reserve_timeline)
+            if storage_interpolation is not None:
+                reserve_interpolation = _storage_interpolation(config["phases"], reserve_timeline)
+        reservoir_reserve = _storage_minimum_envelope(profiles, reserve_names, reserve_clocks, reserve_timeline,
+                                                       stores, reserve_interpolation, stores.index[legacy_target_columns])
+        if reserve_timeline is not timeline:
+            first_reserve_quarter = reserve_timeline.get_loc(start)
+            reservoir_reserve = reservoir_reserve[first_reserve_quarter:first_reserve_quarter + len(timeline)].copy()
     storage_profiles = {label: values[5:] for label, values in profiles.items()} if storage_interpolation is not None else {}
 
     output = Path(output)
@@ -566,9 +609,16 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         minimum[:, legacy_target_columns] = 0.0
                         if explicit_targets:
                             (profile_target,) = _slice_inputs(indices, profile_names, explicit_targets, clocks)
+                            profile_target[~target_active[indices]] = 0.0
                             target += profile_target
                         if np.any(target):
-                            targets = target, target_cost
+                            penalty = target_cost
+                            if target_costs_by_profile:
+                                labels = profile_names[indices]
+                                penalty = np.broadcast_to(target_cost, target.shape).copy()
+                                for label in target_costs_by_profile.keys() & set(labels):
+                                    penalty[labels == label] = target_costs_by_profile[label]
+                            targets = target, penalty
                     storage_roundoff = max(storage_roundoff, _reconcile_storage_roundoff(
                         minimum, energy, inflow, charge, initial, charge_efficiency,
                     ))
@@ -585,7 +635,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                    if weighted_daily_hours else ())
                 key = (len(indices), initial.tobytes(), *(array.tobytes() for array in inputs)) if use_cache else None
                 if use_cache and (len(target_penalties) or water_values):
-                    key += (targets[0].tobytes() if targets is not None else None,
+                    key += (tuple(array.tobytes() for array in targets) if targets is not None else None,
                             terminal_value.tobytes() if terminal_value is not None else None)
                 if use_cache and (daily_limits or weighted_limits):
                     key += (daily_limits, weighted_limits)
@@ -649,6 +699,11 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         if len(target_penalties):
                             market_inputs["reservoir_minimum_target_mwh"] = (targets[0] if targets is not None
                                                                               else np.zeros_like(result["energy"]))
+                        if target_costs_by_profile:
+                            market_inputs["reservoir_minimum_penalty_eur_per_mwh"] = (
+                                np.where(targets[0] != 0, targets[1], 0.0) if targets is not None
+                                else np.zeros_like(result["energy"])
+                            )
                         with archive.open(f"windows/{window}.npz", "w") as member:
                             np.savez(member, **{field: result[field] for field in window_fields}, **market_inputs,
                                      initial_mwh=initial, inflow_mw=inflow)
@@ -734,6 +789,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         if dated_storage:
             report["dated_storage_limits"] = True
             report["max_storage_bound_roundoff_mwh"] = storage_roundoff
+        if envelope is not None:
+            report["storage_minimum_envelope_utc"] = {"start": reserve_start.isoformat(),
+                                                       "end_exclusive": reserve_end.isoformat()}
         if storage_interpolation is not None:
             report["interpolated_storage_between_phases"] = True
             report["dated_energy_limit_clock"] = "quarter_end"
@@ -745,6 +803,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                        "maximum_checkpoint_deficit_mwh": float(target_peak[i])}
                 for i, name in enumerate(stores.index) if target_columns[i]
             }
+        if target_years:
+            report["reservoir_minimum_target_year_by_profile"] = target_years
+        if declared_target_costs:
+            report["reservoir_minimum_penalty_eur_per_mwh_by_profile"] = declared_target_costs
         if declared_water_values:
             report["reservoir_terminal_value_eur_per_mwh_by_profile"] = declared_water_values
         if signed_market_demand:

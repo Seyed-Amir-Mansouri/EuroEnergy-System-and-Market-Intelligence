@@ -240,7 +240,8 @@ class ChronologicalMarket:
             matrix = sparse.vstack([sparse.hstack([matrix, extra_columns]), targets], format="csc")
             target_energy = target[time, store] - energy_reference[time, store]
             rhs = np.r_[rhs, target_energy]
-            objective = np.r_[objective, penalty[store], np.zeros(count)]
+            target_cost = np.broadcast_to(penalty, target.shape)
+            objective = np.r_[objective, target_cost[time, store], np.zeros(count)]
             bounds = np.vstack([bounds, np.tile((0, np.inf), (2 * count, 1))])
         if daily_weighted_activation_limits:
             matrix, rhs, objective, bounds = _include_weighted_activation(

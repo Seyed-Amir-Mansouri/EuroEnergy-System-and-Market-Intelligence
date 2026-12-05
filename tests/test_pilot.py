@@ -421,6 +421,38 @@ def test_storage_minimum_is_reachable_before_it_enters_dispatch_lookahead():
     assert reserve[:, 0].tolist() == [2.0, 3.0, 4.0, 5.0]
 
 
+def test_scenario_replay_uses_the_declared_full_storage_envelope(tmp_path):
+    profile_start, start, stop = "2030-01-01T00:00Z", "2030-01-01T00:45Z", "2030-01-01T01:00Z"
+    config = {
+        "name": "storage envelope", "basis": "Replay ends before a hard storage minimum",
+        "market": {"available_at_utc": profile_start, "areas": ["A"], "offers": {"gas": "A"}, "corridors": {}},
+        "technology": {"gas": "Gas"},
+        "storage": {"reservoir": {"area": "A", "kind": "reservoir", "charge_mw": 0, "discharge_mw": 10,
+                                   "energy_mwh": 20, "initial_mwh": 3, "charge_efficiency": 1,
+                                   "discharge_efficiency": 1, "retained_value_eur_per_mwh": 0}},
+        "profiles": {"year": {"demand_mw": {"A": 0}, "available_mw": {"gas": 0}, "offer_eur_per_mwh": {"gas": 0},
+                             "lower_mw": {}, "upper_mw": {}, "inflow_mw": {"reservoir": 4},
+                             "charge_limit_mw": {"reservoir": 0}, "discharge_limit_mw": {"reservoir": 10},
+                             "minimum_energy_mwh": {"reservoir": [0, 5] + [0] * 22},
+                             "maximum_energy_mwh": {"reservoir": 20}}},
+        "phases": [{"from_utc": profile_start, "profiles_by_month": ["year"] * 12}],
+        "storage_minimum_envelope_utc": {"start": profile_start, "end_exclusive": "2030-01-01T02:00Z"},
+    }
+    inputs = tmp_path / "scenario.json"
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    archive = tmp_path / "scenario"
+    result = run_chronological_scenario(inputs, archive, start, stop, compact=True)
+    assert result["storage_minimum_envelope_utc"]["end_exclusive"] == "2030-01-01T02:00:00+00:00"
+    with ZipFile(archive / "scenario_windows.zip") as windows:
+        with np.load(BytesIO(windows.read("windows/1.npz")), allow_pickle=False) as data:
+            np.testing.assert_array_equal(data["minimum_energy_mwh"][:, 0], [4])
+
+    config["storage_minimum_envelope_utc"]["end_exclusive"] = start
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    with pytest.raises(ValueError, match="The storage minimum envelope must cover"):
+        run_chronological_scenario(inputs, tmp_path / "invalid", start, stop, compact=True)
+
+
 def test_penalized_reservoir_target_preserves_physical_balance_and_exports_deficit(tmp_path):
     start, stop = "2030-01-01T00:00Z", "2030-01-01T01:00Z"
     config = {
@@ -469,6 +501,47 @@ def test_penalized_reservoir_target_preserves_physical_balance_and_exports_defic
         with np.load(BytesIO(windows.read("windows/1.npz")), allow_pickle=False) as data:
             np.testing.assert_allclose(data["minimum_energy_mwh"][:, 0], [4, 4, 4, 4])
             np.testing.assert_allclose(data["reservoir_minimum_target_mwh"][:, 0], [0, 0, 0, 8])
+
+    config["reservoir_minimum_target_mwh_by_profile"]["year"]["reservoir"] = [0] * 95 + [8]
+    config["reservoir_minimum_target_year_by_profile"] = {"year": 2030}
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    archive = tmp_path / "calendar-target"
+    annual = run_chronological_scenario(
+        inputs, archive, "2030-12-31T23:00Z", "2031-01-02T00:00Z", compact=True,
+    )
+    assert annual["reservoir_minimum_target_year_by_profile"] == {"year": 2030}
+    with ZipFile(archive / "scenario_windows.zip") as windows:
+        with np.load(BytesIO(windows.read("windows/1.npz")), allow_pickle=False) as data:
+            np.testing.assert_array_equal(data["minimum_energy_mwh"][:, 0], np.full(100, 4))
+            target = np.zeros(100)
+            target[3] = 8
+            np.testing.assert_array_equal(data["reservoir_minimum_target_mwh"][:, 0], target)
+        with np.load(BytesIO(windows.read("windows/2.npz")), allow_pickle=False) as data:
+            np.testing.assert_array_equal(data["reservoir_minimum_target_mwh"][:, 0], np.zeros(4))
+
+    config["profiles"]["next"] = config["profiles"]["year"]
+    config["phases"].append({"from_utc": "2031-01-01T00:00Z", "profiles_by_month": ["next"] * 12})
+    config["reservoir_minimum_target_mwh_by_profile"]["next"] = {"reservoir": [0] * 95 + [8]}
+    config["reservoir_minimum_target_year_by_profile"]["next"] = 2031
+    config["reservoir_minimum_penalty_eur_per_mwh_by_profile"] = {"next": {"reservoir": 15}}
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    archive = tmp_path / "calendar-target-penalties"
+    result = run_chronological_scenario(
+        inputs, archive, "2030-12-31T23:00Z", "2031-01-02T00:00Z", compact=True,
+    )
+    assert result["equivalent_hourly_lp_windows"] == 2
+    with ZipFile(archive / "scenario_windows.zip") as windows:
+        with np.load(BytesIO(windows.read("windows/1.npz")), allow_pickle=False) as data:
+            target[99] = 8
+            np.testing.assert_array_equal(data["reservoir_minimum_target_mwh"][:, 0], target)
+            penalty = np.zeros(100)
+            penalty[[3, 99]] = [3600, 15]
+            np.testing.assert_array_equal(data["reservoir_minimum_penalty_eur_per_mwh"][:, 0], penalty)
+
+    config["reservoir_minimum_target_year_by_profile"] = {"missing": 2030}
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    with pytest.raises(ValueError, match="Reservoir target years require an explicit target profile"):
+        run_chronological_scenario(inputs, tmp_path / "invalid", start, stop, compact=True)
 
 
 def test_scenario_selects_the_terminal_water_value_from_the_last_lookahead_profile(tmp_path):
