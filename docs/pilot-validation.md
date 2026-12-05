@@ -16,7 +16,7 @@ The pilot is ready for release when the frozen holdout meets the price criteria 
 
 The latest preflight still requires verified DE-LU auction revisions and a gate calendar. The holdout remains sealed. The meter and controlled price-driver checks reproduced locally. Both earlier conditioned European dispatch cases ran all 844,224 quarter-hours through 2050. The latest standalone 2050 reserve comparison passed its independent physical audit and improved adequacy. Its error against the published prices increased slightly, and calibration of the continuous case remains open.
 
-The live reserve replay passed the full 2030 calendar-year checks and crossed into 2031. The carryover case increased first-quarter 2031 unserved energy by 11.36 GWh. A separate 2050 soft-target comparison with the continuous hard limits lowered first-half price MAE and increased unserved energy by 84.81 GWh. German–Dutch national MAE rose with each independent neighboring-meter substitution on the matched twelve snapshots. The longer replays remain in progress.
+The live reserve replay passed the full 2030 calendar-year checks and crossed into 2031. The reserve carryover increased unserved energy by 11.36 GWh in the first quarter of 2031 and lowered it by 18.52 GWh over the first half. A separate soft-target trial through August 2050 lowered matched price MAE and increased unserved energy by 84.81 GWh. The first 132 quarters of the German–Dutch replay passed the nodal balance and thermal checks. The modeled national flow had higher MAE than the day-ahead schedule against the meters. The longer replays remain in progress.
 
 The latest TYNDP imports add duration-limited demand response, fixed generation reductions, zonal prosumer input profiles and dated electrolyzer connection limits. The duration-only and thermal-plus-prosumer cases and the revised electrolyzer allocation have passed the 2050 calendar-year balance and duration audits. The revised allocation reduced annual shortfall, with a price gap remaining against the published hourly reference. The corresponding continuous replay is still running.
 
@@ -706,10 +706,13 @@ For the first 48 quarters through 12:00 UTC on 23 March, the modeled national MA
 ```powershell
 $gridJournal = "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-area-national-week-replay.jsonl"
 python -c $gridPython "$gridChecks/replay_dutch_control_area_metered.py" --full-week --regional --german-schedules > $gridJournal
+python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --quarters 132
 python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --require-full-week
 ```
 
 Over the full first day on 23 March, all 96 quarters passed nodal balance and thermal checks. National model MAE was 700.73 MW, with scores of 456.22 MW for the day-ahead schedule and 814.95 MW for total nominations. Amprion modeled MAE was 606.46 MW and TenneT Germany modeled MAE was 313.43 MW. The market solve recorded unserved energy in 70 quarters, with zero nodal shortfall. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-096-quarters.json`.
+
+The first 132 quarters through 09:00 UTC on 24 March passed the nodal balance and thermal checks and reproduced both preselected snapshots in that interval. National MAE was 636.29 MW for modeled flow, 477.37 MW for the day-ahead schedule and 865.96 MW for total nominations. Modeled MAE was 472.96 MW for TenneT Germany and 652.70 MW for Amprion. On the 26 quarters without market shortfall, national model MAE was 1,145.61 MW and total-nomination MAE was 940.15 MW. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-132-quarters.json`.
 
 ```powershell
 $sample = Get-Content -Raw -LiteralPath "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-area-national-sample-replay.json" | ConvertFrom-Json
@@ -1352,12 +1355,16 @@ Independent balance audits over those two months checked 120 areas and 141 stora
 
 Through 31 March, the matched comparison covered 8,640 quarters with the same hard-input tolerances and zero active reserve targets. The candidate recorded 351.09 GWh of modeled unserved energy compared with 339.73 GWh in the weighted control. NOM1 accounted for 9.52 GWh of the 11.36 GWh first-quarter increase. Both cases recorded zero artificial balancing. The modeled demand-weighted price was 77.97 EUR/MWh in the candidate and 79.11 EUR/MWh in the control. See `continuous-calendar-reserve-through-2031-04-01-carryover-audit.json`.
 
+The first-half comparison extended to 17,376 quarters and found an 18.52 GWh net reduction in modeled unserved energy, from 547.37 GWh to 528.85 GWh. The candidate avoided 30.25 GWh in NON1 and 4.70 GWh in NOM1 and added 16.44 GWh in NOS3. Committed physical inputs matched within the recorded reachability tolerance. Both cases had zero active soft targets and zero artificial balancing. Modeled demand-weighted price fell from 64.05 to 62.55 EUR/MWh. See `continuous-calendar-reserve-through-2031-07-01-carryover-audit.json`.
+
 An independent balance scan of the live 2030 calendar year covered 35,040 quarters across 120 areas and 141 storage assets. It found 52.87 GWh of modeled unserved energy and zero artificial balancing. Maximum market- and storage-balance residuals were 0.00000000028 MW and 0.0000000131 MWh. The full-year comparison with the published hourly reference yielded 14.54 EUR/MWh of EU27 native-load-weighted price MAE across 38 price zones. The modeled and published means on those same weights were 57.03 and 60.13 EUR/MWh. See the independent balance audit and KPI comparison under `continuous-calendar-reserve-integrated-2030-verified/`.
 
 ```powershell
 $root = 'outputs/pilot/verification-2026-12-04/tyndp-daily-demand-response/thermal-fixed-reductions/electrolyzer-source-case'
 python -c "import runpy, sys; runpy.run_path(sys.argv[1], run_name='__main__')" "$root/build_continuous_calendar_reserves.py"
 python -m euroenergy scenario --inputs "$root/continuous-weighted-calendar-reserves-full-envelope-2029-2050.json" --start 2029-12-30T23:00Z --end 2050-12-31T23:00Z --lookahead-hours 48 --compact --no-cache --output "$root/continuous-weighted-calendar-reserves-full-envelope-2029-2050"
+$localPython = "import sys,runpy; from pathlib import Path; p=Path(sys.argv.pop(1)).absolute(); sys.path.insert(0, chr(92)*2+chr(63)+chr(92)+str(p.parent)); runpy.run_path(str(p),run_name='__main__')"
+python -c $localPython "$root/audit_2031_reserve_carryover.py" --end-exclusive 2031-07-01T00:00Z
 ```
 
 A separate matched 2050 comparison uses the weighted continuous scenario's physical bounds and Berlin year-end. Both cases open at 00:00 UTC on 31 December 2049 with the 141 storage states archived at that boundary in the completed retained-water chronology. The first launch rejected a negative `ITCN:HRI` stock of 0.000000000000398 MWh. Both cases now use zero for that stock. The other archived stocks pass directly into both cases. This opening comes from the earlier chronology while the live continuous reserve case advances from 2030.
@@ -1380,6 +1387,10 @@ Attribution across the 181 verified days located the entire increase in northern
 
 A balance check of the two largest daily increases found that NON1 net storage generation fell by 40.58 GWh on 24 May and 32.60 GWh on 30 May. Additional net imports supplied 32.97 and 17.54 GWh. The remaining gaps matched the modeled increases of 7.61 and 15.05 GWh in unserved load. On 24 May, SE01 lost 15.08 GWh of net imports and additional local generation and storage supplied 5.11 GWh. See `continuous-2050-calendar-soft-reserve-bridge-largest-shortfall-days-energy-audit.json`.
 
+For both May days, a fresh 48-hour solve reproduced every archived dispatch field exactly. Swapping the soft policy at fixed opening stocks left both days fully served with the control opening. With the trial opening, removing the soft targets reduced the committed 24 May shortfall from 17.57 to 17.42 GWh and left the full lookahead shortfall at 30.03 GWh. On 30 May it left the committed shortfall at 15.05 GWh and the lookahead shortfall at 20.73 GWh. The opening stocks account for nearly all the difference on these days. The result conditions on those two archived openings. See `continuous-2050-calendar-soft-reserve-bridge-largest-shortfall-days-fixed-opening-crossover.json`.
+
+The matched audit through 31 August verified 23,328 quarters and 5,103 weighted demand-response band-day limits in each case. The soft targets reduced EU27 native-load-weighted price MAE from 35.53 to 35.18 EUR/MWh and increased modeled unserved energy from 218.61 to 303.43 GWh. Both cases used zero artificial balancing. Rebuilding the common physical envelope verified its archived effective lower bounds, with the largest reachability correction below 0.000030 MWh. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-09-01T0000-audit.json`.
+
 ```powershell
 $localPython = "import sys,runpy; from pathlib import Path; p=Path(sys.argv.pop(1)).absolute(); sys.path.insert(0, chr(92)*2+chr(63)+chr(92)+str(p.parent)); runpy.run_path(str(p),run_name='__main__')"
 $prefix = "$root/continuous-2050-calendar-soft-reserve-bridge"
@@ -1390,6 +1401,10 @@ foreach ($role in @('control', 'trial')) {
 }
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-01-15T00:00Z
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-07-01T00:00Z --verify-hard-envelope
+python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-09-01T00:00Z --verify-hard-envelope
+python -c $localPython "$root/audit_2050_soft_reserve_shortfall.py"
+python -c $localPython "$root/trace_2050_soft_reserve_shortfall.py"
+python -c $localPython "$root/replay_2050_reserve_fixed_opening_crossover.py"
 ```
 
 Both continuous cases then passed independent balance and duration checks for the same 480 quarters across the actual January 2030 transition. Their NOS3 opening reservoir states and unserved energy matched, with 62.02 GWh unserved in each case. Each dispatched 1.49 GWh from the duration-limited bands, met all 72 band-day limits and used zero artificial balancing. See `continuous-paired-first-tyndp-transition-audit.json`.
