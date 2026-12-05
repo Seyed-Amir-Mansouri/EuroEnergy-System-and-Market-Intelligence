@@ -14,6 +14,12 @@ EuroEnergy models how electricity prices form, how power flows across the transm
 
 See the [pilot validation log](docs/pilot-validation.md) and [historical replay guide](docs/replay.md) for run instructions and checks. A [site comparison prototype](docs/site-comparison.md) evaluates solar and solar-plus-storage dispatch with supplied generation profiles, connection limits, and tariffs.
 
+## European coverage
+
+The reference transmission network covers **36 countries and territories**, with **6,737 buses and 9,974 branches**.
+
+Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova, Montenegro, the Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom.
+
 ## What the engine produces
 
 | Output | What it shows |
@@ -29,16 +35,10 @@ The market model calculates zonal prices and scheduled exchanges. The nodal grid
 
 | Application | What it helps answer |
 | --- | --- |
-| **PPA valuation** | What price is the project likely to capture when it generates, and how does that change under different market scenarios? |
+| **Power origination and contract structuring** | How do power purchase agreements (PPAs), route-to-market arrangements, and flexibility purchase agreements (FPAs), including battery tolling, compare on revenue and risk across market scenarios? |
 | **Investment planning and business cases** | Where should a developer build solar, wind, or battery storage? How do local generation profiles, grid connection limits, and tariffs affect project revenues? |
 | **Trading and asset operation** | Which intervals offer the best opportunities to generate, charge, discharge, or trade? |
 | **Grid and market planning** | How would a new interconnector, grid reinforcement, or change in the generation mix affect prices, power flows, and congestion? |
-
-## European coverage
-
-The reference transmission network covers **36 countries and territories**, with **6,737 buses and 9,974 branches**.
-
-Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova, Montenegro, the Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom.
 
 ## Data sources
 
