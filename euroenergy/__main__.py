@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from zipfile import BadZipFile
 
 from euroenergy.day_ahead import run_day_ahead_forecast, run_forecast_archive
 from euroenergy.entsoe_import import import_entsoe_exports
@@ -31,6 +32,7 @@ from euroenergy.regional_grid import run_swiss_grid_replay
 from euroenergy.replay import run_replay
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scenario_adequacy import screen_scenario_adequacy
+from euroenergy.scenario_audit import audit_scenario_archive
 from euroenergy.scenario_compare import compare_scenarios
 from euroenergy.scenario_grid import run_forecast_grid_check, run_scenario_grid_check, seed_scenario_from_replay
 from euroenergy.scenario_run import export_scenario_archive, run_chronological_scenario
@@ -62,6 +64,7 @@ def main():
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
     extract = commands.add_parser("scenario-export", help="Export a window of a compact scenario archive to CSV")
+    audit = commands.add_parser("scenario-audit", help="Verify the physical balance of a compact scenario archive")
     compare = commands.add_parser("scenario-compare", help="Compare paired compact scenarios by market area")
     adequacy = commands.add_parser("scenario-adequacy", help="Screen a compact scenario for local supply shortfalls")
     seed = commands.add_parser("scenario-seed", help="Build illustrative scenario inputs from a replay day or week")
@@ -175,6 +178,9 @@ def main():
     extract.add_argument("--start", required=True)
     extract.add_argument("--end", required=True, help="Exclusive UTC end of the export window")
     extract.add_argument("--output", required=True)
+    audit.add_argument("--scenario-dir", required=True, help="Completed compact scenario archive directory")
+    audit.add_argument("--inputs", required=True, help="Original scenario configuration file")
+    audit.add_argument("--output", required=True, help="Audit report JSON file")
     compare.add_argument("--baseline", required=True, help="Baseline compact scenario archive directory")
     compare.add_argument("--candidate", required=True, help="Alternative compact scenario archive directory")
     compare.add_argument("--start", help="First UTC quarter to compare, defaults to the archive start")
@@ -448,6 +454,12 @@ def main():
             summary = export_scenario_archive(args.scenario_dir, args.inputs, args.output, args.start, args.end)
         except (OSError, ValueError, KeyError) as error:
             extract.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-audit":
+        try:
+            summary = audit_scenario_archive(args.scenario_dir, args.inputs, args.output)
+        except (BadZipFile, OSError, ValueError, KeyError) as error:
+            audit.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-compare":
         try:

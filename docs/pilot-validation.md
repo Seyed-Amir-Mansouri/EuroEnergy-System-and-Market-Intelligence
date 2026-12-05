@@ -287,6 +287,20 @@ python -m euroenergy scenario --inputs data/illustrative-scenario.json --start 2
 
 In the two-zone low-wind and lower-inflow case, the compact archive also covered 844,224 quarter-hours. An independent check recomputed the zonal balances and verified the battery and hydro energy transitions within and across all 8,794 committed windows. The case served all modeled demand. Its renewable capture price was 76.86 EUR/MWh under the illustrated assumptions. See `outputs/pilot/scenario-archive-audit.json` for the index and balance checks.
 
+### Compact replay verification
+
+Run `scenario-audit` with a completed compact archive and its original configuration. The command checks all committed quarter-hours, zonal balance, offer and transfer bounds, storage state continuity, storage energy and power limits, and simultaneous charging and discharging. It independently recomputes unserved energy and artificial balancing totals and writes the exact coverage and source hashes to a JSON report. Reused solve payloads are checked against each committed boundary. Violations cause a nonzero exit before a report is written.
+
+```powershell
+python -m euroenergy scenario-audit --scenario-dir outputs/pilot/illustrative-dry-through-2050 --inputs data/illustrative-scenario.json --output outputs/pilot/verification-2026-12-04/cli-scenario-audit/illustrative-dry-through-2050.json
+```
+
+The command passed all 844,224 quarters in the low-wind, lower-inflow illustrative archive through the end of 2050 Berlin time. It verified all 8,794 windows, zero storage carryover error, zero unserved energy and zero artificial market balancing. The illustrated result covers two zones. The calibrated European archives have their own balance receipts.
+
+The same command independently checked the 120-area, 141-store reserve replay for January–June 2040 and control replay for the full 2042 calendar year. Their market and storage balance results and source hashes reproduced the earlier audits over 17,472 and 35,040 quarters, respectively. Neither had simultaneous storage charging and discharging, and maximum storage power bound errors were below 0.00000010 MW. See `cli-scenario-audit/reserve-2040-first-half.json` and `cli-scenario-audit/control-2042-full-year.json`.
+
+The command also reproduced the physical audit of the separate 2050 three-target reserve case. It matched all 16 shared report fields, with 35,132 quarters from the opening day on 31 December 2049 through the end of 2050 Berlin time. All 120 market areas and 141 storage assets passed. The audit found zero artificial market balancing and maximum storage power bound error below 0.00000010 MW. See `cli-scenario-audit/2050-three-reserve-targets.json`.
+
 ### Local supply limits and 2050 sensitivities
 
 `scenario-adequacy` reads the committed quarters of a compact archive. It subtracts modeled available generation, maximum permitted net imports and optimistic storage discharge from area demand, with a floor of zero. Mandatory exports reduce the import term. The envelope uses each area's directional limits and ignores competition with neighboring areas for imports. Storage can contribute its full discharge rating in this screen, even during periods when its stored energy may be insufficient. The result is a lower bound on local supply gaps under the given inputs.
@@ -632,6 +646,8 @@ The test runner now discovers the project's `tests/` directory by default. The u
 The full suite passed all 134 tests after adding the weather price blend. The benchmark regression verifies the separate label cutoffs for model selection and final fitting and checks the optional prediction output.
 
 A fresh `python -m pytest -q` run passed all 134 tests in 121.87 seconds. Joblib reported the existing Windows physical-core detection warning and used the logical core count. The input-only preflight still found 0 eligible auction quarters and 7,392 observed price quarters out of 12,476. Evaluation coverage remained null. See `de-lu-public-snapshot-metadata/de-lu-epex-read-only-input-only-preflight.json`.
+
+After adding `scenario-audit`, the full `python -m pytest -q` suite passed all 137 tests. The new tests cover compact archives with static and dated storage limits, and CLI rejection of a storage power violation even when the energy balance closes. Joblib reported the existing Windows physical-core detection warning.
 
 A focused run of the grid, schedule-anchor and replay tests passed all 29 tests after the dated outage and redispatch checks.
 
@@ -1624,6 +1640,8 @@ The paired January–June 2040 audit matched all 17,472 physical quarters and ve
 
 The weighted control's July–September 2040 scan verified all 8,832 physical and reference quarters, with 11.45 MWh of modeled shortfall and zero artificial balancing. Across the same 38 EU27 zones and native-load weights, the modeled and published prices averaged 24.55 and 37.12 EUR/MWh. MAE was 19.02 EUR/MWh. See `continuous-weighted-2029-2050-suffix-2040-q3-reference/`.
 
+The July–September 2040 paired audit matched all 8,832 quarters, with 92 dated reserve targets checked in each of four stores. The reserve case also recorded 11.45 MWh of shortfall in `MT00` and zero artificial balancing. Its EU27 price MAE was 19.95 EUR/MWh on the same weights across 38 zones. See `continuous-calendar-reserve-2040-07-01-to-2040-10-01-carryover-audit.json` and `continuous-weighted-calendar-reserves-full-envelope-2029-2050-2040-q3-reference/`.
+
 The weighted control's full-year 2040 balance scan verified all 35,136 physical quarters across 120 areas and 141 storage assets. It found 394.75 GWh of modeled market-wide unserved energy and zero artificial balancing. The published WS065 weather year matched 35,040 quarters across 38 EU27 zones, with complete native-load weights and 96 leap-day quarters excluded only from the price comparison. EU27 MAE was 38.20 EUR/MWh, with modeled and published means of 46.59 and 69.80 EUR/MWh on the same weights. See `continuous-weighted-2029-2050-suffix-2040-full-year-reference/`.
 
 An independent zone-by-zone reconstruction reproduced the annual price MAE. Germany contributed 18.50% of weighted absolute error, France 15.27%, the Netherlands 8.08% and Czechia 7.71%. Across all EU27 zones, quarters with published prices at or above 2,800 EUR/MWh contributed 8.31% of weighted absolute error. See `continuous-weighted-2029-2050-suffix-2040-full-year-reference/kpi/zonal-error-attribution.json`.
@@ -1663,6 +1681,8 @@ The full-year 2041 control scan verified 35,040 quarters across 120 areas and 14
 The 2042 control scans verified 8,640 quarters through March and 17,376 through June, with zero artificial balancing. All 141 opening storage states matched the 2041 closing states exactly. Modeled unserved energy was 28.61 GWh in the first quarter and 215.97 GWh over the first half of the year. `NON1` accounted for 150.28 GWh of the first-half total. See `continuous-2041-to-2042-storage-boundary-audit.json`, `continuous-weighted-2029-2050-suffix-2042-q1-balance/` and `continuous-weighted-2029-2050-suffix-2042-first-half-balance/`.
 
 The full-year 2042 control scan verified 35,040 quarters across 120 areas and 141 storage assets with zero artificial balancing. It found 481.35 GWh of modeled unserved energy, including 258.49 GWh in `NON1` and 142.73 GWh in `PT00`. Maximum market and storage balance residuals stayed below 0.00000000010 MW and 0.0000000067 MWh. See `continuous-weighted-2029-2050-suffix-2042-full-year-balance/`.
+
+The January–March 2043 control scan verified all 8,640 quarters across 120 areas and 141 storage assets. Market-wide modeled unserved energy was 153.46 GWh, including 73.49 GWh in `NON1` and 48.11 GWh in `NOS3`. There was zero artificial balancing. See `continuous-weighted-2029-2050-suffix-2043-q1-balance/`.
 
 An independent balance scan of the live 2030 calendar year covered 35,040 quarters across 120 areas and 141 storage assets. It found 52.87 GWh of modeled unserved energy and zero artificial balancing. Maximum market- and storage-balance residuals were 0.00000000028 MW and 0.0000000131 MWh. The full-year comparison with the published hourly reference yielded 14.54 EUR/MWh of EU27 native-load-weighted price MAE across 38 price zones. The modeled and published means on those same weights were 57.03 and 60.13 EUR/MWh. See the independent balance audit and KPI comparison under `continuous-calendar-reserve-integrated-2030-verified/`.
 
