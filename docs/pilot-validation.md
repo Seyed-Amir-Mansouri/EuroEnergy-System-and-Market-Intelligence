@@ -16,6 +16,8 @@ The pilot is ready for release when the frozen holdout meets the price criteria 
 
 The latest preflight still requires verified DE-LU auction revisions and a gate calendar. The holdout remains sealed. The meter and controlled price-driver checks reproduced locally. Both earlier conditioned European dispatch cases ran all 844,224 quarter-hours through 2050. The latest standalone 2050 reserve comparison passed its independent physical audit and improved adequacy. Its error against the published prices increased slightly, and calibration of the continuous case remains open.
 
+The live reserve replay passed the full 2030 calendar-year checks and crossed into 2031. The carryover case increased first-quarter 2031 unserved energy by 11.36 GWh. A separate 2050 soft-target comparison with the continuous hard limits lowered first-half price MAE and increased unserved energy by 84.81 GWh. German–Dutch national MAE rose with each independent neighboring-meter substitution on the matched twelve snapshots. The longer replays remain in progress.
+
 The latest TYNDP imports add duration-limited demand response, fixed generation reductions, zonal prosumer input profiles and dated electrolyzer connection limits. The duration-only and thermal-plus-prosumer cases and the revised electrolyzer allocation have passed the 2050 calendar-year balance and duration audits. The revised allocation reduced annual shortfall, with a price gap remaining against the published hourly reference. The corresponding continuous replay is still running.
 
 The pilot links timestamped day-ahead clearing, controlled price-driver tests, chronological dispatch, and nodal checks. The archived replay supports historical reconstruction. The long-term test cases use documented illustrative assumptions. A market-ready forecast requires an independent test on genuine pre-auction input vintages.
@@ -657,7 +659,13 @@ At 18:00 UTC on 29 March, this redistribution reduced the TenneT Germany and Amp
 
 The historical replay added the remaining published Germany–Luxembourg total commercial schedules to the regional dispatch. ENTSO-E supplied all 672 native quarters in both directions for Austria, Switzerland, Czechia, Denmark West, Denmark East, France, Norway South, Poland and southern Sweden. The replay aggregated the two Danish borders into the model's Danish zone. The German–Dutch aggregate error fell to 111.33 MW on 23 March at 12:00 UTC and to 2,961.40 MW on 29 March at 18:00 UTC. At the latter quarter, modeled Amprion imports into the Netherlands were 29.83 MW against 3,305.72 MW of measured exports from the Netherlands. Both nodal solves had zero artificial balancing or nodal unserved demand. See `data/raw/entsoe/netherlands-border-flows-march-2026/operational-exchanges/german-de-lu-total-schedules/` and `de-nl-march-metered-comparison/dutch-german-control-area-regional-nominations.json`. [ENTSO-E commercial schedule definitions](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583853635092-Scheduled-Commercial-Exchanges-12-1-F)
 
+For 23–29 March 2026 UTC, ENTSO-E physical-flow (`A11`) queries for all twelve directional pairs among Amprion, TenneT Germany, 50Hertz and TransnetBW returned HTTP 200 with acknowledgement code `999` and zero time series. Two initial timeouts returned the same acknowledgement on retry. The TenneT Germany to Netherlands control returned a native 15-minute series. All 18 directional responses for the nine borders in the separate German nomination archive supplied the full 672 native quarters. Their aggregation into eight model corridors is under `data/raw/entsoe/netherlands-border-flows-march-2026/operational-exchanges/german-de-lu-non-dutch-metered/` and `de-nl-march-metered-comparison/german-de-lu-non-dutch-metered.receipt.json`. The separate domestic-access receipts are in `german-control-areas/domestic-a11/`. [ENTSO-E physical flow definitions](https://transparencyplatform.zendesk.com/hc/en-us/articles/16583889683476-Physical-Flows-12-1-G)
+
 On the twelve preselected snapshots from 24, 26 and 29 March UTC, the regional full-nomination replay scored 987.28 MW against the German–Dutch meter, compared with 991.47 MW for the earlier Dutch-schedule replay and 979.01 MW for the bilateral schedule alone. It reduced absolute error in five quarters and cut the maximum error from 5,168.73 to 2,961.40 MW. TenneT Germany and Amprion errors averaged 854.51 and 1,323.63 MW. The trial had market unserved energy in eleven quarters and artificial balancing in one, despite zero artificial balancing in the nodal solve. See `de-nl-march-metered-comparison/dutch-german-control-area-national-sample-scorecard.json`.
+
+A matched historical replay supplied the measured exchanges at the eight other German corridors while keeping the German–Dutch commercial schedule and reserving the German–Dutch meters for scoring. On the same twelve snapshots, national MAE rose from 987.28 to 993.25 MW. Amprion MAE fell from 1,323.63 to 1,264.36 MW and TenneT Germany MAE rose from 854.51 to 925.67 MW. Modeled market unserved energy fell from 683.69 to 534.64 MWh and market artificial balancing was 55.89 MWh in each case. Both cases had zero nodal shortfall and zero nodal artificial balancing. See `de-nl-march-metered-comparison/dutch-regional-non-dutch-neighbor-meters-scorecard.json`.
+
+A separate replay changed only the Belgian–Dutch exchange to its ENTSO-E metered value. Across the same twelve quarters, national German–Dutch MAE rose from 987.28 to 1,041.40 MW. The largest error fell from 2,961.40 to 2,322.56 MW at 18:00 UTC on 29 March. Amprion MAE fell from 1,323.63 to 1,289.36 MW, and the number of opposite directions dropped from three to two. The German–Dutch schedule remained a market input and its actual meter remained the scoring source. See `de-nl-march-metered-comparison/dutch-regional-dutch-belgian-meter-scorecard.json`.
 
 A separate check verified the hashes of all 36 operator and control-area source files and reconciled the control-area sum with the national meter in all 672 quarters. It recalculated the twelve scores from signed modeled flows and total nominations against the matched meter. The model's direction differed from the national meter in two of those quarters. Only one snapshot cleared without modeled market or grid shortfall or artificial balancing. See `de-nl-march-metered-comparison/dutch-metered-recomputed-scorecard.json`.
 
@@ -693,10 +701,24 @@ The full-week comparison uses the same regional dispatch, loss-adjusted Dutch HV
 
 In the first 24 quarters, German–Dutch MAE was 1,262.08 MW for the modeled flow, 419.37 MW for the day-ahead schedule and 1,096.96 MW for total nominations. TenneT Germany modeled MAE was 488.32 MW, and Amprion modeled MAE was 892.76 MW. All quarters met the nodal power balance and branch limits with zero nodal shortfall or artificial balancing. The market solve had shortfall in six quarters. On the other 18, the national modeled MAE was 1,603.51 MW compared with 1,217.73 MW for total nominations. The replay for the full week is still running. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-024-quarters.json`.
 
+For the first 48 quarters through 12:00 UTC on 23 March, the modeled national MAE was 1,000.45 MW. The day-ahead and total nominations scored 446.93 and 867.71 MW, respectively. TenneT Germany modeled MAE was 339.85 MW and Amprion modeled MAE was 788.98 MW. Amprion accounted for 717.22 MW of the 813.82 MW average national underprediction of imports into the Netherlands. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-048-quarters.json`.
+
 ```powershell
 $gridJournal = "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-area-national-week-replay.jsonl"
 python -c $gridPython "$gridChecks/replay_dutch_control_area_metered.py" --full-week --regional --german-schedules > $gridJournal
 python -c $gridPython "$gridChecks/audit_dutch_metered_week.py" --require-full-week
+```
+
+Over the full first day on 23 March, all 96 quarters passed nodal balance and thermal checks. National model MAE was 700.73 MW, with scores of 456.22 MW for the day-ahead schedule and 814.95 MW for total nominations. Amprion modeled MAE was 606.46 MW and TenneT Germany modeled MAE was 313.43 MW. The market solve recorded unserved energy in 70 quarters, with zero nodal shortfall. See `de-nl-march-metered-comparison/dutch-german-control-area-national-week-scorecard-first-096-quarters.json`.
+
+```powershell
+$sample = Get-Content -Raw -LiteralPath "$gridChecks/de-nl-march-metered-comparison/dutch-german-control-area-national-sample-replay.json" | ConvertFrom-Json
+$intervals = foreach ($point in $sample.results) { '--interval'; $point.utc_start.ToString('yyyy-MM-ddTHH:mm:ssK') }
+python -c $gridPython "$gridChecks/prepare_german_neighbor_meters.py"
+python -c $gridPython "$gridChecks/replay_dutch_control_area_metered.py" --regional --german-schedules --german-neighbor-meters @intervals
+python -c $gridPython "$gridChecks/audit_dutch_neighbor_meter_crossover.py"
+python -c $gridPython "$gridChecks/replay_dutch_control_area_metered.py" --regional --german-schedules --dutch-belgian-meter @intervals
+python -c $gridPython "$gridChecks/audit_dutch_neighbor_meter_crossover.py" --belgian
 ```
 
 ### 4 December 2026 verification
@@ -1324,6 +1346,12 @@ A separate boundary check reproduced the original 48-hour solve starting 31 Dece
 
 The live cutover audit covered 480 committed quarters, including 196 in 2030 and 284 in 2031. It checked the targets and penalties across five 48-hour lookaheads. The last three targets applied to the final UTC delivery quarter of 2030. The repeated 2030 profile carried no targets into 2031. Storage openings matched the previous closing stocks within 0.000000000001 MWh. The 31 December solve also reproduced the three final storage states of the isolated cutoff comparison. The five live commits served all modeled load with zero artificial balancing. See `continuous-live-2031-reserve-cutover-audit.json`.
 
+A matched comparison of the two continuous runs covered 5,664 quarters in January and February 2031. Both runs had zero active reservoir targets during the comparison. Their effective hard minima matched within 0.00000251 MWh, and the other committed hard inputs were identical. The candidate inherited 553.22 GWh more opening stock in NOS3 and 3.22 TWh more in NON1. Relative to the weighted control, unserved energy was 21.92 GWh lower in January and 3.41 GWh lower over the two months. The two-month totals were 188.01 GWh in the candidate and 191.43 GWh in the control. Both recorded zero artificial balancing. See `continuous-calendar-reserve-january-2031-carryover-audit.json` and `continuous-calendar-reserve-through-2031-03-01-carryover-audit.json`.
+
+Independent balance audits over those two months checked 120 areas and 141 storage assets in each case. The largest market-balance residual was 0.000000000048 MW and the largest storage-balance residual was 0.0000000070 MWh. See the `independent-balance-audit.json` files in the two `2031-jan-feb-balance` extracts.
+
+Through 31 March, the matched comparison covered 8,640 quarters with the same hard-input tolerances and zero active reserve targets. The candidate recorded 351.09 GWh of modeled unserved energy compared with 339.73 GWh in the weighted control. NOM1 accounted for 9.52 GWh of the 11.36 GWh first-quarter increase. Both cases recorded zero artificial balancing. The modeled demand-weighted price was 77.97 EUR/MWh in the candidate and 79.11 EUR/MWh in the control. See `continuous-calendar-reserve-through-2031-04-01-carryover-audit.json`.
+
 An independent balance scan of the live 2030 calendar year covered 35,040 quarters across 120 areas and 141 storage assets. It found 52.87 GWh of modeled unserved energy and zero artificial balancing. Maximum market- and storage-balance residuals were 0.00000000028 MW and 0.0000000131 MWh. The full-year comparison with the published hourly reference yielded 14.54 EUR/MWh of EU27 native-load-weighted price MAE across 38 price zones. The modeled and published means on those same weights were 57.03 and 60.13 EUR/MWh. See the independent balance audit and KPI comparison under `continuous-calendar-reserve-integrated-2030-verified/`.
 
 ```powershell
@@ -1342,6 +1370,16 @@ The paired audit through 25 February covered 5,376 quarters and 1,176 weighted b
 
 Through 31 March, the matched comparison covered 8,640 quarters and 1,890 weighted band-day limits per case. Both cases had 84.47 MWh of unserved energy and zero artificial balancing. The Finnish closing stock was 1,315.33 GWh in the trial and 102.12 GWh in the control. EU27 native-load-weighted price MAE fell from 48.83 to 47.97 EUR/MWh, and the trial's weighted price mean was 57.92 EUR/MWh against 96.29 EUR/MWh in the reference. The Norwegian reservoir met all 90 soft targets. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-04-01T0000-audit.json`.
 
+Through 30 April, the 11,520-quarter comparison verified 2,520 weighted band-day limits in each case with zero artificial balancing. Both cases recorded 214.14 MWh of modeled unserved energy. The trial raised the Finnish closing stock from 1,132.05 to 2,741.02 GWh and reduced EU27 native-load-weighted price MAE from 44.05 to 43.35 EUR/MWh. Its weighted mean remained 52.26 EUR/MWh against the published 85.91 EUR/MWh. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-05-01T0000-audit.json`.
+
+The half-year comparison covered 17,376 quarters and 3,801 weighted band-day limits per case. The first audit stopped when effective minimums differed by more than 0.00001 MWh. The follow-up rebuilt the common dated storage envelope and reproduced all archived lower bounds using each window's opening stocks and the solver's reachability correction. The largest adjustment in either case was below 0.000030 MWh. The trial's unserved energy rose from 218.05 to 302.86 GWh even as EU27 native-load-weighted price MAE fell from 38.17 to 37.75 EUR/MWh. Both cases used zero artificial balancing. The Finnish closing stock was 5,071.46 GWh in the trial and 2,426.67 GWh in the control. See `continuous-2050-calendar-soft-reserve-bridge-through-2050-07-01T0000-audit.json`.
+
+Separate balance scans covered the same 17,376 quarters in each case across 120 areas and 141 storage assets. The maximum market-balance residual was 0.000000000088 MW, and the maximum storage-balance residual was 0.00000000681 MWh. See the `independent-balance-audit.json` files in the two `first-half-balance` extracts.
+
+Attribution across the 181 verified days located the entire increase in northern Norway and Sweden. NON1 added 69.26 GWh of unserved energy and SE01 added 15.56 GWh. The largest daily increase was 17.57 GWh on 24 May. Finnish reservoir generation that day was 77.70 GWh in both cases. NOS3 reservoir generation fell from 41.51 to 9.06 GWh. See `continuous-2050-calendar-soft-reserve-bridge-half-year-shortfall-attribution.json`.
+
+A balance check of the two largest daily increases found that NON1 net storage generation fell by 40.58 GWh on 24 May and 32.60 GWh on 30 May. Additional net imports supplied 32.97 and 17.54 GWh. The remaining gaps matched the modeled increases of 7.61 and 15.05 GWh in unserved load. On 24 May, SE01 lost 15.08 GWh of net imports and additional local generation and storage supplied 5.11 GWh. See `continuous-2050-calendar-soft-reserve-bridge-largest-shortfall-days-energy-audit.json`.
+
 ```powershell
 $localPython = "import sys,runpy; from pathlib import Path; p=Path(sys.argv.pop(1)).absolute(); sys.path.insert(0, chr(92)*2+chr(63)+chr(92)+str(p.parent)); runpy.run_path(str(p),run_name='__main__')"
 $prefix = "$root/continuous-2050-calendar-soft-reserve-bridge"
@@ -1351,6 +1389,7 @@ foreach ($role in @('control', 'trial')) {
     python -m euroenergy scenario --inputs "$case.json" --start 2049-12-31T00:00Z --end 2050-12-31T23:00Z --lookahead-hours 48 --compact --no-cache --output "$case"
 }
 python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-01-15T00:00Z
+python -c $localPython "$root/audit_2050_continuous_soft_reserves.py" --until 2050-07-01T00:00Z --verify-hard-envelope
 ```
 
 Both continuous cases then passed independent balance and duration checks for the same 480 quarters across the actual January 2030 transition. Their NOS3 opening reservoir states and unserved energy matched, with 62.02 GWh unserved in each case. Each dispatched 1.49 GWh from the duration-limited bands, met all 72 band-day limits and used zero artificial balancing. See `continuous-paired-first-tyndp-transition-audit.json`.
@@ -1386,4 +1425,4 @@ All 111 tests passed, including full-quarter counting for partial demand-respons
 
 The forecast development checks with the restrictive evaluation window reproduced the prior metrics and kept the acceptance period untouched. See `de-lu-input-only-checkpoint-preflight.json` for the latest price-revision and auction-input check. It reported no eligible auction quarters and no original price revisions. It left the evaluation file closed. The 13 April–10 May 2026 holdout remains sealed.
 
-The input-only repeats in `de-lu-explicit-reserves-input-only-preflight.json`, `de-lu-dutch-grid-checkpoint-preflight.json`, `de-lu-total-schedules-checkpoint-preflight.json`, `de-lu-dated-grid-checkpoint-preflight.json` and `de-lu-full-grid-week-checkpoint-preflight.json` exited with status 1 and reported zero eligible calendar or revision intervals out of 12,476 expected. They left evaluation coverage unset.
+The input-only repeats in `de-lu-explicit-reserves-input-only-preflight.json`, `de-lu-dutch-grid-checkpoint-preflight.json`, `de-lu-total-schedules-checkpoint-preflight.json`, `de-lu-dated-grid-checkpoint-preflight.json`, `de-lu-full-grid-week-checkpoint-preflight.json` and `de-lu-neighbor-meters-checkpoint-preflight.json` exited with status 1 and reported zero eligible calendar or revision intervals out of 12,476 expected. They left evaluation coverage unset.
