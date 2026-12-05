@@ -3,6 +3,7 @@
 import hashlib
 import json
 from dataclasses import asdict
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
@@ -11,7 +12,7 @@ import pandas as pd
 from euroenergy.alegro import BORDER as ALEGRO_BORDER, ROUTE as ALEGRO_ROUTE, AlegroRoutes
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
-from euroenergy.grid import MARKET_AREA, bus_weights, load_grid, physical_dispatch
+from euroenergy.grid import MARKET_AREA, apply_hvdc_ratings, bus_weights, load_grid, physical_dispatch
 from euroenergy.history import OFFER_CASES, TIME_ZONES, load_history
 from euroenergy.sources import market_folder
 
@@ -32,11 +33,11 @@ def _quarter_hour(value):
     return timestamp.tz_convert("UTC")
 
 
-def _grid_interval(grid, markets, cleared, available):
+def _grid_interval(grid, offers, cleared, available):
     weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
     areas = grid.buses.area
-    dispatch = cleared.dispatch.groupby(markets.offers.area).sum()
-    capacity = available.groupby(markets.offers.area).sum()
+    dispatch = cleared.dispatch.groupby(offers.area).sum()
+    capacity = available.groupby(offers.area).sum()
     # Site demand and available generation are distributed by substation weight.
     # A missing area has zero scheduled injections and still carries transit flows.
     demand = cleared.areas.demand_mw - cleared.areas.unserved_mw
@@ -56,6 +57,8 @@ def _grid_interval(grid, markets, cleared, available):
     branches = grid.branches.assign(
         area0=grid.branches.bus0.map(areas), area1=grid.branches.bus1.map(areas),
         unconstrained_flow_mw=baseline, constrained_flow_mw=constrained,
+        unconstrained_loading_pct=100 * baseline.abs() / grid.branches.rating_mw,
+        constrained_loading_pct=100 * constrained.abs() / grid.branches.rating_mw,
         unconstrained_excess_mw=(baseline.abs() - grid.branches.rating_mw).clip(lower=0),
         constrained_excess_mw=(constrained.abs() - grid.branches.rating_mw).clip(lower=0),
     )
@@ -86,9 +89,41 @@ def _write_rows(path, rows):
     pd.concat(rows, ignore_index=True).to_csv(path, index=False)
 
 
+def _day_ahead_exchange_overrides(path, corridors, timeline):
+    raw = Path(path).read_bytes()
+    rows = pd.read_csv(BytesIO(raw), usecols=["utc_start", "origin", "destination", "exchange_mw"],
+                       dtype={"utc_start": "string", "origin": "string", "destination": "string"})
+    if not rows.utc_start.str.endswith(("Z", "+00:00")).fillna(False).all():
+        raise ValueError("Day-ahead exchange timestamps must explicitly use UTC")
+    rows["utc_start"] = pd.to_datetime(rows.utc_start, format="ISO8601", utc=True)
+    rows = rows.loc[rows.utc_start.ge(timeline[0]) & rows.utc_start.le(timeline[-1])]
+    if rows.empty or not rows.utc_start.eq(rows.utc_start.dt.floor("15min")).all():
+        raise ValueError("Day-ahead exchanges need quarter-hour rows in the replay window")
+    directions = {}
+    for border, line in corridors.iterrows():
+        directions[line.origin, line.destination] = (border, 1)
+        directions[line.destination, line.origin] = (border, -1)
+    signed = [directions.get(pair) for pair in rows[["origin", "destination"]].itertuples(index=False, name=None)]
+    if any(entry is None for entry in signed):
+        raise ValueError("Day-ahead exchange endpoints must identify an existing market border")
+    borders, signs = zip(*signed, strict=True)
+    exchange = pd.to_numeric(rows.exchange_mw, errors="coerce").to_numpy(dtype=float)
+    if not np.isfinite(exchange).all():
+        raise ValueError("Day-ahead exchanges must be finite MW values")
+    index = pd.MultiIndex.from_arrays([rows.utc_start, borders], names=["utc_start", "border"])
+    if index.has_duplicates:
+        raise ValueError("Day-ahead exchanges require exactly one row per border and quarter")
+    schedules = pd.Series(exchange * signs, index=index).unstack().reindex(timeline)
+    if schedules.isna().any().any():
+        raise ValueError("Each supplied day-ahead border needs a schedule in every replay quarter")
+    return schedules, {"sha256": hashlib.sha256(raw).hexdigest(), "borders": schedules.columns.tolist(),
+                       "quarters_per_border": len(schedules)}
+
+
 def run_replay(
     root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
     offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None, alegro_limits=None,
+    hvdc_ratings=None, day_ahead_exchanges=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -103,11 +138,19 @@ def run_replay(
         raise ValueError("Grid timestamp must fall inside the replay period")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
     grid = load_grid(Path(root) / "grid")
+    physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     archive = market_folder(root, source_start, source_end)
     assumptions = OFFER_CASES[offer_case]
     history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
     routes = None
     corridors, positions = history.corridors, None
+    scheduled, schedule_provenance = None, None
+    if day_ahead_exchanges is not None:
+        scheduled, schedule_provenance = _day_ahead_exchange_overrides(day_ahead_exchanges, corridors, history.demand.index)
+        if alegro_limits is not None and ALEGRO_BORDER in scheduled:
+            raise ValueError("Use either one day-ahead exchange or separate ALEGrO limits for the Belgium–Germany border")
+        corridors = corridors.assign(fixed_trade=corridors.fixed_trade | corridors.index.isin(scheduled.columns))
+    reported_corridors = corridors
     if alegro_limits is not None:
         routes = AlegroRoutes(alegro_limits, history.demand.index, corridors, history.demand.columns)
         corridors, positions = routes.corridors, routes.positions
@@ -118,7 +161,8 @@ def run_replay(
     )
     reverse = history.corridors.reverse_limit_mw.to_numpy()
     forward = history.corridors.forward_limit_mw.to_numpy()
-    fixed = history.corridors.fixed_trade.to_numpy(dtype=bool)
+    fixed = reported_corridors.fixed_trade.to_numpy(dtype=bool)
+    supplied = reported_corridors.index.isin(scheduled.columns) if scheduled is not None else np.zeros(len(fixed), dtype=bool)
     market_rows, border_rows, dispatch_rows = [], [], []
     flow_rows, route_rows, core_positions = [], [], []
     comparison = {}
@@ -128,6 +172,8 @@ def run_replay(
         available = history.available.loc[period]
         observed = history.reference_exchange.loc[period]
         fixed_schedule = observed.fillna(0).to_numpy()
+        if scheduled is not None:
+            fixed_schedule[supplied] = scheduled.loc[period, reported_corridors.index[supplied]]
         lower = np.where(fixed, fixed_schedule, -reverse)
         upper = np.where(fixed, fixed_schedule, forward)
         if routes is not None:
@@ -147,10 +193,11 @@ def run_replay(
             diagnostic_interval=period in diagnostic_periods,
         ).reset_index())
         border_count = len(history.corridors)
-        border_report = history.corridors.assign(
+        border_report = reported_corridors.assign(
             utc_start=period, simulated_exchange_mw=cleared.exchanges,
             observed_exchange_mw=observed, lower_mw=lower[:border_count], upper_mw=upper[:border_count],
-            fixed_trade_source=np.where(fixed, np.where(observed.notna(), "observed", "assumed_zero"), ""),
+            fixed_trade_source=np.where(supplied, "supplied_day_ahead",
+                                        np.where(fixed, np.where(observed.notna(), "observed", "assumed_zero"), "")),
         )
         if routes is not None:
             component_indices = [routes.border_index, -1]
@@ -182,7 +229,7 @@ def run_replay(
     if latest is None:
         raise ValueError("No market result was available for the grid interval")
     cleared, available, market_borders = latest
-    branches, buses = _grid_interval(grid, market, cleared, available)
+    branches, buses = _grid_interval(physical_grid, market.offers, cleared, available)
     observed_rows = []
     simulated = pd.DataFrame.from_dict(comparison, orient="index")
     observed_to_area = {}
@@ -236,6 +283,7 @@ def run_replay(
     manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None
     summary = {
         "study": "historical_reconstruction",
+        **rating_provenance,
         "offer_case": offer_case, "offer_assumptions": asdict(assumptions), "transfer_case": transfer_case,
         "start": start.isoformat(), "end_exclusive": end.isoformat(),
         "calibration_start": first.isoformat(), "input_archive_end_exclusive": last.isoformat(),
@@ -267,6 +315,8 @@ def run_replay(
         "grid_unserved_mw": float(buses.unserved_mw.sum()),
         "grid_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
     }
+    if schedule_provenance is not None:
+        summary["day_ahead_exchange_overrides"] = schedule_provenance
     if domain is not None:
         flows = pd.concat(flow_rows, ignore_index=True)
         flows.to_csv(output / "flow_based_constraints.csv", index=False)

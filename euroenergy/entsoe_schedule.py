@@ -1,4 +1,4 @@
-"""Retrieve directional ENTSO-E day-ahead schedules and audit the Swiss replay."""
+"""Read directional ENTSO-E exchanges and retrieve day-ahead schedules."""
 
 import hashlib
 import json
@@ -20,27 +20,34 @@ EIC = {
     "AT": "10YAT-APG------L",
     "DE-LU": "10Y1001A1001A82H",
     "FR": "10YFR-RTE------C",
+    "IT": "10YIT-GRTN-----B",
     "IT-NORD": "10Y1001A1001A73I",
+    "IT-CSUD": "10Y1001A1001A71M",
+    "ME": "10YCS-CG-TSO---S",
+    "NO2": "10YNO-2--------T",
 }
 NEIGHBOURS = {"AT--CH": "AT", "CH--DE-LU": "DE-LU", "CH--FR": "FR", "CH--IT": "IT-NORD"}
 STEP = pd.Timedelta(minutes=15)
 
 
-def _read_direction(raw, origin, destination):
+def _exchange_periods(raw, origin, destination, document_type, *, contract_type="A01"):
     try:
         root = ElementTree.fromstring(raw)
     except ElementTree.ParseError:
         raise ValueError("The ENTSO-E response is not valid XML") from None
-    if root.findtext("{*}type") != "A09":
-        raise ValueError("Expected an ENTSO-E scheduled exchange document (A09)")
-    periods = []
+    if root.findtext("{*}type") != document_type:
+        raise ValueError(f"Expected an ENTSO-E exchange document ({document_type})")
     for series in root.findall("{*}TimeSeries"):
         if (series.findtext("{*}out_Domain.mRID") != EIC[origin]
                 or series.findtext("{*}in_Domain.mRID") != EIC[destination]):
             raise ValueError("An ENTSO-E schedule has unexpected bidding-zone codes")
         contract = series.findtext("{*}contract_MarketAgreement.type")
-        if contract not in (None, "A01"):
-            raise ValueError("Expected an ENTSO-E day-ahead contract (A01)")
+        if document_type == "A09":
+            valid_contracts = (None, "A01") if contract_type == "A01" else (contract_type,)
+            if contract not in valid_contracts:
+                raise ValueError(f"Expected an ENTSO-E schedule contract ({contract_type})")
+        if document_type == "A11" and series.findtext("{*}businessType") != "A66":
+            raise ValueError("Expected an ENTSO-E physical flow (A66)")
         curve = series.findtext("{*}curveType")
         if curve not in ("A01", "A03") or series.findtext("{*}quantity_Measure_Unit.name") != "MAW":
             raise ValueError("Expected an ENTSO-E fixed or variable block schedule in MW")
@@ -64,8 +71,14 @@ def _read_direction(raw, origin, destination):
             native = pd.Series(data, dtype=float).sort_index().reindex(
                 range(slots), method="ffill" if curve == "A03" else None,
             )
-            quarters = pd.date_range(start, end, freq=STEP, inclusive="left")
-            periods.append(pd.Series(np.repeat(native.to_numpy(), step // STEP), index=quarters))
+            yield start, end, step, native.to_numpy()
+
+
+def _read_direction(raw, origin, destination, *, contract_type="A01"):
+    periods = [
+        pd.Series(np.repeat(native, step // STEP), index=pd.date_range(start, end, freq=STEP, inclusive="left"))
+        for start, end, step, native in _exchange_periods(raw, origin, destination, "A09", contract_type=contract_type)
+    ]
     if not periods:
         raise ValueError("The ENTSO-E response contains no scheduled exchange periods")
     return pd.concat(periods, verify_integrity=True).sort_index()

@@ -1,0 +1,209 @@
+"""Audit the physical feasibility of committed compact scenario results."""
+
+import hashlib
+import json
+from functools import lru_cache
+from math import isclose
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import BadZipFile, ZipFile
+
+import numpy as np
+import pandas as pd
+from scipy import sparse
+
+from euroenergy.chronological import HOURS
+from euroenergy.clearing import Market
+from euroenergy.day_ahead import _market_structure
+from euroenergy.replay import _quarter_hour
+from euroenergy.scenario_response_audit import BUDGET_KEYS, DemandResponseAudit
+from euroenergy.scenario_run import (
+    ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, _apply_variants,
+    _load_archive_window, _read_archive_index, _stores,
+)
+from euroenergy.scenario_target_audit import PENALTY, ReservoirTargetAudit
+from euroenergy.sources import _sha256
+
+
+TOLERANCE = 1e-5
+AREA_FIELDS = ("demand", "unserved", *BALANCE_FIELDS)
+STORE_FIELDS = ("energy", "charge", "discharge", "inflow_mw", "spill")
+ENERGY_TOTALS = {
+    "unserved": "unserved_mwh",
+    **{field: field.removesuffix("_mw") + "_mwh" for field in BALANCE_FIELDS},
+}
+METRICS = {
+    "max_market_balance_residual_mw": ("market balance", "MW"),
+    "max_market_bound_difference_mw": ("market bound", "MW"),
+    "max_storage_balance_residual_mwh": ("storage energy balance", "MWh"),
+    "max_energy_bound_difference_mwh": ("storage energy bound", "MWh"),
+    "max_storage_power_bound_difference_mw": ("storage power bound", "MW"),
+    "max_simultaneous_storage_mw": ("simultaneous storage charge and discharge", "MW"),
+    "max_interwindow_energy_difference_mwh": ("storage carryover", "MWh"),
+}
+
+
+def _max_excess(*differences):
+    return max(float(values.max(initial=0)) for values in differences)
+
+
+def _committed_data(archive, window, intervals, widths, stored_artificial):
+    data = _load_archive_window(archive, window, (*widths, "initial_mwh"), stored_artificial)
+    for name, width in widths.items():
+        values = data[name]
+        if values.ndim != 2 or values.shape[0] < intervals or values.shape[1] != width:
+            raise ValueError(f"{name} must cover {intervals} committed quarters and {width} columns")
+        data[name] = values[:intervals]
+    if data["initial_mwh"].shape != (widths["energy"],):
+        raise ValueError("initial_mwh must contain one opening state per storage asset")
+    for name, values in data.items():
+        if not np.isfinite(values).all():
+            raise ValueError(f"{name} contains non-finite values in the committed window")
+    return data
+
+
+def _window_metrics(data, market, stores, storage_area, dated):
+    demand, available, generation = (data[key] for key in ("demand", "available", "generation"))
+    lower, upper, exchange = (data[key] for key in ("lower", "upper", "exchange"))
+    unserved = data["unserved"]
+    injection, absorption = (data[field] for field in BALANCE_FIELDS)
+    energy, charge, discharge, inflow, spill = (data[field] for field in STORE_FIELDS)
+    initial = data["initial_mwh"]
+    maximum, charge_limit, discharge_limit = (stores[field].to_numpy() for field in
+                                               ("energy_mwh", "charge_mw", "discharge_mw"))
+    minimum = np.zeros_like(maximum)
+    if dated:
+        minimum, maximum, charge_limit, discharge_limit = (
+            data[field] for field in ("minimum_energy_mwh", "maximum_energy_mwh",
+                                      "charge_limit_mw", "discharge_limit_mw")
+        )
+    previous = np.vstack((initial, energy[:-1]))
+    stored_change = HOURS * (inflow + charge * stores.charge_efficiency.to_numpy()
+                             - discharge / stores.discharge_efficiency.to_numpy())
+    reservoir = stores.kind.eq("reservoir").to_numpy()
+    zonal_flow = market.balance @ np.column_stack((generation, unserved, exchange)).T
+    storage_flow = storage_area @ (discharge - charge).T
+    return {
+        "max_market_balance_residual_mw": _max_excess(np.abs((zonal_flow + storage_flow).T
+                                                            + injection - absorption - demand)),
+        "max_market_bound_difference_mw": _max_excess(
+            -available, lower - upper, -generation, generation - available, lower - exchange, exchange - upper,
+            -unserved, unserved - np.maximum(demand, 0), -injection, -absorption,
+        ),
+        "max_storage_balance_residual_mwh": _max_excess(np.abs(energy - previous + spill - stored_change)),
+        "max_energy_bound_difference_mwh": _max_excess(
+            -initial, initial - stores.energy_mwh.to_numpy(), -minimum, minimum - maximum,
+            maximum - stores.energy_mwh.to_numpy(), minimum - energy, energy - maximum, -spill, spill[:, ~reservoir],
+        ),
+        "max_storage_power_bound_difference_mw": _max_excess(
+            -charge_limit, charge_limit - stores.charge_mw.to_numpy(), -charge, charge - charge_limit,
+            -discharge_limit, discharge_limit - stores.discharge_mw.to_numpy(), -discharge, discharge - discharge_limit,
+            -inflow, inflow[:, ~reservoir],
+        ),
+        "max_simultaneous_storage_mw": _max_excess(np.minimum(charge, discharge)),
+    }
+
+
+def audit_scenario_archive(scenario_dir, input_path, output):
+    """Check committed dispatch and constraints without rerunning the scenario."""
+    root, input_path, output = map(Path, (scenario_dir, input_path, output))
+    archive_path, index_path, summary_path = (root / name for name in (ARCHIVE_NAME, INDEX_NAME, "summary.json"))
+    if output.resolve() in {path.resolve() for path in (root, archive_path, index_path, summary_path, input_path)}:
+        raise ValueError("Write the audit report separately from the scenario inputs and archive")
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    raw = input_path.read_bytes()
+    configuration_sha256 = hashlib.sha256(raw).hexdigest()
+    if configuration_sha256 != summary["scenario_sha256"]:
+        raise ValueError("The input configuration must match the solved scenario")
+    index = _read_archive_index(root, summary)
+    config = json.loads(raw)
+    _apply_variants(config, summary.get("variants", []))
+    areas, offers, corridors, _ = _market_structure(json.dumps(config["market"]), _quarter_hour(summary["start"]))
+    stores = _stores(config.get("storage", {}))
+    if areas != summary["areas"] or not stores.area.isin(areas).all():
+        raise ValueError("The declared market and storage areas must match the archive")
+    for name, size in (("offers", len(offers)), ("corridors", len(corridors)), ("storage_units", len(stores))):
+        if name in summary and summary[name] != size:
+            raise ValueError(f"The declared number of {name} must match the archive")
+    market = Market(areas, offers.assign(price=0.0), corridors)
+    storage_area = sparse.csc_matrix(
+        (np.ones(len(stores)), (pd.Index(areas).get_indexer(stores.area), np.arange(len(stores)))),
+        shape=(len(areas), len(stores)),
+    )
+    dated = summary.get("dated_storage_limits", False)
+    widths = dict.fromkeys(AREA_FIELDS, len(areas)) | dict.fromkeys(STORE_FIELDS, len(stores))
+    widths.update(available=len(offers), generation=len(offers), lower=len(corridors),
+                  upper=len(corridors), exchange=len(corridors))
+    if dated:
+        widths.update(dict.fromkeys(DATED_STORAGE_FIELDS, len(stores)))
+    targets = ReservoirTargetAudit(config, stores) if config.get(PENALTY) else None
+    if targets is not None:
+        widths.update(dict.fromkeys(targets.archive_fields, len(stores)))
+    stored_artificial = any(f"market_{ENERGY_TOTALS[name]}" in summary for name in BALANCE_FIELDS)
+    response = None
+    if any(config.get(key) for key in BUDGET_KEYS):
+        response = DemandResponseAudit(config, offers.index, index.utc_start.iat[0], index.utc_end.iat[-1])
+    maximum = dict.fromkeys(METRICS, 0.0)
+    totals = dict.fromkeys(ENERGY_TOTALS, 0.0)
+    previous = None
+    with ZipFile(archive_path) as archive:
+        @lru_cache(maxsize=64)
+        def audit_window(window, intervals):
+            data = _committed_data(archive, window, intervals, widths, stored_artificial)
+            return (
+                data["initial_mwh"], data["energy"][-1].copy(),
+                _window_metrics(data, market, stores, storage_area, dated),
+                {name: float(data[name].sum()) * HOURS for name in ENERGY_TOTALS},
+                response.usage(data) if response is not None else None,
+                targets.payload(data) if targets is not None else None,
+            )
+
+        for row in index.itertuples(index=False):
+            label = f"Scenario window {row.window} at {row.utc_start.isoformat()}"
+            try:
+                initial, closing, metrics, energy_totals, usage, target_payload = audit_window(row.window, row.intervals)
+            except (BadZipFile, KeyError, ValueError) as error:
+                raise ValueError(f"{label}: {error}") from error
+            if previous is not None:
+                maximum["max_interwindow_energy_difference_mwh"] = max(
+                    maximum["max_interwindow_energy_difference_mwh"], _max_excess(np.abs(initial - previous))
+                )
+            previous = closing
+            for name, value in metrics.items():
+                maximum[name] = max(maximum[name], value)
+            for name, value in maximum.items():
+                if value > TOLERANCE:
+                    description, unit = METRICS[name]
+                    raise ValueError(f"{label}: {description} residual {value:g} {unit} exceeds {TOLERANCE:g} {unit}")
+            for name, value in energy_totals.items():
+                totals[name] += value
+            if response is not None:
+                response.append(row.utc_start, usage)
+            if targets is not None:
+                targets.append(row.utc_start, target_payload)
+    for name, amount in totals.items():
+        key = f"market_{ENERGY_TOTALS[name]}"
+        declared = summary[key] if name == "unserved" or stored_artificial else 0
+        if not isclose(amount, declared, rel_tol=1e-12, abs_tol=1e-6):
+            raise ValueError(f"Recomputed {key} {amount:g} MWh differs from the declared {declared:g} MWh")
+    response_report = response.report(summary) if response is not None else None
+
+    report = {
+        "study": "committed_scenario_physical_audit",
+        "start": summary["start"], "end_exclusive": summary["end_exclusive"],
+        "quarters": int(index.intervals.sum()), "areas": len(areas), "committed_windows": len(index),
+        "storage_units": len(stores), "configuration_sha256": configuration_sha256,
+        "archive_sha256": _sha256(archive_path), "index_sha256": _sha256(index_path),
+        **maximum, "market_unserved_mwh": totals["unserved"],
+        "market_artificial_mwh": {ENERGY_TOTALS[name]: totals[name] for name in BALANCE_FIELDS},
+    }
+    if response_report is not None:
+        report["demand_response_budgets"] = response_report
+    if targets is not None:
+        report["reservoir_target_checks"] = targets.report(summary)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as temp:
+        report_path = Path(temp) / "scenario-audit.json"
+        report_path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        report_path.replace(output)
+    return report

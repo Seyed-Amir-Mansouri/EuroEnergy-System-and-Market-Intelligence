@@ -28,10 +28,35 @@ def _read_period_csv(path, timeline, columns, label):
     return rows, hashlib.sha256(source).hexdigest()
 
 
+FLOW_COLUMNS = ["utc_start", "constraint", "area", "ptdf", "ram_mw"]
+
+
 class FlowBasedDomain:
     def __init__(self, path, timeline, areas):
-        columns = ["utc_start", "constraint", "area", "ptdf", "ram_mw"]
-        rows, self.sha256 = _read_period_csv(path, timeline, columns, "Flow-based domain")
+        rows, self.sha256 = _read_period_csv(path, timeline, FLOW_COLUMNS, "Flow-based domain")
+        self._load(rows, timeline, areas)
+
+    @classmethod
+    def from_vintages(cls, contents, timeline, areas, cutoff):
+        """Select one complete published domain per period without mixing revisions."""
+        vintage = "available_at_utc"
+        timestamp_columns = ["utc_start", vintage]
+        rows = pd.read_csv(io.BytesIO(contents), usecols=[*FLOW_COLUMNS, vintage],
+                           dtype={name: "string" for name in (*timestamp_columns, "constraint", "area")})
+        for column in timestamp_columns:
+            if not rows[column].str.endswith(("Z", "+00:00"), na=False).all():
+                raise ValueError(f"Flow-based {column} requires explicit UTC timestamps")
+            rows[column] = pd.to_datetime(rows[column], format="ISO8601", utc=True)
+        rows = rows.loc[rows.utc_start.isin(timeline) & rows[vintage].le(cutoff)]
+        newest = rows.groupby("utc_start")[vintage].transform("max")
+        rows = rows.loc[rows[vintage].eq(newest)]
+        domain = cls.__new__(cls)
+        domain.sha256 = hashlib.sha256(contents).hexdigest()
+        domain.available_at = rows.groupby("utc_start")[vintage].first()
+        domain._load(rows, timeline, areas)
+        return domain
+
+    def _load(self, rows, timeline, areas):
         if rows[["constraint", "area"]].isna().any().any():
             raise ValueError("Flow-based domain rows need both a constraint and a market area")
         if rows.duplicated(["utc_start", "constraint", "area"]).any():
