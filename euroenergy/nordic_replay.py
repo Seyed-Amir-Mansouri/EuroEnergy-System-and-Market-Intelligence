@@ -206,13 +206,49 @@ def solve(case, market_inputs, domain, monitors):
     return metrics, frames
 
 
-def run(reference, folder, output, data=Path("data")):
+def measured_swedish_demand(market_inputs, observations):
+    """Replace only the Swedish shares. Refuse any change of the quarter-hour national load."""
+    zones = ["SE1", "SE2", "SE3", "SE4"]
+    original = market_inputs[0]
+    if (set(observations) != set(zones) or not original.index.equals(CLOCK)
+            or not observations.index.equals(CLOCK) or not observations.columns.is_unique
+            or not np.isfinite(observations.values).all() or observations.lt(0.).any().any()):
+        raise ValueError("Incomplete Swedish zonal observations")
+    delta = observations[zones] - original[zones]
+    error = float(delta.sum(axis=1).abs().max())
+    if not np.isfinite(delta.values).all() or error > 1e-6:
+        raise ValueError("Swedish national load changed")
+    updated = original.copy()
+    updated[zones] = observations[zones]
+    evidence = {"source": "ENTSO-E A65 realized zonal load", "role": "retrospective_demand_allocation",
+                "max_national_difference_mw": error, "swedish_load_mwh": float(observations.values.sum()/4),
+                "mean_absolute_reallocation_mw": delta.abs().mean().to_dict(),
+                "reallocated_mwh": float(delta.abs().values.sum()/8)}
+    return (updated, *market_inputs[1:]), evidence
+
+
+def swedish_inputs(market_inputs, data, folder):
+    from euroenergy.zonal_inputs import read_zonal_archive
+
+    timeline = pd.date_range(START - pd.Timedelta(days=7), END, inclusive="left", freq="15min")
+    actuals, _, source = read_zonal_archive(data / "sweden-market-march-2026.json", folder, timeline)
+    if source["registry"]["country"] != "SE" or source["source_files"] != 36:
+        raise ValueError("Expected the complete March SE1–SE4 archive")
+    observed = pd.DataFrame({z: values.load.loc[CLOCK] for z, values in actuals.items()})
+    changed, evidence = measured_swedish_demand(market_inputs, observed)
+    evidence.update({k: source[k] for k in ("registry_sha256", "source_receipt_sha256", "source_files")})
+    return changed, evidence
+
+
+def run(reference, folder, output, data=Path("data"), *, swedish_archive=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     report = {"schema_version": 1, "reference_sha256": _sha256(reference / "comparison.json"),
               "start_utc": START.isoformat(), "end_exclusive_utc": END.isoformat(),
               "purpose": "historical_development_only", "jao": {}, "cases": {}}
     market_inputs = inputs(reference)
+    if swedish_archive is not None:
+        market_inputs, report["swedish_demand"] = swedish_inputs(market_inputs, data, swedish_archive)
     archive = verified_archive(reference, data)
     water, report["norwegian_medians_eur_per_mwh"] = water_offers(market_inputs, archive)
     blocks, report["norwegian_blocks_mw_eur_per_mwh"] = block_offers(market_inputs, archive, reference, data)
@@ -246,6 +282,7 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, default=REFERENCE)
     parser.add_argument("--folder", type=Path, default=DEFAULT)
     parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--swedish-archive", type=Path, help="Replace Swedish settlement shares with A65 demand")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    run(args.reference, args.folder, args.output, args.data)
+    run(args.reference, args.folder, args.output, args.data, swedish_archive=args.swedish_archive)

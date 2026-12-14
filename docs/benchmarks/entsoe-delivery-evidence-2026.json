@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "documents": 198,
+  "canonical_records_sha256": "635b64014387be838d55128c7492c9cdc5147e5dff249371ca8ea8209962700d",
+  "forecast_eligible_documents": 0,
+  "unique_delivery_scopes": 190,
+  "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+  "by_dataset": {
+    "A65": {
+      "field": "actual_load",
+      "unit": "MW",
+      "documents": 9,
+      "native_intervals": 12096,
+      "covered_quarters": 12096,
+      "missing_quarters": 0,
+      "source_cadences_minutes": {
+        "15": 9
+      },
+      "verified_repeat_captures": 0
+    },
+    "A75": {
+      "field": "actual_generation_by_type",
+      "unit": "MW",
+      "documents": 9,
+      "native_intervals": 12096,
+      "covered_quarters": 12096,
+      "missing_quarters": 0,
+      "source_cadences_minutes": {
+        "15": 9
+      },
+      "verified_repeat_captures": 0
+    },
+    "A09": {
+      "field": "day_ahead_schedule",
+      "unit": "MW",
+      "documents": 64,
+      "native_intervals": 56784,
+      "covered_quarters": 69888,
+      "missing_quarters": 0,
+      "source_cadences_minutes": {
+        "60": 14,
+        "15": 42
+      },
+      "verified_repeat_captures": 8
+    },
+    "A11": {
+      "field": "metered_physical_flow",
+      "unit": "MW",
+      "documents": 8,
+      "native_intervals": 4920,
+      "covered_quarters": 4920,
+      "missing_quarters": 456,
+      "source_cadences_minutes": {
+        "15": 8
+      },
+      "verified_repeat_captures": 0
+    },
+    "A44": {
+      "field": "day_ahead_price",
+      "unit": "EUR/MWh",
+      "documents": 76,
+      "native_intervals": 102144,
+      "covered_quarters": 102144,
+      "missing_quarters": 0,
+      "source_cadences_minutes": {
+        "15": 76
+      },
+      "verified_repeat_captures": 0
+    },
+    "A31": {
+      "field": "day_ahead_offered_capacity",
+      "unit": "MW",
+      "documents": 32,
+      "native_intervals": 43008,
+      "covered_quarters": 43008,
+      "missing_quarters": 0,
+      "source_cadences_minutes": {
+        "15": 32
+      },
+      "verified_repeat_captures": 0
+    }
+  },
+  "batches": {
+    "norwegian_market": {
+      "schema_version": 1,
+      "documents": 38,
+      "canonical_records_sha256": "41024cdb1bb7cbdd15a9ef92eea7cfc370d8f103ee3c055fcfbde5d969fc206e",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 38,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A65": {
+          "field": "actual_load",
+          "unit": "MW",
+          "documents": 5,
+          "native_intervals": 6720,
+          "covered_quarters": 6720,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 5
+          },
+          "verified_repeat_captures": 0
+        },
+        "A75": {
+          "field": "actual_generation_by_type",
+          "unit": "MW",
+          "documents": 5,
+          "native_intervals": 6720,
+          "covered_quarters": 6720,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 5
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 28,
+          "native_intervals": 25536,
+          "covered_quarters": 37632,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "60": 12,
+            "15": 16
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "swedish_market": {
+      "schema_version": 1,
+      "documents": 36,
+      "canonical_records_sha256": "f17aa350743f56fcc39514dc63d81a0d51ef5752e473da832c97f19fd1381abc",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 36,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A65": {
+          "field": "actual_load",
+          "unit": "MW",
+          "documents": 4,
+          "native_intervals": 5376,
+          "covered_quarters": 5376,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 4
+          },
+          "verified_repeat_captures": 0
+        },
+        "A75": {
+          "field": "actual_generation_by_type",
+          "unit": "MW",
+          "documents": 4,
+          "native_intervals": 5376,
+          "covered_quarters": 5376,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 4
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 28,
+          "native_intervals": 37632,
+          "covered_quarters": 37632,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 28
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "NO5--NO2": {
+      "schema_version": 1,
+      "documents": 4,
+      "canonical_records_sha256": "f5314dcafe6d52e79277b322d0325b3fe83b2f914a91627516419e195c2ddbb7",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 4,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A11": {
+          "field": "metered_physical_flow",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1344,
+          "covered_quarters": 1344,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 336,
+          "covered_quarters": 1344,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "60": 2
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "SE1--SE2": {
+      "schema_version": 1,
+      "documents": 4,
+      "canonical_records_sha256": "5ab53819bfb53420c024dcd1fe22aa6f39d3c3dab96b1d522bb4a04aa127a4a3",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 4,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A11": {
+          "field": "metered_physical_flow",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1192,
+          "covered_quarters": 1192,
+          "missing_quarters": 152,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1344,
+          "covered_quarters": 1344,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "SE2--SE3": {
+      "schema_version": 1,
+      "documents": 4,
+      "canonical_records_sha256": "fb17d7711786ee6c488902ef10d6e1bb9450e3268f31ab9ef99334d69fbca7fa",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 4,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A11": {
+          "field": "metered_physical_flow",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1192,
+          "covered_quarters": 1192,
+          "missing_quarters": 152,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1344,
+          "covered_quarters": 1344,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "SE3--SE4": {
+      "schema_version": 1,
+      "documents": 4,
+      "canonical_records_sha256": "eb0d505810fc1154f63741db361730d1598c4d94db8ff33d257e92332b2021b6",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 4,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A11": {
+          "field": "metered_physical_flow",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1192,
+          "covered_quarters": 1192,
+          "missing_quarters": 152,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 2,
+          "native_intervals": 1344,
+          "covered_quarters": 1344,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "independent_validation": {
+      "schema_version": 1,
+      "documents": 108,
+      "canonical_records_sha256": "507cf3e2f0e7b999c465f7b1ba7fb6b6d0a6dca5607547b9ef687b632bd8b29b",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 108,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A44": {
+          "field": "day_ahead_price",
+          "unit": "EUR/MWh",
+          "documents": 76,
+          "native_intervals": 102144,
+          "covered_quarters": 102144,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 76
+          },
+          "verified_repeat_captures": 0
+        },
+        "A31": {
+          "field": "day_ahead_offered_capacity",
+          "unit": "MW",
+          "documents": 32,
+          "native_intervals": 43008,
+          "covered_quarters": 43008,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 32
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    }
+  }
+}

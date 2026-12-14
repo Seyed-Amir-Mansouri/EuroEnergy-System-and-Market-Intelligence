@@ -13,7 +13,9 @@ from euroenergy.nordic_domain import (
     AC, BORDERS, COORDS, OUTSIDE, REAL, TERMINALS, VIRTUAL, NordicRoutes, check_published, load_domain,
 )
 from euroenergy.nordic_meters import compare_meters, cuts, measurements
-from euroenergy.nordic_replay import CASES, FILES, REFERENCE, block_offers, inputs, verified_archive, water_offers
+from euroenergy.nordic_replay import (
+    CASES, FILES, REFERENCE, block_offers, inputs, solve, swedish_inputs, verified_archive, water_offers,
+)
 from euroenergy.replay_integrity import _check_dispatch, _metrics, _observations
 from euroenergy.sources import _sha256
 from euroenergy.zonal_comparison import _price_metrics
@@ -133,13 +135,20 @@ def _reconcile(case, solution, market_inputs, domain):
                 for k in TERMINALS if k in borders.index}}
 
 
-def evaluate(reference, data, folder, run, output):
+def evaluate(reference, data, folder, run, output, *, swedish_archive=None):
     record = json.loads((run / "run.json").read_bytes())
     if (record["reference_sha256"] != _sha256(reference / "comparison.json")
             or set(record["cases"]) != set(CASES) or record["purpose"] != "historical_development_only"):
         raise ValueError("Expected all completed Nordic replays with the same reference")
     report = {"schema_version": 1, "run_sha256": _sha256(run / "run.json"), "jao": {}, "meters": {}, "scores": {}}
-    market_inputs = inputs(reference)
+    if (swedish_archive is not None) != ("swedish_demand" in record):
+        raise ValueError("Supply the same Swedish demand archive used when clearing")
+    original = market_inputs = inputs(reference)
+    if swedish_archive is not None:
+        market_inputs, evidence = swedish_inputs(original, data, swedish_archive)
+        if evidence != record["swedish_demand"]:
+            raise ValueError("Different Swedish demand observations since clearing")
+        report["swedish_demand"] = evidence
     offers = market_inputs[1]
     archive = verified_archive(reference, data)
     if water_offers(market_inputs, archive)[1] != record["norwegian_medians_eur_per_mwh"]:
@@ -148,12 +157,18 @@ def evaluate(reference, data, folder, run, output):
     if json.loads(json.dumps(curves)) != record["norwegian_blocks_mw_eur_per_mwh"]:
         raise ValueError("Reservoir blocks changed since clearing")
     results = {k: _results(run / k, record["cases"][k]) for k in CASES}
-    report["max_control_deviation"] = _control(reference / "joint", results["control"])
     panel = json.loads((reference / "comparison.json").read_bytes())
     prices, pairs, generation, trades = _panel(archive, reference, panel)
     domain, monitors = load_domain(folder, report["jao"])
     if report["jao"] != record["jao"]:
         raise ValueError("Domain changed since clearing")
+    control = results["control"]
+    if swedish_archive is not None:
+        # Re-clear the untouched market for the original reference check. All
+        # nine changed cases are checked below against the measured loads.
+        _, frames = solve("control", original, domain, monitors)
+        control = dict(zip(FILES, frames, strict=True))
+    report["max_control_deviation"] = _control(reference / "joint", control)
     published, estimates, report["reconstruction"] = check_published(folder, domain, monitors, report["jao"])
     measured, hourly = measurements(data, report["meters"])
     full = pd.Series(True, index=CLOCK)
@@ -206,8 +221,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, default=REFERENCE)
     parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--swedish-archive", type=Path, help="Recheck the original A65 demand substitution")
     parser.add_argument("--folder", type=Path, default=DEFAULT)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    evaluate(args.reference, args.data, args.folder, args.run, args.output)
+    evaluate(args.reference, args.data, args.folder, args.run, args.output, swedish_archive=args.swedish_archive)

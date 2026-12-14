@@ -37,6 +37,11 @@ def export(run, validation, output):
         ],
         "market": {}, "meter_comparison_mw": {},
     }
+    if "swedish_demand" in record or "swedish_demand" in scores:
+        if not record.get("swedish_demand") or record["swedish_demand"] != scores.get("swedish_demand"):
+            raise ValueError("Swedish demand source evidence mismatch")
+        report["swedish_demand"] = record["swedish_demand"]
+        report["control_projection"] += " Original control re-solved before the Swedish load change."
     for key, (endpoint, selection, hours, use) in PRODUCTS.items():
         batches = scores["jao"][key]
         if len(batches) * hours * 4 != len(CLOCK) or (key in record["jao"] and batches != record["jao"][key]):

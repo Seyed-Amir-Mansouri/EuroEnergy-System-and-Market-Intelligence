@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [ENTSO-E delivery evidence inventory](swedish-demand.md#interface-and-scope) covers A65 and A75 actuals, A09 schedules, A11 meters, A44 prices and A31 offered capacity for the listed historical comparisons. It reconciles overlapping captures and keeps incomplete meter data separate from complete market inputs. The [planning registry](planning-bridge.md) and [NVE stock audit](norwegian-reserve-geography.md) document the planning sources and the corrected NO5 assignment.
+
 The [independent replay source register](independent-replay.md#source-evidence-and-exceptions) covers 29 June–12 July and 2–15 November 2026 UTC. It documents the frozen ENTSO-E Web API archive, settlement and meter clocks, and the Danish generation gap. Source observations and detailed exports remain local.
 
 ## Sources used in the reference replay

@@ -1,0 +1,2140 @@
+{
+  "schema_version": 1,
+  "basis": "historical_development_only",
+  "start_utc": "2026-03-23T00:00:00+00:00",
+  "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+  "source": {
+    "source": "ENTSO-E A65 realized zonal load",
+    "role": "retrospective_demand_allocation",
+    "max_national_difference_mw": 5.6843418860808015e-12,
+    "swedish_load_mwh": 2724906.25,
+    "mean_absolute_reallocation_mw": {
+      "SE1": 343.06324232345355,
+      "SE2": 682.0702295108011,
+      "SE3": 648.079533469269,
+      "SE4": 376.24823037002045
+    },
+    "reallocated_mwh": 172154.7437965777,
+    "registry_sha256": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+    "source_receipt_sha256": "c59641397132f3dcb85d43280ad9056ce796fc9a568f124a627c91721db59ae0",
+    "source_files": 36
+  },
+  "original_control_check": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.3642420526593924e-11,
+    "simulated_exchange_mw": 1.3869794202037156e-11
+  },
+  "common_meter_sources": {
+    "norway-external-physical-march-2026": "7fa0f79fd3c0b01bb1686dfe571e388a901adebc7015a192e28f917c7fd34955",
+    "no5-no2-20260323-20260330": "94c07d61d68e4421679da2aaf55f4c2a31d6c730fd972d4d8062b95fc5354fb1",
+    "physical-20260323-20260330": "0b45e91ccb7e16cd17c4170daefa7585b83fbe549bb33c8613c644219002a0c9",
+    "ProductionConsumptionSettlement-week-limit500": "db40a12ef3aea254c8d153d2c1a2bfd1a8fc53fd30bb18ddb4741380b828cb86"
+  },
+  "cases": {
+    "control": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 44.10482045191102,
+            "bias": -1.2127347695802,
+            "rmse": 52.67656160592578
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 18.78216037219888,
+            "bias": 7.025258236694677,
+            "rmse": 34.932570545542106
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 38.501573048115084,
+            "bias": 19.720866186011907,
+            "rmse": 46.104508657614446
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 23.30816370416667,
+            "bias": 4.943474716666667,
+            "rmse": 33.626541001858534
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 334.2607787448659,
+            "bias_mw": -9.299235679860633
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 495.50873169767664,
+            "bias_mw": -13.707534845646496
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1393.017184296129,
+            "bias_mw": -73.85037931015458
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 1143.3885717473042,
+            "bias_mw": 43.905871308518684
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1117.7540669695454,
+          "bias": 724.6351701375553,
+          "rmse": 1497.4577723696666
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 1198.3499618761623,
+          "bias": -394.58974786723667,
+          "rmse": 1497.2465509739009
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 705.9785903500255,
+          "bias": -275.46759264417085,
+          "rmse": 982.8620471123932
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 49.13959821428571,
+          "SE2": 51.79752976190476,
+          "SE3": 31.122031250000003,
+          "SE4": 40.25290922619048
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1293.4788267280826,
+            "bias": -1252.697081754996,
+            "rmse": 1562.0608935205178
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1510.1049433918,
+            "bias": -286.7680346006196,
+            "rmse": 1842.5059173561533
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 791.4661155086044,
+            "bias": 355.69587275390563,
+            "rmse": 943.5991800818646
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 3.7918720000016037,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "swedish_schedule_mw": {
+          "count": 2016,
+          "mae": 1333.0401913613894,
+          "bias": 96.84119977966712,
+          "rmse": 1697.4776877043696
+        }
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 44.110868775845866,
+            "bias": -1.2254994938909771,
+            "rmse": 52.68942643489985
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 18.793260683473388,
+            "bias": 7.037153369747898,
+            "rmse": 34.94010528302596
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 38.50796007688492,
+            "bias": 19.69355033779762,
+            "rmse": 46.11381243110389
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 23.327034233333332,
+            "bias": 4.963696442857143,
+            "rmse": 33.63984635232599
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 334.2964883818125,
+            "bias_mw": -9.299235679860635
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 495.5616762911478,
+            "bias_mw": -13.707534845646496
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1393.4776665886002,
+            "bias_mw": -73.81312358330352
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 1204.8793306541722,
+            "bias_mw": 45.07087401793708
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1117.399922207957,
+          "bias": 725.5168175110117,
+          "rmse": 1496.8831793760316
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 1240.472582652597,
+          "bias": -474.5853064955506,
+          "rmse": 1557.583399623217
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 713.6991999512848,
+          "bias": -292.3203170945364,
+          "rmse": 1000.5512364055749
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 49.13348214285714,
+          "SE2": 51.79141369047619,
+          "SE3": 31.02092261904762,
+          "SE4": 40.35401785714286
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1334.0483102192422,
+            "bias": -1297.9933217104053,
+            "rmse": 1617.574858223296
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1608.0087795544512,
+            "bias": -345.01795144552494,
+            "rmse": 1954.880424439809
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 779.3606581840984,
+            "bias": 219.25535366927852,
+            "rmse": 916.5654611272292
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 12.616984799999045,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "swedish_schedule_mw": {
+          "count": 2016,
+          "mae": 1570.5539948642574,
+          "bias": -360.41435413704556,
+          "rmse": 2147.3104198405376
+        }
+      }
+    },
+    "retain_external": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 41.68217745393211,
+            "bias": -2.057871846609253,
+            "rmse": 50.66013593726878
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 17.59951585032583,
+            "bias": 3.8521083567990595,
+            "rmse": 33.306374725682296
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 32.09510551227476,
+            "bias": 15.760992505279473,
+            "rmse": 40.190597856429385
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 21.297668016982485,
+            "bias": -0.45088007915588424,
+            "rmse": 30.69357344643617
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 328.14048336013616,
+            "bias_mw": -9.311816984469576
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 486.4345271194428,
+            "bias_mw": -13.726188411317109
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1369.789650693251,
+            "bias_mw": -6.540599927405719
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 876.542692572403,
+            "bias_mw": 82.28313855513132
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1003.1169016117603,
+          "bias": 598.1237191259645,
+          "rmse": 1375.005961305985
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 862.0442776696088,
+          "bias": 7.354023887679982,
+          "rmse": 1103.6919897976095
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 429.8784022853998,
+          "bias": -75.40350620687983,
+          "rmse": 674.8087116061906
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 27.498282746223474,
+          "SE2": 28.331320425562588,
+          "SE3": 27.169333394670144,
+          "SE4": 37.0028992678736
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1086.1845879200912,
+            "bias": -923.0253263965385,
+            "rmse": 1256.465809342294
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1003.1062341534106,
+            "bias": 550.8823737345817,
+            "rmse": 1205.0041652918615
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 496.8420109353248,
+            "bias": 394.2050243249966,
+            "rmse": 789.7256844077546
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 5.911727700004121,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 1.2769305612891912e-09
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 41.87669967386073,
+            "bias": -1.9767978024197186,
+            "rmse": 50.79504465189347
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 17.613317733856043,
+            "bias": 4.059367383166602,
+            "rmse": 33.355287815653895
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 32.510233248558045,
+            "bias": 16.000969200367887,
+            "rmse": 40.5372411913886
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 21.321131218983844,
+            "bias": -0.09853973433106054,
+            "rmse": 30.783737887683337
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 327.99076967958337,
+            "bias_mw": -9.311731864247065
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 486.21255538767207,
+            "bias_mw": -13.726062208533703
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1368.1335750249837,
+            "bias_mw": -5.501917538783387
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 924.6369652976497,
+            "bias_mw": 87.22262580788137
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 990.8703363000664,
+          "bias": 599.1142826944935,
+          "rmse": 1356.982955052568
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 857.0424462123693,
+          "bias": -35.14453765167993,
+          "rmse": 1113.9547978980156
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 423.91942804025336,
+          "bias": -81.06800124048539,
+          "rmse": 674.7384716708054
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 28.94350239489492,
+          "SE2": 30.583761114144387,
+          "SE3": 27.46373781744269,
+          "SE4": 37.11117447064862
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1083.7179513643882,
+            "bias": -924.6907677395815,
+            "rmse": 1281.9088866310478
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1003.8789788747141,
+            "bias": 514.9024740035387,
+            "rmse": 1229.9108183662054
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 483.53040839800553,
+            "bias": 304.3546807810027,
+            "rmse": 752.8046629253467
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 19.521323399996618,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 6.293703336268663e-10
+      }
+    },
+    "nordic_only": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 42.1355536770068,
+            "bias": -1.400556922949698,
+            "rmse": 51.060024022621796
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 17.508707429345176,
+            "bias": 3.008267233938242,
+            "rmse": 33.28701920175848
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 33.092570199039976,
+            "bias": 17.408421058818526,
+            "rmse": 41.28363929057819
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 21.143293701315372,
+            "bias": -1.8854099880192736,
+            "rmse": 30.657857652841788
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 329.9046147899599,
+            "bias_mw": -9.316557738401603
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 489.0501017757009,
+            "bias_mw": -13.733217250340399
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1372.2545780556813,
+            "bias_mw": -3.474915314546597
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 885.9566194992884,
+            "bias_mw": 125.96725990705986
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1017.7625871768357,
+          "bias": 655.5562455110836,
+          "rmse": 1392.9575230372004
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 928.1765958928044,
+          "bias": 130.36231881816664,
+          "rmse": 1172.5624963215646
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 467.31080967062326,
+          "bias": -43.05218866160862,
+          "rmse": 715.761174414785
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 28.538965473912228,
+          "SE2": 29.684846351350537,
+          "SE3": 28.93434402515756,
+          "SE4": 41.74714354842683
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1068.4485089211516,
+            "bias": -920.2585468464011,
+            "rmse": 1236.7812723520626
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 965.4725171005366,
+            "bias": 568.9762236463566,
+            "rmse": 1168.7378358683823
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 750.608761656725,
+            "bias": 742.3692796545446,
+            "rmse": 1108.6624277517847
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 5.850821100000758,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 1.6489138943143189e-09
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 42.27217273747525,
+            "bias": -1.3130702270211865,
+            "rmse": 51.16031469562518
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 17.390557075427836,
+            "bias": 3.2485340103551974,
+            "rmse": 33.24865798897801
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 33.45124222408548,
+            "bias": 17.709750069369225,
+            "rmse": 41.626708535291236
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 20.94243809965589,
+            "bias": -1.476956468110449,
+            "rmse": 30.58700989149737
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 330.1470590291017,
+            "bias_mw": -9.315892254752448
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 489.4095596917805,
+            "bias_mw": -13.732230576594073
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1371.8410002611408,
+            "bias_mw": -1.7947212103171388
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 940.1943863977114,
+            "bias_mw": 137.06345520548612
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1007.7967330682101,
+          "bias": 666.245712471855,
+          "rmse": 1378.8535171317644
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 918.4934793519293,
+          "bias": 91.02421176599944,
+          "rmse": 1183.2902719448437
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 461.5777797731874,
+          "bias": -50.29333639539722,
+          "rmse": 719.8363345801182
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 30.260363474326283,
+          "SE2": 31.862967571418796,
+          "SE3": 29.545829195798312,
+          "SE4": 40.651732319710874
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1073.3894824845434,
+            "bias": -931.9694670787167,
+            "rmse": 1267.980477869141
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 978.4043706656128,
+            "bias": 521.6613451395536,
+            "rmse": 1219.2191149998696
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 703.6865849056318,
+            "bias": 683.3807572371617,
+            "rmse": 1051.787935089382
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 16.466552899990347,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 3.2159732654690742e-09
+      }
+    },
+    "water_control": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 40.24176437413847,
+            "bias": -4.761057138001253,
+            "rmse": 50.18736755670572
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 15.961412386029412,
+            "bias": 8.59544775,
+            "rmse": 32.30859009822357
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 27.617485746279762,
+            "bias": 11.612230273313491,
+            "rmse": 37.46924204664985
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 18.512892127678573,
+            "bias": 7.612796889285713,
+            "rmse": 28.823551575342968
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 331.7107497418111,
+            "bias_mw": -9.286939940126107
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 491.7279526013143,
+            "bias_mw": -13.689304670339888
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1437.653801402091,
+            "bias_mw": -82.19829060138483
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 1096.6211858240085,
+            "bias_mw": -187.04344324025823
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1111.7230509878327,
+          "bias": 429.2899528745264,
+          "rmse": 1521.5575749267507
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 1127.4738335177058,
+          "bias": 672.3381224569216,
+          "rmse": 1470.8314794124565
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 740.3184195304624,
+          "bias": 462.76835645272905,
+          "rmse": 1076.4901562951666
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 30.592663690476186,
+          "SE2": 33.24151785714286,
+          "SE3": 20.731324404761907,
+          "SE4": 38.188184523809525
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 548.3567512608681,
+            "bias": -416.5836248666964,
+            "rmse": 681.3252114010684
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1849.6107975462555,
+            "bias": 1595.5922499856663,
+            "rmse": 2168.3431239952124
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 984.4539517459939,
+            "bias": 838.0057422517948,
+            "rmse": 1150.7040346778488
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 3.8724173000009614,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "swedish_schedule_mw": {
+          "count": 2016,
+          "mae": 1566.441104303593,
+          "bias": 818.3236586876174,
+          "rmse": 1900.0309702411412
+        }
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 40.24842125070489,
+            "bias": -4.722229600407269,
+            "rmse": 50.195062877801476
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 15.967805505777312,
+            "bias": 8.579964119047618,
+            "rmse": 32.31516351454043
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 27.62443267088294,
+            "bias": 11.693014003472221,
+            "rmse": 37.486661719648396
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 18.523760431249997,
+            "bias": 7.586474716666666,
+            "rmse": 28.83607607561107
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 331.5971399475594,
+            "bias_mw": -9.286939940126109
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 491.55950999351086,
+            "bias_mw": -13.689304670339888
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1437.655664532433,
+            "bias_mw": -82.22100682709737
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 1147.9339362998721,
+            "bias_mw": -186.8167541321091
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1110.3369596754014,
+          "bias": 427.47686125480806,
+          "rmse": 1513.9134922916608
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 1126.5473631108075,
+          "bias": 589.8418609532431,
+          "rmse": 1475.5187461082298
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 747.3623534273428,
+          "bias": 444.2924939939679,
+          "rmse": 1082.7865607814133
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 30.69154017857143,
+          "SE2": 33.3372693452381,
+          "SE3": 20.566175595238096,
+          "SE4": 37.94473214285714
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 592.9796637166322,
+            "bias": -467.7961911760464,
+            "rmse": 755.0697405029422
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1870.4251381290999,
+            "bias": 1530.5321486640023,
+            "rmse": 2194.9813503111604
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 916.2372874866896,
+            "bias": 706.7896253717734,
+            "rmse": 1069.295688345101
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 10.686560200003441,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "swedish_schedule_mw": {
+          "count": 2016,
+          "mae": 1683.973630028629,
+          "bias": 349.20700902918946,
+          "rmse": 2129.148963500305
+        }
+      }
+    },
+    "water_retain_external": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 37.638398163052415,
+            "bias": -4.171386337817465,
+            "rmse": 47.81583059346033
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.037462814843673,
+            "bias": 5.540974636508405,
+            "rmse": 28.165818489490622
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 20.69645535897949,
+            "bias": 9.655440249890475,
+            "rmse": 28.997166579065897
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 13.542177856662814,
+            "bias": 2.4201925963500024,
+            "rmse": 20.121960600246908
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 328.4910498620198,
+            "bias_mw": -9.981328913771874
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 486.95429160079516,
+            "bias_mw": -14.718834653394762
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1383.9602566958465,
+            "bias_mw": -22.440172380498606
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 909.7943787518803,
+            "bias_mw": -146.23884754614465
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 864.2371744942853,
+          "bias": 295.641044413691,
+          "rmse": 1144.5812801940926
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 828.8693319944747,
+          "bias": -22.4022621197129,
+          "rmse": 1109.1234858513958
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 570.2866218838609,
+          "bias": 331.04757355989994,
+          "rmse": 880.4072120594763
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 11.198426209569364,
+          "SE2": 12.911934602891213,
+          "SE3": 22.111601886804596,
+          "SE4": 36.675947227261474
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1123.165972786902,
+            "bias": -1069.2159496265708,
+            "rmse": 1365.9968989496024
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 842.2103002965599,
+            "bias": 643.3828504987746,
+            "rmse": 1065.1894232183934
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 521.2317228999626,
+            "bias": 358.62631276865756,
+            "rmse": 830.595380028802
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 14.318043000006583,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.2919266484677792e-10
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 38.257497124116284,
+            "bias": -3.5924973367893416,
+            "rmse": 48.24477700673404
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.266388198111434,
+            "bias": 5.698446376181899,
+            "rmse": 28.43886201704709
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 22.435328793446146,
+            "bias": 11.399708977080415,
+            "rmse": 31.038215435743968
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 13.931351008218007,
+            "bias": 2.6878945537949424,
+            "rmse": 20.764578473660357
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 328.33718816990194,
+            "bias_mw": -9.980405242941897
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 486.72616985449605,
+            "bias_mw": -14.717465180592015
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1383.643264842986,
+            "bias_mw": -21.37833814821366
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 954.9877024177118,
+            "bias_mw": -133.53374595959113
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 858.613452451604,
+          "bias": 313.38366824483177,
+          "rmse": 1140.5957704333669
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 825.5534432482399,
+          "bias": -53.39254000632521,
+          "rmse": 1106.5803782761125
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 566.1314032760429,
+          "bias": 311.8082794460922,
+          "rmse": 873.6613554105389
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 16.147499949232134,
+          "SE2": 18.006257800458656,
+          "SE3": 23.269113473608392,
+          "SE4": 36.05981395194043
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1101.4538201393673,
+            "bias": -1047.364749662985,
+            "rmse": 1367.3239590965172
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 881.1480732200839,
+            "bias": 605.2329099553027,
+            "rmse": 1089.1003082546283
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 494.0584363852686,
+            "bias": 281.9542196887067,
+            "rmse": 786.0318760695479
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 16.310991199992714,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 4.612047632690519e-09
+      }
+    },
+    "water_nordic_only": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 37.922119922776815,
+            "bias": -3.730036550159244,
+            "rmse": 48.12461926483181
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.222711372922276,
+            "bias": 4.473623261750559,
+            "rmse": 28.324793591003925
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 21.344119807871696,
+            "bias": 10.775845046978963,
+            "rmse": 30.237941511482425
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 13.857100405396437,
+            "bias": 0.6056952592616653,
+            "rmse": 20.497812559904187
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 329.77442129756236,
+            "bias_mw": -9.988669271818104
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 488.8570714870456,
+            "bias_mw": -14.729717773636827
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1399.0279267407059,
+            "bias_mw": -11.264514141278172
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 918.2238378611256,
+            "bias_mw": -124.24672609038397
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 869.0596357448578,
+          "bias": 361.97433421269375,
+          "rmse": 1145.9479514703423
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 915.0060769256168,
+          "bias": 148.91569791140424,
+          "rmse": 1206.7649839413052
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 612.7595542145759,
+          "bias": 394.7719496097328,
+          "rmse": 921.9995009349841
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 11.356814429114873,
+          "SE2": 13.216506715995628,
+          "SE3": 23.831875763761424,
+          "SE4": 42.13912952539599
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1077.194335322782,
+            "bias": -1011.0968652627143,
+            "rmse": 1326.2943537971557
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 892.6165242050646,
+            "bias": 698.303187180579,
+            "rmse": 1127.079794675188
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 775.2073712490035,
+            "bias": 759.540771816348,
+            "rmse": 1157.3588911488503
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 18.376194999997097,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 1.420630724169314e-09
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 38.55598030203332,
+            "bias": -3.049860349575639,
+            "rmse": 48.55367088576225
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.230157387706011,
+            "bias": 4.641502360399781,
+            "rmse": 28.43662228695388
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 23.104889069985877,
+            "bias": 12.695151282868837,
+            "rmse": 32.16433930090883
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 13.869758630528791,
+            "bias": 0.891089726965343,
+            "rmse": 20.75936327157951
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 329.8104149229782,
+            "bias_mw": -9.987290160986204
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 488.91043713363695,
+            "bias_mw": -14.72767304653821
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1398.9649332036663,
+            "bias_mw": -9.166503117057998
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 968.8941235001193,
+            "bias_mw": -108.64466684036762
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 865.891316420285,
+          "bias": 383.63885258407197,
+          "rmse": 1149.9289809619613
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 906.134649540991,
+          "bias": 112.76695122874442,
+          "rmse": 1196.5083383264769
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 606.9587052519609,
+          "bias": 374.3470649435777,
+          "rmse": 913.5290660077551
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 16.526109888615657,
+          "SE2": 18.51264841436167,
+          "SE3": 25.34927664534597,
+          "SE4": 40.20877902238561
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1072.9145208555822,
+            "bias": -1007.2502042679249,
+            "rmse": 1339.266037327161
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 923.3047837215263,
+            "bias": 654.8831034903508,
+            "rmse": 1139.662941647434
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 722.1846440458647,
+            "bias": 690.6679544638073,
+            "rmse": 1096.5543633363006
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 17.54490029999579,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 1.0995790944434702e-09
+      }
+    },
+    "blocks_control": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 40.647784560855264,
+            "bias": -6.659660619360903,
+            "rmse": 50.04595434086645
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 16.96665608245798,
+            "bias": 8.347173590336133,
+            "rmse": 33.07462657191255
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 29.08418800173611,
+            "bias": 6.044448279265873,
+            "rmse": 37.315261579526
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 20.221806411607144,
+            "bias": 7.190730817857142,
+            "rmse": 30.26455359440138
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 331.73234714147276,
+            "bias_mw": -9.291348099984987
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 491.75997380463343,
+            "bias_mw": -13.695840391552435
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1409.7044956769548,
+            "bias_mw": -78.62936037066288
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 897.4589887638708,
+            "bias_mw": 18.943368264345644
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1117.401548646831,
+          "bias": 486.3890661827662,
+          "rmse": 1502.8878768339082
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 1085.873393263972,
+          "bias": 622.2154940427084,
+          "rmse": 1382.7089900357616
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 700.9557631529714,
+          "bias": 134.13588647340865,
+          "rmse": 1034.510098419325
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 32.09469196428571,
+          "SE2": 34.76211755952381,
+          "SE3": 21.110199404761904,
+          "SE4": 38.38404613095238
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 573.0380693714286,
+            "bias": -443.24962591913254,
+            "rmse": 728.6736408880724
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1741.6596559337263,
+            "bias": 1515.7837260895417,
+            "rmse": 2000.9741283701758
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 942.9224544867608,
+            "bias": 794.1123819577164,
+            "rmse": 1095.805510136395
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 14.722749200002,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "swedish_schedule_mw": {
+          "count": 2016,
+          "mae": 1516.9687861279747,
+          "bias": 716.5193092726188,
+          "rmse": 1846.0044404825207
+        }
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 40.65156631994048,
+            "bias": -6.624173894736842,
+            "rmse": 50.05393838147241
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 16.958095333158262,
+            "bias": 8.330960705182072,
+            "rmse": 33.0705213689247
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 29.082956602926586,
+            "bias": 6.115578983630952,
+            "rmse": 37.33406440590075
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 20.20725313779762,
+            "bias": 7.163168913095238,
+            "rmse": 30.256926273634676
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 331.75169089419524,
+            "bias_mw": -9.291348099984987
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 491.78865365723544,
+            "bias_mw": -13.695840391552435
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1409.478127585689,
+            "bias_mw": -78.77898453133272
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 946.6659453263251,
+            "bias_mw": 18.965629758209378
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 1117.3250934150067,
+          "bias": 485.8282851130187,
+          "rmse": 1502.2074893256572
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 1080.1559207884382,
+          "bias": 545.5934162780375,
+          "rmse": 1385.7809772777366
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 706.9871051279104,
+          "bias": 115.78217886490488,
+          "rmse": 1040.9841087488408
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 32.165306547619046,
+          "SE2": 34.828833333333336,
+          "SE3": 20.945050595238097,
+          "SE4": 38.14059375
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 606.0310059661257,
+            "bias": -480.3269148818555,
+            "rmse": 783.4441163209306
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 1768.0911352345158,
+            "bias": 1460.3567135893722,
+            "rmse": 2031.6325392929955
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 866.3456211646729,
+            "bias": 656.7504501265955,
+            "rmse": 1009.8768701393889
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 14.347786500002258,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "swedish_schedule_mw": {
+          "count": 2016,
+          "mae": 1623.6358658370361,
+          "bias": 256.5754747453197,
+          "rmse": 2085.9175217862594
+        }
+      }
+    },
+    "blocks_retain_external": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 37.58905674236004,
+            "bias": -5.418066880272694,
+            "rmse": 47.53993459135135
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.198861849850003,
+            "bias": 5.832094545732771,
+            "rmse": 28.519185224097104
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 20.581898132178942,
+            "bias": 5.886680831270523,
+            "rmse": 28.033421062631604
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 13.816556216173579,
+            "bias": 2.915096442031424,
+            "rmse": 20.951021677372065
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 331.25036096763506,
+            "bias_mw": -9.309349051672935
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 491.0453610497989,
+            "bias_mw": -13.722529351472069
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1400.092989124093,
+            "bias_mw": -39.13553293152074
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 797.2010877301906,
+            "bias_mw": -57.004791085364076
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 933.7590490274675,
+          "bias": 474.88271060136384,
+          "rmse": 1256.8795414932263
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 809.4778424935182,
+          "bias": 41.65687365975467,
+          "rmse": 1064.2706572453253
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 537.3154776362933,
+          "bias": 198.99341494410345,
+          "rmse": 854.9119379859218
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 15.249185882585412,
+          "SE2": 17.136527239417756,
+          "SE3": 21.566490767560033,
+          "SE4": 34.98718432940592
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1013.3311953012193,
+            "bias": -956.9298781808607,
+            "rmse": 1213.284256963148
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 915.3855135800718,
+            "bias": 679.8414022625875,
+            "rmse": 1121.676824643045
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 499.7168185992635,
+            "bias": 402.059096897537,
+            "rmse": 817.1893957243127
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 21.54740529999981,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 8.067218004725873e-10
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 38.17927995833847,
+            "bias": -4.920227281469429,
+            "rmse": 47.99420700542561
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.656225195100834,
+            "bias": 5.949250231277713,
+            "rmse": 29.053539831833632
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 22.217794167027265,
+            "bias": 7.3544249202474,
+            "rmse": 30.190334202843932
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 14.59407390309999,
+            "bias": 3.114261107457824,
+            "rmse": 22.164036994167112
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 331.020299875207,
+            "bias_mw": -9.309349051672932
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 490.7042629022498,
+            "bias_mw": -13.722529351472064
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1396.9102663048766,
+            "bias_mw": -40.43587334928137
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 850.2540317458338,
+            "bias_mw": -39.23788244798922
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 925.3220014921403,
+          "bias": 479.7646361976642,
+          "rmse": 1243.10707180908
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 817.0089864384273,
+          "bias": -6.866650919386595,
+          "rmse": 1069.2275484085442
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 543.5783264772223,
+          "bias": 168.95056460608552,
+          "rmse": 858.4421247634192
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 19.119212005920403,
+          "SE2": 21.644715285682814,
+          "SE3": 23.028763839124004,
+          "SE4": 35.03177258018462
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 1027.4893420453848,
+            "bias": -966.3047138309668,
+            "rmse": 1236.7249438346323
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 934.9182182230985,
+            "bias": 638.8257886823651,
+            "rmse": 1138.1692383536029
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 488.61939904679843,
+            "bias": 306.8789723904417,
+            "rmse": 777.7048598215404
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 18.698580900003435,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 3.2741809263825417e-10
+      }
+    },
+    "blocks_nordic_only": {
+      "settlement_shares": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 38.01075702298942,
+            "bias": -4.837520680309554,
+            "rmse": 47.91867585445915
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.355965108253454,
+            "bias": 4.849155838778088,
+            "rmse": 28.71284355293343
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 21.58731254309941,
+            "bias": 7.314693455382259,
+            "rmse": 29.53510322305771
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 14.083631755459445,
+            "bias": 1.2441006402084647,
+            "rmse": 21.39596199540458
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 330.03451185023204,
+            "bias_mw": -9.316535669377823
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 489.24269256175376,
+            "bias_mw": -13.733184529887541
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1398.0674508316743,
+            "bias_mw": -29.869592657355803
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 800.1410490456649,
+            "bias_mw": -30.040348364640103
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 936.9934622401948,
+          "bias": 533.5930894758004,
+          "rmse": 1267.6997700852933
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 911.8304958989337,
+          "bias": 201.84849027278136,
+          "rmse": 1179.3914988301156
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 588.6253721495824,
+          "bias": 259.4825529909113,
+          "rmse": 909.0202583017674
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 15.692890564235231,
+          "SE2": 17.872698456475433,
+          "SE3": 23.13274423595671,
+          "SE4": 41.05053801061459
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 985.0985230850733,
+            "bias": -908.9695907635024,
+            "rmse": 1188.2378055987515
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 972.0217993812898,
+            "bias": 746.7016863947899,
+            "rmse": 1188.9893398911381
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 778.371165230438,
+            "bias": 767.8133751870566,
+            "rmse": 1160.7274398020145
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 20.749498299999686,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 6.002665031701326e-10
+      },
+      "observed_load": {
+        "europe": {
+          "quarters": 672,
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "mae": 38.4973670148515,
+            "bias": -4.345251350507668,
+            "rmse": 48.280631934555004
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "mae": 13.635454208205255,
+            "bias": 5.098347312939263,
+            "rmse": 29.053983961444505
+          },
+          "nordic_price_eur_per_mwh": {
+            "count": 8064,
+            "mae": 23.000488278936793,
+            "bias": 8.748452181266222,
+            "rmse": 31.258025259313563
+          },
+          "nordic_spread_eur_per_mwh": {
+            "count": 6720,
+            "mae": 14.558763225377508,
+            "bias": 1.6677261462824622,
+            "rmse": 22.16502669163949
+          },
+          "generation": {
+            "count": 197049,
+            "mae_mw": 330.10250808298775,
+            "bias_mw": -9.315521161243158
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "mae_mw": 489.34350660548654,
+            "bias_mw": -13.731680377917494
+          },
+          "free_commercial_exchange": {
+            "count": 18144,
+            "mae_mw": 1395.038129404641,
+            "bias_mw": -31.046271785832033
+          },
+          "real_net_position": {
+            "count": 8064,
+            "mae_mw": 861.1779881481832,
+            "bias_mw": -8.964908444490021
+          }
+        },
+        "swedish_generation_mw": {
+          "count": 2688,
+          "mae": 926.8752837688122,
+          "bias": 544.3752989867453,
+          "rmse": 1257.974301110214
+        },
+        "swedish_physical_mw": {
+          "count": 1788,
+          "mae": 898.9693468837022,
+          "bias": 167.79611828634327,
+          "rmse": 1168.6301964575107
+        },
+        "nordic_physical_mw": {
+          "count": 7836,
+          "mae": 588.0153095128426,
+          "bias": 232.2527384824637,
+          "rmse": 908.9424412378181
+        },
+        "swedish_zones_price_mae_eur_per_mwh": {
+          "SE1": 19.672042997025056,
+          "SE2": 22.71456855749716,
+          "SE3": 24.63956998363762,
+          "SE4": 38.94534841631404
+        },
+        "swedish_physical_by_cut": {
+          "SE1--SE2": {
+            "count": 596,
+            "mae": 988.371285554088,
+            "bias": -913.7298605696755,
+            "rmse": 1200.7571496388264
+          },
+          "SE2--SE3": {
+            "count": 596,
+            "mae": 987.1204095533486,
+            "bias": 709.321512196456,
+            "rmse": 1202.2131359565653
+          },
+          "SE3--SE4": {
+            "count": 596,
+            "mae": 721.4163455436703,
+            "bias": 707.7967032322492,
+            "rmse": 1099.9797505143813
+          }
+        },
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "solve_and_verify_seconds": 18.350738600012846,
+        "diagnostic_quarters": 10,
+        "max_balance_error_mw": 7.60337570682168e-10
+      }
+    }
+  },
+  "original_acquisition_issues": {
+    "sweden-20260316-20260330": {
+      "receipt_sha256": "4a12793bb4157941395d7c0ce754ca3338292b3d125985ae9e1e54a0c4b271b7",
+      "issues": {
+        "ReadTimeout": 10,
+        "HTTP 599": 26
+      },
+      "by_document": {
+        "A65-SE1": "ReadTimeout",
+        "A75-SE1": "ReadTimeout",
+        "A65-SE2": "ReadTimeout",
+        "A75-SE2": "HTTP 599",
+        "A65-SE3": "ReadTimeout",
+        "A75-SE3": "ReadTimeout",
+        "A65-SE4": "HTTP 599",
+        "A75-SE4": "HTTP 599",
+        "A09-SE1-to-SE2": "HTTP 599",
+        "A09-SE2-to-SE1": "HTTP 599",
+        "A09-SE2-to-SE3": "HTTP 599",
+        "A09-SE3-to-SE2": "HTTP 599",
+        "A09-SE3-to-SE4": "HTTP 599",
+        "A09-SE4-to-SE3": "ReadTimeout",
+        "A09-SE1-to-NO4": "HTTP 599",
+        "A09-NO4-to-SE1": "HTTP 599",
+        "A09-SE2-to-NO4": "ReadTimeout",
+        "A09-NO4-to-SE2": "ReadTimeout",
+        "A09-SE2-to-NO3": "HTTP 599",
+        "A09-NO3-to-SE2": "HTTP 599",
+        "A09-SE3-to-NO1": "HTTP 599",
+        "A09-NO1-to-SE3": "HTTP 599",
+        "A09-SE1-to-FI": "HTTP 599",
+        "A09-FI-to-SE1": "HTTP 599",
+        "A09-SE3-to-FI": "ReadTimeout",
+        "A09-FI-to-SE3": "HTTP 599",
+        "A09-SE3-to-DK1": "ReadTimeout",
+        "A09-DK1-to-SE3": "HTTP 599",
+        "A09-SE4-to-DK2": "HTTP 599",
+        "A09-DK2-to-SE4": "HTTP 599",
+        "A09-SE4-to-DE-LU": "HTTP 599",
+        "A09-DE-LU-to-SE4": "HTTP 599",
+        "A09-SE4-to-LT": "HTTP 599",
+        "A09-LT-to-SE4": "HTTP 599",
+        "A09-SE4-to-PL": "HTTP 599",
+        "A09-PL-to-SE4": "HTTP 599"
+      }
+    },
+    "se2-se3-20260323-20260330": {
+      "receipt_sha256": "b8ca113182d9ee70dae204f916c4a6d20d992a21670cb8f4aac7c012dfc1a5f1",
+      "issues": {
+        "ReadTimeout": 2,
+        "HTTP 599": 2
+      },
+      "by_document": {
+        "A11-SE2-to-SE3": "ReadTimeout",
+        "A11-SE3-to-SE2": "ReadTimeout",
+        "A09-SE2-to-SE3": "HTTP 599",
+        "A09-SE3-to-SE2": "HTTP 599"
+      }
+    }
+  },
+  "swedish_market": {
+    "schema_version": 1,
+    "documents": 36,
+    "canonical_records_sha256": "f17aa350743f56fcc39514dc63d81a0d51ef5752e473da832c97f19fd1381abc",
+    "forecast_eligible_documents": 0,
+    "unique_delivery_scopes": 36,
+    "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+    "by_dataset": {
+      "A65": {
+        "field": "actual_load",
+        "unit": "MW",
+        "documents": 4,
+        "native_intervals": 5376,
+        "covered_quarters": 5376,
+        "missing_quarters": 0,
+        "source_cadences_minutes": {
+          "15": 4
+        },
+        "verified_repeat_captures": 0
+      },
+      "A75": {
+        "field": "actual_generation_by_type",
+        "unit": "MW",
+        "documents": 4,
+        "native_intervals": 5376,
+        "covered_quarters": 5376,
+        "missing_quarters": 0,
+        "source_cadences_minutes": {
+          "15": 4
+        },
+        "verified_repeat_captures": 0
+      },
+      "A09": {
+        "field": "day_ahead_schedule",
+        "unit": "MW",
+        "documents": 28,
+        "native_intervals": 37632,
+        "covered_quarters": 37632,
+        "missing_quarters": 0,
+        "source_cadences_minutes": {
+          "15": 28
+        },
+        "verified_repeat_captures": 0
+      }
+    }
+  },
+  "signed_observations": {
+    "SE1--SE2": {
+      "evidence": {
+        "schema_version": 1,
+        "documents": 4,
+        "canonical_records_sha256": "5ab53819bfb53420c024dcd1fe22aa6f39d3c3dab96b1d522bb4a04aa127a4a3",
+        "forecast_eligible_documents": 0,
+        "unique_delivery_scopes": 4,
+        "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+        "by_dataset": {
+          "A11": {
+            "field": "metered_physical_flow",
+            "unit": "MW",
+            "documents": 2,
+            "native_intervals": 1192,
+            "covered_quarters": 1192,
+            "missing_quarters": 152,
+            "source_cadences_minutes": {
+              "15": 2
+            },
+            "verified_repeat_captures": 0
+          },
+          "A09": {
+            "field": "day_ahead_schedule",
+            "unit": "MW",
+            "documents": 2,
+            "native_intervals": 1344,
+            "covered_quarters": 1344,
+            "missing_quarters": 0,
+            "source_cadences_minutes": {
+              "15": 2
+            },
+            "verified_repeat_captures": 0
+          }
+        }
+      },
+      "meter_coverage": 596,
+      "schedule_coverage": 672,
+      "meter_gaps_utc": [
+        [
+          "2026-03-28T04:00:00+00:00",
+          "2026-03-28T23:00:00+00:00"
+        ]
+      ],
+      "maximum_meter_difference_mw": 0.004995000000008076,
+      "schedule_to_meter_mw": {
+        "count": 596,
+        "mae": 1169.2149669731543,
+        "bias": -1043.6384308255033,
+        "rmse": 1631.5679518224301
+      }
+    },
+    "SE2--SE3": {
+      "evidence": {
+        "schema_version": 1,
+        "documents": 4,
+        "canonical_records_sha256": "fb17d7711786ee6c488902ef10d6e1bb9450e3268f31ab9ef99334d69fbca7fa",
+        "forecast_eligible_documents": 0,
+        "unique_delivery_scopes": 4,
+        "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+        "by_dataset": {
+          "A11": {
+            "field": "metered_physical_flow",
+            "unit": "MW",
+            "documents": 2,
+            "native_intervals": 1192,
+            "covered_quarters": 1192,
+            "missing_quarters": 152,
+            "source_cadences_minutes": {
+              "15": 2
+            },
+            "verified_repeat_captures": 0
+          },
+          "A09": {
+            "field": "day_ahead_schedule",
+            "unit": "MW",
+            "documents": 2,
+            "native_intervals": 1344,
+            "covered_quarters": 1344,
+            "missing_quarters": 0,
+            "source_cadences_minutes": {
+              "15": 2
+            },
+            "verified_repeat_captures": 0
+          }
+        }
+      },
+      "meter_coverage": 596,
+      "schedule_coverage": 672,
+      "meter_gaps_utc": [
+        [
+          "2026-03-28T04:00:00+00:00",
+          "2026-03-28T23:00:00+00:00"
+        ]
+      ],
+      "maximum_meter_difference_mw": 0.005000000000109139,
+      "schedule_to_meter_mw": {
+        "count": 596,
+        "mae": 1838.29087757047,
+        "bias": -1709.7935008557045,
+        "rmse": 2390.0376293304644
+      }
+    },
+    "SE3--SE4": {
+      "evidence": {
+        "schema_version": 1,
+        "documents": 4,
+        "canonical_records_sha256": "eb0d505810fc1154f63741db361730d1598c4d94db8ff33d257e92332b2021b6",
+        "forecast_eligible_documents": 0,
+        "unique_delivery_scopes": 4,
+        "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+        "by_dataset": {
+          "A11": {
+            "field": "metered_physical_flow",
+            "unit": "MW",
+            "documents": 2,
+            "native_intervals": 1192,
+            "covered_quarters": 1192,
+            "missing_quarters": 152,
+            "source_cadences_minutes": {
+              "15": 2
+            },
+            "verified_repeat_captures": 0
+          },
+          "A09": {
+            "field": "day_ahead_schedule",
+            "unit": "MW",
+            "documents": 2,
+            "native_intervals": 1344,
+            "covered_quarters": 1344,
+            "missing_quarters": 0,
+            "source_cadences_minutes": {
+              "15": 2
+            },
+            "verified_repeat_captures": 0
+          }
+        }
+      },
+      "meter_coverage": 596,
+      "schedule_coverage": 672,
+      "meter_gaps_utc": [
+        [
+          "2026-03-28T04:00:00+00:00",
+          "2026-03-28T23:00:00+00:00"
+        ]
+      ],
+      "maximum_meter_difference_mw": 0.004998999999997977,
+      "schedule_to_meter_mw": {
+        "count": 596,
+        "mae": 852.0597775838926,
+        "bias": -713.829074033557,
+        "rmse": 928.2054911118937
+      }
+    }
+  },
+  "settlement_shares": {
+    "run_sha256": "e9f52ce9748a51a32591ef13dca3871e36cbfe7ca98d24fb389b98d16b739222",
+    "validation_sha256": "e9f3a1a9ee9f061199fce4b818d46d59fe4a8462ac498a08397de9675069267d"
+  },
+  "observed_load": {
+    "run_sha256": "0c6892039c672507120b91d52b32e91324b4eed3cefff7272afe432357418891",
+    "validation_sha256": "b512c524b641e319a46c897ebed446b12107266d3199c6ad817e251be725cdec"
+  }
+}
