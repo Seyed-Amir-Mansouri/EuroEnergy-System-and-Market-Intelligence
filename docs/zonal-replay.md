@@ -97,3 +97,27 @@ The positive direction is NO5 to NO2. The metered series represents a bidding-zo
 The published day-ahead exchange had **326.85 MW MAE** on the same quarters. Its hourly value was repeated only within the source hour. In the split case the scheduled NO3–Sweden exchange exceeded the represented 1,787.48 MW branch rating in 421 quarters by up to 438.52 MW. GB–NO2 and DK–NO2 also exceeded the rated model boundaries. These discrepancies concern the assumed physical routes of commercial schedules. They do not establish that the real lines were overloaded. Neither zonal configuration qualifies for use as a validated physical model.
 
 The second retrieval reproduced all 672 metered values and all 672 expanded schedule values. In the national control, Varangerbotn (`way/257192868-220`) accounted for 11.33 GWh of artificial balance and all 5.68 GWh of unserved load. In the plain split, `NO26-400` accounted for 25.93 GWh of artificial balance and Varangerbotn for 12.27 GWh. In the reservoir case Varangerbotn accounted for 9.88 GWh of artificial balance and all 8.49 GWh of unserved load. The [operator evidence](pilot-validation.md#maurangerblåfalli-metered-flow-check) identifies a domestic transformer and lines absent from the reference Varangerbotn bus. The fixed Finnish exchange and the assumed local load therefore cannot generally balance at that bus. The per-bus totals are in each comparison's `summary.json`.
+
+### Holding national net exchange fixed
+
+The optional sensitivity preserves each quarter's simulated national net import. It replaces the network outside Norway with a single balance equation and lets the solver vary each external path within its nominal rating. Domestic branches and generation limits stay unchanged. After minimising redispatch and penalising unserved load and artificial balance, a second solve minimises the absolute changes to the individual path schedules at the first solution's action limits. The regional result is rejected if the national net exchange changes by more than 0.0001 MW. Flows can move between counterparties, including the fixed commercial trade with Great Britain. The exterior has no representation of neighbouring networks or their constraints.
+
+```powershell
+foreach ($case in 'national', 'split', 'reservoir') {
+    python -m euroenergy zonal-flow @common --replay-dir "$runs/$case" --zone-crosswalk "$runs/crosswalk" --zone-registry $registry --origin NO5 --destination NO2 --observations $meter --preserve-net-exchange --output "$runs/$case-net"
+    if ($LASTEXITCODE -ne 0) { throw "Net exchange sensitivity failed for $case" }
+}
+```
+
+In `flows.csv` each signed `import_delta_mw_` column measures the change from the original schedule to the solved import. Rerouted power equals half the sum of absolute changes, counting each MW once across the sending and receiving borders. The original schedules' excesses remain visible in `schedule_excess_mw` and the report's `original_schedule_limits`.
+
+| National net exchange fixed, 672 quarters | National control | Five zones | Five zones with reservoir price proxy |
+| --- | ---: | ---: | ---: |
+| Quarters within ratings and free of artificial balance and unserved load | 672 | 672 | 672 |
+| Energy rerouted between external borders (GWh) | 27.92 | 128.97 | 102.96 |
+| Largest transfer between external borders in a quarter (MW) | 236.90 | 3,188.04 | 783.30 |
+| NO5–NO2 cut MAE against meter (MW) | 443.75 | 453.87 | 591.59 |
+| Mauranger–Blåfalli alone against cut meter (MW MAE) | 473.18 | 436.58 | 617.71 |
+| Regional solve time (seconds, single local runs) | 61.8 | 78.3 | 67.0 |
+
+Across all three runs the maximum national net change was below 0.000001 MW. Every quarter required a change in at least one external schedule. In the plain split, NO3–Sweden imports changed by 586.51 MW on average in absolute terms. All three cases had higher cut MAE than their fixed-schedule counterparts. The result isolates how the boundary assumptions affect feasibility. It provides no evidence of improved meter accuracy. Retain the sensitivity for diagnosis only.

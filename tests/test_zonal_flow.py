@@ -6,8 +6,8 @@ import pytest
 
 from euroenergy.bidding_zones import BIDDING_ZONE_EIC
 from euroenergy.entsoe_schedule import API_URL
-from euroenergy.grid import Grid
-from euroenergy.zonal_flow import _cut_signs, _meter_and_schedule, _regional_inputs
+from euroenergy.grid import Grid, physical_dispatch
+from euroenergy.zonal_flow import EXTERIOR, _cut_signs, _meter_and_schedule, _regional_inputs
 
 
 TIMES = pd.date_range("2026-03-23T00:00Z", periods=4, freq="15min")
@@ -39,15 +39,45 @@ def test_cut_direction_and_domestic_imports(tmp_path):
                              "simulated_exchange_mw": -120})
     path = tmp_path / "border_exchanges.csv"
     boundary.to_csv(path, index=False)
-    region, powers, excess, checks = _regional_inputs(tmp_path, grid, "NO", ["NO2", "NO5"], TIMES)
+    region, powers, cut = _regional_inputs(tmp_path, grid, "NO", ["NO2", "NO5"], TIMES)
     assert region.branches.index.tolist() == ["ab", "ba"]
     assert powers[0, 0].tolist() == pytest.approx([-10, 10])
-    assert excess.tolist() == pytest.approx([20] * 4)
-    assert checks["NO2--SE"]["maximum_excess_mw"] == pytest.approx(30)
-    assert checks["NO2--SE"]["excess_mwh"] == pytest.approx(30)
+    assert cut.schedule_excess.tolist() == pytest.approx([20] * 4)
+    assert cut.limits["NO2--SE"]["maximum_excess_mw"] == pytest.approx(30)
+    assert cut.limits["NO2--SE"]["excess_mwh"] == pytest.approx(30)
     boundary.assign(simulated_exchange_mw=120).to_csv(path, index=False)
     with pytest.raises(ValueError, match="Unbalanced"):
         _regional_inputs(tmp_path, grid, "NO", ["NO2", "NO5"], TIMES)
+
+
+def test_net_exchange_reallocation_respects_domestic_and_external_ratings(tmp_path):
+    grid = _grid()
+    grid.branches["kind"] = "lines"
+    grid.branches["susceptance_mw"] = [70, 30, 60, 30]
+    grid.branches.loc["cb", "bus1"] = "a"
+    market = pd.DataFrame({
+        "utc_start": list(TIMES) * 2, "area": ["NO5"] * 4 + ["NO2"] * 4, "demand_mw": 100,
+        "unserved_mw": 0, "unmodelled_generation_mw": 0, "unmodelled_absorption_mw": 0,
+    })
+    market.to_csv(tmp_path / "zonal_clearing.csv", index=False)
+    market.assign(generation_mw=60, available_mw=60).to_csv(tmp_path / "generation_dispatch.csv", index=False)
+    pd.DataFrame({
+        "utc_start": list(TIMES) * 2, "origin": ["NO2"] * 4 + ["NO5"] * 4, "destination": "SE",
+        "border": ["NO2--SE"] * 4 + ["NO5--SE"] * 4, "simulated_exchange_mw": [-80] * 4 + [0] * 4,
+    }).to_csv(tmp_path / "border_exchanges.csv", index=False)
+    region, powers, boundary = _regional_inputs(tmp_path, grid, "NO", ["NO2", "NO5"], TIMES, preserve_net=True)
+    assert region.buses.index[-1] == EXTERIOR
+    assert powers[0, :, -1].tolist() == pytest.approx([80, 0, 0, 0])
+    assert boundary.schedule_excess[0] == pytest.approx(20)
+    anchor = (boundary.anchor(region), boundary.targets[0])
+    flows, buses = physical_dispatch(region, *powers[0], enforce_thermal=True, border_anchor=anchor)
+    assert flows.loc[["bc", "cb"]].tolist() == pytest.approx([60, 20], abs=1e-4)
+    assert boundary.changes(flows, 0).tolist() == pytest.approx([-20, 20], abs=1e-4)
+    assert buses.balance_residual_mw.abs().max() < 1e-5
+    assert buses.unserved_mw.sum() == 0
+    assert grid.branches.at["cb", "bus0"] == "c"
+    with pytest.raises(ValueError, match="national net"):
+        boundary.changes(flows + 1, 0)
 
 
 def test_directional_validation_uses_raw_meter_and_schedule_checksums(tmp_path):

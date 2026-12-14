@@ -93,6 +93,8 @@ def main():
     zone_flow.add_argument("--origin", required=True)
     zone_flow.add_argument("--destination", required=True)
     zone_flow.add_argument("--bus-country-assignments")
+    zone_flow.add_argument("--preserve-net-exchange", action="store_true",
+                           help="Test rated boundary paths with fixed national net exchange")
     zone_flow.add_argument("--output", required=True)
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
@@ -537,6 +539,7 @@ def main():
             result = run_zonal_flow(
                 args.replay_dir, args.grid_dir, args.zone_registry, args.zone_crosswalk, args.observations,
                 args.origin, args.destination, args.output, country_assignments=args.bus_country_assignments,
+                preserve_net=args.preserve_net_exchange,
             )
         except (OSError, KeyError, ValueError) as error:
             zone_flow.exit(1, f"{error}\n")

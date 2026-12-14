@@ -2,11 +2,13 @@
 
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
 
 import numpy as np
 import pandas as pd
+from scipy import sparse
 
 from euroenergy.entsoe_schedule import API_URL, STEP, _exchange_periods
 from euroenergy.grid import Grid, load_grid, physical_dispatch
@@ -18,7 +20,32 @@ from euroenergy.zonal_inputs import read_registry
 from euroenergy.zonal_replay import _assign_grid
 
 
-def _regional_inputs(folder, grid, country, areas, timeline):
+EXTERIOR = "__regional_exterior__"
+
+
+@dataclass(frozen=True)
+class _Boundary:
+    border: pd.Series
+    targets: np.ndarray
+    schedule_excess: np.ndarray
+    limits: dict
+
+    def anchor(self, region):
+        # Equivalent branches are oriented from the exterior into the region.
+        positions = region.branches.index.get_indexer(self.border.index)
+        if (positions < 0).any() or not region.branches.iloc[positions].bus0.eq(EXTERIOR).all():
+            raise ValueError("Missing or incorrectly oriented equivalent branch")
+        n = len(positions)
+        return sparse.csc_matrix((np.ones(n), (np.arange(n), positions)), shape=(n, len(region.branches)))
+
+    def changes(self, flows, quarter):
+        delta = flows.loc[self.border.index] - self.targets[quarter]
+        if abs(delta.sum()) > 1e-4:
+            raise ValueError("The exterior equivalent changed the scheduled national net exchange")
+        return delta
+
+
+def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=False):
     inside = grid.buses.index[grid.buses.country.eq(country)]
     first, second = (grid.branches[k].isin(inside) for k in ("bus0", "bus1"))
     cut = grid.branches.loc[first ^ second].copy()
@@ -33,7 +60,7 @@ def _regional_inputs(folder, grid, country, areas, timeline):
     extra = (market.unmodelled_generation_mw - market.unmodelled_absorption_mw)[areas].to_numpy() @ allocation
     generation = offers.generation_mw[areas].to_numpy() @ allocation
     headroom = (offers.available_mw - offers.generation_mw)[areas].clip(lower=0).to_numpy() @ allocation
-    # Hold the market schedule fixed at each external border. Split parallel paths by nominal MW.
+    # Split the scheduled exchange across parallel paths by nominal MW.
     terminal = cut.bus0.where(first, cut.bus1)
     local = terminal.map(grid.buses.area)
     remote = cut.bus1.where(first, cut.bus0).map(grid.buses.area)
@@ -47,9 +74,21 @@ def _regional_inputs(folder, grid, country, areas, timeline):
     if set(imports.columns) != set(border) or not imports.index.equals(timeline):
         raise ValueError("Market boundary schedules must match each physical cut and quarter")
     boundary = imports[border].to_numpy() * share.to_numpy()
-    injection = generation + extra - load + boundary @ pd.get_dummies(terminal, dtype=float).reindex(
-        columns=inside, fill_value=0,
-    ).to_numpy()
+    injection = generation + extra - load
+    if preserve_net:
+        # The exterior is a balancing equation for the scheduled net imports.
+        # No exterior generation, demand or redispatch is available.
+        if EXTERIOR in grid.buses.index:
+            raise ValueError("Reserved exterior bus ID already present")
+        buses = region.buses.reindex([*inside, EXTERIOR])
+        links = cut.assign(bus0=EXTERIOR, bus1=terminal, kind="boundary", susceptance_mw=np.nan)
+        region = Grid(buses, pd.concat([region.branches, links], verify_integrity=True), grid.excluded)
+        injection = np.column_stack((injection, boundary.sum(axis=1)))
+        headroom, generation, load = (np.pad(q, ((0, 0), (0, 1))) for q in (headroom, generation, load))
+    else:
+        injection += boundary @ pd.get_dummies(terminal, dtype=float).reindex(
+            columns=inside, fill_value=0,
+        ).to_numpy()
     powers = np.stack((injection, headroom, generation, load), axis=1)
     if not np.isfinite(powers).all() or np.abs(injection.sum(axis=1)).max() > 1e-4:
         raise ValueError("Unbalanced or incomplete regional dispatch")
@@ -63,7 +102,7 @@ def _regional_inputs(folder, grid, country, areas, timeline):
             "quarter_hours_over_rating": int((over > 1e-5).sum()),
             "maximum_excess_mw": float(over.max()), "excess_mwh": float(over.sum() / 4),
         }
-    return region, powers, excess.max(axis=1), excess_by_border
+    return region, powers, _Boundary(border, boundary, excess.max(axis=1), excess_by_border)
 
 
 def _meter_and_schedule(folder, origin, destination, timeline):
@@ -110,7 +149,7 @@ def _cut_signs(grid, origin, destination):
 
 
 def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, origin, destination, output,
-                   *, country_assignments=None):
+                   *, country_assignments=None, preserve_net=False):
     folder, grid_dir, output, observations = map(Path, (replay_dir, grid_dir, output, observations))
     if output.exists():
         raise ValueError("Supply a new output directory for the physical comparison")
@@ -138,15 +177,21 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
     case = summary.get("zonal_reconstruction")
     if case and (case["registry_sha256"] != registry_hash or case["grid"] != assignments):
         raise ValueError("Physical comparison requires the market replay's registry and node assignments")
-    region, powers, excess, by_border = _regional_inputs(
+    region, powers, boundary = _regional_inputs(
         folder, zonal_grid if case else grid, country, zones if case else [country], timeline,
+        preserve_net=preserve_net,
     )
+    anchor = boundary.anchor(region) if preserve_net else None
+    adjustments = []
     started = perf_counter()
     rows = []
     unserved = pd.Series(0.0, index=region.buses.index)
     artificial = unserved.copy()
-    for dispatch in powers:
-        flows, buses = physical_dispatch(region, *dispatch, enforce_thermal=True)
+    for quarter, dispatch in enumerate(powers):
+        target = (anchor, boundary.targets[quarter]) if preserve_net else None
+        flows, buses = physical_dispatch(region, *dispatch, enforce_thermal=True, border_anchor=target)
+        if preserve_net:
+            adjustments.append(boundary.changes(flows, quarter))
         if (flows.abs() - region.branches.rating_mw).max() > 1e-5 or buses.balance_residual_mw.abs().max() > 1e-4:
             raise ValueError("Regional DC balance or branch limit violation")
         row = dict(model_mw=float(flows.loc[signed.index].dot(signed)),
@@ -161,7 +206,17 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
     seconds = perf_counter() - started
     table = pd.DataFrame(rows, index=timeline)
     table.index.name = "utc_start"
-    table["external_excess_mw"] = excess
+    table["external_excess_mw"] = 0.0 if preserve_net else boundary.schedule_excess
+    if preserve_net:
+        changes = pd.DataFrame(adjustments, index=timeline)
+        by_border = changes.T.groupby(boundary.border).sum().T
+        table["schedule_excess_mw"] = boundary.schedule_excess
+        table["net_deviation_mw"] = changes.sum(axis=1)
+        # A balanced movement of one MW from A to B has two MW absolute deviation.
+        table["rerouted_path_mw"] = changes.abs().sum(axis=1) / 2
+        table["rerouted_border_mw"] = by_border.abs().sum(axis=1) / 2
+        for key in by_border:
+            table[f"import_delta_mw_{key}"] = by_border[key]
     # Read the independent observations only after solving every interval.
     table["meter_mw"], table["published_day_ahead_mw"] = _meter_and_schedule(
         observations, origin, destination, timeline,
@@ -169,7 +224,8 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
     fields = [k for k in ("model_mw", "confirmed_terminals_mw", "published_day_ahead_mw") if k in table]
     feasible = table[["artificial_mw", "unserved_mw", "external_excess_mw"]].max(axis=1).le(1e-5)
     report = {
-        "study": "regional_dc_with_fixed_simulated_external_schedules",
+        "study": ("regional_dc_with_fixed_national_net_exchange" if preserve_net else
+                  "regional_dc_with_fixed_simulated_external_schedules"),
         "start": start.isoformat(), "end_exclusive": end.isoformat(), "quarters": len(timeline),
         "origin": origin, "destination": destination, "positive_direction": "origin_to_destination",
         "cut_branches": signed.to_dict(), "branches_with_two_confirmed_terminals": verified.to_dict(),
@@ -180,14 +236,27 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         "grid_sha256": {name: _sha256(grid_dir / name) for name in GRID_FILES},
         "regional_solve_seconds": seconds,
         "max_residual_mw": float(table.residual_mw.max()),
-        "external_excess_quarters": int((excess > 1e-5).sum()), "max_external_excess_mw": float(excess.max()),
-        "external_limits": by_border, "feasible_regional_quarters": int(feasible.sum()),
+        "external_excess_quarters": int((table.external_excess_mw > 1e-5).sum()),
+        "max_external_excess_mw": float(table.external_excess_mw.max()),
+        "feasible_regional_quarters": int(feasible.sum()),
         "unserved_mwh_by_bus": unserved[unserved.gt(1e-5)].sort_values(ascending=False).to_dict(),
         "artificial_mwh_by_bus": artificial[artificial.gt(1e-5)].sort_values(ascending=False).to_dict(),
         "artificial_mwh": float(table.artificial_mw.sum() / 4), "unserved_mwh": float(table.unserved_mw.sum() / 4),
         "redispatch_up_plus_down_mwh": float(table.redispatch_mw.sum() / 4),
         "meter_comparison_mw": {k: _scores(table.meter_mw, table[k]) for k in fields},
     }
+    if preserve_net:
+        report["boundary_sensitivity"] = {
+            "original_schedule_limits": boundary.limits,
+            "objective": "minimum absolute path deviation at minimum redispatch",
+            "maximum_net_deviation_mw": float(table.net_deviation_mw.abs().max()),
+            "rerouted_path_mwh": float(table.rerouted_path_mw.sum() / 4),
+            "rerouted_border_mwh": float(table.rerouted_border_mw.sum() / 4),
+            "mean_absolute_border_change_mw": by_border.abs().mean().to_dict(),
+            "peak_absolute_border_change_mw": by_border.abs().max().to_dict(),
+        }
+    else:
+        report["external_limits"] = boundary.limits
     output.mkdir(parents=True, exist_ok=False)
     table.to_csv(output / "flows.csv")
     report["flows_sha256"] = _sha256(output / "flows.csv")
