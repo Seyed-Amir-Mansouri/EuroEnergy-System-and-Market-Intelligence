@@ -33,7 +33,8 @@ FOREIGN = {"Austria": "AT", "France": "FR", "Greece": "GR", "Slovenia": "SI", "S
            "Montenegro": "ME", "Malta": "MT", "Corsica": "Corsica"}
 
 
-MONTH_FOLDERS = {3: "march-2026", 6: "june-2026", 7: "july-2026", 11: "november-2026"}
+MONTH_FOLDERS = {3: "march-2026", 6: "june-2026", 7: "july-2026", 8: "august-2026",
+                 10: "october-2026", 11: "november-2026"}
 
 
 def _request(root, name, month=3):
@@ -75,10 +76,11 @@ def acquire(root, month=3, *, datasets=None):
     return hashes
 
 
-def acquire_independent(root):
+def acquire_independent(root, *, nordic=False):
     """Fetch each month independently and report access failures without erasing prior receipts."""
     records = {}
-    for month in (6, 7, 11):
+    months = (8, 10) if nordic else (6, 7, 11)
+    for month in months:
         for name in MONTHLY:
             key = f"2026-{month:02d}/{name}"
             try:
@@ -143,8 +145,14 @@ def _monthly_data(root, name, timeline):
 
 
 def _quarters(frame, key, value, labels, timeline):
-    frame["utc"] = pd.to_datetime(frame.Date).dt.tz_localize(
-        "Europe/Rome", ambiguous="raise", nonexistent="raise").dt.tz_convert("UTC")
+    local = pd.to_datetime(frame.Date)
+    if local.dt.tz is None:
+        aware = local.dt.tz_localize("Europe/Rome", ambiguous="NaT", nonexistent="raise")
+        if aware.isna().any():
+            raise ValueError(f"Unresolved Italian local delivery time for {value}. Require explicit UTC offsets.")
+    else:
+        aware = local
+    frame["utc"] = aware.dt.tz_convert("UTC")
     wide = frame.pivot(index="utc", columns=key, values=value).sort_index()
     months = _months(timeline)
     expected = pd.date_range(f"2026-{months[0]:02d}-01", f"2026-{months[-1]+1:02d}-01",

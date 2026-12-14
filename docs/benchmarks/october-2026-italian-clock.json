@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+  "source": {
+    "sha256": "9f94e743335b118caf275bfbe6d3caa3c9cadad5e619f127ade795fab4a1a9fa",
+    "retrieved_utc": "2026-12-14T23:45:47.658835+00:00",
+    "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&db=dati&pageSize=120000&filterYear=2026&filterMonth=10"
+  },
+  "window": {
+    "role": "independent",
+    "calibration_start": "2026-10-12T00:00Z",
+    "start": "2026-10-19T00:00Z",
+    "end_exclusive": "2026-10-26T00:00Z"
+  },
+  "scope": "Clock evidence only. No replacement or interpolation of Italian demand.",
+  "timezone": "Europe/Rome",
+  "local_date": "2026-10-25",
+  "utc_offsets_in_workbook": false,
+  "offset_source": "https://developer.terna.it/docs/apis_catalog/load/Total_Load",
+  "offset_source_issue": "OAuth 2.0 required. No Terna credentials configured for this study.",
+  "cross_checks": {
+    "Total Load [MW]": {
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "product": "A65",
+      "process": "A16",
+      "receipt_sha256": "9e4e7dced984c379ed2c7c2a70e970124a882c9753f9d702ecd2ef9d81c8aa72",
+      "zones": {
+        "North": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 7101.797999999999,
+          "maximum_repeated_hour_difference_mw": 1066.6569999999992,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Centre-North": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 946.9169999999999,
+          "maximum_repeated_hour_difference_mw": 420.03499999999985,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Centre-South": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 1858.3760000000002,
+          "maximum_repeated_hour_difference_mw": 205.49400000000014,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "South": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 1254.658,
+          "maximum_repeated_hour_difference_mw": 1089.723,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Calabria": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 441.32400000000007,
+          "maximum_repeated_hour_difference_mw": 164.36700000000002,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Sicily": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 740.3620000000001,
+          "maximum_repeated_hour_difference_mw": 193.7059999999999,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Sardinia": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 299.43600000000004,
+          "maximum_repeated_hour_difference_mw": 135.83000000000004,
+          "within_half_mw_all_repeated_quarters": false
+        }
+      }
+    },
+    "Forecast Total Load [MW]": {
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "product": "A65",
+      "process": "A01",
+      "receipt_sha256": "33072af97276e3bd660fb11924df94535815b0e982b9d5e7dd63db3c63195f79",
+      "zones": {
+        "North": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 7811.511999999999,
+          "maximum_repeated_hour_difference_mw": 1363.4429999999993,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Centre-North": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 1007.596,
+          "maximum_repeated_hour_difference_mw": 666.3339999999998,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Centre-South": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 2041.2240000000002,
+          "maximum_repeated_hour_difference_mw": 490.45899999999983,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "South": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 1370.1970000000001,
+          "maximum_repeated_hour_difference_mw": 667.96,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Calabria": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 420.693,
+          "maximum_repeated_hour_difference_mw": 191.22299999999996,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Sicily": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 720.748,
+          "maximum_repeated_hour_difference_mw": 125.61599999999999,
+          "within_half_mw_all_repeated_quarters": false
+        },
+        "Sardinia": {
+          "quarters": 1344,
+          "repeated_quarters": 8,
+          "maximum_unordered_difference_mw": 478.71799999999996,
+          "maximum_repeated_hour_difference_mw": 181.00400000000002,
+          "within_half_mw_all_repeated_quarters": false
+        }
+      }
+    }
+  },
+  "unresolved_utc": [
+    "2026-10-25T00:00:00+00:00",
+    "2026-10-25T00:15:00+00:00",
+    "2026-10-25T00:30:00+00:00",
+    "2026-10-25T00:45:00+00:00",
+    "2026-10-25T01:00:00+00:00",
+    "2026-10-25T01:15:00+00:00",
+    "2026-10-25T01:30:00+00:00",
+    "2026-10-25T01:45:00+00:00"
+  ]
+}

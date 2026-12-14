@@ -33,6 +33,19 @@ python -m scripts.prepare_independent_geography --nordic --output $geo --crosswa
 python -m scripts.prepare_independent_geography --nordic --output $geo --verify-assignments "$out/assignments.json"
 ```
 
+## Italian demand and the autumn clock change
+
+The [clock audit](benchmarks/october-2026-italian-clock.json) covers the 12–25 October UTC input archive. Terna's October `TotalLoad` workbook contains 2,980 quarter hours per zone. The 25 October 02:00, 02:15, 02:30 and 02:45 local labels each occur twice per area without an offset. This affects **00:00–01:45 UTC**. The Download Center CSV also lacks offsets. The JSON request returned HTTP 500. Terna's [Total Load API](https://developer.terna.it/docs/apis_catalog/load/Total_Load) lists explicit offsets and requires OAuth 2.0. No Terna credentials were configured.
+
+The audit compares each local pair without assuming file order. Neither the ENTSO-E A65 actual series (A16) nor the day-ahead load series (A01) matches Terna's repeated-hour values to within half a megawatt in any of the seven zones. Both archives are used for clock checks only. The joint October control and its 18 combinations require unambiguous Terna demand shares. They remain unavailable until those timestamps can be resolved. The national control, network evidence and meter coverage can be checked independently. Do not select a different week or silently substitute another demand series.
+
+The first command acquires the August and October workbooks. Use `--acquire` with the second command only for a fresh capture of the 14 independent A65 documents.
+
+```powershell
+python -m euroenergy terna-archive --nordic
+python -m euroenergy.italian_clock --output outputs/data-foundation/nordic-independent-2026/italian-clock.json
+```
+
 ## Market constraints and physical projections
 
 The [JAO audit](benchmarks/nordic-independent-jao-2026.json) checks 252 batches including 31 net position coordinates and 37 border monitors in both directions. Only the nonredundant constraints and border coefficients from the final capacity calculation can enter the simulation and projection. The published positions and flows are for later validation. Their archive checks establish delivery coverage and file integrity. They do not measure market or meter accuracy.

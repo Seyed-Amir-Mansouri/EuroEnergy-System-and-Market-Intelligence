@@ -90,7 +90,9 @@ def main():
     zone_data.add_argument("--meter-start", help="First UTC quarter of the separate validation archive")
     terna_data = commands.add_parser("terna-archive", help="Download or check historical Terna workbooks")
     terna_data.add_argument("--folder", default="data/raw/terna")
-    terna_data.add_argument("--independent", action="store_true", help="Archive June, July and November 2026")
+    terna_study = terna_data.add_mutually_exclusive_group()
+    terna_study.add_argument("--independent", action="store_true", help="Archive June, July and November 2026")
+    terna_study.add_argument("--nordic", action="store_true", help="Archive August and October 2026")
     italian_check = commands.add_parser("italian-compare", help="Compare paired Italian replays with Terna")
     italian_check.add_argument("--root", default="data")
     italian_check.add_argument("--baseline", required=True)
@@ -632,8 +634,8 @@ def main():
     elif args.command == "terna-archive":
         from euroenergy.terna import acquire, acquire_independent, generation_check
 
-        if args.independent:
-            workbooks = acquire_independent(args.folder)
+        if args.independent or args.nordic:
+            workbooks = acquire_independent(args.folder, nordic=args.nordic)
             print(json.dumps(workbooks, indent=2))
             if any("issue" in record for record in workbooks.values()):
                 terna_data.exit(1, "Some monthly workbooks remain unavailable. See the individual entries.\n")
