@@ -29,6 +29,22 @@ FUELS = {
 def _infer_terminals(branches, zones):
     """Infer an unresolved domestic component only when all its mapped neighbours agree."""
     zones = zones.copy()
+    # A domestic HVDC link can cross a bidding-zone border. Resolve the local
+    # converter first so its two endpoints do not merge into one component.
+    inferred = {}
+    if "kind" in branches:
+        local = {}
+        converters = branches.loc[branches.kind.eq("converters"), ["bus0", "bus1"]]
+        for left, right in converters.itertuples(index=False, name=None):
+            if left not in zones.index or right not in zones.index:
+                continue
+            for bus, neighbour in ((left, right), (right, left)):
+                if pd.isna(zones.at[bus]) and pd.notna(zones.at[neighbour]):
+                    local.setdefault(bus, set()).add(zones.at[neighbour])
+        for bus, candidates in local.items():
+            if len(candidates) != 1:
+                raise ValueError(f"Conflicting local converter assignments for {bus}")
+            inferred[bus] = zones.at[bus] = next(iter(candidates))
     missing = set(zones.index[zones.isna()])
     neighbours = {bus: set() for bus in missing}
     subset = branches.loc[branches.bus0.isin(missing) | branches.bus1.isin(missing)]
@@ -37,7 +53,6 @@ def _infer_terminals(branches, zones):
             neighbours[a].add(b)
         if b in missing and a in zones.index:
             neighbours[b].add(a)
-    inferred = {}
     while missing:
         todo, component, adjacent = [missing.pop()], set(), set()
         while todo:

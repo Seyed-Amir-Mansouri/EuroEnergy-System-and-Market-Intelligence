@@ -81,6 +81,21 @@ def test_unknown_terminals_follow_only_an_unambiguous_domestic_component():
         _infer_terminals(branches, zones)
 
 
+def test_converter_preserves_distinct_market_ends_of_domestic_hvdc():
+    branches = pd.DataFrame({
+        "bus0": ["a", "y", "x", "z"], "bus1": ["x", "b", "y", "x"],
+        "kind": ["converters", "converters", "links", "links"],
+    })
+    zones = pd.Series({"a": "SE3", "b": "SE4", "x": None, "y": None, "z": None}, dtype="string")
+    assigned, inferred = _infer_terminals(branches, zones)
+    assert inferred == {"x": "SE3", "y": "SE4", "z": "SE3"}
+    assert assigned.at["x"] != assigned.at["y"]
+    assert pd.isna(zones.at["x"])
+    branches.loc[4] = ["x", "b", "converters"]
+    with pytest.raises(ValueError, match="Conflicting"):
+        _infer_terminals(branches, zones)
+
+
 def _fixture(tmp_path, monkeypatch):
     registry = tmp_path / "market.json"
     registry.write_text(json.dumps({
