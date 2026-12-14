@@ -11,7 +11,8 @@ from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.forecast_benchmark import (
     ACTUAL, AS_OF, BOOSTED_WEATHER_RESIDUAL, GATE, KEY, MINIMUM_TRAINING_QUARTERS, MODELS, MODEL_FEATURES,
     WEATHER_PERSISTENCE,
-    _archived_features, _as_of_price, _read_csv, _read_evaluation_prices, _selection_labels,
+    _archived_features, _as_of_price, _read_csv, _read_evaluation_prices, _require_quarter_hour_prices,
+    _selection_labels,
 )
 from euroenergy.replay import _quarter_hour
 
@@ -144,6 +145,8 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
     try:
         prices = _read_csv(actual_path, [DELIVERY, AVAILABLE], [ACTUAL])
         prices = prices.loc[prices.area.eq(area)]
+        scored_prices = prices.loc[prices[DELIVERY].ge(start) & prices[DELIVERY].lt(end)]
+        _require_quarter_hour_prices(scored_prices)
         if prices.duplicated([*KEY, AVAILABLE]).any():
             raise ValueError("observed price revisions must have unique identifiers")
         price_periods = expected.isin(prices[DELIVERY]).sum().item()
@@ -192,7 +195,7 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
     if evaluation_path is not None and not issues:
         evaluation_periods = 0
         try:
-            outcomes = _read_evaluation_prices(evaluation_path, delivery_window=(start, end))
+            outcomes = _read_evaluation_prices(evaluation_path, delivery_window=(start, end), areas=[area])
             evaluation_periods = int(expected.isin(outcomes.loc[outcomes.area.eq(area), DELIVERY]).sum())
             if evaluation_periods < len(expected):
                 issues.append(f"No {area} evaluation price for {len(expected) - evaluation_periods} delivery intervals")

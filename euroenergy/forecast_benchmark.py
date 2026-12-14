@@ -49,8 +49,16 @@ def _read_csv(path, time_columns, number_columns, *, delivery_window=None):
     return rows
 
 
-def _read_evaluation_prices(path, *, delivery_window=None):
+def _require_quarter_hour_prices(rows):
+    if "native_minutes" in rows and not pd.to_numeric(rows.native_minutes, errors="coerce").eq(15).all():
+        raise ValueError("Quarter-hour evaluation requires native 15-minute observed prices")
+
+
+def _read_evaluation_prices(path, *, delivery_window=None, areas=None):
     rows = _read_csv(path, [DELIVERY], [ACTUAL], delivery_window=delivery_window)
+    if areas is not None:
+        rows = rows.loc[rows.area.isin(areas)]
+    _require_quarter_hour_prices(rows)
     if rows.duplicated(KEY).any():
         raise ValueError("Evaluation prices must have one observation per area and delivery interval")
     return rows[KEY + [ACTUAL]]
@@ -453,7 +461,13 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
             analog_blend=weather_analog_price,
         )
     training = development.merge(_price_snapshot(revisions, fit_cutoff), on=KEY)
-    evaluation = _price_snapshot(revisions) if evaluation_path is None else _read_evaluation_prices(evaluation_path)
+    if evaluation_path is None:
+        target_prices = revisions.loc[revisions[DELIVERY].ge(start) & revisions[DELIVERY].lt(end)
+                                      & revisions.area.isin(holdout.area)]
+        _require_quarter_hour_prices(target_prices)
+        evaluation = _price_snapshot(target_prices)
+    else:
+        evaluation = _read_evaluation_prices(evaluation_path, delivery_window=(start, end), areas=holdout.area.unique())
     holdout = holdout.merge(evaluation, on=KEY, how="left")
     if commercial is not None:
         vendor = _read_csv(commercial, [DELIVERY, AVAILABLE], [STRUCTURAL]).rename(columns={STRUCTURAL: ACTUAL})

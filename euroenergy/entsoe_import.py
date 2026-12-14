@@ -9,8 +9,8 @@ from zipfile import BadZipFile, ZipFile
 import numpy as np
 import pandas as pd
 
-from euroenergy.day_ahead import AVAILABLE, DELIVERY, PROVENANCE, _utc
-from euroenergy.entsoe_schedule import EIC
+from euroenergy.bidding_zones import bidding_zone_eic, check_zone_delivery_window
+from euroenergy.day_ahead import AVAILABILITY_BASIS, AVAILABLE, DELIVERY, PROVENANCE, _utc
 from euroenergy.forecast_benchmark import ACTUAL
 from euroenergy.sources import _sha256
 
@@ -51,7 +51,8 @@ def _archive_csv(path, raw):
         raise ValueError(f"Invalid ENTSO-E ZIP file {path.name}") from error
 
 
-def _normalize_file(path, raw, kind, area_code, *, delivery_end=None, price_sequence=None):
+def _normalize_file(path, raw, kind, area_code, *, delivery_end=None, price_sequence=None,
+                    allow_coarser_prices=False):
     item, native_value, value = DATA_ITEMS[kind]
     required = ["DateTime(UTC)", "UpdateTime(UTC)", "AreaCode", "AreaTypeCode", "ResolutionCode", native_value]
     price_metadata = {"InstanceCode": "source_instance_code", "Sequence": "source_sequence"}
@@ -67,13 +68,15 @@ def _normalize_file(path, raw, kind, area_code, *, delivery_end=None, price_sequ
     missing = set(required) - set(source)
     if missing:
         raise ValueError(f"{path.name} requires {item} columns: {', '.join(sorted(missing))}")
-    rows = source.loc[source.AreaCode.eq(area_code) & source.AreaTypeCode.eq("BZN")]
+    is_bidding_zone = source.AreaTypeCode.str.contains(r"(?:^|/)BZN(?:/|$)", na=False)
+    rows = source.loc[source.AreaCode.eq(area_code) & is_bidding_zone]
     if kind == "prices":
         rows = rows.loc[rows.ContractType.eq("Day-ahead")]
         if price_sequence is not None:
             if "Sequence" not in rows:
                 raise ValueError(f"{path.name} has no auction Sequence column")
-            rows = rows.loc[rows.Sequence.eq(str(price_sequence))]
+            sequence = rows.Sequence.str.strip().fillna("")
+            rows = rows.loc[sequence.eq("" if price_sequence == "unnumbered" else str(price_sequence))]
         if not rows.Currency.eq("EUR").fillna(False).all():
             raise ValueError(f"{path.name} contains day-ahead prices outside EUR")
     rows = rows.rename(columns={native_value: value, **optional})
@@ -90,7 +93,7 @@ def _normalize_file(path, raw, kind, area_code, *, delivery_end=None, price_sequ
     minutes = rows.ResolutionCode.map(RESOLUTION)
     if minutes.isna().any():
         raise ValueError(f"{path.name} requires PT15M, PT30M or PT60M resolution")
-    if kind == "prices" and not minutes.eq(15).all():
+    if kind == "prices" and not allow_coarser_prices and not minutes.eq(15).all():
         raise ValueError(f"{path.name} requires native PT15M day-ahead prices")
     delivery = rows[DELIVERY].dt
     if (delivery.minute.mod(minutes).ne(0) | delivery.second.ne(0)).any():
@@ -108,20 +111,20 @@ def _normalize_file(path, raw, kind, area_code, *, delivery_end=None, price_sequ
 
 
 def import_entsoe_exports(paths, output, *, kind, area, area_code=None, verified_update_times=False,
-                        snapshot_utc=None, price_sequence=None):
+                        snapshot_utc=None, price_sequence=None, allow_coarser_prices=False):
     """Keep row updates and use only explicitly supported evidence of availability."""
     if kind not in {"prices", "load"}:
         raise ValueError("The verified importer accepts prices or load exports")
-    if price_sequence is not None and (kind != "prices" or price_sequence < 1):
-        raise ValueError("Select a positive auction sequence for price exports only")
+    if price_sequence is not None and (
+        kind != "prices" or (price_sequence != "unnumbered" and not isinstance(price_sequence, int))
+        or (isinstance(price_sequence, int) and price_sequence < 1)
+    ):
+        raise ValueError("For prices, select a positive auction sequence or the unnumbered series")
+    if allow_coarser_prices and kind != "prices":
+        raise ValueError("A coarser price resolution applies only to price exports")
     if verified_update_times == (snapshot_utc is not None):
         raise ValueError("Choose either verified update times or one documented snapshot timestamp")
-    known_code = EIC.get(area)
-    if area_code is not None and known_code is not None and area_code != known_code:
-        raise ValueError(f"The ENTSO-E area code for {area} is {known_code}")
-    area_code = area_code or known_code
-    if not area_code:
-        raise ValueError(f"Supply the ENTSO-E bidding-zone code for {area}")
+    area_code = bidding_zone_eic(area, area_code)
     snapshot = None
     if snapshot_utc is not None:
         snapshot = _utc(pd.Series([snapshot_utc], dtype="string"), "Snapshot time").iat[0]
@@ -132,7 +135,8 @@ def import_entsoe_exports(paths, output, *, kind, area, area_code=None, verified
     inputs, tables = [], []
     for path in sources:
         raw = path.read_bytes()
-        table = _normalize_file(path, raw, kind, area_code, price_sequence=price_sequence)
+        table = _normalize_file(path, raw, kind, area_code, price_sequence=price_sequence,
+                                allow_coarser_prices=allow_coarser_prices)
         inputs.append({"path": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
                        "matched_quarters_with_revisions": len(table)})
         if not table.empty:
@@ -140,10 +144,20 @@ def import_entsoe_exports(paths, output, *, kind, area, area_code=None, verified
     if not tables:
         raise ValueError(f"No {kind} rows match bidding zone {area} ({area_code})")
     rows = pd.concat(tables, ignore_index=True)
+    first = rows[DELIVERY].min()
+    stop = rows[DELIVERY].max() + pd.Timedelta(minutes=15)
+    check_zone_delivery_window(area_code, first, stop)
+    if "source_sequence" in rows and rows.source_sequence.str.strip().fillna("").nunique() > 1:
+        raise ValueError("Select an explicit auction sequence when the export contains multiple sequences")
     if snapshot is not None and rows[SOURCE_UPDATE].gt(snapshot).any():
         raise ValueError("A source update is later than the declared snapshot time")
-    rows["published_at_utc"] = rows[SOURCE_UPDATE] if snapshot is None else snapshot
-    rows[AVAILABLE] = rows["published_at_utc"]
+    if snapshot is not None:
+        latest = rows.groupby(DELIVERY)[SOURCE_UPDATE].transform("max")
+        rows = rows.loc[rows[SOURCE_UPDATE].eq(latest)].copy()
+    basis = "verified_update_times" if snapshot is None else "documented_snapshot"
+    rows["published_at_utc"] = rows[SOURCE_UPDATE] if snapshot is None else pd.NaT
+    rows[AVAILABLE] = rows[SOURCE_UPDATE] if snapshot is None else snapshot
+    rows[AVAILABILITY_BASIS] = basis
     rows["revision_id"] = rows[SOURCE_UPDATE].map(pd.Timestamp.isoformat)
     rows["area"] = area
     _, _, value = DATA_ITEMS[kind]
@@ -152,7 +166,7 @@ def import_entsoe_exports(paths, output, *, kind, area, area_code=None, verified
     if rows.duplicated(keys).any():
         raise ValueError("Conflicting ENTSO-E values, source updates or resolutions share an available interval")
     price_metadata = [column for column in ("source_instance_code", "source_sequence") if column in rows]
-    columns = ["area", DELIVERY, AVAILABLE, value, *PROVENANCE, SOURCE_UPDATE, *price_metadata]
+    columns = ["area", DELIVERY, AVAILABLE, value, *PROVENANCE, SOURCE_UPDATE, AVAILABILITY_BASIS, *price_metadata]
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
         temporary = Path(temp) / output.name
@@ -162,9 +176,10 @@ def import_entsoe_exports(paths, output, *, kind, area, area_code=None, verified
     return {
         "kind": kind, "area": area, "area_code": area_code,
         "price_sequence": price_sequence,
-        "availability_basis": "verified_update_times" if snapshot is None else "documented_snapshot",
+        "native_resolutions_minutes": sorted(rows.native_minutes.unique().tolist()),
+        "availability_basis": basis,
         "snapshot_utc": snapshot_utc,
         "output": str(output), "output_sha256": checksum, "intervals": int(rows[DELIVERY].nunique()),
-        "revision_rows": len(rows), "delivery_start_utc": rows[DELIVERY].min().isoformat(),
-        "delivery_end_utc": (rows[DELIVERY].max() + pd.Timedelta(minutes=15)).isoformat(), "inputs": inputs,
+        "revision_rows": len(rows), "delivery_start_utc": first.isoformat(),
+        "delivery_end_utc": stop.isoformat(), "inputs": inputs,
     }

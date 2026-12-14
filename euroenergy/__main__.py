@@ -228,7 +228,10 @@ def main():
     entsoe_import.add_argument("--kind", choices=("prices", "load"), required=True)
     entsoe_import.add_argument("--area", required=True, help="Model bidding-zone ID")
     entsoe_import.add_argument("--area-code", help="ENTSO-E EIC code for an area without a built-in mapping")
-    entsoe_import.add_argument("--price-sequence", type=int, help="Use an explicitly identified day-ahead price sequence")
+    entsoe_import.add_argument("--price-sequence", type=lambda value: value if value == "unnumbered" else int(value),
+                               help="Select an identified positive auction sequence or unnumbered")
+    entsoe_import.add_argument("--allow-coarser-prices", action="store_true",
+                               help="Expand PT30M and PT60M prices to quarters and retain their native resolution")
     entsoe_import.add_argument("--input", nargs="+", required=True, help="Original File Library exports")
     entsoe_import.add_argument("--output", required=True, help="Normalized revision CSV")
     evidence = entsoe_import.add_mutually_exclusive_group(required=True)
@@ -524,7 +527,7 @@ def main():
             summary = import_entsoe_exports(
                 args.input, args.output, kind=args.kind, area=args.area, area_code=args.area_code,
                 verified_update_times=args.verified_update_times, snapshot_utc=args.snapshot_utc,
-                price_sequence=args.price_sequence,
+                price_sequence=args.price_sequence, allow_coarser_prices=args.allow_coarser_prices,
             )
         except (OSError, ValueError) as error:
             entsoe_import.exit(1, f"{error}\n")

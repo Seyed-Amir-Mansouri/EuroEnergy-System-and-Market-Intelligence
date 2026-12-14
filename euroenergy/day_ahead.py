@@ -16,6 +16,7 @@ from euroenergy.replay import _quarter_hour
 
 DELIVERY = "utc_start"
 AVAILABLE = "available_at_utc"
+AVAILABILITY_BASIS = "availability_basis"
 PROVENANCE = ["source_ref", "published_at_utc", "revision_id", "native_minutes"]
 UNIT_CAP = "unit_capacity_mw"
 
@@ -59,6 +60,8 @@ def _snapshot(contents, filename, entity, ids, fields, timeline, cutoff, *, enti
     if with_provenance and not set(PROVENANCE).issubset(headers):
         raise ValueError(f"{filename} requires all four provenance columns together")
     columns = [*required_columns, *PROVENANCE] if with_provenance else required_columns
+    if with_provenance and AVAILABILITY_BASIS in headers:
+        columns.append(AVAILABILITY_BASIS)
     rows = pd.read_csv(
         BytesIO(contents), usecols=columns,
         dtype={name: "string" for name in [DELIVERY, AVAILABLE, entity, *PROVENANCE[:3]] if name in columns},
@@ -66,7 +69,13 @@ def _snapshot(contents, filename, entity, ids, fields, timeline, cutoff, *, enti
     rows[DELIVERY] = _utc(rows[DELIVERY], f"{filename} {DELIVERY}")
     rows[AVAILABLE] = _utc(rows[AVAILABLE], f"{filename} {AVAILABLE}")
     if with_provenance:
-        rows["published_at_utc"] = _utc(rows.published_at_utc, f"{filename} published_at_utc")
+        published = rows.published_at_utc.notna()
+        capture = rows.get(AVAILABILITY_BASIS, pd.Series("", index=rows.index)).eq("documented_snapshot")
+        if not (published | capture.fillna(False)).all():
+            raise ValueError(f"{filename} needs a publication time or documented snapshot availability")
+        rows["published_at_utc"] = _utc(
+            rows.loc[published, "published_at_utc"], f"{filename} published_at_utc",
+        ).reindex(rows.index)
         rows["native_minutes"] = pd.to_numeric(rows.native_minutes)
         if (rows.published_at_utc.gt(rows[AVAILABLE]).any() or rows[["source_ref", "revision_id"]].isna().any().any()
                 or not np.isfinite(rows.native_minutes).all() or rows.native_minutes.le(0).any()):

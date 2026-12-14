@@ -10,6 +10,22 @@
 
 The downloader keeps source files under `data/grid/` and `data/market/`. Each archive's `sources.json` records request URLs, parameters, availability, and SHA-256 digests where available. The analysis exports stay local with the source files. A manifest checksum in `summary.json` identifies the archived inputs used for a run.
 
+## Bidding-zone identifiers and native intervals
+
+The ENTSO-E price and demand importers share a [bidding-zone EIC lookup](../euroenergy/bidding_zones.py). It distinguishes Denmark's two zones, Norway's five zones, Sweden's four zones, Italy's subnational zones, Germany–Luxembourg and the all-island Single Electricity Market. It includes the source identifiers for the SACOI endpoints and the North Sea Link virtual bidding zone. Keep those entities distinct from territorial market areas when building geographical mappings. Commercial schedules and metered flows use their own domain definitions. [ENTSO-E area list, updated 21 September 2026](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC) · [JAO Nordic handbook, virtual zones and EIC appendix](https://publicationtool.jao.eu/PublicationHandbook/Nordic_PublicationTool_Handbook_v1.7.pdf)
+
+The import checks documented delivery transitions for the Germany–Austria–Luxembourg split on 1 October 2018 and for Calabria and Rossano on 1 January 2021. Dates use the delivery market's local midnight converted to UTC. The lookup establishes the identifiers and these selected validity bounds. A full history of boundaries, coupling, and geographical connections requires dated evidence. For example, although the Italian Centre-North and Centre-South identifiers persisted in 2021, Umbria moved between them. The lookup leaves that physical boundary change to a dated spatial crosswalk. [ENTSO-E SDAC implementation](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/) · [Terna's Italian zone changes](https://lightbox.terna.it/en/insight/new-electricity-market-zones)
+
+The March 2026 File Library archive had **142,615 day-ahead bidding-zone rows across 50 EICs**. All 50 matched the lookup, compared with 8 in the prior schedule-specific list. Retrospective snapshot imports produced all 2,976 UTC quarters for each sampled area with an identified auction and EUR prices, including DK1, IT-Calabria, IT-Centre-North, NO2, and SE4 at native 15-minute cadence. Cyprus was half-hourly. Albania, Switzerland, Ireland's SEM, and the North Sea Link virtual zone were hourly in this extract. The quarter-hour evaluation rejected outcomes expanded from those coarser samples. DK1 required an explicit sequence choice and UA-IPS required separate handling for UAH prices. These checks cover source identification, as-of normalization, and cadence in the March archive. Forecast eligibility requires contemporaneous availability evidence for each exact revision. [ENTSO-E price export schema](https://transparencyplatform.zendesk.com/hc/en-us/articles/47308268140689-EnergyPrices-12-1-D-r3-1)
+
+The input was `2026_03_EnergyPrices_12.1.D_r3.1.zip` with SHA-256 `52a073fc8220a2ce0c544b5b79534b51419624d3e54d9266219a13aeca3d4b07`. To reproduce the DK1 check against that archive, use the captured file and its documented observation timestamp. Retain the command's manifest and the normalized CSV together. Confirm the market identity of every selected sequence before using it as a benchmark.
+
+```powershell
+python -m euroenergy entsoe-import --kind prices --area DK1 --price-sequence unnumbered --snapshot-utc 2026-12-14T01:58:56.021864Z --input data/raw/entsoe/prices/2026_03_EnergyPrices_12.1.D_r3.1.zip --output outputs/data-foundation/market-geography/dk1-cli.csv
+```
+
+ENTSO-E publishes a list of datasets available for free reuse. Check the current listing, source attribution, and third-party rights before distributing prices, archived inputs, or derived products. [ENTSO-E Transparency Platform reuse information](https://www.entsoe.eu/data/transparency-platform/)
+
 ## Sources used in validation and sensitivity studies
 
 The [README source index](../README.md#data-sources) lists the providers. The [Swiss grid validation](swiss-grid-validation.md) documents the Swissgrid commercial and metered inputs, the canton boundaries, and the Greenlink extension. The [Swiss scarcity audit](scarcity-audit.md) documents the Gösgen operating records, unit rating, and EPEX SPOT auction conventions. The Swiss price benchmark uses the Energy-Charts archive.

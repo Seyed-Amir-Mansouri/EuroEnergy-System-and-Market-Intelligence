@@ -8,8 +8,9 @@ from xml.etree import ElementTree
 import numpy as np
 import pandas as pd
 
+from euroenergy.bidding_zones import bidding_zone_eic, check_zone_delivery_window
 from euroenergy.day_ahead import AVAILABLE, DELIVERY, _utc
-from euroenergy.entsoe_schedule import EIC, STEP
+from euroenergy.entsoe_schedule import STEP
 from euroenergy.forecast_benchmark import ACTUAL
 from euroenergy.replay import _quarter_hour
 from euroenergy.sources import _sha256
@@ -75,12 +76,9 @@ def _read_snapshot(raw, code, sequence, delivery, capture):
 
 def import_price_snapshots(manifest, output, start, end, *, area, sequence, area_code=None):
     """Use a verified capture time as a conservative availability timestamp."""
-    known_code = EIC.get(area)
-    if known_code and area_code not in (None, known_code):
-        raise ValueError(f"The ENTSO-E area code for {area} is {known_code}")
-    code = area_code or known_code
-    if not code or not isinstance(sequence, int) or sequence < 1:
-        raise ValueError("Supply the bidding-zone code and a positive, explicitly identified price sequence")
+    code = bidding_zone_eic(area, area_code)
+    if not isinstance(sequence, int) or sequence < 1:
+        raise ValueError("Supply a positive, explicitly identified price sequence")
     start, end = map(_quarter_hour, (start, end))
     if start >= end:
         raise ValueError("Choose a nonempty permitted delivery window")
@@ -95,6 +93,7 @@ def import_price_snapshots(manifest, output, start, end, *, area, sequence, area
     aligned = entries[START].eq(entries[START].dt.floor("15min")) & entries[END].eq(entries[END].dt.floor("15min"))
     if not (permitted & aligned).all():
         raise ValueError("A snapshot manifest entry falls outside the permitted delivery window or is off the quarter hour")
+    check_zone_delivery_window(code, entries[START].min(), entries[END].max())
     sources = [(manifest.parent / name).resolve() for name in entries["file"]]
     if output in {manifest, *sources} or not entries.sha256.str.fullmatch(r"[a-fA-F0-9]{64}").all():
         raise ValueError("Supply SHA-256 checksums and a separate output path")
