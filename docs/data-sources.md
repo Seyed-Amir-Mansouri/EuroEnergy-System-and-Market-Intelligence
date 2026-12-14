@@ -12,6 +12,8 @@ The downloader keeps source files under `data/grid/` and `data/market/`. Each ar
 
 ## Bidding-zone identifiers and native intervals
 
+The [March 2026 archive audit](european-price-evidence.md) documents how to reproduce the Energy-Charts, ENTSO-E and Energinet checks. Its [coverage report](benchmarks/march-2026-verified-coverage.json) identifies 26 Energy-Charts price responses carrying a private and internal use notice, lists the 11 failed base requests, and distinguishes missing measurements from missing timestamps. Review the terms of each source before any further distribution or commercial use.
+
 The [Italian source register and workflow](italian-replay.md#source-register) cover Terna's 2024 provincial technology statistics, March 2026 market and total load, net generation, physical flows and schedules, plus ENTSO-E day-ahead prices and implicit capacities. The [Terna receipts](benchmarks/march-2026-terna.json) include retrieval times and checksums. These retrospective extracts establish no auction-time availability.
 
 The [Nordic development study](nordic-replay.md#data-acquisition-and-quality) records the March 2026 ENTSO-E access failures and the eSett, Energinet and Svenska kraftnät archives used for historical market and grid checks. Settlement measurements support retrospective allocation only.

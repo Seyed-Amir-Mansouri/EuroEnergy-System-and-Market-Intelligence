@@ -1,0 +1,2468 @@
+{
+  "schema_version": 1,
+  "scope": "historical_quarter_hour_price_comparison",
+  "start": "2026-03-23T00:00:00+00:00",
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "quarters": 672,
+  "replay_sha256": {
+    "coverage.csv": "58fc093581bb1bb7c849478b9515d793329e3895e7fcf727f6d95960eb13e63d",
+    "price_comparison.csv": "4bc7675e0c91766e37f163a76137113f9088817beb2d3b88e6ebe79fdac20d64",
+    "summary.json": "996d83c5d29e5fddce8408a62e0a687ff9dd21ff934df93da5792bb5c842dd8d",
+    "base_sources.json": "f5941d36a9e05e7b7ae12bdbf00031f99423ff39bee1d7611965f543531e2621",
+    "native_prices.csv": "d99c79afcb78647550a9a73acdaaa2f7339b96c404b4f64b1be8b7b740f33f8d"
+  },
+  "price_catalog_sha256": "52a073fc8220a2ce0c544b5b79534b51419624d3e54d9266219a13aeca3d4b07",
+  "market_input_manifest_sha256": "db90bc7241e4e6e9ba7d5f617006a7dc682e63c70ef7088ec009d1b186d2556a",
+  "zonal_registry_sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+  "additional_registry_sha256": {
+    "SE": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+    "DK": "1353041b06e3d496c20ac799ae9da34e966301607df840f1b8c271b3331b1c41",
+    "IT": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a"
+  },
+  "market_areas": 47,
+  "country_and_territory_count": 49,
+  "zone_counts": {
+    "unsupported": 9,
+    "supported": 38,
+    "approximated": 6
+  },
+  "catalog_zone_counts": {
+    "supported": 38,
+    "approximated": 6,
+    "unsupported": 6
+  },
+  "countries_and_territories": {
+    "AD": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "AL": {
+      "scope": "grid_only",
+      "grid_buses": 22,
+      "markets": [
+        {
+          "area": "AL",
+          "scope": "grid_only",
+          "grid_buses": 22,
+          "load_source": null,
+          "load_minutes": null,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "AL"
+          ]
+        }
+      ]
+    },
+    "AT": {
+      "scope": "modelled",
+      "grid_buses": 108,
+      "markets": [
+        {
+          "area": "AT",
+          "scope": "modelled",
+          "grid_buses": 108,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "AT"
+          ]
+        }
+      ]
+    },
+    "BA": {
+      "scope": "modelled",
+      "grid_buses": 40,
+      "markets": [
+        {
+          "area": "BA",
+          "scope": "modelled",
+          "grid_buses": 40,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "BA"
+          ]
+        }
+      ]
+    },
+    "BE": {
+      "scope": "modelled",
+      "grid_buses": 71,
+      "markets": [
+        {
+          "area": "BE",
+          "scope": "modelled",
+          "grid_buses": 71,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "BE"
+          ]
+        }
+      ]
+    },
+    "BG": {
+      "scope": "modelled",
+      "grid_buses": 113,
+      "markets": [
+        {
+          "area": "BG",
+          "scope": "modelled",
+          "grid_buses": 113,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "BG"
+          ]
+        }
+      ]
+    },
+    "BY": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "CH": {
+      "scope": "modelled",
+      "grid_buses": 193,
+      "markets": [
+        {
+          "area": "CH",
+          "scope": "modelled",
+          "grid_buses": 193,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "CH"
+          ]
+        }
+      ]
+    },
+    "CY": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "CZ": {
+      "scope": "modelled",
+      "grid_buses": 68,
+      "markets": [
+        {
+          "area": "CZ",
+          "scope": "modelled",
+          "grid_buses": 68,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "CZ"
+          ]
+        }
+      ]
+    },
+    "DE": {
+      "scope": "modelled",
+      "grid_buses": 795,
+      "markets": [
+        {
+          "area": "DE-LU",
+          "scope": "modelled",
+          "grid_buses": 795,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "DE-LU"
+          ]
+        }
+      ]
+    },
+    "DK": {
+      "scope": "modelled",
+      "grid_buses": 60,
+      "markets": [
+        {
+          "area": "DK1",
+          "scope": "modelled",
+          "grid_buses": 43,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by Energinet hourly shares",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "DK1"
+          ]
+        },
+        {
+          "area": "DK2",
+          "scope": "modelled",
+          "grid_buses": 17,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by Energinet hourly shares",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "DK2"
+          ]
+        }
+      ]
+    },
+    "EE": {
+      "scope": "modelled",
+      "grid_buses": 19,
+      "markets": [
+        {
+          "area": "EE",
+          "scope": "modelled",
+          "grid_buses": 19,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "EE"
+          ]
+        }
+      ]
+    },
+    "ES": {
+      "scope": "modelled",
+      "grid_buses": 1047,
+      "markets": [
+        {
+          "area": "ES",
+          "scope": "modelled",
+          "grid_buses": 1047,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "ES"
+          ]
+        }
+      ]
+    },
+    "FI": {
+      "scope": "modelled",
+      "grid_buses": 108,
+      "markets": [
+        {
+          "area": "FI",
+          "scope": "modelled",
+          "grid_buses": 108,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "FI"
+          ]
+        }
+      ]
+    },
+    "FO": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "FR": {
+      "scope": "modelled",
+      "grid_buses": 1215,
+      "markets": [
+        {
+          "area": "FR",
+          "scope": "modelled",
+          "grid_buses": 1215,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "FR"
+          ]
+        }
+      ]
+    },
+    "GB": {
+      "scope": "modelled",
+      "grid_buses": 501,
+      "markets": [
+        {
+          "area": "GB",
+          "scope": "modelled",
+          "grid_buses": 501,
+          "load_source": "NESO demand and Elexon FUELHH generation",
+          "load_minutes": 30,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "GB"
+          ]
+        }
+      ]
+    },
+    "GI": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "GR": {
+      "scope": "modelled",
+      "grid_buses": 34,
+      "markets": [
+        {
+          "area": "GR",
+          "scope": "modelled",
+          "grid_buses": 34,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 668,
+          "interpolated_load_quarters": 4,
+          "expected_price_zones": [
+            "GR"
+          ]
+        }
+      ]
+    },
+    "HR": {
+      "scope": "modelled",
+      "grid_buses": 25,
+      "markets": [
+        {
+          "area": "HR",
+          "scope": "modelled",
+          "grid_buses": 25,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "HR"
+          ]
+        }
+      ]
+    },
+    "HU": {
+      "scope": "modelled",
+      "grid_buses": 58,
+      "markets": [
+        {
+          "area": "HU",
+          "scope": "modelled",
+          "grid_buses": 58,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "HU"
+          ]
+        }
+      ]
+    },
+    "IE": {
+      "scope": "modelled",
+      "grid_buses": 54,
+      "markets": [
+        {
+          "area": "IE",
+          "scope": "modelled",
+          "grid_buses": 54,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 30,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IE(SEM)"
+          ]
+        }
+      ]
+    },
+    "IS": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "IT": {
+      "scope": "modelled",
+      "grid_buses": 592,
+      "markets": [
+        {
+          "area": "IT-North",
+          "scope": "modelled",
+          "grid_buses": 345,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-North"
+          ]
+        },
+        {
+          "area": "IT-Centre-North",
+          "scope": "modelled",
+          "grid_buses": 29,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-Centre-North"
+          ]
+        },
+        {
+          "area": "IT-Centre-South",
+          "scope": "modelled",
+          "grid_buses": 106,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-Centre-South"
+          ]
+        },
+        {
+          "area": "IT-South",
+          "scope": "modelled",
+          "grid_buses": 42,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-South"
+          ]
+        },
+        {
+          "area": "IT-Calabria",
+          "scope": "modelled",
+          "grid_buses": 16,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-Calabria"
+          ]
+        },
+        {
+          "area": "IT-Sicily",
+          "scope": "modelled",
+          "grid_buses": 34,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-Sicily"
+          ]
+        },
+        {
+          "area": "IT-Sardinia",
+          "scope": "modelled",
+          "grid_buses": 20,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "IT-Sardinia"
+          ]
+        }
+      ]
+    },
+    "LI": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "LT": {
+      "scope": "modelled",
+      "grid_buses": 25,
+      "markets": [
+        {
+          "area": "LT",
+          "scope": "modelled",
+          "grid_buses": 25,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "LT"
+          ]
+        }
+      ]
+    },
+    "LU": {
+      "scope": "modelled",
+      "grid_buses": 14,
+      "markets": [
+        {
+          "area": "DE-LU",
+          "scope": "modelled",
+          "grid_buses": 14,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "DE-LU"
+          ]
+        }
+      ]
+    },
+    "LV": {
+      "scope": "modelled",
+      "grid_buses": 23,
+      "markets": [
+        {
+          "area": "LV",
+          "scope": "modelled",
+          "grid_buses": 23,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "LV"
+          ]
+        }
+      ]
+    },
+    "MC": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "MD": {
+      "scope": "modelled",
+      "grid_buses": 5,
+      "markets": [
+        {
+          "area": "MD",
+          "scope": "modelled",
+          "grid_buses": 5,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 660,
+          "interpolated_load_quarters": 12,
+          "expected_price_zones": [
+            "MD"
+          ]
+        }
+      ]
+    },
+    "ME": {
+      "scope": "modelled",
+      "grid_buses": 12,
+      "markets": [
+        {
+          "area": "ME",
+          "scope": "modelled",
+          "grid_buses": 12,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "ME"
+          ]
+        }
+      ]
+    },
+    "MK": {
+      "scope": "modelled",
+      "grid_buses": 8,
+      "markets": [
+        {
+          "area": "MK",
+          "scope": "modelled",
+          "grid_buses": 8,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "MK"
+          ]
+        }
+      ]
+    },
+    "MT": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "NL": {
+      "scope": "modelled",
+      "grid_buses": 65,
+      "markets": [
+        {
+          "area": "NL",
+          "scope": "modelled",
+          "grid_buses": 65,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "NL"
+          ]
+        }
+      ]
+    },
+    "NO": {
+      "scope": "modelled",
+      "grid_buses": 294,
+      "markets": [
+        {
+          "area": "NO1",
+          "scope": "modelled",
+          "grid_buses": 40,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "NO1"
+          ]
+        },
+        {
+          "area": "NO2",
+          "scope": "modelled",
+          "grid_buses": 96,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "NO2"
+          ]
+        },
+        {
+          "area": "NO3",
+          "scope": "modelled",
+          "grid_buses": 48,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "NO3"
+          ]
+        },
+        {
+          "area": "NO4",
+          "scope": "modelled",
+          "grid_buses": 45,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "NO4"
+          ]
+        },
+        {
+          "area": "NO5",
+          "scope": "modelled",
+          "grid_buses": 65,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "NO5"
+          ]
+        }
+      ]
+    },
+    "PL": {
+      "scope": "modelled",
+      "grid_buses": 225,
+      "markets": [
+        {
+          "area": "PL",
+          "scope": "modelled",
+          "grid_buses": 225,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "PL"
+          ]
+        }
+      ]
+    },
+    "PT": {
+      "scope": "modelled",
+      "grid_buses": 145,
+      "markets": [
+        {
+          "area": "PT",
+          "scope": "modelled",
+          "grid_buses": 145,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "PT"
+          ]
+        }
+      ]
+    },
+    "RO": {
+      "scope": "modelled",
+      "grid_buses": 165,
+      "markets": [
+        {
+          "area": "RO",
+          "scope": "modelled",
+          "grid_buses": 165,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 15,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "RO"
+          ]
+        }
+      ]
+    },
+    "RS": {
+      "scope": "modelled",
+      "grid_buses": 51,
+      "markets": [
+        {
+          "area": "RS",
+          "scope": "modelled",
+          "grid_buses": 51,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 664,
+          "interpolated_load_quarters": 8,
+          "expected_price_zones": [
+            "RS"
+          ]
+        }
+      ]
+    },
+    "RU": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "SE": {
+      "scope": "modelled",
+      "grid_buses": 215,
+      "markets": [
+        {
+          "area": "SE1",
+          "scope": "modelled",
+          "grid_buses": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "SE1"
+          ]
+        },
+        {
+          "area": "SE2",
+          "scope": "modelled",
+          "grid_buses": 68,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "SE2"
+          ]
+        },
+        {
+          "area": "SE3",
+          "scope": "modelled",
+          "grid_buses": 115,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "SE3"
+          ]
+        },
+        {
+          "area": "SE4",
+          "scope": "modelled",
+          "grid_buses": 17,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "load_minutes": 15,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "SE4"
+          ]
+        }
+      ]
+    },
+    "SI": {
+      "scope": "modelled",
+      "grid_buses": 18,
+      "markets": [
+        {
+          "area": "SI",
+          "scope": "modelled",
+          "grid_buses": 18,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "SI"
+          ]
+        }
+      ]
+    },
+    "SK": {
+      "scope": "modelled",
+      "grid_buses": 45,
+      "markets": [
+        {
+          "area": "SK",
+          "scope": "modelled",
+          "grid_buses": 45,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "SK"
+          ]
+        }
+      ]
+    },
+    "SM": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "TR": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "UA": {
+      "scope": "grid_only",
+      "grid_buses": 294,
+      "markets": [
+        {
+          "area": "UA",
+          "scope": "grid_only",
+          "grid_buses": 294,
+          "load_source": null,
+          "load_minutes": null,
+          "observed_load_quarters": 0,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "UA-IPS"
+          ]
+        }
+      ]
+    },
+    "VA": {
+      "scope": "outside_source_grid",
+      "grid_buses": 0,
+      "markets": []
+    },
+    "XK": {
+      "scope": "modelled",
+      "grid_buses": 10,
+      "markets": [
+        {
+          "area": "XK",
+          "scope": "modelled",
+          "grid_buses": 10,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "load_minutes": 60,
+          "observed_load_quarters": 672,
+          "interpolated_load_quarters": 0,
+          "expected_price_zones": [
+            "XK"
+          ]
+        }
+      ]
+    }
+  },
+  "price_zones": {
+    "AL": {
+      "market_area": "AL",
+      "status": "unsupported",
+      "reasons": [
+        "grid_only",
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10YAL-KESH-----5",
+      "catalog": {
+        "eic": "10YAL-KESH-----5",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "AT": {
+      "market_area": "AT",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "1",
+      "eic": "10YAT-APG------L",
+      "catalog": {
+        "eic": "10YAT-APG------L",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 1344
+          }
+        ]
+      }
+    },
+    "BA": {
+      "market_area": "BA",
+      "status": "unsupported",
+      "reasons": [
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10YBA-JPCC-----D",
+      "catalog": null
+    },
+    "BE": {
+      "market_area": "BE",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YBE----------2",
+      "catalog": {
+        "eic": "10YBE----------2",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "BG": {
+      "market_area": "BG",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YCA-BULGARIA-R",
+      "catalog": {
+        "eic": "10YCA-BULGARIA-R",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "CH": {
+      "market_area": "CH",
+      "status": "approximated",
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "replay_price_minutes": 60,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 168,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YCH-SWISSGRIDZ",
+      "catalog": {
+        "eic": "10YCH-SWISSGRIDZ",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "CY": {
+      "market_area": null,
+      "status": "unsupported",
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10YCY-1001A0003J",
+      "catalog": {
+        "eic": "10YCY-1001A0003J",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT30M",
+            "currency": "EUR",
+            "distinct_starts": 336,
+            "rows": 336
+          }
+        ]
+      }
+    },
+    "CZ": {
+      "market_area": "CZ",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YCZ-CEPS-----N",
+      "catalog": {
+        "eic": "10YCZ-CEPS-----N",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "DE-LU": {
+      "market_area": "DE-LU",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 4,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "1",
+      "eic": "10Y1001A1001A82H",
+      "catalog": {
+        "eic": "10Y1001A1001A82H",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 1344
+          }
+        ]
+      }
+    },
+    "DK1": {
+      "market_area": "DK1",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YDK-1--------W",
+      "catalog": {
+        "eic": "10YDK-1--------W",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 764
+          }
+        ]
+      }
+    },
+    "DK2": {
+      "market_area": "DK2",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 2,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YDK-2--------M",
+      "catalog": {
+        "eic": "10YDK-2--------M",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 1252
+          }
+        ]
+      }
+    },
+    "EE": {
+      "market_area": "EE",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A39I",
+      "catalog": {
+        "eic": "10Y1001A1001A39I",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "ES": {
+      "market_area": "ES",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 18,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YES-REE------0",
+      "catalog": {
+        "eic": "10YES-REE------0",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "FI": {
+      "market_area": "FI",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 3,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YFI-1--------U",
+      "catalog": {
+        "eic": "10YFI-1--------U",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "FR": {
+      "market_area": "FR",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 4,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YFR-RTE------C",
+      "catalog": {
+        "eic": "10YFR-RTE------C",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "GB": {
+      "market_area": "GB",
+      "status": "unsupported",
+      "reasons": [
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10YGB----------A",
+      "catalog": null
+    },
+    "GR": {
+      "market_area": "GR",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 13,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "added_from_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10YGR-HTSO-----Y",
+      "catalog": {
+        "eic": "10YGR-HTSO-----Y",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "HR": {
+      "market_area": "HR",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YHR-HEP------M",
+      "catalog": {
+        "eic": "10YHR-HEP------M",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "HU": {
+      "market_area": "HU",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YHU-MAVIR----U",
+      "catalog": {
+        "eic": "10YHU-MAVIR----U",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IE(SEM)": {
+      "market_area": "IE",
+      "status": "approximated",
+      "reasons": [
+        "partial_area_proxy",
+        "coarser_native_price"
+      ],
+      "replay_price_minutes": 60,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 168,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A59C",
+      "catalog": {
+        "eic": "10Y1001A1001A59C",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "IT-Calabria": {
+      "market_area": "IT-Calabria",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 24,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001C--00096J",
+      "catalog": {
+        "eic": "10Y1001C--00096J",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-Centre-North": {
+      "market_area": "IT-Centre-North",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 5,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A70O",
+      "catalog": {
+        "eic": "10Y1001A1001A70O",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-Centre-South": {
+      "market_area": "IT-Centre-South",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 5,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A71M",
+      "catalog": {
+        "eic": "10Y1001A1001A71M",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-North": {
+      "market_area": "IT-North",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 5,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A73I",
+      "catalog": {
+        "eic": "10Y1001A1001A73I",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-SACOAC": {
+      "market_area": null,
+      "status": "unsupported",
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10Y1001A1001A885",
+      "catalog": {
+        "eic": "10Y1001A1001A885",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-SACODC": {
+      "market_area": null,
+      "status": "unsupported",
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10Y1001A1001A893",
+      "catalog": {
+        "eic": "10Y1001A1001A893",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-Sardinia": {
+      "market_area": "IT-Sardinia",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 14,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A74G",
+      "catalog": {
+        "eic": "10Y1001A1001A74G",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-Sicily": {
+      "market_area": "IT-Sicily",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 32,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A75E",
+      "catalog": {
+        "eic": "10Y1001A1001A75E",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "IT-South": {
+      "market_area": "IT-South",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 24,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "same_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A788",
+      "catalog": {
+        "eic": "10Y1001A1001A788",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "LT": {
+      "market_area": "LT",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YLT-1001A0008Q",
+      "catalog": {
+        "eic": "10YLT-1001A0008Q",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "LV": {
+      "market_area": "LV",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YLV-1001A00074",
+      "catalog": {
+        "eic": "10YLV-1001A00074",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "MD": {
+      "market_area": "MD",
+      "status": "unsupported",
+      "reasons": [
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "10Y1001A1001A990",
+      "catalog": null
+    },
+    "ME": {
+      "market_area": "ME",
+      "status": "approximated",
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "replay_price_minutes": 60,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 168,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YCS-CG-TSO---S",
+      "catalog": {
+        "eic": "10YCS-CG-TSO---S",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "MK": {
+      "market_area": "MK",
+      "status": "approximated",
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "replay_price_minutes": 60,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 168,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "added_from_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10YMK-MEPSO----8",
+      "catalog": {
+        "eic": "10YMK-MEPSO----8",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "NL": {
+      "market_area": "NL",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YNL----------L",
+      "catalog": {
+        "eic": "10YNL----------L",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "NO1": {
+      "market_area": "NO1",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YNO-1--------2",
+      "catalog": {
+        "eic": "10YNO-1--------2",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "NO2": {
+      "market_area": "NO2",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YNO-2--------T",
+      "catalog": {
+        "eic": "10YNO-2--------T",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "NO2NSL": {
+      "market_area": null,
+      "status": "unsupported",
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "eic": "50Y0JVU59B4JWQCU",
+      "catalog": {
+        "eic": "50Y0JVU59B4JWQCU",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "NO3": {
+      "market_area": "NO3",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YNO-3--------J",
+      "catalog": {
+        "eic": "10YNO-3--------J",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "NO4": {
+      "market_area": "NO4",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YNO-4--------9",
+      "catalog": {
+        "eic": "10YNO-4--------9",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "NO5": {
+      "market_area": "NO5",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A48H",
+      "catalog": {
+        "eic": "10Y1001A1001A48H",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "PL": {
+      "market_area": "PL",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YPL-AREA-----S",
+      "catalog": {
+        "eic": "10YPL-AREA-----S",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "PT": {
+      "market_area": "PT",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 18,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YPT-REN------W",
+      "catalog": {
+        "eic": "10YPT-REN------W",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "RO": {
+      "market_area": "RO",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YRO-TEL------P",
+      "catalog": {
+        "eic": "10YRO-TEL------P",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "RS": {
+      "market_area": "RS",
+      "status": "approximated",
+      "reasons": [
+        "no_within_hour_variation"
+      ],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 168,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YCS-SERBIATSOV",
+      "catalog": {
+        "eic": "10YCS-SERBIATSOV",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "SE1": {
+      "market_area": "SE1",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A44P",
+      "catalog": {
+        "eic": "10Y1001A1001A44P",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "SE2": {
+      "market_area": "SE2",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A45N",
+      "catalog": {
+        "eic": "10Y1001A1001A45N",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "SE3": {
+      "market_area": "SE3",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 2,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A46L",
+      "catalog": {
+        "eic": "10Y1001A1001A46L",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "SE4": {
+      "market_area": "SE4",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 1,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001A1001A47J",
+      "catalog": {
+        "eic": "10Y1001A1001A47J",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "SI": {
+      "market_area": "SI",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YSI-ELES-----O",
+      "catalog": {
+        "eic": "10YSI-ELES-----O",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "SK": {
+      "market_area": "SK",
+      "status": "supported",
+      "reasons": [],
+      "replay_price_minutes": 15,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 0,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "compared_with_energy_charts",
+      "source_sequence": "unnumbered",
+      "eic": "10YSK-SEPS-----K",
+      "catalog": {
+        "eic": "10YSK-SEPS-----K",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT15M",
+            "currency": "EUR",
+            "distinct_starts": 672,
+            "rows": 672
+          }
+        ]
+      }
+    },
+    "UA-IPS": {
+      "market_area": "UA",
+      "status": "unsupported",
+      "reasons": [
+        "grid_only",
+        "no_replay_observations",
+        "missing_or_unsupported_price_unit"
+      ],
+      "replay_price_minutes": null,
+      "observed_quarters": 0,
+      "matched_quarters": 0,
+      "matched_excluding_diagnostics": 0,
+      "excluded_price_unit": "UAH / MWh",
+      "eic": "10Y1001C--000182",
+      "catalog": {
+        "eic": "10Y1001C--000182",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "UAH",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    },
+    "XK": {
+      "market_area": "XK",
+      "status": "approximated",
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "replay_price_minutes": 60,
+      "observed_quarters": 672,
+      "matched_quarters": 672,
+      "matched_excluding_diagnostics": 662,
+      "complete_price_hours": 168,
+      "hours_with_one_price": 168,
+      "validation_source": "ENTSO-E 12.1.D r3.1",
+      "comparison_basis": "added_from_catalog",
+      "source_sequence": "unnumbered",
+      "eic": "10Y1001C--00100H",
+      "catalog": {
+        "eic": "10Y1001C--00100H",
+        "recognised": true,
+        "series": [
+          {
+            "resolution": "PT60M",
+            "currency": "EUR",
+            "distinct_starts": 168,
+            "rows": 168
+          }
+        ]
+      }
+    }
+  },
+  "source_quality": {
+    "start_utc": "2026-03-16T00:00:00+00:00",
+    "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+    "unavailable": {
+      "cbet/AL.json": "HTTP 400",
+      "price/AL.json": "HTTP 400",
+      "price/BA.json": "HTTP 400",
+      "price/GB.json": "HTTP 400",
+      "price/GR.json": "HTTP 429",
+      "price/IT-Sicily.json": "HTTP 429",
+      "price/MD.json": "HTTP 400",
+      "price/MK.json": "HTTP 400",
+      "price/XK.json": "HTTP 400",
+      "public_power/AL.json": "HTTP 400",
+      "public_power/UA.json": "HTTP 404"
+    },
+    "missing_timestamp_quarters": {},
+    "generation_and_load_null_native_values": {
+      "load_mw": 8,
+      "offer_fuel_mw": 3712,
+      "all_fields_including_auxiliary_series": 6722,
+      "by_file": {
+        "public_power/BG.json": {
+          "Renewable share of generation": 1
+        },
+        "public_power/DK.json": {
+          "Fossil hard coal": 522,
+          "Solar": 626,
+          "Wind offshore": 14
+        },
+        "public_power/EE.json": {
+          "Battery": 8,
+          "Biomass": 8,
+          "Fossil coal-derived gas": 8,
+          "Fossil gas": 8,
+          "Fossil oil shale": 8,
+          "Hydro Run-of-River": 8,
+          "Other renewables": 8,
+          "Waste": 8,
+          "Wind onshore": 8
+        },
+        "public_power/GR.json": {
+          "Load": 1,
+          "Renewable share of load": 1,
+          "Residual load": 1
+        },
+        "public_power/IT.json": {
+          "Battery": 795,
+          "Battery Consumption": 795,
+          "Hydro pumped storage": 861,
+          "Hydro pumped storage consumption": 861,
+          "Waste": 196
+        },
+        "public_power/LU.json": {
+          "Hydro water reservoir": 3,
+          "Renewable share of generation": 272,
+          "Waste": 17
+        },
+        "public_power/LV.json": {
+          "Renewable share of generation": 294
+        },
+        "public_power/MD.json": {
+          "Biomass": 3,
+          "Fossil gas": 3,
+          "Hydro Run-of-River": 3,
+          "Load": 3,
+          "Renewable share of generation": 4,
+          "Renewable share of load": 4,
+          "Residual load": 3,
+          "Solar": 3,
+          "Wind onshore": 3
+        },
+        "public_power/NO.json": {
+          "Hydro pumped storage": 607,
+          "Renewable share of generation": 741
+        },
+        "public_power/RS.json": {
+          "Load": 2,
+          "Renewable share of load": 3,
+          "Residual load": 2
+        },
+        "public_power/SK.json": {
+          "Load": 2,
+          "Renewable share of load": 2,
+          "Residual load": 2
+        }
+      }
+    },
+    "base_price_notices": {
+      "AT": "CC-BY-4.0",
+      "BE": "CC-BY-4.0",
+      "BG": "private_and_internal_only",
+      "CH": "CC-BY-4.0",
+      "CZ": "CC-BY-4.0",
+      "DE-LU": "CC-BY-4.0",
+      "DK1": "CC-BY-4.0",
+      "DK2": "CC-BY-4.0",
+      "EE": "private_and_internal_only",
+      "ES": "private_and_internal_only",
+      "FI": "private_and_internal_only",
+      "FR": "CC-BY-4.0",
+      "HR": "private_and_internal_only",
+      "HU": "CC-BY-4.0",
+      "IE(SEM)": "private_and_internal_only",
+      "IT-Calabria": "private_and_internal_only",
+      "IT-Centre-North": "private_and_internal_only",
+      "IT-Centre-South": "private_and_internal_only",
+      "IT-North": "CC-BY-4.0",
+      "IT-Sardinia": "private_and_internal_only",
+      "IT-South": "private_and_internal_only",
+      "LT": "private_and_internal_only",
+      "LV": "private_and_internal_only",
+      "ME": "private_and_internal_only",
+      "NL": "CC-BY-4.0",
+      "NO1": "private_and_internal_only",
+      "NO2": "CC-BY-4.0",
+      "NO3": "private_and_internal_only",
+      "NO4": "private_and_internal_only",
+      "NO5": "private_and_internal_only",
+      "PL": "CC-BY-4.0",
+      "PT": "private_and_internal_only",
+      "RO": "private_and_internal_only",
+      "RS": "private_and_internal_only",
+      "SE1": "private_and_internal_only",
+      "SE2": "private_and_internal_only",
+      "SE3": "private_and_internal_only",
+      "SE4": "CC-BY-4.0",
+      "SI": "CC-BY-4.0",
+      "SK": "private_and_internal_only",
+      "UA-IPS": "private_and_internal_only"
+    }
+  },
+  "base_source_status": {
+    "available": 115,
+    "unavailable": 11
+  },
+  "base_price_reuse": {
+    "CC-BY-4.0": 15,
+    "private_and_internal_only": 26
+  },
+  "price_evidence": {
+    "role": "retrospective_validation_only",
+    "first_publication_verified": false,
+    "complete_revision_history": false,
+    "start_utc": "2026-03-16T00:00:00+00:00",
+    "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+    "native_intervals": 54096,
+    "updates_after_delivery_start": 1720,
+    "catalog_sha256": "52a073fc8220a2ce0c544b5b79534b51419624d3e54d9266219a13aeca3d4b07",
+    "energinet": {
+      "source": "https://api.energidataservice.dk/dataset/DayAheadPrices",
+      "sha256": "175dce0da27f1e61275640d266f3677be499be542ca748f988be35920b901d14",
+      "receipt_sha256": "ad26401e12e03441e6c55337e7eed7bc0140fbb5de9478cb53df073b21698540",
+      "retrieved_utc": "2026-12-14T18:12:39.633053+00:00",
+      "native_minutes": 15
+    }
+  }
+}

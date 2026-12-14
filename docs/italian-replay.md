@@ -8,6 +8,8 @@ The four-country case divides Norway, Sweden, Denmark and Italy into 18 bidding 
 
 ## Matched European results
 
+These nine runs use the original 37-zone comparison. The [subsequent archive audit](european-price-evidence.md) compares three of them with an additional supported price zone, checks dispatch against the same observations and identifies reuse restrictions. Preserve the two comparison panels separately.
+
 The [comparison file](benchmarks/march-2026-europe.json) reports equal-weight MAE across 24,864 zone-quarters and 11,424 spread-quarters in every case. The reference panel uses the 37 directly supported zones of the four-country case and 17 internal borders from the four registries. Every case is scored against the same observed prices, including Sicily. Where only a national balance exists, all corresponding zones use the same national model price. Their simulated internal spreads are zero.
 
 | Case | Areas | Price MAE, €/MWh | Spread MAE, €/MWh | Price MAE on 662 common quarters, €/MWh | Replay seconds |

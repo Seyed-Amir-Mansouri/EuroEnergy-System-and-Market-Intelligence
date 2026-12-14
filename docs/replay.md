@@ -136,6 +136,10 @@ for area, count in {"NO": 5, "SE": 4, "DK": 2, "IT": 6}.items():
     print(area, (actual - model).abs().mean().mean(), actual.sub(best, axis=0).abs().mean().mean())
 ```
 
+### Source verification and common dispatch comparisons
+
+The [March archive audit](european-price-evidence.md) adds a native-clock check against ENTSO-E and Energinet, an [area-by-area inventory](benchmarks/march-2026-verified-coverage.json) and a common comparison of generation and commercial exchanges. It also identifies restricted price files. Keep the underlying data and derived results local while reuse rights are under review.
+
 ### Independent historical checks
 
 The development week is 23–29 March 2026 UTC. On 14 December 2026 we reserved **6–12 July** and **9–15 November 2026** UTC for independent checks of the multi-zone replay before inspecting their outcomes. Each week starts at 00:00 UTC on Monday and ends at 00:00 UTC the following Monday, with 672 expected quarters. Use the preceding seven days for the reference calibration in each case. Freeze model choices before scoring either week.
