@@ -123,7 +123,7 @@ def _day_ahead_exchange_overrides(path, corridors, timeline):
 def run_replay(
     root, output, source_start, source_end, replay_start, replay_end, grid_timestamp=None, *,
     offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None, alegro_limits=None,
-    hvdc_ratings=None, day_ahead_exchanges=None,
+    hvdc_ratings=None, day_ahead_exchanges=None, bus_country_assignments=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -137,7 +137,13 @@ def run_replay(
     if not start <= selected < end:
         raise ValueError("Grid timestamp must fall inside the replay period")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
-    grid = load_grid(Path(root) / "grid")
+    grid_dir = Path(root) / "grid"
+    if bus_country_assignments is None:
+        grid, country_provenance = load_grid(grid_dir), None
+    else:
+        from euroenergy.grid_zones import load_grid_with_country_assignments
+
+        grid, country_provenance = load_grid_with_country_assignments(grid_dir, bus_country_assignments, first, end)
     physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     archive = market_folder(root, source_start, source_end)
     assumptions = OFFER_CASES[offer_case]
@@ -315,6 +321,8 @@ def run_replay(
         "grid_unserved_mw": float(buses.unserved_mw.sum()),
         "grid_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
     }
+    if country_provenance is not None:
+        summary["bus_country_assignments"] = country_provenance
     if schedule_provenance is not None:
         summary["day_ahead_exchange_overrides"] = schedule_provenance
     if domain is not None:

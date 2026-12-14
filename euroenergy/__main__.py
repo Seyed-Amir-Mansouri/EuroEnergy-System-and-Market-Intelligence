@@ -127,6 +127,7 @@ def main():
     replay.add_argument("--start", default=REPLAY_START)
     replay.add_argument("--end", default=SOURCE_END)
     replay.add_argument("--grid-interval")
+    replay.add_argument("--bus-country-assignments", help="Dated operator evidence correcting physical bus countries")
     replay.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid interval")
     replay.add_argument("--day-ahead-exchanges", help="CSV of published directional exchanges to fix in the historical replay")
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
@@ -471,6 +472,7 @@ def main():
         experiment = (
             args.offer_case != "reference" or args.transfer_case != "symmetric_peak"
             or args.flow_based_domain or args.alegro_limits or args.hvdc_ratings or args.day_ahead_exchanges
+            or args.bus_country_assignments
         )
         if experiment and not args.output:
             replay.error("--output is required for experimental settings")
@@ -478,7 +480,7 @@ def main():
             args.data, args.output or "outputs/europe-march-2026", args.source_start, args.source_end,
             args.start, args.end, args.grid_interval, offer_case=args.offer_case, transfer_case=args.transfer_case,
             flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits, hvdc_ratings=args.hvdc_ratings,
-            day_ahead_exchanges=args.day_ahead_exchanges,
+            day_ahead_exchanges=args.day_ahead_exchanges, bus_country_assignments=args.bus_country_assignments,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":

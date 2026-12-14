@@ -5,7 +5,8 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 
-from euroenergy.grid_zones import run_grid_zone_crosswalk
+from euroenergy.grid import Grid, corridor_ratings
+from euroenergy.grid_zones import load_grid_with_country_assignments, run_grid_zone_crosswalk
 
 
 pytest.importorskip("shapely")
@@ -129,3 +130,42 @@ def test_electrical_assignment_keeps_polygon_evidence_and_respects_cutoff(tmp_pa
     bus_snapshot.write_text("different topology", encoding="utf-8")
     with pytest.raises(ValueError, match="requires the named grid snapshot"):
         run_grid_zone_crosswalk(tmp_path, boundaries, output, at, electrical_assignments=electrical)
+
+
+def test_operator_country_correction_changes_the_nodal_cut(tmp_path, monkeypatch):
+    buses = pd.DataFrame(
+        {"country": ["NO", "NO", "FI"], "area": ["NO", "NO", "FI"], "is_ac": [True] * 3},
+        index=pd.Index(["norway", "finnish_spur", "finland"], name="bus_id"),
+    )
+    branches = pd.DataFrame(
+        {"bus0": ["norway", "finnish_spur"], "bus1": ["finland", "finland"], "rating_mw": [100.0, 100.0]},
+        index=pd.Index(["border", "spur"], name="branch"),
+    )
+    monkeypatch.setattr("euroenergy.grid_zones.load_grid", lambda _: Grid(buses, branches, {}))
+    bus_snapshot = tmp_path / "buses.csv"
+    bus_snapshot.write_text("fixture bus snapshot", encoding="utf-8")
+    source = tmp_path / "operator.txt"
+    source.write_text("The spur serves a Finnish substation.", encoding="utf-8")
+    assignments = tmp_path / "assignments.csv"
+    row = {
+        "bus_id": "finnish_spur", "area": "FI", "country_override": "FI",
+        "valid_from_utc": "2026-03-01T00:00Z", "valid_to_utc": "2026-04-01T00:00Z",
+        "available_at_utc": "2026-02-01T00:00Z", "file": source.name, "source_ref": "fixture operator",
+        "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+        "grid_buses_sha256": hashlib.sha256(bus_snapshot.read_bytes()).hexdigest(),
+    }
+    pd.DataFrame([row]).to_csv(assignments, index=False)
+    start, stop = pd.to_datetime(["2026-03-16T00:00Z", "2026-04-01T00:00Z"], utc=True)
+    grid, receipt = load_grid_with_country_assignments(tmp_path, assignments, start, stop)
+    assert grid.buses.at["finnish_spur", "area"] == "FI"
+    assert grid.buses.at["finnish_spur", "country"] == "FI"
+    assert buses.at["finnish_spur", "area"] == "NO"
+    ratings = corridor_ratings(grid)
+    assert ratings.to_dict() == {("FI", "NO"): 100.0}
+    assert receipt["assignments"][0]["original_country"] == "NO"
+    assert receipt["assignments"][0]["country_override"] == "FI"
+    with pytest.raises(ValueError, match="valid for the entire replay"):
+        load_grid_with_country_assignments(tmp_path, assignments, start, stop + pd.Timedelta(minutes=15))
+    pd.DataFrame([{**row, "available_at_utc": "2026-03-16T00:15Z"}]).to_csv(assignments, index=False)
+    with pytest.raises(ValueError, match="available by the start"):
+        load_grid_with_country_assignments(tmp_path, assignments, start, stop)

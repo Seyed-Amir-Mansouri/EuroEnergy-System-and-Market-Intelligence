@@ -10,7 +10,7 @@ import pandas as pd
 
 from euroenergy.bidding_zones import bidding_zone_eic, check_zone_delivery_window
 from euroenergy.day_ahead import AVAILABLE, _utc
-from euroenergy.grid import load_grid
+from euroenergy.grid import Grid, MARKET_AREA, load_grid
 from euroenergy.sources import _sha256
 
 
@@ -19,6 +19,7 @@ END = "valid_to_utc"
 FIELDS = ["area", "countries", START, END, AVAILABLE, "file", "sha256", "source_ref"]
 SELECTOR = ["feature_property", "feature_value"]
 ELECTRICAL_FIELDS = ["bus_id", "area", START, END, AVAILABLE, "grid_buses_sha256", "file", "sha256", "source_ref"]
+COUNTRY_OVERRIDE = "country_override"
 CRS84 = "urn:ogc:def:crs:OGC:1.3:CRS84"
 
 
@@ -81,11 +82,17 @@ def _read_electrical_assignments(path, content):
     rows = pd.read_csv(BytesIO(content), dtype="string")
     if not set(ELECTRICAL_FIELDS).issubset(rows) or rows.empty:
         raise ValueError(f"{path.name} requires nonempty rows with {', '.join(ELECTRICAL_FIELDS)}")
-    rows = rows[ELECTRICAL_FIELDS].apply(lambda column: column.str.strip())
-    if (rows.fillna("").eq("").any().any()
+    fields = ELECTRICAL_FIELDS + ([COUNTRY_OVERRIDE] if COUNTRY_OVERRIDE in rows else [])
+    rows = rows[fields].apply(lambda column: column.str.strip())
+    if (rows[ELECTRICAL_FIELDS].fillna("").eq("").any().any()
             or not all(rows[name].str.fullmatch(r"[a-fA-F0-9]{64}").all()
                        for name in ("sha256", "grid_buses_sha256"))):
         raise ValueError("Electrical assignments require exact bus IDs, source evidence and SHA-256 checksums")
+    if COUNTRY_OVERRIDE in rows:
+        countries = rows[COUNTRY_OVERRIDE].replace("", pd.NA)
+        if not countries.dropna().str.fullmatch(r"[A-Z]{2}").all():
+            raise ValueError("Electrical country corrections require two uppercase country-code letters")
+        rows[COUNTRY_OVERRIDE] = countries
     for column in (START, END, AVAILABLE):
         rows[column] = _utc(rows[column], column)
     if not rows[START].lt(rows[END]).all():
@@ -97,6 +104,58 @@ def _read_electrical_assignments(path, content):
     for row in ordered.itertuples(index=False):
         check_zone_delivery_window(row.area_eic, row.valid_from_utc, row.valid_to_utc)
     return ordered
+
+
+def _electrical_source(row, file, buses, grid_digest, digests):
+    if row.grid_buses_sha256.lower() != grid_digest:
+        raise ValueError(f"{row.bus_id}: electrical assignment requires the named grid snapshot")
+    if row.bus_id not in buses.index or not buses.at[row.bus_id, "is_ac"]:
+        raise ValueError(f"{row.bus_id}: electrical assignment requires an existing AC bus")
+    source = (file.parent / row.file).resolve()
+    if source not in digests:
+        digests[source] = _sha256(source)
+    if digests[source] != row.sha256.lower():
+        raise ValueError(f"{source.name} electrical assignment checksum mismatch")
+    return {
+        "bus_id": row.bus_id, "area": row.area, "area_eic": row.area_eic,
+        START: row.valid_from_utc.isoformat(), END: row.valid_to_utc.isoformat(),
+        AVAILABLE: row.available_at_utc.isoformat(), "path": str(source),
+        "sha256": row.sha256.lower(), "source_ref": row.source_ref,
+    }
+
+
+def load_grid_with_country_assignments(grid_dir, assignments, start, end):
+    """Apply declared operator country corrections to an entire historical replay window."""
+    assignments = Path(assignments).resolve()
+    content = assignments.read_bytes()
+    rows = _read_electrical_assignments(assignments, content)
+    if COUNTRY_OVERRIDE not in rows:
+        raise ValueError("Electrical country corrections require the country_override column")
+    selected = rows.loc[rows[COUNTRY_OVERRIDE].notna() & rows[START].lt(end) & rows[END].gt(start)]
+    if selected.empty:
+        raise ValueError("No electrical country corrections apply to this replay")
+    if (selected[START].gt(start) | selected[END].lt(end) | selected[AVAILABLE].gt(start)).any():
+        raise ValueError("Electrical country corrections must be available by the start and valid for the entire replay")
+    buses_path = Path(grid_dir) / "buses.csv"
+    grid_digest = _sha256(buses_path)
+    grid = load_grid(grid_dir)
+    if _sha256(buses_path) != grid_digest:
+        raise ValueError("The grid bus file changed while loading the country corrections")
+    buses = grid.buses.copy()
+    countries = set(buses.country.dropna())
+    evidence, digests = [], {}
+    for row in selected.itertuples(index=False):
+        source = _electrical_source(row, assignments, buses, grid_digest, digests)
+        country = row.country_override
+        if country not in countries:
+            raise ValueError(f"{row.bus_id}: electrical country correction requires a country in the grid snapshot")
+        evidence.append({**source, "original_country": buses.at[row.bus_id, "country"], COUNTRY_OVERRIDE: country})
+        buses.loc[row.bus_id, ["country", "area"]] = (country, MARKET_AREA.get(country, country))
+    return Grid(buses, grid.branches, grid.excluded), {
+        "manifest_sha256": hashlib.sha256(content).hexdigest(),
+        "grid_buses_sha256": grid_digest,
+        "assignments": evidence,
+    }
 
 
 def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None, electrical_assignments=None):
@@ -179,24 +238,15 @@ def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None, elect
         active = applicable if cutoff is None else applicable.loc[applicable[AVAILABLE].le(cutoff)]
         if valid.empty and applicable.empty:
             raise ValueError("No boundary or electrical assignment applies at the requested delivery time")
+        electrical_digests = {path: digest for path, (_, digest) in source_files.items()}
         for row in active.itertuples(index=False):
-            if row.grid_buses_sha256.lower() != grid_digest:
-                raise ValueError(f"{row.bus_id}: electrical assignment requires the named grid snapshot")
-            if row.bus_id not in buses.index or not buses.at[row.bus_id, "is_ac"]:
-                raise ValueError(f"{row.bus_id}: electrical assignment requires an existing AC bus")
-            path = (assignment_path.parent / row.file).resolve()
-            if path not in source_files:
-                source_files[path] = None, _sha256(path)
-            if source_files[path][1] != row.sha256.lower():
-                raise ValueError(f"{path.name} electrical assignment checksum mismatch")
+            evidence = _electrical_source(row, assignment_path, buses, grid_digest, electrical_digests)
+            if pd.notna(getattr(row, COUNTRY_OVERRIDE, None)):
+                evidence[COUNTRY_OVERRIDE] = row.country_override
             area.at[row.bus_id] = row.area
             reason.at[row.bus_id] = "mapped_electrically"
-            electrical.append({
-                "bus_id": row.bus_id, "area": row.area, "area_eic": row.area_eic,
-                START: row.valid_from_utc.isoformat(), END: row.valid_to_utc.isoformat(),
-                AVAILABLE: row.available_at_utc.isoformat(), "path": str(path),
-                "sha256": row.sha256.lower(), "source_ref": row.source_ref,
-            })
+            electrical.append(evidence)
+        source_files.update({path: (None, digest) for path, digest in electrical_digests.items() if path not in source_files})
         assignment_summary = {
             "electrical_manifest_sha256": hashlib.sha256(assignment_content).hexdigest(),
             "electrical_assignments": electrical,
