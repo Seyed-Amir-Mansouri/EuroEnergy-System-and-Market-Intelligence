@@ -168,8 +168,8 @@ def run_scenario_grid_check(scenario_dir, input_path, grid_dir, interval, output
         raise ValueError("The grid window must be nonempty and within the solved scenario")
     periods = pd.date_range(at, stop, freq="15min", inclusive="left")
     config = json.loads(input_bytes)
-    if any(config["market"].get(name) for name in ("hydrogen_areas", "synthetic_fuel_areas", "heat_areas")):
-        raise ValueError("A coupled grid check requires allocating converter electricity injections and withdrawals to buses")
+    if any(config["market"].get(name) for name in ("hydrogen_areas", "synthetic_fuel_areas", "heat_areas", "prosumer_parent_areas")):
+        raise ValueError("A coupled grid check requires allocating prosumer and converter injections and withdrawals to buses")
     areas = metadata["areas"]
     offers = config["market"]["offers"]
     locations = pd.Series({name: row["area"] for name, row in config.get("storage", {}).items()}, dtype="string")

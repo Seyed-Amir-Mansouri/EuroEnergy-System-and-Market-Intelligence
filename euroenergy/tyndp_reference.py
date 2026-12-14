@@ -141,7 +141,8 @@ def _ev_driving_weights(year, daily):
     return weights / weights.sum()
 
 
-def _source_prosumer_and_ev_load(path, year, nodes, prosumer, market_fixed_ev, prosumer_fixed_ev):
+def _source_prosumer_and_ev_load(path, year, nodes, prosumer, market_fixed_ev, prosumer_fixed_ev,
+                                 *, residential_profiles=None):
     fleet = _ev_source_table(path, "EV_ETM_DATA", (
         "COUNTRY", "EV TYPE", "YEAR", "SCENARIO", "UNITS [#]", "DEMAND [pkm]", "ELECTRITY DEMAND [TWh]",
     ))
@@ -210,6 +211,10 @@ def _source_prosumer_and_ev_load(path, year, nodes, prosumer, market_fixed_ev, p
         street_grid, home_grid = street / eta["Street"], home / eta["Prosumer"]
         flexible = assigned.get(node, 0.0) * flex.get(node, 0.0)
         profiles[node] = native + street_grid + home_grid + flexible * flexible_grid_per_mwh * driving
+        if residential_profiles is not None:
+            residential = native + home_grid + flexible * (shares.iloc[0] / eta["Prosumer"]) * driving
+            if np.any(residential):
+                residential_profiles[node] = residential
         evidence[node] = {
             "prosumer_native_mwh": float(native.sum()),
             "street_fixed_ev_battery_mwh": float(street.sum()),
@@ -241,7 +246,10 @@ def import_tyndp_reference(archive_root, output, year, weather, *, prosumer_load
         prosumer = {node: load + ev.get(node, 0.0) for node, load in loads.items()}
     if source_demand:
         ev_path = root / "Electric-Vehicle.zip"
-        source_load, source_coverage = _source_prosumer_and_ev_load(ev_path, year, nodes, loads, fixed_ev, ev)
+        residential = {}
+        source_load, source_coverage = _source_prosumer_and_ev_load(
+            ev_path, year, nodes, loads, fixed_ev, ev, residential_profiles=residential,
+        )
     p2g_path = root / "P2G.zip"
     electrolyzers = _electrolyzer_links(p2g_path, year) if p2g_path.is_file() else None
     unlisted = sorted((set(corridors.origin) | set(corridors.destination)) - set(nodes))
@@ -275,9 +283,16 @@ def import_tyndp_reference(archive_root, output, year, weather, *, prosumer_load
         summary["input_sha256"][p2g_path.name] = _sha256(p2g_path)
     if source_demand:
         source_path = output / "source_prosumer_and_ev_hourly_mw.npz"
+        residential_path = output / "source_prosumer_connection_hourly_mw.npz"
         np.savez_compressed(source_path, **source_load)
+        np.savez_compressed(residential_path, **residential)
         summary["input_sha256"][ev_path.name] = _sha256(ev_path)
         summary["source_prosumer_and_ev"] = {**source_coverage, "sha256": _sha256(source_path)}
+        summary["source_prosumer_connection"] = {
+            "sha256": _sha256(residential_path), "nodes": sorted(residential),
+            "annual_mwh": float(sum(series.sum() for series in residential.values())),
+            "components": ["native prosumer demand", "fixed home EV charging", "flexible home EV charging"],
+        }
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return summary
 

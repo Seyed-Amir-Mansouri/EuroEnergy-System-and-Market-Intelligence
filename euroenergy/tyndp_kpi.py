@@ -260,17 +260,27 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     )):
         raise ValueError("The archive carrier areas differ from its configuration")
     non_electric = hydrogen | synthetic | heat
-    # Keep column offsets for the archive arrays and exclude other carriers from electricity references.
-    area_names = [name if name not in non_electric else "" for name in summary["areas"]]
+    prosumer = config["market"].get("prosumer_parent_areas", {})
+    if prosumer != summary.get("prosumer_parent_areas", {}):
+        raise ValueError("The archive prosumer areas differ from its configuration")
+    # Keep array offsets while limiting published price comparisons to wholesale electricity areas.
+    area_names = [name if name not in non_electric and name not in prosumer else "" for name in summary["areas"]]
     area_positions = {name: index for index, name in enumerate(summary["areas"])}
+    links = list(config["market"].get("corridors", {}).values())
     conversion_load_columns = {
         kind: [
-        (column, area_positions[origin]) for column, (origin, destination) in
-        enumerate(config["market"].get("corridors", {}).values()) if origin not in non_electric and destination in targets
+            (column, area_positions[origin]) for column, (origin, destination) in enumerate(links)
+            if origin not in non_electric and destination in targets
         ] for kind, targets in (("grid_electrolyzer_input_mwh", hydrogen), ("heat_pump_input_mwh", heat)) if targets
     }
     conversion_load_columns = {kind: links for kind, links in conversion_load_columns.items() if links}
-    areas = np.array([name[:2] for name in area_names])
+    distribution_load = []
+    for i, (origin, target) in enumerate(links):
+        if prosumer.get(target) == origin:
+            distribution_load.append((i, area_positions[origin], 1))
+        elif prosumer.get(origin) == target:
+            distribution_load.append((i, area_positions[target], -1))
+    areas = np.array([prosumer.get(name, name)[:2] if name not in non_electric else "" for name in summary["areas"]])
     offers = config["market"]["offers"]
     response_types = {"demand response", "administrative demand response"}
     response_areas = np.array([area[:2] if area not in non_electric and config["technology"][offer] in response_types else ""
@@ -281,6 +291,8 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                for region in columns}
     for totals in modeled.values():
         totals.update(dict.fromkeys(conversion_load_columns, 0.0))
+        if distribution_load:
+            totals["prosumer_net_grid_import_mwh"] = 0.0
     mappings, reference_prices, native_weights, unmatched_native = (
         _hourly_price_references(hourly_reference, year, area_names, weather=weather)
         if hourly_reference else ({}, {}, {}, np.zeros(8760))
@@ -305,7 +317,7 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
         hour_index = pd.date_range(year_start, year_end, freq="h", inclusive="left")
         hour_index = hour_index[(hour_index.month != 2) | (hour_index.day != 29)]
     fields = ("demand", "price", "unserved", "generation")
-    if conversion_load_columns:
+    if conversion_load_columns or distribution_load:
         fields = (*fields, "exchange")
     with ZipFile(root / ARCHIVE_NAME) as archive:
         for (window, offset, intervals), repeats in index.groupby(["window", "quarter_offset", "intervals"], sort=False):
@@ -316,6 +328,12 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 for corridor, origin in links:
                     conversion_loads[kind][:, origin] += extracts["exchange"][:, corridor]
                 extracts["demand"] = extracts["demand"] + conversion_loads[kind]
+            wholesale_load = extracts["demand"]
+            if distribution_load:
+                distribution = np.zeros_like(wholesale_load)
+                for corridor, parent, sign in distribution_load:
+                    distribution[:, parent] += sign * extracts["exchange"][:, corridor]
+                wholesale_load = wholesale_load + distribution
             weight = HOURS * len(repeats)
             for region, (area_columns, response_columns) in columns.items():
                 totals = modeled[region]
@@ -328,6 +346,8 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 totals["demand_response_mwh"] += weight * extracts["generation"][:, response_columns].sum()
                 for kind, load in conversion_loads.items():
                     totals[kind] += weight * load[:, area_columns].sum()
+                if distribution_load:
+                    totals["prosumer_net_grid_import_mwh"] += weight * distribution[:, area_columns].sum()
             if paired_hourly:
                 quarters = repeats.utc_start.to_numpy(dtype="datetime64[ns]")[:, None] + np.arange(intervals) * np.timedelta64(15, "m")
                 offsets = hour_index.get_indexer(pd.to_datetime(quarters.ravel(), utc=True).floor("h"))
@@ -345,7 +365,7 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 unmatched_mwh += float(unmatched_native[offsets].sum()) * HOURS
                 for zone, indices in mappings.items():
                     forecast = extracts["price"][:, indices]
-                    demand = np.maximum(extracts["demand"][:, indices], 0)
+                    demand = np.maximum(wholesale_load[:, indices], 0)
                     total_demand = demand.sum(axis=1)
                     modeled_price = np.divide((forecast * demand).sum(axis=1), total_demand,
                                               out=forecast.mean(axis=1), where=total_demand > 0)

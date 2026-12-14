@@ -57,10 +57,17 @@ def _scenario_market(config, cutoff):
     if set(config["technology"]) != set(offers.index):
         raise ValueError("Provide a technology label for each supply offer")
     offers = offers.assign(price=0.0, technology=pd.Series(config["technology"]))
-    return Market(areas, offers, corridors, hydrogen_areas=metadata.get("hydrogen_areas", ()),
-                  synthetic_fuel_areas=metadata.get("synthetic_fuel_areas", ()),
-                  heat_areas=metadata.get("heat_areas", ()), conversion_links=metadata.get("conversion_links"),
-                  variable_conversions=metadata.get("variable_conversions", ()))
+    market = Market(areas, offers, corridors, hydrogen_areas=metadata.get("hydrogen_areas", ()),
+                    synthetic_fuel_areas=metadata.get("synthetic_fuel_areas", ()),
+                    heat_areas=metadata.get("heat_areas", ()), conversion_links=metadata.get("conversion_links"),
+                    variable_conversions=metadata.get("variable_conversions", ()),
+                    directed_transfer_costs=metadata.get("directed_transfer_costs"))
+    prosumer = metadata.get("prosumer_parent_areas", {})
+    electric_areas = set(market.areas[market.electricity])
+    if (not isinstance(prosumer, dict) or not prosumer.keys() <= electric_areas
+            or any(not isinstance(parent, str) or parent not in electric_areas - prosumer.keys() for parent in prosumer.values())):
+        raise ValueError("Prosumer nodes require distinct wholesale electricity parents")
+    return market
 
 
 def _carrier_energy_totals(data, columns):
@@ -964,6 +971,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         for name, columns in carriers.items():
             report[f"{name}_areas"] = market.areas[columns].tolist()
             report[f"{name}_balance"] = carrier_totals[name]
+        if config["market"].get("prosumer_parent_areas"):
+            report["prosumer_parent_areas"] = config["market"]["prosumer_parent_areas"]
         if carriers:
             report["storage_lp_certified_windows"] = certified_storage_windows
         if carbon is not None:
@@ -1067,6 +1076,8 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
                   export_format="csv")
     for name, columns in _additional_carriers(market).items():
         report[f"{name}_areas"] = market.areas[columns].tolist()
+    if config["market"].get("prosumer_parent_areas"):
+        report["prosumer_parent_areas"] = config["market"]["prosumer_parent_areas"]
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="scenario-export-", dir=output) as temp:
         temp = Path(temp)

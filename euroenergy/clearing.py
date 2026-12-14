@@ -22,7 +22,8 @@ class ClearingResult:
 
 class Market:
     def __init__(self, areas, offers, corridors, *, flow_based_positions=None, hydrogen_areas=(),
-                 synthetic_fuel_areas=(), heat_areas=(), conversion_links=None, variable_conversions=()):
+                 synthetic_fuel_areas=(), heat_areas=(), conversion_links=None, variable_conversions=(),
+                 directed_transfer_costs=None):
         """
         Areas index the balance rows. Offers have area and price columns.
         Corridors have origin and destination columns, with positive export
@@ -81,6 +82,14 @@ class Market:
                 raise ValueError("Conversion efficiencies must be in (0, 1] with finite costs")
             received[i], delivered_cost[i] = efficiency, cost
             conversion_cost[i] = drawn_cost + efficiency * cost
+        transfers = {} if directed_transfer_costs is None else directed_transfer_costs
+        if not isinstance(transfers, dict) or not set(transfers) <= set(corridors.index[~self.conversions]):
+            raise ValueError("Directed transfer costs must refer to same-carrier links")
+        for name, cost in transfers.items():
+            if isinstance(cost, bool) or not isinstance(cost, (int, float)) or not np.isfinite(cost) or cost < 0:
+                raise ValueError("Directed transfer costs must be finite and nonnegative")
+            conversion_cost[corridors.index.get_loc(name)] = cost
+        self.directed_corridors = self.conversions | corridors.index.isin(transfers)
         self.received_fraction = received
         self.conversion_cost = conversion_cost
         self.variable_delivered_cost = delivered_cost[self.variable_columns]
@@ -134,7 +143,7 @@ class Market:
             raise ValueError("Clearing inputs do not match the market dimensions")
         if (not np.isfinite(np.r_[demand, availability, lower, upper]).all()
                 or (demand < 0).any() or (availability < 0).any() or (lower > upper).any()
-                or (lower[self.conversions] < 0).any()):
+                or (lower[self.directed_corridors] < 0).any()):
             raise ValueError("Clearing inputs require finite demand, availability and valid border bounds")
         objective = self.objective
         if offer_prices is not None:

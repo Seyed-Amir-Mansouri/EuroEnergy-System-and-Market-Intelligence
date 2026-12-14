@@ -211,8 +211,8 @@ class ChronologicalMarket:
               reservoir_targets=None, terminal_value=None, step_hours=HOURS, allow_repricing=True,
               daily_activation_limits=(), certify_demand_response_with_lp=False, daily_weighted_activation_limits=(),
               corridor_budget=None, conversion_factors=None):
-        if self.market.conversions.any() and np.any(np.asarray(lower)[:, self.market.conversions] < 0):
-            raise ValueError("Conversion links require nonnegative input flow")
+        if np.any(np.asarray(lower)[:, self.market.directed_corridors] < 0):
+            raise ValueError("Directed links require nonnegative input flow")
         if reservoir_targets is not None and storage_bounds is None:
             raise ValueError("Reservoir targets require dated storage bounds")
         periods = len(demand)

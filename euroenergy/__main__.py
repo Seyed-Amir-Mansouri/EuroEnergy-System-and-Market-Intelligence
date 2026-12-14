@@ -52,6 +52,7 @@ from euroenergy.transfer_audit import run_transfer_audit
 from euroenergy.the_gas import archive_the_gas_prices, import_the_gas_prices
 from euroenergy.tyndp_costs import audit_tyndp_commodities
 from euroenergy.tyndp_hydrogen import build_tyndp_hydrogen_scenario
+from euroenergy.tyndp_prosumer import build_tyndp_prosumer_scenario
 from euroenergy.tyndp_hourly import import_tyndp_hourly
 from euroenergy.tyndp_kpi import compare_tyndp_kpis
 from euroenergy.tyndp_reference import YEARS, import_tyndp_reference, import_tyndp_weather
@@ -88,6 +89,7 @@ def main():
     the_gas = commands.add_parser("the-gas-prices", help="Archive or normalize the THE gas-day index")
     tyndp_case = commands.add_parser("tyndp-scenario", help="Assemble a TYNDP electricity-market dispatch case")
     hydrogen_case = commands.add_parser("tyndp-hydrogen-scenario", help="Add an input-based hydrogen market to a TYNDP case")
+    prosumer_case = commands.add_parser("tyndp-prosumer-scenario", help="Split residential nodes and distribution tariffs in a TYNDP case")
     tyndp_hourly = commands.add_parser("tyndp-hourly", help="Import the official hourly NT+ dispatch dashboard")
     tyndp_kpi = commands.add_parser("tyndp-kpi", help="Compare a modeled calendar year with published TYNDP KPIs")
     eraa = commands.add_parser("eraa-anchor", help="Import ERAA near-term demand, transfer limits and capacity")
@@ -186,6 +188,12 @@ def main():
     hydrogen_case.add_argument("--synthetic-fuels", action="store_true", help="Include synthetic fuel demand, imports and carbon limits")
     hydrogen_case.add_argument("--hybrid-heat", action="store_true", help="Dispatch weather-dependent heat pumps and backup boilers")
     hydrogen_case.add_argument("--output", required=True)
+    prosumer_case.add_argument("--inputs", required=True, help="Single-year input-based TYNDP scenario")
+    prosumer_case.add_argument("--reference", required=True, help="Matching source prosumer and EV reference import")
+    prosumer_case.add_argument("--archive-root", required=True, help="Directory holding the original TYNDP ZIP files")
+    prosumer_case.add_argument("--year", type=int, required=True, choices=YEARS)
+    prosumer_case.add_argument("--weather", required=True)
+    prosumer_case.add_argument("--output", required=True)
     tyndp_hourly.add_argument("--archive", required=True)
     tyndp_hourly.add_argument("--year", type=int, choices=YEARS, required=True)
     tyndp_hourly.add_argument("--output", required=True)
@@ -840,6 +848,14 @@ def main():
                                                    hybrid_heat=args.hybrid_heat)
         except (OSError, ValueError, KeyError) as error:
             hydrogen_case.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "tyndp-prosumer-scenario":
+        try:
+            summary = build_tyndp_prosumer_scenario(
+                args.inputs, args.reference, args.archive_root, args.output, args.year, args.weather,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            prosumer_case.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "tyndp-hourly":
         try:

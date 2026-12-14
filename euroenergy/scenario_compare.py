@@ -31,6 +31,9 @@ def _read_price_window(archive, summary, window):
     balance = np.stack([arrays[name] for name in DISPATCH_FIELDS], axis=0)
     if (balance < -DIAGNOSTIC_TOLERANCE_MW).any():
         raise ValueError(f"Scenario window {window} contains negative unserved load or artificial balance")
+    positions = pd.Index(summary["areas"])
+    for local, parent in summary.get("prosumer_parent_areas", {}).items():
+        balance[:, :, positions.get_loc(parent)] += balance[:, :, positions.get_loc(local)]
     return price, balance
 
 
@@ -71,7 +74,9 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None, carr
         hydrogen = index.isin(summary.get("hydrogen_areas", ()))
         synthetic = index.isin(summary.get("synthetic_fuel_areas", ()))
         heat = index.isin(summary.get("heat_areas", ()))
-        carriers = {"electricity": ~(hydrogen | synthetic | heat), "hydrogen": hydrogen, "synthetic fuel": synthetic, "heat": heat}
+        prosumer = index.isin(summary.get("prosumer_parent_areas", ()))
+        carriers = {"electricity": ~(hydrogen | synthetic | heat | prosumer), "hydrogen": hydrogen,
+                    "synthetic fuel": synthetic, "heat": heat}
         columns.append(np.flatnonzero(carriers[carrier]))
     areas, other_areas = (index[selected] for index, selected in zip(indices, columns, strict=True))
     if (areas.empty or not areas.is_unique or not other_areas.is_unique or areas.hasnans or other_areas.hasnans

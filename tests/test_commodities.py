@@ -32,13 +32,19 @@ def test_source_prosumer_and_ev_load_uses_zonal_fleet_and_grid_efficiencies(monk
     native = {"DKW1": np.ones(8760), "DKE1": np.full(8760, 2.0)}
     market = {"DKW1": np.full(8760, 50_000 / 8760), "DKE1": np.full(8760, 100_000 / 8760)}
     home = {"DKW1": np.full(8760, 100_000 / 8760), "DKE1": np.full(8760, 300_000 / 8760)}
-    load, receipt = tyndp_reference._source_prosumer_and_ev_load("electric-vehicle.zip", 2040, nodes, native, market, home)
+    residential = {}
+    load, receipt = tyndp_reference._source_prosumer_and_ev_load(
+        "electric-vehicle.zip", 2040, nodes, native, market, home, residential_profiles=residential,
+    )
     assert set(load) == {"DKW1", "DKE1"}
     assert receipt["unallocated_fleet_battery_mwh"] == {"GB": 100_000}
     for zone, flexible in (("DKW1", 50_000), ("DKE1", 300_000)):
         fixed_load = native[zone] + market[zone] / 0.5 + home[zone] / 0.8
         charge = load[zone] - fixed_load
         assert charge.sum() == pytest.approx(flexible * (0.7 / 0.8 + 0.3 / 0.5))
+        residential_ev = residential[zone] - native[zone] - home[zone] / 0.8
+        assert residential_ev.sum() == pytest.approx(flexible * 0.7 / 0.8)
+        assert (load[zone] - residential[zone]).sum() == pytest.approx(market[zone].sum() / 0.5 + flexible * 0.3 / 0.5)
         assert receipt["nodes"][zone]["flexible_ev_battery_mwh"] == flexible
         assert receipt["nodes"][zone]["fixed_ev_battery_mwh_minus_fleet_expectation"] == pytest.approx(-50_000)
         assert len(charge) == 8760

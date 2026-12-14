@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from euroenergy import scenario_run
+from euroenergy import scenario_run, tyndp_prosumer
 from euroenergy.chronological import ChronologicalMarket, DailyActivationLimit, DailyWeightedActivationLimit
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
@@ -25,6 +25,7 @@ from euroenergy.scenario_grid import run_scenario_grid_check, seed_scenario_from
 from euroenergy.scenario_run import (
     _solve_identical_hours, _storage_minimum_envelope, _stores, export_scenario_archive, run_chronological_scenario,
 )
+from euroenergy.sources import _sha256
 from euroenergy.tyndp_kpi import _calendar_year_windows, _hourly_price_references
 
 
@@ -514,6 +515,58 @@ def test_hybrid_heat_uses_the_dated_cop_in_dispatch_and_exports(tmp_path, dated_
     np.testing.assert_allclose(exchange.exchange_mw, np.where(pumps, 2, 0))
     np.testing.assert_allclose(exchange.received_mw, np.where(pumps, 6, 0))
     assert compare_scenarios(archive, archive, tmp_path / "comparison", carrier="heat")["areas"] == 1
+
+
+def test_prosumer_distribution_charges_only_grid_withdrawals(tmp_path, monkeypatch):
+    start, stop = "2050-01-01T00:00Z", "2050-01-01T02:00Z"
+    case = {
+        "name": "prosumer retail tariff", "basis": "Illustrative rooftop PV and heat",
+        "market": {
+            "available_at_utc": start, "areas": ["A", "heat:A"], "heat_areas": ["heat:A"],
+            "offers": {"power": "A", "A:Solar_PV_Rooftop": "A", "boiler": "heat:A"},
+            "corridors": {"heat pump": ["A", "heat:A"]}, "variable_conversions": ["heat pump"],
+            "conversion_links": {"heat pump": {"efficiency": 1.0, "cost_eur_per_mwh_received": 0.0,
+                                               "cost_eur_per_mwh_drawn": 100.0}},
+        },
+        "technology": {"power": "Gas", "A:Solar_PV_Rooftop": "solar", "boiler": "methane heat boiler"},
+        "profiles": {"2050": {
+            "demand_mw": {"A": [14.0] * 8760, "heat:A": 4.0},
+            "available_mw": {"power": 20.0, "A:Solar_PV_Rooftop": [7.0] + [0.0] * 8759, "boiler": 10.0},
+            "offer_eur_per_mwh": {"power": 20.0, "A:Solar_PV_Rooftop": 0.0, "boiler": 40.0},
+            "lower_mw": {"heat pump": 0.0}, "upper_mw": {"heat pump": 2.0}, "inflow_mw": {},
+        }},
+        "conversion_factors_by_profile": {"2050": {"heat pump": 2.0}},
+        "phases": [{"from_utc": start, "profiles_by_month": ["2050"] * 12}],
+        "weather_scenarios": {"2050": "WS092"},
+    }
+    inputs = tmp_path / "aggregate.json"
+    inputs.write_text(json.dumps(case), encoding="utf-8")
+    reference = tmp_path / "reference"
+    reference.mkdir()
+    series = {"source_prosumer_connection": 4.0, "source_prosumer_and_ev": 4.0, "demand": 10.0}
+    for label, amount in series.items():
+        np.savez(reference / f"{label}_hourly_mw.npz", A=np.full(8760, amount))
+    line = tmp_path / "Line-data.zip"
+    line.write_bytes(b"fixture")
+    manifest = {"target_year": 2050, "weather_scenario": "WS092", "input_sha256": {line.name: _sha256(line)}}
+    manifest.update({label: {"sha256": _sha256(reference / f"{label}_hourly_mw.npz")} for label in series if label != "demand"})
+    (reference / "summary.json").write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.setattr(tyndp_prosumer, "_prosumer_wheeling", lambda _: {"A": (100.0, 0.0)})
+
+    split = tmp_path / "split"
+    baseline, candidate = tmp_path / "baseline", tmp_path / "candidate"
+    tyndp_prosumer.build_tyndp_prosumer_scenario(inputs, reference, tmp_path, split, 2050, "WS092")
+    run_chronological_scenario(inputs, baseline, start, stop, compact=True)
+    run_chronological_scenario(split / "scenario.json", candidate, start, stop, compact=True)
+    audit = audit_scenario_archive(candidate, split / "scenario.json", tmp_path / "audit.json")
+    assert audit["heat_balance"]["unserved_mwh"] == 0
+    pair = compare_scenarios(baseline, candidate, tmp_path / "pair", carrier="electricity")
+    assert pair["areas"] == 1
+    export_scenario_archive(candidate, split / "scenario.json", tmp_path / "export", start, stop)
+    dispatch = pd.read_csv(tmp_path / "export" / "exchanges.csv.gz")
+    np.testing.assert_allclose(dispatch.loc[dispatch.border == "heat pump", "received_mw"], [4] * 4 + [0] * 4)
+    np.testing.assert_allclose(dispatch.loc[dispatch.border == "distribution:import:A", "exchange_mw"], [0] * 4 + [4] * 4)
+    np.testing.assert_allclose(dispatch.loc[dispatch.border == "distribution:export:A", "exchange_mw"], [1] * 4 + [0] * 4)
 
 
 def test_scenario_relief_changes_only_fixed_schedules_in_the_requested_direction(tmp_path):

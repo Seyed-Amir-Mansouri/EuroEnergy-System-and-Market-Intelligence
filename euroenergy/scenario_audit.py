@@ -114,7 +114,7 @@ def _window_metrics(data, market, stores, storage_area, dated):
                                                             + injection - absorption - demand)),
         "max_market_bound_difference_mw": _max_excess(
             -available, lower - upper, -generation, generation - available, lower - exchange, exchange - upper,
-            -unserved, unserved - np.maximum(demand, 0), -injection, -absorption, -lower[:, market.conversions],
+            -unserved, unserved - np.maximum(demand, 0), -injection, -absorption, -lower[:, market.directed_corridors],
         ),
         "max_storage_balance_residual_mwh": _max_excess(np.abs(energy - previous + spill - stored_change)),
         "max_energy_bound_difference_mwh": _max_excess(
@@ -160,6 +160,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     if any(market.areas[carriers.get(name, np.zeros(len(areas), dtype=bool))].tolist() != summary.get(f"{name}_areas", [])
            for name in ("hydrogen", "synthetic_fuel", "heat")):
         raise ValueError("The declared carrier areas must match the archived market")
+    if config["market"].get("prosumer_parent_areas", {}) != summary.get("prosumer_parent_areas", {}):
+        raise ValueError("The declared prosumer areas must match the archived market")
     storage_area = sparse.csc_matrix(
         (np.ones(len(stores)), (pd.Index(areas).get_indexer(stores.area), np.arange(len(stores)))),
         shape=(len(areas), len(stores)),

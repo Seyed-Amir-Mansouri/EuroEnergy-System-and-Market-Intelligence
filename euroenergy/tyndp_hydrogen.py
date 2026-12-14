@@ -52,15 +52,23 @@ def _weather_demand(path, member, weather, *, sheets=None):
     return values
 
 
+def _prosumer_wheeling(path):
+    rows = _source_rows(
+        path, "Line-data/WHEELING_CHARGES.xlsx", (
+            "NODE", "WHEELING CHARGE eMARKET - PROSUMER [€/MWh]", "WHEELING CHARGE PROSUMER - eMARKET [€/MWh]",
+        ), sheet="Prosumer",
+    )
+    costs = {node: (float(forward), float(reverse)) for node, forward, reverse in rows}
+    if len(costs) != len(rows) or not np.isfinite(list(costs.values())).all() or np.any(np.asarray(list(costs.values())) < 0):
+        raise ValueError("Invalid or repeated prosumer wheeling charges")
+    return costs
+
+
 def _add_hybrid_heat(config, root, year, weather, methane_eur_per_gj):
     heat_zip = root / "Heat.zip"
     market, profile = config["market"], config["profiles"][str(year)]
     electricity = set(market["areas"]) - set(market["hydrogen_areas"]) - set(market.get("synthetic_fuel_areas", ()))
-    wheeling = {node: charge for node, charge, _ in _source_rows(
-        root / "Line-data.zip", "Line-data/WHEELING_CHARGES.xlsx", (
-            "NODE", "WHEELING CHARGE eMARKET - PROSUMER [€/MWh]", "WHEELING CHARGE PROSUMER - eMARKET [€/MWh]",
-        ), sheet="Prosumer",
-    )}
+    wheeling = _prosumer_wheeling(root / "Line-data.zip")
     configurations = {}
     coverage = {"fuel_cases": {}, "unmapped_heat_demands": {}, "unmatched_boiler_paths": {}, "mapped_prosumer_areas": {},
                 "prosumer_model": "Parent market with input wheeling charge"}
@@ -106,7 +114,7 @@ def _add_hybrid_heat(config, root, year, weather, methane_eur_per_gj):
                     "demand_mwh_heat": float(heat_load.sum()),
                 }
                 continue
-            if market_area not in wheeling or not np.isfinite(wheeling[market_area]) or wheeling[market_area] < 0:
+            if market_area not in wheeling:
                 raise ValueError(f"{node}: active heat pump requires a published prosumer wheeling charge")
             if market_area != node:
                 coverage["mapped_prosumer_areas"][node] = market_area
@@ -123,7 +131,7 @@ def _add_hybrid_heat(config, root, year, weather, methane_eur_per_gj):
             zone = f"heat:{destination}"
             if zone in configurations:
                 raise ValueError(f"{device}: duplicate heat balance {zone}")
-            configurations[zone] = (market_area, pathways, heat_load, float(wheeling[market_area]))
+            configurations[zone] = (market_area, pathways, heat_load, wheeling[market_area][0])
             mapped += 1
             covered_mwh += heat_load.sum()
         coverage["fuel_cases"][fuel] = {"mapped_zones": mapped, "modeled_heat_demand_mwh": float(covered_mwh)}
