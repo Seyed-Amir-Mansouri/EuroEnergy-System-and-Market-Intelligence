@@ -2,10 +2,12 @@
 
 import hashlib
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -67,6 +69,36 @@ def _session():
 def _sha256(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def snapshot_source(manifest, item, market_timezone):
+    """Resolve a dated source declaration without opening the source bytes."""
+    fields = ("file", "sha256", "snapshot_date", "available_at_utc", "source_ref")
+    if not isinstance(item, dict) or any(not isinstance(item.get(key), str) or not item[key].strip() for key in fields):
+        raise ValueError(f"{manifest.name} entries require {', '.join(fields)}")
+    if re.fullmatch(r"[a-fA-F0-9]{64}", item["sha256"]) is None:
+        raise ValueError(f"{manifest.name} requires a SHA-256 checksum for {item['file']}")
+    snapshot = date.fromisoformat(item["snapshot_date"])
+    timestamp = item["available_at_utc"]
+    if not timestamp.endswith(("Z", "+00:00")):
+        raise ValueError("Source availability requires an explicit UTC timestamp")
+    available = datetime.fromisoformat(timestamp)
+    if available.tzinfo is None:
+        raise ValueError("Source availability requires an explicit UTC timestamp")
+    if available.astimezone(ZoneInfo(market_timezone)).date() < snapshot:
+        raise ValueError("A source cannot be available before its local reporting date")
+    return {**item, "path": str((manifest.parent / item["file"]).resolve()),
+            "snapshot_date": snapshot.isoformat(),
+            "available_at_utc": timestamp.removesuffix("Z") + "+00:00" if timestamp.endswith("Z") else timestamp}
+
+
+def read_verified_snapshot(entry):
+    """Return original bytes only when their SHA-256 matches the declaration."""
+    path = Path(entry["path"])
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != entry["sha256"].lower():
+        raise ValueError(f"{path.name} checksum mismatch")
+    return raw
 
 
 def _valid_grid_file(item, path):

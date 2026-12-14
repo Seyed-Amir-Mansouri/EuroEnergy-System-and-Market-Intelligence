@@ -16,6 +16,7 @@ from euroenergy.forecast_benchmark import run_forecast_benchmark
 from euroenergy.forecast_development import run_de_lu_development
 from euroenergy.forecast_preflight import run_forecast_preflight
 from euroenergy.gfs_archive import archive_gfs_weather
+from euroenergy.german_plant_sites import run_german_plant_site_audit
 from euroenergy.jao_import import import_jao_final
 from euroenergy.grid_scope_audit import (
     compare_swiss_ac_ratings,
@@ -73,6 +74,7 @@ def main():
     scenario_grid = commands.add_parser("scenario-grid-check", help="Check solved scenario intervals on the nodal grid")
     grid_zones = commands.add_parser("grid-zone-crosswalk", help="Audit dated bidding-zone assignments for grid buses")
     rte_assets = commands.add_parser("rte-asset-audit", help="Reconcile RTE plant, storage and electrical site identifiers")
+    german_plants = commands.add_parser("german-plant-site-audit", help="Screen German plant coordinates against grid sites")
     tyndp = commands.add_parser("tyndp-reference", help="Import TYNDP 2026 electricity market demand and transfer limits")
     tyndp_weather = commands.add_parser("tyndp-weather", help="Import TYNDP 2026 PECD factors and hydro data")
     tyndp_supply = commands.add_parser("tyndp-supply", help="Import TYNDP 2026 generation and storage capacities")
@@ -210,6 +212,12 @@ def main():
     rte_assets.add_argument("--manifest", required=True, help="JSON manifest of checksummed RTE registers and publications")
     rte_assets.add_argument("--as-of", help="Optional UTC cutoff for when the source bytes were available")
     rte_assets.add_argument("--output", required=True, help="Directory for the asset, identifier and coverage outputs")
+    german_plants.add_argument("--grid-dir", required=True, help="Prebuilt transmission network directory")
+    german_plants.add_argument("--manifest", required=True, help="Checksummed plant list and location source manifest")
+    german_plants.add_argument("--as-of", help="Optional UTC cutoff for when the source bytes were available")
+    german_plants.add_argument("--max-km", type=float, default=5, help="Maximum plant-to-site distance")
+    german_plants.add_argument("--min-separation-km", type=float, default=1, help="Minimum gap to the second nearest site")
+    german_plants.add_argument("--output", required=True, help="Directory for the candidate and coverage outputs")
     day_ahead.add_argument("--inputs", required=True, help="Directory containing the market and forecast inputs")
     day_ahead.add_argument("--as-of", required=True, help="UTC information cutoff before the auction")
     day_ahead.add_argument("--auction-close", required=True, help="UTC auction gate closure")
@@ -470,6 +478,15 @@ def main():
             summary = run_rte_asset_audit(args.manifest, args.output, as_of=args.as_of)
         except (OSError, ValueError, KeyError) as error:
             rte_assets.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "german-plant-site-audit":
+        try:
+            summary = run_german_plant_site_audit(
+                args.grid_dir, args.manifest, args.output, as_of=args.as_of,
+                max_km=args.max_km, min_separation_km=args.min_separation_km,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            german_plants.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario":
         try:

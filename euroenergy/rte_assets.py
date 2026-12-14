@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-from datetime import date
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,7 +11,7 @@ import pandas as pd
 
 from euroenergy.bidding_zones import bidding_zone_eic
 from euroenergy.day_ahead import AVAILABLE, _utc
-from euroenergy.sources import _sha256
+from euroenergy.sources import _sha256, read_verified_snapshot, snapshot_source
 
 
 MAINLAND_REGIONS = frozenset("11 24 27 28 32 44 52 53 75 76 84 93".split())
@@ -32,26 +31,6 @@ REGISTER_FIELDS = {
 }
 SITE_FIELDS = {"code_poste": "declared_site_code", "nom_poste": "catalog_site_name", "fonction": "catalog_site_type",
                "etat": "catalog_site_state", "tension": "catalog_site_voltage", "departement": "catalog_department"}
-
-
-def _read_manifest_entry(manifest, item):
-    fields = ("file", "sha256", "snapshot_date", AVAILABLE, "source_ref")
-    if not isinstance(item, dict) or any(not isinstance(item.get(key), str) or not item[key].strip() for key in fields):
-        raise ValueError(f"{manifest.name} entries require {', '.join(fields)}")
-    snapshot = date.fromisoformat(item["snapshot_date"])
-    available = _utc(pd.Series([item[AVAILABLE]], dtype="string"), AVAILABLE).iat[0]
-    if available.tz_convert("Europe/Paris").date() < snapshot:
-        raise ValueError("A source cannot be available before its French reporting date")
-    return {**item, "path": str((manifest.parent / item["file"]).resolve()),
-            "snapshot_date": snapshot.isoformat(), AVAILABLE: available.isoformat()}
-
-
-def _verified_bytes(entry):
-    path = Path(entry["path"])
-    raw = path.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != entry["sha256"].lower():
-        raise ValueError(f"{path.name} checksum mismatch")
-    return raw
 
 
 def _source_table(raw, fields):
@@ -204,18 +183,19 @@ def run_rte_asset_audit(manifest, output, *, as_of=None):
     if not isinstance(spec, dict) or not isinstance(spec.get("registries"), list) or not spec["registries"]:
         raise ValueError("Supply a manifest with a nonempty registries list")
     cutoff = _utc(pd.Series([as_of], dtype="string"), "Asset audit cutoff").iat[0] if as_of is not None else None
-    registries = [_read_manifest_entry(manifest, item) for item in spec["registries"]]
+    registries = [snapshot_source(manifest, item, "Europe/Paris") for item in spec["registries"]]
     registries.sort(key=lambda item: item["snapshot_date"])
     if len({item["snapshot_date"] for item in registries}) != len(registries):
         raise ValueError("Use one register per snapshot date")
-    optional = {name: _read_manifest_entry(manifest, spec[name]) for name in ("sites", "renumbering") if name in spec}
+    optional = {name: snapshot_source(manifest, spec[name], "Europe/Paris")
+                for name in ("sites", "renumbering") if name in spec}
     sources = {"registries": registries, **optional}
 
     def eligible(item):
         return cutoff is None or pd.Timestamp(item[AVAILABLE]) <= cutoff
 
     def read_optional(name):
-        return _verified_bytes(optional[name]) if name in optional and eligible(optional[name]) else None
+        return read_verified_snapshot(optional[name]) if name in optional and eligible(optional[name]) else None
 
     reserved = {"summary.json", "identifier-renumbering.csv", "assets.csv"}
     inputs = {manifest, *[Path(item["path"]) for item in [*registries, *optional.values()]]}
@@ -240,7 +220,7 @@ def run_rte_asset_audit(manifest, output, *, as_of=None):
         assets = []
         for item in selected:
             snapshot = item["snapshot_date"]
-            rows = _match_sites(_read_registry(_verified_bytes(item), snapshot), sites)
+            rows = _match_sites(_read_registry(read_verified_snapshot(item), snapshot), sites)
             rows.insert(0, "register_snapshot_date", snapshot)
             rows.insert(1, AVAILABLE, item[AVAILABLE])
             report["coverage"][snapshot] = _coverage(rows)
