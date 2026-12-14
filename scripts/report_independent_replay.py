@@ -76,6 +76,11 @@ def _meter_reports(directory, window, comparison):
             "runs": {k: {field: value for field, value in run.items()
                          if field not in ("signed_branches", "original_boundary_limits")}
                      for k, run in report["runs"].items()},
+            "simulated_schedule_above_model_rating": {
+                name: {border: item for border, item in run["original_boundary_limits"].items()
+                       if item["quarter_hours_over_rating"]}
+                for name, run in report["runs"].items()
+            },
         }
     return result
 
@@ -118,6 +123,20 @@ def _price_diagnostics(prices, overall):
     }
 
 
+def _support(folder, run):
+    coverage = json.loads((folder / "coverage.json").read_bytes())
+    if (coverage["catalog_zone_counts"] != run["catalog_zone_counts"]
+            or any(run["sha256"].get(file) != digest or _sha256(folder / file) != digest
+                   for file, digest in coverage["replay_sha256"].items())):
+        raise ValueError("Coverage report no longer agrees with the comparison")
+    statuses = ("supported", "approximated", "unsupported")
+    groups = {key: sorted(zone for zone, row in coverage["price_zones"].items() if row["status"] == key)
+              for key in statuses}
+    if {key: len(rows) for key, rows in groups.items() if rows} != coverage["zone_counts"]:
+        raise ValueError("Unexpected price coverage classification")
+    return groups
+
+
 def _market_report(directory, window, plan):
     summaries, comparison = _models(directory, plan, window)
     result = {}
@@ -129,8 +148,7 @@ def _market_report(directory, window, plan):
         if abs(sum(v["unserved_mwh"] for v in shortfall.values()) - run["market_unserved_mwh"]) > 1e-5:
             raise ValueError("Unserved energy differs from the original reconstruction")
         short = {"unserved_by_area": shortfall}
-        if _sha256(folder / "price_comparison.csv") != run["sha256"]["price_comparison.csv"]:
-            raise ValueError("Price export changed after scoring")
+        short["price_zones_by_status"] = _support(folder, run)
         prices = pd.read_csv(folder / "price_comparison.csv")
         short["price_diagnostics"] = _price_diagnostics(prices, run["all"]["price_eur_per_mwh"])
         fixed = trades[trades.fixed_trade]

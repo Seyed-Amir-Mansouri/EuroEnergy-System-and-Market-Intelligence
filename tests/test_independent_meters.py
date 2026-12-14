@@ -1,10 +1,34 @@
+import json
+
 import pandas as pd
 import pytest
 
 from euroenergy.independent_panel import PLAN
 from euroenergy.validation_plan import PLAN_SHA256, read_plan
-from scripts.report_independent_replay import _contiguous, _differences, _price_diagnostics, _shortfall
+from scripts.report_independent_replay import _contiguous, _differences, _price_diagnostics, _shortfall, _support
 from scripts.run_independent_meters import _design, _score
+
+
+def test_coverage_export_lists_area_status_and_rechecks_original_bytes(tmp_path):
+    from euroenergy.sources import _sha256
+
+    source = tmp_path / "summary.json"
+    source.write_text("{}")
+    evidence = {"summary.json": _sha256(source)}
+    status = {"supported": 1, "approximated": 1}
+    report = {
+        "catalog_zone_counts": status, "zone_counts": {**status, "unsupported": 1}, "replay_sha256": evidence,
+        "price_zones": {"IT-North": {"status": "approximated"}, "AT": {"status": "supported"},
+                        "BA": {"status": "unsupported"}},
+    }
+    (tmp_path / "coverage.json").write_text(json.dumps(report))
+    run = {"catalog_zone_counts": status, "sha256": evidence}
+    assert _support(tmp_path, run) == {
+        "supported": ["AT"], "approximated": ["IT-North"], "unsupported": ["BA"]
+    }
+    source.write_text("changed")
+    with pytest.raises(ValueError, match="Coverage"):
+        _support(tmp_path, run)
 
 
 def test_price_diagnostics_count_absolute_error_and_require_the_same_panel():
