@@ -168,22 +168,41 @@ def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resoluti
         scenario / "window_index.csv", index=False,
     )
     with ZipFile(scenario / "scenario_windows.zip", "w") as archive:
-        for index, generation in enumerate(([2, 4, 6, 8], [12, 16, 24, 200]), start=1):
+        windows = [([2, 4, 6, 8], [0, -5, -10, 80]), ([12, 16, 24, 200], [120, 140, 100, 2600])]
+        for index, (generation, prices) in enumerate(windows, start=1):
             binary = BytesIO()
             np.savez(binary, generation=np.column_stack([generation, [500] * 4]), demand=np.ones((4, 1)),
-                     unserved=np.zeros((4, 1)), price=np.zeros((4, 1)))
+                     unserved=np.zeros((4, 1)), price=np.array(prices).reshape(-1, 1))
             archive.writestr(f"windows/{index}.npz", binary.getvalue())
     reference = tmp_path / "official_hourly.npz"
-    np.savez(reference, **{"CZ00:other_non_res_output": np.full(8760, 20), "SK00:other_non_res_output": np.zeros(8760)})
+    prices = np.zeros(8760)
+    prices[:3] = [-5, 100, 2800]
+    np.savez(reference, **{
+        "CZ00:other_non_res_output": np.full(8760, 20), "SK00:other_non_res_output": np.zeros(8760),
+        "CZ00:native_load": np.full(8760, 4), "CZ00:price": prices,
+    })
     (tmp_path / "summary.json").write_text(json.dumps({"year": 2050, "weather_scenario": "WS091"}), encoding="utf-8")
     workbook = tmp_path / "kpi.xlsx"
     workbook.touch()
     monkeypatch.setattr(tyndp_kpi, "_official_kpis", lambda *args: {})
     output = tmp_path / "comparison"
     result = tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, output,
-                                         hourly_reference=reference, overlap_only=True)
+                                         hourly_reference=reference, overlap_only=True, price_error_breakdown=True)
     assert result["other_non_res_hourly_reference"]["unmatched_published_zones"] == ["SK00"]
     assert result["other_non_res_hourly_reference"]["complete_hours_per_matched_zone"] == 1
     assert pd.read_csv(output / "other_non_res_hourly_comparison.csv").iloc[0].to_dict() == {
         "zone": "CZ00", "hours": 1, "modeled_mwh": 15, "published_mwh": 20, "mae_mw": 5,
     }
+    breakdown = result["native_load_price_error_breakdown"]
+    assert breakdown["complete_utc_hours"] == 1
+    assert breakdown["complete_hour_native_load_mwh"] == 4
+    assert breakdown["quarter_mae_on_complete_hours_eur_per_mwh"] == 20
+    assert breakdown["native_hour_mae_eur_per_mwh"] == 10
+    by_zone = pd.read_csv(output / "native_load_price_error_by_zone.csv").iloc[0]
+    assert by_zone.native_load_weighted_mae_eur_per_mwh == 36.25
+    assert by_zone.mean_error_eur_per_mwh == -20.0
+    assert by_zone.complete_hour_native_load_mwh == 4
+    assert by_zone.quarter_mae_on_complete_hours_eur_per_mwh == 20
+    assert by_zone.native_hour_mae_eur_per_mwh == 10
+    by_band = pd.read_csv(output / "native_load_price_error_by_band.csv").set_index("published_price_band_eur_per_mwh")
+    assert by_band.absolute_error_eur.to_dict() == {"below_0": 10, "100_to_250": 80, "2800_and_above": 200}

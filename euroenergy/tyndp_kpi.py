@@ -19,6 +19,69 @@ KPI_ROWS = {69: ("ENS", "unserved_mwh", 1_000_000), 75: ("DSR", "demand_response
             142: ("Native Demand (E-Market)", "native_demand_mwh", 1_000_000),
             144: ("Charging Station Load (E-Market)", "ev_charging_mwh", 1_000_000),
             161: ("Load-Weighted Average", "load_weighted_price_eur_per_mwh", 1)}
+PRICE_BAND_EDGES = (0, 100, 250, 1000, 2800)
+PRICE_BAND_LABELS = ("below_0", "0_to_100", "100_to_250", "250_to_1000", "1000_to_2800", "2800_and_above")
+PRICE_ERROR_COLUMNS = ("native_load_mwh", "signed_error_eur", "absolute_error_eur")
+
+
+class _PriceErrorBreakdown:
+    """Accumulate comparable errors over source hours and published price bands."""
+
+    def __init__(self, zones):
+        self.by_hour = {zone: np.zeros((8760, 3)) for zone in zones}
+        self.by_band = {zone: np.zeros((len(PRICE_BAND_LABELS), 3)) for zone in zones}
+
+    def add(self, zone, offsets, prices, weights, difference):
+        signed = weights * difference
+        values = np.column_stack((weights.ravel(), signed.ravel(), np.abs(signed).ravel()))
+        np.add.at(self.by_hour[zone], offsets, values)
+        bands = np.searchsorted(PRICE_BAND_EDGES, prices.ravel(), side="right")
+        np.add.at(self.by_band[zone], bands, values)
+
+    def write(self, output, total_error, quarters_per_hour):
+        complete = quarters_per_hour == 4
+        zones, bands = [], []
+        complete_totals = np.zeros(3)
+        for zone, hours in sorted(self.by_hour.items()):
+            load, signed, absolute = hours.sum(axis=0)
+            if not load:
+                continue
+            hourly_covered = complete & (hours[:, 0] > 0)
+            complete_load, _, complete_quarter_error = hours[hourly_covered].sum(axis=0)
+            complete_hour_error = np.abs(hours[hourly_covered, 1]).sum()
+            complete_totals += complete_load, complete_quarter_error, complete_hour_error
+            zones.append({
+                "zone": zone, **dict(zip(PRICE_ERROR_COLUMNS, (load, signed, absolute), strict=True)),
+                "native_load_weighted_mae_eur_per_mwh": absolute / load,
+                "mean_error_eur_per_mwh": signed / load,
+                "share_of_absolute_error": absolute / total_error if total_error else 0.0,
+                "complete_hours_with_native_load": int(hourly_covered.sum()),
+                "complete_hour_native_load_mwh": complete_load,
+                "quarter_mae_on_complete_hours_eur_per_mwh": complete_quarter_error / complete_load if complete_load else None,
+                "native_hour_mae_eur_per_mwh": complete_hour_error / complete_load if complete_load else None,
+            })
+            for label, totals in zip(PRICE_BAND_LABELS, self.by_band[zone], strict=True):
+                if totals[0]:
+                    bands.append({
+                        "zone": zone, "published_price_band_eur_per_mwh": label,
+                        **dict(zip(PRICE_ERROR_COLUMNS, totals, strict=True)),
+                        "native_load_weighted_mae_eur_per_mwh": totals[2] / totals[0],
+                    })
+        if not zones:
+            raise ValueError("The price error breakdown needs matched official native load")
+        by_zone = output / "native_load_price_error_by_zone.csv"
+        by_band = output / "native_load_price_error_by_band.csv"
+        pd.DataFrame(zones).sort_values(["share_of_absolute_error", "zone"], ascending=[False, True]).to_csv(by_zone, index=False)
+        pd.DataFrame(bands).to_csv(by_band, index=False)
+        load, quarter_error, hour_error = complete_totals
+        return {
+            "by_zone_sha256": _sha256(by_zone), "by_published_price_band_sha256": _sha256(by_band),
+            "published_price_band_edges_eur_per_mwh": PRICE_BAND_EDGES,
+            "complete_utc_hours": int(complete.sum()),
+            "complete_hour_native_load_mwh": load,
+            "quarter_mae_on_complete_hours_eur_per_mwh": quarter_error / load if load else None,
+            "native_hour_mae_eur_per_mwh": hour_error / load if load else None,
+        }
 
 
 def _official_kpis(path, year):
@@ -130,8 +193,11 @@ def _calendar_year_windows(index, start, stop):
     return pd.concat(parts, ignore_index=True)
 
 
-def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hourly_reference=None, overlap_only=False):
+def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hourly_reference=None, overlap_only=False,
+                      price_error_breakdown=False):
     """Score demand, price, unserved energy and activated DSR on common official regions."""
+    if price_error_breakdown and hourly_reference is None:
+        raise ValueError("The price error breakdown requires an hourly reference")
     root, input_path, workbook, output = map(Path, (scenario_dir, input_path, workbook, output))
     summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
     if _sha256(input_path) != summary["scenario_sha256"]:
@@ -172,6 +238,7 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     other_energy = {zone: np.zeros(8760) for zone in other_supply}
     quarters_per_hour = np.zeros(8760, dtype=int)
     errors = {zone: np.zeros(3) for zone in mappings}
+    breakdown = _PriceErrorBreakdown(native_weights) if price_error_breakdown else None
     weighted_prices = np.zeros(4)
     unmatched_mwh = 0.0
     if mappings or other_supply:
@@ -196,8 +263,9 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 offsets = hour_index.get_indexer(pd.to_datetime(quarters.ravel(), utc=True).floor("h"))
                 if (offsets < 0).any():
                     raise ValueError("An archived quarter has no matching published weather hour")
-                if other_supply:
+                if other_supply or breakdown is not None:
                     quarters_per_hour += np.bincount(offsets, minlength=len(hour_index))
+                if other_supply:
                     for zone, (indices, _) in other_supply.items():
                         generation = extracts["generation"][:, indices].sum(axis=1)
                         other_energy[zone] += np.bincount(offsets, weights=np.tile(generation, len(repeats)) * HOURS,
@@ -217,6 +285,8 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                         weights = native_weights[zone][offsets].reshape(quarters.shape) * HOURS
                         weighted_prices += (weights.sum(), (weights * modeled_price).sum(),
                                             (weights * published_price).sum(), (weights * np.abs(difference)).sum())
+                        if breakdown is not None:
+                            breakdown.add(zone, offsets, published_price, weights, difference)
     for totals in modeled.values():
         value = totals.pop("load_value_eur")
         totals["load_weighted_price_eur_per_mwh"] = value / totals["demand_mwh"] if totals["demand_mwh"] else None
@@ -256,6 +326,8 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
             report["comparison_sha256"] = _sha256(table)
         checks["other_non_res_hourly_reference"] = report
     total, modeled_value, published_value, absolute_error = weighted_prices
+    if breakdown is not None:
+        checks["native_load_price_error_breakdown"] = breakdown.write(output, absolute_error, quarters_per_hour)
     if total:
         checks["matched_eu27_native_load_weighted_price"] = {
             "zones": sum(bool(load.any()) for load in native_weights.values()),

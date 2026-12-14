@@ -175,6 +175,8 @@ def main():
     tyndp_kpi.add_argument("--hourly-reference", help="Include hourly price comparisons from an imported NT+ dashboard")
     tyndp_kpi.add_argument("--year", type=int, choices=YEARS, required=True)
     tyndp_kpi.add_argument("--overlap-only", action="store_true", help="Score an incomplete UTC year on the overlap")
+    tyndp_kpi.add_argument("--price-error-breakdown", action="store_true",
+                           help="Report native-load-weighted price errors by zone and published price band")
     tyndp_kpi.add_argument("--output", required=True)
     eraa.add_argument("--archive-root", required=True, help="Directory with the original ERAA ZIP files")
     eraa.add_argument("--year", type=int, choices=ANCHORS, required=True)
@@ -813,7 +815,8 @@ def main():
     elif args.command == "tyndp-kpi":
         try:
             summary = compare_tyndp_kpis(args.scenario_dir, args.inputs, args.workbook, args.year, args.output,
-                                         hourly_reference=args.hourly_reference, overlap_only=args.overlap_only)
+                                         hourly_reference=args.hourly_reference, overlap_only=args.overlap_only,
+                                         price_error_breakdown=args.price_error_breakdown)
         except (OSError, ValueError, KeyError) as error:
             tyndp_kpi.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
