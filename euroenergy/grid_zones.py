@@ -1,4 +1,4 @@
-"""Audit physical bus locations against effective-dated bidding-zone polygons."""
+"""Audit effective-dated geographic and electrical bidding-zone assignments."""
 
 import hashlib
 import json
@@ -18,6 +18,7 @@ START = "valid_from_utc"
 END = "valid_to_utc"
 FIELDS = ["area", "countries", START, END, AVAILABLE, "file", "sha256", "source_ref"]
 SELECTOR = ["feature_property", "feature_value"]
+ELECTRICAL_FIELDS = ["bus_id", "area", START, END, AVAILABLE, "grid_buses_sha256", "file", "sha256", "source_ref"]
 CRS84 = "urn:ogc:def:crs:OGC:1.3:CRS84"
 
 
@@ -76,8 +77,30 @@ def _load_polygon(path, raw, feature_property, feature_value):
     return union_all(polygons)
 
 
-def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None):
-    """Report unambiguous geographic matches and retain every unresolved bus."""
+def _read_electrical_assignments(path, content):
+    rows = pd.read_csv(BytesIO(content), dtype="string")
+    if not set(ELECTRICAL_FIELDS).issubset(rows) or rows.empty:
+        raise ValueError(f"{path.name} requires nonempty rows with {', '.join(ELECTRICAL_FIELDS)}")
+    rows = rows[ELECTRICAL_FIELDS].apply(lambda column: column.str.strip())
+    if (rows.fillna("").eq("").any().any()
+            or not all(rows[name].str.fullmatch(r"[a-fA-F0-9]{64}").all()
+                       for name in ("sha256", "grid_buses_sha256"))):
+        raise ValueError("Electrical assignments require exact bus IDs, source evidence and SHA-256 checksums")
+    for column in (START, END, AVAILABLE):
+        rows[column] = _utc(rows[column], column)
+    if not rows[START].lt(rows[END]).all():
+        raise ValueError("Each electrical assignment needs a nonempty half-open validity window")
+    rows["area_eic"] = rows.area.map(bidding_zone_eic)
+    ordered = rows.sort_values(["bus_id", START], ignore_index=True)
+    if ordered[START].lt(ordered.groupby("bus_id")[END].shift()).any():
+        raise ValueError("Electrical assignment windows overlap for the same bus")
+    for row in ordered.itertuples(index=False):
+        check_zone_delivery_window(row.area_eic, row.valid_from_utc, row.valid_to_utc)
+    return ordered
+
+
+def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None, electrical_assignments=None):
+    """Resolve buses with published electrical evidence and geographic candidates."""
     try:
         from shapely import contains_xy, intersects_xy
     except ImportError:
@@ -89,7 +112,7 @@ def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None):
     content = manifest.read_bytes()
     rows = _read_manifest(manifest, content)
     valid = rows.loc[rows[START].le(at) & rows[END].gt(at)]
-    if valid.empty:
+    if valid.empty and electrical_assignments is None:
         raise ValueError("No boundary version applies at the requested delivery time")
     selected = valid if cutoff is None else valid.loc[valid[AVAILABLE].le(cutoff)]
     grid_dir = Path(grid_dir)
@@ -144,15 +167,53 @@ def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None):
                 area.at[bus] = zone
             else:
                 reason.at[bus] = "on_polygon_boundary"
+    assignment_summary, geographic_columns = {}, {}
+    if electrical_assignments is not None:
+        geographic = area.copy()
+        geographic_columns = {"geographic_bidding_zone": geographic, "geographic_status": reason.copy()}
+        electrical = []
+        assignment_path = Path(electrical_assignments).resolve()
+        assignment_content = assignment_path.read_bytes()
+        assignments = _read_electrical_assignments(assignment_path, assignment_content)
+        applicable = assignments.loc[assignments[START].le(at) & assignments[END].gt(at)]
+        active = applicable if cutoff is None else applicable.loc[applicable[AVAILABLE].le(cutoff)]
+        if valid.empty and applicable.empty:
+            raise ValueError("No boundary or electrical assignment applies at the requested delivery time")
+        for row in active.itertuples(index=False):
+            if row.grid_buses_sha256.lower() != grid_digest:
+                raise ValueError(f"{row.bus_id}: electrical assignment requires the named grid snapshot")
+            if row.bus_id not in buses.index or not buses.at[row.bus_id, "is_ac"]:
+                raise ValueError(f"{row.bus_id}: electrical assignment requires an existing AC bus")
+            path = (assignment_path.parent / row.file).resolve()
+            if path not in source_files:
+                source_files[path] = None, _sha256(path)
+            if source_files[path][1] != row.sha256.lower():
+                raise ValueError(f"{path.name} electrical assignment checksum mismatch")
+            area.at[row.bus_id] = row.area
+            reason.at[row.bus_id] = "mapped_electrically"
+            electrical.append({
+                "bus_id": row.bus_id, "area": row.area, "area_eic": row.area_eic,
+                START: row.valid_from_utc.isoformat(), END: row.valid_to_utc.isoformat(),
+                AVAILABLE: row.available_at_utc.isoformat(), "path": str(path),
+                "sha256": row.sha256.lower(), "source_ref": row.source_ref,
+            })
+        assignment_summary = {
+            "electrical_manifest_sha256": hashlib.sha256(assignment_content).hexdigest(),
+            "electrical_assignments": electrical,
+            "electrical_assignments_unavailable_at_cutoff": len(applicable) - len(active),
+            "electrical_polygon_disagreements": int((geographic.notna() & geographic.ne(area)).sum()),
+        }
+        source_files[assignment_path] = None, assignment_summary["electrical_manifest_sha256"]
     result = bus_data.assign(bidding_zone=area, bidding_zone_eic=area.map(bidding_zone_eic, na_action="ignore"),
-                             candidate_zones=candidate_areas, status=reason)
+                             candidate_zones=candidate_areas, status=reason, **geographic_columns)
     csv_path = output / "bus_bidding_zones.csv"
     summary_path = output / "summary.json"
     if {csv_path, summary_path} & {manifest, *source_files, buses_path}:
         raise ValueError("Choose an output directory separate from the crosswalk inputs")
     output.mkdir(parents=True, exist_ok=True)
     report = {
-        "delivery_utc": at.isoformat(), "mapping_method": "strict_polygon_interior",
+        "delivery_utc": at.isoformat(),
+        "mapping_method": "electrical_assignment_then_polygon" if electrical_assignments is not None else "strict_polygon_interior",
         "as_of_utc": cutoff.isoformat() if cutoff is not None else None,
         "grid_buses_sha256": grid_digest, "manifest_sha256": hashlib.sha256(content).hexdigest(),
         "sources": sources, "bus_count": len(result),
@@ -163,6 +224,7 @@ def run_grid_zone_crosswalk(grid_dir, manifest, output, at, *, as_of=None):
             for country, group in result.groupby(result.country.fillna("unknown"))
         },
         "by_bidding_zone": area.value_counts().to_dict(),
+        **assignment_summary,
     }
     with TemporaryDirectory(dir=output) as temp:
         temporary = Path(temp)

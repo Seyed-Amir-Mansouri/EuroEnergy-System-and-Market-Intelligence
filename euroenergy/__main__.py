@@ -77,7 +77,7 @@ def main():
     adequacy = commands.add_parser("scenario-adequacy", help="Screen a compact scenario for local supply shortfalls")
     seed = commands.add_parser("scenario-seed", help="Build illustrative scenario inputs from a replay day or week")
     scenario_grid = commands.add_parser("scenario-grid-check", help="Check solved scenario intervals on the nodal grid")
-    grid_zones = commands.add_parser("grid-zone-crosswalk", help="Audit dated bidding-zone assignments for grid buses")
+    grid_zones = commands.add_parser("grid-zone-crosswalk", help="Audit dated geographic and electrical bidding-zone assignments")
     rte_assets = commands.add_parser("rte-asset-audit", help="Reconcile RTE plant, storage and electrical site identifiers")
     german_plants = commands.add_parser("german-plant-site-audit", help="Screen German plant coordinates against grid sites")
     tyndp = commands.add_parser("tyndp-reference", help="Import TYNDP 2026 electricity market demand and transfer limits")
@@ -229,6 +229,7 @@ def main():
     grid_zones.add_argument("--boundaries", required=True, help="CSV manifest of dated, checksummed zone boundaries")
     grid_zones.add_argument("--at", required=True, help="UTC time at which the boundaries must apply")
     grid_zones.add_argument("--as-of", help="Optional UTC cutoff for when the boundary data was available")
+    grid_zones.add_argument("--electrical-assignments", help="CSV manifest of verified electrical assignments for exact AC buses")
     grid_zones.add_argument("--output", required=True, help="Directory for the crosswalk CSV and receipt")
     rte_assets.add_argument("--manifest", required=True, help="JSON manifest of checksummed RTE registers and publications")
     rte_assets.add_argument("--as-of", help="Optional UTC cutoff for when the source bytes were available")
@@ -500,7 +501,10 @@ def main():
         print(json.dumps(summary, indent=2))
     elif args.command == "grid-zone-crosswalk":
         try:
-            summary = run_grid_zone_crosswalk(args.grid_dir, args.boundaries, args.output, args.at, as_of=args.as_of)
+            summary = run_grid_zone_crosswalk(
+                args.grid_dir, args.boundaries, args.output, args.at, as_of=args.as_of,
+                electrical_assignments=args.electrical_assignments,
+            )
         except (OSError, ValueError, KeyError) as error:
             grid_zones.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

@@ -80,3 +80,52 @@ def test_dated_crosswalk_preserves_cutoffs_and_unresolved_buses(tmp_path, monkey
     rows.to_csv(manifest, index=False)
     with pytest.raises(ValueError, match="validity windows overlap"):
         run_grid_zone_crosswalk(tmp_path, manifest, output, "2020-12-31T23:00Z")
+
+
+def test_electrical_assignment_keeps_polygon_evidence_and_respects_cutoff(tmp_path, monkeypatch):
+    buses = pd.DataFrame(
+        {"country": ["NO", "NO"], "area": ["NO", "NO"], "x": [0.5, 0.6], "y": [1, 1], "is_ac": [True, True]},
+        index=pd.Index(["terminal-300", "nearby-300"], name="bus_id"),
+    )
+    bus_snapshot = tmp_path / "buses.csv"
+    bus_snapshot.write_text("fixture bus snapshot", encoding="utf-8")
+    monkeypatch.setattr("euroenergy.grid_zones.load_grid", lambda _: SimpleNamespace(buses=buses))
+    shape = tmp_path / "shapes.geojson"
+    shape.write_text(json.dumps({"type": "FeatureCollection", "features": [_polygon("NO2", 0, 2)]}), encoding="utf-8")
+    periods = {"valid_from_utc": "2026-03-23T00:00Z", "valid_to_utc": "2026-03-30T00:00Z"}
+    boundaries = tmp_path / "boundaries.csv"
+    pd.DataFrame([{
+        **periods, "area": "NO2", "countries": "NO", "available_at_utc": "2026-03-22T00:00Z",
+        "file": shape.name, "sha256": hashlib.sha256(shape.read_bytes()).hexdigest(), "source_ref": "fixture polygons",
+    }]).to_csv(boundaries, index=False)
+    source = tmp_path / "terminal.txt"
+    source.write_text("Named 300 kV terminal in NO5", encoding="utf-8")
+    electrical = tmp_path / "electrical.csv"
+    row = {
+        **periods, "bus_id": "terminal-300", "area": "NO5", "available_at_utc": "2026-03-23T08:00Z",
+        "grid_buses_sha256": hashlib.sha256(bus_snapshot.read_bytes()).hexdigest(),
+        "file": source.name, "sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "source_ref": "fixture operator",
+    }
+    pd.DataFrame([row]).to_csv(electrical, index=False)
+    at = "2026-03-23T12:00Z"
+    early_dir = tmp_path / "early"
+    early = run_grid_zone_crosswalk(tmp_path, boundaries, early_dir, at, as_of="2026-03-23T07:45Z",
+                                   electrical_assignments=electrical)
+    assert early["electrical_assignments_unavailable_at_cutoff"] == 1
+    assert pd.read_csv(early_dir / "bus_bidding_zones.csv").bidding_zone.tolist() == ["NO2", "NO2"]
+    output = tmp_path / "assigned"
+    report = run_grid_zone_crosswalk(tmp_path, boundaries, output, at, as_of="2026-03-23T08:00Z",
+                                    electrical_assignments=electrical)
+    actual = pd.read_csv(output / "bus_bidding_zones.csv").set_index("bus_id")
+    assert actual.bidding_zone.to_dict() == {"terminal-300": "NO5", "nearby-300": "NO2"}
+    assert actual.loc["terminal-300", "geographic_bidding_zone"] == "NO2"
+    assert actual.loc["terminal-300", "status"] == "mapped_electrically"
+    assert report["electrical_polygon_disagreements"] == 1
+    assert report["electrical_assignments"][0]["source_ref"] == "fixture operator"
+
+    source.write_text("changed source", encoding="utf-8")
+    with pytest.raises(ValueError, match="electrical assignment checksum mismatch"):
+        run_grid_zone_crosswalk(tmp_path, boundaries, output, at, electrical_assignments=electrical)
+    bus_snapshot.write_text("different topology", encoding="utf-8")
+    with pytest.raises(ValueError, match="requires the named grid snapshot"):
+        run_grid_zone_crosswalk(tmp_path, boundaries, output, at, electrical_assignments=electrical)
