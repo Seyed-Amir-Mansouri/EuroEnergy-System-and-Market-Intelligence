@@ -1,4 +1,4 @@
-"""Receipt-checked Nordic JAO domain and border observations for the March development replay."""
+"""Receipt-checked Nordic JAO domains and border observations for prespecified UTC weeks."""
 
 import argparse
 from datetime import datetime, timezone
@@ -10,6 +10,8 @@ import time
 
 import pandas as pd
 import requests
+
+from euroenergy.nordic_plan import NORDIC_SHA256, read_nordic_plan
 
 
 ROOT = "https://publicationtool.jao.eu/nordic/api/data/"
@@ -27,9 +29,19 @@ PRODUCTS = {
 DEFAULT = Path("data/raw/jao/nordic-domain-20260323/capture-01")
 
 
-def batches(kind):
+def study_clock(window):
+    if window == "march":
+        return CLOCK
+    windows = read_nordic_plan()["windows"]
+    if window not in windows:
+        raise ValueError("Unknown frozen Nordic study window")
+    spec = windows[window]
+    return pd.date_range(spec["start"], spec["end_exclusive"], freq="15min", inclusive="left")
+
+
+def batches(kind, *, window="march"):
     endpoint, selection, hours, use = PRODUCTS[kind]
-    for first in CLOCK[::hours*4]:
+    for first in study_clock(window)[::hours*4]:
         last = first + pd.Timedelta(hours=hours)
         request = {"skip": 0, "take": 2000, "FromUtc": first.isoformat(), "ToUtc": last.isoformat(),
                    "filter": json.dumps(selection)}
@@ -38,6 +50,7 @@ def batches(kind):
             "usage": use, "resolution_minutes": 15, "unit": "MW, dimensionless PTDF",
             "source_definition": SOURCE, "licence": "Review JAO publication terms before reuse",
             "original_publication_verified": False, "complete_revision_history": False,
+            **({"window": window, "plan_sha256": NORDIC_SHA256} if window != "march" else {}),
         }
 
 
@@ -60,8 +73,8 @@ def validate(raw, query):
     return obj
 
 
-def read(folder, kind):
-    for name, query in batches(kind):
+def read(folder, kind, *, window="march"):
+    for name, query in batches(kind, window=window):
         path = Path(folder) / kind / name
         receipt = json.loads(path.with_suffix(".json").read_bytes())
         raw = gzip.decompress(path.with_suffix(".json.gz").read_bytes())
@@ -78,11 +91,11 @@ def read(folder, kind):
         yield receipt, obj["data"]
 
 
-def acquire(folder, kind):
+def acquire(folder, kind, *, window="march"):
     folder = Path(folder) / kind
     folder.mkdir(parents=True, exist_ok=True)
     with requests.Session() as session:
-        for name, query in batches(kind):
+        for name, query in batches(kind, window=window):
             path = folder / name
             source, receipt = path.with_suffix(".json.gz"), path.with_suffix(".json")
             if receipt.exists() or source.exists():
@@ -125,10 +138,14 @@ def acquire(folder, kind):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--folder", type=Path, default=DEFAULT)
+    parser.add_argument("--folder", type=Path)
+    parser.add_argument("--window", choices=("march", "august", "october"), default="march")
     parser.add_argument("--kind", choices=PRODUCTS, required=True)
     parser.add_argument("--acquire", action="store_true")
     args = parser.parse_args()
+    if args.folder is None:
+        args.folder = (DEFAULT if args.window == "march" else
+                       Path("data/raw/jao/nordic-independent-2026") / args.window / "capture-01")
     if args.acquire:
-        acquire(args.folder, args.kind)
-    print(args.kind, sum(len(rows) for _, rows in read(args.folder, args.kind)), "verified")
+        acquire(args.folder, args.kind, window=args.window)
+    print(args.kind, sum(len(rows) for _, rows in read(args.folder, args.kind, window=args.window)), "verified")

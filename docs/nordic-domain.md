@@ -37,7 +37,7 @@ Each network is tested with three Norwegian reservoir assumptions. The original 
 
 Use **blocks with retained external limits** as the candidate for a fresh price reconstruction test. It reduced mean absolute error across 38 observed zones from €44.10 to €37.59/MWh. Nordic price error fell from €38.50 to €20.58/MWh. Real Nordic net position error fell from 1,143 to 797 MW. The median case was slightly stronger on domestic spreads. Keep **fixed offers with retained external limits** as the separate flow benchmark. It achieved the lowest errors for generation, common commercial exchanges and the combined quarterly meter panel. No case is approved for deployment.
 
-These choices were made on the development week. The [July and November comparisons](independent-replay.md) concern earlier configurations. Both remain frozen. An independent test of the revised methods requires another period selected before observing its outcomes. The Germany–Luxembourg forecast holdout remains sealed under the [existing release rules](pilot-validation.md).
+These choices were made on the development week. The [July and November comparisons](independent-replay.md) concern earlier configurations. Both remain frozen. The [August and October study](nordic-independent.md) fixes the comparison of the revised methods before accessing those outcomes. The Germany–Luxembourg forecast holdout remains sealed under the [existing release rules](pilot-validation.md).
 
 ### Market and flow errors
 

@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+  "source_definition": "https://publicationtool.jao.eu/PublicationHandbook/Nordic_PublicationTool_Handbook_v1.8.1.pdf",
+  "native_minutes": 15,
+  "unit": "MW, dimensionless PTDF",
+  "reuse": "Review JAO publication terms before reuse",
+  "original_publication_verified": false,
+  "complete_revision_history": false,
+  "scope": "Market inputs validated. Shadow price archives checked only for delivery coverage and integrity.",
+  "coordinates": [
+    "DK1",
+    "DK2",
+    "FI",
+    "NO1",
+    "NO2",
+    "NO3",
+    "NO4",
+    "NO5",
+    "SE1",
+    "SE2",
+    "SE3",
+    "SE4",
+    "DK1_SB",
+    "DK2_SB",
+    "DK1_SK",
+    "NO2_SK",
+    "DK1_KS",
+    "SE3_KS",
+    "FI_FS",
+    "SE3_FS",
+    "SE3_SWL",
+    "SE4_SWL",
+    "DK1_CO",
+    "DK1_DE",
+    "DK2_KO",
+    "NO2_NK",
+    "NO2_ND",
+    "FI_EL",
+    "SE4_SP",
+    "SE4_NB",
+    "SE4_BC"
+  ],
+  "monitored_borders": [
+    "DK2--SE4",
+    "FI--NO4",
+    "FI--SE1",
+    "NO1--NO2",
+    "NO1--NO3",
+    "NO1--NO5",
+    "NO1--SE3",
+    "NO2--NO5",
+    "NO3--NO4",
+    "NO3--NO5",
+    "NO3--SE2",
+    "NO4--SE1",
+    "NO4--SE2",
+    "SE1--SE2",
+    "SE2--SE3",
+    "SE3--SE4",
+    "DK1--DK1_SB",
+    "DK2--DK2_SB",
+    "DK1--DK1_SK",
+    "NO2--NO2_SK",
+    "DK1--DK1_KS",
+    "SE3--SE3_KS",
+    "FI--FI_FS",
+    "SE3--SE3_FS",
+    "SE3--SE3_SWL",
+    "SE4--SE4_SWL",
+    "DK1--DK1_CO",
+    "DK1--DK1_DE",
+    "DK2--DK2_KO",
+    "NO2--NO2_NK",
+    "NO2--NO2_ND",
+    "FI--FI_EL",
+    "SE4--SE4_SP",
+    "SE4--SE4_NB",
+    "SE4--SE4_BC",
+    "NO2--NO2_NSL",
+    "DK1--DK1_VL"
+  ],
+  "windows": {
+    "august": {
+      "start": "2026-08-24T00:00Z",
+      "end_exclusive": "2026-08-31T00:00Z",
+      "quarters": 672,
+      "products": {
+        "domain": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/finalComputation",
+          "selection": {
+            "NonRedundant": true
+          },
+          "usage": "historical_market_domain",
+          "batch_hours": 3,
+          "batches": 56,
+          "rows": 81520,
+          "first_retrieved_utc": "2026-12-14T23:33:42.594088+00:00",
+          "last_retrieved_utc": "2026-12-14T23:34:30.047484+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "4ce9efec1e1ddc64645b36a3233fb3bcdf818f0b3cdf2152fdfed4512f3afae2"
+        },
+        "monitor": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/finalComputation",
+          "selection": {
+            "CnecName": "Border_CNEC_"
+          },
+          "usage": "historical_flow_projection",
+          "batch_hours": 6,
+          "batches": 28,
+          "rows": 49728,
+          "first_retrieved_utc": "2026-12-14T23:34:49.731435+00:00",
+          "last_retrieved_utc": "2026-12-14T23:35:27.748423+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "045e949f7d78f5d737defdaf9cd44fd9144593b2207b593255767af28dac41af"
+        },
+        "outcome": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/fbDomainShadowPrice",
+          "selection": {
+            "CnecName": "Border_CNEC_"
+          },
+          "usage": "validation_only",
+          "batch_hours": 6,
+          "batches": 28,
+          "rows": 49728,
+          "first_retrieved_utc": "2026-12-14T23:36:17.071457+00:00",
+          "last_retrieved_utc": "2026-12-14T23:36:48.161310+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "f116b9ad03b54e16f0d509d3e32261567eed1a3230df54d9faa49c342d476284"
+        },
+        "positions": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/fbDomainShadowPrice",
+          "selection": {
+            "CnecName": "Netposition_"
+          },
+          "usage": "validation_only",
+          "batch_hours": 12,
+          "batches": 14,
+          "rows": 20832,
+          "first_retrieved_utc": "2026-12-14T23:35:40.681861+00:00",
+          "last_retrieved_utc": "2026-12-14T23:36:10.378236+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "e71f3dcf2ebc7fd6bbb5373a6c87e056f7578d7a130c9f73e41ea3dd30f300de"
+        }
+      },
+      "projectable_border_quarters": 24864,
+      "unavailable_projections": []
+    },
+    "october": {
+      "start": "2026-10-19T00:00Z",
+      "end_exclusive": "2026-10-26T00:00Z",
+      "quarters": 672,
+      "products": {
+        "domain": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/finalComputation",
+          "selection": {
+            "NonRedundant": true
+          },
+          "usage": "historical_market_domain",
+          "batch_hours": 3,
+          "batches": 56,
+          "rows": 71092,
+          "first_retrieved_utc": "2026-12-14T23:36:53.656955+00:00",
+          "last_retrieved_utc": "2026-12-14T23:37:19.904347+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "e5107740eac47e51c369d34e88131f5306e3b14c62c9c679ffc29ff4b7c7832e"
+        },
+        "monitor": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/finalComputation",
+          "selection": {
+            "CnecName": "Border_CNEC_"
+          },
+          "usage": "historical_flow_projection",
+          "batch_hours": 6,
+          "batches": 28,
+          "rows": 49728,
+          "first_retrieved_utc": "2026-12-14T23:37:27.983723+00:00",
+          "last_retrieved_utc": "2026-12-14T23:37:59.446401+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "95c1828416b75e3e28ac5b17ba1e1e50c0ae83405bfe94ca4db95a27d667c856"
+        },
+        "outcome": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/fbDomainShadowPrice",
+          "selection": {
+            "CnecName": "Border_CNEC_"
+          },
+          "usage": "validation_only",
+          "batch_hours": 6,
+          "batches": 28,
+          "rows": 49728,
+          "first_retrieved_utc": "2026-12-14T23:38:32.441141+00:00",
+          "last_retrieved_utc": "2026-12-14T23:38:50.379042+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "4bd37f1744f72b3675e2e6f210a349d226b705ef7fa9b6fe1fbb6c6f27861240"
+        },
+        "positions": {
+          "source": "https://publicationtool.jao.eu/nordic/api/data/fbDomainShadowPrice",
+          "selection": {
+            "CnecName": "Netposition_"
+          },
+          "usage": "validation_only",
+          "batch_hours": 12,
+          "batches": 14,
+          "rows": 20832,
+          "first_retrieved_utc": "2026-12-14T23:38:08.429235+00:00",
+          "last_retrieved_utc": "2026-12-14T23:38:27.789517+00:00",
+          "failed_attempts": [],
+          "ordered_receipts_sha256": "53268fbcffc13d58943364043ccd9d30e9a0870bb18cbda32d3f17ab5f521ed6"
+        }
+      },
+      "projectable_border_quarters": 24324,
+      "unavailable_projections": [
+        {
+          "border": "NO2--NO5",
+          "start": "2026-10-19T07:00:00+00:00",
+          "end_exclusive": "2026-10-24T22:00:00+00:00",
+          "quarters": 540,
+          "reason": "JAO OUT on both directions. No published transfer factors. Projection unavailable."
+        }
+      ]
+    }
+  }
+}

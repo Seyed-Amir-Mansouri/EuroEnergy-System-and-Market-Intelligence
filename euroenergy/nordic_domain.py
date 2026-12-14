@@ -1,4 +1,4 @@
-"""Nordic market coupling for 23–29 March 2026 UTC. See docs/nordic-domain.md."""
+"""Nordic market coupling for prespecified UTC weeks. See docs/nordic-domain.md."""
 
 from dataclasses import dataclass
 
@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from euroenergy.flow_based import FlowBasedConstraints
-from euroenergy.nordic_archive import CLOCK, read
+from euroenergy.nordic_archive import CLOCK, read, study_clock
 
 
 # Table 1 of the Nordic publication handbook. Positive real position = export.
@@ -88,13 +88,20 @@ class BorderProjection:
     offset: np.ndarray
     ids: tuple
 
+    @property
+    def available(self):
+        return np.isfinite(self.offset)
+
     def project(self, positions):
         return self.ptdf @ positions + self.offset
 
 
-def _batches(folder, kind, evidence):
+def _batches(folder, kind, evidence, window):
     evidence[kind] = {}
-    for receipt, rows in read(folder, kind):
+    allowed = ("OK", "Ok")
+    if window != "march" and kind in ("monitor", "outcome"):
+        allowed += ("OUT", "Out")
+    for receipt, rows in read(folder, kind, window=window):
         evidence[kind][receipt["parameters"]["FromUtc"]] = receipt["sha256"]
         grouped = {}
         for record in rows:
@@ -102,7 +109,7 @@ def _batches(folder, kind, evidence):
         for stamp in sorted(grouped):
             block = grouped[stamp]
             if (len({r["mrId"] for r in block}) != len(block)
-                    or any(not r["mrId"] or r["cneStatus"] != "OK"
+                    or any(not r["mrId"] or r["cneStatus"] not in allowed
                            or r["nonRedundant"] is not (kind == "domain")
                            or ("flowFb" in r) != (kind in ("positions", "outcome")) for r in block)):
                 raise ValueError("Invalid Nordic constraint identity, status or product")
@@ -139,33 +146,52 @@ def _monitor(rows):
             group.append(r)
     if len(rows) != 2 * len(BORDERS):
         raise ValueError("Ambiguous Nordic border monitor or spanning backup")
-    p, f = _matrix(forward), _vector(forward, "fall")
-    if not np.array_equal(-p, _matrix(reverse)) or not np.array_equal(-f, _vector(reverse, "fall")):
+    # JAO marks some border monitors OUT, with no transfer factors in either
+    # direction. This is a missing projection, never a zero-flow observation.
+    def available(row):
+        if row.get("cneStatus") not in ("OUT", "Out"):
+            return True
+        factors = {k: v for k, v in row.items() if k.startswith("ptdf_")}
+        if (factors != {f"ptdf_{name}": None for name in COORDS} or row.get("flowFb") is not None
+                or row.get("fall") != 0 or row.get("ram") != 0):
+            raise ValueError("Unexpected data on invalid Nordic border monitor")
+        return False
+
+    active = np.array([available(row) for row in forward])
+    if not active.any() or not np.array_equal(active, [available(row) for row in reverse]):
+        raise ValueError("Missing or asymmetric Nordic border monitor status")
+    a = [r for r, valid in zip(forward, active, strict=True) if valid]
+    b = [r for r, valid in zip(reverse, active, strict=True) if valid]
+    p, f = np.full((len(BORDERS), len(COORDS)), np.nan), np.full(len(BORDERS), np.nan)
+    p[active], f[active] = _matrix(a), _vector(a, "fall")
+    if not np.array_equal(-p[active], _matrix(b)) or not np.array_equal(-f[active], _vector(b, "fall")):
         raise ValueError("Inconsistent reverse monitoring coefficients")
     return BorderProjection(p, f, tuple(r["mrId"] for r in forward + reverse)), forward, reverse
 
 
-def load_domain(folder, evidence):
+def load_domain(folder, evidence, *, window="march"):
+    clock = CLOCK if window == "march" else study_clock(window)
     domain, monitors = {}, {}
-    for stamp, rows in _batches(folder, "domain", evidence):
+    for stamp, rows in _batches(folder, "domain", evidence, window):
         ids = [r["mrId"] for r in rows]
         margin = _vector(rows, "ram")
         if (margin < 0).any():
-            raise ValueError("Unexpected negative March Nordic margin")
+            raise ValueError("Unexpected negative Nordic margin")
         domain[stamp] = FlowBasedConstraints(pd.DataFrame(_matrix(rows), index=ids, columns=list(COORDS)),
                                              pd.Series(margin, index=ids))
-    for stamp, rows in _batches(folder, "monitor", evidence):
+    for stamp, rows in _batches(folder, "monitor", evidence, window):
         monitors[stamp] = _monitor(rows)[0]
-    if list(domain) != list(CLOCK) or list(monitors) != list(CLOCK):
-        raise ValueError("Expected complete March delivery coverage")
+    if list(domain) != list(clock) or list(monitors) != list(clock):
+        raise ValueError("Expected complete Nordic delivery coverage")
     return domain, monitors
 
 
-def check_published(folder, domain, monitors, evidence):
+def check_published(folder, domain, monitors, evidence, *, window="march"):
     """After dispatch, verify PTDF signs, identity and margins against JAO clearing results."""
+    clock = study_clock(window)
     positions, flows = {}, {}
     residual, excess = 0., -np.inf
-    for stamp, rows in _batches(folder, "positions", evidence):
+    for stamp, rows in _batches(folder, "positions", evidence, window):
         by_name = {r["cnecName"]: r for r in rows}
         if len(rows) != len(COORDS) or set(by_name) != {"NetPosition_" + z for z in COORDS}:
             raise ValueError("Missing or repeated Nordic net position")
@@ -175,21 +201,26 @@ def check_published(folder, domain, monitors, evidence):
         p = positions[stamp] = _vector(ordered, "flowFb")
         block = domain[stamp]
         excess = max(excess, float(np.max(block.ptdf.to_numpy() @ p - block.ram_mw.to_numpy())))
-    for stamp, rows in _batches(folder, "outcome", evidence):
+    checked = 0
+    for stamp, rows in _batches(folder, "outcome", evidence, window):
         reported, forward, reverse = _monitor(rows)
         model = monitors[stamp]
-        if (reported.ids != model.ids or not np.array_equal(reported.ptdf, model.ptdf)
-                or not np.array_equal(reported.offset, model.offset)):
+        if (reported.ids != model.ids or not np.array_equal(reported.ptdf, model.ptdf, equal_nan=True)
+                or not np.array_equal(reported.offset, model.offset, equal_nan=True)):
             raise ValueError("Post-clearing Nordic coefficients differ from market inputs")
-        fitted = model.project(positions[stamp])
-        flows[stamp] = _vector(forward, "flowFb")
-        residual = max(residual, float(np.max(abs(fitted - flows[stamp]))),
-                       float(np.max(abs(fitted + _vector(reverse, "flowFb")))))
-    if (list(positions) != list(CLOCK) or list(flows) != list(CLOCK)
+        active = model.available
+        fitted = model.project(positions[stamp])[active]
+        flows[stamp] = np.full(len(BORDERS), np.nan)
+        flows[stamp][active] = _vector([r for r, ok in zip(forward, active, strict=True) if ok], "flowFb")
+        backward = _vector([r for r, ok in zip(reverse, active, strict=True) if ok], "flowFb")
+        checked += 2 * len(fitted)
+        residual = max(residual, float(np.max(abs(fitted - flows[stamp][active]))),
+                       float(np.max(abs(fitted + backward))))
+    if (list(positions) != list(clock) or list(flows) != list(clock)
             or excess > TOLERANCE or residual > TOLERANCE):
         raise ValueError("JAO flow or margin validation failed")
     return (pd.DataFrame.from_dict(positions, orient="index", columns=list(COORDS)),
             pd.DataFrame.from_dict(flows, orient="index", columns=list(BORDERS)),
             {"max_flow_residual_mw": residual, "max_margin_excess_mw": excess,
              "checked_constraints": sum(len(block.ptdf) for block in domain.values()),
-             "checked_directional_flows": len(CLOCK) * len(BORDERS) * 2})
+             "checked_directional_flows": checked})
