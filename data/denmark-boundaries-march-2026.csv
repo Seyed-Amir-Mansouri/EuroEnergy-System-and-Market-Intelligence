@@ -1,0 +1,3 @@
+area,countries,valid_from_utc,valid_to_utc,available_at_utc,file,sha256,source_ref
+DK1,DK,2026-03-16T00:00Z,2026-03-30T00:00Z,2022-04-16T12:15:18Z,raw/pilot-market-geography/entsoe-py/DK_1.geojson,d4fa3a91c56df8a9abf125a4fa841734e43d4bd881d5e14e6297abd2da95691b,https://raw.githubusercontent.com/fboerman/entsoe-py/12ce32fa56785c744367a1e506a488596d02f17d/entsoe/geo/geojson/DK_1.geojson
+DK2,DK,2026-03-16T00:00Z,2026-03-30T00:00Z,2022-04-16T12:15:18Z,raw/pilot-market-geography/entsoe-py/DK_2.geojson,0b744fc90a517bc5a2fe4f2e454869e6742e30a718f190f7ced1cf8fed9f2f74,https://raw.githubusercontent.com/fboerman/entsoe-py/12ce32fa56785c744367a1e506a488596d02f17d/entsoe/geo/geojson/DK_2.geojson

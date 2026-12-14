@@ -102,6 +102,8 @@ The Energy-Charts price files for Ireland's SEM, Montenegro and Serbia had 15-mi
 
 ## Bidding-zone benchmark
 
+The [Nordic settlement replay](nordic-replay.md) evaluates separate and joint Swedish, Danish and Norwegian market balances. It includes a comparison against operator observations and a diagnosis of the Danish border model.
+
 The [Norwegian multi-zone workflow](zonal-replay.md) replaces the national area with five market balances, tests separate reservoir offers and compares both cases with the national control.
 
 The reference at commit `978f785` uses one price for each of the four countries below. The table measures the error that remains even if we could choose the best single price after observing every zone. For each quarter, the median of the observed zonal prices minimises the sum of absolute errors. Both columns give every observed zone and quarter equal weight.

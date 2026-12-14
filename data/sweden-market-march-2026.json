@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "country": "SE",
+  "control_area": "Svenska kraftnät",
+  "delivery_timezone": "Europe/Stockholm",
+  "market_time_unit_minutes": 15,
+  "coupling": "SDAC",
+  "capacity_calculation_region": "Nordic",
+  "valid_from_utc": "2026-03-16T00:00Z",
+  "valid_to_utc": "2026-03-30T00:00Z",
+  "zones": ["SE1", "SE2", "SE3", "SE4"],
+  "borders": [
+    ["SE1", "SE2"], ["SE2", "SE3"], ["SE3", "SE4"],
+    ["SE1", "NO4"], ["SE2", "NO4"], ["SE2", "NO3"], ["SE3", "NO1"],
+    ["SE1", "FI"], ["SE3", "FI"], ["SE3", "DK1"], ["SE4", "DK2"],
+    ["SE4", "DE-LU"], ["SE4", "LT"], ["SE4", "PL"]
+  ],
+  "fixed_external": [],
+  "source_refs": [
+    "https://www.svk.se/49011f/contentassets/d92ea45b663f4e1f839d025479182f13/svk_natutveckling_nup_2026-2035_eng.pdf#page=29",
+    "https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC",
+    "https://publicationtool.jao.eu/PublicationHandbook/Nordic_PublicationTool_Handbook_v1.1.pdf#page=20",
+    "https://web-api.tp.entsoe.eu/api"
+  ]
+}

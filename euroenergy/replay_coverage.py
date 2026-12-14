@@ -183,6 +183,10 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
         "price_catalog_sha256": _sha256(Path(price_catalog)) if price_catalog else None,
         "market_input_manifest_sha256": summary["market_input_manifest_sha256"],
         "zonal_registry_sha256": summary.get("zonal_reconstruction", {}).get("registry_sha256"),
+        "additional_registry_sha256": {
+            entry["registry"]["country"]: entry["registry_sha256"]
+            for entry in summary.get("additional_zonal_reconstructions", [])
+        },
         "market_areas": len(summary["market_areas"]), "country_and_territory_count": len(countries),
         "zone_counts": dict(Counter(item["status"] for item in zones.values())),
         "catalog_zone_counts": dict(Counter(zones[z]["status"] for z in source)),

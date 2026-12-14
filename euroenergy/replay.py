@@ -125,6 +125,8 @@ def run_replay(
     offer_case="reference", transfer_case="symmetric_peak", flow_based_domain=None, alegro_limits=None,
     hvdc_ratings=None, day_ahead_exchanges=None, bus_country_assignments=None,
     zone_registry=None, zonal_archive=None, zone_crosswalk=None, reservoir_price_proxy=False,
+    settlement_markets=(), settlement_demand=False, danish_folder=None,
+    swedish_transfer=False, swedish_hydro=False,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -159,6 +161,33 @@ def run_replay(
             history, grid, grid_dir, *zonal_paths, timeline, assumptions, transfer_case,
             reservoir_price_proxy=reservoir_price_proxy,
         )
+    splits = [zonal_provenance] if zonal_provenance else []
+    if settlement_markets:
+        from euroenergy.settlement_replay import allocate_market
+        from euroenergy.zonal_inputs import read_zonal_archive
+
+        schedules = {}
+        if zonal_provenance:
+            _, schedules, receipt = read_zonal_archive(zone_registry, zonal_archive, timeline)
+            if receipt["source_receipt_sha256"] != zonal_provenance["source_receipt_sha256"]:
+                raise ValueError("Zonal archive changed during the study")
+            spec = zonal_provenance["registry"]
+            zonal_provenance["assignment_by_bus"] = grid.buses.loc[grid.buses.country.eq(spec["country"]), "area"].to_dict()
+        for paths in settlement_markets:
+            history, grid, evidence = allocate_market(
+                history, grid, grid_dir, *paths, timeline, transfer_case,
+                settlement_demand=settlement_demand, danish_folder=danish_folder, schedules=schedules,
+                swedish_transfer=swedish_transfer, swedish_hydro=swedish_hydro,
+            )
+            splits.append(evidence)
+    if settlement_demand and not settlement_markets:
+        raise ValueError("Settlement demand needs a settlement market")
+    if (swedish_transfer or swedish_hydro) and not any(
+        "offer_allocation" in s and s["registry"]["country"] == "SE" for s in splits
+    ):
+        raise ValueError("Swedish sensitivities need a Swedish settlement market")
+    if danish_folder and not any("energinet_sha256" in s for s in splits):
+        raise ValueError("Energinet production requires a Danish settlement allocation")
     physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     routes = None
     corridors, positions = history.corridors, None
@@ -274,8 +303,8 @@ def run_replay(
     output.mkdir(parents=True, exist_ok=True)
     zonal = pd.concat(market_rows, ignore_index=True)
     area_timezone = {MARKET_AREA.get(k, k): f"Europe/{v}" for k, v in TIME_ZONES.items()}
-    if zonal_provenance is not None:
-        spec = zonal_provenance["registry"]
+    for allocation in splits:
+        spec = allocation["registry"]
         area_timezone.update(dict.fromkeys(spec["zones"], spec["delivery_timezone"]))
     zonal["delivery_timezone"] = zonal.area.map(area_timezone)
     zonal["local_delivery_start"] = [
@@ -339,8 +368,10 @@ def run_replay(
     }
     if country_provenance is not None:
         summary["bus_country_assignments"] = country_provenance
-    if zonal_provenance is not None:
-        summary["zonal_reconstruction"] = zonal_provenance
+    if splits:
+        summary["zonal_reconstruction"] = splits[0]
+    if len(splits) > 1:
+        summary["additional_zonal_reconstructions"] = splits[1:]
     if schedule_provenance is not None:
         summary["day_ahead_exchange_overrides"] = schedule_provenance
     if domain is not None:

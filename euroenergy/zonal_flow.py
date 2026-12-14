@@ -14,7 +14,9 @@ from euroenergy.entsoe_schedule import API_URL, STEP, _exchange_periods
 from euroenergy.grid import Grid, load_grid, physical_dispatch
 from euroenergy.grid_zones import load_grid_with_country_assignments
 from euroenergy.regional_grid import _nodal_allocation, _quarterly
+from euroenergy.settlement_replay import great_belt_observations
 from euroenergy.sources import GRID_FILES, _sha256
+from euroenergy.svk_meter import SOURCE as SVK_SOURCE, meter_series
 from euroenergy.zonal_comparison import _scores
 from euroenergy.zonal_inputs import read_registry
 from euroenergy.zonal_replay import _assign_grid
@@ -29,6 +31,7 @@ class _Boundary:
     targets: np.ndarray
     schedule_excess: np.ndarray
     limits: dict
+    excluded_paths: dict
 
     def anchor(self, region):
         # Equivalent branches are oriented from the exterior into the region.
@@ -45,12 +48,23 @@ class _Boundary:
         return delta
 
 
-def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=False):
+def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=False, exclude_isolated=False):
     inside = grid.buses.index[grid.buses.country.eq(country)]
     first, second = (grid.branches[k].isin(inside) for k in ("bus0", "bus1"))
     cut = grid.branches.loc[first ^ second].copy()
     region = Grid(grid.buses.loc[inside], grid.branches.loc[first & second], grid.excluded)
-    allocation = _nodal_allocation(grid, region.buses, areas).T.to_numpy()
+    excluded = {}
+    if exclude_isolated:
+        # A boundary-only node cannot carry imports into the domestic grid.
+        # Keep the entire market exchange. The inventory check below requires a
+        # remaining route for every border, including zero-flow schedules.
+        connected = set(region.branches.bus0).union(region.branches.bus1)
+        endpoint = cut.bus0.where(first, cut.bus1)
+        isolated = ~endpoint.isin(connected)
+        excluded = {k: {"bus": endpoint[k], "rating_mw": float(cut.at[k, "rating_mw"])}
+                    for k in cut.index[isolated]}
+        cut = cut.loc[~isolated]
+    allocation = _nodal_allocation(region if exclude_isolated else grid, region.buses, areas).T.to_numpy()
     market = _quarterly(folder / "zonal_clearing.csv", timeline, "area", [
         "demand_mw", "unserved_mw", "unmodelled_generation_mw", "unmodelled_absorption_mw",
     ])
@@ -102,7 +116,7 @@ def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=Fal
             "quarter_hours_over_rating": int((over > 1e-5).sum()),
             "maximum_excess_mw": float(over.max()), "excess_mwh": float(over.sum() / 4),
         }
-    return region, powers, _Boundary(border, boundary, excess.max(axis=1), excess_by_border)
+    return region, powers, _Boundary(border, boundary, excess.max(axis=1), excess_by_border, excluded)
 
 
 def _meter_and_schedule(folder, origin, destination, timeline):
@@ -149,7 +163,7 @@ def _cut_signs(grid, origin, destination):
 
 
 def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, origin, destination, output,
-                   *, country_assignments=None, preserve_net=False):
+                   *, country_assignments=None, preserve_net=False, exclude_isolated=False):
     folder, grid_dir, output, observations = map(Path, (replay_dir, grid_dir, output, observations))
     if output.exists():
         raise ValueError("Supply a new output directory for the physical comparison")
@@ -174,12 +188,26 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
     evidence = assignments["electrical_terminals"]
     cut = zonal_grid.branches.loc[signed.index]
     verified = signed.loc[cut.bus0.isin(evidence) & cut.bus1.isin(evidence)]
-    case = summary.get("zonal_reconstruction")
+    splits = ([summary["zonal_reconstruction"]] if "zonal_reconstruction" in summary else [])
+    splits += summary.get("additional_zonal_reconstructions", [])
+    case = next((s for s in splits if s["registry"]["country"] == country), None)
     if case and (case["registry_sha256"] != registry_hash or case["grid"] != assignments):
         raise ValueError("Physical comparison requires the market replay's registry and node assignments")
+    market_grid = zonal_grid if case else grid
+    for split in splits:
+        if split is case:
+            continue
+        remote = split["registry"]
+        nodes = market_grid.buses.index[market_grid.buses.country.eq(remote["country"])]
+        mapping = pd.Series(split["assignment_by_bus"])
+        if set(mapping.index) != set(nodes) or set(mapping) != set(remote["zones"]):
+            raise ValueError("Incomplete adjacent zone mapping in regional flow inputs")
+        mapped = market_grid.buses.copy()
+        mapped.loc[nodes, "area"] = mapping
+        market_grid = Grid(mapped, market_grid.branches, market_grid.excluded)
     region, powers, boundary = _regional_inputs(
-        folder, zonal_grid if case else grid, country, zones if case else [country], timeline,
-        preserve_net=preserve_net,
+        folder, market_grid, country, zones if case else [country], timeline,
+        preserve_net=preserve_net, exclude_isolated=exclude_isolated,
     )
     anchor = boundary.anchor(region) if preserve_net else None
     adjustments = []
@@ -218,10 +246,33 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         for key in by_border:
             table[f"import_delta_mw_{key}"] = by_border[key]
     # Read the independent observations only after solving every interval.
-    table["meter_mw"], table["published_day_ahead_mw"] = _meter_and_schedule(
-        observations, origin, destination, timeline,
-    )
-    fields = [k for k in ("model_mw", "confirmed_terminals_mw", "published_day_ahead_mw") if k in table]
+    hourly = None
+    receipt = observations / "source-receipt.json"
+    if (origin, destination) == ("DK1", "DK2") and (observations / "ProductionConsumptionSettlement-week-limit500.receipt.json").exists():
+        source = "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement"
+        receipt = observations / "ProductionConsumptionSettlement-week-limit500.receipt.json"
+        hourly, hashes = great_belt_observations(observations, timeline)
+        hourly["model_mw"] = table.model_mw.resample("h").mean()
+        scores = {k: _scores(hourly[k], hourly.model_mw) for k in ("west_mw", "east_mw")}
+        comparison = {
+            "meter_source": source, "metered_hours": len(hourly), "settlement_sha256": hashes,
+            "mean_absolute_difference_between_ends_mw": float((hourly.west_mw - hourly.east_mw).abs().mean()),
+            "meter_comparison_mw": scores,
+        }
+    elif json.loads(receipt.read_bytes())["source"] == SVK_SOURCE:
+        table["meter_mw"] = meter_series(observations, origin, destination, timeline)
+    else:
+        table["meter_mw"], table["published_day_ahead_mw"] = _meter_and_schedule(
+            observations, origin, destination, timeline,
+        )
+    if hourly is None:
+        measured = table.meter_mw.notna()
+        fields = [k for k in ("model_mw", "confirmed_terminals_mw", "published_day_ahead_mw") if k in table]
+        comparison = {
+            "meter_source": json.loads(receipt.read_bytes())["source"], "metered_quarters": int(measured.sum()),
+            "missing_meter_start_utc": [t.isoformat() for t in timeline[~measured]],
+            "meter_comparison_mw": {k: _scores(table.loc[measured, "meter_mw"], table.loc[measured, k]) for k in fields},
+        }
     feasible = table[["artificial_mw", "unserved_mw", "external_excess_mw"]].max(axis=1).le(1e-5)
     report = {
         "study": ("regional_dc_with_fixed_national_net_exchange" if preserve_net else
@@ -229,8 +280,9 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         "start": start.isoformat(), "end_exclusive": end.isoformat(), "quarters": len(timeline),
         "origin": origin, "destination": destination, "positive_direction": "origin_to_destination",
         "cut_branches": signed.to_dict(), "branches_with_two_confirmed_terminals": verified.to_dict(),
+        "exclude_isolated_terminals": exclude_isolated, "excluded_boundary_paths": boundary.excluded_paths,
         "registry_sha256": registry_hash, "assignments": assignments,
-        "observation_receipt_sha256": _sha256(observations / "source-receipt.json"),
+        "observation_receipt_sha256": _sha256(receipt),
         "replay_sha256": {name: _sha256(folder / name) for name in
                           ("summary.json", "border_exchanges.csv", "generation_dispatch.csv", "zonal_clearing.csv")},
         "grid_sha256": {name: _sha256(grid_dir / name) for name in GRID_FILES},
@@ -243,7 +295,7 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         "artificial_mwh_by_bus": artificial[artificial.gt(1e-5)].sort_values(ascending=False).to_dict(),
         "artificial_mwh": float(table.artificial_mw.sum() / 4), "unserved_mwh": float(table.unserved_mw.sum() / 4),
         "redispatch_up_plus_down_mwh": float(table.redispatch_mw.sum() / 4),
-        "meter_comparison_mw": {k: _scores(table.meter_mw, table[k]) for k in fields},
+        **comparison,
     }
     if preserve_net:
         report["boundary_sensitivity"] = {
@@ -259,6 +311,9 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         report["external_limits"] = boundary.limits
     output.mkdir(parents=True, exist_ok=False)
     table.to_csv(output / "flows.csv")
+    if hourly is not None:
+        hourly.to_csv(output / "hourly_flows.csv")
+        report["hourly_flows_sha256"] = _sha256(output / "hourly_flows.csv")
     report["flows_sha256"] = _sha256(output / "flows.csv")
     (output / "summary.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return report

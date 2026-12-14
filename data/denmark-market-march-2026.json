@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "country": "DK",
+  "control_area": "Energinet",
+  "delivery_timezone": "Europe/Copenhagen",
+  "market_time_unit_minutes": 15,
+  "coupling": "SDAC",
+  "capacity_calculation_region": "Nordic",
+  "valid_from_utc": "2026-03-16T00:00Z",
+  "valid_to_utc": "2026-03-30T00:00Z",
+  "zones": ["DK1", "DK2"],
+  "borders": [
+    ["DK1", "DK2"], ["DK1", "NO2"], ["DK1", "SE3"], ["DK2", "SE4"],
+    ["DK1", "DE-LU"], ["DK2", "DE-LU"], ["DK1", "NL"]
+  ],
+  "fixed_external": [["DK1", "GB"]],
+  "source_refs": [
+    "https://www.energinet.dk/media/k0uhxdjk/technical-issues-related-to-new-transmission-lines-in-denmark.pdf#page=17",
+    "https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC",
+    "https://publicationtool.jao.eu/PublicationHandbook/Nordic_PublicationTool_Handbook_v1.1.pdf#page=20",
+    "https://web-api.tp.entsoe.eu/api"
+  ]
+}

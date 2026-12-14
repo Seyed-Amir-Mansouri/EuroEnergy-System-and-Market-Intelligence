@@ -59,9 +59,11 @@ from euroenergy.tyndp_reference import YEARS, import_tyndp_reference, import_tyn
 from euroenergy.tyndp_scenario import build_tyndp_scenario
 from euroenergy.tyndp_supply import import_tyndp_supply
 from euroenergy.zonal_inputs import acquire_zonal_archive
-from euroenergy.zonal_comparison import compare_zonal_replays
+from euroenergy.zonal_comparison import compare_settlement_replays, compare_zonal_replays
 from euroenergy.zonal_flow import run_zonal_flow
 from euroenergy.replay_coverage import replay_coverage
+from euroenergy.settlement import acquire_settlement
+from euroenergy.svk_meter import acquire_svk_meters
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -73,6 +75,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     download = commands.add_parser("download", help="Fetch grid and market inputs")
+    settlements = commands.add_parser("settlement-archive", help="Retrieve Nordic eSett settlement volumes")
+    settlements.add_argument("--registry", required=True)
+    settlements.add_argument("--output", required=True)
+    svk = commands.add_parser("svk-meters", help="Collect Swedish internal border meters for validation")
+    svk.add_argument("--start", required=True)
+    svk.add_argument("--end", required=True)
+    svk.add_argument("--output", required=True)
     zone_data = commands.add_parser("zonal-archive", help="Acquire historical load, generation and zonal schedules")
     zone_data.add_argument("--registry", required=True, help="Dated market geography JSON")
     zone_data.add_argument("--output", required=True, help="New directory for official XML and receipt")
@@ -83,19 +92,22 @@ def main():
     zone_check.add_argument("--baseline", required=True, help="National replay results directory")
     zone_check.add_argument("--candidate", required=True, help="Multi-zone replay results directory")
     zone_check.add_argument("--registry", required=True, help="Dated market geography JSON")
-    zone_check.add_argument("--archive", required=True, help="Historical inputs from zonal-archive")
+    zone_check.add_argument("--archive", required=True, help="Historical inputs from zonal-archive or settlement-archive")
+    zone_check.add_argument("--settlement", action="store_true", help="Compare eSett allocations against the control")
     zone_check.add_argument("--output", required=True, help="New comparison JSON path")
     zone_flow = commands.add_parser("zonal-flow", help="Verify a regional DC model against a metered domestic cut")
     zone_flow.add_argument("--replay-dir", required=True)
     zone_flow.add_argument("--grid-dir", default="data/grid")
     zone_flow.add_argument("--zone-registry", required=True)
     zone_flow.add_argument("--zone-crosswalk", required=True)
-    zone_flow.add_argument("--observations", required=True, help="A11 and A09 directional XML archive with receipt")
+    zone_flow.add_argument("--observations", required=True, help="ENTSO-E XML or Svenska kraftnät validation archive")
     zone_flow.add_argument("--origin", required=True)
     zone_flow.add_argument("--destination", required=True)
     zone_flow.add_argument("--bus-country-assignments")
     zone_flow.add_argument("--preserve-net-exchange", action="store_true",
                            help="Test rated boundary paths with fixed national net exchange")
+    zone_flow.add_argument("--exclude-isolated-terminals", action="store_true",
+                           help="Test rerouting border schedules away from buses without domestic branches")
     zone_flow.add_argument("--output", required=True)
     coverage = commands.add_parser("replay-coverage", help="Audit European historical market and price coverage")
     coverage.add_argument("--replay-dir", required=True)
@@ -167,6 +179,12 @@ def main():
     replay.add_argument("--zone-registry", help="Dated market geography JSON for a split market")
     replay.add_argument("--zonal-archive", help="Historical ENTSO-E inputs from zonal-archive")
     replay.add_argument("--zone-crosswalk", help="Dated grid-zone-crosswalk output for the split market")
+    replay.add_argument("--settlement-market", action="append", nargs=3, default=[],
+                        metavar=("REGISTRY", "ARCHIVE", "CROSSWALK"), help="Allocate a market using eSett volumes")
+    replay.add_argument("--settlement-demand", action="store_true", help="Use absolute eSett consumption in each area")
+    replay.add_argument("--danish-folder", help="Energinet production settlement weeks with receipts")
+    replay.add_argument("--swedish-transfer", action="store_true", help="Test Svenska kraftnät's 2024 maximum NTCs")
+    replay.add_argument("--swedish-hydro", action="store_true", help="Test zonal calibration medians for Swedish hydro")
     replay.add_argument("--reservoir-price-proxy", action="store_true",
                         help="Use the zonal calibration median for reservoir offers in the split market")
     replay.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid interval")
@@ -551,16 +569,30 @@ def main():
                 args.replay_dir, args.grid_dir, args.zone_registry, args.zone_crosswalk, args.observations,
                 args.origin, args.destination, args.output, country_assignments=args.bus_country_assignments,
                 preserve_net=args.preserve_net_exchange,
+                exclude_isolated=args.exclude_isolated_terminals,
             )
         except (OSError, KeyError, ValueError) as error:
             zone_flow.exit(1, f"{error}\n")
         print(json.dumps(result, indent=2))
     elif args.command == "zonal-compare":
         try:
-            result = compare_zonal_replays(args.baseline, args.candidate, args.registry, args.archive, args.output)
+            compare = compare_settlement_replays if args.settlement else compare_zonal_replays
+            result = compare(args.baseline, args.candidate, args.registry, args.archive, args.output)
         except (OSError, KeyError, ValueError) as error:
             zone_check.exit(1, f"{error}\n")
         print(json.dumps(result, indent=2))
+    elif args.command in ("settlement-archive", "svk-meters"):
+        try:
+            if args.command == "svk-meters":
+                receipt = acquire_svk_meters(args.start, args.end, args.output)
+            else:
+                receipt = acquire_settlement(args.registry, args.output)
+        except (OSError, KeyError, ValueError) as error:
+            parser.exit(1, f"{error}\n")
+        issues = {name: row["issue"] for name, row in receipt["files"].items() if "issue" in row}
+        print(json.dumps({"documents": len(receipt["files"]), "issues": issues}, indent=2))
+        if issues:
+            parser.exit(1, "Incomplete archive. See source-receipt.json for affected requests.\n")
     elif args.command == "zonal-archive":
         try:
             receipt = acquire_zonal_archive(args.registry, args.output, meter_pair=args.meter_pair,
@@ -576,7 +608,8 @@ def main():
             args.offer_case != "reference" or args.transfer_case != "symmetric_peak"
             or args.flow_based_domain or args.alegro_limits or args.hvdc_ratings or args.day_ahead_exchanges
             or args.bus_country_assignments or args.zone_registry or args.zonal_archive or args.zone_crosswalk
-            or args.reservoir_price_proxy
+            or args.reservoir_price_proxy or args.settlement_market or args.settlement_demand or args.danish_folder
+            or args.swedish_transfer or args.swedish_hydro
         )
         if experiment and not args.output:
             replay.error("--output is required for experimental settings")
@@ -587,6 +620,9 @@ def main():
             day_ahead_exchanges=args.day_ahead_exchanges, bus_country_assignments=args.bus_country_assignments,
             zone_registry=args.zone_registry, zonal_archive=args.zonal_archive, zone_crosswalk=args.zone_crosswalk,
             reservoir_price_proxy=args.reservoir_price_proxy,
+            settlement_markets=args.settlement_market, settlement_demand=args.settlement_demand,
+            danish_folder=args.danish_folder,
+            swedish_transfer=args.swedish_transfer, swedish_hydro=args.swedish_hydro,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":

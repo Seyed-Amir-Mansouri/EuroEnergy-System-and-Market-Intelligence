@@ -50,6 +50,30 @@ def test_cut_direction_and_domestic_imports(tmp_path):
         _regional_inputs(tmp_path, grid, "NO", ["NO2", "NO5"], TIMES)
 
 
+def test_isolated_boundary_sensitivity_preserves_schedules_and_fails_if_only_path(tmp_path):
+    grid = _grid()
+    grid.buses.loc["d"] = grid.buses.loc["b"]
+    grid.buses.at["d", "x"] = 4
+    grid.branches.loc["cd"] = ["c", "d", 120]
+    data = pd.DataFrame({
+        "utc_start": list(TIMES) * 2, "area": ["NO5"] * 4 + ["NO2"] * 4, "demand_mw": 100,
+        "unserved_mw": 0, "unmodelled_generation_mw": 0, "unmodelled_absorption_mw": 0,
+    })
+    data.to_csv(tmp_path / "zonal_clearing.csv", index=False)
+    data.assign(generation_mw=60, available_mw=80).to_csv(tmp_path / "generation_dispatch.csv", index=False)
+    pd.DataFrame({"utc_start": TIMES, "origin": "NO2", "destination": "SE", "border": "NO2--SE",
+                  "simulated_exchange_mw": -80}).to_csv(tmp_path / "border_exchanges.csv", index=False)
+    args = (tmp_path, grid, "NO", ["NO2", "NO5"], TIMES)
+    _, powers, cut = _regional_inputs(*args, exclude_isolated=True)
+    assert cut.excluded_paths == {"cd": {"bus": "d", "rating_mw": 120.0}}
+    assert cut.limits["NO2--SE"]["rating_sum_mw"] == 90
+    assert powers[0, 0].tolist() == pytest.approx([-40, 40, 0])
+    assert powers[0, 3].tolist() == pytest.approx([100, 100, 0])
+    grid.branches.drop(index=["bc", "cb"], inplace=True)
+    with pytest.raises(ValueError, match="boundary schedules"):
+        _regional_inputs(*args, exclude_isolated=True)
+
+
 def test_net_exchange_reallocation_respects_domestic_and_external_ratings(tmp_path):
     grid = _grid()
     grid.branches["kind"] = "lines"
