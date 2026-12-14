@@ -138,8 +138,8 @@ def download(item):
     return receipt
 
 
-def acquire(root, start, end, workers=6):
-    """Keep market data local and retain a receipt for each requested input."""
+def replay_downloads(root, start, end):
+    """Declare the exact historical market and network requests for an archive."""
     root = Path(root)
     grid = root / "grid"
     parameters = {"start": start, "end": end}
@@ -176,6 +176,13 @@ def acquire(root, start, end, workers=6):
                 "settlementDateFrom": str(gb_start), "settlementDateTo": str(gb_end),
             }),
         ])
+    return components
+
+
+def acquire(root, start, end, workers=6):
+    """Keep market data local and retain a receipt for each requested input."""
+    market = market_folder(root, start, end)
+    components = replay_downloads(root, start, end)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         receipts = list(pool.map(download, components))
     manifest = market / "sources.json"

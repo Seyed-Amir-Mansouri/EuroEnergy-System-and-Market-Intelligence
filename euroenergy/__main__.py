@@ -138,6 +138,7 @@ def main():
     panel.add_argument("--reference", required=True, help="Multi-zone replay defining the observed panel")
     panel.add_argument("--cases", required=True, nargs="+")
     panel.add_argument("--price-catalog", required=True)
+    panel.add_argument("--data", default="data", help="Base archive for verified dispatch comparisons")
     panel.add_argument("--output", required=True)
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
@@ -221,6 +222,8 @@ def main():
     replay.add_argument("--swedish-hydro", action="store_true", help="Test zonal calibration medians for Swedish hydro")
     replay.add_argument("--italian-market", nargs=2, metavar=("REGISTRY", "CROSSWALK"),
                         help="Split Italy using Terna demand and ENTSO-E directional limits")
+    replay.add_argument("--validate-prices", action="store_true",
+                        help="Cross-check and expand March 2026 zone prices after clearing")
     replay.add_argument("--italian-production", action="store_true", help="Allocate by 2024 net production")
     replay.add_argument("--italian-load", choices=("shares", "market", "total"),
                         help="Allocate national demand by share (default) or use measured market or total load")
@@ -602,7 +605,7 @@ def main():
     elif args.command == "european-compare":
         from euroenergy.european_comparison import compare_europe
 
-        report = compare_europe(args.reference, args.cases, args.price_catalog, args.output)
+        report = compare_europe(args.reference, args.cases, args.price_catalog, args.output, data=args.data)
         print(json.dumps({"zones": len(report["observed_zones"]), "borders": len(report["domestic_spreads"]),
                           "quarters": report["quarters"]}))
     elif args.command == "replay-coverage":
@@ -679,7 +682,7 @@ def main():
             or args.bus_country_assignments or args.zone_registry or args.zonal_archive or args.zone_crosswalk
             or args.reservoir_price_proxy or args.settlement_market or args.settlement_demand or args.danish_folder
             or args.swedish_transfer or args.swedish_hydro
-            or args.italian_market or args.italian_production or args.italian_load
+            or args.italian_market or args.italian_production or args.italian_load or args.validate_prices
         )
         if experiment and not args.output:
             replay.error("--output is required for experimental settings")
@@ -694,6 +697,7 @@ def main():
             danish_folder=args.danish_folder,
             swedish_transfer=args.swedish_transfer, swedish_hydro=args.swedish_hydro,
             italian_market=args.italian_market, italian_production=args.italian_production, italian_load=args.italian_load,
+            validate_prices=args.validate_prices,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":

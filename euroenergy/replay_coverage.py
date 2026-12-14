@@ -10,7 +10,7 @@ import pandas as pd
 
 from euroenergy.bidding_zones import BIDDING_ZONE_EIC, check_zone_delivery_window
 from euroenergy.grid import MARKET_AREA
-from euroenergy.history import OUTSIDE_GRID
+from euroenergy.history import OFFER_PRICES, OUTSIDE_GRID
 from euroenergy.sources import COUNTRIES, PRICE_ZONES, _sha256
 
 
@@ -137,6 +137,60 @@ def _price_support(zone, mapping, records, timeline):
     return result
 
 
+def _validate_panel(root, panel, groups, start, end, price_catalog):
+    """Reconcile the comparison values with the independently keyed native delivery clock."""
+    from euroenergy.replay_prices import MONTH_SHA, _overlap
+
+    path = root / "native_prices.csv"
+    first, last = pd.Timestamp(panel["start_utc"]), pd.Timestamp(panel["end_exclusive_utc"])
+    if (panel["native_prices_sha256"] != _sha256(path) or panel["source_sha256"] != MONTH_SHA
+            or first > start or last < end or panel["schema_version"] != 1 or panel["unit"] != "EUR/MWh"
+            or panel["first_publication_verified"] or panel["complete_revision_history"]
+            or set(panel["zones"]) != set(groups) or panel["role"] != "retrospective_validation_only"
+            or (price_catalog and panel["source_sha256"] != _sha256(Path(price_catalog)))):
+        raise ValueError("Historical price validation inputs disagree with the replay")
+    native = pd.read_csv(path, parse_dates=["utc_start", "utc_end"], dtype={"sequence": str})
+    if (native.isna().any().any() or set(native.area) != set(groups)
+            or not native.source_sha256.eq(MONTH_SHA).all() or not native.unit.eq("EUR/MWh").all()
+            or not np.isfinite(native.value).all()):
+        raise ValueError("Incomplete native price source evidence")
+    for zone, rows in native.groupby("area"):
+        meta = panel["zones"][zone]
+        minutes = meta["native_minutes"]
+        rows = rows.set_index("utc_start", verify_integrity=True).sort_index()
+        if (minutes not in (15, 30, 60) or not rows.native_minutes.eq(minutes).all()
+                or not rows.bidding_zone_eic.eq(BIDDING_ZONE_EIC[zone]).all()
+                or not rows.sequence.eq(meta["sequence"]).all() or len(rows) != meta["native_intervals"]
+                or not rows.index.equals(pd.date_range(first, last, freq=f"{minutes}min", inclusive="left"))
+                or not rows.utc_end.eq(rows.index + pd.Timedelta(minutes=minutes)).all()):
+            raise ValueError(f"Native price interval or source mismatch for {zone}")
+        observed = groups[zone].set_index("utc_start", verify_integrity=True).observed_price_eur_per_mwh
+        _overlap(zone, rows.value.reindex(observed.index, method="ffill"), observed)
+
+
+def _source_quality(inventory):
+    files = inventory["sources"]
+    profiles = [s for s in files if s["dataset"] == "country_demand_and_generation"]
+    missing = Counter()
+    for row in profiles:
+        missing.update(row.get("series_with_null_values", {}))
+    return {
+        "start_utc": inventory["start_utc"], "end_exclusive_utc": inventory["end_exclusive_utc"],
+        "unavailable": {s["source_id"]: s["issue"] for s in files if s["status"] == "unavailable"},
+        "missing_timestamp_quarters": {
+            s["source_id"]: s["missing_timestamp_quarters"] for s in files if s.get("missing_timestamp_quarters")
+        },
+        "generation_and_load_null_native_values": {
+            "load_mw": missing["Load"], "offer_fuel_mw": sum(missing[name] for name in OFFER_PRICES),
+            "all_fields_including_auxiliary_series": sum(missing.values()),
+            "by_file": {s["source_id"]: s["series_with_null_values"]
+                        for s in profiles if s.get("series_with_null_values")},
+        },
+        "base_price_notices": {s["geography"]: s["reuse"] for s in files
+                               if s["dataset"] == "bidding_zone_day_ahead_price" and s["status"] == "available"},
+    }
+
+
 def replay_coverage(replay_dir, output, *, price_catalog=None):
     """Report support for comparing simulated and observed 15-minute prices in a historical run."""
     root = Path(replay_dir)
@@ -154,12 +208,25 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
             or len(groups) != summary["observed_price_zones"]):
         raise ValueError("Price comparison does not match the replay inventory")
     source = _catalog(price_catalog, start, end) if price_catalog else {}
+    panel = summary.get("price_panel")
+    if panel is not None:
+        _validate_panel(root, panel, groups, start, end, price_catalog)
     excluded = summary.get("excluded_price_units", {})
     if set(groups).intersection(excluded):
         raise ValueError("An excluded price unit appears in the comparison")
     zones = {}
     for zone in sorted(set(mapping).union(source, excluded)):
         record = _price_support(zone, mapping, groups.get(zone), timeline)
+        if panel and zone in panel["zones"]:
+            meta = panel["zones"][zone]
+            if (meta["eic"] != BIDDING_ZONE_EIC[zone] or record["replay_price_minutes"] != meta["native_minutes"]):
+                raise ValueError(f"Incorrect source area or price resolution for {zone}")
+            record["validation_source"] = panel["source_id"]
+            record["comparison_basis"] = {
+                "Energy-Charts": "compared_with_energy_charts", "same_catalog": "same_catalog",
+                None: "added_from_catalog",
+            }[meta.get("previous_source")]
+            record["source_sequence"] = meta["sequence"]
         if zone in excluded:
             record["excluded_price_unit"] = excluded[zone]
             record["reasons"].append("missing_or_unsupported_price_unit")
@@ -192,6 +259,27 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
         "catalog_zone_counts": dict(Counter(zones[z]["status"] for z in source)),
         "countries_and_territories": countries, "price_zones": zones,
     }
+    if "base_sources_sha256" in summary:
+        audit = root / "base_sources.json"
+        if _sha256(audit) != summary["base_sources_sha256"]:
+            raise ValueError("Base source inventory changed since replay")
+        inventory = json.loads(audit.read_bytes())
+        if inventory["manifest_sha256"] != summary["market_input_manifest_sha256"]:
+            raise ValueError("Base source inventory refers to a different archive")
+        report["source_quality"] = _source_quality(inventory)
+        report["base_source_status"] = inventory["status_counts"]
+        report["base_price_reuse"] = inventory["price_reuse_counts"]
+        report["replay_sha256"]["base_sources.json"] = summary["base_sources_sha256"]
+    if panel:
+        report["price_evidence"] = {
+            "role": panel["role"], "first_publication_verified": panel["first_publication_verified"],
+            "complete_revision_history": panel["complete_revision_history"],
+            "start_utc": panel["start_utc"], "end_exclusive_utc": panel["end_exclusive_utc"],
+            "native_intervals": sum(row["native_intervals"] for row in panel["zones"].values()),
+            "updates_after_delivery_start": sum(row["updates_after_delivery_start"] for row in panel["zones"].values()),
+            "catalog_sha256": panel["source_sha256"], "energinet": panel["energinet"],
+        }
+        report["replay_sha256"]["native_prices.csv"] = panel["native_prices_sha256"]
     if output is None:
         return report
     output = Path(output)

@@ -53,7 +53,7 @@ def _matched_inputs(folder, summary, actual, mapping):
     return modeled, diagnostic.any(axis=1), sorted(set(actual) - set(shared))
 
 
-def compare_europe(reference, cases, price_catalog, output):
+def compare_europe(reference, cases, price_catalog, output, *, data="data"):
     """Use one observed panel and one union of diagnostic times across every compared run."""
     folders = [Path(p) for p in (reference, *cases)]
     if not cases or len({p.name for p in folders}) != len(folders):
@@ -68,9 +68,13 @@ def compare_europe(reference, cases, price_catalog, output):
     for folder, summary in zip(folders, summaries, strict=True):
         for key in ("market_input_manifest_sha256", "start", "end_exclusive", "calibration_start", "offer_case",
                     "transfer_case", "bus_country_assignments", "day_ahead_exchange_overrides", "grid_interval",
-                    "hvdc_ratings_sha256", "alegro_route_limits", "flow_based_domain"):
+                    "hvdc_ratings_sha256", "alegro_route_limits", "flow_based_domain", "base_sources_sha256",
+                    "input_archive_end_exclusive"):
             if first.get(key) != summary.get(key):
                 raise ValueError(f"Unmatched European comparison setting {key}")
+        for key in ("native_prices_sha256", "source_sha256", "energinet"):
+            if first.get("price_panel", {}).get(key) != summary.get("price_panel", {}).get(key):
+                raise ValueError(f"Unmatched historical price source {key}")
         report = panel if folder == folders[0] else replay_coverage(folder, None, price_catalog=price_catalog)
         _, mapping = _market_map(pd.read_csv(folder / "coverage.csv"), summary)
         model, flags, absent = _matched_inputs(folder, summary, actual, mapping)
@@ -96,6 +100,11 @@ def compare_europe(reference, cases, price_catalog, output):
         "price_catalog_sha256": panel["price_catalog_sha256"],
         "diagnostic_union_utc": [t.isoformat() for t in actual.index[~clean]], "results": results,
     }
+    if "price_panel" in first:
+        from euroenergy.replay_integrity import compare_dispatch
+
+        comparison["schema_version"] = 2
+        comparison["dispatch_panel"] = compare_dispatch(data, folders, summaries, clean, results)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8") as file:

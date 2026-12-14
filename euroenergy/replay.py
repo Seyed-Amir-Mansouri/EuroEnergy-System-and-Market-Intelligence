@@ -2,7 +2,7 @@
 
 import hashlib
 import json
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from io import BytesIO
 from pathlib import Path
 
@@ -14,7 +14,8 @@ from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.grid import MARKET_AREA, apply_hvdc_ratings, bus_weights, load_grid, physical_dispatch
 from euroenergy.history import OFFER_CASES, TIME_ZONES, load_history
-from euroenergy.sources import market_folder
+from euroenergy.replay_archive import verify_replay_sources
+from euroenergy.sources import _sha256, market_folder
 
 
 PRICE_OUTPUT_COLUMNS = [
@@ -127,6 +128,7 @@ def run_replay(
     zone_registry=None, zonal_archive=None, zone_crosswalk=None, reservoir_price_proxy=False,
     settlement_markets=(), settlement_demand=False, danish_folder=None,
     swedish_transfer=False, swedish_hydro=False, italian_market=None, italian_production=False, italian_load=None,
+    validate_prices=False,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -140,6 +142,18 @@ def run_replay(
     if not start <= selected < end:
         raise ValueError("Grid timestamp must fall inside the replay period")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
+    if validate_prices:
+        from euroenergy.replay_prices import END, TIMES, historical_panel
+
+        if not timeline.equals(TIMES) or last != END:
+            raise ValueError("The audited price archive covers only 16–29 March 2026 UTC")
+        if Path(output).exists() and any(Path(output).iterdir()):
+            raise ValueError("Use an empty output directory for an audited historical replay")
+    archive = market_folder(root, source_start, source_end)
+    manifest = archive / "sources.json"
+    inventory = None
+    if manifest.exists() or validate_prices:
+        inventory = verify_replay_sources(root, source_start, source_end)
     grid_dir = Path(root) / "grid"
     if bus_country_assignments is None:
         grid, country_provenance = load_grid(grid_dir), None
@@ -147,7 +161,6 @@ def run_replay(
         from euroenergy.grid_zones import load_grid_with_country_assignments
 
         grid, country_provenance = load_grid_with_country_assignments(grid_dir, bus_country_assignments, first, end)
-    archive = market_folder(root, source_start, source_end)
     assumptions = OFFER_CASES[offer_case]
     history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
     zonal_provenance = None
@@ -300,6 +313,12 @@ def run_replay(
         raise ValueError("No market result was available for the grid interval")
     cleared, available, market_borders = latest
     branches, buses = _grid_interval(physical_grid, market.offers, cleared, available)
+    # These observations are used only after solving every interval.
+    if validate_prices:
+        updated, coverage, native_prices, price_evidence = historical_panel(
+            root, history.prices, history.coverage, timeline,
+        )
+        history = replace(history, prices=updated, coverage=coverage)
     observed_rows = []
     simulated = pd.DataFrame.from_dict(comparison, orient="index")
     observed_to_area = {}
@@ -352,7 +371,6 @@ def run_replay(
     free_exchange = borders.loc[~borders.fixed_trade.astype(bool)]
     exchange_errors = (free_exchange.simulated_exchange_mw - free_exchange.observed_exchange_mw).abs()
     market_unserved = zonal.groupby("area").unserved_mw.sum() / 4
-    manifest = archive / "sources.json"
     manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None
     summary = {
         "study": "historical_reconstruction",
@@ -389,6 +407,16 @@ def run_replay(
         "grid_unserved_mw": float(buses.unserved_mw.sum()),
         "grid_unmodelled_mw": float(buses.unmodelled_injection_mw.sum() + buses.unmodelled_withdrawal_mw.sum()),
     }
+    if inventory is not None:
+        if manifest_sha256 != inventory["manifest_sha256"]:
+            raise ValueError("The archived source manifest changed during replay")
+        audit_path = output / "base_sources.json"
+        audit_path.write_text(json.dumps(inventory, indent=2, allow_nan=False, sort_keys=True) + "\n", encoding="utf-8")
+        summary["base_sources_sha256"] = _sha256(audit_path)
+    if validate_prices:
+        price_path = output / "native_prices.csv"
+        native_prices.to_csv(price_path, index=False)
+        summary["price_panel"] = {**price_evidence, "native_prices_sha256": _sha256(price_path)}
     if country_provenance is not None:
         summary["bus_country_assignments"] = country_provenance
     if splits:

@@ -9,7 +9,7 @@ import pandas as pd
 
 from euroenergy.history import _load_prices
 from euroenergy.replay import _quarter_hour
-from euroenergy.sources import market_folder
+from euroenergy.sources import _sha256, market_folder
 
 
 OBSERVED = "observed_price_eur_per_mwh"
@@ -153,7 +153,15 @@ def run_scorecard(root, replay_dir, source_start, source_end, *, border_spreads=
         not manifest.is_file() or hashlib.sha256(manifest.read_bytes()).hexdigest() != expected_hash
     ):
         raise ValueError("The market archive manifest has changed. Rerun the replay before scoring.")
-    history = _load_prices(archive, pd.date_range(first, end, freq="15min", inclusive="left"))
+    if "base_sources_sha256" in replay:
+        from euroenergy.replay_archive import verify_replay_sources
+
+        audit = replay_dir / "base_sources.json"
+        verified = verify_replay_sources(root, source_start, source_end)
+        if _sha256(audit) != replay["base_sources_sha256"] or json.loads(audit.read_bytes()) != verified:
+            raise ValueError("Archived source records changed since replay")
+    timeline = pd.date_range(first, end, freq="15min", inclusive="left")
+    history = _load_prices(archive, timeline)
     for split in [replay.get("zonal_reconstruction", {}), *replay.get("additional_zonal_reconstructions", [])]:
         if split.get("registry", {}).get("country") == "IT" and "prices" in split:
             from euroenergy.italian_market import italian_prices
@@ -162,8 +170,17 @@ def run_scorecard(root, replay_dir, source_start, source_end, *, border_spreads=
             if evidence != split["prices"]:
                 raise ValueError("Italian price archive changed since replay")
             history.update(italian)
+    if "price_panel" in replay:
+        from euroenergy.replay_prices import historical_panel
+
+        history, _, _, evidence = historical_panel(root, history, pd.read_csv(replay_dir / "coverage.csv"), timeline)
+        evidence["native_prices_sha256"] = _sha256(replay_dir / "native_prices.csv")
+        if evidence != replay["price_panel"]:
+            raise ValueError("Price panel or native observations changed since replay")
     prices = pd.read_csv(replay_dir / "price_comparison.csv")
     prices["utc_start"] = pd.to_datetime(prices.utc_start, utc=True)
+    if "price_panel" in replay and set(prices.observed_zone) != set(history):
+        raise ValueError("Observed zone inventory changed since replay")
     zones = pd.read_csv(replay_dir / "zonal_clearing.csv", usecols=["area", "delivery_timezone"])
     timezones = zones.drop_duplicates().set_index("area", verify_integrity=True).delivery_timezone
     expected_index = pd.date_range(start, end, freq="15min", inclusive="left")
@@ -175,14 +192,17 @@ def run_scorecard(root, replay_dir, source_start, source_end, *, border_spreads=
         records = records.set_index("utc_start", verify_integrity=True).sort_index()
         if not records.index.equals(expected_index):
             raise ValueError(f"Replay prices do not cover the expected timeline for {zone}")
-        same_area = records.geography_match.eq("same_area")
-        if not same_area.all() or zone not in history or not np.isfinite(records[RECONSTRUCTION]).any():
+        if zone not in history:
+            continue
+        archived_prices, native, _ = history[zone]
+        if (("native_minutes" in records and not records.native_minutes.eq(native).all())
+                or not np.allclose(archived_prices.reindex(records.index), records[OBSERVED],
+                                   equal_nan=True, rtol=0, atol=1e-6)):
+            raise ValueError(f"Archived observations for {zone} do not match the replay export")
+        if not records.geography_match.eq("same_area").all() or not np.isfinite(records[RECONSTRUCTION]).any():
             continue
         (area,) = records.model_market_area.unique()
         timezone = timezones[area]
-        archived_prices, native, _ = history[zone]
-        if not np.allclose(archived_prices.reindex(records.index), records[OBSERVED], equal_nan=True):
-            raise ValueError(f"Archived observations for {zone} do not match the replay export")
         estimates = records.assign(**_lagged_prices(archived_prices, records.index, timezone))
         eligible = (
             records.diagnostic_interval.eq(False)
