@@ -214,6 +214,7 @@ def main():
     replay.add_argument("--grid-interval")
     replay.add_argument("--bus-country-assignments", help="Dated operator evidence correcting physical bus countries")
     replay.add_argument("--zone-registry", help="Dated market geography JSON for a split market")
+    replay.add_argument("--planning-registry", help="Verify and label historical market to planning node links")
     replay.add_argument("--zonal-archive", help="Historical ENTSO-E inputs from zonal-archive")
     replay.add_argument("--zone-crosswalk", help="Dated grid-zone-crosswalk output for the split market")
     replay.add_argument("--settlement-market", action="append", nargs=3, default=[],
@@ -318,6 +319,7 @@ def main():
     drivers.add_argument("--grid-interval", help="Single UTC delivery interval for the physical check")
     drivers.add_argument("--output", required=True)
     scenario.add_argument("--inputs", required=True, help="Scenario JSON including dated market and weather assumptions")
+    scenario.add_argument("--planning-registry", help="Check all dated electricity transfer profiles and label zones")
     scenario.add_argument("--start", required=True)
     scenario.add_argument("--end", required=True, help="Exclusive UTC end of the scenario")
     scenario.add_argument("--lookahead-hours", type=int, default=48)
@@ -335,6 +337,7 @@ def main():
     recover.add_argument("--inputs", required=True, help="Original scenario configuration file")
     recover.add_argument("--output", required=True, help="New checkpoint directory for --resume-from")
     extract.add_argument("--scenario-dir", required=True, help="Compact scenario archive directory")
+    extract.add_argument("--planning-registry", help="Verify planning profiles and export historical zone references")
     extract.add_argument("--inputs", required=True, help="Original scenario configuration file")
     extract.add_argument("--start", required=True)
     extract.add_argument("--end", required=True, help="Exclusive UTC end of the export window")
@@ -711,6 +714,7 @@ def main():
             swedish_transfer=args.swedish_transfer, swedish_hydro=args.swedish_hydro,
             italian_market=args.italian_market, italian_production=args.italian_production, italian_load=args.italian_load,
             validate_prices=args.validate_prices, independent_inputs=args.independent_inputs,
+            planning_registry=args.planning_registry,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":
@@ -760,13 +764,15 @@ def main():
             summary = run_chronological_scenario(
                 args.inputs, args.output, args.start, args.end, lookahead_hours=args.lookahead_hours,
                 use_cache=not args.no_cache, variants=args.variant, compact=args.compact, resume_from=args.resume_from,
+                planning_registry=args.planning_registry,
             )
         except (OSError, ValueError, KeyError) as error:
             scenario.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-export":
         try:
-            summary = export_scenario_archive(args.scenario_dir, args.inputs, args.output, args.start, args.end)
+            summary = export_scenario_archive(args.scenario_dir, args.inputs, args.output, args.start, args.end,
+                                              planning_registry=args.planning_registry)
         except (OSError, ValueError, KeyError) as error:
             extract.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

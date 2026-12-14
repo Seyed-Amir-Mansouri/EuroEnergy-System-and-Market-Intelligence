@@ -465,7 +465,7 @@ def _opening_response_usage(config, offers, start, label, quarter, duration, wei
     return tuple(usage)
 
 
-def _export_periods(streams, periods, data, market, stores, demand, available, lower, upper):
+def _export_periods(streams, periods, data, market, stores, demand, available, lower, upper, *, identity=None):
     def frame(field, objects, values):
         index = pd.MultiIndex.from_product([periods, objects], names=["utc_start", field])
         return pd.DataFrame({name: array.ravel() for name, array in values.items()}, index=index).reset_index()
@@ -494,6 +494,11 @@ def _export_periods(streams, periods, data, market, stores, demand, available, l
     if not market.electricity.all():
         exports["prices"]["carrier"] = np.tile(market.carriers, len(periods))
         exports["exchanges"]["received_mw"] = market.received_mw(data["exchange"], data.get(CONVERSION_FACTOR_FIELD)).ravel()
+    if identity is not None:
+        from euroenergy.planning_identity import label_scenario
+
+        exports["storage"] = exports["storage"].join(stores[["area"]], on="store")
+        label_scenario(exports, periods, identity)
     for name, table in exports.items():
         stream = streams[name]
         table.to_csv(stream, header=stream.tell() == 0, index=False, date_format="%Y-%m-%dT%H:%M:%SZ")
@@ -538,7 +543,7 @@ def _restore_compact_checkpoint(source, settings, timeline):
 
 
 def run_chronological_scenario(input_path, output, first, end, *, lookahead_hours=48, use_cache=True, variants=(),
-                               compact=False, resume_from=None):
+                               compact=False, resume_from=None, planning_registry=None):
     began = perf_counter()
     start, stop = map(_quarter_hour, (first, end))
     if start >= stop or not isinstance(lookahead_hours, int) or lookahead_hours < 24:
@@ -551,12 +556,22 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     settings = {"scenario_sha256": hashlib.sha256(raw).hexdigest(), "start": start.isoformat(),
                 "end_exclusive": stop.isoformat(), "lookahead_hours": lookahead_hours, "variants": list(variants),
                 "use_cache": use_cache}
+    identity = None
+    if planning_registry is not None:
+        from euroenergy.planning_identity import bind_scenario, metadata, read_identity
+
+        identity = read_identity(planning_registry)
+        settings["planning_registry_sha256"] = metadata(identity)["canonical_sha256"]
     checkpoint, progress = (_restore_compact_checkpoint(resume_from, settings, timeline)
                             if resume_from is not None else (None, {}))
     config = json.loads(raw)
     if not config.get("name") or not config.get("basis"):
         raise ValueError("Scenario inputs require a name and a description of their basis")
     fixed_relief = _apply_variants(config, variants)
+    if identity is not None:
+        if fixed_relief:
+            raise ValueError("Fixed schedule relief would change the published planning constraints")
+        assignment = bind_scenario(identity, config, start, stop)
     market = _scenario_market(config, start)
     areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
     electricity = market.electricity if not market.electricity.all() else slice(None)
@@ -878,7 +893,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         combined = {field: np.concatenate([item[0][field] for item in batch]) for field in data}
                         tables = [np.concatenate(parts) for parts in zip(*(item[1] for item in batch), strict=True)]
                         periods = timeline[batch_start:offset + n]
-                        _export_periods(streams, periods, combined, market, stores, *tables)
+                        _export_periods(streams, periods, combined, market, stores, *tables, identity=identity)
                         batch, batch_start = [], offset + n
                 initial = np.clip(data["energy"][-1], 0, maximum)
                 initial[np.abs(initial) <= 1e-8] = 0
@@ -968,6 +983,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
             "export_format": "window_archive_v1" if compact else "csv",
             "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
         }
+        if identity is not None:
+            report["planning_assignment"] = assignment
         for name, columns in carriers.items():
             report[f"{name}_areas"] = market.areas[columns].tolist()
             report[f"{name}_balance"] = carrier_totals[name]
@@ -1047,7 +1064,7 @@ def _load_archive_window(archive, window, fields, has_balance_fields):
         return arrays
 
 
-def export_scenario_archive(scenario_dir, input_path, output, first, end):
+def export_scenario_archive(scenario_dir, input_path, output, first, end, *, planning_registry=None):
     """Reconstruct standard quarter-hour CSV exports for a selected archive window."""
     root, output = Path(scenario_dir), Path(output)
     if output.resolve() == root.resolve():
@@ -1062,6 +1079,16 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
         raise ValueError("The export window must be nonempty and within the solved scenario")
 
     config = json.loads(raw)
+    identity = None
+    if planning_registry is not None or "planning_assignment" in summary:
+        from euroenergy.planning_identity import REGISTRY, bind_scenario, read_identity
+
+        identity = read_identity(planning_registry if planning_registry is not None else REGISTRY)
+        if _apply_variants(config, tuple(summary["variants"])):
+            raise ValueError("Planning export requires unmodified transfer limits")
+        assignment = bind_scenario(identity, config, archived_start, archived_stop)
+        if summary.get("planning_assignment", assignment) != assignment:
+            raise ValueError("Planning registry differs from the solved archive")
     market = _scenario_market(config, archived_start)
     stores = _stores(config.get("storage", {}))
     selected = calendar.loc[calendar.utc_start.lt(stop) & calendar.utc_end.gt(start)]
@@ -1074,6 +1101,8 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
     report.update(study="conditional_chronological_scenario_export", start=start.isoformat(),
                   end_exclusive=stop.isoformat(), intervals=int((stop - start) / pd.Timedelta(minutes=15)),
                   export_format="csv")
+    if identity is not None:
+        report["planning_assignment"] = assignment
     for name, columns in _additional_carriers(market).items():
         report[f"{name}_areas"] = market.areas[columns].tolist()
     if config["market"].get("prosumer_parent_areas"):
@@ -1096,7 +1125,7 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
                     cached_window = entry.window
                 data = {name: arrays[name][:entry.intervals][within] for name in window_fields}
                 inputs = [arrays[name][:entry.intervals][within] for name in MARKET_INPUT_FIELDS]
-                _export_periods(streams, periods[within], data, market, stores, *inputs)
+                _export_periods(streams, periods[within], data, market, stores, *inputs, identity=identity)
         (temp / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         for name in (*filenames, "summary.json"):
             (temp / name).replace(output / name)

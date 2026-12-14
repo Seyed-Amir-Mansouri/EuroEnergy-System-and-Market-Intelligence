@@ -128,7 +128,7 @@ def run_replay(
     zone_registry=None, zonal_archive=None, zone_crosswalk=None, reservoir_price_proxy=False,
     settlement_markets=(), settlement_demand=False, danish_folder=None,
     swedish_transfer=False, swedish_hydro=False, italian_market=None, italian_production=False, italian_load=None,
-    validate_prices=False, independent_inputs=False,
+    validate_prices=False, independent_inputs=False, planning_registry=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -239,6 +239,12 @@ def run_replay(
         splits.append(evidence)
     elif italian_production or italian_load:
         raise ValueError("Italian sensitivities require the Italian registry and crosswalk")
+    identity = None
+    if planning_registry is not None:
+        from euroenergy.planning_identity import bind_replay, label_replay, read_identity
+
+        identity = read_identity(planning_registry)
+        assignment = bind_replay(identity, splits, first, end, history.demand.columns, history.corridors)
     physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     routes = None
     corridors, positions = history.corridors, None
@@ -382,8 +388,14 @@ def run_replay(
         stamp.tz_convert(zone).isoformat()
         for stamp, zone in zip(zonal.utc_start, zonal.delivery_timezone, strict=True)
     ]
-    zonal.to_csv(output / "zonal_clearing.csv", index=False)
     borders = pd.concat(border_rows, ignore_index=True)
+    if identity is not None:
+        label_replay(zonal, "area", identity)
+        for endpoint in ("origin", "destination"):
+            label_replay(borders, endpoint, identity, endpoint + "_")
+        for frame in dispatch_rows:
+            label_replay(frame, "area", identity)
+    zonal.to_csv(output / "zonal_clearing.csv", index=False)
     borders.to_csv(output / "border_exchanges.csv", index=False)
     _write_rows(output / "generation_dispatch.csv", dispatch_rows)
     observations = pd.concat(observed_rows, ignore_index=True) if observed_rows else pd.DataFrame(
@@ -450,6 +462,8 @@ def run_replay(
         summary["price_panel"] = {**price_evidence, "native_prices_sha256": _sha256(price_path)}
     if country_provenance is not None:
         summary["bus_country_assignments"] = country_provenance
+    if identity is not None:
+        summary["planning_assignment"] = assignment
     if splits:
         summary["zonal_reconstruction"] = splits[0]
     if len(splits) > 1:
