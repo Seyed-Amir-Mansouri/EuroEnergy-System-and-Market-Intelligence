@@ -31,6 +31,7 @@ from euroenergy.montenegro_schedule import run_montenegro_schedule_audit
 from euroenergy.price_drivers import run_price_driver_study
 from euroenergy.regional_grid import run_swiss_grid_replay
 from euroenergy.replay import run_replay
+from euroenergy.rte_assets import run_rte_asset_audit
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scenario_adequacy import screen_scenario_adequacy
 from euroenergy.scenario_audit import audit_scenario_archive
@@ -71,6 +72,7 @@ def main():
     seed = commands.add_parser("scenario-seed", help="Build illustrative scenario inputs from a replay day or week")
     scenario_grid = commands.add_parser("scenario-grid-check", help="Check solved scenario intervals on the nodal grid")
     grid_zones = commands.add_parser("grid-zone-crosswalk", help="Audit dated bidding-zone assignments for grid buses")
+    rte_assets = commands.add_parser("rte-asset-audit", help="Reconcile RTE plant, storage and electrical site identifiers")
     tyndp = commands.add_parser("tyndp-reference", help="Import TYNDP 2026 electricity market demand and transfer limits")
     tyndp_weather = commands.add_parser("tyndp-weather", help="Import TYNDP 2026 PECD factors and hydro data")
     tyndp_supply = commands.add_parser("tyndp-supply", help="Import TYNDP 2026 generation and storage capacities")
@@ -205,6 +207,9 @@ def main():
     grid_zones.add_argument("--at", required=True, help="UTC time at which the boundaries must apply")
     grid_zones.add_argument("--as-of", help="Optional UTC cutoff for when the boundary data was available")
     grid_zones.add_argument("--output", required=True, help="Directory for the crosswalk CSV and receipt")
+    rte_assets.add_argument("--manifest", required=True, help="JSON manifest of checksummed RTE registers and publications")
+    rte_assets.add_argument("--as-of", help="Optional UTC cutoff for when the source bytes were available")
+    rte_assets.add_argument("--output", required=True, help="Directory for the asset, identifier and coverage outputs")
     day_ahead.add_argument("--inputs", required=True, help="Directory containing the market and forecast inputs")
     day_ahead.add_argument("--as-of", required=True, help="UTC information cutoff before the auction")
     day_ahead.add_argument("--auction-close", required=True, help="UTC auction gate closure")
@@ -459,6 +464,12 @@ def main():
             summary = run_grid_zone_crosswalk(args.grid_dir, args.boundaries, args.output, args.at, as_of=args.as_of)
         except (OSError, ValueError, KeyError) as error:
             grid_zones.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "rte-asset-audit":
+        try:
+            summary = run_rte_asset_audit(args.manifest, args.output, as_of=args.as_of)
+        except (OSError, ValueError, KeyError) as error:
+            rte_assets.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario":
         try:
