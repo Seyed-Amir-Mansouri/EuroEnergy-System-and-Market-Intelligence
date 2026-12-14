@@ -8,7 +8,7 @@ import pytest
 
 from euroenergy.planning_audit import _aggregate, _check_limits, _incidence
 from euroenergy.planning_identity import (
-    REGISTRY, bind_replay, bind_scenario, label_replay, label_scenario, read_identity, validate_limits,
+    REGISTRY, bind_archive, bind_replay, bind_scenario, label_replay, label_scenario, read_identity, validate_limits,
 )
 from euroenergy.planning_registry import infer, limit_digest
 from euroenergy.scenario_run import BALANCE_FIELDS, EXPORTS, _export_periods
@@ -71,6 +71,35 @@ def _example():
               "storage": {"ITS1:test": {"area": "ITS1"}},
               "phases": [{"from_utc": phase["from_utc"], "profiles_by_month": ["2026"]*12}]}
     return identity, config
+
+
+def test_matched_envelope_alters_only_the_horizon_and_hashes_source(tmp_path):
+    from euroenergy.planning_benchmark import opening_input
+    from euroenergy.sources import _sha256
+
+    original = tmp_path / "input.json"
+    original.write_bytes(b'{"data":[1.25,2]}')
+    bounds = {"start": "2026-03-01T00:00Z", "end_exclusive": "2026-03-02T00:00Z"}
+    (tmp_path / "summary.json").write_text(json.dumps(bounds | {"scenario_sha256": _sha256(original)}))
+    matched = tmp_path / "matched.json"
+    assert opening_input(original, tmp_path, matched) == opening_input(original, tmp_path) == _sha256(matched)
+    assert json.loads(matched.read_bytes()) == {"storage_minimum_envelope_utc": bounds, "data": [1.25, 2]}
+    original.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="original scenario"):
+        opening_input(original, tmp_path)
+
+
+def test_archive_binding_checks_the_original_time_span_and_rejects_relabelled_summaries():
+    identity, config = _example()
+    summary = {"start": "2026-03-01T00:00Z", "end_exclusive": "2026-03-02T00:00Z"}
+    legacy = bind_archive(identity, config, summary)
+    summary["planning_assignment"] = legacy
+    assert bind_archive(identity, config, summary) == legacy
+    with pytest.raises(ValueError, match="horizon"):
+        bind_archive(identity, config, summary | {"end_exclusive": "2028-01-01T00:15Z"})
+    summary["planning_assignment"] = legacy | {"bidding_zone_to_node": {"IT-Calabria": "ITS1"}}
+    with pytest.raises(ValueError, match="registry differs"):
+        bind_archive(identity, config, summary)
 
 
 def test_phase_direction_and_asset_guards():

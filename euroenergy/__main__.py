@@ -344,6 +344,7 @@ def main():
     extract.add_argument("--output", required=True)
     audit.add_argument("--scenario-dir", required=True, help="Completed compact scenario archive directory")
     audit.add_argument("--inputs", required=True, help="Original scenario configuration file")
+    audit.add_argument("--planning-registry", help="Check dated market and planning identities in the archive")
     audit.add_argument("--output", required=True, help="Audit report JSON file")
     compare.add_argument("--baseline", required=True, help="Baseline compact scenario archive directory")
     compare.add_argument("--candidate", required=True, help="Alternative compact scenario archive directory")
@@ -784,7 +785,8 @@ def main():
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-audit":
         try:
-            summary = audit_scenario_archive(args.scenario_dir, args.inputs, args.output)
+            summary = audit_scenario_archive(args.scenario_dir, args.inputs, args.output,
+                                             planning_registry=args.planning_registry)
         except (BadZipFile, OSError, ValueError, KeyError) as error:
             audit.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

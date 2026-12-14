@@ -111,6 +111,14 @@ def bind_scenario(identity, config, start, stop):
     return metadata(identity)
 
 
+def bind_archive(identity, config, summary):
+    start, stop = (pd.Timestamp(summary[key]) for key in ("start", "end_exclusive"))
+    assignment = bind_scenario(identity, config, start, stop)
+    if summary.get("planning_assignment", assignment) != assignment:
+        raise ValueError("Planning registry differs from the solved archive")
+    return assignment
+
+
 def label_replay(frame, column, identity, prefix=""):
     by_zone = identity["bidding_zone_to_node"]
     selected = frame[column].where(frame[column].isin(by_zone))

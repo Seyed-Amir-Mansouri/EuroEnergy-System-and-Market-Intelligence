@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from euroenergy.planning_identity import REGISTRY, bind_scenario, read_identity
+from euroenergy.planning_identity import REGISTRY, bind_archive, read_identity
 from euroenergy.scenario_run import (
     ARCHIVE_NAME, BALANCE_FIELDS, INDEX_NAME, _load_archive_window, _read_archive_index,
     _scenario_market, _stores, _timeline_profiles,
@@ -76,7 +76,7 @@ def audit(plan, inputs, root, output):
     start, stop = pd.Timestamp(summary["start"]), pd.Timestamp(summary["end_exclusive"])
     calendar = _read_archive_index(root, summary)
     config = json.loads(inputs.read_bytes())
-    assignment = bind_scenario(identity, config, start, stop)
+    assignment = bind_archive(identity, config, summary)
     market = _scenario_market(config, start)
     stores = _stores(config["storage"])
     areas, borders = market.areas, market.corridors

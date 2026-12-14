@@ -1,6 +1,7 @@
 """Cross-check registry-enabled runs against the original market and continuous dispatch."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -8,11 +9,35 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
+from euroenergy.bidding_zones import BIDDING_ZONE_EIC
 from euroenergy.planning_identity import REGISTRY, metadata, read_identity
 from euroenergy.scenario_run import (
     ARCHIVE_NAME, INDEX_NAME, MARKET_INPUT_FIELDS, WINDOW_FIELDS, _load_archive_window,
 )
 from euroenergy.sources import _sha256
+
+
+def opening_input(source, scenario, output=None):
+    """Derive or independently hash the opening experiment with the original storage horizon."""
+    from contextlib import nullcontext
+
+    master = json.loads((scenario / "summary.json").read_bytes())
+    if _sha256(source) != master["scenario_sha256"]:
+        raise ValueError("Opening experiment needs the original scenario inputs")
+    bounds = {k: master[k] for k in ("start", "end_exclusive")}
+    prefix = b'{"storage_minimum_envelope_utc":' + json.dumps(bounds).encode() + b','
+    digest = hashlib.sha256(prefix)
+    with source.open("rb") as src:
+        if src.read(1) != b"{":
+            raise ValueError("Expected the archived JSON object")
+        with (output.open("xb") if output is not None else nullcontext()) as stream:
+            if stream:
+                stream.write(prefix)
+            while chunk := src.read(1024 * 1024):
+                digest.update(chunk)
+                if stream:
+                    stream.write(chunk)
+    return digest.hexdigest()
 
 
 def _check_assignment(folder, assignment):
@@ -40,7 +65,9 @@ def _replay(original, linked, assignment):
         pd.testing.assert_frame_equal(reference, annotated[reference.columns], check_exact=True)
         for endpoint in (["area"] if "area" in reference else ["origin", "destination"]):
             prefix = "" if endpoint == "area" else endpoint + "_"
-            if not annotated[endpoint].map(mapping).equals(annotated[prefix + "reference_planning_node"]):
+            zones = annotated[endpoint].where(annotated[endpoint].isin(mapping))
+            if (not zones.map(mapping).equals(annotated[prefix + "reference_planning_node"])
+                    or not zones.map(BIDDING_ZONE_EIC).equals(annotated[prefix + "bidding_zone_eic"])):
                 raise ValueError(f"Unmatched planning label in {key}")
         result[name] = {"identical_original_rows": len(reference), "sha256": _sha256(linked / name)}
     return result
@@ -52,14 +79,16 @@ def _first_window(root):
                                                  "minimum_energy_mwh", "maximum_energy_mwh", "inflow_mw"), True)
 
 
-def _reproduce_day(scenario, work, assignment):
+def _reproduce_day(scenario, work, assignment, inputs):
     original = _first_window(scenario)
     master = json.loads((scenario / "summary.json").read_bytes())
+    expected = {"short": master["scenario_sha256"], "matched": opening_input(inputs, scenario)}
     report = {}
     for label, folder in (("short", "solve-01"), ("matched", "solve-02")):
         path = work / folder
         result = _check_assignment(path, assignment)
-        if (result["start"] != master["start"] or result["areas"] != master["areas"]
+        if (result["scenario_sha256"] != expected[label] or result["variants"] or master["variants"]
+                or result["start"] != master["start"] or result["areas"] != master["areas"]
                 or result["intervals"] != 192 or result["lookahead_hours"] != 48):
             raise ValueError("Expected the same 48-hour opening window")
         if label == "matched" and result["storage_minimum_envelope_utc"] != {
@@ -67,7 +96,11 @@ def _reproduce_day(scenario, work, assignment):
         }:
             raise ValueError("Different storage horizon")
         fresh = _first_window(path)
+        if any(fresh[k].shape != v.shape for k, v in original.items()):
+            raise ValueError("Different opening window shape")
         maxima = {k: float(np.max(np.abs(fresh[k] - v))) for k, v in original.items()}
+        if not np.isfinite(list(maxima.values())).all():
+            raise ValueError("Non-finite opening window")
         if label == "matched" and max(maxima.values()) > 1e-6:
             raise ValueError("Full-horizon opening solution differs from the original")
         report[label] = {"scenario_sha256": result["scenario_sha256"], "max_difference": maxima,
@@ -89,7 +122,9 @@ def _switch(directory, assignment):
             raise ValueError(f"Wrong planning year on {table}")
         for endpoint in (["area"] if table != "exchanges" else ["origin", "destination"]):
             prefix = "" if endpoint == "area" else endpoint + "_"
-            if not rows[endpoint].map(labels).equals(rows[prefix + "historical_zone_reference"]):
+            zones = rows[endpoint].map(labels)
+            if (not zones.equals(rows[prefix + "historical_zone_reference"])
+                    or not zones.map(BIDDING_ZONE_EIC).equals(rows[prefix + "historical_zone_eic"])):
                 raise ValueError("Different historical reference")
         report[table] = len(rows)
     for link in ("ITCA--ITS1", "ITCA--ITSI"):
@@ -121,7 +156,7 @@ def _coverage(audit, identity):
             "nodes": inventory}
 
 
-def benchmark(scenario, original, work, output):
+def benchmark(scenario, original, work, output, inputs):
     identity = read_identity(REGISTRY)
     assignment = metadata(identity)
     audit = json.loads((work / "audit-01.json").read_bytes())
@@ -133,7 +168,7 @@ def benchmark(scenario, original, work, output):
               "continuous": {k: v for k, v in audit.items() if k != "phases"},
               "audit_sha256": _sha256(work / "audit-01.json"),
               "replay": _replay(original, work / "replay-01", assignment),
-              "opening_window": _reproduce_day(scenario, work, assignment),
+              "opening_window": _reproduce_day(scenario, work, assignment, inputs),
               "year_boundary_export_rows": _switch(work / "switch-01", assignment), **_coverage(audit, identity)}
     with output.open("x", encoding="utf-8") as file:
         file.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
@@ -142,8 +177,9 @@ def benchmark(scenario, original, work, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scenario-dir", type=Path, required=True)
+    parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--original-replay", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    benchmark(args.scenario_dir, args.original_replay, args.work, args.output)
+    benchmark(args.scenario_dir, args.original_replay, args.work, args.output, args.inputs)

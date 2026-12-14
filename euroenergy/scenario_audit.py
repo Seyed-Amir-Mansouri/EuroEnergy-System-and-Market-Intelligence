@@ -130,7 +130,7 @@ def _window_metrics(data, market, stores, storage_area, dated):
     }
 
 
-def audit_scenario_archive(scenario_dir, input_path, output):
+def audit_scenario_archive(scenario_dir, input_path, output, *, planning_registry=None):
     """Check committed dispatch and constraints without rerunning the scenario."""
     root, input_path, output = map(Path, (scenario_dir, input_path, output))
     archive_path, index_path, summary_path = (root / name for name in (ARCHIVE_NAME, INDEX_NAME, "summary.json"))
@@ -143,7 +143,15 @@ def audit_scenario_archive(scenario_dir, input_path, output):
         raise ValueError("The input configuration must match the solved scenario")
     index = _read_archive_index(root, summary)
     config = json.loads(raw)
-    _apply_variants(config, summary.get("variants", []))
+    fixed_relief = _apply_variants(config, summary.get("variants", []))
+    assignment = None
+    if planning_registry is not None or "planning_assignment" in summary:
+        from euroenergy.planning_identity import REGISTRY, bind_archive, read_identity
+
+        registry = Path(planning_registry) if planning_registry is not None else REGISTRY
+        if output.resolve() == registry.resolve() or fixed_relief:
+            raise ValueError("Planning audit requires a separate report and unmodified transfer limits")
+        assignment = bind_archive(read_identity(registry), config, summary)
     start, stop = map(_quarter_hour, (summary["start"], summary["end_exclusive"]))
     market = _scenario_market(config, start)
     areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
@@ -272,6 +280,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                 or not isclose(used_carbon, declared.get("used", np.inf), rel_tol=1e-12, abs_tol=1e-6)):
             raise ValueError("Recomputed synthetic fuel carbon tonnes differ from the archive summary")
         report["synthetic_fuel_carbon_tonnes"] = {"limit": carbon.remaining, "used": used_carbon}
+    if assignment is not None:
+        report["planning_assignment"] = assignment
     if targets is not None:
         report["reservoir_target_checks"] = targets.report(summary)
     if water_values is not None:

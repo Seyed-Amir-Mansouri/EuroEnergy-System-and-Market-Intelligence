@@ -1081,14 +1081,12 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end, *, pla
     config = json.loads(raw)
     identity = None
     if planning_registry is not None or "planning_assignment" in summary:
-        from euroenergy.planning_identity import REGISTRY, bind_scenario, read_identity
+        from euroenergy.planning_identity import REGISTRY, bind_archive, read_identity
 
         identity = read_identity(planning_registry if planning_registry is not None else REGISTRY)
         if _apply_variants(config, tuple(summary["variants"])):
             raise ValueError("Planning export requires unmodified transfer limits")
-        assignment = bind_scenario(identity, config, archived_start, archived_stop)
-        if summary.get("planning_assignment", assignment) != assignment:
-            raise ValueError("Planning registry differs from the solved archive")
+        assignment = bind_archive(identity, config, summary)
     market = _scenario_market(config, archived_start)
     stores = _stores(config.get("storage", {}))
     selected = calendar.loc[calendar.utc_start.lt(stop) & calendar.utc_end.gt(start)]

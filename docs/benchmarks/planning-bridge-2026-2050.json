@@ -1,0 +1,2619 @@
+{
+  "schema_version": 1,
+  "scope": "Historical identity and physical planning compatibility",
+  "continuous": {
+    "schema_version": 1,
+    "assignment": {
+      "schema_version": 1,
+      "canonical_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+      "basis": "inferred_planning_correspondence",
+      "bidding_zone_to_node": {
+        "DK1": "DKW1",
+        "DK2": "DKE1",
+        "IT-Calabria": "ITCA",
+        "IT-Centre-North": "ITCN",
+        "IT-Centre-South": "ITCS",
+        "IT-North": "ITN1",
+        "IT-Sardinia": "ITSA",
+        "IT-Sicily": "ITSI",
+        "IT-South": "ITS1",
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3",
+        "SE1": "SE01",
+        "SE2": "SE02",
+        "SE3": "SE03",
+        "SE4": "SE04"
+      },
+      "historical_reference": {
+        "NO": {
+          "control_area": "Statnett",
+          "capacity_calculation_region": "Nordic",
+          "coupling": "SDAC",
+          "market_time_unit_minutes": 15,
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z",
+          "file": "norway-market-march-2026.json",
+          "sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+          "bidding_zone_eic": {
+            "NO1": "10YNO-1--------2",
+            "NO2": "10YNO-2--------T",
+            "NO3": "10YNO-3--------J",
+            "NO4": "10YNO-4--------9",
+            "NO5": "10Y1001A1001A48H"
+          }
+        },
+        "SE": {
+          "control_area": "Svenska kraftn\u00e4t",
+          "capacity_calculation_region": "Nordic",
+          "coupling": "SDAC",
+          "market_time_unit_minutes": 15,
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z",
+          "file": "sweden-market-march-2026.json",
+          "sha256": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+          "bidding_zone_eic": {
+            "SE1": "10Y1001A1001A44P",
+            "SE2": "10Y1001A1001A45N",
+            "SE3": "10Y1001A1001A46L",
+            "SE4": "10Y1001A1001A47J"
+          }
+        },
+        "DK": {
+          "control_area": "Energinet",
+          "capacity_calculation_region": "Nordic",
+          "coupling": "SDAC",
+          "market_time_unit_minutes": 15,
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z",
+          "file": "denmark-market-march-2026.json",
+          "sha256": "1353041b06e3d496c20ac799ae9da34e966301607df840f1b8c271b3331b1c41",
+          "bidding_zone_eic": {
+            "DK1": "10YDK-1--------W",
+            "DK2": "10YDK-2--------M"
+          }
+        },
+        "IT": {
+          "control_area": "Terna",
+          "capacity_calculation_region": "Italy North and Greece-Italy (external interfaces)",
+          "coupling": "SDAC",
+          "market_time_unit_minutes": 15,
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z",
+          "file": "italy-market-march-2026.json",
+          "sha256": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a",
+          "bidding_zone_eic": {
+            "IT-North": "10Y1001A1001A73I",
+            "IT-Centre-North": "10Y1001A1001A70O",
+            "IT-Centre-South": "10Y1001A1001A71M",
+            "IT-South": "10Y1001A1001A788",
+            "IT-Calabria": "10Y1001C--00096J",
+            "IT-Sicily": "10Y1001A1001A75E",
+            "IT-Sardinia": "10Y1001A1001A74G"
+          }
+        }
+      },
+      "planning_phase_starts": [
+        "2026-01-01T00:00Z",
+        "2028-01-01T00:00Z",
+        "2030-01-01T00:00Z",
+        "2035-01-01T00:00Z",
+        "2040-01-01T00:00Z",
+        "2050-01-01T00:00Z"
+      ]
+    },
+    "start": "2026-12-03T23:00:00+00:00",
+    "end_exclusive": "2050-12-31T23:00:00+00:00",
+    "scenario_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+    "index_sha256": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+    "summary_sha256": "78c72849efd4ca97d3288db2725d3a26f01858ee9ced670e04fd5772b3adcac4",
+    "areas": 120,
+    "offers": 1224,
+    "storage_units": 141,
+    "corridors": 192,
+    "quarters": 844224,
+    "unserved_mwh": 69563932.71094006,
+    "windows": 8794,
+    "archive_sha256": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325"
+  },
+  "audit_sha256": "9638cecf96b6b950a4f51403f69b47c90c2b17c58a77462cf1fc2932d1d72702",
+  "replay": {
+    "price_comparison.csv": "4bc7675e0c91766e37f163a76137113f9088817beb2d3b88e6ebe79fdac20d64",
+    "native_prices.csv": "d99c79afcb78647550a9a73acdaaa2f7339b96c404b4f64b1be8b7b740f33f8d",
+    "grid_borders.csv": "202c49da8d7e8dfd896b86fa9d53478660519a2690e06e9c0e4cc8674d79236f",
+    "grid_branches.csv": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+    "grid_redispatch.csv": "2cca0d91ec789fc9cabeae57fa27d1f94bb27e84a45e3e1d35837c6384b47434",
+    "zonal_clearing.csv": {
+      "identical_original_rows": 31584,
+      "sha256": "05573dadeacbcaf211db9d56fcb07a6821c80b51b7b8b102b3711bcb502d8938"
+    },
+    "generation_dispatch.csv": {
+      "identical_original_rows": 286944,
+      "sha256": "c8dde34e4f72123a7b7ebd7c493ca4595f5084dfafd0e22b8162f9027a6e1684"
+    },
+    "border_exchanges.csv": {
+      "identical_original_rows": 61824,
+      "sha256": "1384d8ced5ddf84cd4e5940d6499106b48799bcb3ae5bb5bd6747f8240d03543"
+    }
+  },
+  "opening_window": {
+    "short": {
+      "scenario_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+      "max_difference": {
+        "price": 0.0,
+        "unserved": 0.0,
+        "generation": 0.0,
+        "exchange": 0.0,
+        "charge": 0.0,
+        "discharge": 0.0,
+        "energy": 4964.823495272547,
+        "spill": 0.0,
+        "unmodelled_generation_mw": 0.0,
+        "unmodelled_absorption_mw": 0.0,
+        "demand": 0.0,
+        "available": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "initial_mwh": 4964.823495272547,
+        "minimum_energy_mwh": 9929.646990544628,
+        "maximum_energy_mwh": 0.0,
+        "inflow_mw": 0.0
+      },
+      "committed_quarters": 96,
+      "lookahead_quarters": 192,
+      "changed_openings": 1
+    },
+    "matched": {
+      "scenario_sha256": "2fa2a24d0aebbec511de7989c1f47b38b990f50d3b5ba7945c30c94481717b9d",
+      "max_difference": {
+        "price": 0.0,
+        "unserved": 0.0,
+        "generation": 0.0,
+        "exchange": 0.0,
+        "charge": 0.0,
+        "discharge": 0.0,
+        "energy": 0.0,
+        "spill": 0.0,
+        "unmodelled_generation_mw": 0.0,
+        "unmodelled_absorption_mw": 0.0,
+        "demand": 0.0,
+        "available": 0.0,
+        "lower": 0.0,
+        "upper": 0.0,
+        "initial_mwh": 0.0,
+        "minimum_energy_mwh": 0.0,
+        "maximum_energy_mwh": 0.0,
+        "inflow_mw": 0.0
+      },
+      "committed_quarters": 96,
+      "lookahead_quarters": 192,
+      "changed_openings": 0
+    }
+  },
+  "year_boundary_export_rows": {
+    "prices": 960,
+    "generation": 9792,
+    "storage": 1128,
+    "exchanges": 1536
+  },
+  "by_phase": {
+    "2026": {
+      "quarters": 37732,
+      "max_balance_error_mw": 4.3655745685100555e-11,
+      "totals": {
+        "demand_mwh": 4170097383.0867057,
+        "generation_mwh": 3722439015.1924114,
+        "charge_mwh": 52163509.59510079,
+        "discharge_mwh": 491809303.1168972,
+        "net_imports_mwh": -4.470348358154297e-08,
+        "unserved_mwh": 8012574.3724965565,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "active_corridors": 109,
+      "nodes_with_connected_path": 57,
+      "used_corridors": 109,
+      "reference_totals": {
+        "demand_mwh": 755616241.1692414,
+        "generation_mwh": 514386352.33657414,
+        "charge_mwh": 4248240.3419385,
+        "discharge_mwh": 238967023.68163824,
+        "net_imports_mwh": -11722.466461973265,
+        "unserved_mwh": 6522827.959429451,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      }
+    },
+    "2028": {
+      "quarters": 70176,
+      "max_balance_error_mw": 1.2823875294998288e-10,
+      "totals": {
+        "demand_mwh": 7270002368.084947,
+        "generation_mwh": 6591121786.402618,
+        "charge_mwh": 231332434.35739246,
+        "discharge_mwh": 907278310.2344859,
+        "net_imports_mwh": 1.043081283569336e-07,
+        "unserved_mwh": 2934705.8052337198,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "active_corridors": 115,
+      "nodes_with_connected_path": 59,
+      "used_corridors": 115,
+      "reference_totals": {
+        "demand_mwh": 1397827195.1630003,
+        "generation_mwh": 917624588.9326903,
+        "charge_mwh": 25712325.286807857,
+        "discharge_mwh": 429609927.39215,
+        "net_imports_mwh": 73395461.71804261,
+        "unserved_mwh": 2909542.406924519,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      }
+    },
+    "2030": {
+      "quarters": 175296,
+      "max_balance_error_mw": 7.057678885757923e-10,
+      "totals": {
+        "demand_mwh": 21152148360.871742,
+        "generation_mwh": 19220805395.608673,
+        "charge_mwh": 1073171376.3134882,
+        "discharge_mwh": 2996628199.103919,
+        "net_imports_mwh": -5.960464477539063e-08,
+        "unserved_mwh": 7886142.472647969,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "active_corridors": 125,
+      "nodes_with_connected_path": 64,
+      "used_corridors": 123,
+      "reference_totals": {
+        "demand_mwh": 3814410979.3917136,
+        "generation_mwh": 2412754292.3689175,
+        "charge_mwh": 130825847.28190845,
+        "discharge_mwh": 1167974703.8210218,
+        "net_imports_mwh": 357363234.53114253,
+        "unserved_mwh": 7144595.952539967,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      }
+    },
+    "2035": {
+      "quarters": 175296,
+      "max_balance_error_mw": 4.147295840084553e-10,
+      "totals": {
+        "demand_mwh": 25349098069.45592,
+        "generation_mwh": 23770944043.707577,
+        "charge_mwh": 1585098885.2857428,
+        "discharge_mwh": 3150217353.365651,
+        "net_imports_mwh": 1.043081283569336e-06,
+        "unserved_mwh": 13035557.668443104,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "active_corridors": 149,
+      "nodes_with_connected_path": 82,
+      "used_corridors": 143,
+      "reference_totals": {
+        "demand_mwh": 4478559625.399773,
+        "generation_mwh": 2928375132.0683413,
+        "charge_mwh": 204024404.7409499,
+        "discharge_mwh": 1055157934.5812751,
+        "net_imports_mwh": 686988163.1003937,
+        "unserved_mwh": 12062800.3907113,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      }
+    },
+    "2040": {
+      "quarters": 350688,
+      "max_balance_error_mw": 2.1973391994833946e-09,
+      "totals": {
+        "demand_mwh": 60564584295.4646,
+        "generation_mwh": 57543256191.806335,
+        "charge_mwh": 4054608630.2159896,
+        "discharge_mwh": 7042174877.0394125,
+        "net_imports_mwh": 3.2186508178710938e-06,
+        "unserved_mwh": 33761856.83483856,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "active_corridors": 162,
+      "nodes_with_connected_path": 94,
+      "used_corridors": 157,
+      "reference_totals": {
+        "demand_mwh": 9621225045.437963,
+        "generation_mwh": 6348285075.8497505,
+        "charge_mwh": 508516507.21298224,
+        "discharge_mwh": 2206462870.827204,
+        "net_imports_mwh": 1545817643.3884225,
+        "unserved_mwh": 29175962.585575756,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      }
+    },
+    "2050": {
+      "quarters": 35036,
+      "max_balance_error_mw": 6.111804395914078e-10,
+      "totals": {
+        "demand_mwh": 7553702278.035702,
+        "generation_mwh": 7264305298.074709,
+        "charge_mwh": 485533415.27430224,
+        "discharge_mwh": 770997299.6780111,
+        "net_imports_mwh": 5.960464477539063e-08,
+        "unserved_mwh": 3933095.5572801526,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "active_corridors": 176,
+      "nodes_with_connected_path": 106,
+      "used_corridors": 170,
+      "reference_totals": {
+        "demand_mwh": 1169525762.865381,
+        "generation_mwh": 874127904.9385089,
+        "charge_mwh": 62739113.45501196,
+        "discharge_mwh": 227059752.52361917,
+        "net_imports_mwh": 127888302.12007153,
+        "unserved_mwh": 3188916.738192747,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      }
+    }
+  },
+  "nodes": {
+    "AL00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 222011843.69452998,
+      "generation_mwh": 143189632.81167808,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 120321437.78174402,
+      "net_imports_mwh": -41499226.89889196,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "AT00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 2329704903.6159396,
+      "generation_mwh": 1930352488.3991709,
+      "charge_mwh": 385846876.99196196,
+      "discharge_mwh": 584723942.249923,
+      "net_imports_mwh": 200312828.60524008,
+      "unserved_mwh": 162521.3535701669,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "BA00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 293335024.3111938,
+      "generation_mwh": 151700433.83789933,
+      "charge_mwh": 13420024.424223177,
+      "discharge_mwh": 118850451.31992915,
+      "net_imports_mwh": 36204163.57758833,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "BE00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 2844851206.9593306,
+      "generation_mwh": 1575257219.8119755,
+      "charge_mwh": 107963300.85380535,
+      "discharge_mwh": 95766362.6775419,
+      "net_imports_mwh": 1281788987.0412393,
+      "unserved_mwh": 1938.2823772824186,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "BEO1_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 33368092.699973136,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -33368092.699973136,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "BEO2_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 93512360.54531786,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -93512360.54531786,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "BG00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1105609209.7059374,
+      "generation_mwh": 1207388884.2825117,
+      "charge_mwh": 110294461.99960534,
+      "discharge_mwh": 152235901.76926374,
+      "net_imports_mwh": -143721114.3462329,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "CH00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1039687878.8777689,
+      "generation_mwh": 850579614.5248761,
+      "charge_mwh": 300415813.94458646,
+      "discharge_mwh": 671446113.304666,
+      "net_imports_mwh": -182357633.39878058,
+      "unserved_mwh": 435598.3915945868,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "CY00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 173737778.09498817,
+      "generation_mwh": 107101637.61796345,
+      "charge_mwh": 5600400.387180645,
+      "discharge_mwh": 4741680.243434844,
+      "net_imports_mwh": 67493773.40482213,
+      "unserved_mwh": 1087.215948210867,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "CZ00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 2088623459.7007134,
+      "generation_mwh": 1693612494.7977626,
+      "charge_mwh": 78207272.88172254,
+      "discharge_mwh": 85054036.83632492,
+      "net_imports_mwh": 388107755.2746369,
+      "unserved_mwh": 56445.67370943625,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DE00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 18469448738.417336,
+      "generation_mwh": 18959944282.669235,
+      "charge_mwh": 1251003058.081393,
+      "discharge_mwh": 1095593664.0263133,
+      "net_imports_mwh": -335419853.00075334,
+      "unserved_mwh": 333702.8039261693,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DEKF": {
+      "kind": "additional_endpoint",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 1459860.428080263,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -1459860.428080263,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DEKF_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 25366607.645906802,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -25366607.645906802,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKB2_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 33419317.70457413,
+      "generation_mwh": 192746449.6574924,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -159327131.95291808,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKBF_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKBH_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 3.319772234888774e-11,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKE1": {
+      "kind": "onshore",
+      "zone_reference": "DK2",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 612327076.0020142,
+      "generation_mwh": 350785922.3616449,
+      "charge_mwh": 5495991.633952251,
+      "discharge_mwh": 5056312.303236061,
+      "net_imports_mwh": 261879612.01797357,
+      "unserved_mwh": 101220.95311232023,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKHE_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 6939650.469866082,
+      "generation_mwh": 67540091.42783605,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -60600440.95796989,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKK2_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 29218813.22986187,
+      "generation_mwh": 90351968.74336489,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -61133155.51350299,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKKA_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 10034824.696705116,
+      "generation_mwh": 69035814.38357165,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -59000989.68686637,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKKF": {
+      "kind": "additional_endpoint",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 2630881.3755000005,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -2630881.3755000005,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKKF_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 62308411.26378739,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -62308411.26378739,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN1_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 136468144.76828817,
+      "generation_mwh": 292830896.3195401,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -156362751.55125147,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN2_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 38325711.87660155,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -38325711.87660155,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN3_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 65255712.129951194,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -65255712.129951194,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN4_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 6315434.635643995,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -6315434.635643995,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN5_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 6315434.635643995,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -6315434.635643995,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN6_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN7_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN8_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKN9_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKNS_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 295740476.058409,
+      "generation_mwh": 464273084.6088126,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -168532608.55040452,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "DKW1": {
+      "kind": "onshore",
+      "zone_reference": "DK1",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 1496236972.0550175,
+      "generation_mwh": 1186149315.1621761,
+      "charge_mwh": 37301058.14102891,
+      "discharge_mwh": 34316973.489746615,
+      "net_imports_mwh": 312988865.53310966,
+      "unserved_mwh": 82876.01101256012,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "EE00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 272037655.51326287,
+      "generation_mwh": 322802879.91059566,
+      "charge_mwh": 12101398.08609892,
+      "discharge_mwh": 11133286.23921097,
+      "net_imports_mwh": -49927158.895811915,
+      "unserved_mwh": 130046.34536748327,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ES00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 8192240408.980312,
+      "generation_mwh": 8119414113.765397,
+      "charge_mwh": 1303354747.6926463,
+      "discharge_mwh": 1535189815.183889,
+      "net_imports_mwh": -159008772.27633035,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ESA1_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ESA2_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ESAS_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ESC1_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ESG1_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ESG2_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "FI00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 4681789043.661839,
+      "generation_mwh": 4624188424.92107,
+      "charge_mwh": 57633775.8803988,
+      "discharge_mwh": 369890762.20789456,
+      "net_imports_mwh": -256010953.1089542,
+      "unserved_mwh": 1354585.52222277,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "FR00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 13655355500.366148,
+      "generation_mwh": 14936897515.730728,
+      "charge_mwh": 327995734.28745645,
+      "discharge_mwh": 637875054.9889308,
+      "net_imports_mwh": -1591628211.9136992,
+      "unserved_mwh": 206875.84765972712,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "FR15": {
+      "kind": "additional_endpoint",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 1761530.6606081561,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 3.446132268436486e-13,
+      "net_imports_mwh": -1761530.6606081561,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "GR00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1536756122.277355,
+      "generation_mwh": 1467683348.1568527,
+      "charge_mwh": 290073416.62915295,
+      "discharge_mwh": 373442806.84246606,
+      "net_imports_mwh": -14296616.09281209,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "GR03": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 83901481.9694095,
+      "generation_mwh": 139757344.4688262,
+      "charge_mwh": 7854008.930492185,
+      "discharge_mwh": 7225688.216052812,
+      "net_imports_mwh": -55227541.78497747,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "HR00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 523924104.9390853,
+      "generation_mwh": 299719936.34606355,
+      "charge_mwh": 7557245.44512092,
+      "discharge_mwh": 149468583.3901319,
+      "net_imports_mwh": 82292830.64801131,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "HU00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1193195070.6054258,
+      "generation_mwh": 1212940007.911776,
+      "charge_mwh": 9062330.169783207,
+      "discharge_mwh": 8337343.756200506,
+      "net_imports_mwh": -19019950.89276791,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "IE00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1213546096.6825962,
+      "generation_mwh": 1408746046.7320368,
+      "charge_mwh": 83231516.10181117,
+      "discharge_mwh": 76295079.93043049,
+      "net_imports_mwh": -188263513.8780593,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITCA": {
+      "kind": "onshore",
+      "zone_reference": "IT-Calabria",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 179772658.50545475,
+      "generation_mwh": 299814017.35248613,
+      "charge_mwh": 42878721.44168923,
+      "discharge_mwh": 65967492.437465295,
+      "net_imports_mwh": -143130129.84280658,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITCN": {
+      "kind": "onshore",
+      "zone_reference": "IT-Centre-North",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 686333719.3790885,
+      "generation_mwh": 417731335.5539598,
+      "charge_mwh": 17281695.63104905,
+      "discharge_mwh": 33645634.77586554,
+      "net_imports_mwh": 252234292.77283219,
+      "unserved_mwh": 4151.907481002264,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITCO": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 8.092837511242124e-11,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITCS": {
+      "kind": "onshore",
+      "zone_reference": "IT-Centre-South",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 1400160256.8648183,
+      "generation_mwh": 961558977.8950766,
+      "charge_mwh": 156319237.18686676,
+      "discharge_mwh": 189949168.51260212,
+      "net_imports_mwh": 404971347.6440074,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITN1": {
+      "kind": "onshore",
+      "zone_reference": "IT-North",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 4899672125.137021,
+      "generation_mwh": 2240997524.1769185,
+      "charge_mwh": 141673057.73447514,
+      "discharge_mwh": 498209284.6253634,
+      "net_imports_mwh": 2302107983.4019275,
+      "unserved_mwh": 30390.667299865727,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITS1": {
+      "kind": "onshore",
+      "zone_reference": "IT-South",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 731733122.3561652,
+      "generation_mwh": 1322655315.518917,
+      "charge_mwh": 213285819.26917815,
+      "discharge_mwh": 203601507.8127849,
+      "net_imports_mwh": -581237881.7063546,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITSA": {
+      "kind": "onshore",
+      "zone_reference": "IT-Sardinia",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 230812949.51189214,
+      "generation_mwh": 501141109.02928114,
+      "charge_mwh": 129740685.60015984,
+      "discharge_mwh": 123207265.36496732,
+      "net_imports_mwh": -263794739.2821949,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITSI": {
+      "kind": "onshore",
+      "zone_reference": "IT-Sicily",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 618810196.8821484,
+      "generation_mwh": 777823886.125637,
+      "charge_mwh": 180178792.0023927,
+      "discharge_mwh": 165361277.4074618,
+      "net_imports_mwh": -144196174.64855868,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ITVI": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -7.335548835030181e-11,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LT00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 810843132.65015,
+      "generation_mwh": 708741539.1854182,
+      "charge_mwh": 46060061.73414233,
+      "discharge_mwh": 40322031.50875333,
+      "net_imports_mwh": 107708593.14018364,
+      "unserved_mwh": 131030.54993783103,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LTH1_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 68425904.32904774,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -68425904.32904774,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LUB1": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LUF1": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LUG1": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 236382683.9700987,
+      "generation_mwh": 56227526.60648552,
+      "charge_mwh": 220.4046708955071,
+      "discharge_mwh": 202.77229722386664,
+      "net_imports_mwh": 180132494.50765353,
+      "unserved_mwh": 22680.4883339215,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LUV1": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 32674133.12206821,
+      "discharge_mwh": 26136614.502791557,
+      "net_imports_mwh": 6537518.619276657,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "LV00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 288305704.04095966,
+      "generation_mwh": 115149407.76025607,
+      "charge_mwh": 3415358.3360214373,
+      "discharge_mwh": 61141722.70675394,
+      "net_imports_mwh": 115382637.85140778,
+      "unserved_mwh": 47294.05856344246,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "MD00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 185478831.9433617,
+      "generation_mwh": 65543946.94067489,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 119934885.00268708,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "ME00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 79730738.31804238,
+      "generation_mwh": 53268966.446870916,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 47719688.75396398,
+      "net_imports_mwh": -21257916.88279258,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "MK00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 206494402.82905436,
+      "generation_mwh": 120109935.11167409,
+      "charge_mwh": 14951257.405056594,
+      "discharge_mwh": 46436644.163032606,
+      "net_imports_mwh": 54899080.95940414,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "MT00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 84689800.89940475,
+      "generation_mwh": 43681202.12775749,
+      "charge_mwh": 459663.77144968254,
+      "discharge_mwh": 422890.6697337071,
+      "net_imports_mwh": 41041471.017936,
+      "unserved_mwh": 3900.85542739264,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 5664685143.860584,
+      "generation_mwh": 3930534913.5290794,
+      "charge_mwh": 739451810.8581635,
+      "discharge_mwh": 680295665.9895104,
+      "net_imports_mwh": 1793306375.2001493,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0B_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 99272011.82182612,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -99272011.82182612,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0C_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 99264490.30630848,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -99264490.30630848,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0D_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 70503006.59259094,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -70503006.59259094,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0E_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 11272125.38105475,
+      "generation_mwh": 67524323.70010518,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -56252435.32641884,
+      "unserved_mwh": 237.00736842104413,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0F_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 99269328.28579803,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -99269328.28579803,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0G_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 11257041.2669528,
+      "generation_mwh": 9459643.077086056,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 1797156.009866746,
+      "unserved_mwh": 242.17999999999017,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0J_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 3052190.4838708993,
+      "generation_mwh": 253429802.14963293,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -250377611.66576204,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0K_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 186506237.2148974,
+      "generation_mwh": 210826072.74870467,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -24323310.221176058,
+      "unserved_mwh": 3474.6873684210314,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0L_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 9430402.043190993,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -9430402.043190993,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0M_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 11131168.358388115,
+      "generation_mwh": 9208828.749689346,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 1922146.6221380245,
+      "unserved_mwh": 192.98656074150836,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0N_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 49309100.11430277,
+      "generation_mwh": 88064292.10415407,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -38755191.9898514,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0P_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0Q_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0R_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [],
+      "status": "unused",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 0.0,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0S_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 9684262.54105264,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -9684262.54105264,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0T_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 6401219.7851339895,
+      "generation_mwh": 6964426.83428983,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -563207.0491558438,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0U_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 38031467.339992985,
+      "generation_mwh": 48183673.58032654,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -10152206.240333589,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0V_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 64522220.47549258,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -64522220.47549258,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0W_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 145889984.69293562,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -145889984.69293562,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0X_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 9674567.497743223,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -9674567.497743223,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NL0Y_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 6533655.95230681,
+      "generation_mwh": 7256593.932725598,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -722937.9804187905,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NLLL_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 46369417.10049425,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -46369417.10049425,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOM1": {
+      "kind": "onshore",
+      "zone_reference": "NO3",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 810608532.2210833,
+      "generation_mwh": 326736118.58958215,
+      "charge_mwh": 835483.4076799954,
+      "discharge_mwh": 252557079.87994972,
+      "net_imports_mwh": 229697858.0090859,
+      "unserved_mwh": 2452959.150145777,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NON1": {
+      "kind": "onshore",
+      "zone_reference": "NO4",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 621592359.6965811,
+      "generation_mwh": 203637194.83624828,
+      "charge_mwh": -1.0170042514801025e-06,
+      "discharge_mwh": 549134129.8587921,
+      "net_imports_mwh": -133245589.96662015,
+      "unserved_mwh": 2066624.9681597655,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NONC_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 2389025.474473687,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -2389025.474473687,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOND_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 1171542.9080263153,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -1171542.9080263153,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOS1": {
+      "kind": "onshore",
+      "zone_reference": "NO1",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 1065234862.6258104,
+      "generation_mwh": 647242301.5212443,
+      "charge_mwh": -6.295740604400635e-07,
+      "discharge_mwh": 450263209.18618083,
+      "net_imports_mwh": -32663342.362654302,
+      "unserved_mwh": 392694.2810380542,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOS2": {
+      "kind": "onshore",
+      "zone_reference": "NO2",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 1200050511.6607168,
+      "generation_mwh": 554710775.4709512,
+      "charge_mwh": 1749495.8999396202,
+      "discharge_mwh": 748174409.726221,
+      "net_imports_mwh": -101504235.99778537,
+      "unserved_mwh": 419058.36126749363,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOS3": {
+      "kind": "onshore",
+      "zone_reference": "NO5",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 530105463.6284789,
+      "generation_mwh": 57343809.12323656,
+      "charge_mwh": 4245119.017209956,
+      "discharge_mwh": 406355933.64724797,
+      "net_imports_mwh": 61121287.325061046,
+      "unserved_mwh": 9529552.550144091,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOSF_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 219691191.06874478,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -219691191.06874478,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOWB_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 30676592.49854474,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -30676592.49854474,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "NOWF_OFF": {
+      "kind": "offshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 33055884.577444825,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -33055884.577444825,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "PL00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 4316732068.96582,
+      "generation_mwh": 4470302694.481035,
+      "charge_mwh": 232132551.32995343,
+      "discharge_mwh": 215276975.12989634,
+      "net_imports_mwh": -136715049.315149,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "PL00E": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -1.0473399925103877e-10,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "PL00I": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 9.49906819869284e-12,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "PLE0": {
+      "kind": "additional_endpoint",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": 4.4941828036826337e-13,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "PLI0": {
+      "kind": "additional_endpoint",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 0.0,
+      "generation_mwh": 0.0,
+      "charge_mwh": 0.0,
+      "discharge_mwh": 0.0,
+      "net_imports_mwh": -7.105427357601002e-15,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "PT00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1773376621.1305645,
+      "generation_mwh": 1403155718.7697825,
+      "charge_mwh": 304416485.1633019,
+      "discharge_mwh": 397702644.2807613,
+      "net_imports_mwh": 271339434.2569578,
+      "unserved_mwh": 5595308.9863636745,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "RO00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1653514853.5854228,
+      "generation_mwh": 2045800773.6313822,
+      "charge_mwh": 81543849.91323943,
+      "discharge_mwh": 172219578.91691485,
+      "net_imports_mwh": -482961649.0496414,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "RS00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 1137928037.9101386,
+      "generation_mwh": 737204082.9799347,
+      "charge_mwh": 63690415.90379794,
+      "discharge_mwh": 79977173.05042209,
+      "net_imports_mwh": 384437197.78357804,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "SE01": {
+      "kind": "onshore",
+      "zone_reference": "SE1",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 1988595419.6728349,
+      "generation_mwh": 519779698.6775964,
+      "charge_mwh": 77759.89517636666,
+      "discharge_mwh": 538258046.2503045,
+      "net_imports_mwh": 886285271.992868,
+      "unserved_mwh": 44350162.647239156,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "SE02": {
+      "kind": "onshore",
+      "zone_reference": "SE2",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 606210043.0361217,
+      "generation_mwh": 729291365.2350664,
+      "charge_mwh": 798608.799283954,
+      "discharge_mwh": 778460672.5027905,
+      "net_imports_mwh": -900949393.8477592,
+      "unserved_mwh": 206007.94530820518,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "SE03": {
+      "kind": "onshore",
+      "zone_reference": "SE3",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 2762891005.2884483,
+      "generation_mwh": 2414852468.3549976,
+      "charge_mwh": 2104797.209169179,
+      "discharge_mwh": 250430983.79458866,
+      "net_imports_mwh": 98674200.92486444,
+      "unserved_mwh": 1038149.4231557925,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "SE04": {
+      "kind": "onshore",
+      "zone_reference": "SE4",
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "inferred_reference",
+      "demand_mwh": 796017574.9033767,
+      "generation_mwh": 483302211.5097612,
+      "charge_mwh": 2100115.450349413,
+      "discharge_mwh": 32282831.251340292,
+      "net_imports_mwh": 282201850.424615,
+      "unserved_mwh": 330797.1680096571,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "SI00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 346649456.8825559,
+      "generation_mwh": 294515016.70563185,
+      "charge_mwh": 21974390.446227882,
+      "discharge_mwh": 120324225.61375277,
+      "net_imports_mwh": -46215394.99060012,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "SK00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 882563112.9596932,
+      "generation_mwh": 879267724.8121787,
+      "charge_mwh": 37745984.77458302,
+      "discharge_mwh": 46181105.04446673,
+      "net_imports_mwh": -5139732.122369252,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "TR00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 11572478542.5971,
+      "generation_mwh": 10234493442.100939,
+      "charge_mwh": 18989633.44376551,
+      "discharge_mwh": 1269184917.2504392,
+      "net_imports_mwh": 87717693.24820814,
+      "unserved_mwh": 72123.44126664198,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "UA00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 2826019046.3891897,
+      "generation_mwh": 2811290171.353323,
+      "charge_mwh": 61433296.242809765,
+      "discharge_mwh": 245667580.85638404,
+      "net_imports_mwh": -169505409.57771266,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "UK00": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 11595426930.735823,
+      "generation_mwh": 13373918465.324244,
+      "charge_mwh": 506384508.07752705,
+      "discharge_mwh": 460680873.2497035,
+      "net_imports_mwh": -1732787899.7605677,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    },
+    "UKNI": {
+      "kind": "onshore",
+      "zone_reference": null,
+      "connected_phases": [
+        "2026",
+        "2028",
+        "2030",
+        "2035",
+        "2040",
+        "2050"
+      ],
+      "status": "planning_only",
+      "demand_mwh": 406097834.7068154,
+      "generation_mwh": 399230717.60640025,
+      "charge_mwh": 28902809.008198783,
+      "discharge_mwh": 26590584.287542842,
+      "net_imports_mwh": 9179341.821071584,
+      "unserved_mwh": 0.0,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 0.0
+    }
+  }
+}
