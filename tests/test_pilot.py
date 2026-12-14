@@ -17,6 +17,7 @@ from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.forecast_benchmark import ACTUAL, STRUCTURAL, _score, run_forecast_benchmark
 from euroenergy.grid import Grid
 from euroenergy.price_drivers import run_price_driver_study
+from euroenergy.scenario_adequacy import screen_scenario_adequacy
 from euroenergy.scenario_audit import audit_scenario_archive
 from euroenergy.scenario_checkpoint import recover_scenario_checkpoint
 from euroenergy.scenario_compare import compare_scenarios
@@ -473,6 +474,46 @@ def test_synthetic_fuels_share_the_carbon_budget_across_commits_and_resume(tmp_p
     exchanges = pd.read_csv(export / "exchanges.csv.gz")
     np.testing.assert_allclose(exchanges.loc[exchanges.border == "gas_synthesis", "received_mw"], [1] * 96 + [0] * 96)
     np.testing.assert_allclose(exchanges.loc[exchanges.border == "liquid_synthesis", "received_mw"], 0)
+
+
+@pytest.mark.parametrize("dated_factors", ([2, 3, 2, 3] * 24, [3] * 96))
+def test_hybrid_heat_uses_the_dated_cop_in_dispatch_and_exports(tmp_path, dated_factors):
+    start, stop = "2050-01-01T00:00Z", "2050-01-01T01:00Z"
+    case = {
+        "name": "hybrid heat", "basis": "Heat pump and gas boiler merit order",
+        "market": {
+            "available_at_utc": start, "areas": ["A", "heat:A"], "heat_areas": ["heat:A"],
+            "offers": {"power": "A", "gas boiler": "heat:A"}, "corridors": {"heat pump": ["A", "heat:A"]},
+            "variable_conversions": ["heat pump"],
+            "conversion_links": {"heat pump": {"efficiency": 1.0, "cost_eur_per_mwh_received": 0.0,
+                                               "cost_eur_per_mwh_drawn": 20.0}},
+        },
+        "technology": {"power": "Gas", "gas boiler": "methane heat boiler"},
+        "profiles": {"year": {
+            "demand_mw": {"A": 1, "heat:A": 6}, "available_mw": {"power": 20, "gas boiler": 10},
+            "offer_eur_per_mwh": {"power": 40, "gas boiler": 25}, "lower_mw": {"heat pump": 0},
+            "upper_mw": {"heat pump": 10}, "inflow_mw": {},
+        }},
+        "phases": [{"from_utc": start, "profiles_by_month": ["year"] * 12}],
+        "conversion_factors_by_profile": {"year": {"heat pump": dated_factors}},
+        "aggregate_identical_hours": True,
+    }
+    inputs = tmp_path / "heat.json"
+    inputs.write_text(json.dumps(case), encoding="utf-8")
+    archive = tmp_path / "archive"
+    summary = run_chronological_scenario(inputs, archive, start, stop, compact=True)
+    audit = audit_scenario_archive(archive, inputs, tmp_path / "audit.json")
+    assert audit["heat_balance"]["unserved_mwh"] == 0
+    assert summary["equivalent_hourly_lp_windows"] == int(dated_factors[0] == 3)
+    adequacy = screen_scenario_adequacy(archive, inputs, tmp_path / "adequacy")
+    assert adequacy["heat"]["minimum_shortfall_mwh"] == 0
+    export = tmp_path / "export"
+    export_scenario_archive(archive, inputs, export, start, stop)
+    exchange = pd.read_csv(export / "exchanges.csv.gz")
+    pumps = np.array(dated_factors[:4]) == 3
+    np.testing.assert_allclose(exchange.exchange_mw, np.where(pumps, 2, 0))
+    np.testing.assert_allclose(exchange.received_mw, np.where(pumps, 6, 0))
+    assert compare_scenarios(archive, archive, tmp_path / "comparison", carrier="heat")["areas"] == 1
 
 
 def test_scenario_relief_changes_only_fixed_schedules_in_the_requested_direction(tmp_path):

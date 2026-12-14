@@ -210,12 +210,20 @@ class ChronologicalMarket:
     def solve(self, demand, available, offer_price, lower, upper, inflow, initial, *, storage_bounds=None,
               reservoir_targets=None, terminal_value=None, step_hours=HOURS, allow_repricing=True,
               daily_activation_limits=(), certify_demand_response_with_lp=False, daily_weighted_activation_limits=(),
-              corridor_budget=None):
+              corridor_budget=None, conversion_factors=None):
         if self.market.conversions.any() and np.any(np.asarray(lower)[:, self.market.conversions] < 0):
             raise ValueError("Conversion links require nonnegative input flow")
         if reservoir_targets is not None and storage_bounds is None:
             raise ValueError("Reservoir targets require dated storage bounds")
         periods = len(demand)
+        variable = self.market.variable_columns
+        if variable.size:
+            conversion_factors = np.asarray(conversion_factors, dtype=float)
+            if (conversion_factors.shape != (periods, len(variable)) or not np.isfinite(conversion_factors).all()
+                    or (conversion_factors <= 0).any()):
+                raise ValueError("Provide positive conversion factors for every variable link and interval")
+        elif conversion_factors is not None:
+            raise ValueError("Dated conversion factors require variable links")
         market_end = self.market_count
         offers = self.offer_count
         areas = self.area_count
@@ -253,6 +261,14 @@ class ChronologicalMarket:
             storage_rhs[0] += initial
         rhs = np.r_[demand.ravel(), storage_rhs.ravel()]
         matrix = self._matrix(periods, step_hours)
+        if variable.size:
+            difference = conversion_factors - self.market.received_fraction[variable]
+            time = np.arange(periods)[:, None]
+            rows = time * areas + self.market.variable_destinations
+            columns = time * self.width + offers + areas + variable
+            update = sparse.csc_matrix((difference.ravel(), (rows.ravel(), columns.ravel())), shape=matrix.shape)
+            matrix = matrix + update
+            cost[:, offers + areas + variable] += step_hours * difference * self.market.variable_delivered_cost
         objective = cost.ravel()
         market_rows = periods * areas
         physical_variables = len(objective)

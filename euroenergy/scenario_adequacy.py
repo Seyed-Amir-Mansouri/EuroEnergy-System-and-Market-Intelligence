@@ -12,7 +12,8 @@ import pandas as pd
 from euroenergy.chronological import HOURS
 from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_run import (
-    ARCHIVE_NAME, INDEX_NAME, _apply_variants, _load_archive_window, _read_archive_index, _scenario_market, _stores,
+    ARCHIVE_NAME, CONVERSION_FACTOR_FIELD, INDEX_NAME, _additional_carriers, _apply_variants, _load_archive_window,
+    _read_archive_index, _scenario_market, _stores,
 )
 from euroenergy.sources import _sha256
 
@@ -62,6 +63,8 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
               "energy": len(stores), "inflow_mw": len(stores)}
     if summary.get("dated_storage_limits"):
         widths.update(discharge_limit_mw=len(stores), minimum_energy_mwh=len(stores))
+    if market.variable_columns.size:
+        widths[CONVERSION_FACTOR_FIELD] = len(market.variable_columns)
 
     lower_bound_mwh = np.zeros(len(areas))
     stock_conditioned_mwh = np.zeros(len(areas))
@@ -87,7 +90,8 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
                 if not np.isfinite(data[name]).all():
                     raise ValueError(f"Scenario window {window} has non-finite values in {name}")
             demand, generation = data["demand"], data["available"] @ generator_area
-            max_imports = (data["upper"] * market.received_fraction) @ destination_area - data["lower"] @ origin_area
+            max_imports = market.received_mw(data["upper"], data.get(CONVERSION_FACTOR_FIELD)) @ destination_area
+            max_imports -= data["lower"] @ origin_area
             unserved, artificial = data["unserved"], data["unmodelled_generation_mw"]
             possible_discharge, stock_limited_discharge = _storage_supply_envelopes(data, stores, storage_area)
             demand_after_generation_and_imports = demand - generation - max_imports
@@ -137,9 +141,8 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
             "stock_conditioned_minimum_shortfall_mwh",
         )
         result.update({field: float(frame.loc[market.electricity, field].sum()) for field in fields})
-        for name, mask in (("hydrogen", market.hydrogen), ("synthetic_fuel", market.synthetic_fuel)):
-            if mask.any():
-                result[name] = {field: float(frame.loc[mask, field].sum()) for field in fields}
+        for name, mask in _additional_carriers(market).items():
+            result[name] = {field: float(frame.loc[mask, field].sum()) for field in fields}
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         table, report = Path(temp) / "scenario_area_adequacy.csv", Path(temp) / "scenario_adequacy.json"

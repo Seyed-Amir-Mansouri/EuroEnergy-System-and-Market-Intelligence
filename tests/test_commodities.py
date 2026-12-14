@@ -90,6 +90,38 @@ def test_shared_renewables_supply_hydrogen_using_input_mw_and_conversion_losses(
     assert available[:2] == pytest.approx([74, 29.6])
 
 
+def test_hybrid_heat_keeps_separate_hydrogen_boiler_paths(tmp_path, monkeypatch):
+    source = {
+        "Line-data/WHEELING_CHARGES.xlsx": [("A", 12, 0)],
+        "Heat/HHP_H2_HEATPUMPS.xlsx": [(2050, "A", "ARETE", "A_HH2", "H2", "pump H2", 99999, "All")],
+        "Heat/HHP_CH4_HEATPUMPS.xlsx": [(2050, "A", "ARETE", "A_HCH4", "CH4", "pump CH4", 99999, "All")] * 2,
+        "Heat/HHP_H2_BOILERS.xlsx": [(2050, "A", "ARETE", node, "A_HH2", "H2", f"{node} boiler", 99999, 1.1, "All")
+                                    for node in ("North", "South", "Outside")],
+        "Heat/HHP_CH4_BOILERS.xlsx": [(2050, "A", "ARETE", "Methane_Heat", "A_HCH4", "CH4", "CH4 boiler", 99999, 1.1, "All")],
+    }
+    profiles = {
+        "Demand/2050/Thermal_energy_Hydrogen_2050.xlsx": {"pump H2": [3.6, 7.2]},
+        "Demand/2050/Thermal_energy_Methane_2050.xlsx": {"CH4 boiler": [3.6, 7.2]},
+        "Heat/COP_2050.xlsx": {"A": [2.49998, 3.00001]},
+    }
+    monkeypatch.setattr(tyndp_hydrogen, "_source_rows", lambda _, member, *args, **kwargs: source[member])
+    monkeypatch.setattr(tyndp_hydrogen, "_weather_demand", lambda _, member, *args, **kwargs: profiles[member])
+    (tmp_path / "Heat.zip").write_bytes(b"fixture")
+    profile = {field: {} for field in ("demand_mw", "available_mw", "offer_eur_per_mwh", "lower_mw", "upper_mw")}
+    market = {"areas": ["A", "H2:North", "H2:South"], "hydrogen_areas": ["H2:North", "H2:South"],
+              "offers": {}, "conversion_links": {}, "corridors": {}}
+    config = {"name": "case", "basis": "fixture", "market": market, "technology": {}, "profiles": {"2050": profile}}
+
+    receipt = tyndp_hydrogen._add_hybrid_heat(config, tmp_path, 2050, "WS092", 15.0)
+
+    assert market["corridors"]["heat:boiler:North boiler"] == ["H2:North", "heat:A_HH2"]
+    assert market["corridors"]["heat:boiler:South boiler"] == ["H2:South", "heat:A_HH2"]
+    assert receipt["unmatched_boiler_paths"] == {"Outside boiler": "H2:Outside"}
+    assert market["offers"] == {"heat:boiler:CH4 boiler": "heat:A_HCH4"}
+    assert profile["offer_eur_per_mwh"]["heat:boiler:CH4 boiler"] == pytest.approx(59.4)
+    assert config["conversion_factors_by_profile"]["2050"] == {"heat:pump:A_HH2": [2.5, 3.0], "heat:pump:A_HCH4": [2.5, 3.0]}
+
+
 def _gas_entry(tmp_path, name, records, when):
     entries = "".join(
         f"<PricesEnergyImbalance><Gasday>{day}</Gasday><Unit>EUR/MWh</Unit>"

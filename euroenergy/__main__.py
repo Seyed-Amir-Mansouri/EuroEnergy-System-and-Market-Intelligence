@@ -184,6 +184,7 @@ def main():
     hydrogen_case.add_argument("--weather", required=True)
     hydrogen_case.add_argument("--dedicated-factors", help="Matched PECD factors to estimate dedicated renewable generation")
     hydrogen_case.add_argument("--synthetic-fuels", action="store_true", help="Include synthetic fuel demand, imports and carbon limits")
+    hydrogen_case.add_argument("--hybrid-heat", action="store_true", help="Dispatch weather-dependent heat pumps and backup boilers")
     hydrogen_case.add_argument("--output", required=True)
     tyndp_hourly.add_argument("--archive", required=True)
     tyndp_hourly.add_argument("--year", type=int, choices=YEARS, required=True)
@@ -236,7 +237,7 @@ def main():
     compare.add_argument("--candidate", required=True, help="Alternative compact scenario archive directory")
     compare.add_argument("--start", help="First UTC quarter to compare. Required when the archive periods differ.")
     compare.add_argument("--end", help="Exclusive UTC end of the comparison. Required when the archive periods differ.")
-    compare.add_argument("--carrier", choices=("electricity", "hydrogen", "synthetic fuel"), default="electricity",
+    compare.add_argument("--carrier", choices=("electricity", "hydrogen", "synthetic fuel", "heat"), default="electricity",
                          help="Energy carrier for a comparison involving coupled scenarios")
     compare.add_argument("--output", required=True)
     adequacy.add_argument("--scenario-dir", required=True, help="Compact scenario archive directory")
@@ -835,7 +836,8 @@ def main():
     elif args.command == "tyndp-hydrogen-scenario":
         try:
             summary = build_tyndp_hydrogen_scenario(args.inputs, args.archive_root, args.output, args.year, args.weather,
-                                                   dedicated_factors=args.dedicated_factors, synthetic_fuels=args.synthetic_fuels)
+                                                   dedicated_factors=args.dedicated_factors, synthetic_fuels=args.synthetic_fuels,
+                                                   hybrid_heat=args.hybrid_heat)
         except (OSError, ValueError, KeyError) as error:
             hydrogen_case.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

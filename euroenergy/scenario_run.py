@@ -31,6 +31,7 @@ PER_WEEK = 7 * PER_DAY
 PROFILE_LENGTHS = (1, 24, PER_DAY, PER_WEEK, 365 * 24, 366 * 24, 365 * PER_DAY, 366 * PER_DAY)
 TERMINAL_VALUE_LENGTHS = (*PROFILE_LENGTHS, 365, 366)
 TERMINAL_VALUE_FIELD = "reservoir_terminal_value_eur_per_mwh"
+CONVERSION_FACTOR_FIELD = "conversion_factors"
 EXPORTS = ("prices", "generation", "exchanges", "storage")
 BALANCE_FIELDS = ("unmodelled_generation_mw", "unmodelled_absorption_mw")
 WINDOW_FIELDS = ("price", "unserved", "generation", "exchange", "charge", "discharge", "energy", "spill", *BALANCE_FIELDS)
@@ -58,12 +59,19 @@ def _scenario_market(config, cutoff):
     offers = offers.assign(price=0.0, technology=pd.Series(config["technology"]))
     return Market(areas, offers, corridors, hydrogen_areas=metadata.get("hydrogen_areas", ()),
                   synthetic_fuel_areas=metadata.get("synthetic_fuel_areas", ()),
-                  conversion_links=metadata.get("conversion_links"))
+                  heat_areas=metadata.get("heat_areas", ()), conversion_links=metadata.get("conversion_links"),
+                  variable_conversions=metadata.get("variable_conversions", ()))
 
 
 def _carrier_energy_totals(data, columns):
     return {f"{field.removesuffix('_mw')}_mwh": float(data[field][:, columns].sum() * HOURS)
             for field in ("unserved", *BALANCE_FIELDS)}
+
+
+def _additional_carriers(market):
+    return {name: columns for name, columns in (
+        ("hydrogen", market.hydrogen), ("synthetic_fuel", market.synthetic_fuel), ("heat", market.heat),
+    ) if columns.any()}
 
 
 def _synthetic_carbon_budget(config, market, start, end):
@@ -116,6 +124,19 @@ def _profiles(config, fields, lengths=PROFILE_LENGTHS):
                 columns.append(vector)
             series.append(columns)
         profiles[label] = series
+    return profiles
+
+
+def _variable_conversion_profiles(config, market):
+    declared = config.get("conversion_factors_by_profile", {})
+    if not market.variable_columns.size and not declared:
+        return {}
+    if declared.keys() != config["profiles"].keys() or not market.variable_columns.size:
+        raise ValueError("Provide conversion factors for every phase profile of a market with variable links")
+    fields = {CONVERSION_FACTOR_FIELD: market.corridors.index[market.variable_columns]}
+    profiles = _profiles({label: {CONVERSION_FACTOR_FIELD: values} for label, values in declared.items()}, fields)
+    if any((series <= 0).any() for (vectors,) in profiles.values() for series in vectors):
+        raise ValueError("Heat pump conversion factors must be positive")
     return profiles
 
 
@@ -300,13 +321,15 @@ def _reconcile_storage_roundoff(minimum, maximum, inflow, charge, initial, effic
 
 def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir_targets=None, terminal_value=None,
                            daily_activation_limits=(), certify_demand_response_with_lp=False,
-                           daily_weighted_activation_limits=(), corridor_budget=None):
+                           daily_weighted_activation_limits=(), corridor_budget=None, conversion_factors=None):
     """Use an hourly LP bound when the dispatch expands into feasible quarters."""
     quarters = 4
     periods = len(arrays[0])
     bounds = storage_bounds or ()
+    dated_factors = (conversion_factors,) if conversion_factors is not None else ()
     if periods % quarters or any(
-        not np.array_equal(values, np.repeat(values[::quarters], quarters, axis=0)) for values in (*arrays, *bounds[:2])
+        not np.array_equal(values, np.repeat(values[::quarters], quarters, axis=0))
+        for values in (*arrays, *bounds[:2], *dated_factors)
     ):
         return None
     hourly_bounds = None
@@ -342,7 +365,8 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
                                  terminal_value=terminal_value, step_hours=1.0, allow_repricing=False,
                                  daily_activation_limits=hourly_limits,
                                  certify_demand_response_with_lp=bool(hourly_limits),
-                                 daily_weighted_activation_limits=weighted_hourly_limits, corridor_budget=corridor_budget)
+                                 daily_weighted_activation_limits=weighted_hourly_limits, corridor_budget=corridor_budget,
+                                 conversion_factors=conversion_factors[::quarters] if dated_factors else None)
     except ValueError:
         return None
     if hourly is None:
@@ -462,7 +486,7 @@ def _export_periods(streams, periods, data, market, stores, demand, available, l
     }
     if not market.electricity.all():
         exports["prices"]["carrier"] = np.tile(market.carriers, len(periods))
-        exports["exchanges"]["received_mw"] = (data["exchange"] * market.received_fraction).ravel()
+        exports["exchanges"]["received_mw"] = market.received_mw(data["exchange"], data.get(CONVERSION_FACTOR_FIELD)).ravel()
     for name, table in exports.items():
         stream = streams[name]
         table.to_csv(stream, header=stream.tell() == 0, index=False, date_format="%Y-%m-%dT%H:%M:%SZ")
@@ -529,6 +553,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     market = _scenario_market(config, start)
     areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
     electricity = market.electricity if not market.electricity.all() else slice(None)
+    carriers = _additional_carriers(market)
     carbon = _synthetic_carbon_budget(config, market, start, stop)
     used_carbon = progress.get("synthetic_co2_used_tonnes", 0.0)
     stores = _stores(config.get("storage", {}))
@@ -554,6 +579,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     if dated_storage:
         fields.update(dict.fromkeys(DATED_STORAGE_FIELDS, stores.index))
     profiles = _profiles(config["profiles"], fields)
+    conversion_profiles = _variable_conversion_profiles(config, market)
     declared_targets = config.get("reservoir_minimum_target_mwh_by_profile", {})
     target_years = config.get("reservoir_minimum_target_year_by_profile", {})
     if (not isinstance(target_years, dict) or target_years.keys() - declared_targets.keys()
@@ -637,10 +663,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     renewable_value = progress.get("renewable_value", 0.0)
     artificial_balance = progress.get("artificial_balance", dict.fromkeys(BALANCE_FIELDS, 0.0))
     artificial_intervals = progress.get("artificial_intervals", 0)
-    hydrogen_balance = progress.get("hydrogen_balance", dict.fromkeys(
+    carrier_totals = {name: progress.get(f"{name}_balance", dict.fromkeys(
         ("unserved_mwh", "unmodelled_generation_mwh", "unmodelled_absorption_mwh"), 0.0,
-    ))
-    synthetic_fuel_balance = progress.get("synthetic_fuel_balance", dict.fromkeys(hydrogen_balance, 0.0))
+    )) for name in carriers}
     storage_roundoff = progress.get("storage_roundoff", 0.0)
     maximum_integer_gap = progress.get("maximum_integer_gap", 0.0)
     certified_response_windows = progress.get("certified_response_windows", 0)
@@ -692,6 +717,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 n = min(PER_DAY, len(timeline) - offset)
                 indices = np.arange(offset, min(offset + lookahead_hours * 4, len(timeline)))
                 inputs = _slice_inputs(indices, profile_names, profiles, clocks)
+                conversion_factors = None
+                if conversion_profiles:
+                    (conversion_factors,) = _slice_inputs(indices, profile_names, conversion_profiles, clocks)
                 terminal_value = None
                 if profile_names[indices[-1]] in water_values:
                     last = indices[-1:]
@@ -755,13 +783,15 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                     key += (daily_limits, weighted_limits)
                 if use_cache and carbon_budget is not None:
                     key += (carbon_budget,)
+                if use_cache and conversion_factors is not None:
+                    key += (conversion_factors.tobytes(),)
                 cached = cache.get(key) if use_cache else None
                 if cached is None:
                     result = None
                     if use_hourly_equivalence and timeline[offset].minute == 0:
                         result = _solve_identical_hours(optimizer, inputs[:6], initial, storage_bounds, targets,
                                                         terminal_value, daily_limits, certify_response, weighted_limits,
-                                                        carbon_budget)
+                                                        carbon_budget, conversion_factors)
                         hourly_windows += int(result is not None)
                     if result is None:
                         try:
@@ -770,7 +800,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                                      daily_activation_limits=daily_limits,
                                                      certify_demand_response_with_lp=certify_response,
                                                      daily_weighted_activation_limits=weighted_limits,
-                                                     corridor_budget=carbon_budget)
+                                                     corridor_budget=carbon_budget, conversion_factors=conversion_factors)
                         except ValueError as error:
                             if dated_storage:
                                 failure = output / f"failed-window-{timeline[offset].strftime('%Y%m%dT%H%MZ')}.npz"
@@ -784,6 +814,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                     snapshots["daily_activation_limits"] = np.asarray(daily_limits)
                                 if weighted_limits:
                                     snapshots["daily_weighted_activation_limits"] = np.asarray(weighted_limits)
+                                if conversion_factors is not None:
+                                    snapshots[CONVERSION_FACTOR_FIELD] = conversion_factors
                                 np.savez_compressed(failure, **snapshots, initial_mwh=initial,
                                                     scenario_sha256=settings["scenario_sha256"])
                             recovery = ""
@@ -798,6 +830,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         result[RESERVOIR_DEFICIT_FIELD] = np.zeros_like(result["energy"])
                     if compact:
                         market_inputs = dict(zip(MARKET_INPUT_FIELDS, (demand, availability, lower, upper), strict=True))
+                        if conversion_factors is not None:
+                            market_inputs[CONVERSION_FACTOR_FIELD] = conversion_factors
                         if dated_storage:
                             market_inputs.update(zip(DATED_STORAGE_FIELDS, storage_bounds, strict=True))
                         if len(target_penalties):
@@ -827,6 +861,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                     cache.move_to_end(key)
                     reused += 1
                 data = {field: result[field][:n] for field in window_fields}
+                if conversion_factors is not None:
+                    data[CONVERSION_FACTOR_FIELD] = conversion_factors[:n]
                 if compact:
                     index.writerow((timeline[offset].strftime("%Y-%m-%dT%H:%M:%SZ"), n, window))
                 else:
@@ -842,12 +878,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 full = np.abs(initial - maximum) <= 1e-8
                 initial[full] = maximum[full]
                 unserved += float(data["unserved"][:, electricity].sum() * HOURS)
-                if market.hydrogen.any():
-                    for field, amount in _carrier_energy_totals(data, market.hydrogen).items():
-                        hydrogen_balance[field] += amount
-                if market.synthetic_fuel.any():
-                    for field, amount in _carrier_energy_totals(data, market.synthetic_fuel).items():
-                        synthetic_fuel_balance[field] += amount
+                for name, columns in carriers.items():
+                    for field, amount in _carrier_energy_totals(data, columns).items():
+                        carrier_totals[name][field] += amount
                 if carbon is not None:
                     used_carbon += carbon.used(data["exchange"], HOURS)
                     if used_carbon > carbon.remaining + CORRIDOR_BUDGET_TOLERANCE:
@@ -902,11 +935,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         "target_peak": target_peak.tolist(),
                         "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
                     }
-                    if market.hydrogen.any():
-                        committed_progress["hydrogen_balance"] = hydrogen_balance
+                    for name, amounts in carrier_totals.items():
+                        committed_progress[f"{name}_balance"] = amounts
+                    if carriers:
                         committed_progress["certified_storage_windows"] = certified_storage_windows
-                    if market.synthetic_fuel.any():
-                        committed_progress["synthetic_fuel_balance"] = synthetic_fuel_balance
                     if carbon is not None:
                         committed_progress["synthetic_co2_used_tonnes"] = used_carbon
                     _record_compact_progress(temp, settings, committed_progress, archive_stream, index_stream)
@@ -929,13 +961,11 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
             "export_format": "window_archive_v1" if compact else "csv",
             "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
         }
-        if market.hydrogen.any():
-            report["hydrogen_areas"] = market.areas[market.hydrogen].tolist()
-            report["hydrogen_balance"] = hydrogen_balance
+        for name, columns in carriers.items():
+            report[f"{name}_areas"] = market.areas[columns].tolist()
+            report[f"{name}_balance"] = carrier_totals[name]
+        if carriers:
             report["storage_lp_certified_windows"] = certified_storage_windows
-        if market.synthetic_fuel.any():
-            report["synthetic_fuel_areas"] = market.areas[market.synthetic_fuel].tolist()
-            report["synthetic_fuel_balance"] = synthetic_fuel_balance
         if carbon is not None:
             report["synthetic_fuel_carbon_tonnes"] = {"limit": carbon.remaining, "used": used_carbon}
         if dated_storage:
@@ -1027,16 +1057,16 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
     stores = _stores(config.get("storage", {}))
     selected = calendar.loc[calendar.utc_start.lt(stop) & calendar.utc_end.gt(start)]
     window_fields = (*WINDOW_FIELDS, RESERVOIR_DEFICIT_FIELD) if summary.get("reservoir_minimum_targets") else WINDOW_FIELDS
+    if market.variable_columns.size:
+        window_fields = (*window_fields, CONVERSION_FACTOR_FIELD)
     filenames = tuple(f"{name}.csv.gz" for name in EXPORTS)
     report = {name: summary[name] for name in ("name", "basis", "variants", "areas", "offers", "corridors",
                                                "storage_units", "scenario_sha256", "zonal_scenario_only")}
     report.update(study="conditional_chronological_scenario_export", start=start.isoformat(),
                   end_exclusive=stop.isoformat(), intervals=int((stop - start) / pd.Timedelta(minutes=15)),
                   export_format="csv")
-    if market.hydrogen.any():
-        report["hydrogen_areas"] = market.areas[market.hydrogen].tolist()
-    if market.synthetic_fuel.any():
-        report["synthetic_fuel_areas"] = market.areas[market.synthetic_fuel].tolist()
+    for name, columns in _additional_carriers(market).items():
+        report[f"{name}_areas"] = market.areas[columns].tolist()
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="scenario-export-", dir=output) as temp:
         temp = Path(temp)

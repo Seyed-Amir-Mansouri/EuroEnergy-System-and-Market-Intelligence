@@ -63,14 +63,15 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None, carr
         segments[f"{label}_offset"] = (boundaries[:-1] - pd.DatetimeIndex(selected.utc_start)) // quarter
     pairs = segments.value_counts(sort=False)
 
-    if carrier not in {"electricity", "hydrogen", "synthetic fuel"}:
-        raise ValueError("Select electricity, hydrogen or synthetic fuel for the comparison")
+    if carrier not in {"electricity", "hydrogen", "synthetic fuel", "heat"}:
+        raise ValueError("Select electricity, hydrogen, synthetic fuel or heat for the comparison")
     indices = [pd.Index(summary["areas"], name="area") for summary in summaries]
     columns = []
     for index, summary in zip(indices, summaries, strict=True):
         hydrogen = index.isin(summary.get("hydrogen_areas", ()))
         synthetic = index.isin(summary.get("synthetic_fuel_areas", ()))
-        carriers = {"electricity": ~(hydrogen | synthetic), "hydrogen": hydrogen, "synthetic fuel": synthetic}
+        heat = index.isin(summary.get("heat_areas", ()))
+        carriers = {"electricity": ~(hydrogen | synthetic | heat), "hydrogen": hydrogen, "synthetic fuel": synthetic, "heat": heat}
         columns.append(np.flatnonzero(carriers[carrier]))
     areas, other_areas = (index[selected] for index, selected in zip(indices, columns, strict=True))
     if (areas.empty or not areas.is_unique or not other_areas.is_unique or areas.hasnans or other_areas.hasnans
@@ -133,7 +134,7 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None, carr
         "mean_absolute_clean_price_change_eur_per_mwh": float(absolute_changes.mean() / clean_count) if clean_count else None,
         **by_case,
     }
-    if any(summary.get("hydrogen_areas") or summary.get("synthetic_fuel_areas") for summary in summaries):
+    if any(summary.get(name) for summary in summaries for name in ("hydrogen_areas", "synthetic_fuel_areas", "heat_areas")):
         result["carrier"] = carrier
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:

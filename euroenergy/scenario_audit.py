@@ -16,9 +16,10 @@ from euroenergy.chronological import CORRIDOR_BUDGET_TOLERANCE, HOURS
 from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_response_audit import BUDGET_KEYS, DemandResponseAudit
 from euroenergy.scenario_run import (
-    ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, TERMINAL_VALUE_FIELD, _apply_variants,
+    ARCHIVE_NAME, BALANCE_FIELDS, CONVERSION_FACTOR_FIELD, DATED_STORAGE_FIELDS, INDEX_NAME, TERMINAL_VALUE_FIELD,
+    _additional_carriers, _apply_variants,
     _carrier_energy_totals, _load_archive_window, _profile_clocks, _read_archive_index, _scenario_market,
-    _slice_inputs, _stores, _synthetic_carbon_budget, _terminal_water_profiles, _timeline_profiles,
+    _slice_inputs, _stores, _synthetic_carbon_budget, _terminal_water_profiles, _timeline_profiles, _variable_conversion_profiles,
 )
 from euroenergy.scenario_target_audit import PENALTY, ReservoirTargetAudit
 from euroenergy.sources import _sha256
@@ -103,6 +104,10 @@ def _window_metrics(data, market, stores, storage_area, dated):
                              - discharge / stores.discharge_efficiency.to_numpy())
     reservoir = stores.kind.eq("reservoir").to_numpy()
     zonal_flow = market.balance @ np.column_stack((generation, unserved, exchange)).T
+    if market.variable_columns.size:
+        columns = market.variable_columns
+        adjustment = (data[CONVERSION_FACTOR_FIELD] - market.received_fraction[columns]) * exchange[:, columns]
+        np.add.at(zonal_flow, market.variable_destinations, adjustment.T)
     storage_flow = storage_area @ (discharge - charge).T
     return {
         "max_market_balance_residual_mw": _max_excess(np.abs((zonal_flow + storage_flow).T
@@ -151,10 +156,10 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     for name, size in (("offers", len(offers)), ("corridors", len(corridors)), ("storage_units", len(stores))):
         if name in summary and summary[name] != size:
             raise ValueError(f"The declared number of {name} must match the archive")
-    if market.areas[market.hydrogen].tolist() != summary.get("hydrogen_areas", []):
-        raise ValueError("The declared hydrogen areas must match the archived market")
-    if market.areas[market.synthetic_fuel].tolist() != summary.get("synthetic_fuel_areas", []):
-        raise ValueError("The declared synthetic fuel areas must match the archived market")
+    carriers = _additional_carriers(market)
+    if any(market.areas[carriers.get(name, np.zeros(len(areas), dtype=bool))].tolist() != summary.get(f"{name}_areas", [])
+           for name in ("hydrogen", "synthetic_fuel", "heat")):
+        raise ValueError("The declared carrier areas must match the archived market")
     storage_area = sparse.csc_matrix(
         (np.ones(len(stores)), (pd.Index(areas).get_indexer(stores.area), np.arange(len(stores)))),
         shape=(len(areas), len(stores)),
@@ -165,6 +170,9 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                   upper=len(corridors), exchange=len(corridors))
     if dated:
         widths.update(dict.fromkeys(DATED_STORAGE_FIELDS, len(stores)))
+    conversion_profiles = _variable_conversion_profiles(config, market)
+    if conversion_profiles:
+        widths[CONVERSION_FACTOR_FIELD] = len(market.variable_columns)
     targets = ReservoirTargetAudit(config, stores) if config.get(PENALTY) else None
     if targets is not None:
         widths.update(dict.fromkeys(targets.archive_fields, len(stores)))
@@ -175,9 +183,6 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     water_values = _archived_terminal_values(config, stores, index, summary.get("lookahead_hours"))
     maximum = dict.fromkeys(METRICS, 0.0)
     totals = dict.fromkeys(ENERGY_TOTALS, 0.0)
-    carriers = {name: columns for name, columns in (
-        ("hydrogen", market.hydrogen), ("synthetic_fuel", market.synthetic_fuel),
-    ) if columns.any()}
     carrier_balance = {name: dict.fromkeys(ENERGY_TOTALS.values(), 0.0) for name in carriers}
     previous = None
     with ZipFile(archive_path) as archive:
@@ -193,18 +198,24 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                 response.usage(data) if response is not None else None,
                 targets.payload(data) if targets is not None else None,
                 data.get(TERMINAL_VALUE_FIELD),
+                data.get(CONVERSION_FACTOR_FIELD),
             )
 
         for position, row in enumerate(index.itertuples(index=False)):
             label = f"Scenario window {row.window} at {row.utc_start.isoformat()}"
             try:
-                initial, closing, metrics, energy_totals, carrier_totals, carbon_used, usage, target_payload, terminal = audit_window(
-                    row.window, row.intervals,
-                )
+                (initial, closing, metrics, energy_totals, carrier_totals, carbon_used, usage, target_payload,
+                 terminal, factors) = audit_window(row.window, row.intervals)
             except (BadZipFile, KeyError, ValueError) as error:
                 raise ValueError(f"{label}: {error}") from error
             if water_values is not None and not np.array_equal(terminal, water_values[position]):
                 raise ValueError(f"{label}: terminal water values differ from the last lookahead quarter")
+            if conversion_profiles:
+                periods = pd.date_range(row.utc_start, periods=row.intervals, freq="15min")
+                names = _timeline_profiles(config["phases"], conversion_profiles, periods)
+                (expected,) = _slice_inputs(np.arange(row.intervals), names, conversion_profiles, _profile_clocks(periods))
+                if not np.array_equal(factors, expected):
+                    raise ValueError(f"{label}: conversion factors differ from the dated inputs")
             if previous is not None:
                 maximum["max_interwindow_energy_difference_mwh"] = max(
                     maximum["max_interwindow_energy_difference_mwh"], _max_excess(np.abs(initial - previous))

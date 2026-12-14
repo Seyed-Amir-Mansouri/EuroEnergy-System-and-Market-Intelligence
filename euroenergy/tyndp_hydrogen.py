@@ -16,6 +16,8 @@ from euroenergy.tyndp_supply import _fuel_assumptions
 
 
 SYNTHETIC_FUEL_NAMES = {"sng": "sng", "e_liquids": "e-liquids"}
+# The published Slovak dashboard assigns both hydrogen heat pumps to SK00RETE.
+HEAT_PROSUMER_AREAS = {"SK0E": "SK00", "SK0W": "SK00"}
 
 
 def _hydrogen_node(name):
@@ -30,10 +32,10 @@ def _source_rows(path, member, columns, *, sheet=None):
         return [row for row in rows if row[0] is not None]
 
 
-def _weather_demand(path, member, weather):
+def _weather_demand(path, member, weather, *, sheets=None):
     values = {}
     with closing(_read_book(path, member)) as book:
-        for sheet in book:
+        for sheet in book if sheets is None else (book[name] for name in sorted(sheets)):
             header = next(sheet.iter_rows(min_row=11, max_row=11, values_only=True))
             if header[:2] != ("Date", "Hour") or header.count(weather) != 1:
                 raise ValueError(f"{member}/{sheet.title}: unexpected clock or weather case")
@@ -48,6 +50,117 @@ def _weather_demand(path, member, weather):
                 raise ValueError(f"{member}/{sheet.title}: invalid hydrogen demand")
             values[sheet.title] = series.tolist()
     return values
+
+
+def _add_hybrid_heat(config, root, year, weather, methane_eur_per_gj):
+    heat_zip = root / "Heat.zip"
+    market, profile = config["market"], config["profiles"][str(year)]
+    electricity = set(market["areas"]) - set(market["hydrogen_areas"]) - set(market.get("synthetic_fuel_areas", ()))
+    wheeling = {node: charge for node, charge, _ in _source_rows(
+        root / "Line-data.zip", "Line-data/WHEELING_CHARGES.xlsx", (
+            "NODE", "WHEELING CHARGE eMARKET - PROSUMER [€/MWh]", "WHEELING CHARGE PROSUMER - eMARKET [€/MWh]",
+        ), sheet="Prosumer",
+    )}
+    configurations = {}
+    coverage = {"fuel_cases": {}, "unmapped_heat_demands": {}, "unmatched_boiler_paths": {}, "mapped_prosumer_areas": {},
+                "prosumer_model": "Parent market with input wheeling charge"}
+    for fuel, product in (("H2", "Hydrogen"), ("CH4", "Methane")):
+        demand = _weather_demand(root / "Demand.zip", f"Demand/{year}/Thermal_energy_{product}_{year}.xlsx", weather)
+        pump_rows = _source_rows(heat_zip, f"Heat/HHP_{fuel}_HEATPUMPS.xlsx", (
+            "YEAR", "NODE", "NODE_FROM", "NODE_TO", "BACKUP_CARRIER", "HP_NAME", "MAX_CAPACITY [GJ/h]", "SCENARIO",
+        ))
+        boiler_rows = _source_rows(heat_zip, f"Heat/HHP_{fuel}_BOILERS.xlsx", (
+            "YEAR", "NODE", "E_NODE_CONNECTED", "NODE_FROM", "NODE_TO", "BACKUP_CARRIER", "BOILER_NAME",
+            "MAX_CAPACITY [GJ/h]", f"{fuel}_BOILER_HEAT_RATE [GJ/GJ]", "SCENARIO",
+        ))
+        selected_pumps = list(dict.fromkeys(row for row in pump_rows if row[0] == year and row[-1] == "All"))
+        selected_boilers = list(dict.fromkeys(row for row in boiler_rows if row[0] == year and row[-1] == "All"))
+        pumps = {row[3]: row for row in selected_pumps}
+        if len(pumps) != len(selected_pumps):
+            raise ValueError(f"{year}/{fuel}: competing heat pump definitions for the same heat node")
+        boilers = {}
+        for row in selected_boilers:
+            boilers.setdefault(row[4], []).append(row)
+        device_names = ({row[5]: row[3] for row in selected_pumps} if fuel == "H2"
+                        else {row[6]: row[4] for row in selected_boilers})
+        mapped = 0
+        covered_mwh = 0.0
+        for device, raw in demand.items():
+            heat_load = np.asarray(raw) / 3.6
+            if not np.any(heat_load):
+                continue
+            destination = device_names.get(device)
+            if destination not in pumps or destination not in boilers:
+                raise ValueError(f"{device}: active demand does not match both hybrid heat devices")
+            _, node, prosumer, _, pump_fuel, _, pump_limit, _ = pumps[destination]
+            if pump_fuel != fuel or pump_limit != 99999:
+                raise ValueError(f"{device}: incompatible hybrid heat source properties")
+            market_area = HEAT_PROSUMER_AREAS.get(node, node)
+            if market_area not in electricity:
+                coverage["unmapped_heat_demands"][device] = {
+                    "electricity_area": market_area, "demand_mwh_heat": float(heat_load.sum()),
+                }
+                continue
+            if market_area not in wheeling or not np.isfinite(wheeling[market_area]) or wheeling[market_area] < 0:
+                raise ValueError(f"{node}: active heat pump requires a published prosumer wheeling charge")
+            if market_area != node:
+                coverage["mapped_prosumer_areas"][node] = market_area
+            pathways = {}
+            for _, boiler_node, connected, origin, _, boiler_fuel, name, limit, rate, _ in boilers[destination]:
+                if (boiler_node != node or connected != prosumer or boiler_fuel != fuel or name in pathways
+                        or limit != 99999 or not np.isfinite(rate) or rate < 1):
+                    raise ValueError(f"{device}: incompatible hybrid boiler source properties")
+                hydrogen = _hydrogen_node(origin) if fuel == "H2" else None
+                if hydrogen is not None and hydrogen not in market["hydrogen_areas"]:
+                    coverage["unmatched_boiler_paths"][name] = hydrogen
+                else:
+                    pathways[name] = hydrogen, float(rate)
+            zone = f"heat:{destination}"
+            if zone in configurations:
+                raise ValueError(f"{device}: duplicate heat balance {zone}")
+            configurations[zone] = (market_area, pathways, heat_load, float(wheeling[market_area]))
+            mapped += 1
+            covered_mwh += heat_load.sum()
+        coverage["fuel_cases"][fuel] = {"mapped_zones": mapped, "modeled_heat_demand_mwh": float(covered_mwh)}
+    if not configurations:
+        raise ValueError(f"{year}/{weather}: no hybrid heat demand is connected to the modeled market")
+    factors = _weather_demand(heat_zip, f"Heat/COP_{year}.xlsx", weather,
+                              sheets={node for node, *_ in configurations.values()})
+    conversion_profiles = {}
+    market["heat_areas"] = list(configurations)
+    market["areas"].extend(configurations)
+    for zone, (node, pathways, load, charge) in configurations.items():
+        cop = np.round(np.asarray(factors[node]), 3)
+        if (cop <= 0).any():
+            raise ValueError(f"{node}: invalid rounded heat pump conversion factors")
+        pump = f"heat:pump:{zone.removeprefix('heat:')}"
+        market["corridors"][pump] = [node, zone]
+        market["conversion_links"][pump] = {
+            "efficiency": 1.0, "cost_eur_per_mwh_received": 0.0, "cost_eur_per_mwh_drawn": charge,
+        }
+        conversion_profiles[pump] = cop.tolist()
+        profile["demand_mw"][zone] = load.tolist()
+        profile["lower_mw"][pump], profile["upper_mw"][pump] = 0.0, (load / cop).tolist()
+        for name, (hydrogen, rate) in pathways.items():
+            boiler = f"heat:boiler:{name}"
+            if hydrogen is None:
+                market["offers"][boiler] = zone
+                config["technology"][boiler] = "methane heat boiler"
+                profile["available_mw"][boiler] = load.tolist()
+                profile["offer_eur_per_mwh"][boiler] = 3.6 * methane_eur_per_gj * rate
+            else:
+                market["corridors"][boiler] = [hydrogen, zone]
+                market["conversion_links"][boiler] = {"efficiency": 1.0 / rate, "cost_eur_per_mwh_received": 0.0}
+                profile["lower_mw"][boiler], profile["upper_mw"][boiler] = 0.0, (load * rate).tolist()
+    market["variable_conversions"] = list(conversion_profiles)
+    config["conversion_factors_by_profile"] = {str(year): conversion_profiles}
+    config["name"] += "_and_hybrid_heat"
+    config["basis"] += " Weather-dependent electric heat pumps compete with methane and hydrogen boilers."
+    return {
+        **coverage, "heat_archive_sha256": _sha256(heat_zip), "cop_rounding_decimal_places": 3,
+        "methane_reference_eur_per_mwh_fuel": 3.6 * methane_eur_per_gj,
+        "hydrogen_boiler_rate_basis": "Published input heat rate in GJ of hydrogen per GJ of delivered heat",
+    }
 
 
 def _import_offers(path, year):
@@ -224,7 +337,7 @@ def _synthetic_fuel_inputs(demand_zip, hydrogen_zip, year, weather):
 
 
 def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *, dedicated_factors=None,
-                                 synthetic_fuels=False):
+                                 synthetic_fuels=False, hybrid_heat=False):
     """Build a coupled dispatch experiment using published hydrogen network inputs."""
     try:
         from openpyxl import load_workbook
@@ -238,7 +351,7 @@ def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *
     label = str(year)
     if (config.get("weather_scenarios") != {label: weather} or set(config["profiles"]) != {label}
             or config.get("signed_market_demand") or config["market"].get("hydrogen_areas")
-            or config["market"].get("synthetic_fuel_areas")):
+            or config["market"].get("synthetic_fuel_areas") or config["market"].get("heat_areas")):
         raise ValueError("Use a single-year input-based NT+ electricity case with matching weather and date")
     market, profile, stores = config["market"], config["profiles"][label], config["storage"]
     electricity = set(market["areas"])
@@ -395,7 +508,7 @@ def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *
             "Reforming and pyrolysis offers include natural gas and variable operating expenses.",
             "Imported hydrogen is offered at the destination with published hourly or rated availability.",
             "Shared renewables use the published partition into electricity surplus and an available electrolyzer input profile.",
-            "Hybrid heat demand, residual reformer emissions costs, ramp limits and terminal hydrogen stocks remain open.",
+            "Residual reformer emissions costs, ramp limits and terminal hydrogen stocks remain open.",
         ],
     }
     if dedicated_receipt is not None:
@@ -439,6 +552,14 @@ def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *
         )
     else:
         coverage["assumptions"].append("This case excludes synthetic fuel demand.")
+    if hybrid_heat:
+        coverage["hybrid_heat"] = _add_hybrid_heat(config, root, year, weather, fuel["Natural Gas"])
+        coverage["assumptions"].append(
+            "Hybrid heat draws power at the parent electricity area's price plus the published prosumer transfer charge. "
+            "The methane boiler uses the reference fuel cost. The hydrogen boiler consumes its published input heat rate."
+        )
+    else:
+        coverage["assumptions"].append("This case excludes hybrid heat demand.")
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         scenario, receipt = (Path(temp) / name for name in ("scenario.json", "coverage.json"))

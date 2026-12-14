@@ -22,7 +22,7 @@ class ClearingResult:
 
 class Market:
     def __init__(self, areas, offers, corridors, *, flow_based_positions=None, hydrogen_areas=(),
-                 synthetic_fuel_areas=(), conversion_links=None):
+                 synthetic_fuel_areas=(), heat_areas=(), conversion_links=None, variable_conversions=()):
         """
         Areas index the balance rows. Offers have area and price columns.
         Corridors have origin and destination columns, with positive export
@@ -50,24 +50,40 @@ class Market:
                 or not set(synthetic_fuel_areas) <= set(areas) - set(hydrogen_areas)):
             raise ValueError("Synthetic fuel areas must be distinct declared market areas")
         self.synthetic_fuel = self.areas.isin(synthetic_fuel_areas)
-        self.electricity = ~(self.hydrogen | self.synthetic_fuel)
-        self.carriers = np.select([self.hydrogen, self.synthetic_fuel], ["hydrogen", "synthetic fuel"], default="electricity")
+        if (not isinstance(heat_areas, (list, tuple)) or not all(isinstance(area, str) for area in heat_areas)
+                or len(set(heat_areas)) != len(heat_areas)
+                or not set(heat_areas) <= set(areas) - set(hydrogen_areas) - set(synthetic_fuel_areas)):
+            raise ValueError("Heat areas must be distinct declared market areas")
+        self.heat = self.areas.isin(heat_areas)
+        self.electricity = ~(self.hydrogen | self.synthetic_fuel | self.heat)
+        self.carriers = np.select([self.hydrogen, self.synthetic_fuel, self.heat],
+                                  ["hydrogen", "synthetic fuel", "heat"], default="electricity")
         self.conversions = self.carriers[origin] != self.carriers[destination]
         links = {} if conversion_links is None else conversion_links
         if not isinstance(links, dict) or set(links) != set(corridors.index[self.conversions]):
             raise ValueError("Declare one conversion for every link between different carriers")
+        if (len(set(variable_conversions)) != len(variable_conversions)
+                or not set(variable_conversions) <= set(corridors.index[self.electricity[origin] & self.heat[destination]])):
+            raise ValueError("Weather-dependent conversion factors require electricity-to-heat links")
+        self.variable_columns = np.flatnonzero(corridors.index.isin(variable_conversions))
+        self.variable_destinations = destination[self.variable_columns]
         received, conversion_cost = np.ones(n_corridor), np.zeros(n_corridor)
+        delivered_cost = np.zeros(n_corridor)
         for i in np.flatnonzero(self.conversions):
             values = links[corridors.index[i]]
-            if not isinstance(values, dict) or values.keys() != {"efficiency", "cost_eur_per_mwh_received"}:
+            required = {"efficiency", "cost_eur_per_mwh_received"}
+            if not isinstance(values, dict) or not required <= values.keys() <= required | {"cost_eur_per_mwh_drawn"}:
                 raise ValueError("Each conversion needs its efficiency and cost per delivered MWh")
             efficiency, cost = values["efficiency"], values["cost_eur_per_mwh_received"]
+            drawn_cost = values.get("cost_eur_per_mwh_drawn", 0.0)
             if (any(isinstance(v, bool) or not isinstance(v, (int, float)) or not np.isfinite(v)
-                    for v in (efficiency, cost)) or not 0 < efficiency <= 1):
+                    for v in (efficiency, cost, drawn_cost)) or not 0 < efficiency <= 1):
                 raise ValueError("Conversion efficiencies must be in (0, 1] with finite costs")
-            received[i], conversion_cost[i] = efficiency, efficiency * cost
+            received[i], delivered_cost[i] = efficiency, cost
+            conversion_cost[i] = drawn_cost + efficiency * cost
         self.received_fraction = received
         self.conversion_cost = conversion_cost
+        self.variable_delivered_cost = delivered_cost[self.variable_columns]
         self.balance = sparse.csc_matrix(
             (np.r_[np.ones(n_offer + n_area), -np.ones(n_corridor), received],
              (np.r_[supply_rows, np.arange(n_area), origin, destination],
@@ -83,6 +99,12 @@ class Market:
                 raise ValueError("Flow-based positions need distinct coordinates and one finite column per corridor")
             self.flow_based_areas = flow_based_positions.index
             self.net_exports = sparse.csc_matrix(flow_based_positions.to_numpy(dtype=float))
+
+    def received_mw(self, flow, conversion_factors=None):
+        received = flow * self.received_fraction
+        if conversion_factors is not None:
+            received[:, self.variable_columns] = flow[:, self.variable_columns] * conversion_factors
+        return received
 
     def flow_based_net_positions(self, exchanges):
         positions = self.net_exports @ exchanges.reindex(self.corridors.index).to_numpy()
@@ -101,6 +123,8 @@ class Market:
         return sparse.hstack((sparse.csc_matrix((len(ram), supply_columns)), trades), format="csc"), margins
 
     def clear(self, demand, availability, lower, upper, *, flow_based=None, offer_prices=None):
+        if self.variable_columns.size:
+            raise ValueError("Weather-dependent conversions require chronological dispatch")
         demand = np.asarray(demand, dtype=float)
         availability = np.asarray(availability, dtype=float)
         lower = np.asarray(lower, dtype=float)
