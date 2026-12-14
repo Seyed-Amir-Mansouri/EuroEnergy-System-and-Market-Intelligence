@@ -149,10 +149,10 @@ The [fixed comparison design](../data/independent-replay-2026.json) records the 
 | Study | Calibration, UTC | Scoring, UTC | Registry and assignment metadata |
 | --- | --- | --- | --- |
 | March rehearsal | 16–22 March | 23–29 March | Available for the rehearsal |
-| July 2026 | 29 June–5 July | 6–12 July | Missing NO, SE, DK, IT and Utsjoki validity |
-| November 2026 | 2–8 November | 9–15 November | Missing NO, SE, DK, IT and Utsjoki validity |
+| July 2026 | 29 June–5 July | 6–12 July | Four dated study registries and one country correction |
+| November 2026 | 2–8 November | 9–15 November | Four dated study registries and one country correction |
 
-The [metadata check](benchmarks/independent-replay-geography-2026.json) tests the coverage of the available registries and country correction. It reads no outcome files. The four registry windows and the electrical correction end at 00:00 UTC on 30 March. Re-establish dated evidence for each independent period before preparing country inputs. The replay now checks that simultaneously active registries agree on shared commercial links and cover both calibration and delivery.
+The [initial metadata check](benchmarks/independent-replay-geography-2026.json) established that the March registries expired before either independent week. The [independent workflow](independent-replay.md) verifies the new bidding-zone and delivery evidence and builds dated crosswalks. The replay checks that simultaneous registries agree on shared commercial links and cover both calibration and delivery. Polygon assignments remain geographic candidates.
 
 Run the check with the country correction from the [Norwegian setup](zonal-replay.md#reproduction). Use a new output file for each audit. The second command rehearses the fixed comparison against the three March exports produced by the [archive workflow](european-price-evidence.md#reproduction).
 
@@ -165,7 +165,7 @@ Invoke-EuroEnergy european-compare --reference "$study/joint" --cases "$study/na
 
 The plan pins the input dates, configuration names, split order, offer and transfer settings, grid snapshot, selected country correction, 38 price zones, 17 oriented domestic spreads and 27 common commercial corridors. The March rehearsal reproduced the unrestricted three-case comparison on those same observations. It verifies implemented settings and panel membership. It does not certify the underlying sources or the physical network.
 
-The native price importer is still pinned to the March archive. A File Library reproduction would require the June and July price and capacity files for the first comparison, and November files for the second. The [Web API alternative](#independent-web-api-archives) provides a separate source path. Each period also needs its own base market archive, crosswalks, Norwegian zonal load, generation and schedules, eSett volumes for Sweden and Denmark, Danish production, Terna load and the separate validation meters. The check has not established those inputs for either week.
+The March native price importer remains pinned to the March archive. The independent weeks use the [Web API archives](#independent-web-api-archives), new national and zonal observations, and separate validation meters. The [reproduction guide](independent-replay.md#reproduction) records the inputs and the November Danish source exception.
 
 On 14 December 2026, the [File Library catalog check](benchmarks/independent-replay-entsoe-access-2026.json) found the June, July and November files for both `EnergyPrices_12.1.D_r3.1` and `OfferedTransferCapacitiesImplicit_11.1_r3.1`. The two [catalog requests](https://transparencyplatform.zendesk.com/hc/en-us/articles/38943763721105-How-to-list-folder-content-from-FMS-via-Python) returned HTTP 200. The June download for each dataset returned HTTP 403 without a File Library token. The July and November requests were skipped after each authorization failure. The [download service](https://transparencyplatform.zendesk.com/hc/en-us/articles/36523801579025-How-to-download-file-from-FMS-via-Python) uses separate account authentication. These access checks inspected no prices or capacities. The catalog timestamps describe the file versions and do not establish original publication times.
 
@@ -182,7 +182,7 @@ The [offline archive check](benchmarks/independent-replay-entsoe-archives-2026.j
 
 The collector checks the document type, revision, creation time, contract, origin and destination EICs, unit, auction, sequence, curve type and native 15-minute delivery periods. It clips full local delivery days to the requested UTC window and rejects gaps or overlaps. A44 uses the frozen March price selection. A31 covers both directions of eight Italian links, including both legs of the SACOI transit route. The implicit day-ahead query uses auction type A01 and contract A01. See the [query parameter reference](https://entsoe-apy.berrisch.biz/ENTSOE/market/).
 
-Only the **March development sample** was compared numerically. For IT-Centre-North to IT-North, the Web API's A31 capacities and the archived 11.1 file agreed on all 1,344 quarters from 16 to 29 March UTC. That one-direction cross-check cannot establish equality elsewhere. For July and November, individual points and their coverage remain unexamined. The API response creation time and revision number provide no first-publication guarantee. The XML archives still require a replay adapter and point-level checks before they can replace the File Library inputs.
+For IT-Centre-North to IT-North, the Web API's A31 capacities and the archived 11.1 file agreed on all 1,344 quarters from 16 to 29 March UTC. That one-direction cross-check cannot establish equality elsewhere. The [independent adapter](../euroenergy/independent_panel.py) validates 102,144 price and 43,008 capacity values across the two calibration and study windows. Response creation time and revision number do not establish original publication times.
 
 For acquisition, set `ENTSOE_API_KEY` through the local environment. Existing receipts and raw responses are checked offline and preserved. Use a fresh directory for a new acquisition vintage. Keep the source files and per-request receipts local. The offline audit takes no credentials. It verifies every archived response and writes a new aggregate inventory.
 

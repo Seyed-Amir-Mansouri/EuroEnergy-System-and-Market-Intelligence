@@ -2,7 +2,7 @@
 
 ## Active milestone
 
-The [European data foundation study](italian-replay.md) evaluates bidding zones, prices and metered flows on the March development week. Its inputs include retrospective observations. Its results cannot satisfy the forecast acceptance criteria below.
+The [European data foundation study](italian-replay.md) evaluates bidding zones, prices and metered flows on the March development week. The [independent historical replays](independent-replay.md) use separate July and November windows and retrospective observations. None of these studies satisfies the forecast acceptance criteria below.
 
 Complete the timestamped Germany–Luxembourg forecast inputs and verify the sealed holdout. The March–April development work compared the statistical forecasts, a demand-based clearing proxy and its hybrid on matched quarters, with separate earlier fitting periods for the offer curve and residual model. The generation-constrained optimizer still needs the dated unit registry and auction inputs for its matched development comparison. The acceptance comparison requires the actual auction calendar and original input revisions. Keep the 13 April through 10 May 2026 holdout sealed until preflight passes.
 

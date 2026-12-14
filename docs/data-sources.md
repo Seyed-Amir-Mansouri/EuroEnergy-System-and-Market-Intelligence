@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [independent replay source register](independent-replay.md#source-evidence-and-exceptions) covers 29 June–12 July and 2–15 November 2026 UTC. It documents the frozen ENTSO-E Web API archive, settlement and meter clocks, and the Danish generation gap. Source observations and detailed exports remain local.
+
 ## Sources used in the reference replay
 
 | Source | Inputs and geography | Resolution, delivery time and revisions | Attribution and reuse |

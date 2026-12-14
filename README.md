@@ -46,6 +46,8 @@ The [23–29 March 2026 European replay](docs/italian-replay.md#matched-european
 | Separate bidding zones in Sweden and Italy | 42 | 43.17 | 17.71 |
 | Separate bidding zones in Norway, Sweden, Denmark and Italy | 47 | 44.16 | 18.78 |
 
+The [July and November 2026 replays](docs/independent-replay.md) compare three configurations across 38 price zones and 12 metered grid boundaries. In both weeks, the 47-area model reduced price error and increased domestic spread error relative to the national reference. Flow accuracy varied by boundary.
+
 These figures measure historical reconstruction. [Independent day-ahead forecast validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) for Germany–Luxembourg awaits verified auction and price publication records.
 
 - **Grid flows.** The [Italian grid comparison](docs/italian-replay.md#meter-and-exchange-results) tested seven boundaries against 4,704 metered observations. Using 2024 generation shares and simulated DC schedules reduced flow MAE from 1,740 to 863 MW. The [Belgian](docs/pilot-validation.md#belgian-border-meter-validation) and [Norwegian](docs/zonal-replay.md) studies examine how schedules and substation assignments affect modelled flows.
