@@ -1,5 +1,7 @@
 # Nordic settlement replay
 
+The [47-area Nordic flow-based study](nordic-domain.md) tests published JAO constraints and reservoir offers on the same March week. It distinguishes commercial exchange, projected physical flows and independent metered observations.
+
 ## Scope and evidence
 
 This development study covers 23 March 00:00 UTC through 30 March 00:00 UTC, exclusive of the end. Each case uses the same 672 quarters of preceding calibration and the Utsjoki correction. Norway uses the [ENTSO-E archive](zonal-replay.md). The Swedish and Danish cases use retrospective settlement observations. The [reserved July and November weeks](replay.md#independent-historical-checks) remain separate. No data from the Germany–Luxembourg forecast holdout enter these studies.
