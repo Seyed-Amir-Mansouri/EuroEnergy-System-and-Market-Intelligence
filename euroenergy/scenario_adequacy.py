@@ -23,6 +23,16 @@ PEAK_FIELDS = ("demand_mw", "available_generation_mw", "optimistic_net_import_mw
                "modeled_unserved_mw", "artificial_generation_mw")
 
 
+def _storage_supply_envelopes(data, stores, storage_area):
+    discharge = data.get("discharge_limit_mw", stores.discharge_mw.to_numpy())
+    minimum = data.get("minimum_energy_mwh", 0.0)
+    opening = np.vstack((data["initial_mwh"], data["energy"][:-1]))
+    usable = np.maximum(0, opening + HOURS * data["inflow_mw"] - minimum)
+    energy_limited_power = usable * stores.discharge_efficiency.to_numpy() / HOURS
+    rated = np.broadcast_to(discharge, opening.shape) @ storage_area
+    return rated, np.minimum(discharge, energy_limited_power) @ storage_area
+
+
 def screen_scenario_adequacy(scenario_dir, input_path, output):
     """Reconstruct an optimistic supply envelope independently for each market area."""
     root, input_path, output = map(Path, (scenario_dir, input_path, output))
@@ -46,23 +56,29 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
     generator_area = (offers.area.to_numpy()[:, None] == zone).astype(float)
     origin_area = (corridors.origin.to_numpy()[:, None] == zone).astype(float)
     destination_area = (corridors.destination.to_numpy()[:, None] == zone).astype(float)
-    storage_power = stores.groupby("area").discharge_mw.sum().reindex(areas, fill_value=0).to_numpy()
     storage_area = (stores.area.to_numpy()[:, None] == zone).astype(float)
     widths = {"demand": len(areas), "available": len(offers), "lower": len(corridors), "upper": len(corridors),
-              "unserved": len(areas), "unmodelled_generation_mw": len(areas)}
+              "unserved": len(areas), "unmodelled_generation_mw": len(areas),
+              "energy": len(stores), "inflow_mw": len(stores)}
     if summary.get("dated_storage_limits"):
-        widths["discharge_limit_mw"] = len(stores)
+        widths.update(discharge_limit_mw=len(stores), minimum_energy_mwh=len(stores))
 
     lower_bound_mwh = np.zeros(len(areas))
+    stock_conditioned_mwh = np.zeros(len(areas))
     unserved_mwh = np.zeros(len(areas))
     artificial_generation_mwh = np.zeros(len(areas))
     peak_gap = np.zeros(len(areas))
     peak_inputs = np.full((len(PEAK_FIELDS), len(areas)), np.nan)
     peak_at = np.full(len(areas), None, dtype=object)
     shortage_quarters = np.zeros(len(areas), dtype=int)
+    stock_conditioned_quarters = np.zeros(len(areas), dtype=int)
     with ZipFile(root / ARCHIVE_NAME) as archive:
         for (window, intervals), repeats in calendar.groupby(["window", "intervals"], sort=False):
-            data = _load_archive_window(archive, window, tuple(widths), "market_artificial_balance_intervals" in summary)
+            data = _load_archive_window(archive, window, (*widths, "initial_mwh"),
+                                        "market_artificial_balance_intervals" in summary)
+            initial = data["initial_mwh"]
+            if initial.shape != (len(stores),) or not np.isfinite(initial).all():
+                raise ValueError(f"Scenario window {window} must contain one finite opening stock per store")
             for name, width in widths.items():
                 values = data[name]
                 if values.ndim != 2 or values.shape[0] < intervals or values.shape[1] != width:
@@ -73,17 +89,20 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
             demand, generation = data["demand"], data["available"] @ generator_area
             max_imports = data["upper"] @ destination_area - data["lower"] @ origin_area
             unserved, artificial = data["unserved"], data["unmodelled_generation_mw"]
-            possible_discharge = (data["discharge_limit_mw"] @ storage_area if "discharge_limit_mw" in data
-                                  else np.broadcast_to(storage_power, demand.shape))
-            gap = np.maximum(0, demand - generation - max_imports - possible_discharge)
-            if (gap > unserved + artificial + TOLERANCE_MW).any():
-                raise ValueError(f"Scenario window {window} supplies more load than its optimistic envelope allows")
+            possible_discharge, stock_limited_discharge = _storage_supply_envelopes(data, stores, storage_area)
+            demand_after_generation_and_imports = demand - generation - max_imports
+            gap = np.maximum(0, demand_after_generation_and_imports - possible_discharge)
+            stock_gap = np.maximum(0, demand_after_generation_and_imports - stock_limited_discharge)
+            if (stock_gap > unserved + artificial + TOLERANCE_MW).any():
+                raise ValueError(f"Scenario window {window} supplies more load than its opening-stock envelope allows")
 
             count = len(repeats)
             lower_bound_mwh += gap.sum(axis=0) * HOURS * count
+            stock_conditioned_mwh += stock_gap.sum(axis=0) * HOURS * count
             unserved_mwh += unserved.sum(axis=0) * HOURS * count
             artificial_generation_mwh += artificial.sum(axis=0) * HOURS * count
             shortage_quarters += (gap > TOLERANCE_MW).sum(axis=0) * count
+            stock_conditioned_quarters += (stock_gap > TOLERANCE_MW).sum(axis=0) * count
             worst_rows = gap.argmax(axis=0)
             worst = gap[worst_rows, np.arange(len(areas))]
             update = (worst > peak_gap) & (worst > TOLERANCE_MW)
@@ -97,6 +116,8 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
     frame = pd.DataFrame({
         "modeled_unserved_mwh": unserved_mwh, "artificial_generation_mwh": artificial_generation_mwh,
         "minimum_shortfall_mwh": lower_bound_mwh, "quarters_with_minimum_shortfall": shortage_quarters,
+        "stock_conditioned_minimum_shortfall_mwh": stock_conditioned_mwh,
+        "quarters_with_stock_conditioned_shortfall": stock_conditioned_quarters,
         "peak_minimum_shortfall_mw": peak_gap, "peak_minimum_shortfall_utc": peak_at,
         **dict(zip(PEAK_FIELDS, peak_inputs, strict=True)),
     }, index=pd.Index(areas, name="area"))
@@ -107,6 +128,7 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
         "areas_with_minimum_shortfall": int((peak_gap > TOLERANCE_MW).sum()),
         "modeled_unserved_mwh": float(unserved_mwh.sum()), "artificial_generation_mwh": float(artificial_generation_mwh.sum()),
         "minimum_shortfall_mwh": float(lower_bound_mwh.sum()),
+        "stock_conditioned_minimum_shortfall_mwh": float(stock_conditioned_mwh.sum()),
     }
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
