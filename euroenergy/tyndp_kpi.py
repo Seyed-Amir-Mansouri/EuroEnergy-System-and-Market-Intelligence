@@ -83,6 +83,26 @@ def _hourly_price_references(path, year, areas):
     return mappings, prices, weighted_load, unmatched
 
 
+def _other_non_res_references(path, areas, offers, technologies):
+    matches, unmatched = {}, []
+    with np.load(path, allow_pickle=False) as archive:
+        for key in archive:
+            zone, kind = key.split(":")
+            if kind != "other_non_res_output":
+                continue
+            modeled_areas = {zone} if zone in areas else {area for area in areas if len(zone) == 2 and area.startswith(zone)}
+            indices = [i for i, (offer, area) in enumerate(offers.items())
+                       if area in modeled_areas and technologies[offer] == "other non-RES"]
+            values = archive[key]
+            if values.shape != (8760,) or not np.isfinite(values).all():
+                raise ValueError(f"{zone}: expected 8,760 finite published hourly Other Non-RES values")
+            if indices:
+                matches[zone] = (indices, values)
+            else:
+                unmatched.append(zone)
+    return matches, sorted(unmatched)
+
+
 def _calendar_year_windows(index, start, stop):
     """Select a complete standard weather year from an archive with any commit clock."""
     if index.utc_start.iat[0] > start or index.utc_end.iat[-1] < stop:
@@ -145,10 +165,16 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     mappings, reference_prices, native_weights, unmatched_native = (
         _hourly_price_references(hourly_reference, year, area_names) if hourly_reference else ({}, {}, {}, np.zeros(8760))
     )
+    other_supply, unmatched_other_supply = (
+        _other_non_res_references(hourly_reference, area_names, offers, config["technology"])
+        if hourly_reference else ({}, [])
+    )
+    other_energy = {zone: np.zeros(8760) for zone in other_supply}
+    quarters_per_hour = np.zeros(8760, dtype=int)
     errors = {zone: np.zeros(3) for zone in mappings}
     weighted_prices = np.zeros(4)
     unmatched_mwh = 0.0
-    if mappings:
+    if mappings or other_supply:
         hour_index = pd.date_range(start, stop, freq="h", inclusive="left")
         hour_index = hour_index[(hour_index.month != 2) | (hour_index.day != 29)]
     with ZipFile(root / ARCHIVE_NAME) as archive:
@@ -165,11 +191,18 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 totals["unserved_mwh"] += weight * extracts["unserved"][:, area_columns].sum()
                 totals["load_value_eur"] += weight * (demand * extracts["price"][:, area_columns]).sum()
                 totals["demand_response_mwh"] += weight * extracts["generation"][:, response_columns].sum()
-            if mappings:
+            if mappings or other_supply:
                 quarters = repeats.utc_start.to_numpy(dtype="datetime64[ns]")[:, None] + np.arange(intervals) * np.timedelta64(15, "m")
                 offsets = hour_index.get_indexer(pd.to_datetime(quarters.ravel(), utc=True).floor("h"))
                 if (offsets < 0).any():
                     raise ValueError("An archived quarter has no matching published weather hour")
+                if other_supply:
+                    quarters_per_hour += np.bincount(offsets, minlength=len(hour_index))
+                    for zone, (indices, _) in other_supply.items():
+                        generation = extracts["generation"][:, indices].sum(axis=1)
+                        other_energy[zone] += np.bincount(offsets, weights=np.tile(generation, len(repeats)) * HOURS,
+                                                         minlength=len(hour_index))
+            if mappings:
                 unmatched_mwh += float(unmatched_native[offsets].sum()) * HOURS
                 for zone, indices in mappings.items():
                     forecast = extracts["price"][:, indices]
@@ -208,6 +241,20 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
         checks["hourly_price_reference"] = {"reference_sha256": _sha256(Path(hourly_reference)), "zones": len(paired),
                                           "comparison_sha256": _sha256(table),
                                           "pooled_mae_eur_per_mwh": float(np.average(paired.mae_eur_per_mwh, weights=paired.quarters))}
+    if other_supply or unmatched_other_supply:
+        complete = quarters_per_hour == 4
+        hours = int(complete.sum())
+        report = {"reference_sha256": _sha256(Path(hourly_reference)), "matched_zones": sorted(other_supply),
+                  "unmatched_published_zones": unmatched_other_supply, "complete_hours_per_matched_zone": hours}
+        if hours:
+            rows = []
+            for zone, (_, official) in sorted(other_supply.items()):
+                model, observed = other_energy[zone][complete], official[complete]
+                rows.append((zone, hours, model.sum(), observed.sum(), np.abs(model - observed).mean()))
+            table = output / "other_non_res_hourly_comparison.csv"
+            pd.DataFrame(rows, columns=["zone", "hours", "modeled_mwh", "published_mwh", "mae_mw"]).to_csv(table, index=False)
+            report["comparison_sha256"] = _sha256(table)
+        checks["other_non_res_hourly_reference"] = report
     total, modeled_value, published_value, absolute_error = weighted_prices
     if total:
         checks["matched_eu27_native_load_weighted_price"] = {

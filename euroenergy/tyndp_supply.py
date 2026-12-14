@@ -12,7 +12,7 @@ import pandas as pd
 import numpy as np
 
 from euroenergy.sources import _sha256
-from euroenergy.tyndp_costs import CARBON, pricing_fuel, read_tyndp_cost_inputs
+from euroenergy.tyndp_costs import CARBON, _number, pricing_fuel, read_tyndp_cost_inputs
 from euroenergy.tyndp_reference import BASE_WEATHER, SOURCE_CLOCK, YEARS
 
 
@@ -121,24 +121,30 @@ def _read_hourly(sheet, node, start, columns):
     return series.T
 
 
-def _other_supply(book, node, weather):
+def _other_supply(book, node, weather, co2_price):
     result = []
     sheet = book["Other RES"]
     _, capacity = next(sheet.iter_rows(min_row=8, max_row=8, max_col=2, values_only=True))
     if capacity and float(capacity) > 0:
         availability, = _read_hourly(sheet, node, 11, [2])
-        result.append((f"{node}:other-res", "other RES", 0.0, availability))
+        result.append((f"{node}:other-res", "other RES", 0.0, 0.0, 0.0, availability))
 
     sheet = book["Other Non-RES"]
     header = list(sheet.iter_rows(min_row=8, max_row=18, values_only=True))
-    labels, capacities, costs, early, late = (header[i] for i in (0, 1, 5, 8, 9))
+    labels, capacities, costs, emissions, early, late = (header[i] for i in (0, 1, 5, 7, 8, 9))
     columns = [i for i, capacity in enumerate(capacities[2:], 2) if isinstance(capacity, (float, int)) and capacity > 0
                and isinstance(early[i], str) and isinstance(late[i], str) and early[i] <= weather <= late[i]]
     if columns:
+        if not str(emissions[1]).strip().endswith("(ton/MWh)"):
+            raise ValueError(f"Expected Other Non-RES emissions in tonnes per MWh of electricity for {node}")
         profile = _read_hourly(sheet, node, 19, columns)
         for col, values in zip(columns, profile, strict=True):
             identifier = f"{node}:other-non-res:{labels[col]}"
-            result.append((identifier, "other non-RES", float(costs[col]), values))
+            price = _number(costs[col], identifier)
+            co2_per_mwh = _number(emissions[col], identifier)
+            if co2_per_mwh < 0:
+                raise ValueError(f"Negative Other Non-RES emissions for {identifier}")
+            result.append((identifier, "other non-RES", price, co2_per_mwh, co2_per_mwh * co2_price, values))
     return result
 
 
@@ -189,11 +195,13 @@ def import_tyndp_supply(archive_root, output, year):
             with closing(load_workbook(BytesIO(archive.read(member)), read_only=True, data_only=True)) as book:
                 offers, renewables, stores = _plant_tables(book, node, (prices, common, factors))
                 response, limited = _demand_response(book, node, BASE_WEATHER[year])
-                for identifier, technology, cost, available in [*_other_supply(book, node, BASE_WEATHER[year]), *response]:
+                other = _other_supply(book, node, BASE_WEATHER[year], prices[CARBON])
+                unrestricted = [(offer, kind, cost, 0.0, 0.0, available) for offer, kind, cost, available in response]
+                for identifier, technology, cost, factor, carbon, available in [*other, *unrestricted]:
                     if identifier in hourly_capacity:
                         raise ValueError(f"Repeated hourly supply offer {identifier}")
                     hourly_capacity[identifier] = available
-                    hourly_cost.append((identifier, technology, cost))
+                    hourly_cost.append((identifier, technology, cost + carbon, cost, factor, carbon))
                 for identifier, technology, cost, installed, hours, available in limited:
                     if identifier in hourly_capacity or identifier in limited_capacity:
                         raise ValueError(f"Repeated hourly supply offer {identifier}")
@@ -216,7 +224,9 @@ def import_tyndp_supply(archive_root, output, year):
     output.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(output / f"{name}.csv", index=False)
-    pd.DataFrame(hourly_cost, columns=["offer", "technology", "offer_eur_per_mwh"]).to_csv(output / "other_supply_offers.csv", index=False)
+    hourly_offers = pd.DataFrame(hourly_cost, columns=["offer", "technology", "offer_eur_per_mwh",
+        "source_offer_eur_per_mwh", "emissions_t_co2_per_mwh", "carbon_eur_per_mwh"])
+    hourly_offers.to_csv(output / "other_supply_offers.csv", index=False)
     np.savez_compressed(output / "other_supply_hourly_mw.npz", **hourly_capacity)
     pd.DataFrame(limited_cost, columns=["offer", "technology", "offer_eur_per_mwh", "installed_mw",
                                        "max_daily_hours"]).to_csv(output / "limited_demand_response_offers.csv", index=False)
@@ -228,8 +238,9 @@ def import_tyndp_supply(archive_root, output, year):
             tables["thermal_offers"].biofuel_fraction.gt(0), "installed_mw"].sum()),
         "thermal_fixed_reduction_mw": float((tables["thermal_offers"].installed_mw
                                             * tables["thermal_offers"].fixed_reduction_pct / 100).sum()),
-        "hourly_other_supply_offers": sum(kind in ("other RES", "other non-RES") for _, kind, _ in hourly_cost),
-        "unrestricted_demand_response_offers": sum(kind.endswith("demand response") for _, kind, _ in hourly_cost),
+        "hourly_other_supply_offers": int(hourly_offers.technology.isin(["other RES", "other non-RES"]).sum()),
+        "other_non_res_offers_with_co2_cost": int(hourly_offers.carbon_eur_per_mwh.gt(0).sum()),
+        "unrestricted_demand_response_offers": int(hourly_offers.technology.str.endswith("demand response").sum()),
         "duration_limited_demand_response_offers": len(limited_cost),
         "duration_limited_demand_response_installed_mw": sum(row[3] for row in limited_cost),
         "weather_scenario": BASE_WEATHER[year],

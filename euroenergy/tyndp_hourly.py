@@ -14,6 +14,7 @@ from euroenergy.tyndp_reference import BASE_WEATHER, HOURS, _read_book
 
 PRODUCTS = {"Native Demand [MW_e]": "native_load", "Fixed Demand [MW_e]": "fixed_load",
             "Electrolyzers to H2 Zone 2 [MW_e]": "electrolyzer_load", "Nuclear [MW_e]": "nuclear_output",
+            "Others non-renewable [MW_e]": "other_non_res_output",
             "Marginal Cost [€/MWh_e]": "price", "Energy Not Served [MW_e]": "unserved",
             "Demand Side Response [MW_e]": "demand_response", "EV charge (load) [MW_e]": "ev_charge",
             "EV discharge (gen.) [MW_e]": "ev_discharge"}

@@ -1,9 +1,13 @@
 import hashlib
 import json
+from io import BytesIO
+from zipfile import ZipFile
 
+import numpy as np
 import pandas as pd
 import pytest
 
+from euroenergy import tyndp_kpi, tyndp_supply
 from euroenergy.the_gas import import_the_gas_prices
 from euroenergy.tyndp_costs import (
     BLEND_COMPONENTS, CARBON, MODEL_FUELS, REFERENCE_FUELS, SOURCE_FILES, read_tyndp_cost_inputs,
@@ -119,3 +123,67 @@ def test_tyndp_costs_reject_inconsistent_workbooks(tmp_path, change, message):
     _cost_workbooks(tmp_path, openpyxl, **change)
     with pytest.raises(ValueError, match=message):
         read_tyndp_cost_inputs(openpyxl.load_workbook, tmp_path)
+
+
+def test_tyndp_other_non_res_preserves_source_offer_and_adds_reported_carbon(monkeypatch):
+    openpyxl = pytest.importorskip("openpyxl")
+    book = openpyxl.Workbook()
+    book.active.title = "Other RES"
+    book.active.cell(row=8, column=2, value=0)
+    bands = book.create_sheet("Other Non-RES")
+    for row, values in {
+        8: (None, "Price Band 1", "Price Band 2"),
+        9: ("Installed capacity (MW)", 1183.214, 200),
+        13: ("Market offer price", 0, 70.65),
+        14: ("Avg. Efficiency Ratio", 0.36, 0.49),
+        15: ("Avg. CO2 em. factor (ton/MWh)", 0.1539, 0),
+        16: ("Start weather scenario", "WS091", "WS091"),
+        17: ("End weather scenario", "WS120", "WS120"),
+    }.items():
+        for column, value in enumerate(values, start=2):
+            bands.cell(row=row, column=column, value=value)
+    monkeypatch.setattr(tyndp_supply, "_read_hourly", lambda *args: ([100.0], [200.0]))
+    emitting, no_emissions = tyndp_supply._other_supply(book, "CZ00", "WS091", 502.74131271)
+    assert emitting[:4] == ("CZ00:other-non-res:Price Band 1", "other non-RES", 0, 0.1539)
+    assert emitting[4] == pytest.approx(77.371888025)
+    assert emitting[5] == [100.0]
+    assert no_emissions[2:5] == (70.65, 0.0, 0.0)
+    bands.cell(row=15, column=2, value="Avg. CO2 em. factor (kg/GJ)")
+    with pytest.raises(ValueError, match="tonnes per MWh of electricity"):
+        tyndp_supply._other_supply(book, "CZ00", "WS091", 502.74131271)
+
+
+def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resolution(tmp_path, monkeypatch):
+    scenario = tmp_path / "scenario"
+    scenario.mkdir()
+    inputs = tmp_path / "inputs.json"
+    inputs.write_text(json.dumps({"market": {"offers": {"band": "CZ00", "wind": "CZ00"}},
+                                  "technology": {"band": "other non-RES", "wind": "wind"}}), encoding="utf-8")
+    (scenario / "summary.json").write_text(json.dumps({
+        "export_format": "window_archive_v1", "scenario_sha256": hashlib.sha256(inputs.read_bytes()).hexdigest(),
+        "start": "2050-01-01T00:15Z", "end_exclusive": "2050-01-01T02:15Z", "areas": ["CZ00"],
+        "intervals": 8, "solved_windows": 2,
+    }), encoding="utf-8")
+    pd.DataFrame({"utc_start": ["2050-01-01T00:15Z", "2050-01-01T01:15Z"], "intervals": [4, 4], "window": [1, 2]}).to_csv(
+        scenario / "window_index.csv", index=False,
+    )
+    with ZipFile(scenario / "scenario_windows.zip", "w") as archive:
+        for index, generation in enumerate(([2, 4, 6, 8], [12, 16, 24, 200]), start=1):
+            binary = BytesIO()
+            np.savez(binary, generation=np.column_stack([generation, [500] * 4]), demand=np.ones((4, 1)),
+                     unserved=np.zeros((4, 1)), price=np.zeros((4, 1)))
+            archive.writestr(f"windows/{index}.npz", binary.getvalue())
+    reference = tmp_path / "official_hourly.npz"
+    np.savez(reference, **{"CZ00:other_non_res_output": np.full(8760, 20), "SK00:other_non_res_output": np.zeros(8760)})
+    (tmp_path / "summary.json").write_text(json.dumps({"year": 2050, "weather_scenario": "WS091"}), encoding="utf-8")
+    workbook = tmp_path / "kpi.xlsx"
+    workbook.touch()
+    monkeypatch.setattr(tyndp_kpi, "_official_kpis", lambda *args: {})
+    output = tmp_path / "comparison"
+    result = tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, output,
+                                         hourly_reference=reference, overlap_only=True)
+    assert result["other_non_res_hourly_reference"]["unmatched_published_zones"] == ["SK00"]
+    assert result["other_non_res_hourly_reference"]["complete_hours_per_matched_zone"] == 1
+    assert pd.read_csv(output / "other_non_res_hourly_comparison.csv").iloc[0].to_dict() == {
+        "zone": "CZ00", "hours": 1, "modeled_mwh": 15, "published_mwh": 20, "mae_mw": 5,
+    }
