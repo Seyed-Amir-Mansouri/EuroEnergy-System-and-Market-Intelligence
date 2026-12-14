@@ -101,7 +101,7 @@ def test_hybrid_heat_keeps_separate_hydrogen_boiler_paths(tmp_path, monkeypatch)
     }
     profiles = {
         "Demand/2050/Thermal_energy_Hydrogen_2050.xlsx": {"pump H2": [3.6, 7.2]},
-        "Demand/2050/Thermal_energy_Methane_2050.xlsx": {"CH4 boiler": [3.6, 7.2]},
+        "Demand/2050/Thermal_energy_Methane_2050.xlsx": {"CH4 boiler": [3.6, 7.2], "unpaired boiler": [7.2, 0]},
         "Heat/COP_2050.xlsx": {"A": [2.49998, 3.00001]},
     }
     monkeypatch.setattr(tyndp_hydrogen, "_source_rows", lambda _, member, *args, **kwargs: source[member])
@@ -117,6 +117,7 @@ def test_hybrid_heat_keeps_separate_hydrogen_boiler_paths(tmp_path, monkeypatch)
     assert market["corridors"]["heat:boiler:North boiler"] == ["H2:North", "heat:A_HH2"]
     assert market["corridors"]["heat:boiler:South boiler"] == ["H2:South", "heat:A_HH2"]
     assert receipt["unmatched_boiler_paths"] == {"Outside boiler": "H2:Outside"}
+    assert receipt["unmapped_heat_demands"]["unpaired boiler"]["demand_mwh_heat"] == 2.0
     assert market["offers"] == {"heat:boiler:CH4 boiler": "heat:A_HCH4"}
     assert profile["offer_eur_per_mwh"]["heat:boiler:CH4 boiler"] == pytest.approx(59.4)
     assert config["conversion_factors_by_profile"]["2050"] == {"heat:pump:A_HH2": [2.5, 3.0], "heat:pump:A_HCH4": [2.5, 3.0]}

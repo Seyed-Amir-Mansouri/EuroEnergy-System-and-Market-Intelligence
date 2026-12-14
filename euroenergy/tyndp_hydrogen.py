@@ -91,14 +91,19 @@ def _add_hybrid_heat(config, root, year, weather, methane_eur_per_gj):
                 continue
             destination = device_names.get(device)
             if destination not in pumps or destination not in boilers:
-                raise ValueError(f"{device}: active demand does not match both hybrid heat devices")
+                coverage["unmapped_heat_demands"][device] = {
+                    "reason": "No matching heat pump and boiler pair in the planning-year templates",
+                    "demand_mwh_heat": float(heat_load.sum()),
+                }
+                continue
             _, node, prosumer, _, pump_fuel, _, pump_limit, _ = pumps[destination]
             if pump_fuel != fuel or pump_limit != 99999:
                 raise ValueError(f"{device}: incompatible hybrid heat source properties")
             market_area = HEAT_PROSUMER_AREAS.get(node, node)
             if market_area not in electricity:
                 coverage["unmapped_heat_demands"][device] = {
-                    "electricity_area": market_area, "demand_mwh_heat": float(heat_load.sum()),
+                    "reason": "No matching modeled electricity area", "electricity_area": market_area,
+                    "demand_mwh_heat": float(heat_load.sum()),
                 }
                 continue
             if market_area not in wheeling or not np.isfinite(wheeling[market_area]) or wheeling[market_area] < 0:
