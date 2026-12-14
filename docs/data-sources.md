@@ -26,6 +26,21 @@ python -m euroenergy entsoe-import --kind prices --area DK1 --price-sequence unn
 
 ENTSO-E publishes a list of datasets available for free reuse. Check the current listing, source attribution, and third-party rights before distributing prices, archived inputs, or derived products. [ENTSO-E Transparency Platform reuse information](https://www.entsoe.eu/data/transparency-platform/)
 
+## Dated bidding-zone crosswalk for grid buses
+
+The crosswalk checks physical AC bus coordinates against dated territorial polygons. It keeps the legacy replay area and reports the matched EIC, candidate zones, and reasons a bus remains unassigned. A match needs one polygon interior in the bus's source country. A boundary touch, overlapping polygons, an absent polygon, and missing coordinates are reported separately. Use the resulting layer as geographic evidence when building a network model. Operator connection records are still needed to verify electrical assignments where grids, offshore connections, or control areas differ from territorial boundaries.
+
+The manifest requires `area,countries,valid_from_utc,valid_to_utc,available_at_utc,file,sha256,source_ref`. Separate multiple ISO country codes with `|`, as in `DE|LU`. Dates are UTC with an exclusive validity end. Store the documented availability time separately from the delivery validity dates. A manifest can add `feature_property,feature_value` to select a zone in a shared GeoJSON file, such as `ElSpotOmr,NO1`. File paths are relative to the manifest. The program checks the file hash and polygon validity before assigning zones and reports the input and output hashes. Supply `--as-of` for studies that require contemporaneously available boundary information.
+
+```powershell
+python -m pip install -e ".[spatial]"
+python -m euroenergy grid-zone-crosswalk --grid-dir data/grid --boundaries data/raw/pilot-market-geography/current-nve-n2000.csv --at 2026-12-14T12:00Z --output outputs/data-foundation/market-geography/buses-current-nve-n2000
+```
+
+The 14 December 2026 audit on the reference topology mapped **1,917 of 1,939 AC buses** in Denmark, Germany, Italy, Luxembourg, Norway, and Sweden. The remaining 22 fell outside the supplied polygons. The input polygons were a pinned community geometry set and the Norwegian regulator's N2000 layer. The Norwegian N2000 and N5000 layers matched 285 and 252 of the 291 Norwegian AC buses respectively. All 249 buses covered by both had the same zone. The community polygons matched 288 and agreed at every N2000 match. These comparisons expose coverage differences without filling gaps across datasets. [Pinned community geometry set and upstream sources](https://github.com/fboerman/entsoe-py/tree/12ce32fa56785c744367a1e506a488596d02f17d/entsoe/geo) · [NVE N2000 layer](https://gis3.nve.no/map/rest/services/Mapservices/Omradekonsesjoner/MapServer/8) · [NVE N5000 layer](https://gis3.nve.no/map/rest/services/Mapservices/Omradekonsesjoner/MapServer/0)
+
+The Italian boundary replay held the bus inventory fixed and applied the 2020 and 2021 polygons on either side of the change. It identified five mapped buses moving from Centre-North to Centre-South and 16 moving from South to Calabria. This isolates the geography change on the available topology. Historical network states require their own dated evidence. Before redistribution, review the upstream licences for community geometries, NVE data, and the ODbL network. [Terna's zone changes](https://lightbox.terna.it/en/insight/riorganizzazione-zone-mercato-elettrico) · [NVE open data terms](https://www.nve.no/om-nve/aapne-data-og-api-fra-nve/) · [PyPSA-Eur transmission snapshot](https://doi.org/10.5281/zenodo.14144752)
+
 ## Sources used in validation and sensitivity studies
 
 The [README source index](../README.md#data-sources) lists the providers. The [Swiss grid validation](swiss-grid-validation.md) documents the Swissgrid commercial and metered inputs, the canton boundaries, and the Greenlink extension. The [Swiss scarcity audit](scarcity-audit.md) documents the Gösgen operating records, unit rating, and EPEX SPOT auction conventions. The Swiss price benchmark uses the Energy-Charts archive.

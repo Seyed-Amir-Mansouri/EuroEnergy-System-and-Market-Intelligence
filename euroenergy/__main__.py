@@ -23,6 +23,7 @@ from euroenergy.grid_scope_audit import (
     compare_swiss_grid_anchors,
     compare_swiss_grid_scopes,
 )
+from euroenergy.grid_zones import run_grid_zone_crosswalk
 from euroenergy.history import OFFER_CASES, TRANSFER_CASES
 from euroenergy.hvdc_metered import compare_hvdc_metered
 from euroenergy.hvdc_replay import run_hvdc_grid_replay
@@ -69,6 +70,7 @@ def main():
     adequacy = commands.add_parser("scenario-adequacy", help="Screen a compact scenario for local supply shortfalls")
     seed = commands.add_parser("scenario-seed", help="Build illustrative scenario inputs from a replay day or week")
     scenario_grid = commands.add_parser("scenario-grid-check", help="Check solved scenario intervals on the nodal grid")
+    grid_zones = commands.add_parser("grid-zone-crosswalk", help="Audit dated bidding-zone assignments for grid buses")
     tyndp = commands.add_parser("tyndp-reference", help="Import TYNDP 2026 electricity market demand and transfer limits")
     tyndp_weather = commands.add_parser("tyndp-weather", help="Import TYNDP 2026 PECD factors and hydro data")
     tyndp_supply = commands.add_parser("tyndp-supply", help="Import TYNDP 2026 generation and storage capacities")
@@ -198,6 +200,11 @@ def main():
     scenario_grid.add_argument("--end", help="Exclusive UTC end of the grid check started with --start")
     scenario_grid.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid window")
     scenario_grid.add_argument("--output", required=True)
+    grid_zones.add_argument("--grid-dir", required=True, help="Prebuilt transmission network directory")
+    grid_zones.add_argument("--boundaries", required=True, help="CSV manifest of dated, checksummed zone boundaries")
+    grid_zones.add_argument("--at", required=True, help="UTC time at which the boundaries must apply")
+    grid_zones.add_argument("--as-of", help="Optional UTC cutoff for when the boundary data was available")
+    grid_zones.add_argument("--output", required=True, help="Directory for the crosswalk CSV and receipt")
     day_ahead.add_argument("--inputs", required=True, help="Directory containing the market and forecast inputs")
     day_ahead.add_argument("--as-of", required=True, help="UTC information cutoff before the auction")
     day_ahead.add_argument("--auction-close", required=True, help="UTC auction gate closure")
@@ -446,6 +453,12 @@ def main():
             )
         except (OSError, ValueError, KeyError) as error:
             scenario_grid.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "grid-zone-crosswalk":
+        try:
+            summary = run_grid_zone_crosswalk(args.grid_dir, args.boundaries, args.output, args.at, as_of=args.as_of)
+        except (OSError, ValueError, KeyError) as error:
+            grid_zones.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario":
         try:
