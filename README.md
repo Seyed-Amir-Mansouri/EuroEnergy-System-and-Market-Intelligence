@@ -4,18 +4,6 @@
 
 EuroEnergy models how electricity prices form, how power flows across the transmission network, and where grid constraints affect generation and cross-border trade. It reconstructs historical markets, tests day-ahead forecasts using information available before the auction, and simulates **15-minute electricity market scenarios through 2050**.
 
-## Pilot status
-
-**Research pilot for European electricity market and grid analysis.** The [offline example](#quick-start) runs without downloaded data. Historical replays and long-term scenarios use the source archives described in the project guides.
-
-- **Historical replay.** The [23–29 March 2026 replay](docs/replay.md#reference-run-results) simulated prices and dispatch in 33 market areas and exchanges on 69 corridors for 672 quarter-hours. The [14 price-driver cases](docs/pilot-validation.md#controlled-price-driver-results) show how demand, renewable output, fuel costs and generation availability affect prices.
-- **Bidding zones.** A [47-area replay](docs/italian-replay.md) separates Norway, Sweden, Denmark and Italy into 18 bidding zones. Across the same 37 observed price zones, mean absolute price error fell from €49.10 to €44.16/MWh. Error on 17 domestic price spreads rose from €18.09 to €18.78/MWh. These are historical reconstruction results.
-- **Grid validation.** The German–Dutch comparison covers 672 metered quarter-hours. The [Belgian border study](docs/pilot-validation.md#belgian-border-meter-validation) compares modelled flows and commercial schedules with 3,360 physical observations. The [Norwegian study](docs/pilot-validation.md#maurangerblåfalli-metered-flow-check) tests how assigning substations to bidding zones changes modelled flows.
-- **European scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. Separate [2050 experiments](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
-- **Day-ahead forecasting.** The engine compares statistical, market-clearing and hybrid forecasts against daily and weekly persistence. [Independent Germany–Luxembourg validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) awaits verified auction and price publication records.
-
-See the [pilot validation log](docs/pilot-validation.md) and [historical replay guide](docs/replay.md) for run instructions and checks. A [site comparison prototype](docs/site-comparison.md) evaluates solar and solar-plus-storage dispatch with supplied generation profiles, connection limits, and tariffs.
-
 ## European coverage
 
 The reference transmission network covers **36 countries and territories**, with **6,737 buses and 9,974 branches**.
@@ -44,6 +32,26 @@ The market model calculates zonal prices and scheduled exchanges. The nodal grid
 | **Trading and asset operation** | Which intervals offer the best opportunities to generate, charge, discharge, or trade? |
 | **Grid and market planning** | How would a new interconnector, grid reinforcement, or change in the generation mix affect prices, power flows, and congestion? |
 
+The [site comparison tool](docs/site-comparison.md) evaluates solar and solar-plus-storage projects using generation profiles, grid connection limits and tariffs.
+
+## Validation and benchmarks
+
+*(EuroEnergy is under active development.)*
+
+The [23–29 March 2026 European replay](docs/italian-replay.md#matched-european-results) compared nine configurations over the same 672 quarter-hours. The table shows mean absolute error across 37 price zones and 17 internal price spreads.
+
+| Market configuration | Market areas | Price MAE (€/MWh) | Spread MAE (€/MWh) |
+| --- | ---: | ---: | ---: |
+| National reference | 33 | 49.10 | 18.09 |
+| Separate bidding zones in Sweden and Italy | 42 | 43.17 | 17.71 |
+| Separate bidding zones in Norway, Sweden, Denmark and Italy | 47 | 44.16 | 18.78 |
+
+These figures measure historical reconstruction. [Independent day-ahead forecast validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) for Germany–Luxembourg awaits verified auction and price publication records.
+
+- **Grid flows.** The [Italian grid comparison](docs/italian-replay.md#meter-and-exchange-results) tested seven boundaries against 4,704 metered observations. Using 2024 generation shares and simulated DC schedules reduced flow MAE from 1,740 to 863 MW. The [Belgian](docs/pilot-validation.md#belgian-border-meter-validation) and [Norwegian](docs/zonal-replay.md) studies examine how schedules and substation assignments affect modelled flows.
+- **Price drivers.** [Fourteen controlled cases](docs/pilot-validation.md#controlled-price-driver-results) measure how demand, renewable output, fuel costs and generation availability affect prices.
+- **Long-term scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. [Additional scenarios](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
+
 ## Data sources
 
 | Source | Use in EuroEnergy |
@@ -64,7 +72,7 @@ The [source register](docs/data-sources.md) documents provenance, reuse terms an
 
 ## Quick start
 
-From the repository root, use Python 3.11 or later.
+Use Python 3.11 or later and run these commands from the repository root. The example runs offline. [Historical replays](docs/replay.md) and long-term scenarios use the archives listed in the [source register](docs/data-sources.md).
 
 ```bash
 python -m pip install -e ".[test,benchmark,metered,spatial]"
