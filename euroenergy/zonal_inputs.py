@@ -121,9 +121,14 @@ def acquire_zonal_archive(registry, output, *, meter_pair=None, meter_start=None
     if meter_pair:
         report.update(usage="validation_only", start_utc=start.isoformat())
         queries = _validation_queries(meter_pair, start, end)
+    return _capture_zonal_documents(queries, output, report, key)
+
+
+def _capture_zonal_documents(queries, output, report, key):
+    """Write one receipt in request order. The caller supplies a new, empty output directory."""
     def retrieve(query):
         name, params = query
-        entry = {"request": params}
+        entry = {"request": params, "requested_utc": datetime.now(timezone.utc).isoformat()}
         try:
             response = requests.get(API_URL, params={**params, "securityToken": key}, timeout=(8, 40),
                                     allow_redirects=False)
