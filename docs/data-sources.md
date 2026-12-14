@@ -12,6 +12,8 @@ The downloader keeps source files under `data/grid/` and `data/market/`. Each ar
 
 ## Bidding-zone identifiers and native intervals
 
+The [Italian source register and workflow](italian-replay.md#source-register) cover Terna's 2024 provincial technology statistics, March 2026 market and total load, net generation, physical flows and schedules, plus ENTSO-E day-ahead prices and implicit capacities. The [Terna receipts](benchmarks/march-2026-terna.json) include retrieval times and checksums. These retrospective extracts establish no auction-time availability.
+
 The [Nordic development study](nordic-replay.md#data-acquisition-and-quality) records the March 2026 ENTSO-E access failures and the eSett, Energinet and Svenska kraftnät archives used for historical market and grid checks. Settlement measurements support retrospective allocation only.
 
 The ENTSO-E price and demand importers share a [bidding-zone EIC lookup](../euroenergy/bidding_zones.py). It distinguishes Denmark's two zones, Norway's five zones, Sweden's four zones, Italy's subnational zones, Germany–Luxembourg and the all-island Single Electricity Market. It includes the source identifiers for the SACOI endpoints and the North Sea Link virtual bidding zone. Keep those entities distinct from territorial market areas when building geographical mappings. Commercial schedules and metered flows use their own domain definitions. [ENTSO-E area list, updated 21 September 2026](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC) · [JAO Nordic handbook, virtual zones and EIC appendix](https://publicationtool.jao.eu/PublicationHandbook/Nordic_PublicationTool_Handbook_v1.7.pdf)

@@ -1,0 +1,72 @@
+{
+  "workbooks": {
+    "GenerationPlants": {
+      "sha256": "889020581267cc3a5a1b55bd121a3ec68a02ff7d48daad7bffe597f9b3852b8f",
+      "retrieved_utc": "2026-12-14T16:51:27.483933+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=GenerationPlants&filterYear=2024&orderByColumn=Anno&orderByDir=desc&db=dati&pageSize=120000"
+    },
+    "ElectricityBySource": {
+      "sha256": "d213e1a228b27a326db1dd95d45812fcbe6070891f4cc547508dab853c3f46f5",
+      "retrieved_utc": "2026-12-14T16:51:28.094536+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=ElectricityBySource&filterYear=2024&orderByColumn=Anno&orderByDir=desc&db=dati&pageSize=120000"
+    },
+    "TotalLoad": {
+      "sha256": "dc589960a6b1ade52dddf2f4083a1812659a191e4e7cbd738ec362418b39cef8",
+      "retrieved_utc": "2026-12-14T16:46:53.667083+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "MarketLoad": {
+      "sha256": "c85f8819f4ecf3afb2dfc1b8730106b284837814948eed4128e133171796b302",
+      "retrieved_utc": "2026-12-14T16:47:03.983171+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=MarketLoad&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "SchedInternalExchg": {
+      "sha256": "27e0391ced26ec8e3a96e795c3fc7db885f8d61b137b3ce717b6b235bc5137e3",
+      "retrieved_utc": "2026-12-14T16:46:56.196916+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=SchedInternalExchg&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "PhysInternalFlow": {
+      "sha256": "563daa1a3e09aa347e67b634550e2c264a1663d9f9fca1c59463eb0339adca15",
+      "retrieved_utc": "2026-12-14T16:46:58.578653+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=PhysInternalFlow&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "SchedForeignExchg": {
+      "sha256": "79d5cfb60eb5217e88cf24d8f580986d3b3d69319ee2a187f9fb35f89e716407",
+      "retrieved_utc": "2026-12-14T16:49:45.000283+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=SchedForeignExchg&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "PhysForeignFlow": {
+      "sha256": "c3977ba2eb2328e5de22a7242ddd14bf5e76857cb2322114373497831d5400b5",
+      "retrieved_utc": "2026-12-14T16:49:49.044844+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=PhysForeignFlow&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "ActualGeneration": {
+      "sha256": "5b353c8f9b9b501e565ced364256b231c228708868ff59245025852104b9e595",
+      "retrieved_utc": "2026-12-14T16:47:00.484445+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=ActualGeneration&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    }
+  },
+  "calibration": {
+    "schema_version": 1,
+    "start": "2026-03-16T00:00:00+00:00",
+    "quarters": 672,
+    "mean_absolute_balance_error_mw": {
+      "MW": 28511.81623065476,
+      "GW": 694.9613377976193,
+      "GWh_per_quarter": 86515.94344791667
+    },
+    "using_import_export_components_mw": {
+      "MW": 28511.923373511905,
+      "GW": 694.9494330357145,
+      "GWh_per_quarter": 86515.83630505952
+    },
+    "inconsistent_foreign_flow_rows": 236,
+    "maximum_component_disagreement_mw": 4.0,
+    "generation_unit": "GW inferred, validation only",
+    "input_sha256": {
+      "TotalLoad": "dc589960a6b1ade52dddf2f4083a1812659a191e4e7cbd738ec362418b39cef8",
+      "PhysForeignFlow": "c3977ba2eb2328e5de22a7242ddd14bf5e76857cb2322114373497831d5400b5",
+      "ActualGeneration": "5b353c8f9b9b501e565ced364256b231c228708868ff59245025852104b9e595"
+    }
+  }
+}

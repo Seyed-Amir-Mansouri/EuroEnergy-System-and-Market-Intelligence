@@ -1,0 +1,1006 @@
+{
+  "schema_version": 1,
+  "study": "italian_zone_reconstruction",
+  "quarters": 672,
+  "start": "2026-03-23T00:00:00+00:00",
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "registry_sha256": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a",
+  "generation_scale": "Inferred GW to MW from calibration balance, includes self-consumption",
+  "generation_scale_check": {
+    "schema_version": 1,
+    "start": "2026-03-16T00:00:00+00:00",
+    "quarters": 672,
+    "mean_absolute_balance_error_mw": {
+      "MW": 28511.81623065476,
+      "GW": 694.9613377976193,
+      "GWh_per_quarter": 86515.94344791667
+    },
+    "using_import_export_components_mw": {
+      "MW": 28511.923373511905,
+      "GW": 694.9494330357145,
+      "GWh_per_quarter": 86515.83630505952
+    },
+    "inconsistent_foreign_flow_rows": 236,
+    "maximum_component_disagreement_mw": 4.0,
+    "generation_unit": "GW inferred, validation only",
+    "input_sha256": {
+      "TotalLoad": "dc589960a6b1ade52dddf2f4083a1812659a191e4e7cbd738ec362418b39cef8",
+      "PhysForeignFlow": "c3977ba2eb2328e5de22a7242ddd14bf5e76857cb2322114373497831d5400b5",
+      "ActualGeneration": "5b353c8f9b9b501e565ced364256b231c228708868ff59245025852104b9e595"
+    }
+  },
+  "total_less_market_vs_self_consumption_mw": {
+    "count": 672,
+    "mae": 1.2159241071430433,
+    "bias": -0.09373660714285711,
+    "rmse": 1.5182484959767693
+  },
+  "meter_direction": "positive in the Terna arrow direction",
+  "fixed_external": [
+    "CH",
+    "ME"
+  ],
+  "external_not_modelled": [
+    "Corsica",
+    "MT"
+  ],
+  "control": "national-eur",
+  "results": {
+    "national-eur": {
+      "prices": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 4704,
+          "mae": 57.78298044217687,
+          "bias": -37.03664115646258,
+          "rmse": 62.75462585430611
+        },
+        "by_zone": {
+          "IT-North": {
+            "count": 672,
+            "mae": 54.480461309523804,
+            "bias": -50.81290178571428,
+            "rmse": 58.94086123450756
+          },
+          "IT-Centre-North": {
+            "count": 672,
+            "mae": 54.480461309523804,
+            "bias": -50.81290178571428,
+            "rmse": 58.94086123450756
+          },
+          "IT-Centre-South": {
+            "count": 672,
+            "mae": 54.62619047619047,
+            "bias": -49.378630952380945,
+            "rmse": 59.04280848611939
+          },
+          "IT-South": {
+            "count": 672,
+            "mae": 59.045386904761905,
+            "bias": -26.08419642857143,
+            "rmse": 63.428754302141456
+          },
+          "IT-Calabria": {
+            "count": 672,
+            "mae": 59.045386904761905,
+            "bias": -26.08419642857143,
+            "rmse": 63.428754302141456
+          },
+          "IT-Sicily": {
+            "count": 672,
+            "mae": 66.95238095238095,
+            "bias": -32.23639880952381,
+            "rmse": 73.90686294369807
+          },
+          "IT-Sardinia": {
+            "count": 672,
+            "mae": 55.85059523809524,
+            "bias": -23.847261904761904,
+            "rmse": 60.20182595168245
+          }
+        },
+        "spread_eur_per_mwh": {
+          "count": 4704,
+          "mae": 12.245225340136052,
+          "bias": 10.153358843537417,
+          "rmse": 36.789707452591664
+        },
+        "by_border": {
+          "IT-Centre-North--IT-North": {
+            "count": 672,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "IT-Centre-South--IT-Centre-North": {
+            "count": 672,
+            "mae": 1.4342708333333332,
+            "bias": 1.4342708333333332,
+            "rmse": 10.665556594488544
+          },
+          "IT-South--IT-Centre-South": {
+            "count": 672,
+            "mae": 23.29443452380952,
+            "bias": 23.29443452380952,
+            "rmse": 52.60480739449489
+          },
+          "IT-Calabria--IT-South": {
+            "count": 672,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "IT-Sicily--IT-Calabria": {
+            "count": 672,
+            "mae": 8.292886904761904,
+            "bias": -6.152202380952381,
+            "rmse": 24.15395024012389
+          },
+          "IT-Sardinia--IT-Centre-South": {
+            "count": 672,
+            "mae": 25.63035714285714,
+            "bias": 25.53136904761905,
+            "rmse": 53.790046418924014
+          },
+          "IT-Sardinia--IT-Centre-North": {
+            "count": 672,
+            "mae": 27.064627976190476,
+            "bias": 26.96563988095238,
+            "rmse": 55.8262998657123
+          }
+        }
+      },
+      "market_diagnostics": 10,
+      "market_areas": 33,
+      "market_corridors": 69,
+      "market_unserved_mwh": 38471.787499999984,
+      "market_unmodelled_balance_mwh": 951.6773504273505,
+      "replay_seconds": 29.8172599,
+      "grid": {
+        "free": {
+          "solve_seconds": 160.94500510000216,
+          "fixed_hvdc": [],
+          "feasible_quarters": 672,
+          "artificial_mwh": 0.0,
+          "unserved_mwh": 0.0,
+          "redispatch_up_plus_down_mwh": 0.016800000000000002,
+          "max_balance_residual_mw": 2.5012916182731715e-09,
+          "max_national_net_change_mw": 5.5706550483591855e-12,
+          "rerouted_border_mwh": 44072.8503945449,
+          "original_boundary_limits": {
+            "AT--IT": {
+              "rating_sum_mw": 983.112,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "CH--IT": {
+              "rating_sum_mw": 10456.738000000001,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "FR--IT": {
+              "rating_sum_mw": 5865.156000000001,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "GR--IT": {
+              "rating_sum_mw": 500.0,
+              "quarter_hours_over_rating": 611,
+              "maximum_excess_mw": 1.0,
+              "excess_mwh": 152.75
+            },
+            "IT--ME": {
+              "rating_sum_mw": 1200.0,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "IT--SI": {
+              "rating_sum_mw": 5719.924,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            }
+          },
+          "signed_branches": {
+            "IT-Centre-North--IT-North": {
+              "merged_way/199288357-220-a+1": -1,
+              "merged_way/211529795-220+1": -1,
+              "relation/6266641-380": -1,
+              "relation/6266644-380": -1,
+              "relation/6272255-380": -1,
+              "relation/6272257-380": -1,
+              "relation/6272262-380": -1,
+              "way/115917637-220-b": -1,
+              "way/364125018-220": 1,
+              "way/664159373-220": 1
+            },
+            "IT-Centre-South--IT-Centre-North": {
+              "relation/6272246-380": -1,
+              "relation/6272247-380-a": -1,
+              "relation/6272251-380": -1,
+              "relation/9078630-220": -1,
+              "way/402344628-220-c": -1,
+              "way/503659676-380": -1
+            },
+            "IT-South--IT-Centre-South": {
+              "merged_way/202074723-220+1": -1,
+              "relation/13164353-380": -1,
+              "relation/13164354-380": -1,
+              "relation/13164357-380-a": -1,
+              "relation/6433642-380": -1,
+              "way/1001117406-380": -1,
+              "way/988301723-380": -1
+            },
+            "IT-Calabria--IT-South": {
+              "relation/13164351-380": -1,
+              "relation/13164352-380": -1,
+              "relation/6433153-380": -1,
+              "relation/6433154-380": -1,
+              "relation/6433214-220": -1
+            },
+            "IT-Sicily--IT-Calabria": {
+              "way/155590376-380": 1,
+              "way/157902986-380": -1,
+              "way/157902990-380": -1,
+              "way/157902992-380": -1,
+              "way/157912124-380": 1
+            },
+            "IT-Sardinia--IT-Centre-South": {
+              "relation/8185711-500-DC": 1
+            },
+            "IT-Sardinia--IT-Centre-North": {
+              "relation/9982798-200-DC": 1
+            }
+          },
+          "metered_flow": {
+            "by_cut": {
+              "IT-Centre-North--IT-North": {
+                "count": 672,
+                "mae": 2903.93046896136,
+                "bias": -2872.496283724452,
+                "rmse": 3130.289954877007
+              },
+              "IT-Centre-South--IT-Centre-North": {
+                "count": 672,
+                "mae": 3332.3082148828807,
+                "bias": -3306.428152270569,
+                "rmse": 3598.0427962503895
+              },
+              "IT-South--IT-Centre-South": {
+                "count": 672,
+                "mae": 3616.3777455032937,
+                "bias": -3616.3777455032937,
+                "rmse": 3697.132382032485
+              },
+              "IT-Calabria--IT-South": {
+                "count": 672,
+                "mae": 1032.8566633527892,
+                "bias": -1025.5427255806094,
+                "rmse": 1147.6314342356686
+              },
+              "IT-Sicily--IT-Calabria": {
+                "count": 672,
+                "mae": 471.78608133966424,
+                "bias": -92.30371986989029,
+                "rmse": 579.2840533730398
+              },
+              "IT-Sardinia--IT-Centre-South": {
+                "count": 672,
+                "mae": 513.8714431632827,
+                "bias": -363.4841166980811,
+                "rmse": 626.4001709742263
+              },
+              "IT-Sardinia--IT-Centre-North": {
+                "count": 672,
+                "mae": 307.1162460880904,
+                "bias": -95.0306181118999,
+                "rmse": 310.14642269780387
+              }
+            },
+            "mae_mw": 1739.7495518987657,
+            "count": 4704
+          }
+        }
+      },
+      "inputs_sha256": {
+        "summary.json": "899f73733390af9016816cb9eaf094bd2195982d4097f726c475498b9d594233",
+        "zonal_clearing.csv": "9c0d447eeb21b1183658b8f0c2a024addfa4df24e6b45a543bc4add19c261a79",
+        "generation_dispatch.csv": "00924009b10625dbc763ab27ccea8b0a9e9eb496d2002c93f9674d465d4bd6bd",
+        "price_comparison.csv": "7e9e566a00f162352ebeca8899a0142c391e8fa331ccf247df4fb06084bb270b",
+        "border_exchanges.csv": "6d7764bc9c0dfe480fabeefb38c4fb567c40997ae42922990c42a0edb50bb067"
+      },
+      "generation_including_self_consumption_mw": {
+        "count": 672,
+        "mae": 6356.334776785715,
+        "bias": -6156.319806547619,
+        "rmse": 7404.013897068601
+      },
+      "generation_excluding_self_consumption_mw": {
+        "count": 672,
+        "mae": 2370.5364732142853,
+        "bias": -1822.1948065476186,
+        "rmse": 2844.150533594676
+      },
+      "market_load_mw": {
+        "count": 672,
+        "mae": 0.5761383928574582,
+        "bias": -0.07291517857124961,
+        "rmse": 0.8155742052235894
+      },
+      "domestic_unserved_mwh": 0.0,
+      "external_schedule_mw": {
+        "AT": {
+          "count": 672,
+          "mae": 202.2650892857143,
+          "bias": -89.52002976190477,
+          "rmse": 256.74808174794606
+        },
+        "CH": {
+          "count": 672,
+          "mae": 0.026636904761907266,
+          "bias": -0.005505952380956509,
+          "rmse": 0.0921793025007615
+        },
+        "FR": {
+          "count": 672,
+          "mae": 899.4761011904765,
+          "bias": -618.3196130952381,
+          "rmse": 1218.564828255115
+        },
+        "GR": {
+          "count": 672,
+          "mae": 226.42803571428573,
+          "bias": -52.55500000000002,
+          "rmse": 413.0815689500683
+        },
+        "ME": {
+          "count": 672,
+          "mae": 0.0,
+          "bias": 0.0,
+          "rmse": 0.0
+        },
+        "SI": {
+          "count": 672,
+          "mae": 372.57334821428566,
+          "bias": -245.97263392857144,
+          "rmse": 523.8284545258897
+        }
+      }
+    },
+    "market": {
+      "prices": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 4704,
+          "mae": 57.693694727891156,
+          "bias": -37.125926870748295,
+          "rmse": 62.643423334236076
+        },
+        "by_zone": {
+          "IT-North": {
+            "count": 672,
+            "mae": 54.480461309523804,
+            "bias": -50.81290178571428,
+            "rmse": 58.94086123450756
+          },
+          "IT-Centre-North": {
+            "count": 672,
+            "mae": 54.480461309523804,
+            "bias": -50.81290178571428,
+            "rmse": 58.94086123450756
+          },
+          "IT-Centre-South": {
+            "count": 672,
+            "mae": 54.62619047619047,
+            "bias": -49.378630952380945,
+            "rmse": 59.04280848611939
+          },
+          "IT-South": {
+            "count": 672,
+            "mae": 58.83705357142857,
+            "bias": -26.292529761904763,
+            "rmse": 63.17174622511992
+          },
+          "IT-Calabria": {
+            "count": 672,
+            "mae": 58.83705357142857,
+            "bias": -26.292529761904763,
+            "rmse": 63.17174622511992
+          },
+          "IT-Sicily": {
+            "count": 672,
+            "mae": 66.74404761904762,
+            "bias": -32.44473214285714,
+            "rmse": 73.68641013774585
+          },
+          "IT-Sardinia": {
+            "count": 672,
+            "mae": 55.85059523809524,
+            "bias": -23.847261904761904,
+            "rmse": 60.20182595168245
+          }
+        },
+        "spread_eur_per_mwh": {
+          "count": 4704,
+          "mae": 12.215463435374149,
+          "bias": 10.123596938775512,
+          "rmse": 36.683814974453405
+        },
+        "by_border": {
+          "IT-Centre-North--IT-North": {
+            "count": 672,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "IT-Centre-South--IT-Centre-North": {
+            "count": 672,
+            "mae": 1.4342708333333332,
+            "bias": 1.4342708333333332,
+            "rmse": 10.665556594488544
+          },
+          "IT-South--IT-Centre-South": {
+            "count": 672,
+            "mae": 23.08610119047619,
+            "bias": 23.08610119047619,
+            "rmse": 52.08458224312139
+          },
+          "IT-Calabria--IT-South": {
+            "count": 672,
+            "mae": 0.0,
+            "bias": 0.0,
+            "rmse": 0.0
+          },
+          "IT-Sicily--IT-Calabria": {
+            "count": 672,
+            "mae": 8.292886904761904,
+            "bias": -6.152202380952381,
+            "rmse": 24.15395024012389
+          },
+          "IT-Sardinia--IT-Centre-South": {
+            "count": 672,
+            "mae": 25.63035714285714,
+            "bias": 25.53136904761905,
+            "rmse": 53.790046418924014
+          },
+          "IT-Sardinia--IT-Centre-North": {
+            "count": 672,
+            "mae": 27.064627976190476,
+            "bias": 26.96563988095238,
+            "rmse": 55.8262998657123
+          }
+        }
+      },
+      "market_diagnostics": 10,
+      "market_areas": 39,
+      "market_corridors": 76,
+      "market_unserved_mwh": 38471.787499999984,
+      "market_unmodelled_balance_mwh": 951.6773504273505,
+      "replay_seconds": 41.0729901,
+      "grid": {
+        "free": {
+          "solve_seconds": 158.27994410000247,
+          "fixed_hvdc": [],
+          "feasible_quarters": 672,
+          "artificial_mwh": 0.0,
+          "unserved_mwh": 0.0,
+          "redispatch_up_plus_down_mwh": 2743.471446861332,
+          "max_balance_residual_mw": 5.1468553863287525e-09,
+          "max_national_net_change_mw": 3.6493474908638746e-11,
+          "rerouted_border_mwh": 42200.11023547781,
+          "original_boundary_limits": {
+            "AT--IT-North": {
+              "rating_sum_mw": 983.112,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "CH--IT-North": {
+              "rating_sum_mw": 10456.738000000001,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "FR--IT-North": {
+              "rating_sum_mw": 5865.156000000001,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "GR--IT-South": {
+              "rating_sum_mw": 500.0,
+              "quarter_hours_over_rating": 582,
+              "maximum_excess_mw": 1.0,
+              "excess_mwh": 145.5
+            },
+            "IT-Centre-South--ME": {
+              "rating_sum_mw": 1200.0,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "IT-North--SI": {
+              "rating_sum_mw": 5719.924,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            }
+          },
+          "signed_branches": {
+            "IT-Centre-North--IT-North": {
+              "merged_way/199288357-220-a+1": -1,
+              "merged_way/211529795-220+1": -1,
+              "relation/6266641-380": -1,
+              "relation/6266644-380": -1,
+              "relation/6272255-380": -1,
+              "relation/6272257-380": -1,
+              "relation/6272262-380": -1,
+              "way/115917637-220-b": -1,
+              "way/364125018-220": 1,
+              "way/664159373-220": 1
+            },
+            "IT-Centre-South--IT-Centre-North": {
+              "relation/6272246-380": -1,
+              "relation/6272247-380-a": -1,
+              "relation/6272251-380": -1,
+              "relation/9078630-220": -1,
+              "way/402344628-220-c": -1,
+              "way/503659676-380": -1
+            },
+            "IT-South--IT-Centre-South": {
+              "merged_way/202074723-220+1": -1,
+              "relation/13164353-380": -1,
+              "relation/13164354-380": -1,
+              "relation/13164357-380-a": -1,
+              "relation/6433642-380": -1,
+              "way/1001117406-380": -1,
+              "way/988301723-380": -1
+            },
+            "IT-Calabria--IT-South": {
+              "relation/13164351-380": -1,
+              "relation/13164352-380": -1,
+              "relation/6433153-380": -1,
+              "relation/6433154-380": -1,
+              "relation/6433214-220": -1
+            },
+            "IT-Sicily--IT-Calabria": {
+              "way/155590376-380": 1,
+              "way/157902986-380": -1,
+              "way/157902990-380": -1,
+              "way/157902992-380": -1,
+              "way/157912124-380": 1
+            },
+            "IT-Sardinia--IT-Centre-South": {
+              "relation/8185711-500-DC": 1
+            },
+            "IT-Sardinia--IT-Centre-North": {
+              "relation/9982798-200-DC": 1
+            }
+          },
+          "metered_flow": {
+            "by_cut": {
+              "IT-Centre-North--IT-North": {
+                "count": 672,
+                "mae": 2056.2034079899986,
+                "bias": -490.73466182890513,
+                "rmse": 2370.539786966824
+              },
+              "IT-Centre-South--IT-Centre-North": {
+                "count": 672,
+                "mae": 1768.160466675305,
+                "bias": -467.9349104644666,
+                "rmse": 2090.3748862293596
+              },
+              "IT-South--IT-Centre-South": {
+                "count": 672,
+                "mae": 1163.7139254132833,
+                "bias": -615.4434690737488,
+                "rmse": 1451.0884017124208
+              },
+              "IT-Calabria--IT-South": {
+                "count": 672,
+                "mae": 722.3792503522309,
+                "bias": 118.30280468877035,
+                "rmse": 892.2968160779461
+              },
+              "IT-Sicily--IT-Calabria": {
+                "count": 672,
+                "mae": 753.8559042693216,
+                "bias": 579.793458410586,
+                "rmse": 986.247563998898
+              },
+              "IT-Sardinia--IT-Centre-South": {
+                "count": 672,
+                "mae": 357.4854024182643,
+                "bias": -71.62579931677968,
+                "rmse": 452.5919090308677
+              },
+              "IT-Sardinia--IT-Centre-North": {
+                "count": 672,
+                "mae": 280.477688984437,
+                "bias": 91.62524850824651,
+                "rmse": 283.28196153777867
+              }
+            },
+            "mae_mw": 1014.6108637289772,
+            "count": 4704
+          }
+        },
+        "scheduled_dc": {
+          "solve_seconds": 105.20802270000422,
+          "fixed_hvdc": [
+            "relation/8185711-500-DC",
+            "relation/9982798-200-DC"
+          ],
+          "feasible_quarters": 672,
+          "artificial_mwh": 0.0,
+          "unserved_mwh": 0.0,
+          "redispatch_up_plus_down_mwh": 2743.4714468460634,
+          "max_balance_residual_mw": 3.4739002785499906e-09,
+          "max_national_net_change_mw": 2.5579538487363607e-11,
+          "rerouted_border_mwh": 42117.773053343546,
+          "original_boundary_limits": {
+            "AT--IT-North": {
+              "rating_sum_mw": 983.112,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "CH--IT-North": {
+              "rating_sum_mw": 10456.738000000001,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "FR--IT-North": {
+              "rating_sum_mw": 5865.156000000001,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "GR--IT-South": {
+              "rating_sum_mw": 500.0,
+              "quarter_hours_over_rating": 582,
+              "maximum_excess_mw": 1.0,
+              "excess_mwh": 145.5
+            },
+            "IT-Centre-South--ME": {
+              "rating_sum_mw": 1200.0,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            },
+            "IT-North--SI": {
+              "rating_sum_mw": 5719.924,
+              "quarter_hours_over_rating": 0,
+              "maximum_excess_mw": 0.0,
+              "excess_mwh": 0.0
+            }
+          },
+          "signed_branches": {
+            "IT-Centre-North--IT-North": {
+              "merged_way/199288357-220-a+1": -1,
+              "merged_way/211529795-220+1": -1,
+              "relation/6266641-380": -1,
+              "relation/6266644-380": -1,
+              "relation/6272255-380": -1,
+              "relation/6272257-380": -1,
+              "relation/6272262-380": -1,
+              "way/115917637-220-b": -1,
+              "way/364125018-220": 1,
+              "way/664159373-220": 1
+            },
+            "IT-Centre-South--IT-Centre-North": {
+              "relation/6272246-380": -1,
+              "relation/6272247-380-a": -1,
+              "relation/6272251-380": -1,
+              "relation/9078630-220": -1,
+              "way/402344628-220-c": -1,
+              "way/503659676-380": -1
+            },
+            "IT-South--IT-Centre-South": {
+              "merged_way/202074723-220+1": -1,
+              "relation/13164353-380": -1,
+              "relation/13164354-380": -1,
+              "relation/13164357-380-a": -1,
+              "relation/6433642-380": -1,
+              "way/1001117406-380": -1,
+              "way/988301723-380": -1
+            },
+            "IT-Calabria--IT-South": {
+              "relation/13164351-380": -1,
+              "relation/13164352-380": -1,
+              "relation/6433153-380": -1,
+              "relation/6433154-380": -1,
+              "relation/6433214-220": -1
+            },
+            "IT-Sicily--IT-Calabria": {
+              "way/155590376-380": 1,
+              "way/157902986-380": -1,
+              "way/157902990-380": -1,
+              "way/157902992-380": -1,
+              "way/157912124-380": 1
+            },
+            "IT-Sardinia--IT-Centre-South": {
+              "relation/8185711-500-DC": 1
+            },
+            "IT-Sardinia--IT-Centre-North": {
+              "relation/9982798-200-DC": 1
+            }
+          },
+          "metered_flow": {
+            "by_cut": {
+              "IT-Centre-North--IT-North": {
+                "count": 672,
+                "mae": 2044.004362595236,
+                "bias": -476.85534456881874,
+                "rmse": 2354.623257485792
+              },
+              "IT-Centre-South--IT-Centre-North": {
+                "count": 672,
+                "mae": 1792.8899311139726,
+                "bias": -270.151355859169,
+                "rmse": 2114.7201471688563
+              },
+              "IT-South--IT-Centre-South": {
+                "count": 672,
+                "mae": 1161.3542973168699,
+                "bias": -612.2088670660296,
+                "rmse": 1448.420172072927
+              },
+              "IT-Calabria--IT-South": {
+                "count": 672,
+                "mae": 722.2669308686181,
+                "bias": 118.294836190667,
+                "rmse": 892.1465135873439
+              },
+              "IT-Sicily--IT-Calabria": {
+                "count": 672,
+                "mae": 753.8611643723495,
+                "bias": 580.0016662068841,
+                "rmse": 986.3422220252406
+              },
+              "IT-Sardinia--IT-Centre-South": {
+                "count": 672,
+                "mae": 285.9816399371503,
+                "bias": 112.76695362072012,
+                "rmse": 391.5095821229751
+              },
+              "IT-Sardinia--IT-Centre-North": {
+                "count": 672,
+                "mae": 151.21546689970333,
+                "bias": -92.23617435587428,
+                "rmse": 160.35242880468888
+              }
+            },
+            "mae_mw": 987.3676847291287,
+            "count": 4704
+          }
+        }
+      },
+      "inputs_sha256": {
+        "summary.json": "69f56a9b4f75fce5364dc9983a16c7453ae805718e9a9379fd2220afc2081e3a",
+        "zonal_clearing.csv": "709b205b850391780842f6b7b377d2eb855c3014a408ae8a80c3b3e4687f9ed9",
+        "generation_dispatch.csv": "aaf21c4bf02e68ed1e93cbe67001b76ec162e7560223c319a43175fe3863a9f5",
+        "price_comparison.csv": "8b89a1ec3d4e0d08e84fbf0f82084857357c3cba963c9d757f9084a28db0694a",
+        "border_exchanges.csv": "8d9704e46d6711a2c4d03bab545930bfefb4dc0210b8fc3245ff22459de62b12"
+      },
+      "generation_including_self_consumption_mw": {
+        "count": 672,
+        "mae": 6258.992364313011,
+        "bias": -6052.1492717543515,
+        "rmse": 7367.502332956423
+      },
+      "generation_excluding_self_consumption_mw": {
+        "count": 672,
+        "mae": 2349.3320585123224,
+        "bias": -1718.024271754352,
+        "rmse": 2806.92273327842
+      },
+      "market_load_mw": {
+        "count": 672,
+        "mae": 0.0,
+        "bias": 0.0,
+        "rmse": 0.0
+      },
+      "domestic_unserved_mwh": 0.0,
+      "external_schedule_mw": {
+        "AT": {
+          "count": 672,
+          "mae": 194.91695031024082,
+          "bias": -83.75274679574726,
+          "rmse": 245.96499451379634
+        },
+        "CH": {
+          "count": 672,
+          "mae": 0.026636904761907266,
+          "bias": -0.005505952380956509,
+          "rmse": 0.0921793025007615
+        },
+        "FR": {
+          "count": 672,
+          "mae": 946.6772521990142,
+          "bias": -524.7813772602136,
+          "rmse": 1233.2440132831607
+        },
+        "GR": {
+          "count": 672,
+          "mae": 233.1903930226071,
+          "bias": -35.78688490847449,
+          "rmse": 413.0691551771058
+        },
+        "ME": {
+          "count": 672,
+          "mae": 0.0,
+          "bias": 0.0,
+          "rmse": 0.0
+        },
+        "SI": {
+          "count": 672,
+          "mae": 375.4504810057191,
+          "bias": -257.94864820658233,
+          "rmse": 529.4574180595791
+        }
+      },
+      "internal_schedule_mw": {
+        "by_cut": {
+          "IT-Centre-North--IT-North": {
+            "count": 672,
+            "mae": 2075.706331333952,
+            "bias": -543.4448087145952,
+            "rmse": 2447.402006160922
+          },
+          "IT-Centre-South--IT-Centre-North": {
+            "count": 672,
+            "mae": 1773.922465960095,
+            "bias": -269.2573973332173,
+            "rmse": 2115.9627455481136
+          },
+          "IT-South--IT-Centre-South": {
+            "count": 672,
+            "mae": 1242.0449482690144,
+            "bias": -750.2436366380085,
+            "rmse": 1565.262916160774
+          },
+          "IT-Calabria--IT-South": {
+            "count": 672,
+            "mae": 768.759442313677,
+            "bias": 0.5965373305148421,
+            "rmse": 942.0076894547523
+          },
+          "IT-Sicily--IT-Calabria": {
+            "count": 672,
+            "mae": 735.4022177210544,
+            "bias": 554.6313353289158,
+            "rmse": 964.3151736882141
+          },
+          "IT-Sardinia--IT-Centre-South": {
+            "count": 672,
+            "mae": 345.03862161211873,
+            "bias": 191.3226098707201,
+            "rmse": 444.8986752784563
+          },
+          "IT-Sardinia--IT-Centre-North": {
+            "count": 672,
+            "mae": 171.11869617001867,
+            "bias": -145.3307651296838,
+            "rmse": 194.37926826344795
+          }
+        },
+        "mae_mw": 1015.9989604828472,
+        "count": 4704
+      }
+    }
+  },
+  "grid_sha256": {
+    "buses.csv": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+    "lines.csv": "034cabeafc3f06b075409d4a61a39c83d758e6bff882c2194b3779ab72754ed5",
+    "transformers.csv": "527c6ce8f98cf1a197f35a979a6a247ab2451d4f06ad2ab7e7cd5c71b89e8afd",
+    "links.csv": "1b46f989ca26627aed198d64f134a0d4d8aa184839491347e7a5997d5f5b8a17",
+    "converters.csv": "bac72748cdd69cefd2f8e2a6aa1f6aee2fcdbaced6dba2975e3bd9118ca3be03"
+  },
+  "prices": {
+    "archive": "prices/2026_03_EnergyPrices_12.1.D_r3.1.zip",
+    "sha256": "52a073fc8220a2ce0c544b5b79534b51419624d3e54d9266219a13aeca3d4b07",
+    "min_update_utc": "2026-03-15T14:03:07+00:00",
+    "max_update_utc": "2026-03-29T13:01:39+00:00",
+    "native_minutes": 15,
+    "unit": "EUR/MWh",
+    "use": "retrospective only, updates are not first-publication records"
+  },
+  "limits": {
+    "archive": "implicit-capacity/2026_03_OfferedTransferCapacitiesImplicit_11.1_r3.1.zip",
+    "sha256": "167a509c28f6c02d1e46b7488be9f4b13f350b4890cd3c23eda5a02ce6c4b2a2",
+    "min_update_utc": "2026-03-22T13:43:19+00:00",
+    "max_update_utc": "2026-03-29T11:38:19+00:00",
+    "native_minutes": 15,
+    "unit": "MW",
+    "use": "retrospective only, updates are not first-publication records",
+    "commercial_legs": 8,
+    "sacoi": "Minimum directional offer across IT-SACODC"
+  },
+  "validation_sources": {
+    "SchedInternalExchg": {
+      "sha256": "27e0391ced26ec8e3a96e795c3fc7db885f8d61b137b3ce717b6b235bc5137e3",
+      "retrieved_utc": "2026-12-14T16:46:56.196916+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=SchedInternalExchg&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "PhysInternalFlow": {
+      "sha256": "563daa1a3e09aa347e67b634550e2c264a1663d9f9fca1c59463eb0339adca15",
+      "retrieved_utc": "2026-12-14T16:46:58.578653+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=PhysInternalFlow&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "SchedForeignExchg": {
+      "sha256": "79d5cfb60eb5217e88cf24d8f580986d3b3d69319ee2a187f9fb35f89e716407",
+      "retrieved_utc": "2026-12-14T16:49:45.000283+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=SchedForeignExchg&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "ActualGeneration": {
+      "sha256": "5b353c8f9b9b501e565ced364256b231c228708868ff59245025852104b9e595",
+      "retrieved_utc": "2026-12-14T16:47:00.484445+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=ActualGeneration&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "MarketLoad": {
+      "sha256": "c85f8819f4ecf3afb2dfc1b8730106b284837814948eed4128e133171796b302",
+      "retrieved_utc": "2026-12-14T16:47:03.983171+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=MarketLoad&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    },
+    "TotalLoad": {
+      "sha256": "dc589960a6b1ade52dddf2f4083a1812659a191e4e7cbd738ec362418b39cef8",
+      "retrieved_utc": "2026-12-14T16:46:53.667083+00:00",
+      "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&filterYear=2026&filterMonth=3&db=dati&pageSize=120000"
+    }
+  },
+  "published_schedule_vs_meter": {
+    "by_cut": {
+      "IT-Centre-North--IT-North": {
+        "count": 672,
+        "mae": 548.2526547619048,
+        "bias": 35.42875892857141,
+        "rmse": 683.3013990969339
+      },
+      "IT-Centre-South--IT-Centre-North": {
+        "count": 672,
+        "mae": 530.3858482142857,
+        "bias": -24.114598214285717,
+        "rmse": 671.6774521325077
+      },
+      "IT-South--IT-Centre-South": {
+        "count": 672,
+        "mae": 400.8720669642857,
+        "bias": 127.12404017857145,
+        "rmse": 510.2241265520089
+      },
+      "IT-Calabria--IT-South": {
+        "count": 672,
+        "mae": 309.35481398809526,
+        "bias": 119.19380208333331,
+        "rmse": 387.94088805746424
+      },
+      "IT-Sicily--IT-Calabria": {
+        "count": 672,
+        "mae": 237.4494613095238,
+        "bias": 25.37031845238095,
+        "rmse": 336.552156199876
+      },
+      "IT-Sardinia--IT-Centre-South": {
+        "count": 672,
+        "mae": 162.47502827380953,
+        "bias": -78.55565625,
+        "rmse": 228.32999411877813
+      },
+      "IT-Sardinia--IT-Centre-North": {
+        "count": 672,
+        "mae": 56.59570684523809,
+        "bias": 53.094590773809514,
+        "rmse": 56.91028533725828
+      }
+    },
+    "mae_mw": 320.76936862244895,
+    "count": 4704
+  }
+}

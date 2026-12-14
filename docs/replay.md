@@ -102,6 +102,8 @@ The Energy-Charts price files for Ireland's SEM, Montenegro and Serbia had 15-mi
 
 ## Bidding-zone benchmark
 
+The [Italian and combined European study](italian-replay.md) adds seven Italian market areas. It compares the national and split cases on the same 37 price zones and 17 internal spreads. The [expanded inventory](benchmarks/march-2026-coverage.json) gives the support status of each area.
+
 The [Nordic settlement replay](nordic-replay.md) evaluates separate and joint Swedish, Danish and Norwegian market balances. It includes a comparison against operator observations and a diagnosis of the Danish border model.
 
 The [Norwegian multi-zone workflow](zonal-replay.md) replaces the national area with five market balances, tests separate reservoir offers and compares both cases with the national control.

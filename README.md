@@ -9,6 +9,7 @@ EuroEnergy models how electricity prices form, how power flows across the transm
 **Research pilot for European electricity market and grid analysis.** The [offline example](#quick-start) runs without downloaded data. Historical replays and long-term scenarios use the source archives described in the project guides.
 
 - **Historical replay.** The [23–29 March 2026 replay](docs/replay.md#reference-run-results) simulated prices and dispatch in 33 market areas and exchanges on 69 corridors for 672 quarter-hours. The [14 price-driver cases](docs/pilot-validation.md#controlled-price-driver-results) show how demand, renewable output, fuel costs and generation availability affect prices.
+- **Bidding zones.** A [47-area replay](docs/italian-replay.md) separates Norway, Sweden, Denmark and Italy into 18 bidding zones. Across the same 37 observed price zones, mean absolute price error fell from €49.10 to €44.16/MWh. Error on 17 domestic price spreads rose from €18.09 to €18.78/MWh. These are historical reconstruction results.
 - **Grid validation.** The German–Dutch comparison covers 672 metered quarter-hours. The [Belgian border study](docs/pilot-validation.md#belgian-border-meter-validation) compares modelled flows and commercial schedules with 3,360 physical observations. The [Norwegian study](docs/pilot-validation.md#maurangerblåfalli-metered-flow-check) tests how assigning substations to bidding zones changes modelled flows.
 - **European scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. Separate [2050 experiments](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
 - **Day-ahead forecasting.** The engine compares statistical, market-clearing and hybrid forecasts against daily and weekly persistence. [Independent Germany–Luxembourg validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) awaits verified auction and price publication records.
@@ -21,7 +22,7 @@ The reference transmission network covers **36 countries and territories**, with
 
 Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova, Montenegro, the Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom.
 
-Market coverage varies by study. The [data importer](docs/data-sources.md#bidding-zone-identifiers-and-native-intervals) identified all 50 area codes in the March 2026 ENTSO-E price archive. The [reference replay](docs/replay.md#bidding-zone-benchmark) still uses one price per country for Denmark, Italy, Norway and Sweden. Albania and Ukraine appear only in the grid model.
+Market coverage varies by study. The [reference replay](docs/replay.md#bidding-zone-benchmark) uses one price per country for Denmark, Italy, Norway and Sweden. The [expanded replay](docs/italian-replay.md) clears 47 areas on 92 corridors. Of 50 area codes in the March 2026 ENTSO-E archive, the [coverage report](docs/benchmarks/march-2026-coverage.json) identifies 37 with direct quarter-hour price comparisons, four with approximations and nine without comparable prices. Albania and Ukraine appear only in the grid model.
 
 ## What the engine produces
 
@@ -53,6 +54,7 @@ The market model calculates zonal prices and scheduled exchanges. The nodal grid
 | **ENTSO-E and ENTSOG TYNDP** | Long-term demand, supply, storage, weather scenarios and reference results for 2030, 2035, 2040 and 2050. |
 | **Bundesnetzagentur, RTE and NVE** | [German generation connections](docs/data-sources.md#german-generation-units-and-candidate-transmission-sites), French asset identifiers and Norwegian hydropower locations. |
 | **Elia and Energinet** | Belgian border measurements, commercial schedules and Danish settlement exchanges. |
+| **eSett, Svenska kraftnät and Terna** | [Nordic settlement and metered flows](docs/nordic-replay.md), [Italian zonal demand, generation statistics and internal exchanges](docs/italian-replay.md). |
 | **NESO and Elexon Insights** | Great Britain demand and generation by fuel. |
 | **Swissgrid and the Swiss Federal Statistical Office** | Swiss grid validation using commercial schedules, metered flows, published redispatch dates, and canton boundaries. |
 | **Gösgen plant operator, Swiss Federal Office of Energy, Swiss Federal Nuclear Safety Inspectorate, and EPEX SPOT** | Swiss nuclear availability and auction conventions used in benchmark studies. |
