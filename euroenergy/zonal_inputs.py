@@ -45,6 +45,27 @@ def read_registry(path):
     return spec, hashlib.sha256(raw).hexdigest()
 
 
+def check_registry_portfolio(specs, start, end):
+    """Check all simultaneous market partitions before reading their settlement or market values."""
+    countries = {spec["country"] for spec in specs}
+    if len(countries) != len(specs):
+        raise ValueError("Multiple active market registries for the same country")
+    owners = {zone: spec["country"] for spec in specs for zone in spec["zones"]}
+    if len(owners) != sum(len(spec["zones"]) for spec in specs):
+        raise ValueError("Active market registries share a bidding zone")
+    links = set()
+    for spec in specs:
+        if not pd.Timestamp(spec["valid_from_utc"]) <= start < end <= pd.Timestamp(spec["valid_to_utc"]):
+            raise ValueError(f"{spec['country']} registry does not cover calibration and replay")
+        for kind in ("borders", "fixed_external"):
+            for a, b in spec[kind]:
+                if b in owners and owners[b] != spec["country"]:
+                    links.add((a, b, kind))
+    for a, b, kind in sorted(links):
+        if (b, a, kind) not in links:
+            raise ValueError(f"Registries disagree on the {a} to {b} commercial corridor")
+
+
 def _queries(spec):
     window = {field: pd.Timestamp(spec[key]).strftime("%Y%m%d%H%M") for field, key in
               (("periodStart", "valid_from_utc"), ("periodEnd", "valid_to_utc"))}

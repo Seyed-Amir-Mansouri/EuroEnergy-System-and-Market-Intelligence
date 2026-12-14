@@ -83,7 +83,7 @@ All first-round regional solves passed the represented ratings without artificia
 
 ## Readiness
 
-The combined geography is ready for historical development studies on the registered March window. The [Nordic flow discrepancies](nordic-replay.md), incomplete individual generator links, zonal supply proxies, unserved European demand and rerouting at the Italian boundary remain material. The independent weeks still require dated input bundles and a frozen comparison. Expansion to future scenarios requires distinct planning assumptions for future boundaries and transfer capacities. This study makes no change to the [pilot acceptance rules](pilot-validation.md).
+The combined geography is ready for historical development studies on the registered March window. The [Nordic flow discrepancies](nordic-replay.md), incomplete individual generator links, zonal supply proxies, unserved European demand and rerouting at the Italian boundary remain material. The [independent comparison design](replay.md#independent-historical-checks) is fixed. The two independent weeks still require dated inputs. Expansion to future scenarios requires distinct planning assumptions for future boundaries and transfer capacities. This study makes no change to the [pilot acceptance rules](pilot-validation.md).
 
 ## Reproduction
 

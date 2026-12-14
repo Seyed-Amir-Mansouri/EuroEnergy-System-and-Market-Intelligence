@@ -144,4 +144,29 @@ The [March archive audit](european-price-evidence.md) adds a native-clock check 
 
 The development week is 23–29 March 2026 UTC. On 14 December 2026 we reserved **6–12 July** and **9–15 November 2026** UTC for independent checks of the multi-zone replay before inspecting their outcomes. Each week starts at 00:00 UTC on Monday and ends at 00:00 UTC the following Monday, with 672 expected quarters. Use the preceding seven days for the reference calibration in each case. Freeze model choices before scoring either week.
 
-Compare both configurations on identical timestamps and observed zones. Report zonal and spread MAE, generation, commercial exchanges, metered flows, unserved energy, artificial balancing and elapsed time. Report missing observations and diagnostic intervals separately. Keep the validation meters out of model inputs and report any conditioned boundary flows. These weeks are separate from the [Germany–Luxembourg day-ahead forecast holdout](pilot-validation.md#germany-luxembourg-acceptance-period).
+The [fixed comparison design](../data/independent-replay-2026.json) records the model choices before opening either week's outcomes. The 47-area reference checks geographic detail against the 33-area national control. A separate 42-area sensitivity splits Sweden and Italy with Terna market load. Its inclusion follows the [March development study](european-price-evidence.md). Keep the results for each independent week separate and do not refit with either week's outcomes.
+
+| Study | Calibration, UTC | Scoring, UTC | Registry and assignment metadata |
+| --- | --- | --- | --- |
+| March rehearsal | 16–22 March | 23–29 March | Available for the rehearsal |
+| July 2026 | 29 June–5 July | 6–12 July | Missing NO, SE, DK, IT and Utsjoki validity |
+| November 2026 | 2–8 November | 9–15 November | Missing NO, SE, DK, IT and Utsjoki validity |
+
+The [metadata check](benchmarks/independent-replay-geography-2026.json) tests the coverage of the available registries and country correction. It reads no outcome files. The four registry windows and the electrical correction end at 00:00 UTC on 30 March. Re-establish dated evidence for each independent period before preparing country inputs. The replay now checks that simultaneously active registries agree on shared commercial links and cover both calibration and delivery.
+
+Run the check with the country correction from the [Norwegian setup](zonal-replay.md#reproduction). Use a new output file for each audit. The second command rehearses the fixed comparison against the three March exports produced by the [archive workflow](european-price-evidence.md#reproduction).
+
+```powershell
+$plan = 'data/independent-replay-2026.json'
+$correction = 'data/raw/pilot-market-geography/norway-march-2026/fingrid-utsjoki/replay-country-assignments.csv'
+python -m euroenergy.validation_plan --plan $plan --registries data/norway-market-march-2026.json data/sweden-market-march-2026.json data/denmark-market-march-2026.json data/italy-market-march-2026.json --country-assignments $correction --output "$study/geography-check.json"
+Invoke-EuroEnergy european-compare --reference "$study/joint" --cases "$study/national-eur" "$study/sweden-italy" --price-catalog $catalog --plan $plan --output "$study/fixed-comparison.json"
+```
+
+The plan pins the input dates, configuration names, split order, offer and transfer settings, grid snapshot, selected country correction, 38 price zones, 17 oriented domestic spreads and 27 common commercial corridors. The March rehearsal reproduced the unrestricted three-case comparison on those same observations. It verifies implemented settings and panel membership. It does not certify the underlying sources or the physical network.
+
+The native price importer is still pinned to the March archive. July requires the June and July price and capacity files for calibration and replay. November requires November files. Each period also needs its own base market archive, crosswalks, Norwegian zonal load, generation and schedules, eSett volumes for Sweden and Denmark, Danish production, Terna load and the separate validation meters. The check has not established those inputs for either week.
+
+On 14 December 2026, the [File Library catalog check](benchmarks/independent-replay-entsoe-access-2026.json) found the June, July and November files for both `EnergyPrices_12.1.D_r3.1` and `OfferedTransferCapacitiesImplicit_11.1_r3.1`. The two [catalog requests](https://transparencyplatform.zendesk.com/hc/en-us/articles/38943763721105-How-to-list-folder-content-from-FMS-via-Python) returned HTTP 200. The June download for each dataset returned HTTP 403 without a File Library token. The July and November requests were skipped after each authorization failure. The [download service](https://transparencyplatform.zendesk.com/hc/en-us/articles/36523801579025-How-to-download-file-from-FMS-via-Python) uses separate account authentication. These access checks inspected no prices or capacities. The catalog timestamps describe the file versions and do not establish original publication times.
+
+Compare all cases on identical timestamps and observed zones. Report zonal and spread MAE, generation, commercial exchanges, metered flows, unserved energy, artificial balancing and elapsed time. Report missing observations and diagnostic intervals separately. Keep the validation meters out of model inputs and report any conditioned boundary flows. These weeks are separate from the [Germany–Luxembourg day-ahead forecast holdout](pilot-validation.md#germany-luxembourg-acceptance-period).

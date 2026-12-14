@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "country_manifest_sha256": "fd84a93c549960859c7564e5f512f47932b71499bcfd42f18fb37c0957a2648e",
+  "scope": "Registry and assignment metadata only. No observation, meter, crosswalk or outcome files opened.",
+  "windows": {
+    "march_rehearsal": {
+      "role": "development",
+      "calibration_start": "2026-03-16T00:00Z",
+      "start": "2026-03-23T00:00Z",
+      "end_exclusive": "2026-03-30T00:00Z",
+      "expected_quarters": 672,
+      "registry_sha256": {
+        "NO": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+        "SE": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+        "DK": "1353041b06e3d496c20ac799ae9da34e966301607df840f1b8c271b3331b1c41",
+        "IT": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a"
+      },
+      "missing_registries": [],
+      "corrections_in_window": true,
+      "dated_metadata_complete": true
+    },
+    "july": {
+      "role": "independent",
+      "calibration_start": "2026-06-29T00:00Z",
+      "start": "2026-07-06T00:00Z",
+      "end_exclusive": "2026-07-13T00:00Z",
+      "expected_quarters": 672,
+      "registry_sha256": {},
+      "missing_registries": [
+        "DK",
+        "IT",
+        "NO",
+        "SE"
+      ],
+      "corrections_in_window": false,
+      "dated_metadata_complete": false
+    },
+    "november": {
+      "role": "independent",
+      "calibration_start": "2026-11-02T00:00Z",
+      "start": "2026-11-09T00:00Z",
+      "end_exclusive": "2026-11-16T00:00Z",
+      "expected_quarters": 672,
+      "registry_sha256": {},
+      "missing_registries": [
+        "DK",
+        "IT",
+        "NO",
+        "SE"
+      ],
+      "corrections_in_window": false,
+      "dated_metadata_complete": false
+    }
+  }
+}

@@ -53,7 +53,7 @@ def _matched_inputs(folder, summary, actual, mapping):
     return modeled, diagnostic.any(axis=1), sorted(set(actual) - set(shared))
 
 
-def compare_europe(reference, cases, price_catalog, output, *, data="data"):
+def compare_europe(reference, cases, price_catalog, output, *, data="data", plan_path=None):
     """Use one observed panel and one union of diagnostic times across every compared run."""
     folders = [Path(p) for p in (reference, *cases)]
     if not cases or len({p.name for p in folders}) != len(folders):
@@ -62,7 +62,20 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data"):
     first = summaries[0]
     if not first.get("market_input_manifest_sha256") or not first.get("zonal_reconstruction"):
         raise ValueError("Supply the multi-zone replay as reference")
+    if plan_path is not None:
+        from euroenergy.validation_plan import PLAN_SHA256, check_cases, read_plan
+
+        plan = read_plan(plan_path)
+        window = check_cases(plan, folders, summaries)
+        if any("price_panel" not in run or "base_sources_sha256" not in run for run in summaries):
+            raise ValueError("The fixed comparison requires audited market and native price archives")
     actual, pairs, panel = _panel(folders[0], first, price_catalog)
+    if plan_path is not None:
+        if (not set(plan["observed_zones"]).issubset(actual)
+                or not set(map(tuple, plan["internal_spreads"])).issubset(pairs)):
+            raise ValueError("Incomplete frozen price or spread panel")
+        actual = actual[plan["observed_zones"]]
+        pairs = list(map(tuple, plan["internal_spreads"]))
     solutions, results = {}, {}
     clean = pd.Series(True, index=actual.index)
     for folder, summary in zip(folders, summaries, strict=True):
@@ -105,6 +118,19 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data"):
 
         comparison["schema_version"] = 2
         comparison["dispatch_panel"] = compare_dispatch(data, folders, summaries, clean, results)
+    if plan_path is not None:
+        observed = set(comparison["dispatch_panel"]["commercial_corridors"])
+        expected = set(map(tuple, plan["commercial_corridors"]))
+        if expected != observed:
+            raise ValueError(f"Different commercial observation panel. Missing {sorted(expected - observed)}, "
+                             f"additional {sorted(observed - expected)}")
+        if any(r["elapsed_seconds"] is None or not np.isfinite(r["elapsed_seconds"]) or r["elapsed_seconds"] <= 0
+               for r in results.values()):
+            raise ValueError("The frozen comparison requires elapsed time for every case")
+        comparison["frozen_plan"] = {
+            "sha256": PLAN_SHA256, "window": window, "role": plan["windows"][window]["role"],
+            "meter_checks": "Separate physical validation required",
+        }
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8") as file:

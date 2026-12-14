@@ -139,6 +139,7 @@ def main():
     panel.add_argument("--cases", required=True, nargs="+")
     panel.add_argument("--price-catalog", required=True)
     panel.add_argument("--data", default="data", help="Base archive for verified dispatch comparisons")
+    panel.add_argument("--plan", help="Require the fixed historical weeks, configurations and comparison panels")
     panel.add_argument("--output", required=True)
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
@@ -605,7 +606,8 @@ def main():
     elif args.command == "european-compare":
         from euroenergy.european_comparison import compare_europe
 
-        report = compare_europe(args.reference, args.cases, args.price_catalog, args.output, data=args.data)
+        report = compare_europe(args.reference, args.cases, args.price_catalog, args.output,
+                                data=args.data, plan_path=args.plan)
         print(json.dumps({"zones": len(report["observed_zones"]), "borders": len(report["domestic_spreads"]),
                           "quarters": report["quarters"]}))
     elif args.command == "replay-coverage":

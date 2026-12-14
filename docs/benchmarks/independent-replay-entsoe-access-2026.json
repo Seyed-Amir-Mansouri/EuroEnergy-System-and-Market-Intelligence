@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "content_url": "https://fms.tp.entsoe.eu/downloadFileContent",
+  "catalogues": [
+    {
+      "status": 200,
+      "url": "https://fms.tp.entsoe.eu/listFolder",
+      "requested": {
+        "path": "/TP_export/EnergyPrices_12.1.D_r3.1/",
+        "sorterList": [
+          {
+            "key": "periodCovered.from",
+            "ascending": true
+          }
+        ],
+        "pageInfo": {
+          "pageIndex": 0,
+          "pageSize": 5000
+        }
+      },
+      "sha256": "64d4a5b122d5bbe403c909810975943753ba964d00fab8c7fe81d0d6decd81c7",
+      "retrieved_utc": "2026-12-14T18:43:05.697933+00:00",
+      "files": [
+        {
+          "file_id": "f69c24be-d92d-4496-a85f-e4894706c098",
+          "request": {
+            "folder": "/TP_export/EnergyPrices_12.1.D_r3.1/",
+            "filename": "2026_06_EnergyPrices_12.1.D_r3.1.csv",
+            "lastUpdateTimestamp": "2026-12-11T20:56:51.794Z",
+            "topLevelFolder": "TP_export",
+            "downloadAsZip": true
+          },
+          "content_http_status": 403,
+          "checked_utc": "2026-12-14T18:43:33.791697+00:00",
+          "issue": "Download rejected without File Library account token"
+        },
+        {
+          "file_id": "8702adec-f851-4855-817e-c65be1d17c24",
+          "request": {
+            "folder": "/TP_export/EnergyPrices_12.1.D_r3.1/",
+            "filename": "2026_07_EnergyPrices_12.1.D_r3.1.csv",
+            "lastUpdateTimestamp": "2026-12-11T20:56:52.973Z",
+            "topLevelFolder": "TP_export",
+            "downloadAsZip": true
+          },
+          "content_http_status": null,
+          "issue": "Skipped after authorization failure on the same dataset"
+        },
+        {
+          "file_id": "b3248e80-eb91-4f9e-aac0-a8d09660e2d0",
+          "request": {
+            "folder": "/TP_export/EnergyPrices_12.1.D_r3.1/",
+            "filename": "2026_11_EnergyPrices_12.1.D_r3.1.csv",
+            "lastUpdateTimestamp": "2026-12-11T20:56:58.178Z",
+            "topLevelFolder": "TP_export",
+            "downloadAsZip": true
+          },
+          "content_http_status": null,
+          "issue": "Skipped after authorization failure on the same dataset"
+        }
+      ]
+    },
+    {
+      "status": 200,
+      "url": "https://fms.tp.entsoe.eu/listFolder",
+      "requested": {
+        "path": "/TP_export/OfferedTransferCapacitiesImplicit_11.1_r3.1/",
+        "sorterList": [
+          {
+            "key": "periodCovered.from",
+            "ascending": true
+          }
+        ],
+        "pageInfo": {
+          "pageIndex": 0,
+          "pageSize": 5000
+        }
+      },
+      "sha256": "201391f19c2160b401619a8bc5dcf74909175489532ebacf535b86003f580839",
+      "retrieved_utc": "2026-12-14T18:43:06.742638+00:00",
+      "files": [
+        {
+          "file_id": "548f3d7e-4624-4901-8eea-95e17ba5680b",
+          "request": {
+            "folder": "/TP_export/OfferedTransferCapacitiesImplicit_11.1_r3.1/",
+            "filename": "2026_06_OfferedTransferCapacitiesImplicit_11.1_r3.1.csv",
+            "lastUpdateTimestamp": "2026-07-22T16:49:32.008Z",
+            "topLevelFolder": "TP_export",
+            "downloadAsZip": true
+          },
+          "content_http_status": 403,
+          "checked_utc": "2026-12-14T18:43:34.394531+00:00",
+          "issue": "Download rejected without File Library account token"
+        },
+        {
+          "file_id": "d3571a46-4eb6-447d-b4ef-0a5937e151a4",
+          "request": {
+            "folder": "/TP_export/OfferedTransferCapacitiesImplicit_11.1_r3.1/",
+            "filename": "2026_07_OfferedTransferCapacitiesImplicit_11.1_r3.1.csv",
+            "lastUpdateTimestamp": "2026-08-11T10:04:56.460Z",
+            "topLevelFolder": "TP_export",
+            "downloadAsZip": true
+          },
+          "content_http_status": null,
+          "issue": "Skipped after authorization failure on the same dataset"
+        },
+        {
+          "file_id": "53d3e702-f1b9-4e8b-83ce-0dbdd2a6137d",
+          "request": {
+            "folder": "/TP_export/OfferedTransferCapacitiesImplicit_11.1_r3.1/",
+            "filename": "2026_11_OfferedTransferCapacitiesImplicit_11.1_r3.1.csv",
+            "lastUpdateTimestamp": "2026-11-30T22:06:04.913Z",
+            "topLevelFolder": "TP_export",
+            "downloadAsZip": true
+          },
+          "content_http_status": null,
+          "issue": "Skipped after authorization failure on the same dataset"
+        }
+      ]
+    }
+  ],
+  "purpose": "Retrospective replay only. No observation values inspected.",
+  "study_windows_utc": [
+    [
+      "2026-06-29T00:00Z",
+      "2026-07-13T00:00Z"
+    ],
+    [
+      "2026-11-02T00:00Z",
+      "2026-11-16T00:00Z"
+    ]
+  ]
+}

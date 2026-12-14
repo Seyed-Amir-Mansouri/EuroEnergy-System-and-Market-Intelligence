@@ -149,6 +149,13 @@ def run_replay(
             raise ValueError("The audited price archive covers only 16–29 March 2026 UTC")
         if Path(output).exists() and any(Path(output).iterdir()):
             raise ValueError("Use an empty output directory for an audited historical replay")
+    if zone_registry or settlement_markets or italian_market:
+        from euroenergy.zonal_inputs import check_registry_portfolio, read_registry
+
+        paths = ([zone_registry] if zone_registry else []) + [parts[0] for parts in settlement_markets]
+        if italian_market:
+            paths.append(italian_market[0])
+        check_registry_portfolio([read_registry(path)[0] for path in paths], first, end)
     archive = market_folder(root, source_start, source_end)
     manifest = archive / "sources.json"
     inventory = None
