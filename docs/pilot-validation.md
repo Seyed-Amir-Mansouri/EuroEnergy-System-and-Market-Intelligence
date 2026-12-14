@@ -544,6 +544,19 @@ python -m euroenergy @march_grid --start 2026-03-21T00:00Z --end 2026-03-23T00:0
 python -m euroenergy @march_grid --start 2026-03-21T00:00Z --end 2026-03-23T00:00Z --hvdc-links data/greenlink-hvdc.csv --output outputs/pilot/swiss-qh-greenlink-march-21-22
 ```
 
+### Belgian border meter validation
+
+`elia-grid-replay` holds the historical European market dispatch fixed and solves each 15-minute interval with and without branch ratings. It sums signed flows across the physical borders of Belgium, with exports positive. Germany and Luxembourg have separate meter comparisons. Their values are added only for the Germany–Luxembourg market-border comparison, and both must be present for that comparison. Day-ahead schedules and meter values are scored after the physical solve. The published day-ahead schedules, the market replay's zonal exchanges, and both sets of modeled physical flows are compared on the same quarters. See [Belgian border measurements and schedules](data-sources.md#belgian-border-measurements-and-schedules).
+
+On 23 March 2026 UTC, the replay matched all **480 physical observations** and **384 market-border observations**. The redispatch removed **1,420** branch-quarter overloads, with zero nodal unserved demand or artificial balancing. The pooled market-border MAE was **1,974.72 MW** before redispatch and **2,030.51 MW** after it. The published day-ahead schedules scored **480.47 MW** on the same observations. Post-redispatch errors were largest at the Dutch and French borders, at **3,470.69 MW** and **2,832.07 MW** respectively. The 12:00 UTC flows at all four market borders reproduced the earlier single-quarter grid export within 0.00001 MW.
+
+Across all **2,688 market-border observations** from 23–29 March UTC, Elia's day-ahead schedules had **705.91 MW** pooled MAE against Elia's meters. Final nominations, which include intraday exchanges, had **630.89 MW** pooled MAE. Total Belgian net export errors were **378.20 MW** at day-ahead and **197.74 MW** with final nominations. The final schedules are an operational benchmark available after the day-ahead auction. See `outputs/data-foundation/belgium-grid/elia-commercial-meter-comparison.json`. [Elia day-ahead schedules](https://opendata.elia.be/explore/dataset/ods015/) · [Elia final schedules](https://opendata.elia.be/explore/dataset/ods016/)
+
+```powershell
+$elia = 'data/raw/elia/march-2026-all-borders'
+python -m euroenergy elia-grid-replay --replay-dir outputs/europe-march-2026 --grid-dir data/grid --metered "$elia/ods026.json" --day-ahead "$elia/ods015.json" --start 2026-03-23T00:00Z --end 2026-03-30T00:00Z --workers 10 --output outputs/data-foundation/belgium-grid/replay-march-week
+```
+
 ### NordLink metered flow check
 
 For 23–24 March 2026 UTC, SMARD published 192 native quarter-hours in each Germany–Norway physical flow direction. ENTSO-E `A11/A66` for DE-LU–NO2 covered the same quarters. Net export from Germany is positive. The series agreed within 0.02 MW after converting the SMARD quarter-hour energy to MW. The ENTSO-E `A09/A01` day-ahead schedule had 81.60 MW MAE against the physical meter, and the archived commercial exchange had 10.18 MW MAE. These schedules represent different stages of market operation. The original source receipts are in `data/raw/smard/nordlink-march-2026/` and `data/raw/entsoe/nordlink-march-2026/`. [SMARD measured flow definitions](https://www.smard.de/en/update-more-exact-data-on-the-cross-border-physical-flow-for-electricity-205572) · [ENTSO-E zone identifiers](https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC)

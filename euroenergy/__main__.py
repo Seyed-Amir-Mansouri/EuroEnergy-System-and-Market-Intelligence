@@ -5,6 +5,7 @@ import json
 from zipfile import BadZipFile
 
 from euroenergy.day_ahead import run_day_ahead_forecast, run_forecast_archive
+from euroenergy.elia_replay import run_elia_grid_replay
 from euroenergy.entsoe_import import import_entsoe_exports
 from euroenergy.entsoe_price_snapshots import import_price_snapshots
 from euroenergy.entsoe_schedule import EIC, run_swiss_dayahead_audit
@@ -105,6 +106,7 @@ def main():
     montenegro = commands.add_parser("montenegro-schedule-audit", help="Audit the archived Italy–Montenegro schedules")
     hvdc = commands.add_parser("hvdc-grid-replay", help="Measure the grid cost of following an archived HVDC schedule")
     hvdc_metered = commands.add_parser("hvdc-metered-compare", help="Score HVDC flows against measured ENTSO-E power")
+    elia = commands.add_parser("elia-grid-replay", help="Compare modeled Belgian border flows with Elia measurements")
     flow_audit = commands.add_parser("flow-based-audit", help="Check net positions against normalized PTDF and margin inputs")
     jao = commands.add_parser("jao-import", help="Normalize a JAO Core Final Computation CSV or ZIP")
     scarcity = commands.add_parser("scarcity-audit", help="Check the supply and trade balance at scarcity prices")
@@ -407,6 +409,14 @@ def main():
     hvdc_metered.add_argument("--entsoe-zones", nargs=2, choices=sorted(EIC), metavar=("ORIGIN", "DESTINATION"),
                               help="Source bidding zones in the replay's positive direction")
     hvdc_metered.add_argument("--output", required=True)
+    elia.add_argument("--replay-dir", required=True)
+    elia.add_argument("--grid-dir", required=True)
+    elia.add_argument("--metered", required=True, help="Original ods026 physical-flow JSON export")
+    elia.add_argument("--day-ahead", required=True, help="Original ods015 day-ahead commercial schedule JSON export")
+    elia.add_argument("--start", required=True, help="First delivery quarter in UTC")
+    elia.add_argument("--end", required=True, help="Exclusive end in UTC")
+    elia.add_argument("--output", required=True)
+    elia.add_argument("--workers", type=int, default=1)
     flow_audit.add_argument("--domain", required=True, help="Normalized flow-based domain CSV")
     flow_audit.add_argument("--positions", required=True, help="CSV with utc_start, area and net_position_mw columns")
     flow_audit.add_argument("--start", required=True)
@@ -726,6 +736,15 @@ def main():
             )
         except (OSError, ValueError, KeyError) as error:
             hvdc_metered.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "elia-grid-replay":
+        try:
+            summary = run_elia_grid_replay(
+                args.replay_dir, args.grid_dir, args.metered, args.day_ahead, args.start, args.end, args.output,
+                workers=args.workers,
+            )
+        except (OSError, ValueError, KeyError) as error:
+            elia.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command in ("tyndp-reference", "tyndp-weather"):
         source_import, run_import = (tyndp, import_tyndp_reference) if args.command == "tyndp-reference" else (

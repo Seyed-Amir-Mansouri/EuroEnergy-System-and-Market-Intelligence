@@ -128,6 +128,7 @@ def test_official_hvdc_setpoints_use_both_directions_on_the_exact_delivery_windo
 @pytest.mark.parametrize(("model_zones", "meter_zones"), [
     (("IT", "ME"), None),
     (("DE-LU", "NO"), ("DE-LU", "NO2")),
+    (("DK", "NL"), ("DK1", "NL")),
 ])
 def test_metered_hvdc_scores_model_averages_at_native_resolution(tmp_path, model_zones, meter_zones):
     grid = tmp_path / "grid"

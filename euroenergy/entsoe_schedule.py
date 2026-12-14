@@ -11,21 +11,13 @@ import numpy as np
 import pandas as pd
 import requests
 
+from euroenergy.bidding_zones import BIDDING_ZONE_EIC, bidding_zone_eic
 from euroenergy.swiss_schedule import compare_swiss_schedules
 
 
 API_URL = "https://web-api.tp.entsoe.eu/api"
-EIC = {
-    "CH": "10YCH-SWISSGRIDZ",
-    "AT": "10YAT-APG------L",
-    "DE-LU": "10Y1001A1001A82H",
-    "FR": "10YFR-RTE------C",
-    "IT": "10YIT-GRTN-----B",
-    "IT-NORD": "10Y1001A1001A73I",
-    "IT-CSUD": "10Y1001A1001A71M",
-    "ME": "10YCS-CG-TSO---S",
-    "NO2": "10YNO-2--------T",
-}
+EIC = BIDDING_ZONE_EIC | {area: bidding_zone_eic(area) for area in ("IT-NORD", "IT-CSUD", "NO2_NSL")}
+EIC["IT"] = "10YIT-GRTN-----B"  # Italy's legacy exchange domain used by the replay.
 NEIGHBOURS = {"AT--CH": "AT", "CH--DE-LU": "DE-LU", "CH--FR": "FR", "CH--IT": "IT-NORD"}
 STEP = pd.Timedelta(minutes=15)
 
@@ -37,9 +29,10 @@ def _exchange_periods(raw, origin, destination, document_type, *, contract_type=
         raise ValueError("The ENTSO-E response is not valid XML") from None
     if root.findtext("{*}type") != document_type:
         raise ValueError(f"Expected an ENTSO-E exchange document ({document_type})")
+    out_domain, in_domain = EIC[origin], EIC[destination]
     for series in root.findall("{*}TimeSeries"):
-        if (series.findtext("{*}out_Domain.mRID") != EIC[origin]
-                or series.findtext("{*}in_Domain.mRID") != EIC[destination]):
+        if (series.findtext("{*}out_Domain.mRID") != out_domain
+                or series.findtext("{*}in_Domain.mRID") != in_domain):
             raise ValueError("An ENTSO-E schedule has unexpected bidding-zone codes")
         contract = series.findtext("{*}contract_MarketAgreement.type")
         if document_type == "A09":
