@@ -69,3 +69,39 @@ Albania and Ukraine had insufficient market inputs and appear as grid-only in th
 See the [source register](data-sources.md) for units, provenance and data terms.
 
 See the [day-ahead price benchmark](price-benchmark.md) for a comparison with previous-day and previous-week prices on matched intervals.
+
+## Bidding-zone benchmark
+
+The reference at commit `978f785` uses one price for each of the four countries below. The table measures the error that remains even if we could choose the best single price after observing every zone. For each quarter, the median of the observed zonal prices minimises the sum of absolute errors. Both columns give every observed zone and quarter equal weight.
+
+| Market | Observed zones | Replay MAE (€/MWh) | Lowest possible MAE with one price (€/MWh) |
+| --- | ---: | ---: | ---: |
+| Norway | 5 | 32.25 | 26.10 |
+| Sweden | 4 | 66.71 | 18.28 |
+| Denmark | 2 | 43.48 | 3.49 |
+| Italy | 6 | 56.25 | 12.51 |
+
+This diagnostic uses all 672 UTC quarters from 23–29 March 2026, including the ten flagged quarters that the regular price scorecard excludes. All listed observations have native 15-minute resolution. The Italian comparison lacks Sicily. The national price implies zero spread between any two zones in the same country. The observed mean absolute NO5–NO2 spread was €15.90/MWh.
+
+To reproduce the table, run the [historical replay](#run-the-replay) and use the following Python from the repository root.
+
+```python
+import pandas as pd
+
+prices = pd.read_csv("outputs/europe-march-2026/price_comparison.csv")
+for area, count in {"NO": 5, "SE": 4, "DK": 2, "IT": 6}.items():
+    rows = prices.loc[prices.model_market_area == area]
+    actual = rows.pivot(index="utc_start", columns="observed_zone", values="observed_price_eur_per_mwh")
+    model = rows.pivot(index="utc_start", columns="observed_zone", values="simulated_price_eur_per_mwh")
+    assert actual.shape == (672, count) and rows.native_minutes.eq(15).all()
+    assert actual.notna().all().all() and model.notna().all().all()
+    assert model.nunique(axis=1).eq(1).all()
+    best = actual.median(axis=1)
+    print(area, (actual - model).abs().mean().mean(), actual.sub(best, axis=0).abs().mean().mean())
+```
+
+### Independent historical checks
+
+The development week is 23–29 March 2026 UTC. On 14 December 2026 we reserved **6–12 July** and **9–15 November 2026** UTC for independent checks of the multi-zone replay before inspecting their outcomes. Each week starts at 00:00 UTC on Monday and ends at 00:00 UTC the following Monday, with 672 expected quarters. Use the preceding seven days for the reference calibration in each case. Freeze model choices before scoring either week.
+
+Compare both configurations on identical timestamps and observed zones. Report zonal and spread MAE, generation, commercial exchanges, metered flows, unserved energy, artificial balancing and elapsed time. Report missing observations and diagnostic intervals separately. Keep the validation meters out of model inputs and report any conditioned boundary flows. These weeks are separate from the [Germany–Luxembourg day-ahead forecast holdout](pilot-validation.md#germany-luxembourg-acceptance-period).

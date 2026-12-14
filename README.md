@@ -2,15 +2,16 @@
 
 **European Electricity Market and Grid Modelling Engine**
 
-EuroEnergy models how electricity prices form, how power flows across the transmission network, and where grid constraints affect generation and cross-border trade. Its development objective is to produce **15-minute electricity price series from the next delivery day through 2050**. For operational decisions, the engine will forecast day-ahead prices from information available before the auction. For longer-term decisions, it will simulate prices under different assumptions about demand, generation, storage, fuel costs, and the grid.
+EuroEnergy models how electricity prices form, how power flows across the transmission network, and where grid constraints affect generation and cross-border trade. It reconstructs historical markets, tests day-ahead forecasts using information available before the auction, and simulates **15-minute electricity market scenarios through 2050**.
 
 ## Pilot status
 
-**Research pilot for European electricity market and grid analysis.** The offline example runs without downloaded data. Historical replays and full scenarios use the source archives described in the project guides.
+**Research pilot for European electricity market and grid analysis.** The [offline example](#quick-start) runs without downloaded data. Historical replays and long-term scenarios use the source archives described in the project guides.
 
-- **European scenarios.** Two continuous 15-minute runs passed verification through Berlin year-end 2050, covering 844,224 intervals each.
-- **Historical grid and price drivers.** The German–Dutch grid comparison covered 672 metered quarter-hours. All 14 controlled price-driver comparisons reproduced.
-- **Day-ahead forecasting.** The engine supports forecasts from timestamped pre-auction inputs. Germany–Luxembourg forecast accuracy validation is pending. [Forecast validation status](docs/pilot-validation.md#germany-luxembourg-acceptance-period)
+- **Historical replay.** The [23–29 March 2026 replay](docs/replay.md#reference-run-results) simulated prices and dispatch in 33 market areas and exchanges on 69 corridors for 672 quarter-hours. The [14 price-driver cases](docs/pilot-validation.md#controlled-price-driver-results) show how demand, renewable output, fuel costs and generation availability affect prices.
+- **Grid validation.** The German–Dutch comparison covers 672 metered quarter-hours. The [Belgian border study](docs/pilot-validation.md#belgian-border-meter-validation) compares modelled flows and commercial schedules with 3,360 physical observations. The [Norwegian study](docs/pilot-validation.md#maurangerblåfalli-metered-flow-check) tests how assigning substations to bidding zones changes modelled flows.
+- **European scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. Separate [2050 experiments](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
+- **Day-ahead forecasting.** The engine compares statistical, market-clearing and hybrid forecasts against daily and weekly persistence. [Independent Germany–Luxembourg validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) awaits verified auction and price publication records.
 
 See the [pilot validation log](docs/pilot-validation.md) and [historical replay guide](docs/replay.md) for run instructions and checks. A [site comparison prototype](docs/site-comparison.md) evaluates solar and solar-plus-storage dispatch with supplied generation profiles, connection limits, and tariffs.
 
@@ -20,11 +21,13 @@ The reference transmission network covers **36 countries and territories**, with
 
 Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova, Montenegro, the Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom.
 
+Market coverage varies by study. The [data importer](docs/data-sources.md#bidding-zone-identifiers-and-native-intervals) identified all 50 area codes in the March 2026 ENTSO-E price archive. The [reference replay](docs/replay.md#bidding-zone-benchmark) still uses one price per country for Denmark, Italy, Norway and Sweden. Albania and Ukraine appear only in the grid model.
+
 ## What the engine produces
 
 | Output | What it shows |
 | --- | --- |
-| **Electricity prices** | Wholesale prices by bidding zone and 15-minute interval. |
+| **Electricity prices** | Wholesale prices by modelled market area and 15-minute interval. The historical replay flags coarser observations repeated across quarters. |
 | **Generation and demand** | How different technologies meet demand, which plants run where unit-level data support it, and how storage charges or discharges. |
 | **Power flows and grid constraints** | Scheduled cross-border exchanges, physical flows on lines and interconnectors, and where those flows reach network limits. |
 | **Congestion and redispatch** | Where generation may need to increase or decrease to respect grid limits, and how much renewable output may be curtailed. |
@@ -46,19 +49,23 @@ The market model calculates zonal prices and scheduled exchanges. The nodal grid
 | --- | --- |
 | **PyPSA-Eur and OpenStreetMap** | European transmission topology and electrical parameters. |
 | **Fraunhofer ISE Energy-Charts** | Historical demand, generation, commercial exchanges, and observed day-ahead prices. |
+| **ENTSO-E and JAO** | Market area identifiers, demand, generation, cross-border flows and flow-based capacity constraints. |
+| **ENTSO-E and ENTSOG TYNDP** | Long-term demand, supply, storage, weather scenarios and reference results for 2030, 2035, 2040 and 2050. |
+| **Bundesnetzagentur, RTE and NVE** | [German generation connections](docs/data-sources.md#german-generation-units-and-candidate-transmission-sites), French asset identifiers and Norwegian hydropower locations. |
+| **Elia and Energinet** | Belgian border measurements, commercial schedules and Danish settlement exchanges. |
 | **NESO and Elexon Insights** | Great Britain demand and generation by fuel. |
 | **Swissgrid and the Swiss Federal Statistical Office** | Swiss grid validation using commercial schedules, metered flows, published redispatch dates, and canton boundaries. |
 | **Gösgen plant operator, Swiss Federal Office of Energy, Swiss Federal Nuclear Safety Inspectorate, and EPEX SPOT** | Swiss nuclear availability and auction conventions used in benchmark studies. |
 | **Greenlink Interconnector, EirGrid, and the Irish Government** | Interconnector capacity, grid connection points, and commissioning information. |
 
-The source register documents provenance, reuse terms, and integration status for additional sources such as **ENTSO-E, JAO, OMIE, Red Eléctrica eSIOS, PVGIS, and Copernicus**. [Data source register](docs/data-sources.md)
+The [source register](docs/data-sources.md) documents provenance, reuse terms and integration status, including OMIE, Red Eléctrica eSIOS, PVGIS and Copernicus.
 
 ## Quick start
 
 From the repository root, use Python 3.11 or later.
 
 ```bash
-python -m pip install -e ".[test]"
+python -m pip install -e ".[test,benchmark,metered,spatial]"
 python -m euroenergy example
 python -m pytest -q
 ```
