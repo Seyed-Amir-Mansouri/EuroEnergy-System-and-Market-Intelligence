@@ -139,7 +139,7 @@ def _price_support(zone, mapping, records, timeline):
 
 def replay_coverage(replay_dir, output, *, price_catalog=None):
     """Report support for comparing simulated and observed 15-minute prices in a historical run."""
-    root, output = Path(replay_dir), Path(output)
+    root = Path(replay_dir)
     summary = json.loads((root / "summary.json").read_bytes())
     start, end = pd.Timestamp(summary["start"]), pd.Timestamp(summary["end_exclusive"])
     timeline = pd.date_range(start, end, freq="15min", inclusive="left")
@@ -192,6 +192,9 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
         "catalog_zone_counts": dict(Counter(zones[z]["status"] for z in source)),
         "countries_and_territories": countries, "price_zones": zones,
     }
+    if output is None:
+        return report
+    output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8") as file:
         file.write(json.dumps(report, indent=2, allow_nan=False) + "\n")

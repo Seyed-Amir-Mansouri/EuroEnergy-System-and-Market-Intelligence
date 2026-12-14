@@ -88,6 +88,17 @@ def main():
     zone_data.add_argument("--meter-pair", nargs=2, metavar=("ORIGIN", "DESTINATION"),
                            help="Acquire only validation meter and schedule directions for a domestic border")
     zone_data.add_argument("--meter-start", help="First UTC quarter of the separate validation archive")
+    terna_data = commands.add_parser("terna-archive", help="Download or check historical Terna workbooks")
+    terna_data.add_argument("--folder", default="data/raw/terna")
+    italian_check = commands.add_parser("italian-compare", help="Compare paired Italian replays with Terna")
+    italian_check.add_argument("--root", default="data")
+    italian_check.add_argument("--baseline", required=True)
+    italian_check.add_argument("--candidates", required=True, nargs="+")
+    italian_check.add_argument("--registry", default="data/italy-market-march-2026.json")
+    italian_check.add_argument("--crosswalk", required=True)
+    italian_check.add_argument("--bus-country-assignments")
+    italian_check.add_argument("--scheduled-hvdc", action="store_true")
+    italian_check.add_argument("--output", required=True)
     zone_check = commands.add_parser("zonal-compare", help="Score national and multi-zone historical runs together")
     zone_check.add_argument("--baseline", required=True, help="National replay results directory")
     zone_check.add_argument("--candidate", required=True, help="Multi-zone replay results directory")
@@ -113,6 +124,11 @@ def main():
     coverage.add_argument("--replay-dir", required=True)
     coverage.add_argument("--price-catalog", help="ENTSO-E 12.1.D ZIP for a separate inventory of price metadata")
     coverage.add_argument("--output", required=True, help="New JSON report")
+    panel = commands.add_parser("european-compare", help="Compare European prices on one observed zonal panel")
+    panel.add_argument("--reference", required=True, help="Multi-zone replay defining the observed panel")
+    panel.add_argument("--cases", required=True, nargs="+")
+    panel.add_argument("--price-catalog", required=True)
+    panel.add_argument("--output", required=True)
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
@@ -185,6 +201,11 @@ def main():
     replay.add_argument("--danish-folder", help="Energinet production settlement weeks with receipts")
     replay.add_argument("--swedish-transfer", action="store_true", help="Test Svenska kraftnät's 2024 maximum NTCs")
     replay.add_argument("--swedish-hydro", action="store_true", help="Test zonal calibration medians for Swedish hydro")
+    replay.add_argument("--italian-market", nargs=2, metavar=("REGISTRY", "CROSSWALK"),
+                        help="Split Italy using Terna demand and ENTSO-E directional limits")
+    replay.add_argument("--italian-production", action="store_true", help="Allocate by 2024 net production")
+    replay.add_argument("--italian-load", choices=("shares", "market", "total"),
+                        help="Allocate national demand by share (default) or use measured market or total load")
     replay.add_argument("--reservoir-price-proxy", action="store_true",
                         help="Use the zonal calibration median for reservoir offers in the split market")
     replay.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid interval")
@@ -557,12 +578,28 @@ def main():
         for receipt in receipts:
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
+    elif args.command == "european-compare":
+        from euroenergy.european_comparison import compare_europe
+
+        report = compare_europe(args.reference, args.cases, args.price_catalog, args.output)
+        print(json.dumps({"zones": len(report["observed_zones"]), "borders": len(report["domestic_spreads"]),
+                          "quarters": report["quarters"]}))
     elif args.command == "replay-coverage":
         try:
             result = replay_coverage(args.replay_dir, args.output, price_catalog=args.price_catalog)
         except (OSError, KeyError, ValueError) as error:
             coverage.exit(1, f"{error}\n")
         print(json.dumps({key: result[key] for key in ("market_areas", "zone_counts", "catalog_zone_counts")}))
+    elif args.command == "italian-compare":
+        from euroenergy.italian_validation import compare_italy
+
+        report = compare_italy(args.root, args.baseline, args.candidates, args.registry, args.crosswalk, args.output,
+                               country_assignments=args.bus_country_assignments, hvdc=args.scheduled_hvdc)
+        print(json.dumps({"quarters": report["quarters"], "runs": list(report["results"])}))
+    elif args.command == "terna-archive":
+        from euroenergy.terna import acquire, generation_check
+
+        print(json.dumps({"workbooks": acquire(args.folder), "calibration": generation_check(args.folder)}, indent=2))
     elif args.command == "zonal-flow":
         try:
             result = run_zonal_flow(
@@ -610,6 +647,7 @@ def main():
             or args.bus_country_assignments or args.zone_registry or args.zonal_archive or args.zone_crosswalk
             or args.reservoir_price_proxy or args.settlement_market or args.settlement_demand or args.danish_folder
             or args.swedish_transfer or args.swedish_hydro
+            or args.italian_market or args.italian_production or args.italian_load
         )
         if experiment and not args.output:
             replay.error("--output is required for experimental settings")
@@ -623,6 +661,7 @@ def main():
             settlement_markets=args.settlement_market, settlement_demand=args.settlement_demand,
             danish_folder=args.danish_folder,
             swedish_transfer=args.swedish_transfer, swedish_hydro=args.swedish_hydro,
+            italian_market=args.italian_market, italian_production=args.italian_production, italian_load=args.italian_load,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":

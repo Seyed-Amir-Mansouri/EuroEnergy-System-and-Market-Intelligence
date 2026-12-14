@@ -5,10 +5,62 @@ import pandas as pd
 import pytest
 
 from euroenergy.bidding_zones import BIDDING_ZONE_EIC
+from euroenergy.european_comparison import compare_europe
 from euroenergy.replay_coverage import _price_support, replay_coverage
 
 
 TIMES = pd.date_range("2026-03-23T00:00Z", periods=4, freq="15min")
+
+
+def test_common_panel_keeps_proxy_and_excludes_union_of_flagged_times(tmp_path, monkeypatch):
+    monkeypatch.setattr("euroenergy.replay_coverage.COUNTRIES", ["DK"])
+    monkeypatch.setattr("euroenergy.replay_coverage.OUTSIDE_GRID", [])
+    archive = tmp_path / "catalog.zip"
+    records = pd.concat([pd.DataFrame({
+        "DateTime(UTC)": TIMES, "ResolutionCode": "PT15M", "AreaCode": BIDDING_ZONE_EIC[z],
+        "AreaTypeCode": "BZN", "ContractType": "Day-ahead", "Currency": "EUR",
+    }) for z in ("DK1", "DK2")])
+    with ZipFile(archive, "w") as zf:
+        zf.writestr("records.csv", records.to_csv(index=False, sep="\t"))
+    split, control = tmp_path / "split", tmp_path / "control"
+    for folder, areas in ((split, ["DK1", "DK2"]), (control, ["DK"])):
+        folder.mkdir()
+        flags = [folder == control, False, folder == split, False]
+        summary = {
+            "study": "historical_reconstruction", "start": TIMES[0].isoformat(), "market_corridors": len(areas)-1,
+            "end_exclusive": "2026-03-23T01:00Z", "replay_intervals": 4, "market_areas": areas,
+            "network_buses": 2, "observed_price_zones": len(areas), "matched_price_intervals": 3*len(areas),
+            "market_input_manifest_sha256": "a" * 64, "market_diagnostic_intervals": 1,
+            "market_unserved_mwh": 0, "market_unmodelled_balance_mwh": 1,
+        }
+        if folder == split:
+            summary["zonal_reconstruction"] = {"registry_sha256": "b"*64,
+                "registry": {"zones": areas, "borders": [["DK1", "DK2"]]}}
+        (folder / "summary.json").write_text(json.dumps(summary))
+        pd.DataFrame({
+            "country": "DK", "model_market_area": areas, "market_status": "modelled",
+            "price_series": areas if folder == split else ["DK1"], "grid_buses": 2//len(areas),
+            "load_total_intervals": 4, "load_observed_intervals": 4, "load_interpolated_intervals": 0,
+            "demand_and_generation_source": "example", "native_load_minutes": 15,
+        }).to_csv(folder / "coverage.csv", index=False)
+        pd.concat([pd.DataFrame({"utc_start": TIMES, "area": area, "diagnostic_interval": flags,
+                                "simulated_price_eur_per_mwh": 1.}) for area in areas]).to_csv(
+            folder / "zonal_clearing.csv", index=False)
+        pd.concat([_prices(area if folder == split else "DK1", area,
+                           "same_area" if folder == split else "aggregated_area_proxy").assign(
+                               diagnostic_interval=flags) for area in areas]).to_csv(
+            folder / "price_comparison.csv", index=False)
+    report = compare_europe(split, [control], archive, tmp_path / "result.json")
+    candidate = report["results"]["control"]
+    assert candidate["reference_only_observations"] == ["DK2"]
+    assert candidate["all"]["price_eur_per_mwh"]["count"] == 8
+    assert candidate["common_without_diagnostics"]["spread_eur_per_mwh"]["count"] == 2
+    assert candidate["all"] == report["results"]["split"]["all"]
+    data = pd.read_csv(control / "price_comparison.csv")
+    data.loc[0, "observed_price_eur_per_mwh"] = 20.
+    data.to_csv(control / "price_comparison.csv", index=False)
+    with pytest.raises(ValueError, match="price_eur_per_mwh mismatch"):
+        compare_europe(split, [control], archive, tmp_path / "invalid.json")
 
 
 def _prices(zone="NO1", area="NO1", relation="same_area", minutes=15):
