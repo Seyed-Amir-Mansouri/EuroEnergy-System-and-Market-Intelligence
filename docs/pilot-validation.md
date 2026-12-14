@@ -2261,9 +2261,27 @@ The normal `tyndp-scenario` command assembled the corrected source tables with t
 
 #### Other Non-RES carbon costs and dispatch
 
-The source workflow applies each band's reported emissions factor to the planning year's CO₂ price and retains the original market offer as a separate field. A diagnostic used the 12 published WS091 zones with one emitting Other Non-RES band and a matching market price. It counted dispatch below the offer and spare capacity above it, using tolerances of 1 MW and 1 EUR/MWh. The count fell from **42,006 to 2,569 zone-hours** when carbon was included. This check compares the reported dispatch and prices to a single unconstrained offer and identifies departures that may involve other operating constraints. See `outputs/data-foundation/commodities/other-non-res/published-price-band-screen.json` and [the source definitions](data-sources.md#tyndp-thermal-fuel-and-carbon-assumptions).
+The source workflow applies each band's reported emissions factor to the planning year's CO₂ price and retains the original market offer as a separate field. A diagnostic used published zones with one emitting Other Non-RES band and a matching market price. It counted dispatch below the offer and spare capacity above it, using tolerances of 1 MW and 1 EUR/MWh. This comparison checks the published dispatch against a single unconstrained offer. Other operating constraints can account for remaining discrepancies. The check used each published case at hourly resolution. See the `published-price-band-screen` receipts under `outputs/data-foundation/commodities/other-non-res/` and [the source definitions](data-sources.md#tyndp-thermal-fuel-and-carbon-assumptions).
 
-The standard assembler rebuilt the six planning anchors for 120 zones, 192 corridors and 141 stores. All 129 TYNDP Other Non-RES offer prices across the four anchors matched their new supply exports. The four January transition replays for 2030, 2035, 2040 and 2050 each committed 384 quarter-hours and passed the market, storage, carryover and applicable demand-response audits with zero artificial balancing. The inputs and reports are under `outputs/data-foundation/commodities/other-non-res/`.
+| Planning year and weather | Published zones | Zone-hours inconsistent with source offer alone | Zone-hours inconsistent after adding carbon |
+| --- | ---: | ---: | ---: |
+| 2030 WS003 | 21 | 58,178 | 2,555 |
+| 2035 WS032 | 20 | 82,600 | 1,329 |
+| 2040 WS065 | 19 | 109,872 | 156 |
+| 2050 WS091 | 12 | 42,006 | 2,569 |
+| 2050 WS092 | 12 | 43,198 | 2,904 |
+| 2050 WS106 | 12 | 40,433 | 1,814 |
+
+The standard assembler rebuilt the six planning anchors for 120 zones, 192 corridors and 141 stores. All 129 TYNDP Other Non-RES offer prices across the four anchors matched their new supply exports. The four January transition replays for 2030, 2035, 2040 and 2050 each committed 384 quarter-hours and passed the market, storage, carryover and applicable demand-response audits with zero artificial balancing. The 2035 transition recorded 4.83 MWh of modeled unserved energy. The new continuous run's first 2,976 quarters, from 3 December 2026 at 23:00 UTC to 3 January 2027 at 23:00 UTC, independently verified market balance and storage carryover with zero modeled unserved energy or artificial balancing. The inputs, live run receipt and verification reports are under `outputs/data-foundation/commodities/other-non-res/`.
+
+A separate paired run across all **35,040 quarters** of calendar 2050 UTC changed only the 25 emitting Other Non-RES offer prices in the 116-area annual calibration case. The EU27 native-load-weighted price MAE fell from **36.08 to 34.67 EUR/MWh**. The modeled common-weight annual mean rose from **48.46 to 53.30 EUR/MWh**, versus **70.58 EUR/MWh** in the published hourly reference. Across the 16 matched generation zones, Other Non-RES output fell from **93.90 to 30.33 TWh**, versus **34.64 TWh** published. Pooled native-hour generation MAE fell from **436.81 to 100.24 MW**.
+
+Market-wide modeled unserved energy rose from **37.62 to 54.80 GWh** over the same year. Portugal accounted for an increase of **21.67 GWh**, partly offset by a **4.50 GWh** decrease in central Norway. The Portuguese increment fell on 29–30 September UTC. Both cases imported 148.80 GWh on each day, and the trial opened both days with **83.56 GWh** less energy in the conventional reservoir. The trial passed the market, storage and all **7,665** demand-response offer-day checks with zero artificial balancing. See `annual-2050-paired-input.json`, `annual-2050-paired-results.json`, `annual-2050-scenario-comparison/` and `annual-2050-pt00-unserved-attribution.json` under the same output directory.
+
+```powershell
+$run = 'outputs/data-foundation/commodities/other-non-res'
+python -m euroenergy scenario --inputs "$run/continuous-inputs/scenario.json" --start 2026-12-03T23:00Z --end 2050-12-31T23:00Z --lookahead-hours 48 --compact --no-cache --output "$run/reproduced-continuous-2026-2050"
+```
 
 The annual KPI command accepts either a standalone calendar-year archive or a continuous archive containing the full requested UTC year. It selects UTC quarter-hours across commit windows and excludes 29 February from the source weather-year match. The existing 2040 replay retained the same 35,040 matches and reproduced its annual and hourly scores with this selection logic. The standalone 2050 archive includes the final UTC hour required by the annual benchmark. For the continuous pilot ending at Berlin midnight, use `tyndp-kpi --overlap-only` to match 2050 prices over the shared quarters. This reports the exact benchmark window and places the workbook's full-calendar-year figures in a separate field. A two-day check with windows starting at 23:00 UTC matched all 192 quarters and all 49 published price zones.
 
