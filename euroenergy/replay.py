@@ -128,7 +128,7 @@ def run_replay(
     zone_registry=None, zonal_archive=None, zone_crosswalk=None, reservoir_price_proxy=False,
     settlement_markets=(), settlement_demand=False, danish_folder=None,
     swedish_transfer=False, swedish_hydro=False, italian_market=None, italian_production=False, italian_load=None,
-    validate_prices=False,
+    validate_prices=False, independent_inputs=False,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -142,13 +142,20 @@ def run_replay(
     if not start <= selected < end:
         raise ValueError("Grid timestamp must fall inside the replay period")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
+    panel = None
+    if independent_inputs:
+        from euroenergy.independent_panel import PLAN, _select_window, load_panel, read_plan
+
+        if validate_prices or last != end:
+            raise ValueError("Independent replay needs its own full source window, without the March price option")
+        _select_window(read_plan(PLAN), timeline, start)
     if validate_prices:
         from euroenergy.replay_prices import END, TIMES, historical_panel
 
         if not timeline.equals(TIMES) or last != END:
             raise ValueError("The audited price archive covers only 16–29 March 2026 UTC")
-        if Path(output).exists() and any(Path(output).iterdir()):
-            raise ValueError("Use an empty output directory for an audited historical replay")
+    if (validate_prices or independent_inputs) and Path(output).exists() and any(Path(output).iterdir()):
+        raise ValueError("Use an empty output directory for an audited historical replay")
     if zone_registry or settlement_markets or italian_market:
         from euroenergy.zonal_inputs import check_registry_portfolio, read_registry
 
@@ -159,8 +166,8 @@ def run_replay(
     archive = market_folder(root, source_start, source_end)
     manifest = archive / "sources.json"
     inventory = None
-    if manifest.exists() or validate_prices:
-        inventory = verify_replay_sources(root, source_start, source_end)
+    if manifest.exists() or validate_prices or independent_inputs:
+        inventory = verify_replay_sources(root, source_start, source_end, separate_prices=independent_inputs)
     grid_dir = Path(root) / "grid"
     if bus_country_assignments is None:
         grid, country_provenance = load_grid(grid_dir), None
@@ -170,6 +177,11 @@ def run_replay(
         grid, country_provenance = load_grid_with_country_assignments(grid_dir, bus_country_assignments, first, end)
     assumptions = OFFER_CASES[offer_case]
     history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
+    if independent_inputs:
+        panel = load_panel(root, timeline, start)
+        # Only the preceding week is available to hydro calibration. Do not
+        # pass any study prices to offer construction or market clearing.
+        history = replace(history, prices=panel.price_series(calibration=True))
     zonal_provenance = None
     zonal_paths = (zone_registry, zonal_archive, zone_crosswalk)
     if reservoir_price_proxy or any(path is not None for path in zonal_paths):
@@ -216,6 +228,8 @@ def run_replay(
             history, grid, root, *italian_market, timeline, transfer_case,
             annual="ElectricityBySource" if italian_production else "GenerationPlants",
             load_basis=italian_load or "shares",
+            independent_limits=panel.limits(history.demand.index, read_registry(italian_market[0])[0])
+            if panel is not None else None,
         )
         splits.append(evidence)
     elif italian_production or italian_load:
@@ -321,7 +335,10 @@ def run_replay(
     cleared, available, market_borders = latest
     branches, buses = _grid_interval(physical_grid, market.offers, cleared, available)
     # These observations are used only after solving every interval.
-    if validate_prices:
+    if panel is not None:
+        updated, coverage, native_prices, price_evidence = panel.observations(history.coverage)
+        history = replace(history, prices=updated, coverage=coverage)
+    elif validate_prices:
         updated, coverage, native_prices, price_evidence = historical_panel(
             root, history.prices, history.coverage, timeline,
         )
@@ -420,7 +437,7 @@ def run_replay(
         audit_path = output / "base_sources.json"
         audit_path.write_text(json.dumps(inventory, indent=2, allow_nan=False, sort_keys=True) + "\n", encoding="utf-8")
         summary["base_sources_sha256"] = _sha256(audit_path)
-    if validate_prices:
+    if validate_prices or independent_inputs:
         price_path = output / "native_prices.csv"
         native_prices.to_csv(price_path, index=False)
         summary["price_panel"] = {**price_evidence, "native_prices_sha256": _sha256(price_path)}

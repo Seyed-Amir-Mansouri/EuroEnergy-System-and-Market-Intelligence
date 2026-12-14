@@ -90,6 +90,7 @@ def main():
     zone_data.add_argument("--meter-start", help="First UTC quarter of the separate validation archive")
     terna_data = commands.add_parser("terna-archive", help="Download or check historical Terna workbooks")
     terna_data.add_argument("--folder", default="data/raw/terna")
+    terna_data.add_argument("--independent", action="store_true", help="Archive June, July and November 2026")
     italian_check = commands.add_parser("italian-compare", help="Compare paired Italian replays with Terna")
     italian_check.add_argument("--root", default="data")
     italian_check.add_argument("--baseline", required=True)
@@ -225,6 +226,8 @@ def main():
                         help="Split Italy using Terna demand and ENTSO-E directional limits")
     replay.add_argument("--validate-prices", action="store_true",
                         help="Cross-check and expand March 2026 zone prices after clearing")
+    replay.add_argument("--independent-inputs", action="store_true",
+                        help="Use the fixed July or November ENTSO-E price and Italian capacity archives")
     replay.add_argument("--italian-production", action="store_true", help="Allocate by 2024 net production")
     replay.add_argument("--italian-load", choices=("shares", "market", "total"),
                         help="Allocate national demand by share (default) or use measured market or total load")
@@ -623,7 +626,14 @@ def main():
                                country_assignments=args.bus_country_assignments, hvdc=args.scheduled_hvdc)
         print(json.dumps({"quarters": report["quarters"], "runs": list(report["results"])}))
     elif args.command == "terna-archive":
-        from euroenergy.terna import acquire, generation_check
+        from euroenergy.terna import acquire, acquire_independent, generation_check
+
+        if args.independent:
+            workbooks = acquire_independent(args.folder)
+            print(json.dumps(workbooks, indent=2))
+            if any("issue" in record for record in workbooks.values()):
+                terna_data.exit(1, "Some monthly workbooks remain unavailable. See the individual entries.\n")
+            return
 
         print(json.dumps({"workbooks": acquire(args.folder), "calibration": generation_check(args.folder)}, indent=2))
     elif args.command == "norway-spatial":
@@ -685,6 +695,7 @@ def main():
             or args.reservoir_price_proxy or args.settlement_market or args.settlement_demand or args.danish_folder
             or args.swedish_transfer or args.swedish_hydro
             or args.italian_market or args.italian_production or args.italian_load or args.validate_prices
+            or args.independent_inputs
         )
         if experiment and not args.output:
             replay.error("--output is required for experimental settings")
@@ -699,7 +710,7 @@ def main():
             danish_folder=args.danish_folder,
             swedish_transfer=args.swedish_transfer, swedish_hydro=args.swedish_hydro,
             italian_market=args.italian_market, italian_production=args.italian_production, italian_load=args.italian_load,
-            validate_prices=args.validate_prices,
+            validate_prices=args.validate_prices, independent_inputs=args.independent_inputs,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":

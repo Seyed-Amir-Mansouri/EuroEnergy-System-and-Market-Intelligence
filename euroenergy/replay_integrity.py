@@ -122,12 +122,17 @@ def compare_dispatch(data, folders, summaries, clean, results):
     first = summaries[0]
     start, end = [pd.Timestamp(first[key]).strftime("%Y-%m-%dT%H:%MZ")
                   for key in ("calibration_start", "input_archive_end_exclusive")]
-    inventory = verify_replay_sources(data, start, end)
+    independent = first.get("price_panel", {}).get("schema_version") == 2
+    inventory = verify_replay_sources(data, start, end, separate_prices=independent)
     if (inventory["manifest_sha256"] != first["market_input_manifest_sha256"]
             or inventory != json.loads((folders[0] / "base_sources.json").read_bytes())):
         raise ValueError("Generation verification requires the replay's audited base archive")
     dispatch = {}
     for folder, summary in zip(folders, summaries, strict=True):
+        if independent:
+            from euroenergy.independent_panel import recheck_panel
+
+            recheck_panel(data, folder, summary)
         facts, *frames = _check_dispatch(folder, summary, clean.index)
         results[folder.name]["energy_balance"] = facts
         results[folder.name]["sha256"].update({name: _sha256(folder / name)

@@ -69,7 +69,7 @@ def _offers(history, shares):
 
 
 def allocate_italy(history, grid, root, registry, crosswalk, timeline, transfer_case, *,
-                   annual="GenerationPlants", load_basis="shares"):
+                   annual="GenerationPlants", load_basis="shares", independent_limits=None):
     spec, digest = read_registry(registry)
     study = history.demand.index
     if (spec["country"] != "IT" or "IT" not in history.demand or not
@@ -92,14 +92,18 @@ def allocate_italy(history, grid, root, registry, crosswalk, timeline, transfer_
     shares, technology = terna.allocation(folder, spec, annual)
     offers, available = _offers(history, shares)
     other = history.offers.loc[history.offers.area.ne("IT")]
-    prices, price_receipt = italian_prices(root, timeline)
+    if independent_limits is None:
+        prices, price_receipt = italian_prices(root, timeline)
+    else:
+        # A44 observations are attached centrally after clearing.
+        prices, price_receipt = {}, {"source": "independent A44 panel after clearing"}
     for zone in prices.keys() & history.prices.keys():
         original, minutes, _ = history.prices[zone]
         paired = original.reindex(timeline).dropna()
         if minutes != 15 or not np.allclose(prices[zone][0].loc[paired.index], paired, atol=0.005, rtol=0):
             raise ValueError(f"Price evidence disagrees for {zone}")
     corridors, references, methods = _regional_borders(history, grid, spec, {}, transfer_case)
-    bounds, limits = transfer_limits(root, study, spec)
+    bounds, limits = transfer_limits(root, study, spec) if independent_limits is None else independent_limits
     reverse, forward = bounds
     for border in forward:
         if corridors.at[border, "fixed_trade"]:

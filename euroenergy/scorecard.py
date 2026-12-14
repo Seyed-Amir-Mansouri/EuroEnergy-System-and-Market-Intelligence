@@ -153,24 +153,29 @@ def run_scorecard(root, replay_dir, source_start, source_end, *, border_spreads=
         not manifest.is_file() or hashlib.sha256(manifest.read_bytes()).hexdigest() != expected_hash
     ):
         raise ValueError("The market archive manifest has changed. Rerun the replay before scoring.")
+    independent = replay.get("price_panel", {}).get("schema_version") == 2
     if "base_sources_sha256" in replay:
         from euroenergy.replay_archive import verify_replay_sources
 
         audit = replay_dir / "base_sources.json"
-        verified = verify_replay_sources(root, source_start, source_end)
+        verified = verify_replay_sources(root, source_start, source_end, separate_prices=independent)
         if _sha256(audit) != replay["base_sources_sha256"] or json.loads(audit.read_bytes()) != verified:
             raise ValueError("Archived source records changed since replay")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
     history = _load_prices(archive, timeline)
     for split in [replay.get("zonal_reconstruction", {}), *replay.get("additional_zonal_reconstructions", [])]:
-        if split.get("registry", {}).get("country") == "IT" and "prices" in split:
+        if not independent and split.get("registry", {}).get("country") == "IT" and "prices" in split:
             from euroenergy.italian_market import italian_prices
 
             italian, evidence = italian_prices(root, pd.date_range(first, end, freq="15min", inclusive="left"))
             if evidence != split["prices"]:
                 raise ValueError("Italian price archive changed since replay")
             history.update(italian)
-    if "price_panel" in replay:
+    if independent:
+        from euroenergy.independent_panel import recheck_panel
+
+        history = recheck_panel(root, replay_dir, replay)
+    elif "price_panel" in replay:
         from euroenergy.replay_prices import historical_panel
 
         history, _, _, evidence = historical_panel(root, history, pd.read_csv(replay_dir / "coverage.csv"), timeline)

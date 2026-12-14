@@ -140,32 +140,54 @@ def _price_support(zone, mapping, records, timeline):
 def _validate_panel(root, panel, groups, start, end, price_catalog):
     """Reconcile the comparison values with the independently keyed native delivery clock."""
     from euroenergy.replay_prices import MONTH_SHA, _overlap
+    from euroenergy.independent_panel import INVENTORY, INVENTORY_SHA, SOURCE_ID, _inventory
+    from euroenergy.validation_plan import PLAN_SHA256
 
     path = root / "native_prices.csv"
     first, last = pd.Timestamp(panel["start_utc"]), pd.Timestamp(panel["end_exclusive_utc"])
-    if (panel["native_prices_sha256"] != _sha256(path) or panel["source_sha256"] != MONTH_SHA
-            or first > start or last < end or panel["schema_version"] != 1 or panel["unit"] != "EUR/MWh"
+    independent = panel["schema_version"] == 2
+    if independent:
+        inventory = _inventory(price_catalog or INVENTORY)[panel["window"]]
+        hashes = inventory["prices"]["original_document_sha256"]
+        if (panel["source_id"] != SOURCE_ID or panel["plan_sha256"] != PLAN_SHA256
+                or first != pd.Timestamp(inventory["calibration_start"]) or start != pd.Timestamp(inventory["start"])
+                or last != end or last != pd.Timestamp(inventory["end_exclusive"]) or set(groups) != set(hashes)):
+            raise ValueError("Wrong independent delivery dates, source or area inventory")
+    if (panel["native_prices_sha256"] != _sha256(path)
+            or panel["source_sha256"] != (INVENTORY_SHA if independent else MONTH_SHA)
+            or first > start or last < end or panel["schema_version"] not in (1, 2) or panel["unit"] != "EUR/MWh"
             or panel["first_publication_verified"] or panel["complete_revision_history"]
             or set(panel["zones"]) != set(groups) or panel["role"] != "retrospective_validation_only"
-            or (price_catalog and panel["source_sha256"] != _sha256(Path(price_catalog)))):
+            or (not independent and price_catalog and panel["source_sha256"] != _sha256(Path(price_catalog)))):
         raise ValueError("Historical price validation inputs disagree with the replay")
-    native = pd.read_csv(path, parse_dates=["utc_start", "utc_end"], dtype={"sequence": str})
+    native = pd.read_csv(path, parse_dates=["utc_start", "utc_end"],
+                         dtype={"sequence": str, "revision": str, "source_instance_id": str})
     if (native.isna().any().any() or set(native.area) != set(groups)
-            or not native.source_sha256.eq(MONTH_SHA).all() or not native.unit.eq("EUR/MWh").all()
+            or not native.unit.eq("EUR/MWh").all()
             or not np.isfinite(native.value).all()):
         raise ValueError("Incomplete native price source evidence")
     for zone, rows in native.groupby("area"):
         meta = panel["zones"][zone]
         minutes = meta["native_minutes"]
         rows = rows.set_index("utc_start", verify_integrity=True).sort_index()
-        if (minutes not in (15, 30, 60) or not rows.native_minutes.eq(minutes).all()
+        if independent and (meta["sha256"] != hashes[zone] or minutes != 15
+                            or not rows.document_created_utc.eq(meta["created_utc"]).all()
+                            or not rows.revision.astype(str).eq(meta["revision"]).all()
+                            or not rows.source_instance_id.astype(str).eq(meta["document_id"]).all()):
+            raise ValueError(f"Unmatched A44 document for {zone}")
+        if (not rows.source_sha256.eq(hashes[zone] if independent else MONTH_SHA).all()
+                or minutes not in (15, 30, 60) or not rows.native_minutes.eq(minutes).all()
                 or not rows.bidding_zone_eic.eq(BIDDING_ZONE_EIC[zone]).all()
                 or not rows.sequence.eq(meta["sequence"]).all() or len(rows) != meta["native_intervals"]
                 or not rows.index.equals(pd.date_range(first, last, freq=f"{minutes}min", inclusive="left"))
                 or not rows.utc_end.eq(rows.index + pd.Timedelta(minutes=minutes)).all()):
             raise ValueError(f"Native price interval or source mismatch for {zone}")
         observed = groups[zone].set_index("utc_start", verify_integrity=True).observed_price_eur_per_mwh
-        _overlap(zone, rows.value.reindex(observed.index, method="ffill"), observed)
+        if independent:
+            if not np.allclose(rows.value.reindex(observed.index), observed, rtol=0, atol=1e-6):
+                raise ValueError(f"Different independent observations for {zone}")
+        else:
+            _overlap(zone, rows.value.reindex(observed.index, method="ffill"), observed)
 
 
 def _source_quality(inventory):
@@ -207,10 +229,19 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
     if (prices.observed_zone.isna().any() or set(groups) != {z for z, (_, _, present) in mapping.items() if present}
             or len(groups) != summary["observed_price_zones"]):
         raise ValueError("Price comparison does not match the replay inventory")
-    source = _catalog(price_catalog, start, end) if price_catalog else {}
     panel = summary.get("price_panel")
     if panel is not None:
         _validate_panel(root, panel, groups, start, end, price_catalog)
+    independent = panel is not None and panel["schema_version"] == 2
+    if independent:
+        source = {
+            zone: {"eic": meta["eic"], "recognised": True, "series": [{
+                "resolution": meta["resolution"], "currency": "EUR",
+                "distinct_starts": len(timeline), "rows": len(timeline),
+            }]} for zone, meta in panel["zones"].items()
+        }
+    else:
+        source = _catalog(price_catalog, start, end) if price_catalog else {}
     excluded = summary.get("excluded_price_units", {})
     if set(groups).intersection(excluded):
         raise ValueError("An excluded price unit appears in the comparison")
@@ -224,7 +255,7 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
             record["validation_source"] = panel["source_id"]
             record["comparison_basis"] = {
                 "Energy-Charts": "compared_with_energy_charts", "same_catalog": "same_catalog",
-                None: "added_from_catalog",
+                None: "archived_a44" if independent else "added_from_catalog",
             }[meta.get("previous_source")]
             record["source_sequence"] = meta["sequence"]
         if zone in excluded:
@@ -276,9 +307,14 @@ def replay_coverage(replay_dir, output, *, price_catalog=None):
             "complete_revision_history": panel["complete_revision_history"],
             "start_utc": panel["start_utc"], "end_exclusive_utc": panel["end_exclusive_utc"],
             "native_intervals": sum(row["native_intervals"] for row in panel["zones"].values()),
-            "updates_after_delivery_start": sum(row["updates_after_delivery_start"] for row in panel["zones"].values()),
-            "catalog_sha256": panel["source_sha256"], "energinet": panel["energinet"],
+            "updates_after_delivery_start": None if independent else sum(
+                row["updates_after_delivery_start"] for row in panel["zones"].values()),
+            "catalog_sha256": panel["source_sha256"], "energinet": panel.get("energinet"),
         }
+        if independent:
+            report["price_catalog_sha256"] = panel["source_sha256"]
+            report["price_evidence"]["source"] = panel["source_id"]
+            report["price_evidence"]["selection"] = "Frozen 38-zone panel only"
         report["replay_sha256"]["native_prices.csv"] = panel["native_prices_sha256"]
     if output is None:
         return report
