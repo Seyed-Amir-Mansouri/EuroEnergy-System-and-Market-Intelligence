@@ -7,12 +7,64 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from euroenergy import tyndp_kpi, tyndp_supply
+from euroenergy import tyndp_kpi, tyndp_reference, tyndp_supply
 from euroenergy.the_gas import import_the_gas_prices
 from euroenergy.tyndp_costs import (
     BLEND_COMPONENTS, CARBON, MODEL_FUELS, REFERENCE_FUELS, SOURCE_FILES, read_tyndp_cost_inputs,
 )
 from euroenergy.tyndp_reference import YEARS
+
+
+def test_source_prosumer_and_ev_load_uses_zonal_fleet_and_grid_efficiencies(monkeypatch):
+    rows = {
+        "EV_ETM_DATA": [("DK", "Passenger", 2040, "NT", 1, 1, 1), ("GB", "Passenger", 2040, "NT", 1, 1, 0.1)],
+        "EV_MARKET_ZONE_SHARES": [("Passenger EVs", "DK", "DKW1", 2040, 0.25),
+                                  ("Passenger EVs", "DK", "DKE1", 2040, 0.75)],
+        "EV_MISC_PARAMETERS": [(2040, 100, 50, 70, 30)],
+        "EV_CHARGING STATIONS": [("All", 2040, "Prosumer", 7.4, 7.4, 80),
+                                  ("All", 2040, "Street", 16, 16, 50)],
+        "EV_FLEX_SHARE": [("DKW1", 2040, "All", 20), ("DKE1", 2040, "All", 40)],
+        "DRIVING_PROFILES": [(hour, 1, 2) for hour in range(1, 25)],
+    }
+    monkeypatch.setattr(tyndp_reference, "_ev_source_table",
+                        lambda path, name, columns: pd.DataFrame(rows[name], columns=columns))
+    nodes = {"DKW1": "onshore", "DKE1": "onshore", "UK00": "onshore"}
+    native = {"DKW1": np.ones(8760), "DKE1": np.full(8760, 2.0)}
+    market = {"DKW1": np.full(8760, 50_000 / 8760), "DKE1": np.full(8760, 100_000 / 8760)}
+    home = {"DKW1": np.full(8760, 100_000 / 8760), "DKE1": np.full(8760, 300_000 / 8760)}
+    load, receipt = tyndp_reference._source_prosumer_and_ev_load("electric-vehicle.zip", 2040, nodes, native, market, home)
+    assert set(load) == {"DKW1", "DKE1"}
+    assert receipt["unallocated_fleet_battery_mwh"] == {"GB": 100_000}
+    for zone, flexible in (("DKW1", 50_000), ("DKE1", 300_000)):
+        fixed_load = native[zone] + market[zone] / 0.5 + home[zone] / 0.8
+        charge = load[zone] - fixed_load
+        assert charge.sum() == pytest.approx(flexible * (0.7 / 0.8 + 0.3 / 0.5))
+        assert receipt["nodes"][zone]["flexible_ev_battery_mwh"] == flexible
+        assert receipt["nodes"][zone]["fixed_ev_battery_mwh_minus_fleet_expectation"] == pytest.approx(-50_000)
+        assert len(charge) == 8760
+        assert charge[0] == pytest.approx(2 * charge[24])
+        assert charge[(31 + 28 + 2) * 24] == pytest.approx(2 * charge[(31 + 28 + 1) * 24])
+
+
+def test_tyndp_electrolyzer_links_keep_the_ratings_and_hydrogen_destinations(tmp_path):
+    workbook = pytest.importorskip("openpyxl").Workbook()
+    workbook.active.title = "TEMPLATE"
+    workbook.active.append(("YEAR", "SCENARIO", "NODE_FROM", "NODE_TO", "LINE_NAME", "MAX_FLOW [MW]",
+                            "LOSS_INCREMENT", "WHEELING_CHARGE [€/MWh]"))
+    workbook.active.append((2040, "All", "DE00", "DEh2", "early", 700, 0.29, 0.33))
+    workbook.active.append((2050, "All", "DE00", "DEh2", "north", 600, 0.26, 0.33))
+    workbook.active.append((2050, "All", "DE00", "DEh2S", "south", 900, 0.26, 0.33))
+    source = tmp_path / "P2G.zip"
+    payload = BytesIO()
+    workbook.save(payload)
+    with ZipFile(source, "w") as archive:
+        archive.writestr("P2G/P2G_emarket_template.xlsx", payload.getvalue())
+
+    links = tyndp_reference._electrolyzer_links(source, 2050)
+    assert links.node.tolist() == ["DE00", "DE00"]
+    assert links.hydrogen_node.tolist() == ["DEh2", "DEh2S"]
+    assert (links.capacity_mw * (1 - links.loss_fraction)).sum() == pytest.approx(1110)
+    assert links.wheeling_charge_eur_per_mwh.tolist() == [0.33, 0.33]
 
 
 def _gas_entry(tmp_path, name, records, when):

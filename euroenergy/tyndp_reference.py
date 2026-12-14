@@ -106,22 +106,125 @@ def _demand(path, year, weather, nodes, product):
     return demand
 
 
-def _electrolyzer_grid_capacity(path, year):
+def _electrolyzer_links(path, year):
     with closing(_read_book(path, "P2G/P2G_emarket_template.xlsx")) as book:
-        rows = book["TEMPLATE"].iter_rows(max_col=6, values_only=True)
-        if next(rows) != ("YEAR", "SCENARIO", "NODE_FROM", "NODE_TO", "LINE_NAME", "MAX_FLOW [MW]"):
-            raise ValueError("The TYNDP grid-connected electrolyzer capacity columns changed")
-        values = [(node, line, capacity) for target, scenario, node, _, line, capacity in rows
-                  if target == year and scenario == "All"]
-    grid = pd.DataFrame(values, columns=["node", "line", "capacity_mw"])
-    capacity = pd.to_numeric(grid["capacity_mw"], errors="coerce")
-    if (grid.empty or grid[["node", "line"]].isna().any().any() or grid["line"].duplicated().any()
-            or not np.isfinite(capacity).all() or capacity.lt(0).any()):
-        raise ValueError(f"Invalid or incomplete {year} grid-connected electrolyzer capacities")
-    return grid.assign(capacity_mw=capacity).groupby("node")["capacity_mw"].sum()
+        rows = book["TEMPLATE"].iter_rows(max_col=8, values_only=True)
+        if next(rows) != ("YEAR", "SCENARIO", "NODE_FROM", "NODE_TO", "LINE_NAME", "MAX_FLOW [MW]",
+                          "LOSS_INCREMENT", "WHEELING_CHARGE [€/MWh]"):
+            raise ValueError("The TYNDP grid-connected electrolyzer source columns changed")
+        values = [row[2:] for row in rows if row[:2] == (year, "All")]
+    links = pd.DataFrame(values, columns=["node", "hydrogen_node", "line", "capacity_mw", "loss_fraction",
+                                         "wheeling_charge_eur_per_mwh"])
+    fields = ["capacity_mw", "loss_fraction", "wheeling_charge_eur_per_mwh"]
+    links[fields] = links[fields].apply(pd.to_numeric, errors="coerce")
+    if (links.empty or links[["node", "hydrogen_node", "line"]].isna().any().any()
+            or links["line"].duplicated().any() or not np.isfinite(links[fields]).all().all()
+            or links.capacity_mw.lt(0).any() or not links.loss_fraction.between(0, 1, inclusive="left").all()):
+        raise ValueError(f"Invalid or incomplete {year} grid-connected electrolyzer links")
+    return links
 
 
-def import_tyndp_reference(archive_root, output, year, weather, *, prosumer_loads=False):
+def _ev_source_table(path, name, columns):
+    with closing(_read_book(path, f"Electric-Vehicle/{name}.xlsx")) as book:
+        rows = book.active.iter_rows(max_col=len(columns), values_only=True)
+        if next(rows) != columns:
+            raise ValueError(f"{name}: unexpected EV source columns")
+        return pd.DataFrame((row for row in rows if row[0] is not None), columns=columns)
+
+
+def _ev_driving_weights(year, daily):
+    if daily.shape != (24, 2) or not np.isfinite(daily).all() or (daily < 0).any() or (daily.sum(axis=0) <= 0).any():
+        raise ValueError("Expected 24 finite and nonnegative weekday and weekend EV driving weights")
+    calendar = pd.date_range(f"{year}-01-01", f"{year + 1}-01-01", freq="h", inclusive="left")
+    calendar = calendar[(calendar.month != 2) | (calendar.day != 29)]
+    weights = daily[calendar.hour, (calendar.dayofweek >= 5).astype(int)]
+    return weights / weights.sum()
+
+
+def _source_prosumer_and_ev_load(path, year, nodes, prosumer, market_fixed_ev, prosumer_fixed_ev):
+    fleet = _ev_source_table(path, "EV_ETM_DATA", (
+        "COUNTRY", "EV TYPE", "YEAR", "SCENARIO", "UNITS [#]", "DEMAND [pkm]", "ELECTRITY DEMAND [TWh]",
+    ))
+    fleet = fleet.loc[(fleet["EV TYPE"] == "Passenger") & (fleet.YEAR == year) & (fleet.SCENARIO == "NT")]
+    country_mwh = fleet.set_index("COUNTRY", verify_integrity=True)["ELECTRITY DEMAND [TWh]"].mul(1_000_000)
+    if country_mwh.empty or not np.isfinite(country_mwh).all() or country_mwh.lt(0).any():
+        raise ValueError(f"{year}: invalid passenger EV battery demand")
+    allocation = _ev_source_table(path, "EV_MARKET_ZONE_SHARES", (
+        "demand_category", "country", "market_zone", "year", "split_factor",
+    ))
+    allocation = allocation.loc[(allocation.demand_category == "Passenger EVs") & (allocation.year == year)]
+    ratios = allocation.set_index(["country", "market_zone"], verify_integrity=True).split_factor
+    sums = ratios.groupby(level="country").sum()
+    if not np.isfinite(ratios).all() or ratios.lt(0).any() or not np.allclose(sums, 1, atol=1e-6, rtol=0):
+        raise ValueError(f"{year}: passenger EV bidding-zone shares must sum to one per country")
+    mix = _ev_source_table(path, "EV_MISC_PARAMETERS", (
+        "Year", "Capacity [kWh]", "Initial SoC [%]", "pEVs prosumer [%]", "pEVs market node [%]",
+    )).set_index("Year", verify_integrity=True)
+    shares = mix.loc[year, ["pEVs prosumer [%]", "pEVs market node [%]"]].astype(float) / 100
+    stations = _ev_source_table(path, "EV_CHARGING STATIONS", (
+        "NODE", "YEAR", "PROSUMER/STREET/FAST", "MAX CHARGE RATE [kW]", "MAX DISCHARGE RATE [kW]",
+        "CHARGE EFFICIENCY [%]",
+    ))
+    stations = stations.loc[(stations.NODE == "All") & (stations.YEAR == year)]
+    eta = stations.set_index("PROSUMER/STREET/FAST", verify_integrity=True)["CHARGE EFFICIENCY [%]"]
+    eta = eta.reindex(["Prosumer", "Street"]).astype(float) / 100
+    if not np.isfinite(eta).all() or not eta.gt(0).all() or eta.gt(1).any():
+        raise ValueError(f"{year}: missing or invalid charging efficiencies")
+    if not shares.between(0, 1).all() or not np.isclose(shares.sum(), 1, atol=1e-9, rtol=0):
+        raise ValueError(f"{year}: passenger EV connection shares must sum to one")
+    flex = _ev_source_table(path, "EV_FLEX_SHARE", ("Node", "YEAR", "SCENARIO", "EV_flex_share"))
+    flex = flex.loc[(flex.YEAR == year) & (flex.SCENARIO == "All")].set_index("Node", verify_integrity=True)
+    flex = flex.EV_flex_share.astype(float) / 100
+    if flex.empty or not flex.between(0, 1).all():
+        raise ValueError(f"{year}: invalid passenger EV flexible shares")
+    driving = _ev_source_table(path, "DRIVING_PROFILES", ("Hour", "PASSENGER WEEKDAY [%]", "PASSENGER WEEKEND [%]"))
+    if driving.Hour.tolist() != list(range(1, 25)):
+        raise ValueError("Unexpected clock in the EV driving profile")
+    driving = _ev_driving_weights(year, driving.iloc[:, 1:].to_numpy(dtype=float))
+
+    areas_by_country = {}
+    for node in sorted(flex.index):
+        if nodes.get(node) == "onshore" and node[:2] in country_mwh:
+            areas_by_country.setdefault(node[:2], []).append(node)
+    assigned = {}
+    for country, zones in areas_by_country.items():
+        if country in sums.index:
+            assigned.update({zone: float(country_mwh[country] * ratios[country, zone])
+                             for zone in zones if (country, zone) in ratios.index})
+        elif len(zones) == 1:
+            assigned[zones[0]] = float(country_mwh[country])
+        else:
+            raise ValueError(f"{year}/{country}: no shares for multiple EV bidding zones")
+    unallocated = {}
+    for country, total in country_mwh.items():
+        remainder = total - sum(assigned.get(node, 0.0) for node in areas_by_country.get(country, ()))
+        if remainder > 1:
+            unallocated[country] = float(remainder)
+    flexible_grid_per_mwh = float((shares.to_numpy() / eta.to_numpy()).sum())
+    profiles, evidence = {}, {}
+    empty = np.zeros(len(HOURS))
+    for node in sorted(set(prosumer) | set(market_fixed_ev) | set(prosumer_fixed_ev) | set(assigned)):
+        native = prosumer.get(node, empty)
+        street = market_fixed_ev.get(node, empty)
+        home = prosumer_fixed_ev.get(node, empty)
+        street_grid, home_grid = street / eta["Street"], home / eta["Prosumer"]
+        flexible = assigned.get(node, 0.0) * flex.get(node, 0.0)
+        profiles[node] = native + street_grid + home_grid + flexible * flexible_grid_per_mwh * driving
+        evidence[node] = {
+            "prosumer_native_mwh": float(native.sum()),
+            "street_fixed_ev_battery_mwh": float(street.sum()),
+            "home_fixed_ev_battery_mwh": float(home.sum()),
+            "fixed_ev_grid_mwh": float(street_grid.sum() + home_grid.sum()),
+            "flexible_ev_battery_mwh": float(flexible),
+            "flexible_ev_grid_mwh": float(flexible * flexible_grid_per_mwh),
+            "fixed_ev_battery_mwh_minus_fleet_expectation": (
+                float(street.sum() + home.sum() - (assigned[node] - flexible)) if node in assigned else None
+            ),
+        }
+    return profiles, {"nodes": evidence, "unallocated_fleet_battery_mwh": unallocated}
+
+
+def import_tyndp_reference(archive_root, output, year, weather, *, prosumer_loads=False, source_demand=False):
     """Export demand in MW and reference transfer limits with their source footprints."""
     root, output = Path(archive_root), Path(output)
     if year not in YEARS or output.resolve() == root.resolve():
@@ -132,12 +235,15 @@ def import_tyndp_reference(archive_root, output, year, weather, *, prosumer_load
     demand = _demand(demand_path, year, weather, nodes, "ELECTRICITY_MARKET")
     fixed_ev = _demand(demand_path, year, weather, nodes, "EV_FIXED_LOAD_PROFILES_ELECTRICITY_MARKET")
     prosumer = {}
-    if prosumer_loads:
+    if prosumer_loads or source_demand:
         loads = _demand(demand_path, year, weather, nodes, "ELECTRICITY_PROSUMER")
         ev = _demand(demand_path, year, weather, nodes, "EV_FIXED_LOAD_PROFILES_ELECTRICITY_PROSUMER")
         prosumer = {node: load + ev.get(node, 0.0) for node, load in loads.items()}
+    if source_demand:
+        ev_path = root / "Electric-Vehicle.zip"
+        source_load, source_coverage = _source_prosumer_and_ev_load(ev_path, year, nodes, loads, fixed_ev, ev)
     p2g_path = root / "P2G.zip"
-    capacity = _electrolyzer_grid_capacity(p2g_path, year) if p2g_path.is_file() else None
+    electrolyzers = _electrolyzer_links(p2g_path, year) if p2g_path.is_file() else None
     unlisted = sorted((set(corridors.origin) | set(corridors.destination)) - set(nodes))
     summary = {
         "study": "tyndp_2026_nt_plus_reference_inputs", "target_year": year, "weather_scenario": weather,
@@ -159,10 +265,19 @@ def import_tyndp_reference(archive_root, output, year, weather, *, prosumer_load
         np.savez_compressed(output / "prosumer_load_hourly_mw.npz", **prosumer)
         summary["prosumer_load_nodes"] = sorted(prosumer)
         summary["prosumer_load_source"] = ["ELECTRICITY_PROSUMER", "EV_FIXED_LOAD_PROFILES_ELECTRICITY_PROSUMER"]
-    if capacity is not None:
+    if electrolyzers is not None:
+        electrolyzer_path = output / "electrolyzer_grid_links.csv"
+        electrolyzers.to_csv(electrolyzer_path, index=False)
+        capacity = electrolyzers.groupby("node").capacity_mw.sum()
         capacity.to_csv(output / "electrolyzer_grid_capacity_mw.csv")
         summary["electrolyzer_grid_capacity_nodes"] = capacity.index.tolist()
+        summary["electrolyzer_grid_links"] = {"rows": len(electrolyzers), "sha256": _sha256(electrolyzer_path)}
         summary["input_sha256"][p2g_path.name] = _sha256(p2g_path)
+    if source_demand:
+        source_path = output / "source_prosumer_and_ev_hourly_mw.npz"
+        np.savez_compressed(source_path, **source_load)
+        summary["input_sha256"][ev_path.name] = _sha256(ev_path)
+        summary["source_prosumer_and_ev"] = {**source_coverage, "sha256": _sha256(source_path)}
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return summary
 

@@ -188,7 +188,8 @@ def _weather_receipt(folder, year, weather, *, year_field="target_year"):
     return receipt
 
 
-def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=False, daily_demand_response=False):
+def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=False, daily_demand_response=False,
+                 source_demand=False):
     suffix = f"{year}-{weather.lower()}"
     supply_suffix = str(year) if weather == BASE_WEATHER[year] else suffix
     reference, resource, supply = (root / f"tyndp-{suffix}", root / f"tyndp-weather-{suffix}",
@@ -203,12 +204,17 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
     stores = pd.read_csv(supply / "storage_capacity.csv")
     with np.load(reference / "demand_hourly_mw.npz", allow_pickle=False) as inputs:
         demand = dict(inputs.items())
-    fixed_ev_path = reference / "fixed_ev_hourly_mw.npz"
-    fixed_ev = {}
-    if fixed_ev_path.is_file():
-        with np.load(fixed_ev_path, allow_pickle=False) as inputs:
-            fixed_ev = dict(inputs.items())
-        for node, load in fixed_ev.items():
+    additional_demand_path = reference / "fixed_ev_hourly_mw.npz"
+    if source_demand:
+        additional_demand_path = reference / "source_prosumer_and_ev_hourly_mw.npz"
+        receipt = source_coverage.get("source_prosumer_and_ev")
+        if not receipt or _sha256(additional_demand_path) != receipt["sha256"]:
+            raise ValueError(f"{year}/{weather}: reimport verified source prosumer and EV loads")
+    additional_demand = {}
+    if additional_demand_path.is_file():
+        with np.load(additional_demand_path, allow_pickle=False) as inputs:
+            additional_demand = dict(inputs.items())
+        for node, load in additional_demand.items():
             demand[node] = demand.get(node, 0.0) + load
     with np.load(resource / "renewable_capacity_factors.npz", allow_pickle=False) as inputs:
         factors = dict(inputs.items())
@@ -285,7 +291,7 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
                 raise ValueError(f"Invalid {year} grid-connected electrolyzer capacities")
             electrolyzer_capacity = capacity.to_dict()
         demand, conditioning = _condition_on_published_outputs(conditioned_path, demand, power, technology,
-                                                              fixed_ev=fixed_ev, market_nodes=areas,
+                                                              fixed_ev=additional_demand, market_nodes=areas,
                                                               prosumer_load=prosumer_load,
                                                               electrolyzer_capacity=electrolyzer_capacity)
 
@@ -315,8 +321,8 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
     ] for target in targets]
     if hourly_offers.is_file():
         paths.extend((hourly_offers, hourly_power))
-    if fixed_ev_path.is_file():
-        paths.append(fixed_ev_path)
+    if additional_demand_path.is_file():
+        paths.append(additional_demand_path)
     if surplus_path.is_file():
         paths.append(surplus_path)
     if prosumer_load:
@@ -333,6 +339,8 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
             **conditioning, "hourly_input_sha256": _sha256(conditioned_path),
             "hourly_receipt_sha256": _sha256(conditioned_path.with_name("summary.json")),
         }
+    if source_demand:
+        evidence["source_prosumer_and_ev_added_mwh"] = float(sum(load.sum() for load in additional_demand.values()))
     if daily_demand_response:
         evidence["demand_response_max_daily_hours"] = daily_hours
     return areas, demand, corridors, power, costs, technology, definitions, storage, evidence
@@ -438,12 +446,14 @@ def _bridge_inputs(root, year):
 
 def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, conditioned=False, hourly_root=None,
                          weekly_checkpoints=False, daily_demand_response=False, weighted_daily_demand_response=False,
-                         weather_scenarios=()):
+                         weather_scenarios=(), source_demand=False):
     """Assemble a planning-year dispatch prototype and report unmatched official inputs."""
     root, output = Path(reference_root), Path(output)
     years = sorted(set(years))
     if not years or set(years) - set(YEARS):
         raise ValueError("Select one or more TYNDP planning years")
+    if conditioned and source_demand:
+        raise ValueError("Select source prosumer and EV demand or conditioning on published outputs")
     weather_year = {weather: year for year in years for weather in PUBLISHED_WEATHER[year]}
     selected = {}
     for weather in weather_scenarios:
@@ -458,7 +468,8 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
     daily_demand_response = daily_demand_response or weighted_daily_demand_response
     year_inputs = [_year_inputs(root, year, weather, hourly_root=hourly_root if conditioned else None,
                                 weekly_checkpoints=weekly_checkpoints,
-                                daily_demand_response=daily_demand_response) for year, weather in weather_by_year.items()]
+                                daily_demand_response=daily_demand_response, source_demand=source_demand)
+                   for year, weather in weather_by_year.items()]
     if eraa_bridge:
         year_inputs = [_bridge_inputs(root, year) for year in ANCHORS] + year_inputs
         years = [*ANCHORS, *years]
@@ -520,11 +531,21 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
                                     "with every active quarter charged to the corresponding UTC source day's time budget.")
     else:
         response_assumption += " Bands subject to stricter daily use limits are omitted."
+    demand_assumption = (
+        "The development case uses dated e-market native demand and fixed EV charging profiles when present."
+    )
+    if source_demand:
+        demand_assumption = (
+            "The case combines e-market and prosumer native demand in the parent bidding zone. Published fixed EV "
+            "battery demand uses the source charging efficiencies. Flexible EV energy follows weekday and weekend "
+            "driving profiles. Rooftop PV supplies the parent zone."
+        )
     coverage = {"planning_years": years, "source_hours_per_weather_year": len(HOURS), "areas": len(areas),
                 "offers": len(technologies), "corridors": len(corridors), "stores": len(storage),
                 "annual_inputs": [inputs[-1] for inputs in year_inputs],
                 "assumptions": ["Thermal dispatch uses installed MW less the reported fixed generation reduction when supplied. Forced outages and unit commitment are pending.",
-                                "The development case uses the dated e-market native demand and fixed EV charging profiles when present. It omits unpaired renewable profiles, extra-market transfers and sector flexibility.",
+                                demand_assumption,
+                                "The development case omits unpaired renewable profiles, extra-market transfers and endogenous sector flexibility.",
                                 "Hydro uses native inflow totals, reservoir fractions and maximum power. Weekly turbine energy and minimum output constraints are pending.",
                                 response_assumption,
                                 "For shared renewables with a published residual electricity profile, only the surplus after the source's hydrogen allocation is offered to the electricity market.",
@@ -546,6 +567,9 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
             "Hourly e-market EV schedules replace fixed charging where available. Net prosumer exchanges include rooftop PV output, which is removed from direct market supply in those zones. "
             "The nuclear limit is the peak published nuclear dispatch in each source-model week, capped at thermal capacity after fixed reductions."
         )
+    if source_demand:
+        config["name"] += "_with_source_prosumer_and_ev_demand"
+        config["basis"] += " Planning-phase demand includes source-based prosumer load and passenger EV charging."
     if weekly_checkpoints:
         coverage["assumptions"].append("The planning phases enforce weekly reservoir level ranges in the first source-model hour of each week. Installed energy bounds remain active between checkpoints.")
     output.mkdir(parents=True, exist_ok=True)
