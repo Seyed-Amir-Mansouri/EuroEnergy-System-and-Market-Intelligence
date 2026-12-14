@@ -3,7 +3,7 @@ import json
 import pandas as pd
 import pytest
 
-from euroenergy.elia_replay import _dayahead_schedules, _market_comparison, _metered_flows, _score
+from euroenergy.elia_replay import _dayahead_schedules, _market_comparison, _metered_flows, _schedule_anchor, _score
 
 
 def test_elia_aggregates_german_and_luxembourg_meters_only_when_both_exist(tmp_path):
@@ -52,3 +52,16 @@ def test_elia_rejects_ambiguous_time_and_non_quarter_measurements(tmp_path, stam
                                  "controlarea": "France", "physicalflowatborder": 0}]), encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         _metered_flows(path, times)
+
+
+def test_elia_schedule_guidance_uses_one_target_for_both_de_lu_crossings():
+    times = pd.date_range("2026-03-29T00:45Z", periods=1, freq="15min", name="utc_start")
+    borders = pd.DataFrame({"DE": [1, 0], "LU": [0, -1], "FR": [0, 0], "GB": [0, 0], "NL": [0, 0]})
+    schedule = pd.Series([50, 20, -40, 100], index=pd.MultiIndex.from_product([
+        times, ["DE-LU", "FR", "GB", "NL"],
+    ], names=["utc_start", "neighbour"]))
+    directions, values = _schedule_anchor(borders, schedule, times)
+    assert directions[0].tolist() == [1, -1]
+    assert values.tolist() == [[50, 20, -40, 100]]
+    with pytest.raises(ValueError, match="complete day-ahead schedule"):
+        _schedule_anchor(borders, schedule.iloc[:-1], times)

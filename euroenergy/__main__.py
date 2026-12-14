@@ -417,6 +417,8 @@ def main():
     elia.add_argument("--end", required=True, help="Exclusive end in UTC")
     elia.add_argument("--output", required=True)
     elia.add_argument("--workers", type=int, default=1)
+    elia.add_argument("--day-ahead-guidance-pct", type=float,
+                      help="Guide flows toward day-ahead schedules with this additional redispatch allowance")
     flow_audit.add_argument("--domain", required=True, help="Normalized flow-based domain CSV")
     flow_audit.add_argument("--positions", required=True, help="CSV with utc_start, area and net_position_mw columns")
     flow_audit.add_argument("--start", required=True)
@@ -741,7 +743,7 @@ def main():
         try:
             summary = run_elia_grid_replay(
                 args.replay_dir, args.grid_dir, args.metered, args.day_ahead, args.start, args.end, args.output,
-                workers=args.workers,
+                workers=args.workers, day_ahead_guidance_pct=args.day_ahead_guidance_pct,
             )
         except (OSError, ValueError, KeyError) as error:
             elia.exit(1, f"{error}\n")

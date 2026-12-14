@@ -97,13 +97,23 @@ def _border_directions(grid):
     return directions
 
 
-def _solve_chunk(grid, directions, periods, powers):
+def _schedule_anchor(directions, schedule, timeline):
+    market_directions = directions.T.rename(index=MARKET_AREA_BY_COUNTRY).groupby(level=0).sum()
+    targets = schedule.unstack().reindex(index=timeline, columns=market_directions.index).to_numpy()
+    if not np.isfinite(targets).all():
+        raise ValueError("Elia schedule guidance needs a complete day-ahead schedule for all four borders")
+    return market_directions.to_numpy(), targets
+
+
+def _solve_chunk(grid, directions, periods, powers, anchor, allowance):
     totals, metrics = [], []
     ratings = grid.branches.rating_mw.to_numpy()
-    for at, dispatch in zip(periods, powers, strict=True):
+    anchors = repeat(None, len(periods)) if anchor is None else ((anchor[0], row) for row in anchor[1])
+    for at, dispatch, target in zip(periods, powers, anchors, strict=True):
         try:
             before, _ = physical_dispatch(grid, *dispatch, enforce_thermal=False)
-            after, buses = physical_dispatch(grid, *dispatch, enforce_thermal=True)
+            after, buses = physical_dispatch(grid, *dispatch, enforce_thermal=True, border_anchor=target,
+                                             anchor_redispatch_allowance_pct=allowance)
         except ValueError as error:
             raise ValueError(f"{at.isoformat()}: {error}") from error
         totals.append(np.stack([directions.T @ flow.to_numpy() for flow in (before, after)], axis=1))
@@ -131,7 +141,8 @@ def _score(rows, models):
                                "bias_mw": float(errors[model].mean())} for model in models} if len(matched) else {}}
 
 
-def run_elia_grid_replay(replay_dir, grid_dir, meters, day_ahead, start, end, output, *, workers=1):
+def run_elia_grid_replay(replay_dir, grid_dir, meters, day_ahead, start, end, output, *, workers=1,
+                         day_ahead_guidance_pct=None):
     root, grid_dir, meters, day_ahead, output = map(Path, (replay_dir, grid_dir, meters, day_ahead, output))
     if output.resolve() in (root.resolve(), grid_dir.resolve()):
         raise ValueError("Use a separate output directory for the Elia replay")
@@ -145,14 +156,20 @@ def run_elia_grid_replay(replay_dir, grid_dir, meters, day_ahead, start, end, ou
     schedule = _dayahead_schedules(day_ahead, timeline)
     grid = load_grid(grid_dir)
     directions = _border_directions(grid)
+    if day_ahead_guidance_pct is not None and (not np.isfinite(day_ahead_guidance_pct) or day_ahead_guidance_pct < 0):
+        raise ValueError("Use a finite nonnegative redispatch allowance for Elia schedule guidance")
+    anchor = None if day_ahead_guidance_pct is None else _schedule_anchor(directions, schedule, timeline)
+    allowance = 0.0 if day_ahead_guidance_pct is None else day_ahead_guidance_pct
     powers, flags, market = _market_inputs(root, timeline, grid, replay["market_areas"])
     partitions = np.array_split(np.arange(len(timeline)), min(workers, len(timeline)))
     if len(partitions) == 1:
-        solved = [_solve_chunk(grid, directions.to_numpy(), timeline, powers)]
+        solved = [_solve_chunk(grid, directions.to_numpy(), timeline, powers, anchor, allowance)]
     else:
+        anchors = (None if anchor is None else (anchor[0], anchor[1][part]) for part in partitions)
         with ProcessPoolExecutor(max_workers=len(partitions)) as pool:
             solved = list(pool.map(_solve_chunk, repeat(grid), repeat(directions.to_numpy()),
-                                   (timeline[part] for part in partitions), (powers[part] for part in partitions)))
+                                   (timeline[part] for part in partitions), (powers[part] for part in partitions),
+                                   anchors, repeat(allowance)))
     countries = pd.MultiIndex.from_product([timeline, directions.columns], names=[TIMESTAMP, "neighbour"])
     totals = np.concatenate([flows for flows, _ in solved]).reshape(-1, len(FLOW_COLUMNS))
     physical = pd.DataFrame(totals, index=countries, columns=FLOW_COLUMNS).join(meter)
@@ -169,6 +186,7 @@ def run_elia_grid_replay(replay_dir, grid_dir, meters, day_ahead, start, end, ou
     summary = {
         "study": "elia_grid_replay", "positive_direction": "export from Belgium", "native_minutes": 15,
         "start": start.isoformat(), "end_exclusive": end.isoformat(), "quarters": len(timeline),
+        "day_ahead_guidance_pct": day_ahead_guidance_pct,
         "diagnostic_free_quarters": len(clean), "market_diagnostic_quarters": int(flags.sum()),
         "grid_diagnostic_quarters": int(diagnostics.grid_diagnostic.sum()),
         "grid": {"branches": len(grid.branches), "buses": len(grid.buses),
