@@ -676,6 +676,35 @@ def test_scenario_selects_the_terminal_water_value_from_the_last_lookahead_profi
     assert pd.read_csv(crossing / "storage.csv.gz").end_energy_mwh.iloc[95] == pytest.approx(0)
 
 
+@pytest.mark.parametrize("days,empty_after", [(365, [False, False, True]), (366, [False, True, True])])
+def test_daily_terminal_water_values_follow_the_calendar_and_cache(tmp_path, days, empty_after):
+    start, stop = "2040-02-28T00:00Z", "2040-03-02T00:00Z"
+    profile = {"demand_mw": {"A": 1}, "available_mw": {"gas": 1}, "offer_eur_per_mwh": {"gas": 40},
+               "lower_mw": {}, "upper_mw": {}, "inflow_mw": {"reservoir": 0}}
+    values = [80] * days
+    values[59] = 0
+    config = {
+        "name": "seasonal water value", "basis": "One profile with calendar-dated terminal objectives",
+        "market": {"available_at_utc": start, "areas": ["A"], "offers": {"gas": "A"}, "corridors": {}},
+        "technology": {"gas": "Gas"}, "profiles": {"year": profile},
+        "storage": {"reservoir": {"area": "A", "kind": "reservoir", "charge_mw": 0, "discharge_mw": 1,
+                                   "energy_mwh": 24, "initial_mwh": 12, "charge_efficiency": 1,
+                                   "discharge_efficiency": 1, "retained_value_eur_per_mwh": 80}},
+        "phases": [{"from_utc": start, "profiles_by_month": ["year"] * 12}],
+        "reservoir_terminal_value_eur_per_mwh_by_profile": {"year": {"reservoir": values}},
+    }
+    inputs = tmp_path / "scenario.json"
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    archive = tmp_path / "run"
+    result = run_chronological_scenario(inputs, archive, start, stop, lookahead_hours=24, compact=True)
+    export_scenario_archive(archive, inputs, tmp_path / "csv", start, stop)
+    state = pd.read_csv(tmp_path / "csv" / "storage.csv.gz").end_energy_mwh
+    np.testing.assert_allclose(state.iloc[95::96], [0 if empty else 12 for empty in empty_after])
+    assert result["exact_repeated_windows"] == (1 if days == 365 else 0)
+    report = audit_scenario_archive(archive, inputs, tmp_path / "audit.json")
+    assert report["terminal_water_value_windows_checked"] == 3
+
+
 def test_identical_hour_lp_reconstructs_quarter_hour_generation_and_cost(monkeypatch):
     offers = pd.DataFrame({"area": ["A"], "price": [0.0]}, index=["gas"])
     optimizer = ChronologicalMarket(Market(["A"], offers, pd.DataFrame(columns=["origin", "destination"])), _stores({}))

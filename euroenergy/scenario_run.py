@@ -29,6 +29,8 @@ from euroenergy.sources import _sha256
 PER_DAY = 96
 PER_WEEK = 7 * PER_DAY
 PROFILE_LENGTHS = (1, 24, PER_DAY, PER_WEEK, 365 * 24, 366 * 24, 365 * PER_DAY, 366 * PER_DAY)
+TERMINAL_VALUE_LENGTHS = (*PROFILE_LENGTHS, 365, 366)
+TERMINAL_VALUE_FIELD = "reservoir_terminal_value_eur_per_mwh"
 EXPORTS = ("prices", "generation", "exchanges", "storage")
 BALANCE_FIELDS = ("unmodelled_generation_mw", "unmodelled_absorption_mw")
 WINDOW_FIELDS = ("price", "unserved", "generation", "exchange", "charge", "discharge", "energy", "spill", *BALANCE_FIELDS)
@@ -62,7 +64,7 @@ def _stores(config):
     return rows
 
 
-def _profiles(config, fields):
+def _profiles(config, fields, lengths=PROFILE_LENGTHS):
     profiles = {}
     for label, inputs in config.items():
         if set(inputs) != set(fields):
@@ -75,12 +77,27 @@ def _profiles(config, fields):
             columns = []
             for name in identifiers:
                 vector = np.atleast_1d(np.asarray(values[name], dtype=float))
-                if vector.ndim != 1 or len(vector) not in PROFILE_LENGTHS or not np.isfinite(vector).all():
+                if vector.ndim != 1 or len(vector) not in lengths or not np.isfinite(vector).all():
                     raise ValueError(f"{label}: invalid profile length or value for {field} {name}")
                 columns.append(vector)
             series.append(columns)
         profiles[label] = series
     return profiles
+
+
+def _terminal_water_profiles(declared, profiles, stores):
+    reservoir_ids = set(stores.index[stores.kind.eq("reservoir")])
+    if (not isinstance(declared, dict) or declared.keys() - profiles.keys()
+            or any(not isinstance(overrides, dict) or overrides.keys() - reservoir_ids
+                   for overrides in declared.values())):
+        raise ValueError("Terminal water values require a known profile and reservoir")
+    default_values = stores.retained_value_eur_per_mwh.to_dict()
+    values = _profiles({
+        label: {TERMINAL_VALUE_FIELD: default_values | overrides} for label, overrides in declared.items()
+    }, {TERMINAL_VALUE_FIELD: stores.index}, TERMINAL_VALUE_LENGTHS)
+    if any((vector < 0).any() for (vectors,) in values.values() for vector in vectors):
+        raise ValueError("Terminal water values must be nonnegative")
+    return values, any(len(vector) > 1 for (vectors,) in values.values() for vector in vectors)
 
 
 def _apply_variants(config, variants):
@@ -163,7 +180,7 @@ def _storage_interpolation(phases, timeline):
     return next_profiles, weights
 
 
-def _profile_clocks(timeline):
+def _profile_clocks(timeline, *, annual_days=False):
     hour = timeline.hour.to_numpy()
     quarter = hour * 4 + timeline.minute.to_numpy() // 15
     day = timeline.dayofyear.to_numpy() - 1
@@ -172,10 +189,13 @@ def _profile_clocks(timeline):
     leap_day = (timeline.month.to_numpy() == 2) & (timeline.day.to_numpy() == 29)
     annual_365 = (day - (leap & (past_feb | leap_day))) * PER_DAY + quarter
     annual_366 = (day + (~leap & past_feb)) * PER_DAY + quarter
-    return {1: np.zeros(len(timeline), dtype=int), 24: hour, PER_DAY: quarter,
-            PER_WEEK: timeline.dayofweek.to_numpy() * PER_DAY + quarter,
-            365 * 24: annual_365 // 4, 366 * 24: annual_366 // 4,
-            365 * PER_DAY: annual_365, 366 * PER_DAY: annual_366}
+    clocks = {1: np.zeros(len(timeline), dtype=int), 24: hour, PER_DAY: quarter,
+              PER_WEEK: timeline.dayofweek.to_numpy() * PER_DAY + quarter,
+              365 * 24: annual_365 // 4, 366 * 24: annual_366 // 4,
+              365 * PER_DAY: annual_365, 366 * PER_DAY: annual_366}
+    if annual_days:
+        clocks.update({365: annual_365 // PER_DAY, 366: annual_366 // PER_DAY})
+    return clocks
 
 
 def _slice_inputs(indices, names, profiles, clocks):
@@ -525,13 +545,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     # Explicit targets leave the dated physical minimum intact in every phase for that reservoir.
     legacy_target_columns = target_columns & ~stores.index.isin(explicit_stores)
     declared_water_values = config.get("reservoir_terminal_value_eur_per_mwh_by_profile", {})
-    water_values = {}
-    for label, overrides in declared_water_values.items():
-        values = pd.Series(overrides, dtype=float)
-        if (label not in profiles or not values.index.isin(stores.index[stores.kind.eq("reservoir")]).all()
-                or not np.isfinite(values).all() or (values < 0).any()):
-            raise ValueError(f"{label}: terminal water values require a known profile, reservoir and nonnegative amount")
-        water_values[label] = values.combine_first(stores.retained_value_eur_per_mwh).reindex(stores.index).to_numpy()
+    water_values, record_water_values = _terminal_water_profiles(declared_water_values, profiles, stores)
     use_hourly_equivalence = config.get("aggregate_identical_hours", False)
     signed_market_demand = config.get("signed_market_demand", False)
     profile_names = _timeline_profiles(config["phases"], profiles, timeline)
@@ -543,7 +557,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     storage_interpolation = (_storage_interpolation(config["phases"], timeline)
                              if dated_storage and config.get("interpolate_dated_storage") else None)
     minute = timeline.minute.to_numpy()
-    clocks = _profile_clocks(timeline)
+    clocks = _profile_clocks(timeline, annual_days=record_water_values)
     quarter = clocks[PER_DAY]
     certify_response = config.get("certify_demand_response_with_lp", False)
     daily_hours, weighted_daily_hours = _response_budgets(config, offers.index, profiles, timeline, profile_names, quarter)
@@ -636,7 +650,11 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 n = min(PER_DAY, len(timeline) - offset)
                 indices = np.arange(offset, min(offset + lookahead_hours * 4, len(timeline)))
                 inputs = _slice_inputs(indices, profile_names, profiles, clocks)
-                terminal_value = water_values.get(profile_names[indices[-1]]) if water_values else None
+                terminal_value = None
+                if profile_names[indices[-1]] in water_values:
+                    last = indices[-1:]
+                    (values,) = _slice_inputs(last, profile_names, water_values, clocks)
+                    terminal_value = values[0]
                 if storage_interpolation is not None:
                     next_names, weights = storage_interpolation
                     next_values = _slice_inputs(indices, next_names, storage_profiles, clocks)
@@ -714,7 +732,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                     snapshots.update(reservoir_minimum_target_mwh=targets[0],
                                                      reservoir_minimum_penalty_eur_per_mwh=targets[1])
                                 if terminal_value is not None:
-                                    snapshots["reservoir_terminal_value_eur_per_mwh"] = terminal_value
+                                    snapshots[TERMINAL_VALUE_FIELD] = terminal_value
                                 if daily_limits:
                                     snapshots["daily_activation_limits"] = np.asarray(daily_limits)
                                 if weighted_limits:
@@ -742,6 +760,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                             market_inputs["reservoir_minimum_penalty_eur_per_mwh"] = (
                                 np.where(targets[0] != 0, targets[1], 0.0) if targets is not None
                                 else np.zeros_like(result["energy"])
+                            )
+                        if record_water_values:
+                            market_inputs[TERMINAL_VALUE_FIELD] = (
+                                terminal_value if terminal_value is not None else optimizer.retained_value
                             )
                         with archive.open(f"windows/{window}.npz", "w") as member:
                             np.savez(member, **{field: result[field] for field in window_fields}, **market_inputs,

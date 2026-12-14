@@ -18,8 +18,9 @@ from euroenergy.day_ahead import _market_structure
 from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_response_audit import BUDGET_KEYS, DemandResponseAudit
 from euroenergy.scenario_run import (
-    ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, _apply_variants,
-    _load_archive_window, _read_archive_index, _stores,
+    ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, TERMINAL_VALUE_FIELD, _apply_variants,
+    _load_archive_window, _profile_clocks, _read_archive_index, _slice_inputs, _stores, _terminal_water_profiles,
+    _timeline_profiles,
 )
 from euroenergy.scenario_target_audit import PENALTY, ReservoirTargetAudit
 from euroenergy.sources import _sha256
@@ -47,8 +48,9 @@ def _max_excess(*differences):
     return max(float(values.max(initial=0)) for values in differences)
 
 
-def _committed_data(archive, window, intervals, widths, stored_artificial):
-    data = _load_archive_window(archive, window, (*widths, "initial_mwh"), stored_artificial)
+def _committed_data(archive, window, intervals, widths, stored_artificial, record_water_values=False):
+    extra = (TERMINAL_VALUE_FIELD,) if record_water_values else ()
+    data = _load_archive_window(archive, window, (*widths, "initial_mwh", *extra), stored_artificial)
     for name, width in widths.items():
         values = data[name]
         if values.ndim != 2 or values.shape[0] < intervals or values.shape[1] != width:
@@ -60,6 +62,27 @@ def _committed_data(archive, window, intervals, widths, stored_artificial):
         if not np.isfinite(values).all():
             raise ValueError(f"{name} contains non-finite values in the committed window")
     return data
+
+
+def _archived_terminal_values(config, stores, index, lookahead_hours):
+    profiles = config["profiles"]
+    values, recorded = _terminal_water_profiles(config.get("reservoir_terminal_value_eur_per_mwh_by_profile", {}),
+                                                profiles, stores)
+    if not recorded:
+        return None
+    if not isinstance(lookahead_hours, int) or lookahead_hours < 24:
+        raise ValueError("An archive with dated terminal water values must declare its lookahead hours")
+    step = pd.Timedelta(minutes=15)
+    periods = pd.DatetimeIndex(index.utc_start + pd.Timedelta(hours=lookahead_hours) - step)
+    last = index.utc_end.iat[-1] - step
+    periods = periods.where(periods <= last, last)
+    labels = _timeline_profiles(config["phases"], profiles, periods)
+    eligible = np.flatnonzero(pd.Index(labels).isin(values))
+    expected = np.tile(stores.retained_value_eur_per_mwh.to_numpy(), (len(index), 1))
+    if eligible.size:
+        (selected_values,) = _slice_inputs(eligible, labels, values, _profile_clocks(periods, annual_days=True))
+        expected[eligible] = selected_values
+    return expected
 
 
 def _window_metrics(data, market, stores, storage_area, dated):
@@ -143,27 +166,33 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     response = None
     if any(config.get(key) for key in BUDGET_KEYS):
         response = DemandResponseAudit(config, offers.index, index.utc_start.iat[0], index.utc_end.iat[-1])
+    water_values = _archived_terminal_values(config, stores, index, summary.get("lookahead_hours"))
     maximum = dict.fromkeys(METRICS, 0.0)
     totals = dict.fromkeys(ENERGY_TOTALS, 0.0)
     previous = None
     with ZipFile(archive_path) as archive:
         @lru_cache(maxsize=64)
         def audit_window(window, intervals):
-            data = _committed_data(archive, window, intervals, widths, stored_artificial)
+            data = _committed_data(archive, window, intervals, widths, stored_artificial, water_values is not None)
             return (
                 data["initial_mwh"], data["energy"][-1].copy(),
                 _window_metrics(data, market, stores, storage_area, dated),
                 {name: float(data[name].sum()) * HOURS for name in ENERGY_TOTALS},
                 response.usage(data) if response is not None else None,
                 targets.payload(data) if targets is not None else None,
+                data.get(TERMINAL_VALUE_FIELD),
             )
 
-        for row in index.itertuples(index=False):
+        for position, row in enumerate(index.itertuples(index=False)):
             label = f"Scenario window {row.window} at {row.utc_start.isoformat()}"
             try:
-                initial, closing, metrics, energy_totals, usage, target_payload = audit_window(row.window, row.intervals)
+                initial, closing, metrics, energy_totals, usage, target_payload, terminal = audit_window(
+                    row.window, row.intervals,
+                )
             except (BadZipFile, KeyError, ValueError) as error:
                 raise ValueError(f"{label}: {error}") from error
+            if water_values is not None and not np.array_equal(terminal, water_values[position]):
+                raise ValueError(f"{label}: terminal water values differ from the last lookahead quarter")
             if previous is not None:
                 maximum["max_interwindow_energy_difference_mwh"] = max(
                     maximum["max_interwindow_energy_difference_mwh"], _max_excess(np.abs(initial - previous))
@@ -201,6 +230,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
         report["demand_response_budgets"] = response_report
     if targets is not None:
         report["reservoir_target_checks"] = targets.report(summary)
+    if water_values is not None:
+        report["terminal_water_value_windows_checked"] = len(index)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temp:
         report_path = Path(temp) / "scenario-audit.json"

@@ -42,20 +42,26 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None):
     roots = (baseline, candidate)
     summaries = [json.loads((root / "summary.json").read_text(encoding="utf-8")) for root in roots]
     calendars = [_read_archive_index(root, summary) for root, summary in zip(roots, summaries, strict=True)]
-    keys = ["utc_start", "intervals"]
-    if not calendars[0][keys].equals(calendars[1][keys]):
-        raise ValueError("The two scenario archives must cover the same UTC quarters and window boundaries")
-    calendar = calendars[0].assign(candidate_window=calendars[1].window)
-    archive_start, archive_end = calendar.utc_start.iat[0], calendar.utc_end.iat[-1]
+    starts = [calendar.utc_start.iat[0] for calendar in calendars]
+    ends = [calendar.utc_end.iat[-1] for calendar in calendars]
+    if (starts[0] != starts[1] or ends[0] != ends[1]) and (start is None or end is None):
+        raise ValueError("Specify both comparison bounds when the scenario archives cover different UTC periods")
+    archive_start, archive_end = max(starts), min(ends)
     first = archive_start if start is None else _quarter_hour(start)
     stop = archive_end if end is None else _quarter_hour(end)
     if not archive_start <= first < stop <= archive_end:
         raise ValueError("The comparison period must be nonempty and within both scenario archives")
     quarter = pd.Timedelta(minutes=15)
-    selected = calendar.loc[calendar.utc_start.lt(stop) & calendar.utc_end.gt(first)]
-    offsets = ((first - selected.utc_start) // quarter).clip(lower=0)
-    limits = ((stop - selected.utc_start) // quarter).clip(upper=selected.intervals)
-    pairs = selected[["window", "candidate_window"]].assign(offset=offsets, limit=limits).value_counts(sort=False)
+    boundaries = pd.DatetimeIndex([first, stop])
+    for calendar in calendars:
+        boundaries = boundaries.union(calendar.utc_start[calendar.utc_start.gt(first) & calendar.utc_start.lt(stop)])
+    segments = pd.DataFrame({"intervals": (boundaries[1:] - boundaries[:-1]) // quarter})
+    for label, calendar in zip(("baseline", "candidate"), calendars, strict=True):
+        positions = calendar.utc_start.searchsorted(boundaries[:-1], side="right") - 1
+        selected = calendar.iloc[positions]
+        segments[f"{label}_window"] = selected.window.to_numpy()
+        segments[f"{label}_offset"] = (boundaries[:-1] - pd.DatetimeIndex(selected.utc_start)) // quarter
+    pairs = segments.value_counts(sort=False)
 
     areas = pd.Index(summaries[0]["areas"], name="area")
     other_areas = pd.Index(summaries[1]["areas"])
@@ -71,21 +77,22 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None):
     with ZipFile(baseline / ARCHIVE_NAME) as left, ZipFile(candidate / ARCHIVE_NAME) as right:
         baseline_read = lru_cache(maxsize=32)(lambda window: _read_price_window(left, summaries[0], window))
         candidate_read = lru_cache(maxsize=32)(lambda window: _read_price_window(right, summaries[1], window))
-        for (base_window, case_window, offset, limit), repeats in pairs.items():
+        for (intervals, base_window, base_offset, case_window, case_offset), repeats in pairs.items():
             base_price, base_balance = baseline_read(base_window)
             case_price, case_balance = candidate_read(case_window)
-            if min(len(base_price), len(case_price)) < limit:
+            base_end, case_end = base_offset + intervals, case_offset + intervals
+            if base_end > len(base_price) or case_end > len(case_price):
                 raise ValueError("A committed scenario window extends beyond its archived array")
-            within = slice(offset, limit)
-            base_balance, case_balance = base_balance[:, within], case_balance[:, within, reorder]
+            base_slice, case_slice = slice(base_offset, base_end), slice(case_offset, case_end)
+            base_balance, case_balance = base_balance[:, base_slice], case_balance[:, case_slice, reorder]
             base_diagnostic = (base_balance > DIAGNOSTIC_TOLERANCE_MW).any(axis=(0, 2))
             case_diagnostic = (case_balance > DIAGNOSTIC_TOLERANCE_MW).any(axis=(0, 2))
             clean = ~(base_diagnostic | case_diagnostic)
             clean_count += int(clean.sum()) * int(repeats)
             diagnostic_count[0] += int(base_diagnostic.sum()) * int(repeats)
             diagnostic_count[1] += int(case_diagnostic.sum()) * int(repeats)
-            base_clean = base_price[within][clean]
-            case_clean = case_price[within, reorder][clean]
+            base_clean = base_price[base_slice][clean]
+            case_clean = case_price[case_slice, reorder][clean]
             clean_prices += repeats * np.stack([base_clean.sum(axis=0), case_clean.sum(axis=0)])
             absolute_changes += repeats * np.abs(case_clean - base_clean).sum(axis=0)
             energy += repeats * HOURS * np.stack([base_balance.sum(axis=1), case_balance.sum(axis=1)])
