@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "country": "IT",
+  "control_area": "Terna",
+  "delivery_timezone": "Europe/Rome",
+  "market_time_unit_minutes": 15,
+  "coupling": "SDAC",
+  "capacity_calculation_region": "Italy North and Greece-Italy (external interfaces)",
+  "valid_from_utc": "2026-03-16T00:00Z",
+  "valid_to_utc": "2026-03-30T00:00Z",
+  "zones": [
+    "IT-North",
+    "IT-Centre-North",
+    "IT-Centre-South",
+    "IT-South",
+    "IT-Calabria",
+    "IT-Sicily",
+    "IT-Sardinia"
+  ],
+  "borders": [
+    ["IT-Centre-North", "IT-North"],
+    ["IT-Centre-South", "IT-Centre-North"],
+    ["IT-South", "IT-Centre-South"],
+    ["IT-Calabria", "IT-South"],
+    ["IT-Sicily", "IT-Calabria"],
+    ["IT-Sardinia", "IT-Centre-South"],
+    ["IT-Sardinia", "IT-Centre-North"],
+    ["IT-North", "AT"],
+    ["IT-North", "FR"],
+    ["IT-North", "SI"],
+    ["IT-South", "GR"]
+  ],
+  "fixed_external": [
+    ["IT-North", "CH"],
+    ["IT-Centre-South", "ME"]
+  ],
+  "regions": {
+    "IT-North": [
+      "Emilia-Romagna",
+      "Friuli-Venezia Giulia",
+      "Liguria",
+      "Lombardia",
+      "Piemonte",
+      "Trentino-Alto Adige",
+      "Valle D'Aosta",
+      "Veneto"
+    ],
+    "IT-Centre-North": ["Toscana", "Marche"],
+    "IT-Centre-South": [
+      "Lazio",
+      "Abruzzo",
+      "Campania",
+      "Umbria"
+    ],
+    "IT-South": [
+      "Molise",
+      "Puglia",
+      "Basilicata"
+    ],
+    "IT-Calabria": [
+      "Calabria"
+    ],
+    "IT-Sicily": [
+      "Sicilia"
+    ],
+    "IT-Sardinia": [
+      "Sardegna"
+    ]
+  },
+  "source_refs": [
+    "https://gme.mercatoelettrico.org/portals/0/Documents/it-IT/20231018_ME_Zone.pdf",
+    "https://lightbox.terna.it/it/insight/riorganizzazione-zone-mercato-elettrico",
+    "https://dati.terna.it/en/download-center/",
+    "https://developer.terna.it/docs/read/apis_catalog/transmission/Physical_Internal_Flow",
+    "https://transparencyplatform.zendesk.com/hc/en-us/articles/15885757676308-Area-List-with-Energy-Identification-Code-EIC",
+    "https://www.terna.it/en/projects/projects-common-interest/sardinia-corsica-mainland-italy-electrical-interconnection"
+  ]
+}

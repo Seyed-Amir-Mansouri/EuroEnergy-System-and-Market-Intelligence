@@ -1,0 +1,229 @@
+"""Receipt-checked Terna Download Center data for the March 2026 retrospective replay."""
+
+import hashlib
+import json
+import warnings
+from datetime import datetime, timezone
+from io import BytesIO
+from pathlib import Path
+from urllib.parse import parse_qsl, urlsplit
+
+import numpy as np
+import pandas as pd
+import requests
+
+from euroenergy.sources import PRICE_ZONES
+
+SITE = "https://dati.terna.it/en/download-center"
+SOURCE = "https://dati.terna.it/api/sitecore/dati/downloadcenter/records"
+ANNUAL = {
+    "GenerationPlants": ("Tipo capacità", "Potenza efficiente (MW)"),
+    "ElectricityBySource": ("Tipo produzione", "Produzione (GWh)"),
+}
+MONTHLY = {
+    "TotalLoad": ("Date", "Total Load [MW]", "Forecast Total Load [MW]", "Bidding Zone"),
+    "SchedInternalExchg": ("Date", "Flow", "Scheduled Internal Exchange"),
+    "PhysInternalFlow": ("Date", "Flow", "Physical Internal Flow"),
+    "SchedForeignExchg": ("Date", "Country", "Import", "Export", "Scheduled Foreign Exchange"),
+    "PhysForeignFlow": ("Date", "Country", "Import", "Export", "Physical Foreign Flow"),
+    "ActualGeneration": ("Date", "Actual Generation", "Primary Source"),
+}
+FOREIGN = {"Austria": "AT", "France": "FR", "Greece": "GR", "Slovenia": "SI", "Switzerland": "CH",
+           "Montenegro": "ME", "Malta": "MT", "Corsica": "Corsica"}
+
+
+def _request(root, name):
+    params = {"f": "xlsx", "filterDataset": name, "db": "dati", "pageSize": "120000"}
+    if name in ANNUAL:
+        params.update(filterYear="2024", orderByColumn="Anno", orderByDir="desc")
+        folder = Path(root) / "annual-2024"
+    elif name in MONTHLY:
+        params.update(filterYear="2026", filterMonth="3")
+        folder = Path(root) / "march-2026"
+    else:
+        raise ValueError(f"Unknown Terna dataset {name}")
+    return folder / f"{name}.xlsx", folder / f"{name}.receipt.json", params
+
+
+def acquire(root):
+    """Keep prior downloads intact. Any missing receipt or failed response blocks use."""
+    hashes = {}
+    for name in (*ANNUAL, *MONTHLY):
+        path, receipt, params = _request(root, name)
+        if not path.exists() and not receipt.exists():
+            path.parent.mkdir(exist_ok=True, parents=True)
+            response = requests.get(SOURCE, params=params, headers={"Referer": SITE}, timeout=(10, 90))
+            response.raise_for_status()
+            raw = response.content
+            if not raw.startswith(b"PK") or response.url.partition("?")[0] != SOURCE:
+                raise ValueError(f"Expected a direct Terna workbook download for {name}")
+            record = dict(source=SOURCE, parameters=params, url=response.url, status=response.status_code,
+                          retrieved_utc=datetime.now(timezone.utc).isoformat(), length=len(raw),
+                          sha256=hashlib.sha256(raw).hexdigest())
+            with path.open("xb") as handle:
+                handle.write(raw)
+            with receipt.open("x", encoding="utf-8") as handle:
+                json.dump(record, handle, indent=2)
+        _, hashes[name] = _workbook(root, name)
+    return hashes
+
+
+def _workbook(root, name):
+    path, receipt, params = _request(root, name)
+    record = json.loads(receipt.read_bytes())
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    address = urlsplit(record["url"])
+    retrieved = pd.Timestamp(record["retrieved_utc"])
+    if (record["source"] != SOURCE or record["parameters"] != params or record["status"] != 200
+            or record["length"] != len(raw) or record["sha256"] != digest or pd.isna(retrieved)
+            or retrieved.tzinfo is None or retrieved.utcoffset().total_seconds() != 0
+            or address._replace(query="").geturl() != SOURCE
+            or sorted(parse_qsl(address.query, keep_blank_values=True)) != sorted(params.items())):
+        raise ValueError(f"Unverified Terna workbook or receipt for {name}")
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Workbook contains no default style")
+        frame = pd.read_excel(BytesIO(raw), sheet_name="Export", engine="openpyxl")
+    if name in ANNUAL:
+        kind, units = ANNUAL[name]
+        expected = ("Anno", kind, "Regione", "Provincia", "Fonte", units)
+    else:
+        expected = MONTHLY[name]
+    if (tuple(frame.columns) != expected or frame.empty
+            or not str(frame.iloc[-1, 0]).startswith("Applied filters:") or frame.iloc[-1, 1:].notna().any()):
+        raise ValueError(f"Unexpected Terna workbook layout for {name}")
+    return frame.iloc[:-1].copy(), {"sha256": digest, "retrieved_utc": retrieved.isoformat(), "url": record["url"]}
+
+
+def _quarters(frame, key, value, labels, timeline):
+    frame["utc"] = pd.to_datetime(frame.Date).dt.tz_localize(
+        "Europe/Rome", ambiguous="raise", nonexistent="raise").dt.tz_convert("UTC")
+    wide = frame.pivot(index="utc", columns=key, values=value).sort_index()
+    expected = pd.date_range("2026-03-01", "2026-04-01", tz="Europe/Rome",
+                             freq="15min", inclusive="left").tz_convert("UTC")
+    if (not wide.index.equals(expected) or set(wide) != set(labels) or not np.isfinite(wide.to_numpy()).all()
+            or timeline.empty or not timeline.isin(expected).all() or timeline.has_duplicates
+            or not timeline.equals(pd.date_range(timeline[0], timeline[-1], freq="15min", tz="UTC"))):
+        raise ValueError(f"Expected complete native Terna quarters and geography for {value}")
+    return wide.loc[timeline].rename_axis(index=None, columns=None)
+
+
+def demand(root, timeline):
+    frame, source = _workbook(root, "TotalLoad")
+    zones = {z.removeprefix("IT-"): z for z in PRICE_ZONES["IT"]}
+    loads = _quarters(frame, "Bidding Zone", "Total Load [MW]", {*zones, "Italy"}, timeline)
+    total = loads.pop("Italy")
+    if (loads.lt(0).any().any() or total.le(0).any()
+            or not np.allclose(loads.sum(axis=1), total, rtol=0, atol=0.01)):
+        raise ValueError("Terna zonal demand does not reconcile to national demand")
+    return loads.rename(columns=zones), source
+
+
+def _annual_shares(frame, spec, name):
+    kind, units = ANNUAL[name]
+    regions = {region: zone for zone, group in spec["regions"].items() for region in group}
+    if (sum(map(len, spec["regions"].values())) != 20 or len(regions) != 20
+            or set(regions.values()) != set(PRICE_ZONES["IT"])):
+        raise ValueError("Expected 20 distinct regions across seven Italian market zones")
+    data = frame.rename(columns={kind: "basis", units: "value"}).copy()
+    data["Regione"] = data.Regione.replace({"Valle d'Aosta": "Valle D'Aosta"})
+    data["Fonte"] = data.Fonte.str.lower()
+    if (not data.Anno.eq(2024).all() or data.isna().any().any() or data.duplicated().any()
+            or not np.isfinite(data.value).all() or data.value.lt(0).any()
+            or set(data.basis) != {"Netta", "Lorda"}):
+        raise ValueError("Invalid Terna 2024 statistics")
+    keys = ["Regione", "Provincia", "Fonte"]
+    net = data.loc[data.basis.eq("Netta")]
+    counts = net.groupby(keys).size()
+    expected = {"accumulo stand alone": 24, "eolico": 93, "fotovoltaico": 107,
+                "geotermoelettrico": 3, "idrico": 101, "termoelettrico": 122}
+    # The portal has two distinct thermal components in 15 provinces in both tables.
+    # Preserve both, but reject repeated values and unexpected key multiplicities.
+    if (not counts.equals(data.loc[data.basis.eq("Lorda")].groupby(keys).size())
+            or net.groupby("Fonte").size().to_dict() != expected or set(net.Regione) != set(regions)
+            or net.Provincia.nunique() != 107 or net.groupby("Provincia").Regione.nunique().max() != 1
+            or len(counts[counts.gt(1)]) != 15 or counts.max() != 2
+            or set(counts[counts.gt(1)].index.get_level_values("Fonte")) != {"termoelettrico"}):
+        raise ValueError("Incomplete or unexpected Terna province and technology inventory")
+    table = net.groupby([net.Regione.map(regions), "Fonte"]).value.sum().unstack(fill_value=0)
+    if table.sum().le(0).any():
+        raise ValueError("Empty Terna source category")
+    return table.div(table.sum()), table
+
+
+def allocation(root, spec, name):
+    frame, source = _workbook(root, name)
+    shares, totals = _annual_shares(frame, spec, name)
+    return shares, {**source, "net_unit": ANNUAL[name][1], "net_by_zone": totals.to_dict(),
+                    "multiple_thermal_rows_provinces": 15}
+
+
+def _foreign(frame, name, timeline):
+    signed = MONTHLY[name][-1]
+    if (frame[["Import", "Export"]].lt(0).any().any()
+            or not np.allclose(frame.Import - frame.Export, frame[signed], rtol=0, atol=0.01)):
+        raise ValueError("Terna import/export sign mismatch")
+    return -_quarters(frame, "Country", signed, FOREIGN, timeline).rename(columns=FOREIGN)
+
+
+def _production(frame, timeline):
+    fuels = {"Hydro", "Geothermal", "Photovoltaic", "Wind", "Thermal", "Self-consumption"}
+    return _quarters(frame, "Primary Source", "Actual Generation", fuels, timeline)
+
+
+def _generation_scale(load, net_exports, generation):
+    if not load.index.equals(net_exports.index) or not load.index.equals(generation.index):
+        raise ValueError("Generation scale requires aligned calibration data")
+    required = load + net_exports
+    errors = {label: float((generation * factor - required).abs().mean())
+              for label, factor in (("MW", 1), ("GW", 1000), ("GWh_per_quarter", 4000))}
+    if (not np.isfinite(list(errors.values())).all() or required.mean() <= 0
+            or errors["GW"] >= min(errors["MW"], errors["GWh_per_quarter"], 0.1 * required.mean())):
+        raise ValueError("The March calibration balance does not support average GW for Terna generation")
+    return errors
+
+
+def generation_check(root):
+    """Test unit alternatives only in the calibration week. No internal cuts are read."""
+    timeline = pd.date_range("2026-03-16", "2026-03-23", freq="15min", inclusive="left", tz="UTC")
+    load, load_receipt = demand(root, timeline)
+    frame, export_receipt = _workbook(root, "PhysForeignFlow")
+    # Physical components and net flow can differ. Independently test both
+    # interpretations, reporting discrepancies instead of editing the source.
+    reported = _quarters(frame, "Country", "Physical Foreign Flow", FOREIGN, timeline)
+    imports = _quarters(frame, "Country", "Import", FOREIGN, timeline)
+    exports = _quarters(frame, "Country", "Export", FOREIGN, timeline)
+    if imports.lt(0).any().any() or exports.lt(0).any().any():
+        raise ValueError("Negative Terna physical import or export magnitude")
+    discrepancy = (reported - (imports - exports)).abs()
+    frame, generation_receipt = _workbook(root, "ActualGeneration")
+    output = _production(frame, timeline)
+    return {
+        "schema_version": 1, "start": timeline[0].isoformat(), "quarters": len(timeline),
+        "mean_absolute_balance_error_mw": _generation_scale(load.sum(axis=1), -reported.sum(axis=1), output.sum(axis=1)),
+        "using_import_export_components_mw": _generation_scale(
+            load.sum(axis=1), (exports - imports).sum(axis=1), output.sum(axis=1)),
+        "inconsistent_foreign_flow_rows": int(discrepancy.gt(0.01).to_numpy().sum()),
+        "maximum_component_disagreement_mw": float(discrepancy.max().max()),
+        "generation_unit": "GW inferred, validation only",
+        "input_sha256": {"TotalLoad": load_receipt["sha256"], "PhysForeignFlow": export_receipt["sha256"],
+                         "ActualGeneration": generation_receipt["sha256"]},
+    }
+
+
+def comparison_data(root, pairs, timeline):
+    """These series are only required for scoring after market clearing."""
+    sources, tables = {}, {}
+    labels = {a[3:] + " -> " + b[3:]: (a, b) for a, b in pairs}
+    for name in ("SchedInternalExchg", "PhysInternalFlow", "SchedForeignExchg", "ActualGeneration"):
+        frame, sources[name] = _workbook(root, name)
+        if name == "ActualGeneration":
+            generation = _production(frame, timeline)
+            # The March export omits the unit. Treat values as average GW based on
+            # the preceding week's load and import balance, not GWh per quarter.
+            tables[name] = generation * 1000
+        elif name == "SchedForeignExchg":
+            tables[name] = _foreign(frame, name, timeline)
+        else:
+            tables[name] = _quarters(frame, "Flow", MONTHLY[name][-1], labels, timeline).rename(columns=labels)
+    return tables, sources
