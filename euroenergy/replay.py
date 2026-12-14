@@ -320,6 +320,7 @@ def run_replay(
         "network_buses": len(grid.buses), "network_branches": len(branches),
         "excluded_network_branches": grid.excluded,
         "observed_price_zones": len(observed_rows),
+        "excluded_price_units": history.excluded_price_units,
         "matched_price_intervals": int(price_errors.count()),
         "mean_absolute_price_error_eur_per_mwh": float(price_errors.mean()) if price_errors.count() else None,
         "same_area_price_intervals": int(same_area_errors.count()),

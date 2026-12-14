@@ -1,7 +1,7 @@
 """Historical observations and transparent proxy inputs for the reference run."""
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -72,6 +72,7 @@ class ReplayInputs:
     reference_exchange: pd.DataFrame
     prices: dict
     coverage: pd.DataFrame
+    excluded_price_units: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -180,11 +181,16 @@ def _series_frame(record, payload, timeline):
     return frame.reindex(timeline, method="pad", tolerance=tolerance), minutes
 
 
-def _load_prices(folder, timeline):
+def _load_prices(folder, timeline, *, excluded_units=None):
     prices = {}
     for path in (folder / "price").glob("*.json"):
         record = _read(path)
         if record.get("price"):
+            unit = record.get("unit")
+            if not isinstance(unit, str) or "".join(unit.split()) not in {"EUR/MWh", "€/MWh"}:
+                if excluded_units is not None:
+                    excluded_units[path.stem] = unit
+                continue
             frame, native = _series_frame(record, {"price": record["price"]}, timeline)
             prices[path.stem] = frame.price, native, record.get("license_info", "unspecified")
     return prices
@@ -258,7 +264,8 @@ def load_history(
     if transfer_case not in TRANSFER_CASES:
         raise ValueError(f"Unknown transfer case: {transfer_case}")
     folder = Path(folder)
-    prices = _load_prices(folder, timeline)
+    excluded_units = {}
+    prices = _load_prices(folder, timeline, excluded_units=excluded_units)
     study = timeline[timeline >= start]
     calibration = timeline[timeline < start]
     if not len(calibration) or not len(study):
@@ -391,5 +398,5 @@ def load_history(
         pd.DataFrame(demand, index=study), pd.DataFrame(demand_imputed, index=study),
         pd.DataFrame(offers).set_index("offer"),
         pd.DataFrame(available, index=study), corridor_frame,
-        pd.DataFrame(references, index=study), prices, pd.DataFrame(coverage),
+        pd.DataFrame(references, index=study), prices, pd.DataFrame(coverage), excluded_units,
     )

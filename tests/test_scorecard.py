@@ -3,6 +3,7 @@ import json
 import pandas as pd
 import pytest
 
+from euroenergy.history import _load_prices
 from euroenergy.scorecard import (
     OBSERVED,
     PREDICTIONS,
@@ -13,6 +14,19 @@ from euroenergy.scorecard import (
     run_scorecard,
 )
 from euroenergy.sources import market_folder
+
+
+def test_replay_never_labels_foreign_currency_or_unknown_units_as_euros(tmp_path):
+    stamps = pd.date_range("2026-03-23T00:00Z", periods=2, freq="15min")
+    (tmp_path / "price").mkdir()
+    common = {"unix_seconds": [int(t.timestamp()) for t in stamps], "price": [30, 45]}
+    for zone, unit in (("NO1", "EUR / MWh"), ("UA-IPS", "UAH / MWh"), ("GB", None), ("CH", "EUR/kWh")):
+        record = dict(common, unit=unit) if unit else common
+        (tmp_path / "price" / f"{zone}.json").write_text(json.dumps(record))
+    exclusions = {}
+    assert set(_load_prices(tmp_path, stamps, excluded_units=exclusions)) == {"NO1"}
+    assert exclusions == {"UA-IPS": "UAH / MWh", "GB": None, "CH": "EUR/kWh"}
+    assert set(_load_prices(tmp_path, stamps)) == {"NO1"}
 
 
 def test_persistence_matches_local_clock_across_spring_transition():
@@ -56,6 +70,7 @@ def test_scorecard_compares_all_methods_on_the_same_intervals(tmp_path):
     archive.mkdir(parents=True)
     (archive / "ES.json").write_text(json.dumps({
         "unix_seconds": [int(stamp.timestamp()) for stamp in timeline],
+        "unit": "EUR / MWh",
         "price": [None if pd.isna(value) else value for value in values],
     }), encoding="utf-8")
     replay_dir = tmp_path / "replay"
