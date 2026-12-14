@@ -32,6 +32,7 @@ class _Boundary:
     schedule_excess: np.ndarray
     limits: dict
     excluded_paths: dict
+    spatial_report: dict | None = None
 
     def anchor(self, region):
         # Equivalent branches are oriented from the exterior into the region.
@@ -49,7 +50,7 @@ class _Boundary:
 
 
 def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=False, exclude_isolated=False,
-                     extra_transit=()):
+                     extra_transit=(), spatial=None):
     inside = grid.buses.index[grid.buses.country.eq(country) | grid.buses.index.isin(extra_transit)]
     first, second = (grid.branches[k].isin(inside) for k in ("bus0", "bus1"))
     cut = grid.branches.loc[first ^ second].copy()
@@ -75,6 +76,10 @@ def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=Fal
     extra = (market.unmodelled_generation_mw - market.unmodelled_absorption_mw)[areas].to_numpy() @ allocation
     generation = offers.generation_mw[areas].to_numpy() @ allocation
     headroom = (offers.available_mw - offers.generation_mw)[areas].clip(lower=0).to_numpy() @ allocation
+    spatial_report = None
+    if spatial is not None:
+        from euroenergy.norwegian_spatial import redistribute
+        spatial_report = redistribute(spatial, region.buses, areas, allocation, load, generation, headroom)
     # Split the scheduled exchange across parallel paths by nominal MW.
     terminal = cut.bus0.where(first, cut.bus1)
     local = terminal.map(grid.buses.area)
@@ -117,7 +122,7 @@ def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=Fal
             "quarter_hours_over_rating": int((over > 1e-5).sum()),
             "maximum_excess_mw": float(over.max()), "excess_mwh": float(over.sum() / 4),
         }
-    return region, powers, _Boundary(border, boundary, excess.max(axis=1), excess_by_border, excluded)
+    return region, powers, _Boundary(border, boundary, excess.max(axis=1), excess_by_border, excluded, spatial_report)
 
 
 def _meter_and_schedule(folder, origin, destination, timeline):
@@ -164,7 +169,8 @@ def _cut_signs(grid, origin, destination):
 
 
 def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, origin, destination, output,
-                   *, country_assignments=None, preserve_net=False, exclude_isolated=False):
+                   *, country_assignments=None, preserve_net=False, exclude_isolated=False,
+                   norway_spatial=None, spatial_demand=None, spatial_hydro=False):
     folder, grid_dir, output, observations = map(Path, (replay_dir, grid_dir, output, observations))
     if output.exists():
         raise ValueError("Supply a new output directory for the physical comparison")
@@ -192,6 +198,15 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
     splits = ([summary["zonal_reconstruction"]] if "zonal_reconstruction" in summary else [])
     splits += summary.get("additional_zonal_reconstructions", [])
     case = next((s for s in splits if s["registry"]["country"] == country), None)
+    if bool(norway_spatial) != bool(spatial_demand or spatial_hydro):
+        raise ValueError("Supply both the Norwegian spatial folder and at least one allocation option")
+    spatial = None
+    if norway_spatial:
+        if not case or country != "NO" or exclude_isolated:
+            raise ValueError("Norwegian spatial inputs require NO1–NO5 and all original regional sites")
+        from euroenergy.norwegian_spatial import load_spatial
+        spatial = load_spatial(norway_spatial, zonal_grid, grid_dir, registry_hash, assignments, correction,
+                               timeline, spatial_demand, spatial_hydro, folder / "generation_dispatch.csv")
     if case and (case["registry_sha256"] != registry_hash or case["grid"] != assignments):
         raise ValueError("Physical comparison requires the market replay's registry and node assignments")
     market_grid = zonal_grid if case else grid
@@ -208,7 +223,7 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         market_grid = Grid(mapped, market_grid.branches, market_grid.excluded)
     region, powers, boundary = _regional_inputs(
         folder, market_grid, country, zones if case else [country], timeline,
-        preserve_net=preserve_net, exclude_isolated=exclude_isolated,
+        preserve_net=preserve_net, exclude_isolated=exclude_isolated, spatial=spatial,
     )
     anchor = boundary.anchor(region) if preserve_net else None
     adjustments = []
@@ -298,6 +313,8 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         "redispatch_up_plus_down_mwh": float(table.redispatch_mw.sum() / 4),
         **comparison,
     }
+    if boundary.spatial_report is not None:
+        report["norwegian_spatial"] = boundary.spatial_report
     if preserve_net:
         report["boundary_sensitivity"] = {
             "original_schedule_limits": boundary.limits,

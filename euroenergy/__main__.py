@@ -106,6 +106,13 @@ def main():
     zone_check.add_argument("--archive", required=True, help="Historical inputs from zonal-archive or settlement-archive")
     zone_check.add_argument("--settlement", action="store_true", help="Compare eSett allocations against the control")
     zone_check.add_argument("--output", required=True, help="New comparison JSON path")
+    norway = commands.add_parser("norway-spatial", help="Prepare Norwegian demand and hydro site weights for March")
+    norway.add_argument("--root", default="data")
+    norway.add_argument("--zone-registry", default="data/norway-market-march-2026.json")
+    norway.add_argument("--zone-crosswalk", required=True)
+    norway.add_argument("--bus-country-assignments", required=True)
+    norway.add_argument("--radius-km", type=float, default=5.0)
+    norway.add_argument("--output", required=True)
     zone_flow = commands.add_parser("zonal-flow", help="Verify a regional DC model against a metered domestic cut")
     zone_flow.add_argument("--replay-dir", required=True)
     zone_flow.add_argument("--grid-dir", default="data/grid")
@@ -115,6 +122,9 @@ def main():
     zone_flow.add_argument("--origin", required=True)
     zone_flow.add_argument("--destination", required=True)
     zone_flow.add_argument("--bus-country-assignments")
+    zone_flow.add_argument("--norway-spatial", help="Site weights prepared by norway-spatial")
+    zone_flow.add_argument("--spatial-demand", choices=("all", "nonindustrial"), help="Use Elhub site proxies")
+    zone_flow.add_argument("--spatial-hydro", action="store_true", help="Use NVE capacity shares")
     zone_flow.add_argument("--preserve-net-exchange", action="store_true",
                            help="Test rated boundary paths with fixed national net exchange")
     zone_flow.add_argument("--exclude-isolated-terminals", action="store_true",
@@ -600,6 +610,16 @@ def main():
         from euroenergy.terna import acquire, generation_check
 
         print(json.dumps({"workbooks": acquire(args.folder), "calibration": generation_check(args.folder)}, indent=2))
+    elif args.command == "norway-spatial":
+        from euroenergy.norwegian_spatial import build_norwegian_weights
+        try:
+            result = build_norwegian_weights(
+                args.root, args.zone_registry, args.zone_crosswalk,
+                args.bus_country_assignments, args.output, args.radius_km,
+            )
+        except (OSError, KeyError, ValueError, ImportError) as error:
+            norway.exit(1, f"{error}\n")
+        print(json.dumps(result, indent=2))
     elif args.command == "zonal-flow":
         try:
             result = run_zonal_flow(
@@ -607,6 +627,7 @@ def main():
                 args.origin, args.destination, args.output, country_assignments=args.bus_country_assignments,
                 preserve_net=args.preserve_net_exchange,
                 exclude_isolated=args.exclude_isolated_terminals,
+                norway_spatial=args.norway_spatial, spatial_demand=args.spatial_demand, spatial_hydro=args.spatial_hydro,
             )
         except (OSError, KeyError, ValueError) as error:
             zone_flow.exit(1, f"{error}\n")
