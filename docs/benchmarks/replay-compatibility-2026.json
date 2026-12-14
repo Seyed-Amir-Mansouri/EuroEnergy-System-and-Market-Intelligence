@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "scope": "Reproduction of March driver runs and physical verification of the existing continuous archive",
+  "price_drivers": {
+    "reference_price_matches": 22176,
+    "verified_price_cells": 310464,
+    "unchanged_fixed_border_quarters_per_case": 17472,
+    "cases": {
+      "baseline": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 0.0,
+          "FR": 0.0
+        }
+      },
+      "spanish_wind": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": -9.681547619047619,
+          "FR": -4.674107142857143
+        }
+      },
+      "spanish_solar": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": -11.708333333333334,
+          "FR": -5.113095238095238
+        }
+      },
+      "spanish_demand": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 3.544642857142857,
+          "FR": 3.0982142857142856
+        }
+      },
+      "french_nuclear_outage": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 2.0595238095238093,
+          "FR": 2.9598214285714284
+        }
+      },
+      "gas_fuel_cost": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 4.144345238095238,
+          "FR": 4.791666666666667
+        }
+      },
+      "carbon_cost": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 3.515625,
+          "FR": 6.075148809523809
+        }
+      },
+      "reservoir_headroom": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": -0.28273809523809523,
+          "FR": -0.13392857142857142
+        }
+      },
+      "renewable_offer": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 0.0,
+          "FR": 0.0
+        }
+      },
+      "fr_es_transfer": {
+        "nonzero_interactions": 0,
+        "mean_price_change_eur_per_mwh": {
+          "ES": -0.00744047619047619,
+          "FR": 0.6547619047619048
+        }
+      },
+      "spanish_wind+fr_es_transfer": {
+        "nonzero_interactions": 255,
+        "mean_price_change_eur_per_mwh": {
+          "ES": -6.419642857142857,
+          "FR": -4.663690476190476
+        }
+      },
+      "spanish_solar+fr_es_transfer": {
+        "nonzero_interactions": 96,
+        "mean_price_change_eur_per_mwh": {
+          "ES": -11.180059523809524,
+          "FR": -5.724702380952381
+        }
+      },
+      "french_nuclear_outage+gas_fuel_cost": {
+        "nonzero_interactions": 155,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 6.241071428571429,
+          "FR": 8.212797619047619
+        }
+      },
+      "gas_fuel_cost+carbon_cost": {
+        "nonzero_interactions": 5292,
+        "mean_price_change_eur_per_mwh": {
+          "ES": 6.25,
+          "FR": 9.546130952380953
+        }
+      }
+    },
+    "source_sha256": {
+      "summary.json": "b7acd37f6d1d1851943d36d66c32650398448d4ba9cbcdc24ab25f0808cbc57f",
+      "zonal_clearing.csv": "b4e653b9ed2bf46d68e166ba998d178d5c7d49ef9e4ccd5d4053bd030a51c77a",
+      "generation_dispatch.csv": "e8bd2d56850bdfc2dc5e6a145ec0ee04e1c1d0c34712e4ac1db5a5e7531025c9",
+      "border_exchanges.csv": "c0f4900a470957fe69eebf6ba614b442d8cff5b933166f5776aaa1639b5e7512"
+    },
+    "case_config_sha256": "d4a695d20f83c19388fe8d9065ada2f488379fc21c5e0de22621018403c52695",
+    "matching_output_sha256": {
+      "summary.json": "37b52418c16c2e64ce13359d8cf7756490ed385ce10b06123063f56f44dc48ed",
+      "prices.csv": "26ac8285423686960bcb436da7b85d1636087d7804b1c897e6fda9f7b070f3c2",
+      "dispatch.csv": "12b99aba69a0301fe95ddac250a59acd1b26f46cdb500a72a5a66948623dee68",
+      "exchanges.csv": "ec389b8f642592974eec1f6406546f1969b882f8a83665b107b2690a5277361b"
+    }
+  },
+  "continuous_archive": {
+    "audit_sha256": "2af7564b1862fc1cb57e6a6ba5517821bab1db05a3b0fe4626be707641f1a476",
+    "matching_prior_physical_audit": true,
+    "weighted_offer_days": 173852,
+    "study": "committed_scenario_physical_audit",
+    "start": "2026-12-03T23:00:00+00:00",
+    "end_exclusive": "2050-12-31T23:00:00+00:00",
+    "quarters": 844224,
+    "areas": 120,
+    "committed_windows": 8794,
+    "storage_units": 141,
+    "configuration_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+    "archive_sha256": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325",
+    "index_sha256": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+    "max_market_balance_residual_mw": 2.1973391994833946e-09,
+    "max_market_bound_difference_mw": 9.82977326202672e-08,
+    "max_storage_balance_residual_mwh": 1.3008502719458193e-08,
+    "max_energy_bound_difference_mwh": 9.96515154838562e-08,
+    "max_storage_power_bound_difference_mw": 9.988752935896628e-08,
+    "max_simultaneous_storage_mw": 0.0,
+    "max_interwindow_energy_difference_mwh": 7.648191058251541e-08,
+    "market_unserved_mwh": 69563932.71094021,
+    "market_artificial_mwh": {
+      "unmodelled_generation_mwh": 0.0,
+      "unmodelled_absorption_mwh": 0.0
+    }
+  }
+}
