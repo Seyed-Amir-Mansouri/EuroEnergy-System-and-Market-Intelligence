@@ -172,9 +172,11 @@ def main():
     tyndp_kpi.add_argument("--scenario-dir", required=True)
     tyndp_kpi.add_argument("--inputs", required=True)
     tyndp_kpi.add_argument("--workbook", required=True)
-    tyndp_kpi.add_argument("--hourly-reference", help="Include hourly price comparisons from an imported NT+ dashboard")
+    tyndp_kpi.add_argument("--hourly-reference", help="Compare prices and dispatch with an imported hourly NT+ dashboard")
     tyndp_kpi.add_argument("--year", type=int, choices=YEARS, required=True)
     tyndp_kpi.add_argument("--overlap-only", action="store_true", help="Score an incomplete UTC year on the overlap")
+    tyndp_kpi.add_argument("--start", help="First UTC quarter of an explicit comparison period")
+    tyndp_kpi.add_argument("--end", help="Exclusive UTC end of an explicit comparison period")
     tyndp_kpi.add_argument("--price-error-breakdown", action="store_true",
                            help="Report native-load-weighted price errors by zone and published price band")
     tyndp_kpi.add_argument("--output", required=True)
@@ -816,7 +818,7 @@ def main():
         try:
             summary = compare_tyndp_kpis(args.scenario_dir, args.inputs, args.workbook, args.year, args.output,
                                          hourly_reference=args.hourly_reference, overlap_only=args.overlap_only,
-                                         price_error_breakdown=args.price_error_breakdown)
+                                         price_error_breakdown=args.price_error_breakdown, start=args.start, end=args.end)
         except (OSError, ValueError, KeyError) as error:
             tyndp_kpi.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

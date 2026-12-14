@@ -168,18 +168,24 @@ def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resoluti
         scenario / "window_index.csv", index=False,
     )
     with ZipFile(scenario / "scenario_windows.zip", "w") as archive:
-        windows = [([2, 4, 6, 8], [0, -5, -10, 80]), ([12, 16, 24, 200], [120, 140, 100, 2600])]
-        for index, (generation, prices) in enumerate(windows, start=1):
+        windows = [
+            ([2, 4, 6, 8], [0, -5, -10, 80], [100, 0, 0, 0]),
+            ([12, 16, 24, 200], [120, 140, 100, 2600], [12, 0, 4, 80]),
+        ]
+        for index, (generation, prices, unserved) in enumerate(windows, start=1):
             binary = BytesIO()
             np.savez(binary, generation=np.column_stack([generation, [500] * 4]), demand=np.ones((4, 1)),
-                     unserved=np.zeros((4, 1)), price=np.array(prices).reshape(-1, 1))
+                     unserved=np.array(unserved).reshape(-1, 1), price=np.array(prices).reshape(-1, 1))
             archive.writestr(f"windows/{index}.npz", binary.getvalue())
     reference = tmp_path / "official_hourly.npz"
     prices = np.zeros(8760)
     prices[:3] = [-5, 100, 2800]
+    unserved = np.full(8760, 10.0)
+    unserved[1] = 7
     np.savez(reference, **{
         "CZ00:other_non_res_output": np.full(8760, 20), "SK00:other_non_res_output": np.zeros(8760),
         "CZ00:native_load": np.full(8760, 4), "CZ00:price": prices,
+        "CZ00:unserved": unserved, "SK00:unserved": np.zeros(8760),
     })
     (tmp_path / "summary.json").write_text(json.dumps({"year": 2050, "weather_scenario": "WS091"}), encoding="utf-8")
     workbook = tmp_path / "kpi.xlsx"
@@ -206,3 +212,21 @@ def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resoluti
     assert by_zone.native_hour_mae_eur_per_mwh == 10
     by_band = pd.read_csv(output / "native_load_price_error_by_band.csv").set_index("published_price_band_eur_per_mwh")
     assert by_band.absolute_error_eur.to_dict() == {"below_0": 10, "100_to_250": 80, "2800_and_above": 200}
+    adequacy = result["unserved_energy_hourly_reference"]
+    assert adequacy["modeled_areas_by_zone"] == {"CZ00": ["CZ00"]}
+    assert adequacy["unmatched_published_zones"] == ["SK00"]
+    assert adequacy["complete_hours_per_matched_zone"] == 1
+    expected = {"zone": "CZ00", "hours": 1, "modeled_mwh": 4, "published_mwh": 7, "mae_mw": 3,
+                "modeled_shortfall_hours": 1, "published_shortfall_hours": 1}
+    assert pd.read_csv(output / "unserved_energy_hourly_comparison.csv").iloc[0].to_dict() == expected
+
+    bounded = tmp_path / "bounded"
+    result = tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, bounded, hourly_reference=reference,
+                                         start="2050-01-01T01:00Z", end="2050-01-01T02:00Z")
+    assert result["matched_quarters"] == result["scenario_quarters"] == 4
+    assert result["matched_eu27_native_load_weighted_price"]["mae_eur_per_mwh"] == 20
+    assert result["modeled"]["EU27"]["unserved_mwh"] == 4
+    assert pd.read_csv(bounded / "unserved_energy_hourly_comparison.csv").iloc[0].to_dict() == expected
+    with pytest.raises(ValueError, match="within the UTC planning year"):
+        tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, bounded,
+                                    start="2049-12-31T23:45Z", end="2050-01-01T01:00Z")

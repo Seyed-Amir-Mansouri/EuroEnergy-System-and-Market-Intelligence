@@ -1,4 +1,4 @@
-"""Compare a published NT+ weather case with one full modeled calendar year."""
+"""Compare modeled delivery quarters with a published NT+ weather case."""
 
 import json
 from contextlib import closing
@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from euroenergy.chronological import HOURS
+from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_run import ARCHIVE_NAME, INDEX_NAME, _load_archive_window, _read_archive_index
 from euroenergy.sources import _sha256
 from euroenergy.tyndp_reference import BASE_WEATHER
@@ -22,6 +23,7 @@ KPI_ROWS = {69: ("ENS", "unserved_mwh", 1_000_000), 75: ("DSR", "demand_response
 PRICE_BAND_EDGES = (0, 100, 250, 1000, 2800)
 PRICE_BAND_LABELS = ("below_0", "0_to_100", "100_to_250", "250_to_1000", "1000_to_2800", "2800_and_above")
 PRICE_ERROR_COLUMNS = ("native_load_mwh", "signed_error_eur", "absolute_error_eur")
+SHORTFALL_TOLERANCE_MW = 1e-5
 
 
 class _PriceErrorBreakdown:
@@ -110,6 +112,12 @@ def _official_kpis(path, year):
     return result
 
 
+def _reference_area_indices(zone, areas):
+    if zone in areas:
+        return [areas.index(zone)]
+    return [i for i, area in enumerate(areas) if len(zone) == 2 and area.startswith(zone)]
+
+
 def _hourly_price_references(path, year, areas):
     profile = Path(path)
     receipts = json.loads((profile.parent / "summary.json").read_text(encoding="utf-8"))
@@ -126,8 +134,7 @@ def _hourly_price_references(path, year, areas):
                 native_load[zone] = weights
             if kind != "price":
                 continue
-            indices = [areas.index(zone)] if zone in areas else [
-                i for i, area in enumerate(areas) if len(zone) == 2 and area.startswith(zone)]
+            indices = _reference_area_indices(zone, areas)
             if indices:
                 values = archive[key]
                 if values.shape != (8760,) or not np.isfinite(values).all():
@@ -153,7 +160,7 @@ def _other_non_res_references(path, areas, offers, technologies):
             zone, kind = key.split(":")
             if kind != "other_non_res_output":
                 continue
-            modeled_areas = {zone} if zone in areas else {area for area in areas if len(zone) == 2 and area.startswith(zone)}
+            modeled_areas = {areas[i] for i in _reference_area_indices(zone, areas)}
             indices = [i for i, (offer, area) in enumerate(offers.items())
                        if area in modeled_areas and technologies[offer] == "other non-RES"]
             values = archive[key]
@@ -166,8 +173,26 @@ def _other_non_res_references(path, areas, offers, technologies):
     return matches, sorted(unmatched)
 
 
+def _unserved_energy_references(path, areas):
+    matches, unmatched = {}, []
+    with np.load(path, allow_pickle=False) as archive:
+        for key in archive:
+            zone, kind = key.split(":")
+            if kind != "unserved":
+                continue
+            values = archive[key]
+            if values.shape != (8760,) or not np.isfinite(values).all() or (values < 0).any():
+                raise ValueError(f"{zone}: expected 8,760 finite and nonnegative published unserved load values")
+            indices = _reference_area_indices(zone, areas)
+            if indices:
+                matches[zone] = (indices, values)
+            else:
+                unmatched.append(zone)
+    return matches, sorted(unmatched)
+
+
 def _calendar_year_windows(index, start, stop):
-    """Select a complete standard weather year from an archive with any commit clock."""
+    """Select delivery quarters with a matching standard weather hour."""
     if index.utc_start.iat[0] > start or index.utc_end.iat[-1] < stop:
         raise ValueError("The archive must cover the requested UTC window")
     if start.is_leap_year:
@@ -194,10 +219,12 @@ def _calendar_year_windows(index, start, stop):
 
 
 def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hourly_reference=None, overlap_only=False,
-                      price_error_breakdown=False):
+                      price_error_breakdown=False, start=None, end=None):
     """Score demand, price, unserved energy and activated DSR on common official regions."""
     if price_error_breakdown and hourly_reference is None:
         raise ValueError("The price error breakdown requires an hourly reference")
+    if (start is None) != (end is None) or (start is not None and overlap_only):
+        raise ValueError("Specify both UTC comparison bounds together and use them without overlap-only")
     root, input_path, workbook, output = map(Path, (scenario_dir, input_path, workbook, output))
     summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
     if _sha256(input_path) != summary["scenario_sha256"]:
@@ -206,11 +233,17 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     index = _read_archive_index(root, summary)
     if year not in BASE_WEATHER:
         raise ValueError("Select an NT+ planning year")
-    start, stop = pd.Timestamp(f"{year}-01-01", tz="UTC"), pd.Timestamp(f"{year + 1}-01-01", tz="UTC")
-    first, last = (max(start, index.utc_start.iat[0]), min(stop, index.utc_end.iat[-1])) if overlap_only else (start, stop)
+    year_start, year_end = pd.Timestamp(f"{year}-01-01", tz="UTC"), pd.Timestamp(f"{year + 1}-01-01", tz="UTC")
+    first, last = year_start, year_end
+    if start is not None:
+        first, last = _quarter_hour(start), _quarter_hour(end)
+        if not year_start <= first < last <= year_end:
+            raise ValueError("The comparison bounds must define a nonempty period within the UTC planning year")
+    if overlap_only:
+        first, last = max(first, index.utc_start.iat[0]), min(last, index.utc_end.iat[-1])
     if first >= last:
         raise ValueError("The archive does not overlap the UTC planning year")
-    full_year = first == start and last == stop
+    full_year = first == year_start and last == year_end
     # The published KPI runs use 8,760-hour weather years, including in the 2040 study.
     scenario_quarters = int((last - first) / pd.Timedelta(minutes=15))
     index = _calendar_year_windows(index, first, last)
@@ -231,18 +264,24 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     mappings, reference_prices, native_weights, unmatched_native = (
         _hourly_price_references(hourly_reference, year, area_names) if hourly_reference else ({}, {}, {}, np.zeros(8760))
     )
-    other_supply, unmatched_other_supply = (
-        _other_non_res_references(hourly_reference, area_names, offers, config["technology"])
-        if hourly_reference else ({}, [])
-    )
-    other_energy = {zone: np.zeros(8760) for zone in other_supply}
+    quantities = {}
+    if hourly_reference:
+        quantities = {
+            "other_non_res": ("generation", *_other_non_res_references(hourly_reference, area_names, offers, config["technology"])),
+            "unserved_energy": ("unserved", *_unserved_energy_references(hourly_reference, area_names)),
+        }
+    modeled_hourly = {
+        kind: {zone: np.zeros(8760) for zone in matched} for kind, (_, matched, _) in quantities.items()
+    }
+    has_hourly_quantities = any(modeled_hourly.values())
+    paired_hourly = bool(mappings) or has_hourly_quantities
     quarters_per_hour = np.zeros(8760, dtype=int)
     errors = {zone: np.zeros(3) for zone in mappings}
     breakdown = _PriceErrorBreakdown(native_weights) if price_error_breakdown else None
     weighted_prices = np.zeros(4)
     unmatched_mwh = 0.0
-    if mappings or other_supply:
-        hour_index = pd.date_range(start, stop, freq="h", inclusive="left")
+    if paired_hourly:
+        hour_index = pd.date_range(year_start, year_end, freq="h", inclusive="left")
         hour_index = hour_index[(hour_index.month != 2) | (hour_index.day != 29)]
     with ZipFile(root / ARCHIVE_NAME) as archive:
         for (window, offset, intervals), repeats in index.groupby(["window", "quarter_offset", "intervals"], sort=False):
@@ -258,18 +297,19 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 totals["unserved_mwh"] += weight * extracts["unserved"][:, area_columns].sum()
                 totals["load_value_eur"] += weight * (demand * extracts["price"][:, area_columns]).sum()
                 totals["demand_response_mwh"] += weight * extracts["generation"][:, response_columns].sum()
-            if mappings or other_supply:
+            if paired_hourly:
                 quarters = repeats.utc_start.to_numpy(dtype="datetime64[ns]")[:, None] + np.arange(intervals) * np.timedelta64(15, "m")
                 offsets = hour_index.get_indexer(pd.to_datetime(quarters.ravel(), utc=True).floor("h"))
                 if (offsets < 0).any():
                     raise ValueError("An archived quarter has no matching published weather hour")
-                if other_supply or breakdown is not None:
+                if has_hourly_quantities or breakdown is not None:
                     quarters_per_hour += np.bincount(offsets, minlength=len(hour_index))
-                if other_supply:
-                    for zone, (indices, _) in other_supply.items():
-                        generation = extracts["generation"][:, indices].sum(axis=1)
-                        other_energy[zone] += np.bincount(offsets, weights=np.tile(generation, len(repeats)) * HOURS,
-                                                         minlength=len(hour_index))
+                for kind, (field, matched, _) in quantities.items():
+                    for zone, (indices, _) in matched.items():
+                        power = extracts[field][:, indices].sum(axis=1)
+                        modeled_hourly[kind][zone] += np.bincount(
+                            offsets, weights=np.tile(power, len(repeats)) * HOURS, minlength=len(hour_index),
+                        )
             if mappings:
                 unmatched_mwh += float(unmatched_native[offsets].sum()) * HOURS
                 for zone, indices in mappings.items():
@@ -301,6 +341,7 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
               "scenario_sha256": summary["scenario_sha256"], "window_archive_sha256": _sha256(root / ARCHIVE_NAME),
               "window_index_sha256": _sha256(root / INDEX_NAME)}
     output.mkdir(parents=True, exist_ok=True)
+    reference_hash = _sha256(Path(hourly_reference)) if hourly_reference else None
     if mappings:
         paired = pd.DataFrame(
             [(zone, int(count), absolute / count, signed / count) for zone, (count, absolute, signed) in errors.items()],
@@ -308,23 +349,35 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
         ).sort_values("zone")
         table = output / "hourly_price_comparison.csv"
         paired.to_csv(table, index=False)
-        checks["hourly_price_reference"] = {"reference_sha256": _sha256(Path(hourly_reference)), "zones": len(paired),
+        checks["hourly_price_reference"] = {"reference_sha256": reference_hash, "zones": len(paired),
                                           "comparison_sha256": _sha256(table),
                                           "pooled_mae_eur_per_mwh": float(np.average(paired.mae_eur_per_mwh, weights=paired.quarters))}
-    if other_supply or unmatched_other_supply:
-        complete = quarters_per_hour == 4
-        hours = int(complete.sum())
-        report = {"reference_sha256": _sha256(Path(hourly_reference)), "matched_zones": sorted(other_supply),
-                  "unmatched_published_zones": unmatched_other_supply, "complete_hours_per_matched_zone": hours}
+    complete = quarters_per_hour == 4
+    for kind, (_, matched, unmatched) in quantities.items():
+        if not matched and not unmatched:
+            continue
+        hours = int(complete.sum()) if matched else 0
+        report = {"reference_sha256": reference_hash, "matched_zones": sorted(matched),
+                  "unmatched_published_zones": unmatched, "complete_hours_per_matched_zone": hours}
+        if kind == "unserved_energy":
+            report["modeled_areas_by_zone"] = {
+                zone: [area_names[i] for i in indices] for zone, (indices, _) in sorted(matched.items())
+            }
+            report["shortfall_tolerance_mw"] = SHORTFALL_TOLERANCE_MW
         if hours:
             rows = []
-            for zone, (_, official) in sorted(other_supply.items()):
-                model, observed = other_energy[zone][complete], official[complete]
-                rows.append((zone, hours, model.sum(), observed.sum(), np.abs(model - observed).mean()))
-            table = output / "other_non_res_hourly_comparison.csv"
-            pd.DataFrame(rows, columns=["zone", "hours", "modeled_mwh", "published_mwh", "mae_mw"]).to_csv(table, index=False)
+            for zone, (_, official) in sorted(matched.items()):
+                model, observed = modeled_hourly[kind][zone][complete], official[complete]
+                row = {"zone": zone, "hours": hours, "modeled_mwh": model.sum(), "published_mwh": observed.sum(),
+                       "mae_mw": np.abs(model - observed).mean()}
+                if kind == "unserved_energy":
+                    row.update(modeled_shortfall_hours=int((model > SHORTFALL_TOLERANCE_MW).sum()),
+                               published_shortfall_hours=int((observed > SHORTFALL_TOLERANCE_MW).sum()))
+                rows.append(row)
+            table = output / f"{kind}_hourly_comparison.csv"
+            pd.DataFrame(rows).to_csv(table, index=False)
             report["comparison_sha256"] = _sha256(table)
-        checks["other_non_res_hourly_reference"] = report
+        checks[f"{kind}_hourly_reference"] = report
     total, modeled_value, published_value, absolute_error = weighted_prices
     if breakdown is not None:
         checks["native_load_price_error_breakdown"] = breakdown.write(output, absolute_error, quarters_per_hour)
