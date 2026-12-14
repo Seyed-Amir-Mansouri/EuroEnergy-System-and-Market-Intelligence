@@ -74,14 +74,15 @@ def _score(data, mappings, prices, load, indices):
             "eu27_mae_eur_per_mwh": float(weighted / total), "native_areas": len(load)}
 
 
-def _verify(root, audit, digest, year):
+def _verify(root, audit, digest, start, stop):
     summary = _read(root / "summary.json")
+    quarters = int((stop - start) // pd.Timedelta(minutes=15))
     if (summary["scenario_sha256"] != digest or audit["configuration_sha256"] != digest
             or audit["index_sha256"] != _sha256(root / INDEX_NAME)
             or audit["archive_sha256"] != _sha256(root / ARCHIVE_NAME)
-            or (summary["intervals"], audit["quarters"], summary["lookahead_hours"]) != (3168, 3168, 48)
-            or pd.Timestamp(summary["start"]) != pd.Timestamp(f"{year}-03-01T00:00Z")
-            or pd.Timestamp(summary["end_exclusive"]) != pd.Timestamp(f"{year}-04-03T00:00Z")
+            or (summary["intervals"], audit["quarters"], summary["lookahead_hours"]) != (quarters, quarters, 48)
+            or any(pd.Timestamp(obj["start"]) != start or pd.Timestamp(obj["end_exclusive"]) != stop
+                   for obj in (summary, audit))
             or any(not 0 <= v <= 1e-5 for k, v in audit.items() if k.startswith("max_"))):
         raise ValueError(f"{root} is not the expected audited run")
     return summary
@@ -96,7 +97,7 @@ def _difference(left, right, field):
     return delta
 
 
-def _compare(blocks, column, first, maxima):
+def _compare(blocks, column, first, maxima, expected=None):
     control, previous, current = blocks
     for field in (*HARD, *(["initial_mwh"] if first else [])):
         gap = max(_difference(control[field], trial[field], field) for trial in (previous, current))
@@ -108,19 +109,25 @@ def _compare(blocks, column, first, maxima):
         if np.any(control[field][:, column]):
             raise ValueError("Control already has NOS3 targets")
     _difference(previous[PENALTY], current[PENALTY], PENALTY)
-    for trial in (previous, current):
+    for j, trial in enumerate((previous, current)):
         schedule = trial[TARGET][:, column]
-        close = np.arange(len(schedule)) % 96 == 95
+        if expected is None:
+            close = np.arange(len(schedule)) % 96 == 95
+        else:
+            _difference(schedule, expected[:, j], TARGET)
+            close = expected[:, j] > 0.
         if not (np.isfinite(schedule).all() and (schedule[close] > 0.).all()
                 and (schedule[~close] == 0.).all() and (trial[PENALTY][close, column] == 30.).all()):
             raise ValueError("Incorrect NOS3 reserve close or cost")
     return abs(previous[TARGET][:, column] - current[TARGET][:, column])
 
 
-def _windows(roots, summaries, slot):
+def _windows(roots, summaries, slot, *, expected=None, opening=None):
     calendar = [_read_archive_index(root, summary) for root, summary in zip(roots, summaries, strict=True)]
-    if not all(index.equals(calendar[0]) for index in calendar) or len(calendar[0]) != 33:
+    if not all(index.equals(calendar[0]) for index in calendar) or not calendar[0].intervals.eq(96).all():
         raise ValueError("Different window chronology")
+    if expected is not None and expected.shape != (len(calendar[0]) * 96, 2):
+        raise ValueError("Missing daily target rows")
     collected = [{k: [] for k in RESULTS} for _ in roots]
     maxima, changes = {}, []
     fields = (*dict.fromkeys((*HARD, *RESULTS)), TARGET, PENALTY, "initial_mwh")
@@ -134,7 +141,10 @@ def _windows(roots, summaries, slot):
                         block[key] = block[key][:row.intervals]
                 for key in RESULTS:
                     samples[key].append(block[key])
-            changes.append(_compare(blocks, slot, i == 0, maxima))
+            if i == 0 and opening is not None:
+                _difference(blocks[0]["initial_mwh"], opening, "opening stocks")
+            targets = None if expected is None else expected[i*96:(i+1)*96]
+            changes.append(_compare(blocks, slot, i == 0, maxima, targets))
     return [{k: np.concatenate(v) for k, v in run.items()} for run in collected], maxima, np.concatenate(changes)
 
 
@@ -171,7 +181,8 @@ def compare(prior, year, work, reference, nve, registry):
     previous = _read(prior / f"{prefix}.paired-input-audit.json")["physical_audits"]
     audits = [previous["control"], previous["target"], _read(new / "physical.json")]
     digests = [CONTROL[year], CASES[year], evidence["corrected_input_sha256"]]
-    summaries = [_verify(root, audit, digest, year)
+    start, stop = pd.Timestamp(f"{year}-03-01T00:00Z"), pd.Timestamp(f"{year}-04-03T00:00Z")
+    summaries = [_verify(root, audit, digest, start, stop)
                  for root, audit, digest in zip(roots, audits, digests, strict=True)]
     areas = summaries[0]["areas"]
     stores = list(summaries[0]["end_storage_mwh"])

@@ -26,6 +26,21 @@ CASES = {
     2040: "d23cb810f3861752b6467fccad3b82927e3f5330bea0dddb3565255af885a23f",
     2041: "3974b95070bc3b9e396af9e110b8e7a63e4c43967b1069664fb022195eb5e6c0",
 }
+NATIVE = {
+    2040: ("march", "20a6e135dbc334952ceb7392cdacd6f9175b3d3ef37f094251c6343814aaa966"),
+    2043: ("february", "7ebd5d41ead6299bcd2b9d82f9b0d1a1f9cdc8de486fd63951367575e4ae8ad5"),
+    2044: ("winter", "400061bdd7bb8fd7ba450e66840a06bf84777fc0231b4180b944caf51e6e9240"),
+    2045: ("winter", "23d76de92e5b9da6729ece61cb65d290536ee3d69a8ffefcbed62e370d384509"),
+}
+
+
+def native_receipt(prior, year):
+    month, digest = NATIVE[year]
+    prefix = f"continuous-{year}-{month}-nos3-observed-target-native-clock"
+    path = prior / (prefix + ".receipt.json")
+    if _sha256(path) != digest:
+        raise ValueError(f"Different {year} native-clock archive receipt")
+    return prefix, json.loads(path.read_bytes())
 
 
 def _nve_data(folder, name):
@@ -72,9 +87,9 @@ def target_curve(config, history, start, end, zone):
     weeks = history.index.isocalendar().week
     samples = [history.loc[weeks.eq(t.isocalendar().week), zone] for t in sundays]
     if any(len(sample) != 31 or not sample.between(0., 1.).all() for sample in samples):
-        raise ValueError("Need one NVE observation per year for each March study week")
+        raise ValueError("Need one NVE observation per year for each study week")
     levels = [float(np.quantile(s, .10)) for s in samples]
-    closes = pd.date_range(start, end, freq="D", inclusive="left") + pd.Timedelta(hours=23, minutes=45)
+    closes = pd.date_range(start + pd.Timedelta(hours=23, minutes=45), end, freq="D", inclusive="left")
     fractions = np.interp((closes.normalize() - start).days, (sundays - start).days, levels)
     field = "maximum_energy_mwh"
     profiles = _profiles({label: {field: {STORE: block[field][STORE]}}
@@ -94,20 +109,28 @@ def target_curve(config, history, start, end, zone):
                       "first_target_mwh": float(schedule[clock[len(schedule)][0]])}
 
 
-def reconstruct(prior, year, nve, registry):
+def reconstruct(prior, year, nve, registry, *, native=False):
     identity = read_identity(registry)
     [zone] = [z for z, n in identity["bidding_zone_to_node"].items() if n == STORE.split(":")[0]]
     history = norwegian_history(nve, identity)
-    prefix = prior / f"continuous-{year}-march-nos3-observed-target"
-    receipt = json.loads(Path(str(prefix) + ".receipt.json").read_bytes())
+    if native:
+        name, receipt = native_receipt(prior, year)
+        prefix = prior / name
+        expected = receipt["config_sha256"]["target"]
+        start = pd.Timestamp(receipt.get("score_start", "2040-03-01T00:00Z"))
+        stop = pd.Timestamp(receipt["archive_end_exclusive"])
+    else:
+        prefix = prior / f"continuous-{year}-march-nos3-observed-target"
+        receipt = json.loads(Path(str(prefix) + ".receipt.json").read_bytes())
+        expected = CASES[year]
+        start = pd.Timestamp(f"{year}-03-01T00:00Z")
+        stop = pd.Timestamp(f"{year}-04-03T00:00Z")
     source = Path(str(prefix) + "-target.json")
-    if (_sha256(source) != CASES[year] or receipt["config_sha256"]["target"] != CASES[year]
+    if (_sha256(source) != expected or receipt["config_sha256"]["target"] != expected
             or receipt["area"] != "NO3" or receipt["nve_sha256"] != SOURCE_HASH["HentOffentligData"]):
         raise ValueError("Unexpected legacy target inputs")
-    start = pd.Timestamp(f"{year}-03-01T00:00Z")
-    stop = pd.Timestamp(f"{year}-04-03T00:00Z")
     config = json.loads(source.read_bytes())
-    bind_scenario(identity, config, start, stop)
+    bind_scenario(identity, config, pd.Timestamp(receipt["start"]), stop)
     previous = config["reservoir_minimum_target_mwh_by_profile"]["2040"]
     original, old_info = target_curve(config, history, start, stop, receipt["area"])
     corrected, new_info = target_curve(config, history, start, stop, zone)
@@ -119,18 +142,21 @@ def reconstruct(prior, year, nve, registry):
     payload = (json.dumps(config, separators=(",", ":"), allow_nan=False) + "\n").encode()
     evidence = {"schema_version": 1, "role": "retrospective_planning_sensitivity", "store": STORE,
                 "original": old_info, "corrected": new_info, "nve_sha256": SOURCE_HASH,
-                "original_input_sha256": CASES[year], "corrected_input_sha256": hashlib.sha256(payload).hexdigest(),
+                "original_input_sha256": expected, "corrected_input_sha256": hashlib.sha256(payload).hexdigest(),
                 "reference_years": [1995, 2025], "measured_weeks_per_area": len(history),
                 "above_nameplate": {z: list(history.index[history[z].gt(1)].strftime("%Y-%m-%d"))
                                     for z in history if history[z].gt(1).any()},
                 "maximum_change_mwh": float(abs(original - corrected).max()),
                 "changed_targets": int((abs(original - corrected) > 1e-6).sum()),
                 "start": start.isoformat(), "score_end_exclusive": f"{year}-04-01T00:00Z", "end": stop.isoformat()}
+    if native:
+        evidence.update(start=receipt["start"], score_start=start.isoformat(),
+                        score_end_exclusive=receipt["score_end_exclusive"], receipt_sha256=NATIVE[year][1])
     return payload, evidence
 
 
-def build(prior, year, nve, registry, output):
-    payload, evidence = reconstruct(prior, year, nve, registry)
+def build(prior, year, nve, registry, output, *, native=False):
+    payload, evidence = reconstruct(prior, year, nve, registry, native=native)
     output.mkdir(parents=True, exist_ok=False)
     with (output / "scenario.json").open("xb") as file:
         file.write(payload)
