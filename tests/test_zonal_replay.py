@@ -11,6 +11,7 @@ from euroenergy.grid import Grid
 from euroenergy.history import OFFER_CASES, ReplayInputs
 from euroenergy.zonal_comparison import _external_exchanges, _internal_exchanges, _price_metrics, _prices
 from euroenergy.zonal_inputs import _actuals, acquire_zonal_archive, read_registry, read_zonal_archive
+from euroenergy.zonal_flow import _meter_and_schedule
 from euroenergy.zonal_replay import _infer_terminals, _offers, _reservoir_bids, split_market
 
 
@@ -109,6 +110,18 @@ def _fixture(tmp_path, monkeypatch):
     acquire_zonal_archive(registry, archive)
     assert "fixture-credential" not in (archive / "source-receipt.json").read_text()
     return registry, archive
+
+
+def test_validation_archive_is_separate_and_rejects_bad_endpoints(tmp_path, monkeypatch):
+    registry, archive = _fixture(tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match="separate validation archive"):
+        _meter_and_schedule(archive, "DK1", "DK2", TIMELINE)
+    with pytest.raises(ValueError, match="registered domestic"):
+        acquire_zonal_archive(registry, tmp_path / "validation", meter_pair=["DK2", "NO2"], meter_start=START)
+    with pytest.raises(ValueError, match="both meter"):
+        acquire_zonal_archive(registry, tmp_path / "validation", meter_pair=["DK2", "DK1"])
+    with pytest.raises(ValueError, match="registered domestic"):
+        acquire_zonal_archive(registry, tmp_path / "validation", meter_pair=["DK1", "DK2"], meter_start=END)
 
 
 def test_receipt_rejects_corruption_or_relabelled_geography(tmp_path, monkeypatch):

@@ -60,6 +60,7 @@ from euroenergy.tyndp_scenario import build_tyndp_scenario
 from euroenergy.tyndp_supply import import_tyndp_supply
 from euroenergy.zonal_inputs import acquire_zonal_archive
 from euroenergy.zonal_comparison import compare_zonal_replays
+from euroenergy.zonal_flow import run_zonal_flow
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -74,12 +75,25 @@ def main():
     zone_data = commands.add_parser("zonal-archive", help="Acquire historical load, generation and zonal schedules")
     zone_data.add_argument("--registry", required=True, help="Dated market geography JSON")
     zone_data.add_argument("--output", required=True, help="New directory for official XML and receipt")
+    zone_data.add_argument("--meter-pair", nargs=2, metavar=("ORIGIN", "DESTINATION"),
+                           help="Acquire only validation meter and schedule directions for a domestic border")
+    zone_data.add_argument("--meter-start", help="First UTC quarter of the separate validation archive")
     zone_check = commands.add_parser("zonal-compare", help="Score national and multi-zone historical runs together")
     zone_check.add_argument("--baseline", required=True, help="National replay results directory")
     zone_check.add_argument("--candidate", required=True, help="Multi-zone replay results directory")
     zone_check.add_argument("--registry", required=True, help="Dated market geography JSON")
     zone_check.add_argument("--archive", required=True, help="Historical inputs from zonal-archive")
     zone_check.add_argument("--output", required=True, help="New comparison JSON path")
+    zone_flow = commands.add_parser("zonal-flow", help="Verify a regional DC model against a metered domestic cut")
+    zone_flow.add_argument("--replay-dir", required=True)
+    zone_flow.add_argument("--grid-dir", default="data/grid")
+    zone_flow.add_argument("--zone-registry", required=True)
+    zone_flow.add_argument("--zone-crosswalk", required=True)
+    zone_flow.add_argument("--observations", required=True, help="A11 and A09 directional XML archive with receipt")
+    zone_flow.add_argument("--origin", required=True)
+    zone_flow.add_argument("--destination", required=True)
+    zone_flow.add_argument("--bus-country-assignments")
+    zone_flow.add_argument("--output", required=True)
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
@@ -518,6 +532,15 @@ def main():
         for receipt in receipts:
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
+    elif args.command == "zonal-flow":
+        try:
+            result = run_zonal_flow(
+                args.replay_dir, args.grid_dir, args.zone_registry, args.zone_crosswalk, args.observations,
+                args.origin, args.destination, args.output, country_assignments=args.bus_country_assignments,
+            )
+        except (OSError, KeyError, ValueError) as error:
+            zone_flow.exit(1, f"{error}\n")
+        print(json.dumps(result, indent=2))
     elif args.command == "zonal-compare":
         try:
             result = compare_zonal_replays(args.baseline, args.candidate, args.registry, args.archive, args.output)
@@ -526,7 +549,8 @@ def main():
         print(json.dumps(result, indent=2))
     elif args.command == "zonal-archive":
         try:
-            receipt = acquire_zonal_archive(args.registry, args.output)
+            receipt = acquire_zonal_archive(args.registry, args.output, meter_pair=args.meter_pair,
+                                            meter_start=args.meter_start)
         except (OSError, KeyError, ValueError) as error:
             zone_data.exit(1, f"{error}\n")
         issues = {name: row["issue"] for name, row in receipt["files"].items() if "issue" in row}

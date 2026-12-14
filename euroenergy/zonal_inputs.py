@@ -58,9 +58,32 @@ def _queries(spec):
                                       "out_Domain": BIDDING_ZONE_EIC[a], "in_Domain": BIDDING_ZONE_EIC[b]}
 
 
-def acquire_zonal_archive(registry, output):
+def _validation_queries(pair, start, end):
+    a, b = pair
+    for kind in ("A11", "A09"):
+        for origin, target in ((a, b), (b, a)):
+            request = {
+                "documentType": kind, "out_Domain": BIDDING_ZONE_EIC[origin], "in_Domain": BIDDING_ZONE_EIC[target],
+                "periodStart": start.strftime("%Y%m%d%H%M"), "periodEnd": end.strftime("%Y%m%d%H%M"),
+            }
+            if kind == "A09":
+                request["contract_MarketAgreement.Type"] = "A01"
+            yield f"{kind}-{origin}-to-{target}", request
+
+
+def acquire_zonal_archive(registry, output, *, meter_pair=None, meter_start=None):
     """Preserve each downloaded document and write a receipt without credentials."""
     spec, digest = read_registry(registry)
+    if (meter_pair is None) != (meter_start is None):
+        raise ValueError("Supply both meter endpoints and a UTC start to acquire separate validation data")
+    start, end = pd.Timestamp(spec["valid_from_utc"]), pd.Timestamp(spec["valid_to_utc"])
+    if meter_pair:
+        at = pd.Timestamp(meter_start)
+        if (len(set(meter_pair)) != 2 or not set(meter_pair).issubset(spec["zones"])
+                or at.tzinfo is None or at.utcoffset().total_seconds() or at != at.floor("15min")
+                or not start <= at < end or not any(set(x) == set(meter_pair) for x in spec["borders"])):
+            raise ValueError("Choose a registered domestic cut and a quarter-hour within its validity")
+        start = at
     key = os.environ.get("ENTSOE_API_KEY")
     if not key:
         raise ValueError("Set ENTSOE_API_KEY to retrieve historical zonal inputs")
@@ -72,7 +95,11 @@ def acquire_zonal_archive(registry, output):
         "terms": "https://www.entsoe.eu/data/transparency-platform/",
         "start_utc": spec["valid_from_utc"], "end_exclusive_utc": spec["valid_to_utc"], "files": {},
     }
-    for name, params in _queries(spec):
+    queries = _queries(spec)
+    if meter_pair:
+        report.update(usage="validation_only", start_utc=start.isoformat())
+        queries = _validation_queries(meter_pair, start, end)
+    for name, params in queries:
         entry = {"request": params}
         report["files"][name] = entry
         try:

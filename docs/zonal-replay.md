@@ -66,3 +66,34 @@ The zonal runs covered **37 European market areas and 77 corridors**, up from 33
 Weights are equal across the listed zones or borders and common time intervals. The price MAEs on the 662 quarters without market diagnostics were 32.21, 32.21 and 29.70 €/MWh. Each case had 38.47 GWh of unmet demand and 0.95 GWh of artificial balance across Europe, with no Norwegian unmet demand. Each selected grid snapshot had zero post-redispatch thermal violations, zero unserved load and zero artificial balancing. The market runs change the source of supply and demand as well as geography. Only the two zonal runs isolate the reservoir offer change.
 
 The reservoir proxy improved aggregate price and generation error but increased international exchange error relative to the plain split. On the Germany–Luxembourg border, 15-minute exchange MAE increased from 553.6 to 1,305.7 MW. NO4 price MAE remained 74.57 €/MWh. The model dispatched the full NO4 reservoir offer in every quarter despite its low offer price. Scheduled volume peaks can differ substantially from physical ratings under [Nordic flow-based coupling](https://nordic-rcc.net/flow-based/qa-post-go-live/). Treat these as development cases until Nordic constraints and independent validation are available.
+
+## Physical flow comparison
+
+The regional calculation takes each market run's generation, demand and external schedules, then solves a linearised DC power flow with redispatch for each quarter. It allocates generation and load equally across eligible sites within each modelled area. Each simulated international exchange becomes a fixed injection or withdrawal at the corresponding Norwegian terminals. Parallel paths share it in proportion to their nominal ratings. The solver enforces the internal branch limits. It records external rating excess separately because those injections are fixed.
+
+Run these commands after the market cases above. Use a separate directory for the two meter directions and the two published day-ahead schedule directions. The engine reads the validation series after all the physical solves.
+
+```powershell
+$meter = 'data/raw/entsoe/no5-no2-20260323-20260330'
+python -m euroenergy zonal-archive --registry $registry --meter-pair NO5 NO2 --meter-start 2026-03-23T00:00Z --output $meter
+if ($LASTEXITCODE -ne 0) { throw 'Validation archive incomplete' }
+foreach ($case in 'national', 'split', 'reservoir') {
+    python -m euroenergy zonal-flow @common --replay-dir "$runs/$case" --zone-crosswalk "$runs/crosswalk" --zone-registry $registry --origin NO5 --destination NO2 --observations $meter --output "$runs/$case-cut"
+    if ($LASTEXITCODE -ne 0) { throw "Physical replay failed for $case" }
+}
+```
+
+The positive direction is NO5 to NO2. The metered series represents a bidding-zone cut. The modelled cut contains three branches. Only Mauranger–Blåfalli has explicit operator evidence at both terminals, so its flow is reported separately as a sensitivity. The [earlier terminal study](pilot-validation.md#maurangerblåfalli-metered-flow-check) used a different dispatch allocation.
+
+| Regional comparison over 672 quarters | National control | Five zones | Five zones with reservoir price proxy |
+| --- | ---: | ---: | ---: |
+| Modelled cut MAE against meter (MW) | 435.46 | 451.73 | 562.72 |
+| Mauranger–Blåfalli alone against cut meter (MW MAE) | 466.29 | 431.88 | 588.85 |
+| Quarters with external rating excess | 643 | 660 | 657 |
+| Artificial balancing (GWh) | 20.34 | 46.74 | 20.21 |
+| Unserved load (GWh) | 5.68 | 6.78 | 8.49 |
+| Quarters free of all three issues | 2 | 0 | 0 |
+
+The published day-ahead exchange had **326.85 MW MAE** on the same quarters. Its hourly value was repeated only within the source hour. In the split case the scheduled NO3–Sweden exchange exceeded the represented 1,787.48 MW branch rating in 421 quarters by up to 438.52 MW. GB–NO2 and DK–NO2 also exceeded the rated model boundaries. These discrepancies concern the assumed physical routes of commercial schedules. They do not establish that the real lines were overloaded. Neither zonal configuration qualifies for use as a validated physical model.
+
+The second retrieval reproduced all 672 metered values and all 672 expanded schedule values. In the national control, Varangerbotn (`way/257192868-220`) accounted for 11.33 GWh of artificial balance and all 5.68 GWh of unserved load. In the plain split, `NO26-400` accounted for 25.93 GWh of artificial balance and Varangerbotn for 12.27 GWh. In the reservoir case Varangerbotn accounted for 9.88 GWh of artificial balance and all 8.49 GWh of unserved load. The [operator evidence](pilot-validation.md#maurangerblåfalli-metered-flow-check) identifies a domestic transformer and lines absent from the reference Varangerbotn bus. The fixed Finnish exchange and the assumed local load therefore cannot generally balance at that bus. The per-bus totals are in each comparison's `summary.json`.
