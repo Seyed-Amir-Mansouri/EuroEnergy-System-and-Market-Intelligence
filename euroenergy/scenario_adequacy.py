@@ -130,15 +130,16 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
         "minimum_shortfall_mwh": float(lower_bound_mwh.sum()),
         "stock_conditioned_minimum_shortfall_mwh": float(stock_conditioned_mwh.sum()),
     }
-    if market.hydrogen.any():
-        frame["carrier"] = np.where(market.hydrogen, "hydrogen", "electricity")
-        for field in ("modeled_unserved_mwh", "artificial_generation_mwh", "minimum_shortfall_mwh",
-                      "stock_conditioned_minimum_shortfall_mwh"):
-            result[field] = float(frame.loc[~market.hydrogen, field].sum())
-        result["hydrogen"] = {field: float(frame.loc[market.hydrogen, field].sum()) for field in (
+    if not market.electricity.all():
+        frame["carrier"] = market.carriers
+        fields = (
             "modeled_unserved_mwh", "artificial_generation_mwh", "minimum_shortfall_mwh",
             "stock_conditioned_minimum_shortfall_mwh",
-        )}
+        )
+        result.update({field: float(frame.loc[market.electricity, field].sum()) for field in fields})
+        for name, mask in (("hydrogen", market.hydrogen), ("synthetic_fuel", market.synthetic_fuel)):
+            if mask.any():
+                result[name] = {field: float(frame.loc[mask, field].sum()) for field in fields}
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         table, report = Path(temp) / "scenario_area_adequacy.csv", Path(temp) / "scenario_adequacy.json"

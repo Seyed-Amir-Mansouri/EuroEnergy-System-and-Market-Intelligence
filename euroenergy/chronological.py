@@ -14,6 +14,7 @@ POWER_TOLERANCE = 1e-6
 WEIGHTED_RESPONSE_HOURS_TOLERANCE = 1e-6
 DEMAND_RESPONSE_MIP_REL_GAP = 1e-4
 STORAGE_MODE_MIP_REL_GAP = 1e-8
+CORRIDOR_BUDGET_TOLERANCE = 1e-5
 
 
 class DailyActivationLimit(NamedTuple):
@@ -37,6 +38,29 @@ class DailyWeightedActivationLimit(NamedTuple):
         capacity = available[self.start:self.stop, self.offer]
         fractions = np.divide(dispatched, capacity, out=np.zeros_like(dispatched), where=capacity > POWER_TOLERANCE)
         return float(fractions.sum() * step_hours)
+
+
+class CorridorEnergyBudget(NamedTuple):
+    remaining: float
+    columns: tuple
+    resource_per_mwh: tuple
+
+    def used(self, exchange, step_hours):
+        return float(np.sum(exchange[:, self.columns] @ self.resource_per_mwh) * step_hours)
+
+    def constrain(self, matrix, rhs, cost, bounds, flow_offset, periods, width, step_hours):
+        columns = np.asarray(self.columns)
+        slots = np.arange(periods)[:, None] * width + flow_offset + columns
+        if (np.any(bounds[slots, 0] < 0) or not np.isfinite(self.remaining) or self.remaining < 0):
+            raise ValueError("A corridor resource budget requires nonnegative flows and remaining supply")
+        rates = np.asarray(self.resource_per_mwh) * step_hours
+        if np.sum(bounds[slots, 1] @ rates) <= self.remaining:
+            return matrix, rhs, cost, bounds
+        row = sparse.csc_matrix((np.tile(rates, periods), (np.zeros(slots.size, dtype=int), slots.ravel())),
+                                shape=(1, len(cost)))
+        constraint = sparse.bmat([[matrix, sparse.csc_matrix((len(rhs), 1))],
+                                  [row, sparse.eye(1, format="csc")]], format="csc")
+        return (constraint, np.r_[rhs, self.remaining], np.r_[cost, 0.0], np.vstack([bounds, (0.0, np.inf)]))
 
 
 def _dispatch_modes(matrix, rhs, cost, bounds, charge, discharge, charge_limit, discharge_limit, groups):
@@ -185,7 +209,8 @@ class ChronologicalMarket:
 
     def solve(self, demand, available, offer_price, lower, upper, inflow, initial, *, storage_bounds=None,
               reservoir_targets=None, terminal_value=None, step_hours=HOURS, allow_repricing=True,
-              daily_activation_limits=(), certify_demand_response_with_lp=False, daily_weighted_activation_limits=()):
+              daily_activation_limits=(), certify_demand_response_with_lp=False, daily_weighted_activation_limits=(),
+              corridor_budget=None):
         if self.market.conversions.any() and np.any(np.asarray(lower)[:, self.market.conversions] < 0):
             raise ValueError("Conversion links require nonnegative input flow")
         if reservoir_targets is not None and storage_bounds is None:
@@ -251,6 +276,10 @@ class ChronologicalMarket:
         if daily_weighted_activation_limits:
             matrix, rhs, objective, bounds = _include_weighted_activation(
                 matrix, rhs, objective, bounds, daily_weighted_activation_limits, self.width, step_hours,
+            )
+        if corridor_budget is not None:
+            matrix, rhs, objective, bounds = corridor_budget.constrain(
+                matrix, rhs, objective, bounds, offers + areas, periods, self.width, step_hours,
             )
         balance_variables_start = len(objective)
         activation_groups = _activation_groups(daily_activation_limits, bounds, self.width)
@@ -417,6 +446,10 @@ class ChronologicalMarket:
         if any(limit.used_hours(values, available, step_hours) > limit.hours + WEIGHTED_RESPONSE_HOURS_TOLERANCE
                for limit in daily_weighted_activation_limits):
             raise ValueError("Chronological dispatch exceeds a weighted demand-response daily activation limit")
+        if (corridor_budget is not None
+                and corridor_budget.used(values[:, offers + areas:market_end], step_hours)
+                > corridor_budget.remaining + CORRIDOR_BUDGET_TOLERANCE):
+            raise ValueError("Chronological dispatch exceeds a corridor resource budget")
 
         external = (solution.x[balance_variables_start:].reshape(2, periods, areas)
                     if len(objective) > balance_variables_start else np.zeros((2, periods, areas)))

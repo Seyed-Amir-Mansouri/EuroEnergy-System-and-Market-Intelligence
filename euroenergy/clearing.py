@@ -21,7 +21,8 @@ class ClearingResult:
 
 
 class Market:
-    def __init__(self, areas, offers, corridors, *, flow_based_positions=None, hydrogen_areas=(), conversion_links=None):
+    def __init__(self, areas, offers, corridors, *, flow_based_positions=None, hydrogen_areas=(),
+                 synthetic_fuel_areas=(), conversion_links=None):
         """
         Areas index the balance rows. Offers have area and price columns.
         Corridors have origin and destination columns, with positive export
@@ -43,10 +44,18 @@ class Market:
                 or not set(hydrogen_areas) <= set(areas)):
             raise ValueError("Hydrogen areas must be distinct declared market areas")
         self.hydrogen = self.areas.isin(hydrogen_areas)
-        self.conversions = self.hydrogen[origin] != self.hydrogen[destination]
+        if (not isinstance(synthetic_fuel_areas, (list, tuple))
+                or not all(isinstance(area, str) for area in synthetic_fuel_areas)
+                or len(set(synthetic_fuel_areas)) != len(synthetic_fuel_areas)
+                or not set(synthetic_fuel_areas) <= set(areas) - set(hydrogen_areas)):
+            raise ValueError("Synthetic fuel areas must be distinct declared market areas")
+        self.synthetic_fuel = self.areas.isin(synthetic_fuel_areas)
+        self.electricity = ~(self.hydrogen | self.synthetic_fuel)
+        self.carriers = np.select([self.hydrogen, self.synthetic_fuel], ["hydrogen", "synthetic fuel"], default="electricity")
+        self.conversions = self.carriers[origin] != self.carriers[destination]
         links = {} if conversion_links is None else conversion_links
         if not isinstance(links, dict) or set(links) != set(corridors.index[self.conversions]):
-            raise ValueError("Declare one conversion for every link between electricity and hydrogen")
+            raise ValueError("Declare one conversion for every link between different carriers")
         received, conversion_cost = np.ones(n_corridor), np.zeros(n_corridor)
         for i in np.flatnonzero(self.conversions):
             values = links[corridors.index[i]]

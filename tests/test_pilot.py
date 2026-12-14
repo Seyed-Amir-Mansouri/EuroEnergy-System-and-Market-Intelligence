@@ -421,6 +421,60 @@ def test_coupled_dispatch_excludes_profitable_simultaneous_storage_cycling():
     assert result["integer_objective_gap_eur"] <= 1e-5
 
 
+def test_synthetic_fuels_share_the_carbon_budget_across_commits_and_resume(tmp_path, monkeypatch):
+    start, stop = "2050-01-01T00:00Z", "2050-01-03T00:00Z"
+    case = {
+        "name": "synthetic fuel carbon limit", "basis": "Synthetic fuels in hydrogen-equivalent energy",
+        "market": {
+            "available_at_utc": start, "areas": ["A", "H2:A", "sng", "eliquid"], "hydrogen_areas": ["H2:A"],
+            "synthetic_fuel_areas": ["sng", "eliquid"],
+            "offers": {"hydrogen": "H2:A", "gas_import": "sng", "liquid_import": "eliquid"},
+            "corridors": {"gas_synthesis": ["H2:A", "sng"], "liquid_synthesis": ["H2:A", "eliquid"]},
+            "conversion_links": {name: {"efficiency": 1.0, "cost_eur_per_mwh_received": 0.0}
+                                 for name in ("gas_synthesis", "liquid_synthesis")},
+        },
+        "technology": {"hydrogen": "Hydrogen", "gas_import": "Import", "liquid_import": "Import"},
+        "profiles": {"year": {
+            "demand_mw": {"A": 0, "H2:A": 0, "sng": 1, "eliquid": 1},
+            "available_mw": {"hydrogen": 2, "gas_import": 1, "liquid_import": 1},
+            "offer_eur_per_mwh": {"hydrogen": [10] * 24 + [20] * (8760 - 24), "gas_import": 30, "liquid_import": 25},
+            "lower_mw": {"gas_synthesis": 0, "liquid_synthesis": 0},
+            "upper_mw": {"gas_synthesis": 1, "liquid_synthesis": 1}, "inflow_mw": {},
+        }},
+        "phases": [{"from_utc": start, "profiles_by_month": ["year"] * 12}],
+        "aggregate_identical_hours": True,
+        "synthetic_fuel_carbon": {"year": 2050, "limit_tonnes": 2.4,
+                                 "tonnes_per_mwh_by_corridor": {"gas_synthesis": 0.1, "liquid_synthesis": 0.3}},
+    }
+    inputs = tmp_path / "synthetic.json"
+    inputs.write_text(json.dumps(case), encoding="utf-8")
+    archive = tmp_path / "archive"
+    solve = ChronologicalMarket.solve
+
+    def interrupted(self, demand, *args, **kwargs):
+        if len(demand) in (24, 96):
+            raise ValueError("Interrupted dispatch")
+        return solve(self, demand, *args, **kwargs)
+
+    with monkeypatch.context() as context:
+        context.setattr(ChronologicalMarket, "solve", interrupted)
+        with pytest.raises(ValueError, match="Resume from"):
+            run_chronological_scenario(inputs, archive, start, stop, compact=True)
+    checkpoint, = archive.glob("scenario-checkpoint-*")
+    summary = run_chronological_scenario(inputs, archive, start, stop, compact=True, resume_from=checkpoint)
+    audit = audit_scenario_archive(archive, inputs, tmp_path / "audit.json")
+    assert audit["synthetic_fuel_carbon_tonnes"] == summary["synthetic_fuel_carbon_tonnes"]
+    assert audit["synthetic_fuel_carbon_tonnes"] == pytest.approx({"limit": 2.4, "used": 2.4})
+    assert audit["synthetic_fuel_balance"]["unserved_mwh"] == 0
+    pair = compare_scenarios(archive, archive, tmp_path / "comparison", carrier="synthetic fuel")
+    assert pair["areas"] == 2
+    export = tmp_path / "export"
+    export_scenario_archive(archive, inputs, export, start, stop)
+    exchanges = pd.read_csv(export / "exchanges.csv.gz")
+    np.testing.assert_allclose(exchanges.loc[exchanges.border == "gas_synthesis", "received_mw"], [1] * 96 + [0] * 96)
+    np.testing.assert_allclose(exchanges.loc[exchanges.border == "liquid_synthesis", "received_mw"], 0)
+
+
 def test_scenario_relief_changes_only_fixed_schedules_in_the_requested_direction(tmp_path):
     start, stop = "2035-01-01T00:00Z", "2035-01-01T01:00Z"
     config = {

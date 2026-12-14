@@ -17,8 +17,8 @@ import numpy as np
 import pandas as pd
 
 from euroenergy.chronological import (
-    ChronologicalMarket, DailyActivationLimit, DailyWeightedActivationLimit, DEMAND_RESPONSE_MIP_REL_GAP, HOURS,
-    WEIGHTED_RESPONSE_HOURS_TOLERANCE,
+    ChronologicalMarket, CorridorEnergyBudget, DailyActivationLimit, DailyWeightedActivationLimit,
+    CORRIDOR_BUDGET_TOLERANCE, DEMAND_RESPONSE_MIP_REL_GAP, HOURS, WEIGHTED_RESPONSE_HOURS_TOLERANCE,
 )
 from euroenergy.clearing import Market, VALUE_OF_LOST_LOAD
 from euroenergy.day_ahead import _market_structure
@@ -57,12 +57,31 @@ def _scenario_market(config, cutoff):
         raise ValueError("Provide a technology label for each supply offer")
     offers = offers.assign(price=0.0, technology=pd.Series(config["technology"]))
     return Market(areas, offers, corridors, hydrogen_areas=metadata.get("hydrogen_areas", ()),
+                  synthetic_fuel_areas=metadata.get("synthetic_fuel_areas", ()),
                   conversion_links=metadata.get("conversion_links"))
 
 
-def _hydrogen_energy_totals(data, columns):
+def _carrier_energy_totals(data, columns):
     return {f"{field.removesuffix('_mw')}_mwh": float(data[field][:, columns].sum() * HOURS)
             for field in ("unserved", *BALANCE_FIELDS)}
+
+
+def _synthetic_carbon_budget(config, market, start, end):
+    settings = config.get("synthetic_fuel_carbon")
+    if settings is None:
+        return None
+    year, tonnes, rates = (settings[name] for name in ("year", "limit_tonnes", "tonnes_per_mwh_by_corridor"))
+    if (type(year) is not int or start != pd.Timestamp(year=year, month=1, day=1, tz="UTC")
+            or end > pd.Timestamp(year=year + 1, month=1, day=1, tz="UTC")):
+        raise ValueError("A synthetic fuel carbon budget requires a case starting on 1 January of its UTC planning year")
+    origin = market.areas.get_indexer(market.corridors.origin)
+    destination = market.areas.get_indexer(market.corridors.destination)
+    columns = np.flatnonzero(market.hydrogen[origin] & market.synthetic_fuel[destination])
+    names = market.corridors.index[columns]
+    if (not len(columns) or set(rates) != set(names) or not np.isfinite(tonnes) or tonnes < 0
+            or any(not np.isfinite(rate) or rate <= 0 for rate in rates.values())):
+        raise ValueError("A synthetic fuel carbon budget requires positive rates for all hydrogen synthesis links")
+    return CorridorEnergyBudget(float(tonnes), tuple(columns), tuple(rates[name] for name in names))
 
 
 def _stores(config):
@@ -281,7 +300,7 @@ def _reconcile_storage_roundoff(minimum, maximum, inflow, charge, initial, effic
 
 def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir_targets=None, terminal_value=None,
                            daily_activation_limits=(), certify_demand_response_with_lp=False,
-                           daily_weighted_activation_limits=()):
+                           daily_weighted_activation_limits=(), corridor_budget=None):
     """Use an hourly LP bound when the dispatch expands into feasible quarters."""
     quarters = 4
     periods = len(arrays[0])
@@ -323,7 +342,7 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
                                  terminal_value=terminal_value, step_hours=1.0, allow_repricing=False,
                                  daily_activation_limits=hourly_limits,
                                  certify_demand_response_with_lp=bool(hourly_limits),
-                                 daily_weighted_activation_limits=weighted_hourly_limits)
+                                 daily_weighted_activation_limits=weighted_hourly_limits, corridor_budget=corridor_budget)
     except ValueError:
         return None
     if hourly is None:
@@ -441,8 +460,8 @@ def _export_periods(streams, periods, data, market, stores, demand, available, l
             **({RESERVOIR_DEFICIT_FIELD: data[RESERVOIR_DEFICIT_FIELD]} if RESERVOIR_DEFICIT_FIELD in data else {}),
         }),
     }
-    if market.hydrogen.any():
-        exports["prices"]["carrier"] = np.tile(np.where(market.hydrogen, "hydrogen", "electricity"), len(periods))
+    if not market.electricity.all():
+        exports["prices"]["carrier"] = np.tile(market.carriers, len(periods))
         exports["exchanges"]["received_mw"] = (data["exchange"] * market.received_fraction).ravel()
     for name, table in exports.items():
         stream = streams[name]
@@ -509,7 +528,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     fixed_relief = _apply_variants(config, variants)
     market = _scenario_market(config, start)
     areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
-    electricity = ~market.hydrogen if market.hydrogen.any() else slice(None)
+    electricity = market.electricity if not market.electricity.all() else slice(None)
+    carbon = _synthetic_carbon_budget(config, market, start, stop)
+    used_carbon = progress.get("synthetic_co2_used_tonnes", 0.0)
     stores = _stores(config.get("storage", {}))
     optimizer = ChronologicalMarket(market, stores)
     relieved_columns = np.flatnonzero(corridors.index.isin(fixed_relief))
@@ -619,6 +640,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     hydrogen_balance = progress.get("hydrogen_balance", dict.fromkeys(
         ("unserved_mwh", "unmodelled_generation_mwh", "unmodelled_absorption_mwh"), 0.0,
     ))
+    synthetic_fuel_balance = progress.get("synthetic_fuel_balance", dict.fromkeys(hydrogen_balance, 0.0))
     storage_roundoff = progress.get("storage_roundoff", 0.0)
     maximum_integer_gap = progress.get("maximum_integer_gap", 0.0)
     certified_response_windows = progress.get("certified_response_windows", 0)
@@ -724,18 +746,22 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 weighted_limits = (_daily_activation_limits(profile_names[indices], quarter[indices], weighted_daily_hours,
                                                              used_daily_weighted_hours, DailyWeightedActivationLimit)
                                    if weighted_daily_hours else ())
+                carbon_budget = carbon._replace(remaining=max(0.0, carbon.remaining - used_carbon)) if carbon else None
                 key = (len(indices), initial.tobytes(), *(array.tobytes() for array in inputs)) if use_cache else None
                 if use_cache and (len(target_penalties) or water_values):
                     key += (tuple(array.tobytes() for array in targets) if targets is not None else None,
                             terminal_value.tobytes() if terminal_value is not None else None)
                 if use_cache and (daily_limits or weighted_limits):
                     key += (daily_limits, weighted_limits)
+                if use_cache and carbon_budget is not None:
+                    key += (carbon_budget,)
                 cached = cache.get(key) if use_cache else None
                 if cached is None:
                     result = None
                     if use_hourly_equivalence and timeline[offset].minute == 0:
                         result = _solve_identical_hours(optimizer, inputs[:6], initial, storage_bounds, targets,
-                                                        terminal_value, daily_limits, certify_response, weighted_limits)
+                                                        terminal_value, daily_limits, certify_response, weighted_limits,
+                                                        carbon_budget)
                         hourly_windows += int(result is not None)
                     if result is None:
                         try:
@@ -743,7 +769,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                                                      reservoir_targets=targets, terminal_value=terminal_value,
                                                      daily_activation_limits=daily_limits,
                                                      certify_demand_response_with_lp=certify_response,
-                                                     daily_weighted_activation_limits=weighted_limits)
+                                                     daily_weighted_activation_limits=weighted_limits,
+                                                     corridor_budget=carbon_budget)
                         except ValueError as error:
                             if dated_storage:
                                 failure = output / f"failed-window-{timeline[offset].strftime('%Y%m%dT%H%MZ')}.npz"
@@ -816,8 +843,15 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 initial[full] = maximum[full]
                 unserved += float(data["unserved"][:, electricity].sum() * HOURS)
                 if market.hydrogen.any():
-                    for field, amount in _hydrogen_energy_totals(data, market.hydrogen).items():
+                    for field, amount in _carrier_energy_totals(data, market.hydrogen).items():
                         hydrogen_balance[field] += amount
+                if market.synthetic_fuel.any():
+                    for field, amount in _carrier_energy_totals(data, market.synthetic_fuel).items():
+                        synthetic_fuel_balance[field] += amount
+                if carbon is not None:
+                    used_carbon += carbon.used(data["exchange"], HOURS)
+                    if used_carbon > carbon.remaining + CORRIDOR_BUDGET_TOLERANCE:
+                        raise ValueError("Committed synthetic fuel production exceeds the annual carbon budget")
                 if len(target_penalties):
                     target_deficit += data[RESERVOIR_DEFICIT_FIELD].sum(axis=0)
                     np.maximum(target_peak, data[RESERVOIR_DEFICIT_FIELD].max(axis=0), out=target_peak)
@@ -871,6 +905,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                     if market.hydrogen.any():
                         committed_progress["hydrogen_balance"] = hydrogen_balance
                         committed_progress["certified_storage_windows"] = certified_storage_windows
+                    if market.synthetic_fuel.any():
+                        committed_progress["synthetic_fuel_balance"] = synthetic_fuel_balance
+                    if carbon is not None:
+                        committed_progress["synthetic_co2_used_tonnes"] = used_carbon
                     _record_compact_progress(temp, settings, committed_progress, archive_stream, index_stream)
         report = {
             "study": "conditional_chronological_scenario", "name": config["name"], "basis": config["basis"],
@@ -895,6 +933,11 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
             report["hydrogen_areas"] = market.areas[market.hydrogen].tolist()
             report["hydrogen_balance"] = hydrogen_balance
             report["storage_lp_certified_windows"] = certified_storage_windows
+        if market.synthetic_fuel.any():
+            report["synthetic_fuel_areas"] = market.areas[market.synthetic_fuel].tolist()
+            report["synthetic_fuel_balance"] = synthetic_fuel_balance
+        if carbon is not None:
+            report["synthetic_fuel_carbon_tonnes"] = {"limit": carbon.remaining, "used": used_carbon}
         if dated_storage:
             report["dated_storage_limits"] = True
             report["max_storage_bound_roundoff_mwh"] = storage_roundoff
@@ -992,6 +1035,8 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
                   export_format="csv")
     if market.hydrogen.any():
         report["hydrogen_areas"] = market.areas[market.hydrogen].tolist()
+    if market.synthetic_fuel.any():
+        report["synthetic_fuel_areas"] = market.areas[market.synthetic_fuel].tolist()
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="scenario-export-", dir=output) as temp:
         temp = Path(temp)

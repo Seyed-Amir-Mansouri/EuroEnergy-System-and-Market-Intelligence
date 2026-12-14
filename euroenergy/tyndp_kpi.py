@@ -253,19 +253,21 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
         raise ValueError("The annual KPI comparison requires each quarter of the standard weather year")
     actual = _official_kpis(workbook, year, weather)
     hydrogen = set(config["market"].get("hydrogen_areas", ()))
-    if hydrogen != set(summary.get("hydrogen_areas", ())):
-        raise ValueError("The archive hydrogen areas differ from its configuration")
-    # Keep column offsets for the archive arrays and exclude hydrogen from electricity references.
-    area_names = [name if name not in hydrogen else "" for name in summary["areas"]]
+    synthetic = set(config["market"].get("synthetic_fuel_areas", ()))
+    if hydrogen != set(summary.get("hydrogen_areas", ())) or synthetic != set(summary.get("synthetic_fuel_areas", ())):
+        raise ValueError("The archive carrier areas differ from its configuration")
+    non_electric = hydrogen | synthetic
+    # Keep column offsets for the archive arrays and exclude other carriers from electricity references.
+    area_names = [name if name not in non_electric else "" for name in summary["areas"]]
     area_positions = {name: index for index, name in enumerate(summary["areas"])}
     conversion_load_columns = [
         (column, area_positions[origin]) for column, (origin, destination) in
-        enumerate(config["market"].get("corridors", {}).values()) if origin not in hydrogen and destination in hydrogen
+        enumerate(config["market"].get("corridors", {}).values()) if origin not in non_electric and destination in hydrogen
     ]
     areas = np.array([name[:2] for name in area_names])
     offers = config["market"]["offers"]
     response_types = {"demand response", "administrative demand response"}
-    response_areas = np.array([area[:2] if area not in hydrogen and config["technology"][offer] in response_types else ""
+    response_areas = np.array([area[:2] if area not in non_electric and config["technology"][offer] in response_types else ""
                                for offer, area in offers.items()])
     columns = {region: (np.isin(areas, countries), np.isin(response_areas, countries))
                for region, countries in (("EU27", sorted(EU27)), ("TR", ["TR"]))}

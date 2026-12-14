@@ -15,6 +15,9 @@ from euroenergy.tyndp_reference import HOURS, SOURCE_CLOCK, _electrolyzer_links,
 from euroenergy.tyndp_supply import _fuel_assumptions
 
 
+SYNTHETIC_FUEL_NAMES = {"sng": "sng", "e_liquids": "e-liquids"}
+
+
 def _hydrogen_node(name):
     return f"H2:{name}"
 
@@ -166,7 +169,62 @@ def _dedicated_renewable_hydrogen(p2g_path, factors_path, year, weather):
     return generation, connections, proxy_files, unmatched
 
 
-def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *, dedicated_factors=None):
+def _synthetic_fuel_inputs(demand_zip, hydrogen_zip, year, weather):
+    demand = _weather_demand(demand_zip, f"Demand/{year}/SYNTHETIC_FUELS_{year}.xlsx", weather)
+    if demand.keys() != SYNTHETIC_FUEL_NAMES.keys() or any(
+        not np.all(np.asarray(values) == values[0]) or values[0] <= 0 for values in demand.values()
+    ):
+        raise ValueError("Synthetic fuel demand requires constant positive SNG and e-liquid profiles")
+    generator_rows = _source_rows(hydrogen_zip, "Hydrogen/SYNTHETIC FUEL GENERATORS PROPERTIES.xlsx", (
+        "YEAR", "SCENARIO", "GENERATOR (CO2/E-FUELI IMPORTS/SNG IMPORTS)", "MAX CAPACITY [MW]",
+        "OFFER QUANTITY [MW]", "OFFER PRICE [€/MWh_h2]", "MAX ENERGY YEAR [GWh] (CO2: ktonnes)",
+    ))
+    offers = {}
+    for target, scenario, fuel, capacity, quantity, price, budget in generator_rows:
+        if (target, scenario) != (year, "All"):
+            continue
+        if (fuel in offers or any(not np.isfinite(value) or value < 0 for value in (capacity, quantity, price, budget))):
+            raise ValueError(f"{fuel}: invalid or repeated synthetic fuel offer")
+        offers[fuel] = (capacity, quantity, price, budget)
+    if offers.keys() != set(SYNTHETIC_FUEL_NAMES.values()) | {"CO2-Synfuels"}:
+        raise ValueError("Synthetic fuel market needs SNG imports, e-liquid imports and a CO2 budget")
+    # The published methodology specifies unconstrained synthetic fuel imports.
+    # With no exports or storage, each node's flat demand is a sufficient import offer.
+    import_prices = {}
+    for node, fuel in SYNTHETIC_FUEL_NAMES.items():
+        capacity, quantity, price, budget = offers[fuel]
+        if (capacity, quantity, budget) != (99999, 99999, 99999):
+            raise ValueError(f"{fuel}: import entries differ from the documented unconstrained case")
+        import_prices[node] = float(price)
+    ratios = {}
+    for target, scenario, fuel, ratio in _source_rows(hydrogen_zip, "Hydrogen/CO2 SYNTHETIC FUEL RATIOS.xlsx", (
+        "YEAR", "SCENARIO", "SYNTHETIC FUEL (E-Fuel i / SNG)", "CO2 - H2 RATIO [kg CO2/MWh H2]",
+    )):
+        if (target, scenario) != (year, "All"):
+            continue
+        if fuel in ratios or not np.isfinite(ratio) or ratio <= 0:
+            raise ValueError(f"{fuel}: invalid or repeated carbon-to-hydrogen ratio")
+        ratios[fuel] = ratio / 1000
+    if ratios.keys() != set(SYNTHETIC_FUEL_NAMES.values()):
+        raise ValueError("Synthetic fuel carbon ratios need both fuel types")
+    routes = {}
+    for target, scenario, name, origin, destination, fuel, capacity in _source_rows(
+        hydrogen_zip, "Hydrogen/SYNTHETIC FUEL LINES 2026.xlsx", (
+            "YEAR", "SCENARIO", "CORRIDOR", "NODE FROM", "NODE TO", "SYNTHETIC FUEL (E-FUEL / SNG)",
+            "H2 - SYNTHETIC FUEL MAX CAPACITY [MW_h2]",
+        ), sheet="H2 LIMITS",
+    ):
+        if (target, scenario) != (year, "All"):
+            continue
+        if (name in routes or SYNTHETIC_FUEL_NAMES.get(destination) != fuel
+                or not np.isfinite(capacity) or capacity < 0):
+            raise ValueError(f"{name}: invalid or repeated synthetic fuel route")
+        routes[name] = (origin, destination, float(capacity), ratios[fuel])
+    return demand, import_prices, routes, float(offers["CO2-Synfuels"][-1] * 1000)
+
+
+def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *, dedicated_factors=None,
+                                 synthetic_fuels=False):
     """Build a coupled dispatch experiment using published hydrogen network inputs."""
     try:
         from openpyxl import load_workbook
@@ -179,7 +237,8 @@ def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *
     config = json.loads(inputs.read_bytes())
     label = str(year)
     if (config.get("weather_scenarios") != {label: weather} or set(config["profiles"]) != {label}
-            or config.get("signed_market_demand") or config["market"].get("hydrogen_areas")):
+            or config.get("signed_market_demand") or config["market"].get("hydrogen_areas")
+            or config["market"].get("synthetic_fuel_areas")):
         raise ValueError("Use a single-year input-based NT+ electricity case with matching weather and date")
     market, profile, stores = config["market"], config["profiles"][label], config["storage"]
     electricity = set(market["areas"])
@@ -336,8 +395,7 @@ def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *
             "Reforming and pyrolysis offers include natural gas and variable operating expenses.",
             "Imported hydrogen is offered at the destination with published hourly or rated availability.",
             "Shared renewables use the published partition into electricity surplus and an available electrolyzer input profile.",
-            "This experiment covers native hydrogen demand. Synthetic fuels, hybrid heat demand, residual reformer emissions costs, "
-            "ramp limits and terminal hydrogen stocks remain open.",
+            "Hybrid heat demand, residual reformer emissions costs, ramp limits and terminal hydrogen stocks remain open.",
         ],
     }
     if dedicated_receipt is not None:
@@ -345,6 +403,42 @@ def build_tyndp_hydrogen_scenario(inputs, archive_root, output, year, weather, *
         coverage["assumptions"].append("Dedicated renewable generation uses PECD factors from the matching area and technology.")
     else:
         coverage["assumptions"].append("Dedicated renewable generation requires a matched PECD factor input for this experiment.")
+    if synthetic_fuels:
+        synthetic_demand, import_prices, routes, capacity = _synthetic_fuel_inputs(demand_zip, hydrogen_zip, year, weather)
+        fuel_areas = {node: f"synfuel:{node}" for node in synthetic_demand}
+        market["synthetic_fuel_areas"] = list(fuel_areas.values())
+        market["areas"].extend(fuel_areas.values())
+        for node, zone in fuel_areas.items():
+            import_offer = f"synfuel:import:{node}"
+            market["offers"][import_offer] = zone
+            config["technology"][import_offer] = "synthetic fuel import"
+            profile["demand_mw"][zone] = synthetic_demand[node][0]
+            profile["available_mw"][import_offer] = synthetic_demand[node][0]
+            profile["offer_eur_per_mwh"][import_offer] = import_prices[node]
+        rates = {}
+        for route, (origin, destination, rating, tonnes_per_mwh) in routes.items():
+            if rating == 0:
+                continue
+            if _hydrogen_node(origin) not in h2_areas:
+                raise ValueError(f"{route}: active synthesis route has no hydrogen supply zone")
+            name = f"synfuel:production:{route}"
+            link(name, _hydrogen_node(origin), fuel_areas[destination], 0.0, rating, conversion=(1.0, 0.0))
+            rates[name] = tonnes_per_mwh
+        config["synthetic_fuel_carbon"] = {"year": year, "limit_tonnes": capacity, "tonnes_per_mwh_by_corridor": rates}
+        config["name"] += "_and_synthetic_fuels"
+        config["basis"] += " Domestic synthetic fuel production competes with imports within a shared annual carbon limit."
+        coverage["synthetic_fuels"] = {
+            "demand_mwh_hydrogen_equivalent": {node: float(sum(values)) for node, values in synthetic_demand.items()},
+            "import_eur_per_mwh_hydrogen_equivalent": import_prices,
+            "positive_synthesis_routes": len(rates), "listed_synthesis_routes": len(routes),
+            "carbon_limit_tonnes": capacity,
+            "methodology": "https://2026.entsos-tyndp-scenarios.eu/scenarios-methodology-report/modelling-methodologies/#8-4-hydrogen-and-synthetic-fuel-modelling",
+        }
+        coverage["assumptions"].append(
+            "The rolling dispatch carries the remaining annual carbon budget without a value for reserving it for later seasons."
+        )
+    else:
+        coverage["assumptions"].append("This case excludes synthetic fuel demand.")
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         scenario, receipt = (Path(temp) / name for name in ("scenario.json", "coverage.json"))

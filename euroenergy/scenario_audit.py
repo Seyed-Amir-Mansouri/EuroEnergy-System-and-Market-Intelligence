@@ -12,13 +12,13 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from euroenergy.chronological import HOURS
+from euroenergy.chronological import CORRIDOR_BUDGET_TOLERANCE, HOURS
 from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_response_audit import BUDGET_KEYS, DemandResponseAudit
 from euroenergy.scenario_run import (
     ARCHIVE_NAME, BALANCE_FIELDS, DATED_STORAGE_FIELDS, INDEX_NAME, TERMINAL_VALUE_FIELD, _apply_variants,
-    _hydrogen_energy_totals, _load_archive_window, _profile_clocks, _read_archive_index, _scenario_market,
-    _slice_inputs, _stores, _terminal_water_profiles, _timeline_profiles,
+    _carrier_energy_totals, _load_archive_window, _profile_clocks, _read_archive_index, _scenario_market,
+    _slice_inputs, _stores, _synthetic_carbon_budget, _terminal_water_profiles, _timeline_profiles,
 )
 from euroenergy.scenario_target_audit import PENALTY, ReservoirTargetAudit
 from euroenergy.sources import _sha256
@@ -139,9 +139,12 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     index = _read_archive_index(root, summary)
     config = json.loads(raw)
     _apply_variants(config, summary.get("variants", []))
-    market = _scenario_market(config, _quarter_hour(summary["start"]))
+    start, stop = map(_quarter_hour, (summary["start"], summary["end_exclusive"]))
+    market = _scenario_market(config, start)
     areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
-    electricity = ~market.hydrogen if market.hydrogen.any() else slice(None)
+    electricity = market.electricity if not market.electricity.all() else slice(None)
+    carbon = _synthetic_carbon_budget(config, market, start, stop)
+    used_carbon = 0.0
     stores = _stores(config.get("storage", {}))
     if areas != summary["areas"] or not stores.area.isin(areas).all():
         raise ValueError("The declared market and storage areas must match the archive")
@@ -150,6 +153,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
             raise ValueError(f"The declared number of {name} must match the archive")
     if market.areas[market.hydrogen].tolist() != summary.get("hydrogen_areas", []):
         raise ValueError("The declared hydrogen areas must match the archived market")
+    if market.areas[market.synthetic_fuel].tolist() != summary.get("synthetic_fuel_areas", []):
+        raise ValueError("The declared synthetic fuel areas must match the archived market")
     storage_area = sparse.csc_matrix(
         (np.ones(len(stores)), (pd.Index(areas).get_indexer(stores.area), np.arange(len(stores)))),
         shape=(len(areas), len(stores)),
@@ -170,7 +175,10 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     water_values = _archived_terminal_values(config, stores, index, summary.get("lookahead_hours"))
     maximum = dict.fromkeys(METRICS, 0.0)
     totals = dict.fromkeys(ENERGY_TOTALS, 0.0)
-    hydrogen_balance = dict.fromkeys(ENERGY_TOTALS.values(), 0.0)
+    carriers = {name: columns for name, columns in (
+        ("hydrogen", market.hydrogen), ("synthetic_fuel", market.synthetic_fuel),
+    ) if columns.any()}
+    carrier_balance = {name: dict.fromkeys(ENERGY_TOTALS.values(), 0.0) for name in carriers}
     previous = None
     with ZipFile(archive_path) as archive:
         @lru_cache(maxsize=64)
@@ -180,7 +188,8 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                 data["initial_mwh"], data["energy"][-1].copy(),
                 _window_metrics(data, market, stores, storage_area, dated),
                 {name: float(data[name][:, electricity].sum()) * HOURS for name in ENERGY_TOTALS},
-                _hydrogen_energy_totals(data, market.hydrogen) if market.hydrogen.any() else {},
+                {name: _carrier_energy_totals(data, columns) for name, columns in carriers.items()},
+                carbon.used(data["exchange"], HOURS) if carbon is not None else 0.0,
                 response.usage(data) if response is not None else None,
                 targets.payload(data) if targets is not None else None,
                 data.get(TERMINAL_VALUE_FIELD),
@@ -189,7 +198,7 @@ def audit_scenario_archive(scenario_dir, input_path, output):
         for position, row in enumerate(index.itertuples(index=False)):
             label = f"Scenario window {row.window} at {row.utc_start.isoformat()}"
             try:
-                initial, closing, metrics, energy_totals, hydrogen, usage, target_payload, terminal = audit_window(
+                initial, closing, metrics, energy_totals, carrier_totals, carbon_used, usage, target_payload, terminal = audit_window(
                     row.window, row.intervals,
                 )
             except (BadZipFile, KeyError, ValueError) as error:
@@ -209,8 +218,12 @@ def audit_scenario_archive(scenario_dir, input_path, output):
                     raise ValueError(f"{label}: {description} residual {value:g} {unit} exceeds {TOLERANCE:g} {unit}")
             for name, value in energy_totals.items():
                 totals[name] += value
-            for name, value in hydrogen.items():
-                hydrogen_balance[name] += value
+            for name, amounts in carrier_totals.items():
+                for field, amount in amounts.items():
+                    carrier_balance[name][field] += amount
+            used_carbon += carbon_used
+            if carbon is not None and used_carbon > carbon.remaining + CORRIDOR_BUDGET_TOLERANCE:
+                raise ValueError(f"{label}: cumulative carbon use exceeds the annual synthetic fuel budget")
             if response is not None:
                 response.append(row.utc_start, usage)
             if targets is not None:
@@ -233,13 +246,19 @@ def audit_scenario_archive(scenario_dir, input_path, output):
     }
     if response_report is not None:
         report["demand_response_budgets"] = response_report
-    if market.hydrogen.any():
-        declared_hydrogen = summary.get("hydrogen_balance", {})
-        if (declared_hydrogen.keys() != hydrogen_balance.keys()
-                or any(not isclose(amount, declared_hydrogen[name], rel_tol=1e-12, abs_tol=1e-6)
-                       for name, amount in hydrogen_balance.items())):
-            raise ValueError("Recomputed hydrogen energy totals differ from the archive summary")
-        report["hydrogen_balance"] = hydrogen_balance
+    for carrier, amounts in carrier_balance.items():
+        name = f"{carrier}_balance"
+        declared = summary.get(name, {})
+        if (declared.keys() != amounts.keys()
+                or any(not isclose(amount, declared[field], rel_tol=1e-12, abs_tol=1e-6) for field, amount in amounts.items())):
+            raise ValueError(f"Recomputed {carrier} energy totals differ from the archive summary")
+        report[name] = amounts
+    if carbon is not None:
+        declared = summary.get("synthetic_fuel_carbon_tonnes", {})
+        if (declared.get("limit") != carbon.remaining
+                or not isclose(used_carbon, declared.get("used", np.inf), rel_tol=1e-12, abs_tol=1e-6)):
+            raise ValueError("Recomputed synthetic fuel carbon tonnes differ from the archive summary")
+        report["synthetic_fuel_carbon_tonnes"] = {"limit": carbon.remaining, "used": used_carbon}
     if targets is not None:
         report["reservoir_target_checks"] = targets.report(summary)
     if water_values is not None:
