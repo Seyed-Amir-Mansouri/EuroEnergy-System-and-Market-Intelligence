@@ -1,4 +1,4 @@
-"""Evaluate the March Italian market and regional grid against separate Terna series."""
+"""Evaluate the Italian market and regional grid against separate Terna series."""
 
 import json
 from pathlib import Path
@@ -35,6 +35,13 @@ def _flow_run(folder, grid, pairs, timeline, split, hvdc=None):
         folder, grid if split else _control_grid(grid), "IT", list(ZONES) if split else ["IT"], timeline,
         preserve_net=True, extra_transit=[CORSICA],
     )
+    return solve_cuts(region, powers, boundary, measurement, timeline, hvdc=hvdc, transit=(MESSINA, CORSICA))
+
+
+def solve_cuts(region, powers, boundary, measurement, timeline, *, hvdc=None, transit=()):
+    """Solve each quarter once and read all signed cuts from the same regional solution."""
+    if len(powers) != len(timeline) or not measurement:
+        raise ValueError("Incomplete dispatch or signed cut inventory")
     anchor = boundary.anchor(region)
     dc = {}
     if hvdc is not None:
@@ -53,8 +60,8 @@ def _flow_run(folder, grid, pairs, timeline, split, hvdc=None):
                                         hvdc_setpoints=scheduled.iloc[quarter] if dc else None)
         residual = buses.balance_residual_mw.abs().max()
         if (residual > 1e-4 or (flows.abs() - region.branches.rating_mw).max() > 1e-5
-                or buses.loc[[MESSINA, CORSICA]].abs().max().max() > 1e-4):
-            raise ValueError("Invalid Italian branch loading, balance or transit injection")
+                or (transit and buses.loc[list(transit)].abs().max().max() > 1e-4)):
+            raise ValueError("Invalid regional branch loading, balance or transit injection")
         changes = boundary.changes(flows, quarter)
         diagnostics.append(dict(
             unserved_mw=buses.unserved_mw.sum(), residual_mw=residual,

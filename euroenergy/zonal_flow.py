@@ -168,6 +168,23 @@ def _cut_signs(grid, origin, destination):
     return sign.loc[sign.ne(0)]
 
 
+def regional_market_grid(grid, zonal_grid, case, splits):
+    """Keep local cut labels separate from adjacent markets' actual clearing areas."""
+    market_grid = zonal_grid if case else grid
+    for split in splits:
+        if split is case:
+            continue
+        remote = split["registry"]
+        nodes = market_grid.buses.index[market_grid.buses.country.eq(remote["country"])]
+        mapping = pd.Series(split["assignment_by_bus"])
+        if set(mapping.index) != set(nodes) or set(mapping) != set(remote["zones"]):
+            raise ValueError("Incomplete adjacent zone mapping in regional flow inputs")
+        mapped = market_grid.buses.copy()
+        mapped.loc[nodes, "area"] = mapping
+        market_grid = Grid(mapped, market_grid.branches, market_grid.excluded)
+    return market_grid
+
+
 def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, origin, destination, output,
                    *, country_assignments=None, preserve_net=False, exclude_isolated=False,
                    norway_spatial=None, spatial_demand=None, spatial_hydro=False):
@@ -209,18 +226,7 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
                                timeline, spatial_demand, spatial_hydro, folder / "generation_dispatch.csv")
     if case and (case["registry_sha256"] != registry_hash or case["grid"] != assignments):
         raise ValueError("Physical comparison requires the market replay's registry and node assignments")
-    market_grid = zonal_grid if case else grid
-    for split in splits:
-        if split is case:
-            continue
-        remote = split["registry"]
-        nodes = market_grid.buses.index[market_grid.buses.country.eq(remote["country"])]
-        mapping = pd.Series(split["assignment_by_bus"])
-        if set(mapping.index) != set(nodes) or set(mapping) != set(remote["zones"]):
-            raise ValueError("Incomplete adjacent zone mapping in regional flow inputs")
-        mapped = market_grid.buses.copy()
-        mapped.loc[nodes, "area"] = mapping
-        market_grid = Grid(mapped, market_grid.branches, market_grid.excluded)
+    market_grid = regional_market_grid(grid, zonal_grid, case, splits)
     region, powers, boundary = _regional_inputs(
         folder, market_grid, country, zones if case else [country], timeline,
         preserve_net=preserve_net, exclude_isolated=exclude_isolated, spatial=spatial,
