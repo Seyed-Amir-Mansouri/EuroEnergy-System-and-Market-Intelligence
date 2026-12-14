@@ -144,11 +144,11 @@ def run_replay(
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
     panel = danish_inputs = None
     if independent_inputs:
-        from euroenergy.independent_panel import PLAN, _select_window, load_panel, read_plan
+        from euroenergy.independent_panel import select_panel
 
         if validate_prices or last != end:
             raise ValueError("Independent replay needs its own full source window, without the March price option")
-        independent_window = _select_window(read_plan(PLAN), timeline, start)
+        independent_window, load_panel = select_panel(timeline, start)
     if validate_prices:
         from euroenergy.replay_prices import END, TIMES, historical_panel
 

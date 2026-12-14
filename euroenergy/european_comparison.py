@@ -65,7 +65,15 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data", plan
     if plan_path is not None:
         from euroenergy.validation_plan import PLAN_SHA256, check_cases, read_plan
 
-        plan = read_plan(plan_path)
+        from euroenergy.nordic_plan import NORDIC_SHA256, read_nordic_plan
+
+        plan_hash = first.get("price_panel", {}).get("plan_sha256", PLAN_SHA256)
+        if plan_hash == NORDIC_SHA256:
+            plan = read_nordic_plan(plan_path)
+        elif plan_hash == PLAN_SHA256:
+            plan = read_plan(plan_path)
+        else:
+            raise ValueError("Unrecognised independent replay plan")
         window = check_cases(plan, folders, summaries)
         if any("price_panel" not in run or "base_sources_sha256" not in run for run in summaries):
             raise ValueError("The fixed comparison requires audited market and native price archives")
@@ -85,7 +93,7 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data", plan
                     "input_archive_end_exclusive"):
             if first.get(key) != summary.get(key):
                 raise ValueError(f"Unmatched European comparison setting {key}")
-        for key in ("native_prices_sha256", "source_sha256", "energinet"):
+        for key in ("native_prices_sha256", "source_sha256", "energinet", "plan_sha256"):
             if first.get("price_panel", {}).get(key) != summary.get("price_panel", {}).get(key):
                 raise ValueError(f"Unmatched historical price source {key}")
         report = panel if folder == folders[0] else replay_coverage(folder, None, price_catalog=price_catalog)
@@ -128,7 +136,7 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data", plan
                for r in results.values()):
             raise ValueError("The frozen comparison requires elapsed time for every case")
         comparison["frozen_plan"] = {
-            "sha256": PLAN_SHA256, "window": window, "role": plan["windows"][window]["role"],
+            "sha256": plan_hash, "window": window, "role": plan["windows"][window]["role"],
             "meter_checks": "Separate physical validation required",
         }
     output = Path(output)

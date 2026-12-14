@@ -141,20 +141,32 @@ def _validate_panel(root, panel, groups, start, end, price_catalog):
     """Reconcile the comparison values with the independently keyed native delivery clock."""
     from euroenergy.replay_prices import MONTH_SHA, _overlap
     from euroenergy.independent_panel import INVENTORY, INVENTORY_SHA, SOURCE_ID, _inventory
+    from euroenergy.nordic_plan import NORDIC_SHA256
     from euroenergy.validation_plan import PLAN_SHA256
 
     path = root / "native_prices.csv"
     first, last = pd.Timestamp(panel["start_utc"]), pd.Timestamp(panel["end_exclusive_utc"])
     independent = panel["schema_version"] == 2
+    expected_source = MONTH_SHA
     if independent:
-        inventory = _inventory(price_catalog or INVENTORY)[panel["window"]]
-        hashes = inventory["prices"]["original_document_sha256"]
-        if (panel["source_id"] != SOURCE_ID or panel["plan_sha256"] != PLAN_SHA256
+        if panel["plan_sha256"] == NORDIC_SHA256:
+            from euroenergy import nordic_panel
+
+            expected_source = nordic_panel.INVENTORY_SHA
+            inventory = nordic_panel.inventory(price_catalog or nordic_panel.INVENTORY)[panel["window"]]
+            hashes = {key: doc["metadata"]["sha256"] for key, doc in inventory["prices"]["documents"].items()}
+        elif panel["plan_sha256"] == PLAN_SHA256:
+            expected_source = INVENTORY_SHA
+            inventory = _inventory(price_catalog or INVENTORY)[panel["window"]]
+            hashes = inventory["prices"]["original_document_sha256"]
+        else:
+            raise ValueError("Unknown frozen validation design")
+        if (panel["source_id"] != SOURCE_ID
                 or first != pd.Timestamp(inventory["calibration_start"]) or start != pd.Timestamp(inventory["start"])
                 or last != end or last != pd.Timestamp(inventory["end_exclusive"]) or set(groups) != set(hashes)):
             raise ValueError("Wrong independent delivery dates, source or area inventory")
     if (panel["native_prices_sha256"] != _sha256(path)
-            or panel["source_sha256"] != (INVENTORY_SHA if independent else MONTH_SHA)
+            or panel["source_sha256"] != expected_source
             or first > start or last < end or panel["schema_version"] not in (1, 2) or panel["unit"] != "EUR/MWh"
             or panel["first_publication_verified"] or panel["complete_revision_history"]
             or set(panel["zones"]) != set(groups) or panel["role"] != "retrospective_validation_only"

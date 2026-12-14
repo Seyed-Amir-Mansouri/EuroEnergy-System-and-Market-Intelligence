@@ -27,7 +27,7 @@ def _windows(plan):
         yield name, first, start, end
 
 
-def check_geography(plan, registries, country_assignments):
+def check_geography(plan, registries, country_assignments, *, plan_sha256=PLAN_SHA256):
     """Select non-overlapping registry vintages for each prescribed calibration and study interval."""
     required = plan["cases"][plan["reference"]]["splits"]
     records = [read_registry(path) for path in registries]
@@ -57,7 +57,7 @@ def check_geography(plan, registries, country_assignments):
             "dated_metadata_complete": bool(not missing and correction_ok),
         }
     return {
-        "schema_version": 1, "plan_sha256": PLAN_SHA256, "country_manifest_sha256": hashlib.sha256(raw).hexdigest(),
+        "schema_version": 1, "plan_sha256": plan_sha256, "country_manifest_sha256": hashlib.sha256(raw).hexdigest(),
         "scope": "Registry and assignment metadata only. No observation, meter, crosswalk or outcome files opened.",
         "windows": windows,
     }

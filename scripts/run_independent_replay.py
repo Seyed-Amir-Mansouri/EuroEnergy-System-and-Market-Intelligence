@@ -1,4 +1,4 @@
-"""Run one predeclared historical experiment, or compare the three audited solves offline."""
+"""Run one predeclared historical experiment or compare all its audited controls offline."""
 
 import argparse
 from pathlib import Path
@@ -6,14 +6,27 @@ import time
 
 from euroenergy.european_comparison import compare_europe
 from euroenergy.independent_panel import INVENTORY, PLAN
+from euroenergy.nordic_panel import INVENTORY as NORDIC_INVENTORY
+from euroenergy.nordic_plan import NORDIC_PLAN, read_nordic_plan
 from euroenergy.replay import run_replay
 from euroenergy.replay_coverage import replay_coverage
 from euroenergy.scorecard import run_scorecard
 from euroenergy.validation_plan import read_plan
 
 
+def _study(window):
+    if window in ("august", "october"):
+        return read_nordic_plan(), NORDIC_PLAN, NORDIC_INVENTORY, "nordic-independent-2026"
+    if window in ("july", "november"):
+        return read_plan(PLAN), PLAN, INVENTORY, "independent-2026"
+    raise ValueError("Require one of the four frozen independent windows")
+
+
 def settings(root, window, case):
-    geography = root / "local/independent-2026"
+    plan, _, _, location = _study(window)
+    if case not in plan["cases"]:
+        raise ValueError("Unspecified independent case for this design")
+    geography = root / "local" / location
     g, a = geography / window, root / "raw/nordic-independent" / window
     options = dict(independent_inputs=True, bus_country_assignments=geography / "country-assignments.csv")
     if case == "national-eur":
@@ -33,7 +46,7 @@ def settings(root, window, case):
 
 
 def run(root, output, window, case, *, score_only=False):
-    plan = read_plan(PLAN)
+    plan, plan_path, catalog, _ = _study(window)
     w = plan["windows"][window]
     if w["role"] != "independent":
         raise ValueError("This runner only accepts frozen independent periods")
@@ -41,7 +54,7 @@ def run(root, output, window, case, *, score_only=False):
     if case == "compare":
         control = plan["reference"]
         return compare_europe(directory / control, [directory / c for c in plan["cases"] if c != control],
-                              INVENTORY, directory / "comparison.json", data=root, plan_path=PLAN)
+                              catalog, directory / "comparison.json", data=root, plan_path=plan_path)
     options = settings(root, window, case)
     first, start, end = w["calibration_start"], w["start"], w["end_exclusive"]
     folder = directory / case
@@ -53,14 +66,14 @@ def run(root, output, window, case, *, score_only=False):
             file.write(f"{elapsed:.6f}\n")
         print(f"{window} {case} solved in {elapsed:.1f} seconds", flush=True)
     run_scorecard(root, folder, first, end, border_spreads=True)
-    return replay_coverage(folder, folder / "coverage.json", price_catalog=INVENTORY)
+    return replay_coverage(folder, folder / "coverage.json", price_catalog=catalog)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, default=Path("outputs/data-foundation/independent-2026"))
-    parser.add_argument("--window", choices=("july", "november"), required=True)
+    parser.add_argument("--window", choices=("july", "november", "august", "october"), required=True)
     parser.add_argument("--case", choices=("national-eur", "joint", "sweden-italy", "compare"), required=True)
     parser.add_argument("--score-only", action="store_true", help="Resume at scoring after a completed solve")
     args = parser.parse_args()

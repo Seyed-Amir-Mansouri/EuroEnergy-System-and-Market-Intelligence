@@ -12,6 +12,7 @@ import time
 import pandas as pd
 import requests
 
+from euroenergy.nordic_plan import read_nordic_plan
 from euroenergy.replay_archive import verify_replay_sources
 from euroenergy.sources import _valid_grid_file, download, market_folder, replay_downloads
 from euroenergy.validation_plan import read_plan
@@ -99,10 +100,12 @@ def acquire_base(root, start, end):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
+    parser.add_argument("--nordic", action="store_true", help="Require the frozen August and October plan")
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--danish-only", action="store_true", help="Collect Energinet production settlements")
     args = parser.parse_args()
-    for name, window in read_plan(args.plan)["windows"].items():
+    plan = read_nordic_plan(args.plan) if args.nordic else read_plan(args.plan)
+    for name, window in plan["windows"].items():
         if window["role"] == "independent":
             print(f"Checking {name}", flush=True)
             if args.danish_only:

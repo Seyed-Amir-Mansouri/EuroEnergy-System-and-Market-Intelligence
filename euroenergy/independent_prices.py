@@ -101,13 +101,13 @@ def _periods(raw, zone, query):
     }
 
 
-def _capture(directory, name, zone, query, token):
+def _capture(directory, name, zone, query, token, *, plan_sha256=PLAN_SHA256):
     path = directory / f"{name}-{zone}.xml"
     receipt = path.with_suffix(".json")
     if receipt.exists():
         record = json.loads(receipt.read_bytes())
         if (record["request"] != query or record["source"] != API_URL or record["zone"] != zone
-                or record["plan_sha256"] != PLAN_SHA256 or record["window"] != name):
+                or record["plan_sha256"] != plan_sha256 or record["window"] != name):
             raise ValueError("Receipt differs from the frozen request")
         if "sha256" in record:
             raw = path.read_bytes()
@@ -122,7 +122,7 @@ def _capture(directory, name, zone, query, token):
         raise ValueError("Unreceipted source archive")
     if not token:
         raise ValueError("ENTSOE_API_KEY is needed to retrieve missing documents")
-    record = {"source": API_URL, "request": query, "zone": zone, "window": name, "plan_sha256": PLAN_SHA256}
+    record = {"source": API_URL, "request": query, "zone": zone, "window": name, "plan_sha256": plan_sha256}
     try:
         response = requests.get(API_URL, params={**query, "securityToken": token},
                                 timeout=(8, 35), allow_redirects=False)

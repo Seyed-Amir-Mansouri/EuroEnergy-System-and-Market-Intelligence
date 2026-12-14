@@ -8,11 +8,14 @@ from pathlib import Path
 import pandas as pd
 
 from euroenergy.bidding_zones import BIDDING_ZONE_EIC
-from euroenergy.grid_zones import run_grid_zone_crosswalk
-from euroenergy.independent_panel import INVENTORY_SHA, PLAN, load_panel
+from euroenergy.grid_zones import load_grid_with_country_assignments, run_grid_zone_crosswalk
+from euroenergy.independent_panel import PLAN, load_panel
+from euroenergy.nordic_panel import load_nordic_panel
+from euroenergy.nordic_plan import NORDIC_SHA256, read_nordic_plan
 from euroenergy.sources import _sha256
 from euroenergy.validation_plan import PLAN_SHA256, check_geography, read_plan
 from euroenergy.zonal_inputs import check_registry_portfolio, read_registry
+from euroenergy.zonal_replay import _assign_grid
 
 
 COUNTRIES = {"NO": "norway", "SE": "sweden", "DK": "denmark", "IT": "italy"}
@@ -38,7 +41,7 @@ def _registry(root, country, window, panel):
     citations = [SDAC] + ([NORDIC] if country != "IT" else []) + ([STATNETT] if country == "NO" else [])
     spec["source_refs"] = list(dict.fromkeys(spec["source_refs"] + citations))
     spec.update(valid_from_utc=window["calibration_start"], valid_to_utc=window["end_exclusive"],
-                study_window=panel.window, plan_sha256=PLAN_SHA256, archive_sha256=INVENTORY_SHA,
+                study_window=panel.window, plan_sha256=panel.plan_sha256, archive_sha256=panel.inventory_sha256,
                 bidding_zone_evidence=evidence, usage="retrospective_reconstruction",
                 geography_basis="Frozen geographic candidates and documented terminal exceptions",
                 corridor_basis="Fixed model links. A44 does not verify physical boundaries or transfer limits.")
@@ -61,8 +64,9 @@ def _assignments(source, output, windows, basis):
     pd.concat(inputs, ignore_index=True).to_csv(output, mode="x", index=False, lineterminator="\n")
 
 
-def prepare(root, output):
-    plan = read_plan(PLAN)
+def prepare(root, output, *, nordic=False):
+    plan = read_nordic_plan() if nordic else read_plan(PLAN)
+    loader = load_nordic_panel if nordic else load_panel
     windows = {n: v for n, v in plan["windows"].items() if v["role"] == "independent"}
     output.mkdir(parents=True, exist_ok=False)
     norwegian = root / "raw/pilot-market-geography/norway-march-2026"
@@ -79,7 +83,7 @@ def prepare(root, output):
     registries = []
     for period, window in windows.items():
         first, start, end = [pd.Timestamp(window[k]) for k in ("calibration_start", "start", "end_exclusive")]
-        panel = load_panel(root, pd.date_range(first, end, freq="15min", inclusive="left"), start)
+        panel = loader(root, pd.date_range(first, end, freq="15min", inclusive="left"), start)
         specs = [_registry(root, c, window, panel) for c in COUNTRIES]
         check_registry_portfolio(specs, first, end)
         folder = output / period
@@ -90,13 +94,13 @@ def prepare(root, output):
             with path.open("x", encoding="utf-8", newline="\n") as file:
                 file.write(json.dumps(spec, indent=2, allow_nan=False) + "\n")
             registries.append(path)
-    report = check_geography(plan, registries, correction)
+    report = check_geography(plan, registries, correction, plan_sha256=NORDIC_SHA256 if nordic else PLAN_SHA256)
     report["windows"] = {name: report["windows"][name] for name in windows}
     return report
 
 
-def crosswalks(root, output):
-    plan = read_plan(PLAN)
+def crosswalks(root, output, *, nordic=False):
+    plan = read_nordic_plan() if nordic else read_plan(PLAN)
     for period, window in plan["windows"].items():
         if window["role"] != "independent":
             continue
@@ -108,16 +112,70 @@ def crosswalks(root, output):
             )
 
 
+def verify_assignments(root, output, *, nordic=False):
+    """Rebuild the four assignments and distinguish evidence from network inference."""
+    from euroenergy.italian_replay import italian_grid
+
+    plan = read_nordic_plan() if nordic else read_plan(PLAN)
+    digest = NORDIC_SHA256 if nordic else PLAN_SHA256
+    correction = output / "country-assignments.csv"
+    windows = {key: w for key, w in plan["windows"].items() if w["role"] == "independent"}
+    registries = [output / w / f"{c}.json" for w in windows for c in COUNTRIES]
+    audit = check_geography(plan, registries, correction, plan_sha256=digest)
+    audit["windows"] = {key: audit["windows"][key] for key in windows}
+    if audit != json.loads((output / "registry-check.json").read_bytes()):
+        raise ValueError("Changed geography manifest")
+    audit["scope"] = ("Replay network after electrical country corrections. Geographic matches and adjacency "
+                      "inferences remain unconfirmed. Excludes the French SACOI transit bus from Italian counts.")
+    for window, span in audit["windows"].items():
+        if not span["dated_metadata_complete"]:
+            raise ValueError("Incomplete dated registries")
+        first, end = pd.Timestamp(span["calibration_start"]), pd.Timestamp(span["end_exclusive"])
+        grid_dir = root / "grid"
+        grid, _ = load_grid_with_country_assignments(grid_dir, correction, first, end)
+        areas = span["assignments"] = {}
+        for country in COUNTRIES:
+            path = output / window
+            spec, _ = read_registry(path / f"{country}.json")
+            assign = italian_grid if country == "IT" else _assign_grid
+            grid, evidence = assign(grid, grid_dir, path / f"{country}-grid", spec, first, end)
+            buses = grid.buses.loc[grid.buses.country.eq(country)]
+            inferred = evidence["inferred_from_domestic_connectivity"]
+            terminals = evidence["electrical_terminals"]
+            cuts = evidence.get("zero_injection_cut_sides", {})
+            cuts = {k: v for k, v in cuts.items() if k in buses.index}
+            total = evidence["geographic_buses"] + len(terminals) + len(inferred) + len(cuts)
+            if (total != len(buses) or not buses.area.isin(spec["zones"]).all()
+                    or spec["plan_sha256"] != digest or spec["study_window"] != window):
+                raise ValueError("Incomplete or inconsistent bus assignment")
+            areas[country] = {
+                "network_buses": len(buses), "crosswalk_sha256": evidence["crosswalk_sha256"],
+                "buses_per_zone": evidence["buses_per_zone"], "electrical_terminals": terminals,
+                "geographic_candidates": evidence["geographic_buses"],
+                "inferred_from_domestic_connectivity": dict(sorted(inferred.items())),
+                "zero_injection_reporting_cuts": cuts, "unresolved": 0,
+            }
+    return audit
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--crosswalks", action="store_true", help="Build crosswalks from previously prepared inputs")
+    parser.add_argument("--nordic", action="store_true", help="Use the frozen August and October plan")
+    phase = parser.add_mutually_exclusive_group()
+    phase.add_argument("--crosswalks", action="store_true", help="Build crosswalks from previously prepared inputs")
+    phase.add_argument("--verify-assignments", type=Path, help="Write an offline assignment audit")
     args = parser.parse_args()
-    if args.crosswalks:
-        crosswalks(args.root, args.output)
+    if args.verify_assignments:
+        audit = verify_assignments(args.root, args.output, nordic=args.nordic)
+        args.verify_assignments.parent.mkdir(exist_ok=True, parents=True)
+        with args.verify_assignments.open("x", encoding="utf-8", newline="\n") as file:
+            file.write(json.dumps(audit, indent=2, allow_nan=False, sort_keys=True) + "\n")
+    elif args.crosswalks:
+        crosswalks(args.root, args.output, nordic=args.nordic)
     else:
-        audit = prepare(args.root, args.output)
+        audit = prepare(args.root, args.output, nordic=args.nordic)
         with (args.output / "registry-check.json").open("x", encoding="utf-8") as file:
             file.write(json.dumps(audit, indent=2, allow_nan=False) + "\n")
         print({name: row["dated_metadata_complete"] for name, row in audit["windows"].items()})

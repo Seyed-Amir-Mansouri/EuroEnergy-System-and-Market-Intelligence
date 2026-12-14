@@ -9,6 +9,30 @@ All periods start at 00:00 UTC and include the last date shown. Each week has 67
 | 17–23 August | 24–30 August | 81,520 | 24,864 | 0 |
 | 12–18 October | 19–25 October | 71,092 | 24,324 | 540 |
 
+## Native observations and grid assignments
+
+The [ENTSO-E inventory](benchmarks/nordic-independent-entsoe-2026.json) verifies 76 A44 day-ahead price documents and 32 A31 Italian capacity documents, with 1,344 native quarter hours each. These include the calibration weeks. The importer checks the document and receipt hashes, zone identifiers, units, auction sequence, revisions and every delivery interval. It uses only the preceding week for price calibration.
+
+The [bus audit](benchmarks/nordic-independent-geography-2026.json) checks both periods against the operating replay network. The counts below are identical in both windows. The electrical corrections put Utsjoki in Finland and preserve the two Norwegian terminal assignments. The Messina cut is a zero-injection reporting choice. The separate French SACOI transit bus is outside these country counts. A complete computational mapping leaves the polygon and inferred assignments unconfirmed.
+
+| Country | Buses | Electrical terminal evidence | Polygon candidates | Connectivity inferences | Reporting cuts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Norway | 294 | 2 | 286 | 6 | 0 |
+| Sweden | 215 | 0 | 205 | 10 | 0 |
+| Denmark | 60 | 0 | 43 | 17 | 0 |
+| Italy | 592 | 0 | 583 | 8 | 1 |
+
+Use the [earlier replay prerequisites](independent-replay.md#reproduction) and the original local geographic sources. The first command runs offline. Add `--acquire` for missing ENTSO-E files and set `ENTSOE_API_KEY` locally. Use `--attempts 2` on a later pass to retain and retry transient failures. A new response can have a new identity and cannot replace a pinned snapshot. Build registries and crosswalks into a fresh directory only. The final verification can be repeated independently.
+
+```powershell
+$geo = 'data/local/nordic-independent-2026'
+$out = 'outputs/data-foundation/nordic-independent-2026'
+python -m euroenergy.nordic_panel --output "$out/entsoe-check.json"
+python -m scripts.prepare_independent_geography --nordic --output $geo
+python -m scripts.prepare_independent_geography --nordic --output $geo --crosswalks
+python -m scripts.prepare_independent_geography --nordic --output $geo --verify-assignments "$out/assignments.json"
+```
+
 ## Market constraints and physical projections
 
 The [JAO audit](benchmarks/nordic-independent-jao-2026.json) checks 252 batches including 31 net position coordinates and 37 border monitors in both directions. Only the nonredundant constraints and border coefficients from the final capacity calculation can enter the simulation and projection. The published positions and flows are for later validation. Their archive checks establish delivery coverage and file integrity. They do not measure market or meter accuracy.

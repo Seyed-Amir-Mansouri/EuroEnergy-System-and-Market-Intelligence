@@ -39,7 +39,8 @@ def _select_window(plan, timeline, start):
         required = pd.date_range(window["calibration_start"], window["end_exclusive"], freq=STEP, inclusive="left")
         if timeline.equals(required):
             return name
-    raise ValueError("Independent inputs require the exact July or November calibration and replay weeks")
+    names = " or ".join(k.title() for k, w in plan["windows"].items() if w["role"] == "independent")
+    raise ValueError(f"Independent inputs require the exact {names} calibration and replay weeks")
 
 
 def _block(period, curve, field, *, minutes=15):
@@ -69,14 +70,14 @@ def _block(period, curve, field, *, minutes=15):
     return pd.Series(values.to_numpy(), index=index)
 
 
-def _document(directory, window, key, query, expected, timeline):
+def _document(directory, window, key, query, expected, timeline, *, plan_sha256=PLAN_SHA256):
     path = directory / f"{window}-{key}.xml"
     raw, receipt_bytes = path.read_bytes(), path.with_suffix(".json").read_bytes()
     receipt = json.loads(receipt_bytes)
     if (hashlib.sha256(raw).hexdigest() != expected or receipt["sha256"] != expected
             or receipt["request"] != query or receipt["window"] != window or receipt["zone"] != key
             or receipt["http_status"] != 200 or "issue" in receipt or receipt["source"] != API_URL
-            or receipt["plan_sha256"] != PLAN_SHA256):
+            or receipt["plan_sha256"] != plan_sha256):
         raise ValueError(f"{window} {key} source, receipt or delivery request changed")
     meta = _periods(raw, key, query)
     retrieved = pd.Timestamp(receipt["retrieved_utc"])
@@ -108,6 +109,8 @@ class IndependentPanel:
     prices: pd.DataFrame
     capacities: pd.DataFrame
     documents: dict
+    inventory_sha256: str = INVENTORY_SHA
+    plan_sha256: str = PLAN_SHA256
 
     def price_series(self, *, calibration):
         prices = self.prices.loc[self.prices.index < self.start] if calibration else self.prices
@@ -119,7 +122,7 @@ class IndependentPanel:
         bounds = _bounds(self.capacities.loc[study], internal_pairs(spec))
         return bounds, {
             "source": "ENTSO-E Web API A31", "unit": "MW", "native_minutes": 15, "window": self.window,
-            "inventory_sha256": INVENTORY_SHA, "directions": self.documents["italian-capacity"],
+            "inventory_sha256": self.inventory_sha256, "directions": self.documents["italian-capacity"],
             "commercial_legs": 8, "sacoi": "Minimum directional offer across IT-SACODC",
         }
 
@@ -139,8 +142,8 @@ class IndependentPanel:
             raise ValueError(f"Unrepresented independent zones {sorted(set(self.prices) - represented)}")
         clock = self.prices.index
         evidence = {
-            "schema_version": 2, "source_id": SOURCE_ID, "source_sha256": INVENTORY_SHA, "window": self.window,
-            "plan_sha256": PLAN_SHA256, "role": "retrospective_validation_only", "reuse": RIGHTS,
+            "schema_version": 2, "source_id": SOURCE_ID, "source_sha256": self.inventory_sha256, "window": self.window,
+            "plan_sha256": self.plan_sha256, "role": "retrospective_validation_only", "reuse": RIGHTS,
             "start_utc": clock[0].isoformat(), "end_exclusive_utc": (clock[-1]+STEP).isoformat(),
             "unit": "EUR/MWh", "first_publication_verified": False, "complete_revision_history": False, "zones": {},
         }
@@ -179,11 +182,24 @@ def load_panel(root, timeline, start, *, plan_path=PLAN, inventory_path=INVENTOR
     return IndependentPanel(name, start, matrices["prices"], matrices["italian-capacity"], documents)
 
 
+def select_panel(timeline, start):
+    """Resolve a complete frozen timeline before opening any observation files."""
+    from euroenergy.nordic_plan import read_nordic_plan
+
+    nordic = read_nordic_plan()
+    if any(pd.Timestamp(w["start"]) == start for w in nordic["windows"].values()):
+        from euroenergy.nordic_panel import load_nordic_panel
+
+        return _select_window(nordic, timeline, start), load_nordic_panel
+    return _select_window(read_plan(PLAN), timeline, start), load_panel
+
+
 def recheck_panel(root, replay_dir, summary):
     """Rebuild the observation export from the original documents before using it as a benchmark."""
     first, start, end = [pd.Timestamp(summary[k]) for k in ("calibration_start", "start", "end_exclusive")]
     timeline = pd.date_range(first, end, freq=STEP, inclusive="left")
-    panel = load_panel(root, timeline, start)
+    _, loader = select_panel(timeline, start)
+    panel = loader(root, timeline, start)
     if panel.window == "november":
         from euroenergy.danish_replay import november_denmark
         from euroenergy.sources import market_folder
