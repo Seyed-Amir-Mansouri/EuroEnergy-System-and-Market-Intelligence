@@ -37,6 +37,7 @@ from euroenergy.rte_assets import run_rte_asset_audit
 from euroenergy.scarcity import run_scarcity_audit
 from euroenergy.scenario_adequacy import screen_scenario_adequacy
 from euroenergy.scenario_audit import audit_scenario_archive
+from euroenergy.scenario_checkpoint import recover_scenario_checkpoint
 from euroenergy.scenario_compare import compare_scenarios
 from euroenergy.scenario_grid import run_forecast_grid_check, run_scenario_grid_check, seed_scenario_from_replay
 from euroenergy.scenario_run import export_scenario_archive, run_chronological_scenario
@@ -69,6 +70,7 @@ def main():
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
+    recover = commands.add_parser("scenario-recover", help="Recover committed results from an interrupted compact scenario")
     extract = commands.add_parser("scenario-export", help="Export a window of a compact scenario archive to CSV")
     audit = commands.add_parser("scenario-audit", help="Verify committed dispatch and constraints in a compact scenario archive")
     compare = commands.add_parser("scenario-compare", help="Compare paired compact scenarios by market area")
@@ -195,6 +197,9 @@ def main():
     seed.add_argument("--start", required=True, help="First valid UTC quarter-hour for the scenario")
     seed.add_argument("--output", required=True, help="Scenario configuration file")
     scenario.add_argument("--compact", action="store_true", help="Write an exact window archive with a UTC index")
+    recover.add_argument("--staging-dir", required=True, help="Interrupted scenario's staging directory")
+    recover.add_argument("--inputs", required=True, help="Original scenario configuration file")
+    recover.add_argument("--output", required=True, help="New checkpoint directory for --resume-from")
     extract.add_argument("--scenario-dir", required=True, help="Compact scenario archive directory")
     extract.add_argument("--inputs", required=True, help="Original scenario configuration file")
     extract.add_argument("--start", required=True)
@@ -528,6 +533,12 @@ def main():
             summary = export_scenario_archive(args.scenario_dir, args.inputs, args.output, args.start, args.end)
         except (OSError, ValueError, KeyError) as error:
             extract.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "scenario-recover":
+        try:
+            summary = recover_scenario_checkpoint(args.staging_dir, args.inputs, args.output)
+        except (OSError, ValueError, KeyError) as error:
+            recover.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-audit":
         try:

@@ -36,6 +36,7 @@ RESERVOIR_DEFICIT_FIELD = "reservoir_minimum_deficit_mwh"
 MARKET_INPUT_FIELDS = ("demand", "available", "lower", "upper")
 ARCHIVE_NAME = "scenario_windows.zip"
 INDEX_NAME = "window_index.csv"
+PROGRESS_NAME = "committed_window.json"
 STORE_COLUMNS = [
     "area", "kind", "charge_mw", "discharge_mw", "energy_mwh", "initial_mwh",
     "charge_efficiency", "discharge_efficiency", "retained_value_eur_per_mwh",
@@ -393,6 +394,16 @@ def _save_compact_checkpoint(staging, output, settings, progress):
     return checkpoint
 
 
+def _record_compact_progress(staging, settings, progress, archive_stream, index_stream):
+    archive_stream.flush()
+    index_stream.flush()
+    record = {"settings": settings, "progress": progress,
+              "archive_bytes": archive_stream.tell(), "index_bytes": index_stream.buffer.tell()}
+    pending = staging / f"{PROGRESS_NAME}.pending"
+    pending.write_text(json.dumps(record, allow_nan=False) + "\n", encoding="utf-8")
+    pending.replace(staging / PROGRESS_NAME)
+
+
 def _restore_compact_checkpoint(source, settings, timeline):
     source = Path(source)
     manifest = json.loads((source / "checkpoint.json").read_text(encoding="utf-8"))
@@ -567,6 +578,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         offers.index[offer]: 0.0 for caps in weighted_daily_hours.values() for offer in caps
     })
     zone_for_offer = market.areas.get_indexer(offers.area)
+    committed_progress = progress
     with TemporaryDirectory(prefix="scenario-", dir=output) as temp:
         temp = Path(temp)
         with ExitStack() as stack:
@@ -576,11 +588,14 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                     for name in filenames:
                         copyfile(checkpoint / name, temp / name)
                 mode = "a" if checkpoint is not None else "w"
-                archive = stack.enter_context(ZipFile(temp / ARCHIVE_NAME, mode, ZIP_DEFLATED, compresslevel=3))
+                archive_stream = stack.enter_context((temp / ARCHIVE_NAME).open("r+b" if checkpoint else "w+b"))
+                archive = stack.enter_context(ZipFile(archive_stream, mode, ZIP_DEFLATED, compresslevel=3))
                 index_stream = stack.enter_context((temp / INDEX_NAME).open(mode, encoding="utf-8", newline=""))
                 index = csv.writer(index_stream)
                 if checkpoint is None:
                     index.writerow(("utc_start", "intervals", "window"))
+                else:
+                    _record_compact_progress(temp, settings, committed_progress, archive_stream, index_stream)
             else:
                 streams = {name: stack.enter_context(gzip.open(temp / filename, "wt", compresslevel=3,
                                                               encoding="utf-8", newline=""))
@@ -678,21 +693,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                             recovery = ""
                             if compact and offset:
                                 stack.close()
-                                saved = _save_compact_checkpoint(temp, output, settings, {
-                                    "offset": offset, "initial": initial.tolist(), "solved": solved, "reused": reused,
-                                    "mixed_integer": mixed_integer, "hourly_windows": hourly_windows, "unserved": unserved,
-                                    "maximum_residual": maximum_residual, "artificial_balance": artificial_balance,
-                                    "artificial_intervals": artificial_intervals, "renewable_mwh": renewable_mwh,
-                                    "renewable_value": renewable_value, "response_mwh": response_mwh,
-                                    "used_daily_quarters": used_daily_quarters, "limited_demand_response_hours": limited_hours,
-                                    "used_daily_weighted_hours": used_daily_weighted_hours,
-                                    "weighted_demand_response_hours": weighted_hours,
-                                    "maximum_integer_gap": maximum_integer_gap,
-                                    "certified_response_windows": certified_response_windows,
-                                    "storage_roundoff": storage_roundoff, "target_deficit": target_deficit.tolist(),
-                                    "target_peak": target_peak.tolist(),
-                                    "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
-                                })
+                                saved = _save_compact_checkpoint(temp, output, settings, committed_progress)
                                 recovery = f"\nResume from {saved}."
                             raise ValueError(f"{timeline[offset].isoformat()}: {error}{recovery}") from error
                     solved += 1
@@ -727,7 +728,6 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 data = {field: result[field][:n] for field in window_fields}
                 if compact:
                     index.writerow((timeline[offset].strftime("%Y-%m-%dT%H:%M:%SZ"), n, window))
-                    index_stream.flush()
                 else:
                     batch.append((data, [demand[:n], availability[:n], lower[:n], upper[:n]]))
                     if len(batch) == 30 or offset + n == len(timeline):
@@ -774,6 +774,23 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         earlier = used_daily_weighted_hours.get(limit.offer, 0) if limit.start == 0 else 0
                         next_weighted_hours[limit.offer] = earlier + committed
                 used_daily_weighted_hours = next_weighted_hours
+                if compact and offset + n < len(timeline):
+                    committed_progress = {
+                        "offset": offset + n, "initial": initial.tolist(), "solved": solved, "reused": reused,
+                        "mixed_integer": mixed_integer, "hourly_windows": hourly_windows, "unserved": unserved,
+                        "maximum_residual": maximum_residual, "artificial_balance": artificial_balance,
+                        "artificial_intervals": artificial_intervals, "renewable_mwh": renewable_mwh,
+                        "renewable_value": renewable_value, "response_mwh": response_mwh,
+                        "used_daily_quarters": used_daily_quarters, "limited_demand_response_hours": limited_hours,
+                        "used_daily_weighted_hours": used_daily_weighted_hours,
+                        "weighted_demand_response_hours": weighted_hours,
+                        "maximum_integer_gap": maximum_integer_gap,
+                        "certified_response_windows": certified_response_windows,
+                        "storage_roundoff": storage_roundoff, "target_deficit": target_deficit.tolist(),
+                        "target_peak": target_peak.tolist(),
+                        "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
+                    }
+                    _record_compact_progress(temp, settings, committed_progress, archive_stream, index_stream)
         report = {
             "study": "conditional_chronological_scenario", "name": config["name"], "basis": config["basis"],
             "variants": list(variants),

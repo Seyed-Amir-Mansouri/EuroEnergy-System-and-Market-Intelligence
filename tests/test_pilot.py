@@ -2,6 +2,7 @@ import gzip
 import json
 from io import BytesIO
 from pathlib import Path
+from shutil import copytree
 from types import SimpleNamespace
 from zipfile import ZipFile
 
@@ -9,6 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from euroenergy import scenario_run
 from euroenergy.chronological import ChronologicalMarket, DailyActivationLimit, DailyWeightedActivationLimit
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
@@ -16,6 +18,7 @@ from euroenergy.forecast_benchmark import ACTUAL, STRUCTURAL, _score, run_foreca
 from euroenergy.grid import Grid
 from euroenergy.price_drivers import run_price_driver_study
 from euroenergy.scenario_audit import audit_scenario_archive
+from euroenergy.scenario_checkpoint import recover_scenario_checkpoint
 from euroenergy.scenario_grid import run_scenario_grid_check, seed_scenario_from_replay
 from euroenergy.scenario_run import (
     _solve_identical_hours, _storage_minimum_envelope, _stores, export_scenario_archive, run_chronological_scenario,
@@ -269,6 +272,52 @@ def test_compact_scenario_resumes_with_the_same_committed_dispatch(tmp_path, mon
     with ZipFile(output / "scenario_windows.zip") as resumed, ZipFile(baseline / "scenario_windows.zip") as full:
         assert resumed.namelist() == full.namelist()
         for member in resumed.namelist():
+            assert resumed.read(member) == full.read(member)
+
+
+def test_compact_recovery_discards_tail_beyond_the_committed_window(tmp_path, monkeypatch):
+    start, stop = "2027-01-01T23:00Z", "2027-01-04T00:00Z"
+    inputs = Path(__file__).parents[1] / "data" / "illustrative-scenario.json"
+    baseline = tmp_path / "baseline"
+    expected = run_chronological_scenario(inputs, baseline, start, stop, compact=True, use_cache=False)
+    record_progress = scenario_run._record_compact_progress
+    snapshot = tmp_path / "stopped"
+
+    def copy_staged_run(staging, *args):
+        record_progress(staging, *args)
+        copytree(staging, snapshot)
+        for name in (scenario_run.ARCHIVE_NAME, scenario_run.INDEX_NAME):
+            with (snapshot / name).open("ab") as stream:
+                stream.write(b"partial write after the last commit")
+        raise RuntimeError("Stopped after journal commit")
+
+    with monkeypatch.context() as context:
+        context.setattr(scenario_run, "_record_compact_progress", copy_staged_run)
+        with pytest.raises(RuntimeError, match="Stopped after journal commit"):
+            run_chronological_scenario(inputs, tmp_path / "interrupted", start, stop, compact=True, use_cache=False)
+
+    corrupt = tmp_path / "corrupt"
+    copytree(snapshot, corrupt)
+    with (corrupt / scenario_run.ARCHIVE_NAME).open("r+b") as stream:
+        stream.write(b"bad!")
+    with pytest.raises(ValueError, match="invalid compact archive header"):
+        recover_scenario_checkpoint(corrupt, inputs, tmp_path / "invalid-checkpoint")
+    assert not (tmp_path / "invalid-checkpoint").exists()
+
+    checkpoint = tmp_path / "checkpoint"
+    receipt = recover_scenario_checkpoint(snapshot, inputs, checkpoint)
+    assert receipt["committed_quarters"] == 96
+    assert receipt["resumes_at_utc"] == "2027-01-02T23:00:00+00:00"
+    assert (snapshot / scenario_run.INDEX_NAME).read_bytes().endswith(b"partial write after the last commit")
+    output = tmp_path / "resumed"
+    actual = run_chronological_scenario(inputs, output, start, stop, compact=True, use_cache=False, resume_from=checkpoint)
+    assert {key: value for key, value in actual.items() if key != "runtime_seconds"} == {
+        key: value for key, value in expected.items() if key != "runtime_seconds"
+    }
+    assert (output / scenario_run.INDEX_NAME).read_bytes() == (baseline / scenario_run.INDEX_NAME).read_bytes()
+    with ZipFile(output / scenario_run.ARCHIVE_NAME) as resumed, ZipFile(baseline / scenario_run.ARCHIVE_NAME) as full:
+        assert resumed.namelist() == full.namelist()
+        for member in full.namelist():
             assert resumed.read(member) == full.read(member)
 
 
