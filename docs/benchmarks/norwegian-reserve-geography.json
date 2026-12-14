@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "basis": "retrospective_planning_sensitivity",
+  "registry_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+  "2040_WS065_sha256": "b1e70c74f63147dfb9e73e02c995e167df93b70e79e675316d45d9cd43ba2047",
+  "years": {
+    "2040": {
+      "inputs": {
+        "schema_version": 1,
+        "role": "retrospective_planning_sensitivity",
+        "store": "NOS3:HRI",
+        "original": {
+          "source_zone": "NO3",
+          "sunday_fractions": {
+            "2040-02-26": 0.30590287,
+            "2040-03-04": 0.263781,
+            "2040-03-11": 0.23605622,
+            "2040-03-18": 0.21719833,
+            "2040-03-25": 0.20162539,
+            "2040-04-01": 0.18070349,
+            "2040-04-08": 0.15647233
+          },
+          "checkpoints": 33,
+          "capped": 0,
+          "first_target_mwh": 3753878.152281503
+        },
+        "corrected": {
+          "source_zone": "NO5",
+          "sunday_fractions": {
+            "2040-02-26": 0.3099249,
+            "2040-03-04": 0.27104545,
+            "2040-03-11": 0.25019863,
+            "2040-03-18": 0.23123723,
+            "2040-03-25": 0.19894584,
+            "2040-04-01": 0.17508806,
+            "2040-04-08": 0.15361676
+          },
+          "checkpoints": 33,
+          "capped": 0,
+          "first_target_mwh": 3832128.1119716107
+        },
+        "nve_sha256": {
+          "HentOffentligData": "c589d4c2678832358c11209c00ed57bfc50a40aa68901da5ed66ae04a6078001",
+          "HentOmr\u00e5der": "9d82f9ef35a2e5c0242142b031337e8e3a0d4d9eb8ae7ccc072e7c00b001ebec"
+        },
+        "original_input_sha256": "d23cb810f3861752b6467fccad3b82927e3f5330bea0dddb3565255af885a23f",
+        "corrected_input_sha256": "47c19747b38ae5414174756c5cb1e8877ad5cdd0fbf3696d851cbf3e4d1b16f4",
+        "reference_years": [
+          1995,
+          2025
+        ],
+        "measured_weeks_per_area": 1617,
+        "above_nameplate": {
+          "NO1": [
+            "2000-10-22",
+            "2023-08-13",
+            "2023-08-27"
+          ]
+        },
+        "maximum_change_mwh": 188369.8523400072,
+        "changed_targets": 33,
+        "start": "2040-03-01T00:00:00+00:00",
+        "score_end_exclusive": "2040-04-01T00:00Z",
+        "end": "2040-04-03T00:00:00+00:00"
+      },
+      "maximum_hard_input_differences": {
+        "demand": 0,
+        "available": 0,
+        "lower": 0,
+        "upper": 0,
+        "charge_limit_mw": 0,
+        "discharge_limit_mw": 0,
+        "minimum_energy_mwh": 8.195638656616211e-08,
+        "maximum_energy_mwh": 0,
+        "inflow_mw": 0,
+        "initial_mwh": 0
+      },
+      "runs": {
+        "control": {
+          "archive_sha256": "caeafccb79851b2283d6d97e91eccdf5ee8de22e7f837544ab79d808cbbb530e",
+          "index_sha256": "6a67fd479107070c13e20f6b53a15af430a8925448a8a188738e184b57d34949",
+          "configuration_sha256": "b5905f36dcc880a749c398a44d2cf6ed93bebfd2cf2e350fa26d484e8e348bc5",
+          "physical_residuals": {
+            "max_market_balance_residual_mw": 5.820766091346741e-11,
+            "max_market_bound_difference_mw": 9.793438948690891e-09,
+            "max_storage_balance_residual_mwh": 3.24592974720872e-09,
+            "max_energy_bound_difference_mwh": 7.380731403827667e-08,
+            "max_storage_power_bound_difference_mw": 9.89898580883164e-08,
+            "max_simultaneous_storage_mw": 0.0,
+            "max_interwindow_energy_difference_mwh": 9.094947017729282e-13
+          },
+          "soft_reserve_full_period": {
+            "checkpoints": 0,
+            "penalty_eur_per_mwh": 30.0,
+            "total_checkpoint_deficit_mwh": 0.0,
+            "maximum_checkpoint_deficit_mwh": 0.0,
+            "checkpoint_penalty_eur": 0.0
+          },
+          "march": {
+            "quarters": 2976,
+            "unserved_mwh": 72537.84534005223,
+            "nos3_unserved_mwh": 72537.84534005223,
+            "nos3_mean_eur_per_mwh": 1714.065264557291,
+            "end_stock_mwh": 1588488.042728653,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0,
+            "WS065": {
+              "nos3_mae_eur_per_mwh": 1676.4091814735652,
+              "eu27_native_load_mwh": 294732758.57699996,
+              "eu27_mae_eur_per_mwh": 36.83078400545754,
+              "native_areas": 39
+            }
+          },
+          "april_1_2": {
+            "quarters": 192,
+            "unserved_mwh": 617.3017276085836,
+            "nos3_unserved_mwh": 617.3017276085836,
+            "nos3_mean_eur_per_mwh": 873.089583333333,
+            "end_stock_mwh": 1525610.3192181438,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          }
+        },
+        "NO3": {
+          "archive_sha256": "a24f46bc1d0770d3c69819aafcbd105e92a24aa3c9f49184b4c782ba76263542",
+          "index_sha256": "6a67fd479107070c13e20f6b53a15af430a8925448a8a188738e184b57d34949",
+          "configuration_sha256": "d23cb810f3861752b6467fccad3b82927e3f5330bea0dddb3565255af885a23f",
+          "physical_residuals": {
+            "max_market_balance_residual_mw": 1.964508555829525e-10,
+            "max_market_bound_difference_mw": 1.4956640370655805e-08,
+            "max_storage_balance_residual_mwh": 3.24592974720872e-09,
+            "max_energy_bound_difference_mwh": 6.111804395914078e-08,
+            "max_storage_power_bound_difference_mw": 9.173527359962463e-08,
+            "max_simultaneous_storage_mw": 0.0,
+            "max_interwindow_energy_difference_mwh": 2.842170943040401e-14
+          },
+          "soft_reserve_full_period": {
+            "checkpoints": 33,
+            "penalty_eur_per_mwh": 30.0,
+            "total_checkpoint_deficit_mwh": 30887200.98196351,
+            "maximum_checkpoint_deficit_mwh": 1371822.0407573762,
+            "checkpoint_penalty_eur": 926616029.4589057
+          },
+          "march": {
+            "quarters": 2976,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 91.3611035764376,
+            "end_stock_mwh": 1722900.5046747162,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0,
+            "WS065": {
+              "nos3_mae_eur_per_mwh": 13.706129880659189,
+              "eu27_native_load_mwh": 294732758.57699996,
+              "eu27_mae_eur_per_mwh": 36.72713390132636,
+              "native_areas": 39
+            }
+          },
+          "april_1_2": {
+            "quarters": 192,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 58.56313405797101,
+            "end_stock_mwh": 1733842.3705464436,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          }
+        },
+        "NO5": {
+          "archive_sha256": "f611089960079dbd5d78c39088527fe672274dfd1884961e959ad2a38aaf33d2",
+          "index_sha256": "6a67fd479107070c13e20f6b53a15af430a8925448a8a188738e184b57d34949",
+          "configuration_sha256": "47c19747b38ae5414174756c5cb1e8877ad5cdd0fbf3696d851cbf3e4d1b16f4",
+          "physical_residuals": {
+            "max_market_balance_residual_mw": 8.731149137020111e-11,
+            "max_market_bound_difference_mw": 4.656612873077393e-10,
+            "max_storage_balance_residual_mwh": 3.24592974720872e-09,
+            "max_energy_bound_difference_mwh": 8.6831278167665e-08,
+            "max_storage_power_bound_difference_mw": 9.173527359962463e-08,
+            "max_simultaneous_storage_mw": 0.0,
+            "max_interwindow_energy_difference_mwh": 0.0
+          },
+          "soft_reserve_full_period": {
+            "checkpoints": 33,
+            "penalty_eur_per_mwh": 30.0,
+            "total_checkpoint_deficit_mwh": 33559620.09100657,
+            "maximum_checkpoint_deficit_mwh": 1450072.0004474837,
+            "checkpoint_penalty_eur": 1006788602.730197
+          },
+          "march": {
+            "quarters": 2976,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 91.3611035764376,
+            "end_stock_mwh": 1725342.8985618702,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0,
+            "WS065": {
+              "nos3_mae_eur_per_mwh": 13.706129880659189,
+              "eu27_native_load_mwh": 294732758.57699996,
+              "eu27_mae_eur_per_mwh": 36.78131978712314,
+              "native_areas": 39
+            }
+          },
+          "april_1_2": {
+            "quarters": 192,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 58.56313405797101,
+            "end_stock_mwh": 1736284.7644335977,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          }
+        }
+      },
+      "changed_march_price_cells_NO3_to_NO5": 6581
+    },
+    "2041": {
+      "inputs": {
+        "schema_version": 1,
+        "role": "retrospective_planning_sensitivity",
+        "store": "NOS3:HRI",
+        "original": {
+          "source_zone": "NO3",
+          "sunday_fractions": {
+            "2041-02-24": 0.30590287,
+            "2041-03-03": 0.263781,
+            "2041-03-10": 0.23605622,
+            "2041-03-17": 0.21719833,
+            "2041-03-24": 0.20162539,
+            "2041-03-31": 0.18070349,
+            "2041-04-07": 0.15647233
+          },
+          "checkpoints": 33,
+          "capped": 0,
+          "first_target_mwh": 3673729.2502789954
+        },
+        "corrected": {
+          "source_zone": "NO5",
+          "sunday_fractions": {
+            "2041-02-24": 0.3099249,
+            "2041-03-03": 0.27104545,
+            "2041-03-10": 0.25019863,
+            "2041-03-17": 0.23123723,
+            "2041-03-24": 0.19894584,
+            "2041-03-31": 0.17508806,
+            "2041-04-07": 0.15361676
+          },
+          "checkpoints": 33,
+          "capped": 0,
+          "first_target_mwh": 3758148.8411566773
+        },
+        "nve_sha256": {
+          "HentOffentligData": "c589d4c2678832358c11209c00ed57bfc50a40aa68901da5ed66ae04a6078001",
+          "HentOmr\u00e5der": "9d82f9ef35a2e5c0242142b031337e8e3a0d4d9eb8ae7ccc072e7c00b001ebec"
+        },
+        "original_input_sha256": "3974b95070bc3b9e396af9e110b8e7a63e4c43967b1069664fb022195eb5e6c0",
+        "corrected_input_sha256": "8bdd337ba616d00cb719e1bb19f834ccc2ba3b4a0396085942655c66b3e87220",
+        "reference_years": [
+          1995,
+          2025
+        ],
+        "measured_weeks_per_area": 1617,
+        "above_nameplate": {
+          "NO1": [
+            "2000-10-22",
+            "2023-08-13",
+            "2023-08-27"
+          ]
+        },
+        "maximum_change_mwh": 188369.8523400072,
+        "changed_targets": 33,
+        "start": "2041-03-01T00:00:00+00:00",
+        "score_end_exclusive": "2041-04-01T00:00Z",
+        "end": "2041-04-03T00:00:00+00:00"
+      },
+      "maximum_hard_input_differences": {
+        "demand": 0,
+        "available": 0,
+        "lower": 0,
+        "upper": 0,
+        "charge_limit_mw": 0,
+        "discharge_limit_mw": 0,
+        "minimum_energy_mwh": 1.4808028936386108e-07,
+        "maximum_energy_mwh": 0,
+        "inflow_mw": 0,
+        "initial_mwh": 0
+      },
+      "runs": {
+        "control": {
+          "archive_sha256": "0106c82e9773a1020812db8619067d708f2755afd36d764866d18714f2620e96",
+          "index_sha256": "443ea275077e7b8d19a9d720d5c1042e673e6f6bc6c4db158298bd84c9be48aa",
+          "configuration_sha256": "25777a41d78021589651089ee1748d9ca6d62242f35fad4b540a905dd79565e4",
+          "physical_residuals": {
+            "max_market_balance_residual_mw": 5.820766091346741e-11,
+            "max_market_bound_difference_mw": 2.4783730623312294e-10,
+            "max_storage_balance_residual_mwh": 3.136392479063943e-09,
+            "max_energy_bound_difference_mwh": 9.271025191992521e-08,
+            "max_storage_power_bound_difference_mw": 9.572249837219715e-08,
+            "max_simultaneous_storage_mw": 0.0,
+            "max_interwindow_energy_difference_mwh": 7.275957614183426e-12
+          },
+          "soft_reserve_full_period": {
+            "checkpoints": 0,
+            "penalty_eur_per_mwh": 30.0,
+            "total_checkpoint_deficit_mwh": 0.0,
+            "maximum_checkpoint_deficit_mwh": 0.0,
+            "checkpoint_penalty_eur": 0.0
+          },
+          "march": {
+            "quarters": 2976,
+            "unserved_mwh": 68132.38405202623,
+            "nos3_unserved_mwh": 68132.38405202623,
+            "nos3_mean_eur_per_mwh": 1321.411680458158,
+            "end_stock_mwh": 1597317.577993562,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          },
+          "april_1_2": {
+            "quarters": 192,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 30.009999999999994,
+            "end_stock_mwh": 1522558.776578816,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          }
+        },
+        "NO3": {
+          "archive_sha256": "63133d002d7612d2cdbddffae3d208a3689feda69ff6e6e4a2e9b0940423cf7a",
+          "index_sha256": "443ea275077e7b8d19a9d720d5c1042e673e6f6bc6c4db158298bd84c9be48aa",
+          "configuration_sha256": "3974b95070bc3b9e396af9e110b8e7a63e4c43967b1069664fb022195eb5e6c0",
+          "physical_residuals": {
+            "max_market_balance_residual_mw": 5.820766091346741e-11,
+            "max_market_bound_difference_mw": 4.841922418563627e-08,
+            "max_storage_balance_residual_mwh": 3.1654963095206767e-09,
+            "max_energy_bound_difference_mwh": 9.271025191992521e-08,
+            "max_storage_power_bound_difference_mw": 9.872019290924072e-08,
+            "max_simultaneous_storage_mw": 0.0,
+            "max_interwindow_energy_difference_mwh": 4.547473508864641e-13
+          },
+          "soft_reserve_full_period": {
+            "checkpoints": 33,
+            "penalty_eur_per_mwh": 30.0,
+            "total_checkpoint_deficit_mwh": 20954575.843667336,
+            "maximum_checkpoint_deficit_mwh": 1068153.6261159661,
+            "checkpoint_penalty_eur": 628637275.3100201
+          },
+          "march": {
+            "quarters": 2976,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 89.60829067321178,
+            "end_stock_mwh": 2046799.2853042637,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          },
+          "april_1_2": {
+            "quarters": 192,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 44.07770833333333,
+            "end_stock_mwh": 2058720.4062119022,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          }
+        },
+        "NO5": {
+          "archive_sha256": "91807ba73b26362b2bb4cdb285db2315686ba70abd6c7e23af75fb0c59fcfcc0",
+          "index_sha256": "443ea275077e7b8d19a9d720d5c1042e673e6f6bc6c4db158298bd84c9be48aa",
+          "configuration_sha256": "8bdd337ba616d00cb719e1bb19f834ccc2ba3b4a0396085942655c66b3e87220",
+          "physical_residuals": {
+            "max_market_balance_residual_mw": 5.820766091346741e-11,
+            "max_market_bound_difference_mw": 3.9932047002366744e-08,
+            "max_storage_balance_residual_mwh": 3.2132447813637555e-09,
+            "max_energy_bound_difference_mwh": 9.514042176306248e-08,
+            "max_storage_power_bound_difference_mw": 9.872019290924072e-08,
+            "max_simultaneous_storage_mw": 0.0,
+            "max_interwindow_energy_difference_mwh": 1.8189894035458565e-12
+          },
+          "soft_reserve_full_period": {
+            "checkpoints": 33,
+            "penalty_eur_per_mwh": 30.0,
+            "total_checkpoint_deficit_mwh": 23461301.0937799,
+            "maximum_checkpoint_deficit_mwh": 1152573.216993648,
+            "checkpoint_penalty_eur": 703839032.8133967
+          },
+          "march": {
+            "quarters": 2976,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 89.60829067321178,
+            "end_stock_mwh": 2046799.2853042637,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          },
+          "april_1_2": {
+            "quarters": 192,
+            "unserved_mwh": 0.0,
+            "nos3_unserved_mwh": 0.0,
+            "nos3_mean_eur_per_mwh": 44.13250905797101,
+            "end_stock_mwh": 2058720.4062119022,
+            "unmodelled_generation_mwh": 0.0,
+            "unmodelled_absorption_mwh": 0.0
+          }
+        }
+      },
+      "changed_march_price_cells_NO3_to_NO5": 9280
+    }
+  },
+  "provenance": {
+    "series": "NVE EL weekly Sunday fill fraction by electricity price area",
+    "sources": [
+      {
+        "metric": "HentOffentligData",
+        "url": "https://biapi.nve.no/magasinstatistikk/api/Magasinstatistikk/HentOffentligData",
+        "status": 200,
+        "bytes": 4094349,
+        "sha256": "c589d4c2678832358c11209c00ed57bfc50a40aa68901da5ed66ae04a6078001",
+        "retrieved_utc": "2026-12-04T11:45:25.8692326Z",
+        "licence": "Review publisher terms",
+        "publication_history_verified": false
+      },
+      {
+        "metric": "HentOmr\u00e5der",
+        "url": "https://biapi.nve.no/magasinstatistikk/api/Magasinstatistikk/HentOmr%C3%A5der",
+        "status": 200,
+        "bytes": 1734,
+        "sha256": "9d82f9ef35a2e5c0242142b031337e8e3a0d4d9eb8ae7ccc072e7c00b001ebec",
+        "retrieved_utc": "2026-12-04T11:45:26.1904971Z",
+        "licence": "Review publisher terms",
+        "publication_history_verified": false
+      }
+    ],
+    "first_sunday": "1995-01-08",
+    "last_sunday": "2025-12-28",
+    "weekly_values": 8085,
+    "seasonal_comparison_basis": "shared week number only, distinct weather and ISO calendars",
+    "legacy_seasonal_sha256": "043d8409a33339e5822d8ed01e3702d7fcd77ba7b3a8292c180d3b4b4b5a2a64",
+    "seasonal": {
+      "51": {
+        "archived_min_fraction": 0.535,
+        "NO3": {
+          "years": 31,
+          "minimum_fraction": 0.44505233,
+          "minimum_date": "2010-12-26",
+          "years_below_minimum": [
+            2010
+          ]
+        },
+        "NO5": {
+          "years": 31,
+          "minimum_fraction": 0.4922105,
+          "minimum_date": "2010-12-26",
+          "years_below_minimum": [
+            2002,
+            2010,
+            2021
+          ]
+        }
+      },
+      "52": {
+        "archived_min_fraction": 0.492,
+        "NO3": {
+          "years": 31,
+          "minimum_fraction": 0.42136863,
+          "minimum_date": "2011-01-02",
+          "years_below_minimum": [
+            2010
+          ]
+        },
+        "NO5": {
+          "years": 31,
+          "minimum_fraction": 0.4589346,
+          "minimum_date": "2011-01-02",
+          "years_below_minimum": [
+            2002,
+            2010
+          ]
+        }
+      },
+      "53": {
+        "archived_min_fraction": 0.459,
+        "NO3": {
+          "years": 5,
+          "minimum_fraction": 0.53126854,
+          "minimum_date": "2010-01-03",
+          "years_below_minimum": []
+        },
+        "NO5": {
+          "years": 5,
+          "minimum_fraction": 0.59574133,
+          "minimum_date": "2010-01-03",
+          "years_below_minimum": []
+        }
+      }
+    },
+    "affected_studies": {
+      "continuous-2040-march-nos3-observed-target.receipt.json": {
+        "sha256": "adbb88ac02a0b1a3cf084c1ff6038d15e6cb4dd60b2f2d97bf3f2593375894ca",
+        "original_area": "NO3",
+        "start": "2040-03-01T00:00:00+00:00",
+        "end_exclusive": "2040-04-03T00:00:00+00:00",
+        "NO5_rerun": true
+      },
+      "continuous-2041-march-nos3-observed-target.receipt.json": {
+        "sha256": "d60f6d6b1c3a852ffdda888a9df435f4c070c420072c8afafc032c3c190ee007",
+        "original_area": "NO3",
+        "start": "2041-03-01T00:00:00+00:00",
+        "end_exclusive": "2041-04-03T00:00:00+00:00",
+        "NO5_rerun": true
+      },
+      "continuous-2040-march-nos3-observed-target-native-clock.receipt.json": {
+        "sha256": "20a6e135dbc334952ceb7392cdacd6f9175b3d3ef37f094251c6343814aaa966",
+        "original_area": "NO3",
+        "start": "2040-02-26T23:00:00+00:00",
+        "end_exclusive": "2040-04-03T23:00:00+00:00",
+        "NO5_rerun": false
+      },
+      "continuous-2043-february-nos3-observed-target-native-clock.receipt.json": {
+        "sha256": "7ebd5d41ead6299bcd2b9d82f9b0d1a1f9cdc8de486fd63951367575e4ae8ad5",
+        "original_area": "NO3",
+        "start": "2043-01-16T23:00:00+00:00",
+        "end_exclusive": "2043-03-03T23:00:00+00:00",
+        "NO5_rerun": false
+      },
+      "continuous-2044-winter-nos3-observed-target-native-clock.receipt.json": {
+        "sha256": "400061bdd7bb8fd7ba450e66840a06bf84777fc0231b4180b944caf51e6e9240",
+        "original_area": "NO3",
+        "start": "2044-01-03T23:00:00+00:00",
+        "end_exclusive": "2044-04-03T23:00:00+00:00",
+        "NO5_rerun": false
+      },
+      "continuous-2045-winter-nos3-observed-target-native-clock.receipt.json": {
+        "sha256": "23d76de92e5b9da6729ece61cb65d290536ee3d69a8ffefcbed62e370d384509",
+        "original_area": "NO3",
+        "start": "2045-01-03T23:00:00+00:00",
+        "end_exclusive": "2045-04-03T23:00:00+00:00",
+        "NO5_rerun": false
+      }
+    }
+  }
+}
