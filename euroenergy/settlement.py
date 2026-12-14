@@ -3,6 +3,7 @@
 import hashlib
 import json
 from datetime import datetime, timezone
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -72,12 +73,13 @@ def acquire_settlement(registry, output):
     return receipt
 
 
-def _parse_volumes(records, zone, product, timeline, timezone_name):
+def _parse_volumes(records, zone, product, timeline, timezone_name, *, residual_audit=None):
     fields = COMPONENTS[product]
     expected = {"mba", "timestampUTC", "timestamp", "total", *fields}
     if not records or any(set(row) != expected or row["mba"] != zone for row in records):
         raise ValueError(f"{product} record schema or market balance area differs for {zone}")
-    data = pd.DataFrame(records)
+    # Preserve the distinction between an explicit null and a nonfinite number.
+    data = pd.DataFrame(records, dtype=object)
     if not data.timestampUTC.str.endswith("Z").all():
         raise ValueError("eSett delivery times require explicit UTC")
     data.index = pd.to_datetime(data.pop("timestampUTC"), utc=True)
@@ -90,6 +92,26 @@ def _parse_volumes(records, zone, product, timeline, timezone_name):
     numbers = data[fields + ["total"]].astype(float)
     absent = [key for key in fields if numbers[key].isna().all()]
     active = numbers.drop(columns=absent)
+    if product == "EXP16" and residual_audit is not None:
+        # A partial null is usable only where nonnegative production components
+        # already sum exactly to the reported total in the original decimal unit.
+        for field in active.columns.drop("total"):
+            missing = active[field].isna()
+            if not missing.any():
+                continue
+            others = active.columns.drop([field, "total"])
+            for timestamp in active.index[missing]:
+                row = data.loc[timestamp]
+                if (row[field] is not None or not np.isfinite(active.at[timestamp, "total"])
+                        or not np.isfinite(active.loc[timestamp, others]).all()
+                        or sum(Decimal(str(row[k])) for k in others) != Decimal(str(row.total))):
+                    raise ValueError(f"Unresolved production component for {zone} at {timestamp}")
+            active.loc[missing, field] = 0.0
+            residual_audit[field] = {
+                "basis": "Inferred zero residual from exact reported MWh total and other components",
+                "quarters": int(missing.sum()), "first_utc": active.index[missing][0].isoformat(),
+                "last_utc": active.index[missing][-1].isoformat(),
+            }
     if len(active.columns) < 2 or not np.isfinite(active.to_numpy()).all():
         raise ValueError(f"Missing or nonfinite settlement values for {zone}")
     parts = active.drop(columns="total")
@@ -121,7 +143,7 @@ def read_settlement(registry, archive, timeline):
             or receipt["unit"] != "MWh" or receipt["native_minutes"] != 15
             or receipt["start_utc"] != start or receipt["end_exclusive_utc"] != end):
         raise ValueError("Invalid settlement receipt or study window")
-    frames, absent, identities = {}, {}, {}
+    frames, absent, identities, inferred = {}, {}, {}, {}
     for name, endpoint, query in _query(spec):
         entry = receipt["files"][name]
         if (entry["endpoint"] != endpoint or entry["parameters"] != query or "issue" in entry
@@ -130,7 +152,7 @@ def read_settlement(registry, archive, timeline):
         raw = (root / f"{name}.json").read_bytes()
         if hashlib.sha256(raw).hexdigest() != entry["sha256"]:
             raise ValueError(f"Settlement checksum mismatch for {name}")
-        records = json.loads(raw)
+        records = json.loads(raw, parse_float=Decimal)
         if len(records) != entry["rows"]:
             raise ValueError(f"Unexpected settlement row count for {name}")
         product, zone = name.split("-")
@@ -142,7 +164,11 @@ def read_settlement(registry, archive, timeline):
             continue
         if identities[product].get(zone) != query["mba"]:
             raise ValueError(f"Settlement identifier mismatch for {zone}")
-        data, absent[name] = _parse_volumes(records, zone, product, full, spec["delivery_timezone"])
+        audit = {}
+        data, absent[name] = _parse_volumes(records, zone, product, full, spec["delivery_timezone"],
+                                            residual_audit=audit)
+        if audit:
+            inferred[name] = audit
         frames.setdefault(zone, []).append(data.loc[timeline])
     actuals = {zone: pd.concat(blocks, axis=1, verify_integrity=True) for zone, blocks in frames.items()}
     return actuals, {
@@ -150,5 +176,6 @@ def read_settlement(registry, archive, timeline):
         "source_receipt_sha256": hashlib.sha256(raw_receipt).hexdigest(),
         "usage": receipt["usage"], "source_files": len(receipt["files"]),
         "settlement_area_codes": identities, "unreported_components": absent,
+        **({"inferred_production": inferred} if inferred else {}),
         "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
     }

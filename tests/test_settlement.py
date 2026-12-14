@@ -70,6 +70,22 @@ def test_bad_delivery_volumes_are_rejected(changes):
         _parse_volumes(rows, "SE1", "EXP16", WINDOW, "Europe/Stockholm")
 
 
+def test_only_exact_single_null_production_residuals_can_be_inferred():
+    rows = _production("SE1")
+    rows[0].update(wind=None, total=21)
+    audit = {}
+    values, absent = _parse_volumes(rows, "SE1", "EXP16", WINDOW, "Europe/Stockholm", residual_audit=audit)
+    assert values.wind.tolist() == [0, 20]
+    assert "nuclear" in absent and set(audit) == {"wind"}
+    assert audit["wind"]["quarters"] == 1 and audit["wind"]["first_utc"] == WINDOW[0].isoformat()
+    with pytest.raises(ValueError, match="Missing"):
+        _parse_volumes(rows, "SE1", "EXP16", WINDOW, "Europe/Stockholm")
+    for edit in (dict(total=21.0000001), dict(solar=None), dict(wind=float("nan"))):
+        edited = [{**rows[0], **edit}, rows[1]]
+        with pytest.raises(ValueError, match="Unresolved"):
+            _parse_volumes(edited, "SE1", "EXP16", WINDOW, "Europe/Stockholm", residual_audit={})
+
+
 def test_dispatchable_weights_use_calibration_only_and_zero_output_has_fallback():
     times = pd.date_range("2026-03-23", periods=4, freq="15min", tz="UTC")
     frame = pd.DataFrame({"a": [3, 3, 0, 0], "b": [1, 1, 0, 2]}, index=times)

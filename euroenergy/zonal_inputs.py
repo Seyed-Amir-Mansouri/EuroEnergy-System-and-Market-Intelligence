@@ -1,6 +1,7 @@
 """Versioned ENTSO-E historical zonal observations for market reconstruction."""
 
 import hashlib
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from datetime import datetime, timezone
@@ -120,9 +121,9 @@ def acquire_zonal_archive(registry, output, *, meter_pair=None, meter_start=None
     if meter_pair:
         report.update(usage="validation_only", start_utc=start.isoformat())
         queries = _validation_queries(meter_pair, start, end)
-    for name, params in queries:
+    def retrieve(query):
+        name, params = query
         entry = {"request": params}
-        report["files"][name] = entry
         try:
             response = requests.get(API_URL, params={**params, "securityToken": key}, timeout=(8, 40),
                                     allow_redirects=False)
@@ -143,10 +144,17 @@ def acquire_zonal_archive(registry, output, *, meter_pair=None, meter_start=None
                 if root.findtext("{*}type") != params["documentType"] or not root.findall("{*}TimeSeries"):
                     entry["issue"] = "Unexpected or empty document"
                     entry["reasons"] = [r.findtext("{*}code") for r in root.findall("{*}Reason")]
-                (output / f"{name}.xml").write_bytes(raw)
+                with (output / f"{name}.xml").open("xb") as file:
+                    file.write(raw)
         except (requests.RequestException, ElementTree.ParseError) as error:
             entry["issue"] = type(error).__name__
-        (output / "source-receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        return name, entry
+
+    # Keep one writer for a deterministic receipt even if the responses arrive out of order.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for name, entry in pool.map(retrieve, queries):
+            report["files"][name] = entry
+            (output / "source-receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
 
 

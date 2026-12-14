@@ -138,12 +138,14 @@ def _check_file(item, record, key, expected):
                 **_energy_charts(payload, kind, expected))
 
 
-def verify_replay_sources(root, start, end):
+def verify_replay_sources(root, start, end, *, separate_prices=False):
     """Match archive files to their expected requests rather than trusting receipt paths."""
     archive = market_folder(root, start, end)
     manifest = archive / "sources.json"
     contents = manifest.read_bytes()
     items = replay_downloads(root, start, end)
+    if separate_prices:
+        items = [item for item in items if item.path.parent.name != "price"]
     requests = {f"{i.path.parent.name}/{i.path.name}": i for i in items}
     records = {}
     for entry in json.loads(contents):

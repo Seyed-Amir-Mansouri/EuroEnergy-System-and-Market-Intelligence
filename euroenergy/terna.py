@@ -1,4 +1,4 @@
-"""Receipt-checked Terna Download Center data for the March 2026 retrospective replay."""
+"""Receipt-checked Terna Download Center data for retrospective 2026 replays."""
 
 import hashlib
 import json
@@ -33,30 +33,36 @@ FOREIGN = {"Austria": "AT", "France": "FR", "Greece": "GR", "Slovenia": "SI", "S
            "Montenegro": "ME", "Malta": "MT", "Corsica": "Corsica"}
 
 
-def _request(root, name):
+MONTH_FOLDERS = {3: "march-2026", 6: "june-2026", 7: "july-2026", 11: "november-2026"}
+
+
+def _request(root, name, month=3):
     params = {"f": "xlsx", "filterDataset": name, "db": "dati", "pageSize": "120000"}
     if name in ANNUAL:
         params.update(filterYear="2024", orderByColumn="Anno", orderByDir="desc")
         folder = Path(root) / "annual-2024"
     elif name in MONTHLY:
-        params.update(filterYear="2026", filterMonth="3")
-        folder = Path(root) / "march-2026"
+        if month not in MONTH_FOLDERS:
+            raise ValueError("Unsupported Terna delivery month")
+        params.update(filterYear="2026", filterMonth=str(month))
+        folder = Path(root) / MONTH_FOLDERS[month]
     else:
         raise ValueError(f"Unknown Terna dataset {name}")
     return folder / f"{name}.xlsx", folder / f"{name}.receipt.json", params
 
 
-def acquire(root):
+def acquire(root, month=3, *, datasets=None):
     """Keep prior downloads intact. Any missing receipt or failed response blocks use."""
     hashes = {}
-    for name in (*ANNUAL, *MONTHLY):
-        path, receipt, params = _request(root, name)
+    for name in datasets or (*ANNUAL, *MONTHLY):
+        path, receipt, params = _request(root, name, month)
         if not path.exists() and not receipt.exists():
             path.parent.mkdir(exist_ok=True, parents=True)
-            response = requests.get(SOURCE, params=params, headers={"Referer": SITE}, timeout=(10, 90))
+            response = requests.get(SOURCE, params=params, headers={"Referer": SITE}, timeout=(10, 90),
+                                    allow_redirects=False)
             response.raise_for_status()
             raw = response.content
-            if not raw.startswith(b"PK") or response.url.partition("?")[0] != SOURCE:
+            if response.status_code != 200 or not raw.startswith(b"PK") or response.url.partition("?")[0] != SOURCE:
                 raise ValueError(f"Expected a direct Terna workbook download for {name}")
             record = dict(source=SOURCE, parameters=params, url=response.url, status=response.status_code,
                           retrieved_utc=datetime.now(timezone.utc).isoformat(), length=len(raw),
@@ -65,12 +71,26 @@ def acquire(root):
                 handle.write(raw)
             with receipt.open("x", encoding="utf-8") as handle:
                 json.dump(record, handle, indent=2)
-        _, hashes[name] = _workbook(root, name)
+        _, hashes[name] = _workbook(root, name, month)
     return hashes
 
 
-def _workbook(root, name):
-    path, receipt, params = _request(root, name)
+def acquire_independent(root):
+    """Fetch each month independently and report access failures without erasing prior receipts."""
+    records = {}
+    for month in (6, 7, 11):
+        for name in MONTHLY:
+            key = f"2026-{month:02d}/{name}"
+            try:
+                records[key] = acquire(root, month, datasets=[name])[name]
+            except (requests.RequestException, OSError, ValueError) as error:
+                status = getattr(getattr(error, "response", None), "status_code", None)
+                records[key] = {"issue": f"HTTP {status}" if status else type(error).__name__}
+    return records
+
+
+def _workbook(root, name, month=3):
+    path, receipt, params = _request(root, name, month)
     record = json.loads(receipt.read_bytes())
     raw = path.read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -96,12 +116,39 @@ def _workbook(root, name):
     return frame.iloc[:-1].copy(), {"sha256": digest, "retrieved_utc": retrieved.isoformat(), "url": record["url"]}
 
 
+def _months(timeline):
+    if timeline.empty or timeline.tz is None or not timeline.equals(
+            pd.date_range(timeline[0], timeline[-1], tz="UTC", freq="15min")):
+        raise ValueError("Expected uninterrupted quarter-hour Terna study dates in UTC")
+    local = timeline.tz_convert("Europe/Rome")
+    months = list(local.month.unique())
+    if set(local.year) != {2026} or not set(months).issubset(MONTH_FOLDERS):
+        raise ValueError("Study falls outside the available 2026 Terna delivery months")
+    return months
+
+
+def _monthly_data(root, name, timeline):
+    months = _months(timeline) if timeline is not None else [3]
+    if months == [3]:
+        return _workbook(root, name)
+    frames, receipts = [], {}
+    for month in months:
+        frame, source = _workbook(root, name, month)
+        dates = pd.to_datetime(frame.Date)
+        if not (dates.dt.month.eq(month) & dates.dt.year.eq(2026)).all():
+            raise ValueError(f"Terna {name} has dates outside the requested month")
+        frames.append(frame)
+        receipts[f"2026-{month:02d}"] = source
+    return pd.concat(frames, ignore_index=True), {"monthly_sources": receipts}
+
+
 def _quarters(frame, key, value, labels, timeline):
     frame["utc"] = pd.to_datetime(frame.Date).dt.tz_localize(
         "Europe/Rome", ambiguous="raise", nonexistent="raise").dt.tz_convert("UTC")
     wide = frame.pivot(index="utc", columns=key, values=value).sort_index()
-    expected = pd.date_range("2026-03-01", "2026-04-01", tz="Europe/Rome",
-                             freq="15min", inclusive="left").tz_convert("UTC")
+    months = _months(timeline)
+    expected = pd.date_range(f"2026-{months[0]:02d}-01", f"2026-{months[-1]+1:02d}-01",
+                             tz="Europe/Rome", freq="15min", inclusive="left").tz_convert("UTC")
     if (not wide.index.equals(expected) or set(wide) != set(labels) or not np.isfinite(wide.to_numpy()).all()
             or timeline.empty or not timeline.isin(expected).all() or timeline.has_duplicates
             or not timeline.equals(pd.date_range(timeline[0], timeline[-1], freq="15min", tz="UTC"))):
@@ -112,7 +159,7 @@ def _quarters(frame, key, value, labels, timeline):
 def demand(root, timeline, name="TotalLoad"):
     if name not in ("MarketLoad", "TotalLoad"):
         raise ValueError("Expected Terna market or total load")
-    frame, source = _workbook(root, name)
+    frame, source = _monthly_data(root, name, timeline)
     zones = {z.removeprefix("IT-"): z for z in PRICE_ZONES["IT"]}
     loads = _quarters(frame, "Bidding Zone", MONTHLY[name][1], {*zones, "Italy"}, timeline)
     total = loads.pop("Italy")
@@ -219,7 +266,7 @@ def comparison_data(root, pairs, timeline):
     sources, tables = {}, {}
     labels = {a[3:] + " -> " + b[3:]: (a, b) for a, b in pairs}
     for name in ("SchedInternalExchg", "PhysInternalFlow", "SchedForeignExchg", "ActualGeneration"):
-        frame, sources[name] = _workbook(root, name)
+        frame, sources[name] = _monthly_data(root, name, timeline)
         if name == "ActualGeneration":
             generation = _production(frame, timeline)
             # The March export omits the unit. Treat values as average GW based on
