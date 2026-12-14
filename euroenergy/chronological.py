@@ -13,6 +13,7 @@ HOURS = 0.25
 POWER_TOLERANCE = 1e-6
 WEIGHTED_RESPONSE_HOURS_TOLERANCE = 1e-6
 DEMAND_RESPONSE_MIP_REL_GAP = 1e-4
+STORAGE_MODE_MIP_REL_GAP = 1e-8
 
 
 class DailyActivationLimit(NamedTuple):
@@ -68,7 +69,7 @@ def _dispatch_modes(matrix, rhs, cost, bounds, charge, discharge, charge_limit, 
         constraints=[LinearConstraint(balance, rhs, rhs),
                      LinearConstraint(exclusive, -np.inf, np.r_[np.zeros(storage_modes), discharge_limit,
                                                                 np.zeros(response_modes), [cap for _, cap in groups]])],
-        options={"mip_rel_gap": DEMAND_RESPONSE_MIP_REL_GAP if groups else 1e-8},
+        options={"mip_rel_gap": DEMAND_RESPONSE_MIP_REL_GAP if groups else STORAGE_MODE_MIP_REL_GAP},
     )
     if result.status == 2:
         return None
@@ -185,6 +186,8 @@ class ChronologicalMarket:
     def solve(self, demand, available, offer_price, lower, upper, inflow, initial, *, storage_bounds=None,
               reservoir_targets=None, terminal_value=None, step_hours=HOURS, allow_repricing=True,
               daily_activation_limits=(), certify_demand_response_with_lp=False, daily_weighted_activation_limits=()):
+        if self.market.conversions.any() and np.any(np.asarray(lower)[:, self.market.conversions] < 0):
+            raise ValueError("Conversion links require nonnegative input flow")
         if reservoir_targets is not None and storage_bounds is None:
             raise ValueError("Reservoir targets require dated storage bounds")
         periods = len(demand)
@@ -216,6 +219,7 @@ class ChronologicalMarket:
         cost = np.zeros((periods, self.width))
         cost[:, :offers] = step_hours * offer_price
         cost[:, offers:offers + areas] = step_hours * VALUE_OF_LOST_LOAD
+        cost[:, offers + areas:market_end] = step_hours * self.market.conversion_cost
         cost[:, charging] = step_hours * self.cycling_cost
         cost[:, discharging] = step_hours * self.cycling_cost
         cost[-1, energy] = -(self.retained_value if terminal_value is None else terminal_value)
@@ -265,8 +269,11 @@ class ChronologicalMarket:
         def exceeds_duration(values):
             return any(limit.active_quarters(values) > limit.quarters for limit in daily_activation_limits)
 
+        def storage_conflicts(values):
+            return (values[:, charging] > POWER_TOLERANCE) & (values[:, discharging] > POWER_TOLERANCE)
+
         def simultaneous_storage(values):
-            return ((values[:, charging] > POWER_TOLERANCE) & (values[:, discharging] > POWER_TOLERANCE)).any()
+            return storage_conflicts(values).any()
 
         def add_balance_repair():
             nonlocal matrix, objective, bounds
@@ -306,6 +313,50 @@ class ChronologicalMarket:
         repriced = bool(joint) or exceeds_duration(values)
         integer_gap = 0.0
         activation_certified = False
+        storage_lp_certified = False
+        selected_modes_solved = False
+        if joint and not activation_groups and self.market.conversions.any():
+            relaxed_cost = solution.fun
+            net_storage = (values[:, charging] * self.stores.charge_efficiency.to_numpy()
+                           - values[:, discharging] / self.stores.discharge_efficiency.to_numpy())
+            mode = net_storage > 0
+            proposed = bounds.copy()
+            powers = proposed[:physical_variables, 1].reshape(periods, self.width)
+            powers[:, charging][~mode] = 0.0
+            powers[:, discharging][mode] = 0.0
+            try:
+                candidate = solve_lp("proposed storage modes", allow_infeasible=True, variable_bounds=proposed)
+            except ValueError:
+                candidate = None
+            if candidate is not None and candidate.success and np.isclose(candidate.fun, relaxed_cost, rtol=1e-9, atol=1e-5):
+                trial = candidate.x[:physical_variables].reshape(periods, self.width)
+                if not simultaneous_storage(trial):
+                    solution, values = candidate, trial
+                    integer_gap = max(0.0, candidate.fun - relaxed_cost)
+                    repriced, storage_lp_certified = False, True
+            if repriced and allow_repricing:
+                # Each partial integer model relaxes the full set of mode constraints. Its
+                # bound certifies the full problem when the repriced schedule clears every store.
+                limited_modes = storage_conflicts(values)
+                while True:
+                    time_index, store_index = np.nonzero(limited_modes)
+                    slots = time_index * self.width + store_index
+                    proposed = bounds.copy()
+                    gap = _dispatch_modes(matrix, rhs, objective, proposed, slots + charging.start,
+                                          slots + discharging.start, charge[limited_modes], discharge[limited_modes], ())
+                    if gap is None:
+                        break
+                    candidate = solve_lp("selected storage modes", variable_bounds=proposed)
+                    trial = candidate.x[:physical_variables].reshape(periods, self.width)
+                    conflicts = storage_conflicts(trial)
+                    if not conflicts.any():
+                        solution, values, integer_gap = candidate, trial, gap
+                        selected_modes_solved = True
+                        break
+                    new_modes = conflicts & ~limited_modes
+                    if not new_modes.any():
+                        raise ValueError("Selected storage modes failed to prevent simultaneous operation")
+                    limited_modes |= new_modes
         if certify_demand_response_with_lp and repriced and not joint and lower_bound is not None:
             # The fractional duration LP is a lower bound. Keeping only the allowed number
             # of quarters gives a feasible upper bound if it also respects the storage modes.
@@ -321,7 +372,7 @@ class ChronologicalMarket:
                         and not simultaneous_storage(trial) and not exceeds_duration(trial)):
                     solution, values, integer_gap = candidate, trial, gap
                     repriced, activation_certified = False, True
-        if repriced:
+        if repriced and not selected_modes_solved:
             if not allow_repricing:
                 return None
             for enforce_storage in ((True,) if joint else (False, True)):
@@ -379,6 +430,7 @@ class ChronologicalMarket:
             "spill": values[:, market_end + 3 * stores:],
             "residual": residual, "repriced": repriced, "integer_objective_gap_eur": integer_gap,
             "demand_response_lp_certified": activation_certified,
+            "storage_lp_certified": storage_lp_certified,
         }
         if reservoir_targets is not None:
             deficit = np.zeros_like(energy_state)

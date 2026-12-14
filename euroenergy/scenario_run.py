@@ -50,6 +50,21 @@ RESPONSE_TYPES = ("demand response", "administrative demand response")
 STORAGE_CARRY_ROUNDOFF_MWH = 1e-4
 
 
+def _scenario_market(config, cutoff):
+    metadata = config["market"]
+    areas, offers, corridors, _ = _market_structure(json.dumps(metadata), cutoff)
+    if set(config["technology"]) != set(offers.index):
+        raise ValueError("Provide a technology label for each supply offer")
+    offers = offers.assign(price=0.0, technology=pd.Series(config["technology"]))
+    return Market(areas, offers, corridors, hydrogen_areas=metadata.get("hydrogen_areas", ()),
+                  conversion_links=metadata.get("conversion_links"))
+
+
+def _hydrogen_energy_totals(data, columns):
+    return {f"{field.removesuffix('_mw')}_mwh": float(data[field][:, columns].sum() * HOURS)
+            for field in ("unserved", *BALANCE_FIELDS)}
+
+
 def _stores(config):
     records = {name: {"cycling_cost_eur_per_mwh": 0.0, **store} for name, store in config.items()}
     rows = pd.DataFrame.from_dict(records, orient="index", columns=STORE_COLUMNS).rename_axis("store")
@@ -333,6 +348,7 @@ def _solve_identical_hours(optimizer, arrays, initial, storage_bounds, reservoir
     result["spill"] /= quarters
     result.update({field: hourly[field] for field in ("residual", "repriced", "integer_objective_gap_eur",
                                                      "demand_response_lp_certified")})
+    result["storage_lp_certified"] = hourly.get("storage_lp_certified", False)
     return result
 
 
@@ -425,6 +441,9 @@ def _export_periods(streams, periods, data, market, stores, demand, available, l
             **({RESERVOIR_DEFICIT_FIELD: data[RESERVOIR_DEFICIT_FIELD]} if RESERVOIR_DEFICIT_FIELD in data else {}),
         }),
     }
+    if market.hydrogen.any():
+        exports["prices"]["carrier"] = np.tile(np.where(market.hydrogen, "hydrogen", "electricity"), len(periods))
+        exports["exchanges"]["received_mw"] = (data["exchange"] * market.received_fraction).ravel()
     for name, table in exports.items():
         stream = streams[name]
         table.to_csv(stream, header=stream.tell() == 0, index=False, date_format="%Y-%m-%dT%H:%M:%SZ")
@@ -488,13 +507,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     if not config.get("name") or not config.get("basis"):
         raise ValueError("Scenario inputs require a name and a description of their basis")
     fixed_relief = _apply_variants(config, variants)
-    areas, offers, corridors, _ = _market_structure(json.dumps(config["market"]), start)
-    technology = config["technology"]
-    if set(technology) != set(offers.index):
-        raise ValueError("Provide a technology label for each supply offer")
-    offers = offers.assign(price=0.0, technology=pd.Series(technology))
+    market = _scenario_market(config, start)
+    areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
+    electricity = ~market.hydrogen if market.hydrogen.any() else slice(None)
     stores = _stores(config.get("storage", {}))
-    market = Market(areas, offers, corridors)
     optimizer = ChronologicalMarket(market, stores)
     relieved_columns = np.flatnonzero(corridors.index.isin(fixed_relief))
     relieved_borders = corridors.index[relieved_columns]
@@ -600,9 +616,13 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     renewable_value = progress.get("renewable_value", 0.0)
     artificial_balance = progress.get("artificial_balance", dict.fromkeys(BALANCE_FIELDS, 0.0))
     artificial_intervals = progress.get("artificial_intervals", 0)
+    hydrogen_balance = progress.get("hydrogen_balance", dict.fromkeys(
+        ("unserved_mwh", "unmodelled_generation_mwh", "unmodelled_absorption_mwh"), 0.0,
+    ))
     storage_roundoff = progress.get("storage_roundoff", 0.0)
     maximum_integer_gap = progress.get("maximum_integer_gap", 0.0)
     certified_response_windows = progress.get("certified_response_windows", 0)
+    certified_storage_windows = progress.get("certified_storage_windows", 0)
     target_deficit = np.asarray(progress["target_deficit"], dtype=float) if progress else np.zeros(len(stores))
     target_peak = np.asarray(progress["target_peak"], dtype=float) if progress else np.zeros(len(stores))
     charge_efficiency = stores.charge_efficiency.to_numpy()
@@ -774,6 +794,7 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                             cache.popitem(last=False)
                     mixed_integer += int(result["repriced"])
                     certified_response_windows += int(result.get("demand_response_lp_certified", False))
+                    certified_storage_windows += int(result.get("storage_lp_certified", False))
                 else:
                     result, window = cached
                     cache.move_to_end(key)
@@ -793,13 +814,17 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                 initial[np.abs(initial) <= 1e-8] = 0
                 full = np.abs(initial - maximum) <= 1e-8
                 initial[full] = maximum[full]
-                unserved += float(data["unserved"].sum() * HOURS)
+                unserved += float(data["unserved"][:, electricity].sum() * HOURS)
+                if market.hydrogen.any():
+                    for field, amount in _hydrogen_energy_totals(data, market.hydrogen).items():
+                        hydrogen_balance[field] += amount
                 if len(target_penalties):
                     target_deficit += data[RESERVOIR_DEFICIT_FIELD].sum(axis=0)
                     np.maximum(target_peak, data[RESERVOIR_DEFICIT_FIELD].max(axis=0), out=target_peak)
                 for field in BALANCE_FIELDS:
-                    artificial_balance[field] += float(data[field].sum() * HOURS)
-                artificial_intervals += int(np.any((data[BALANCE_FIELDS[0]] + data[BALANCE_FIELDS[1]]) > 1e-5, axis=1).sum())
+                    artificial_balance[field] += float(data[field][:, electricity].sum() * HOURS)
+                artificial_intervals += int(np.any((data[BALANCE_FIELDS[0]][:, electricity]
+                                                     + data[BALANCE_FIELDS[1]][:, electricity]) > 1e-5, axis=1).sum())
                 maximum_residual = max(maximum_residual, result["residual"])
                 maximum_integer_gap = max(maximum_integer_gap, result.get("integer_objective_gap_eur", 0.0))
                 generation = data["generation"][:, renewable]
@@ -843,6 +868,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
                         "target_peak": target_peak.tolist(),
                         "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
                     }
+                    if market.hydrogen.any():
+                        committed_progress["hydrogen_balance"] = hydrogen_balance
+                        committed_progress["certified_storage_windows"] = certified_storage_windows
                     _record_compact_progress(temp, settings, committed_progress, archive_stream, index_stream)
         report = {
             "study": "conditional_chronological_scenario", "name": config["name"], "basis": config["basis"],
@@ -863,6 +891,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
             "export_format": "window_archive_v1" if compact else "csv",
             "runtime_seconds": perf_counter() - began + progress.get("runtime_seconds", 0),
         }
+        if market.hydrogen.any():
+            report["hydrogen_areas"] = market.areas[market.hydrogen].tolist()
+            report["hydrogen_balance"] = hydrogen_balance
+            report["storage_lp_certified_windows"] = certified_storage_windows
         if dated_storage:
             report["dated_storage_limits"] = True
             report["max_storage_bound_roundoff_mwh"] = storage_roundoff
@@ -948,8 +980,7 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
         raise ValueError("The export window must be nonempty and within the solved scenario")
 
     config = json.loads(raw)
-    areas, offers, corridors, _ = _market_structure(json.dumps(config["market"]), archived_start)
-    market = Market(areas, offers.assign(price=0.0, technology=pd.Series(config["technology"])), corridors)
+    market = _scenario_market(config, archived_start)
     stores = _stores(config.get("storage", {}))
     selected = calendar.loc[calendar.utc_start.lt(stop) & calendar.utc_end.gt(start)]
     window_fields = (*WINDOW_FIELDS, RESERVOIR_DEFICIT_FIELD) if summary.get("reservoir_minimum_targets") else WINDOW_FIELDS
@@ -959,6 +990,8 @@ def export_scenario_archive(scenario_dir, input_path, output, first, end):
     report.update(study="conditional_chronological_scenario_export", start=start.isoformat(),
                   end_exclusive=stop.isoformat(), intervals=int((stop - start) / pd.Timedelta(minutes=15)),
                   export_format="csv")
+    if market.hydrogen.any():
+        report["hydrogen_areas"] = market.areas[market.hydrogen].tolist()
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="scenario-export-", dir=output) as temp:
         temp = Path(temp)

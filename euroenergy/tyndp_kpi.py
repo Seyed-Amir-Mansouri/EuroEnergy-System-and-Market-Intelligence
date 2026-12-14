@@ -252,16 +252,28 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     if full_year and matched_quarters != 35_040:
         raise ValueError("The annual KPI comparison requires each quarter of the standard weather year")
     actual = _official_kpis(workbook, year, weather)
-    area_names = summary["areas"]
+    hydrogen = set(config["market"].get("hydrogen_areas", ()))
+    if hydrogen != set(summary.get("hydrogen_areas", ())):
+        raise ValueError("The archive hydrogen areas differ from its configuration")
+    # Keep column offsets for the archive arrays and exclude hydrogen from electricity references.
+    area_names = [name if name not in hydrogen else "" for name in summary["areas"]]
+    area_positions = {name: index for index, name in enumerate(summary["areas"])}
+    conversion_load_columns = [
+        (column, area_positions[origin]) for column, (origin, destination) in
+        enumerate(config["market"].get("corridors", {}).values()) if origin not in hydrogen and destination in hydrogen
+    ]
     areas = np.array([name[:2] for name in area_names])
     offers = config["market"]["offers"]
     response_types = {"demand response", "administrative demand response"}
-    response_areas = np.array([area[:2] if config["technology"][offer] in response_types else ""
+    response_areas = np.array([area[:2] if area not in hydrogen and config["technology"][offer] in response_types else ""
                                for offer, area in offers.items()])
     columns = {region: (np.isin(areas, countries), np.isin(response_areas, countries))
                for region, countries in (("EU27", sorted(EU27)), ("TR", ["TR"]))}
     modeled = {region: dict.fromkeys(("demand_mwh", "net_export_mwh", "unserved_mwh", "demand_response_mwh", "load_value_eur"), 0.0)
                for region in columns}
+    if conversion_load_columns:
+        for totals in modeled.values():
+            totals["grid_electrolyzer_input_mwh"] = 0.0
     mappings, reference_prices, native_weights, unmatched_native = (
         _hourly_price_references(hourly_reference, year, area_names, weather=weather)
         if hourly_reference else ({}, {}, {}, np.zeros(8760))
@@ -285,10 +297,18 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     if paired_hourly:
         hour_index = pd.date_range(year_start, year_end, freq="h", inclusive="left")
         hour_index = hour_index[(hour_index.month != 2) | (hour_index.day != 29)]
+    fields = ("demand", "price", "unserved", "generation")
+    if conversion_load_columns:
+        fields = (*fields, "exchange")
     with ZipFile(root / ARCHIVE_NAME) as archive:
         for (window, offset, intervals), repeats in index.groupby(["window", "quarter_offset", "intervals"], sort=False):
-            extracts = _load_archive_window(archive, window, ("demand", "price", "unserved", "generation"), True)
+            extracts = _load_archive_window(archive, window, fields, True)
             extracts = {field: values[offset:offset + intervals] for field, values in extracts.items()}
+            if conversion_load_columns:
+                conversion_load = np.zeros_like(extracts["demand"])
+                for corridor, origin in conversion_load_columns:
+                    conversion_load[:, origin] += extracts["exchange"][:, corridor]
+                extracts["demand"] = extracts["demand"] + conversion_load
             weight = HOURS * len(repeats)
             for region, (area_columns, response_columns) in columns.items():
                 totals = modeled[region]
@@ -299,6 +319,8 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
                 totals["unserved_mwh"] += weight * extracts["unserved"][:, area_columns].sum()
                 totals["load_value_eur"] += weight * (demand * extracts["price"][:, area_columns]).sum()
                 totals["demand_response_mwh"] += weight * extracts["generation"][:, response_columns].sum()
+                if conversion_load_columns:
+                    totals["grid_electrolyzer_input_mwh"] += weight * conversion_load[:, area_columns].sum()
             if paired_hourly:
                 quarters = repeats.utc_start.to_numpy(dtype="datetime64[ns]")[:, None] + np.arange(intervals) * np.timedelta64(15, "m")
                 offsets = hour_index.get_indexer(pd.to_datetime(quarters.ravel(), utc=True).floor("h"))

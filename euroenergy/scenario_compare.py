@@ -34,7 +34,7 @@ def _read_price_window(archive, summary, window):
     return price, balance
 
 
-def compare_scenarios(baseline, candidate, output, *, start=None, end=None):
+def compare_scenarios(baseline, candidate, output, *, start=None, end=None, carrier="electricity"):
     """Score paired quarters, counting repeated archive windows without expanding them to CSV."""
     baseline, candidate, output = map(Path, (baseline, candidate, output))
     if output.resolve() in (baseline.resolve(), candidate.resolve()):
@@ -63,12 +63,16 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None):
         segments[f"{label}_offset"] = (boundaries[:-1] - pd.DatetimeIndex(selected.utc_start)) // quarter
     pairs = segments.value_counts(sort=False)
 
-    areas = pd.Index(summaries[0]["areas"], name="area")
-    other_areas = pd.Index(summaries[1]["areas"])
+    if carrier not in {"electricity", "hydrogen"}:
+        raise ValueError("Select electricity or hydrogen for the comparison")
+    indices = [pd.Index(summary["areas"], name="area") for summary in summaries]
+    flags = [index.isin(summary.get("hydrogen_areas", ())) for index, summary in zip(indices, summaries, strict=True)]
+    columns = [np.flatnonzero(mask if carrier == "hydrogen" else ~mask) for mask in flags]
+    areas, other_areas = (index[selected] for index, selected in zip(indices, columns, strict=True))
     if (areas.empty or not areas.is_unique or not other_areas.is_unique or areas.hasnans or other_areas.hasnans
             or set(areas) != set(other_areas)):
-        raise ValueError("The two scenario archives must contain the same distinct market areas")
-    reorder = other_areas.get_indexer(areas)
+        raise ValueError(f"The two scenario archives must contain the same distinct {carrier} areas")
+    baseline_columns, candidate_columns = columns[0], columns[1][other_areas.get_indexer(areas)]
     energy = np.zeros((2, len(ENERGY_FIELDS), len(areas)))
     clean_prices = np.zeros((2, len(areas)))
     absolute_changes = np.zeros(len(areas))
@@ -84,15 +88,16 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None):
             if base_end > len(base_price) or case_end > len(case_price):
                 raise ValueError("A committed scenario window extends beyond its archived array")
             base_slice, case_slice = slice(base_offset, base_end), slice(case_offset, case_end)
-            base_balance, case_balance = base_balance[:, base_slice], case_balance[:, case_slice, reorder]
+            base_balance = base_balance[:, base_slice, baseline_columns]
+            case_balance = case_balance[:, case_slice, candidate_columns]
             base_diagnostic = (base_balance > DIAGNOSTIC_TOLERANCE_MW).any(axis=(0, 2))
             case_diagnostic = (case_balance > DIAGNOSTIC_TOLERANCE_MW).any(axis=(0, 2))
             clean = ~(base_diagnostic | case_diagnostic)
             clean_count += int(clean.sum()) * int(repeats)
             diagnostic_count[0] += int(base_diagnostic.sum()) * int(repeats)
             diagnostic_count[1] += int(case_diagnostic.sum()) * int(repeats)
-            base_clean = base_price[base_slice][clean]
-            case_clean = case_price[case_slice, reorder][clean]
+            base_clean = base_price[base_slice, baseline_columns][clean]
+            case_clean = case_price[case_slice, candidate_columns][clean]
             clean_prices += repeats * np.stack([base_clean.sum(axis=0), case_clean.sum(axis=0)])
             absolute_changes += repeats * np.abs(case_clean - base_clean).sum(axis=0)
             energy += repeats * HOURS * np.stack([base_balance.sum(axis=1), case_balance.sum(axis=1)])
@@ -124,6 +129,8 @@ def compare_scenarios(baseline, candidate, output, *, start=None, end=None):
         "mean_absolute_clean_price_change_eur_per_mwh": float(absolute_changes.mean() / clean_count) if clean_count else None,
         **by_case,
     }
+    if any(flag.any() for flag in flags):
+        result["carrier"] = carrier
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         table, report = Path(temp) / "scenario_area_comparison.csv", Path(temp) / "scenario_comparison.json"

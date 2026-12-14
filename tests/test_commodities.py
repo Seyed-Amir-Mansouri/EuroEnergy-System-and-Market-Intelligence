@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from euroenergy import tyndp_kpi, tyndp_reference, tyndp_supply
+from euroenergy import tyndp_hydrogen, tyndp_kpi, tyndp_reference, tyndp_supply
 from euroenergy.the_gas import import_the_gas_prices
 from euroenergy.tyndp_costs import (
     BLEND_COMPONENTS, CARBON, MODEL_FUELS, REFERENCE_FUELS, SOURCE_FILES, read_tyndp_cost_inputs,
@@ -65,6 +65,29 @@ def test_tyndp_electrolyzer_links_keep_the_ratings_and_hydrogen_destinations(tmp
     assert links.hydrogen_node.tolist() == ["DEh2", "DEh2S"]
     assert (links.capacity_mw * (1 - links.loss_fraction)).sum() == pytest.approx(1110)
     assert links.wheeling_charge_eur_per_mwh.tolist() == [0.33, 0.33]
+
+
+def test_shared_renewables_supply_hydrogen_using_input_mw_and_conversion_losses(tmp_path, monkeypatch):
+    source = tmp_path / "SRES.zip"
+    inside = "SRES/2050/SRES_DEh2_2050_SumGenH2.csv"
+    outside = "SRES/2050/SRES_EGh2_2050_SumGenH2.csv"
+    profile = ("metadata\n" * 10 + "Date,Hour,WS092\n"
+               + "".join(f"{date},{hour},{120 if i == 0 else 40}\n"
+                         for i, (date, hour) in enumerate(tyndp_reference.SOURCE_CLOCK)))
+    with ZipFile(source, "w") as archive:
+        archive.writestr(inside, profile)
+        archive.writestr(outside, profile)
+    monkeypatch.setattr(tyndp_hydrogen, "_source_rows", lambda *args, **kwargs: [
+        (2050, "All", "DE00_SRES_P2G", "DEh2", "internal", 100, 0.26, 0.33),
+        (2050, "All", "EG00_SRES_P2G", "EGh2", "external", 100, 0.26, 0.33),
+    ])
+    offers, unpaired = tyndp_hydrogen._shared_renewable_hydrogen(source, "P2G.zip", 2050, "WS092", {"H2:DEh2"})
+    assert unpaired == [outside]
+    assert set(offers) == {"internal"}
+    destination, available, cost = offers["internal"]
+    assert (destination, cost) == ("DEh2", 0.33)
+    assert len(available) == 8760
+    assert available[:2] == pytest.approx([74, 29.6])
 
 
 def _gas_entry(tmp_path, name, records, when):

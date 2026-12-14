@@ -10,10 +10,9 @@ import numpy as np
 import pandas as pd
 
 from euroenergy.chronological import HOURS
-from euroenergy.day_ahead import _market_structure
 from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_run import (
-    ARCHIVE_NAME, INDEX_NAME, _apply_variants, _load_archive_window, _read_archive_index, _stores,
+    ARCHIVE_NAME, INDEX_NAME, _apply_variants, _load_archive_window, _read_archive_index, _scenario_market, _stores,
 )
 from euroenergy.sources import _sha256
 
@@ -45,7 +44,8 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
     calendar = _read_archive_index(root, summary)
     config = json.loads(raw)
     _apply_variants(config, summary["variants"])
-    areas, offers, corridors, _ = _market_structure(json.dumps(config["market"]), _quarter_hour(summary["start"]))
+    market = _scenario_market(config, _quarter_hour(summary["start"]))
+    areas, offers, corridors = market.areas.tolist(), market.offers, market.corridors
     stores = _stores(config.get("storage", {}))
     if areas != summary["areas"] or len(offers) != summary["offers"] or len(corridors) != summary["corridors"]:
         raise ValueError("The declared market must match the archived area, offer and corridor columns")
@@ -87,7 +87,7 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
                 if not np.isfinite(data[name]).all():
                     raise ValueError(f"Scenario window {window} has non-finite values in {name}")
             demand, generation = data["demand"], data["available"] @ generator_area
-            max_imports = data["upper"] @ destination_area - data["lower"] @ origin_area
+            max_imports = (data["upper"] * market.received_fraction) @ destination_area - data["lower"] @ origin_area
             unserved, artificial = data["unserved"], data["unmodelled_generation_mw"]
             possible_discharge, stock_limited_discharge = _storage_supply_envelopes(data, stores, storage_area)
             demand_after_generation_and_imports = demand - generation - max_imports
@@ -130,6 +130,15 @@ def screen_scenario_adequacy(scenario_dir, input_path, output):
         "minimum_shortfall_mwh": float(lower_bound_mwh.sum()),
         "stock_conditioned_minimum_shortfall_mwh": float(stock_conditioned_mwh.sum()),
     }
+    if market.hydrogen.any():
+        frame["carrier"] = np.where(market.hydrogen, "hydrogen", "electricity")
+        for field in ("modeled_unserved_mwh", "artificial_generation_mwh", "minimum_shortfall_mwh",
+                      "stock_conditioned_minimum_shortfall_mwh"):
+            result[field] = float(frame.loc[~market.hydrogen, field].sum())
+        result["hydrogen"] = {field: float(frame.loc[market.hydrogen, field].sum()) for field in (
+            "modeled_unserved_mwh", "artificial_generation_mwh", "minimum_shortfall_mwh",
+            "stock_conditioned_minimum_shortfall_mwh",
+        )}
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as temp:
         table, report = Path(temp) / "scenario_area_adequacy.csv", Path(temp) / "scenario_adequacy.json"

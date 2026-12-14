@@ -51,6 +51,7 @@ from euroenergy.swiss_schedule import run_swiss_schedule_audit
 from euroenergy.transfer_audit import run_transfer_audit
 from euroenergy.the_gas import archive_the_gas_prices, import_the_gas_prices
 from euroenergy.tyndp_costs import audit_tyndp_commodities
+from euroenergy.tyndp_hydrogen import build_tyndp_hydrogen_scenario
 from euroenergy.tyndp_hourly import import_tyndp_hourly
 from euroenergy.tyndp_kpi import compare_tyndp_kpis
 from euroenergy.tyndp_reference import YEARS, import_tyndp_reference, import_tyndp_weather
@@ -86,6 +87,7 @@ def main():
     tyndp_costs = commands.add_parser("tyndp-commodity-audit", help="Validate dated TYNDP fuel and carbon assumptions")
     the_gas = commands.add_parser("the-gas-prices", help="Archive or normalize the THE gas-day index")
     tyndp_case = commands.add_parser("tyndp-scenario", help="Assemble a TYNDP electricity-market dispatch case")
+    hydrogen_case = commands.add_parser("tyndp-hydrogen-scenario", help="Add an input-based hydrogen market to a TYNDP case")
     tyndp_hourly = commands.add_parser("tyndp-hourly", help="Import the official hourly NT+ dispatch dashboard")
     tyndp_kpi = commands.add_parser("tyndp-kpi", help="Compare a modeled calendar year with published TYNDP KPIs")
     eraa = commands.add_parser("eraa-anchor", help="Import ERAA near-term demand, transfer limits and capacity")
@@ -176,6 +178,12 @@ def main():
     tyndp_case.add_argument("--weighted-daily-demand-response", action="store_true",
                            help="Include daily demand-response limits weighted by the share of available capacity used")
     tyndp_case.add_argument("--output", required=True)
+    hydrogen_case.add_argument("--inputs", required=True, help="Single-year input-based NT+ electricity case")
+    hydrogen_case.add_argument("--archive-root", required=True, help="Directory holding the original TYNDP ZIP files")
+    hydrogen_case.add_argument("--year", type=int, required=True, choices=YEARS)
+    hydrogen_case.add_argument("--weather", required=True)
+    hydrogen_case.add_argument("--dedicated-factors", help="Matched PECD factors to estimate dedicated renewable generation")
+    hydrogen_case.add_argument("--output", required=True)
     tyndp_hourly.add_argument("--archive", required=True)
     tyndp_hourly.add_argument("--year", type=int, choices=YEARS, required=True)
     tyndp_hourly.add_argument("--output", required=True)
@@ -227,6 +235,8 @@ def main():
     compare.add_argument("--candidate", required=True, help="Alternative compact scenario archive directory")
     compare.add_argument("--start", help="First UTC quarter to compare. Required when the archive periods differ.")
     compare.add_argument("--end", help="Exclusive UTC end of the comparison. Required when the archive periods differ.")
+    compare.add_argument("--carrier", choices=("electricity", "hydrogen"), default="electricity",
+                         help="Energy carrier for a comparison involving coupled scenarios")
     compare.add_argument("--output", required=True)
     adequacy.add_argument("--scenario-dir", required=True, help="Compact scenario archive directory")
     adequacy.add_argument("--inputs", required=True, help="Original scenario configuration file")
@@ -568,7 +578,8 @@ def main():
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-compare":
         try:
-            summary = compare_scenarios(args.baseline, args.candidate, args.output, start=args.start, end=args.end)
+            summary = compare_scenarios(args.baseline, args.candidate, args.output, start=args.start, end=args.end,
+                                        carrier=args.carrier)
         except (OSError, ValueError, KeyError) as error:
             compare.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
@@ -820,6 +831,13 @@ def main():
         except (OSError, ValueError, KeyError) as error:
             tyndp_case.exit(1, f"{error}\n")
         print(json.dumps({key: value for key, value in summary.items() if key != "annual_inputs"}, indent=2))
+    elif args.command == "tyndp-hydrogen-scenario":
+        try:
+            summary = build_tyndp_hydrogen_scenario(args.inputs, args.archive_root, args.output, args.year, args.weather,
+                                                   dedicated_factors=args.dedicated_factors)
+        except (OSError, ValueError, KeyError) as error:
+            hydrogen_case.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
     elif args.command == "tyndp-hourly":
         try:
             summary = import_tyndp_hourly(args.archive, args.output, args.year, weather=args.weather)

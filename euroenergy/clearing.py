@@ -21,11 +21,12 @@ class ClearingResult:
 
 
 class Market:
-    def __init__(self, areas, offers, corridors, *, flow_based_positions=None):
+    def __init__(self, areas, offers, corridors, *, flow_based_positions=None, hydrogen_areas=(), conversion_links=None):
         """
         Areas index the balance rows. Offers have area and price columns.
         Corridors have origin and destination columns, with positive export
         from the origin. A fixed trade is represented by equal lower/upper bounds.
+        A directed conversion delivers a fraction of the power drawn at its source.
         Optional flow-based positions map corridor flows to the coordinates of the domain.
         """
         self.areas = pd.Index(areas, name="area")
@@ -37,13 +38,34 @@ class Market:
         destination = self.areas.get_indexer(corridors.destination)
         if min(np.r_[supply_rows, origin, destination], default=0) < 0:
             raise ValueError("An offer or corridor references an unknown market area")
+        if (not isinstance(hydrogen_areas, (list, tuple)) or not all(isinstance(area, str) for area in hydrogen_areas)
+                or len(set(hydrogen_areas)) != len(hydrogen_areas)
+                or not set(hydrogen_areas) <= set(areas)):
+            raise ValueError("Hydrogen areas must be distinct declared market areas")
+        self.hydrogen = self.areas.isin(hydrogen_areas)
+        self.conversions = self.hydrogen[origin] != self.hydrogen[destination]
+        links = {} if conversion_links is None else conversion_links
+        if not isinstance(links, dict) or set(links) != set(corridors.index[self.conversions]):
+            raise ValueError("Declare one conversion for every link between electricity and hydrogen")
+        received, conversion_cost = np.ones(n_corridor), np.zeros(n_corridor)
+        for i in np.flatnonzero(self.conversions):
+            values = links[corridors.index[i]]
+            if not isinstance(values, dict) or values.keys() != {"efficiency", "cost_eur_per_mwh_received"}:
+                raise ValueError("Each conversion needs its efficiency and cost per delivered MWh")
+            efficiency, cost = values["efficiency"], values["cost_eur_per_mwh_received"]
+            if (any(isinstance(v, bool) or not isinstance(v, (int, float)) or not np.isfinite(v)
+                    for v in (efficiency, cost)) or not 0 < efficiency <= 1):
+                raise ValueError("Conversion efficiencies must be in (0, 1] with finite costs")
+            received[i], conversion_cost[i] = efficiency, efficiency * cost
+        self.received_fraction = received
+        self.conversion_cost = conversion_cost
         self.balance = sparse.csc_matrix(
-            (np.r_[np.ones(n_offer + n_area), -np.ones(n_corridor), np.ones(n_corridor)],
+            (np.r_[np.ones(n_offer + n_area), -np.ones(n_corridor), received],
              (np.r_[supply_rows, np.arange(n_area), origin, destination],
               np.r_[np.arange(n_offer + n_area), np.tile(np.arange(n_corridor) + n_offer + n_area, 2)])),
             shape=(n_area, n_offer + n_area + n_corridor),
         )
-        self.objective = np.r_[offers.price, np.full(n_area, VALUE_OF_LOST_LOAD), np.zeros(n_corridor)]
+        self.objective = np.r_[offers.price, np.full(n_area, VALUE_OF_LOST_LOAD), conversion_cost]
         self.flow_based_areas = self.areas
         self.net_exports = -self.balance[:, n_offer + n_area:]
         if flow_based_positions is not None:
@@ -78,7 +100,8 @@ class Market:
                 or lower.shape != (len(self.corridors),) or upper.shape != lower.shape):
             raise ValueError("Clearing inputs do not match the market dimensions")
         if (not np.isfinite(np.r_[demand, availability, lower, upper]).all()
-                or (demand < 0).any() or (availability < 0).any() or (lower > upper).any()):
+                or (demand < 0).any() or (availability < 0).any() or (lower > upper).any()
+                or (lower[self.conversions] < 0).any()):
             raise ValueError("Clearing inputs require finite demand, availability and valid border bounds")
         objective = self.objective
         if offer_prices is not None:

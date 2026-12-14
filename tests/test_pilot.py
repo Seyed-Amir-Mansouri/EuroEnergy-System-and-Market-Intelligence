@@ -19,6 +19,7 @@ from euroenergy.grid import Grid
 from euroenergy.price_drivers import run_price_driver_study
 from euroenergy.scenario_audit import audit_scenario_archive
 from euroenergy.scenario_checkpoint import recover_scenario_checkpoint
+from euroenergy.scenario_compare import compare_scenarios
 from euroenergy.scenario_grid import run_scenario_grid_check, seed_scenario_from_replay
 from euroenergy.scenario_run import (
     _solve_identical_hours, _storage_minimum_envelope, _stores, export_scenario_archive, run_chronological_scenario,
@@ -357,6 +358,67 @@ def test_weekly_replay_profile_aligns_to_utc_weekday_in_a_compact_export(tmp_pat
     assert prices.demand_mw.tolist() == [7.0, 1.0]
     assert prices.unmodelled_generation_mw.tolist() == [0.0, 0.0]
     assert prices.unmodelled_absorption_mw.tolist() == [0.0, 0.0]
+
+
+def test_coupled_scenario_prices_directed_conversion_and_audits_each_carrier(tmp_path):
+    start, stop = "2050-01-01T00:00Z", "2050-01-01T01:00Z"
+    case = {
+        "name": "coupled balances", "basis": "Illustrative electricity and hydrogen",
+        "market": {
+            "available_at_utc": start, "areas": ["A", "B", "H2:A"], "offers": {"wind": "A"},
+            "hydrogen_areas": ["H2:A"], "corridors": {"electrolyzer": ["A", "H2:A"], "turbine": ["H2:A", "B"]},
+            "conversion_links": {
+                "electrolyzer": {"efficiency": 0.75, "cost_eur_per_mwh_received": 2},
+                "turbine": {"efficiency": 0.5, "cost_eur_per_mwh_received": 4},
+            },
+        },
+        "technology": {"wind": "Wind"},
+        "profiles": {"year": {
+            "demand_mw": {"A": 0, "B": [3] + [0] * 95, "H2:A": [2, 20, 2, 2] + [0] * 92},
+            "available_mw": {"wind": 20}, "offer_eur_per_mwh": {"wind": 30},
+            "lower_mw": {"electrolyzer": 0, "turbine": 0}, "upper_mw": {"electrolyzer": 20, "turbine": 20},
+            "inflow_mw": {},
+        }},
+        "phases": [{"from_utc": start, "profiles_by_month": ["year"] * 12}],
+    }
+    inputs = tmp_path / "inputs.json"
+    inputs.write_text(json.dumps(case), encoding="utf-8")
+    archive, export = tmp_path / "archive", tmp_path / "export"
+    summary = run_chronological_scenario(inputs, archive, start, stop, compact=True)
+    audit = audit_scenario_archive(archive, inputs, tmp_path / "audit.json")
+    assert summary["market_unserved_mwh"] == audit["market_unserved_mwh"] == 0
+    assert summary["hydrogen_balance"]["unserved_mwh"] == audit["hydrogen_balance"]["unserved_mwh"] == 1.25
+    export_scenario_archive(archive, inputs, export, start, stop)
+    prices = pd.read_csv(export / "prices.csv.gz")
+    np.testing.assert_allclose(prices.iloc[:3].price_eur_per_mwh, [30, 88, 42])
+    assert prices.iloc[:3].carrier.tolist() == ["electricity", "electricity", "hydrogen"]
+    exchanges = pd.read_csv(export / "exchanges.csv.gz")
+    np.testing.assert_allclose(exchanges.iloc[:2].received_mw, [8, 3])
+    pair = compare_scenarios(archive, archive, tmp_path / "comparison", carrier="hydrogen")
+    assert (pair["carrier"], pair["areas"], pair["baseline"]["unserved_mwh"]) == ("hydrogen", 1, 1.25)
+    case["profiles"]["year"]["lower_mw"]["electrolyzer"] = -1
+    inputs.write_text(json.dumps(case), encoding="utf-8")
+    with pytest.raises(ValueError, match="nonnegative input flow"):
+        run_chronological_scenario(inputs, tmp_path / "reverse", start, stop, compact=True)
+
+
+def test_coupled_dispatch_excludes_profitable_simultaneous_storage_cycling():
+    offers = pd.DataFrame({"area": ["A"], "price": [0.0]}, index=["wind"])
+    corridors = pd.DataFrame({"origin": ["A"], "destination": ["H2:A"]}, index=["electrolyzer"])
+    market = Market(["A", "H2:A"], offers, corridors, hydrogen_areas=["H2:A"],
+                    conversion_links={"electrolyzer": {"efficiency": 0.75, "cost_eur_per_mwh_received": 0}})
+    stores = _stores({"tank": {"area": "H2:A", "kind": "battery", "charge_mw": 20, "discharge_mw": 20,
+                              "energy_mwh": 1, "initial_mwh": 0, "charge_efficiency": 0.8, "discharge_efficiency": 1,
+                              "retained_value_eur_per_mwh": 0}})
+    result = ChronologicalMarket(market, stores).solve(
+        np.zeros((4, 2)), np.full((4, 1), 100.0), np.full((4, 1), -30.0),
+        np.zeros((4, 1)), np.full((4, 1), 100.0), np.zeros((4, 1)), np.zeros(1),
+    )
+    assert result["generation"].sum() * 0.25 == pytest.approx(1 / (0.75 * 0.8))
+    np.testing.assert_allclose(result["discharge"], 0)
+    assert result["energy"][-1, 0] == pytest.approx(1)
+    assert result["repriced"] is True
+    assert result["integer_objective_gap_eur"] <= 1e-5
 
 
 def test_scenario_relief_changes_only_fixed_schedules_in_the_requested_direction(tmp_path):
