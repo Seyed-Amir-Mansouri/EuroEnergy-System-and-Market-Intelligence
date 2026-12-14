@@ -1,10 +1,12 @@
 """Check local forecast archives before running the market backtest."""
 
+import hashlib
 import json
 from pathlib import Path
 
 import pandas as pd
 
+from euroenergy import de_lu_release
 from euroenergy.clearing import Market
 from euroenergy.day_ahead import AVAILABLE, DELIVERY, _forecast_curves, _market_structure, _read_auction_calendar
 from euroenergy.flow_based import FlowBasedDomain
@@ -15,9 +17,10 @@ from euroenergy.forecast_benchmark import (
     _selection_labels,
 )
 from euroenergy.replay import _quarter_hour
+from euroenergy.sources import _sha256
 
 
-def _calendar_keys(path, area, start, end, lead, issues):
+def _calendar_keys(path, area, start, end, lead, issues, receipts=None):
     frames = []
     try:
         calendar = _read_auction_calendar(path.read_bytes())
@@ -41,7 +44,8 @@ def _calendar_keys(path, area, start, end, lead, issues):
             if row.auction_close_utc - row.as_of_utc < lead:
                 raise ValueError(f"forecast cutoff falls under the {lead / pd.Timedelta(minutes=1):g}-minute lead")
             inputs = path.parent / row.inputs
-            areas, offers, corridors, _ = _market_structure((inputs / "market.json").read_bytes(), row.as_of_utc)
+            structure = (inputs / "market.json").read_bytes()
+            areas, offers, corridors, _ = _market_structure(structure, row.as_of_utc)
             if area not in areas:
                 continue
             names = ("demand.csv", "offers.csv", "corridors.csv")
@@ -62,9 +66,17 @@ def _calendar_keys(path, area, start, end, lead, issues):
             _forecast_curves(source, full_window, row.as_of_utc, areas, offers, corridors)
             if pd.notna(domain):
                 market = Market(areas, offers.assign(price=0.0), corridors)
+                source["flow_based.csv"] = (path.parent / domain).read_bytes()
                 FlowBasedDomain.from_vintages(
-                    (path.parent / domain).read_bytes(), full_window, market.flow_based_areas, row.as_of_utc,
+                    source["flow_based.csv"], full_window, market.flow_based_areas, row.as_of_utc,
                 )
+            if receipts is not None:
+                source["market.json"] = structure
+                receipts.append({
+                    "start": first.isoformat(), "end_exclusive": stop.isoformat(),
+                    AS_OF: row.as_of_utc.isoformat(), GATE: row.auction_close_utc.isoformat(),
+                    "source_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in source.items()},
+                })
         except (OSError, ValueError, KeyError) as error:
             issues.append(f"{label}: {error}")
             continue
@@ -106,10 +118,12 @@ def _check_selection_labels(keys, prices, area, selection, holdout, end, coverag
 
 
 def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, area, min_lead_minutes=0,
-                           evaluation_path=None, feature_archive=None, selection_start=None, holdout_start=None):
+                           evaluation_path=None, feature_archive=None, selection_start=None, holdout_start=None,
+                           operator_evidence=None, forecasts=None):
     """Check coverage and availability of the declared forecast inputs."""
     calendar_path, actual_path, output = map(Path, (calendar_path, actual_path, output))
     inputs = {calendar_path.resolve(), actual_path.resolve()}
+    inputs.update(Path(p).resolve() for p in (operator_evidence, forecasts) if p is not None)
     if evaluation_path is not None:
         inputs.add(Path(evaluation_path).resolve())
     if feature_archive is not None:
@@ -135,18 +149,41 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
         }
     expected = pd.date_range(start, end, freq="15min", inclusive="left")
     issues = []
-    keys = _calendar_keys(calendar_path, area, start, end, pd.Timedelta(minutes=min_lead_minutes), issues)
+    release = de_lu_release.protected(area, start, end)
+    receipts = [] if release else None
+    binding = {"schema_version": 1}
+    keys = _calendar_keys(calendar_path, area, start, end, pd.Timedelta(minutes=min_lead_minutes), issues, receipts)
     missing_calendar = expected.difference(pd.DatetimeIndex(keys[DELIVERY]))
     if len(missing_calendar):
         issues.append(f"No eligible {area} auction inputs for {len(missing_calendar)} delivery intervals")
 
+    if release:
+        if (start != de_lu_release.TRAIN or end != de_lu_release.END or min_lead_minutes < 60
+                or not selection_coverage or selection != de_lu_release.SELECT or holdout != de_lu_release.HOLDOUT):
+            issues.append("The protected DE-LU window requires the full frozen calendar, selection and 60-minute lead")
+        if feature_archive is None:
+            issues.append("The DE-LU release requires the archived weather features")
+        try:
+            evidence, hashes = de_lu_release.verify_evidence(operator_evidence, calendar_path, actual_path)
+            de_lu_release.verify_clock(keys, evidence)
+            binding.update(hashes)
+        except (OSError, KeyError, TypeError, ValueError, AttributeError) as error:
+            issues.append(f"DE-LU operator evidence: {error}")
+
     price_periods = 0
     missing_lags = None
     try:
+        if release and issues:
+            if not actual_path.is_file():
+                raise FileNotFoundError(actual_path)
+            raise ValueError("DE-LU price revisions left unread until the calendar and evidence checks pass")
         prices = _read_csv(actual_path, [DELIVERY, AVAILABLE], [ACTUAL])
         prices = prices.loc[prices.area.eq(area)]
-        scored_prices = prices.loc[prices[DELIVERY].ge(start) & prices[DELIVERY].lt(end)]
-        _require_quarter_hour_prices(scored_prices)
+        if release:
+            de_lu_release.verify_publications(prices, keys)
+            binding["price_intervals_with_prefix"] = len(de_lu_release.PRICES)
+        lag_dates = expected.union(expected - pd.Timedelta(days=1)).union(expected - pd.Timedelta(days=7))
+        _require_quarter_hour_prices(prices.loc[prices[DELIVERY].isin(lag_dates)])
         if prices.duplicated([*KEY, AVAILABLE]).any():
             raise ValueError("observed price revisions must have unique identifiers")
         price_periods = expected.isin(prices[DELIVERY]).sum().item()
@@ -182,6 +219,10 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
                     ACTUAL, "commercial", WEATHER_PERSISTENCE, BOOSTED_WEATHER_RESIDUAL, *MODEL_FEATURES, *MODELS,
                 }
                 selected, names = _archived_features(feature_archive, keys, reserved)
+                if release:
+                    if not set(de_lu_release.WEATHER).issubset(names):
+                        raise ValueError("Missing one or more of the frozen DE-LU weather features")
+                    binding["features_sha256"] = _sha256(feature_archive)
                 missing = selected[names].isna()
                 feature_coverage["all_features_available_intervals"] = int((~missing.any(axis=1)).sum())
                 feature_coverage["missing_by_feature"] = {name: int(missing[name].sum()) for name in names}
@@ -192,6 +233,11 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
                 issues.append(f"{feature_archive}: {error}")
 
     evaluation_periods = None
+    if release and evaluation_path is not None and not issues:
+        try:
+            de_lu_release.verify_forecasts(forecasts, receipts, binding)
+        except (OSError, KeyError, ValueError, TypeError) as error:
+            issues.append(f"DE-LU forecast archive: {error}")
     if evaluation_path is not None and not issues:
         evaluation_periods = 0
         try:
@@ -199,6 +245,8 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
             evaluation_periods = int(expected.isin(outcomes.loc[outcomes.area.eq(area), DELIVERY]).sum())
             if evaluation_periods < len(expected):
                 issues.append(f"No {area} evaluation price for {len(expected) - evaluation_periods} delivery intervals")
+            elif release:
+                binding["evaluation_sha256"] = _sha256(Path(evaluation_path))
         except (OSError, ValueError, KeyError) as error:
             issues.append(f"{evaluation_path}: {error}")
     result = {
@@ -212,6 +260,8 @@ def run_forecast_preflight(calendar_path, actual_path, output, start, end, *, ar
     }
     if feature_coverage is not None:
         result["archived_feature_coverage"] = feature_coverage
+    if release:
+        result["release_evidence"] = binding
     if selection_coverage is not None:
         result["pre_holdout_model_selection"] = selection_coverage
     output.parent.mkdir(parents=True, exist_ok=True)

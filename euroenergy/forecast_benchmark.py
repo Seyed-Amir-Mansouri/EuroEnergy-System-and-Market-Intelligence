@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import numpy as np
 import pandas as pd
 
+from euroenergy import de_lu_release
 from euroenergy.day_ahead import AVAILABLE, DELIVERY, _utc
 from euroenergy.replay import _quarter_hour
 
@@ -363,7 +364,7 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
                            training_start=None, required_area=None, min_lead_minutes=0, market_timezone="UTC",
                            selection_start=None, evaluation_path=None, persistence_weather_features=(),
                            boosted_weather_residual=False, weather_price_blend=False, weather_analog_price=False,
-                           weather_analog_holidays=()):
+                           weather_analog_holidays=(), release_preflight=None):
     start, end = map(_quarter_hour, (holdout_start, holdout_end))
     if end <= start or not np.isfinite(spike) or spike <= 0:
         raise ValueError("Provide a nonempty holdout window and a positive spike threshold")
@@ -406,6 +407,16 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     if candidate is not None and candidate not in models:
         raise ValueError("Select an enabled model as the acceptance candidate before scoring")
     forecast = _read_csv(forecast_path, [DELIVERY, AS_OF, GATE], [STRUCTURAL, "demand_mw"])
+    guarded = (de_lu_release.protected(de_lu_release.AREA, start, end)
+               and (required_area == de_lu_release.AREA or forecast.area.eq(de_lu_release.AREA).any()))
+    if guarded:
+        purpose = de_lu_release.require_release(
+            release_preflight, forecast_path, actual_path, feature_archive, evaluation_path,
+            training=first_training, selection=selection, start=start, end=end,
+            area=required_area, lead=min_lead_minutes, zone=market_timezone, weather=weather_features,
+            analog=weather_analog_price, boosted=boosted_weather_residual, blend=weather_price_blend,
+            holidays=holidays,
+        )
     revisions = _read_csv(actual_path, [DELIVERY, AVAILABLE], [ACTUAL])
     if forecast.duplicated(KEY).any() or revisions.duplicated([*KEY, AVAILABLE]).any():
         raise ValueError("Forecast intervals and actual price revisions must have unique identifiers")
@@ -528,6 +539,12 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
     sources = {"forecast": forecast_path, "actual_revisions": actual_path, "borders": borders,
                "evaluation_prices": evaluation_path,
                "commercial": commercial, "feature_archive": feature_archive}
+    if guarded:
+        sources["release_preflight"] = release_preflight
+        if purpose == "synthetic_rehearsal":
+            for scores in report.values():
+                scores["synthetic_threshold_check"] = scores["accepted"]
+                scores["accepted"] = False
     result = {
         "holdout_start_utc": start.isoformat(), "holdout_end_exclusive_utc": end.isoformat(),
         "training_start_utc": first_training.isoformat() if first_training is not None else None,
@@ -542,6 +559,8 @@ def run_forecast_benchmark(forecast_path, actual_path, output, holdout_start, ho
         "source_sha256": {name: hashlib.sha256(Path(path).read_bytes()).hexdigest()
                           for name, path in sources.items() if path is not None},
     }
+    if guarded:
+        result["release_purpose"] = purpose
     if weather_features:
         result["persistence_weather_features"] = list(weather_features)
     if weather_analog_price:

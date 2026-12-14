@@ -1,0 +1,43 @@
+{
+  "study": "forecast_archive_preflight",
+  "ready": false,
+  "area": "DE-LU",
+  "start_utc": "2025-12-31T23:00:00+00:00",
+  "end_exclusive_utc": "2026-05-10T22:00:00+00:00",
+  "expected_intervals": 12476,
+  "minimum_lead_minutes": 60,
+  "calendar_intervals": 0,
+  "observed_price_intervals": 0,
+  "evaluation_price_intervals": null,
+  "missing_lag_intervals": null,
+  "first_missing_calendar_intervals": [
+    "2025-12-31T23:00:00+00:00",
+    "2025-12-31T23:15:00+00:00",
+    "2025-12-31T23:30:00+00:00",
+    "2025-12-31T23:45:00+00:00",
+    "2026-01-01T00:00:00+00:00"
+  ],
+  "issues": [
+    "Missing auction calendar: data\\local\\de-lu-auction-calendar.csv",
+    "No eligible DE-LU auction inputs for 12476 delivery intervals",
+    "DE-LU operator evidence: [Errno 2] No such file or directory: 'data\\\\local\\\\de-lu-operator-evidence.json'",
+    "Missing observed price revisions: data\\local\\de-lu-observed-prices.csv"
+  ],
+  "archived_feature_coverage": {
+    "calendar_intervals_checked": 0,
+    "all_features_available_intervals": null,
+    "missing_by_feature": null
+  },
+  "release_evidence": {
+    "schema_version": 1
+  },
+  "pre_holdout_model_selection": {
+    "selection_start_utc": "2026-03-15T23:00:00+00:00",
+    "holdout_start_utc": "2026-04-12T22:00:00+00:00",
+    "expected_validation_intervals": 2684,
+    "initial_training_price_intervals": null,
+    "validation_price_intervals": null,
+    "training_labels_available_as_of_utc": null,
+    "validation_labels_available_as_of_utc": null
+  }
+}

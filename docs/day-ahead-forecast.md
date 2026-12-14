@@ -120,6 +120,38 @@ The [15 December capture audit](benchmarks/de-lu-prospective-2026-12-15.json) ve
 
 Sampling can miss intermediate changes. The observations cannot certify a first publication, all revisions or the actual order-book closure. The April–May holdout and its acceptance rules are unchanged. The archive has no access to the dates in that holdout.
 
+### Evidence for the protected Germany–Luxembourg benchmark
+
+The [release procedure](pilot-validation.md#germany-luxembourg-acceptance-period) has separate checks for inputs and evaluation. For the April–May holdout, `forecast-preflight` needs the reviewed local index supplied via `--operator-evidence`. Keep source documents and normalized series under `data/local`. Never enter an indicative gate time or a polling timestamp as an actual event.
+
+Use a JSON object with the following fields. Dates refer to delivery in Europe/Berlin.
+
+| Field | Required contents |
+| --- | --- |
+| `schema_version`, `area`, `market` | `1`, `DE-LU`, `SDAC` |
+| `purpose`, `last_delivery` | `operator_reviewed` after source review, `2026-05-10` inclusive |
+| `closures.first_delivery`, `closures.calendar_sha256` | `2026-01-01` and SHA-256 of the normalized auction calendar |
+| `closures.basis` | `actual_closure_log` or `certified_noon_exceptions` |
+| `prices.first_delivery`, `prices.revisions_sha256` | `2025-12-25` and SHA-256 of the normalized price revision CSV |
+| `prices.basis` | `original_and_all_revisions` |
+| `closures.documents`, `prices.documents` | Nonempty arrays of original records. Each entry specifies `issuer`, `reference`, `file` relative to the index folder, and `sha256`. |
+
+For certified exceptions include `closures.noon_confirmed_on_all_other_days` set to true and `closures.exceptions` as an object keyed by ISO delivery date with the actual closure timestamp in UTC for each exception. An operator must explicitly certify the remaining sessions. The checker converts local noon on the previous calendar date to UTC separately for every delivery day. A regular session uses an 11:00 Berlin cutoff. All sessions require at least one hour of lead time. A daily event log takes precedence over scheduled hours.
+
+Reviewers must establish issuer authenticity, the meaning and coverage of the original event fields, and agreement between source documents and normalized records. Record an identifiable document or export reference. The program checks file integrity and temporal consistency. It cannot infer those facts from a checksum or prove a provider never omitted a revision.
+
+The price table requires `area,utc_start,observed_price_eur_per_mwh,available_at_utc,published_at_utc,revision_id,source_ref,native_minutes`. Keep the initial version and every revision. A value cannot be available before publication. Publication cannot precede the verified gate for the 130 auction days. The prefix adds 672 quarters, giving 13,148 in all. Where supplied, `availability_basis` must identify `operator_publication` or `verified_update_times` with supporting evidence. ENTSO-E sequence identifiers must be 1. Neither a generic update field nor [paired prospective observations](#prospective-de-lu-price-observations) establish this history.
+
+Only after input preflight succeeds, generate the archive and supply its `forecasts.csv` in the evaluation preflight. The adjacent `forecast_archive.json` must match the generated table, calendar, auction times and checked daily input hashes. The benchmark requires that evaluation preflight via `--release-preflight` and checks the four scoring files against the report. Changed files require a new check. The seven candidates, holidays, training and selection windows and persistence thresholds remain fixed.
+
+To exercise the full command sequence without market outcomes, install the `benchmark` extra and run the following in a fresh directory.
+
+```powershell
+python -m scripts.rehearse_de_lu --output outputs/data-foundation/forecast/de-lu/generated-example
+```
+
+The rehearsal creates its own 130 daily inputs and artificial evidence. It sets `release_purpose` to `synthetic_rehearsal`, reports the numerical check separately, and always leaves `accepted` false.
+
 ### Model comparison
 
 The optional `--evaluation-prices` file supplies `area,utc_start,observed_price_eur_per_mwh` for holdout scoring. Use `smard-prices` to normalize an English DE-LU quarter-hour SMARD export. The scoring file has no input availability timestamps. Lagged prices, training labels and candidate selection continue to use `--actual-revisions` and the relevant cutoff times. Preflight can check evaluation coverage independently of revision coverage.

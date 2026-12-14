@@ -419,6 +419,8 @@ def main():
     smard_import.add_argument("--input", required=True, help="English SMARD quarter-hour price CSV")
     smard_import.add_argument("--output", required=True, help="UTC evaluation prices CSV")
     forecast_preflight.add_argument("--calendar", required=True, help="CSV of auction cutoffs and input folders")
+    forecast_preflight.add_argument("--operator-evidence", help="Reviewed DE-LU closure and price evidence index")
+    forecast_preflight.add_argument("--forecasts", help="Generated forecast CSV for the DE-LU evaluation preflight")
     forecast_preflight.add_argument("--actual-revisions", required=True, help="CSV of observed prices with publication times")
     forecast_preflight.add_argument("--evaluation-prices", help="Optional separate observed prices for holdout scoring")
     forecast_preflight.add_argument("--feature-archive", help="Optional versioned features to verify at each auction cutoff")
@@ -431,6 +433,7 @@ def main():
                                     help="Minimum number of minutes between forecast cutoff and auction close")
     forecast_preflight.add_argument("--output", required=True, help="JSON readiness report file")
     benchmark.add_argument("--forecasts", required=True, help="Combined day-ahead forecast CSV")
+    benchmark.add_argument("--release-preflight", help="Successful preflight for the DE-LU acceptance period")
     benchmark.add_argument("--actual-revisions", required=True, help="CSV of observed prices with publication times")
     benchmark.add_argument("--evaluation-prices", help="Optional separate observed prices for holdout scoring")
     benchmark.add_argument("--holdout-start", required=True)
@@ -863,6 +866,7 @@ def main():
                 area=args.area, min_lead_minutes=args.min_lead_minutes, evaluation_path=args.evaluation_prices,
                 feature_archive=args.feature_archive,
                 selection_start=args.selection_start, holdout_start=args.holdout_start,
+                operator_evidence=args.operator_evidence, forecasts=args.forecasts,
             )
         except (OSError, ValueError, KeyError) as error:
             forecast_preflight.exit(1, f"{error}\n")
@@ -882,7 +886,8 @@ def main():
                                              boosted_weather_residual=args.boosted_weather_residual,
                                              weather_price_blend=args.weather_price_blend,
                                              weather_analog_price=args.weather_analog_price,
-                                             weather_analog_holidays=args.weather_analog_holiday)
+                                             weather_analog_holidays=args.weather_analog_holiday,
+                                             release_preflight=args.release_preflight)
         except (OSError, ValueError, KeyError) as error:
             benchmark.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

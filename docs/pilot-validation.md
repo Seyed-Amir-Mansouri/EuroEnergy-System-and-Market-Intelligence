@@ -73,7 +73,7 @@ A price-only development experiment fitted a ridge and gradient boosting regress
 
 The acceptance window is 13 April through 10 May 2026 in Europe/Berlin, inclusive. The UTC bounds are `2026-04-12T22:00Z` and `2026-05-10T22:00Z` (exclusive), with 2,688 quarter-hours expected. This period was selected before acquiring or scoring it. Use 1 January through 15 March 2026 local time for initial fitting and 16 March through 12 April for model selection. The selection window contains 2,684 quarter-hours, including the spring clock change. Compare the structural, ridge, gradient boosting, and hybrid models on those same intervals and select the lowest mean absolute error. Refit the statistical models on all eligible data before 13 April and score the chosen candidate on the holdout. The previously inspected March development results fall in the model selection window.
 
-Run the holdout benchmark after the preflight reports `ready: true`. Acceptance requires 2,688 matched quarters, candidate MAE of 25 EUR/MWh or lower, and strictly lower MAE than both 24-hour and 168-hour persistence on those same quarters.
+Run the holdout benchmark after both preflight checks report `ready: true`. The [operator evidence index](day-ahead-forecast.md#evidence-for-the-protected-germanyluxembourg-benchmark) binds the normalized files to reviewed originals. The evaluation check also binds the forecast archive, weather and outcomes. Acceptance requires 2,688 matched quarters, candidate MAE of 25 EUR/MWh or lower, and strictly lower MAE than both 24-hour and 168-hour persistence on those same quarters.
 
 For the weekly price lag at the start of training, include archived price vintages from 25 December 2025 onward. Use an 11:00 local forecast cutoff for a standard 12:00 gate on the preceding day. Verify actual gate closures and use a cutoff at least one hour earlier for any earlier auctions.
 
@@ -85,6 +85,7 @@ The release command fixes the candidate set before scoring. It includes the stru
 $weather = 'outputs/pilot/verification-2026-12-04/de-lu-ifs-solar-gfs-pilot-inputs/features.csv'
 $preflight = @(
   '--calendar', 'data/local/de-lu-auction-calendar.csv',
+  '--operator-evidence', 'data/local/de-lu-operator-evidence.json',
   '--actual-revisions', 'data/local/de-lu-observed-prices.csv',
   '--start', '2025-12-31T23:00Z',
   '--selection-start', '2026-03-15T23:00Z',
@@ -101,10 +102,11 @@ python -m euroenergy forecast-archive --calendar data/local/de-lu-auction-calend
 if ($LASTEXITCODE -ne 0) { throw 'Forecast archive generation failed.' }
 python -m euroenergy smard-prices --input data/raw/smard/Day-ahead_prices_202512250000_202605120000_Quarterhour.csv --output data/local/de-lu-smard-evaluation-prices.csv
 if ($LASTEXITCODE -ne 0) { throw 'SMARD outcome import failed.' }
-python -m euroenergy forecast-preflight @preflight --evaluation-prices data/local/de-lu-smard-evaluation-prices.csv
+python -m euroenergy forecast-preflight @preflight --forecasts outputs/pilot/de-lu-forecast/forecasts.csv --evaluation-prices data/local/de-lu-smard-evaluation-prices.csv
 if ($LASTEXITCODE -ne 0) { throw 'Forecast evaluation coverage check failed.' }
 $benchmark = @(
   '--forecasts', 'outputs/pilot/de-lu-forecast/forecasts.csv',
+  '--release-preflight', 'outputs/pilot/de-lu-preflight.json',
   '--actual-revisions', 'data/local/de-lu-observed-prices.csv',
   '--evaluation-prices', 'data/local/de-lu-smard-evaluation-prices.csv',
   '--training-start', '2025-12-31T23:00Z',
@@ -126,12 +128,13 @@ $benchmark = @(
 python -m euroenergy forecast-benchmark @benchmark
 if ($LASTEXITCODE -ne 0) { throw 'Forecast benchmark failed.' }
 $report = Get-Content -LiteralPath 'outputs/pilot/de-lu-holdout/forecast_metrics.json' -Raw | ConvertFrom-Json
+if ($report.release_purpose -ne 'operator_reviewed') { throw 'The benchmark lacks reviewed operator evidence.' }
 if ($report.areas.'DE-LU'.accepted -ne $true) { throw 'The DE-LU forecast missed the release acceptance criteria.' }
 ```
 
 The release weather archive contains issued forecasts. Its coverage and file hash are recorded in `de-lu-ifs-solar-gfs-pilot-inputs/summary.json`. Both release preflight calls check feature availability against the actual auction cutoffs.
 
-The documented command exercised all seven candidates and both persistence comparisons on 2,684 selection and 2,688 holdout quarters with generated data. It rejected a simulated failed benchmark. The real input-only command stopped at the missing auction calendar and price vintages before evaluation. See `release-runbook-recheck/verification.json`.
+The [synthetic rehearsal](benchmarks/de-lu-synthetic-rehearsal.json) exercised 130 daily forecasts, seven candidates and both persistence comparisons on 2,684 selection and 2,688 evaluation quarters. It used generated inputs throughout. The [real input-only preflight on 14 December 2026](benchmarks/de-lu-input-readiness-2026-12-14.json) found no verified calendar, original revisions or evidence index. It stopped before evaluation. The [prospective paired capture](day-ahead-forecast.md#prospective-de-lu-price-observations) begins with 15 December 2026 delivery. It supplies no historical event evidence.
 
 The price-analog feature takes the median of the three closest earlier price observations from the same Berlin quarter and day type in the preceding 28 local days. Weather distance uses the interquartile range fitted before model selection. Each price revision must have been available at the corresponding forecast cutoff. The benchmark reports the analog values and matched coverage.
 

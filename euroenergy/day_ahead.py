@@ -12,6 +12,7 @@ import pandas as pd
 from euroenergy.clearing import Market
 from euroenergy.flow_based import FlowBasedDomain
 from euroenergy.replay import _quarter_hour
+from euroenergy.sources import _sha256
 
 
 DELIVERY = "utc_start"
@@ -280,6 +281,7 @@ def run_forecast_archive(calendar_path, output):
         result = {
             "study": "pre_auction_forecast_archive", "forecasts": len(daily),
             "calendar_sha256": hashlib.sha256(raw).hexdigest(),
+            "output_sha256": {name: _sha256(work / name) for name in sorted(written)},
             "area_intervals": len(seen), "daily": daily, "exports": sorted(written),
         }
         name = "forecast_archive.json"

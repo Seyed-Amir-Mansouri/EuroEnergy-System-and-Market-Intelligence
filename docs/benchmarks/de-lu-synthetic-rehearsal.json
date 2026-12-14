@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "purpose": "synthetic_rehearsal",
+  "accepted": false,
+  "input_preflight_read_evaluation": false,
+  "auction_days": 130,
+  "price_intervals_with_prefix": 13148,
+  "initial_training_quarters": 7104,
+  "selection_quarters": 2684,
+  "generated_evaluation_quarters": 2688,
+  "missing_lag_intervals": {
+    "previous_day": 0,
+    "previous_week": 0
+  },
+  "models_and_benchmarks": [
+    "forecast_price_eur_per_mwh",
+    "gradient_boosting",
+    "hybrid",
+    "previous_day",
+    "previous_week",
+    "ridge",
+    "weather_adjusted_persistence",
+    "weather_analog_price_blend",
+    "weather_price_blend"
+  ],
+  "source_sha256": {
+    "forecast": "4a8c19e08abdd6f66a03488f9b1af5cb00dddbecfbb295eb8baf12e89708fdfc",
+    "actual_revisions": "68bd19bcc2975ac7605454597e4914588422f9822b663db016cf954607dfd6ae",
+    "evaluation_prices": "57da46ddb11771399f2d09043d04598ebf1354d3edbfdfbe36f91c5571105e6a",
+    "feature_archive": "4eee752c13a9860f388c2c8cf165f210826c4a19ae302e274b307608cdf6663e",
+    "release_preflight": "ac06d670a1270f530a24649d3e67bdf3466da2bd86ad8ac19f80e431f86543af"
+  },
+  "generated_comparison_sha256": "4cac9bf7cd12456444dfc26eea77cc99af5437a09f0911ee7f47577269fba534"
+}
