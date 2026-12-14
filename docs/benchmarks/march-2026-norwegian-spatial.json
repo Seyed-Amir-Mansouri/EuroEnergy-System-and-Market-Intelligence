@@ -1,0 +1,446 @@
+{
+  "by_zone": {
+    "NO1": {
+      "inventory_mw": 3778.4945,
+      "municipal_proxy_mwh": 697944.3134497062,
+      "nonindustrial_proxy_mwh": 574399.0575740454,
+      "plants_with_bus_proxy": 23,
+      "positive_plants": 195,
+      "proxy_capacity_mw": 826.29,
+      "sites": 40
+    },
+    "NO2": {
+      "inventory_mw": 11537.5501,
+      "municipal_proxy_mwh": 765295.2234593048,
+      "nonindustrial_proxy_mwh": 352059.1236648469,
+      "plants_with_bus_proxy": 119,
+      "positive_plants": 499,
+      "proxy_capacity_mw": 8756.402999999998,
+      "sites": 92
+    },
+    "NO3": {
+      "inventory_mw": 4915.3196,
+      "municipal_proxy_mwh": 561013.4209980953,
+      "nonindustrial_proxy_mwh": 243513.71577555008,
+      "plants_with_bus_proxy": 55,
+      "positive_plants": 537,
+      "proxy_capacity_mw": 1214.7899,
+      "sites": 48
+    },
+    "NO4": {
+      "inventory_mw": 5351.259600000001,
+      "municipal_proxy_mwh": 388905.45729824004,
+      "nonindustrial_proxy_mwh": 191733.37912020562,
+      "plants_with_bus_proxy": 30,
+      "positive_plants": 274,
+      "proxy_capacity_mw": 2249.9161999999997,
+      "sites": 45
+    },
+    "NO5": {
+      "inventory_mw": 8327.9539,
+      "municipal_proxy_mwh": 365070.3156716535,
+      "nonindustrial_proxy_mwh": 155862.68863735194,
+      "plants_with_bus_proxy": 68,
+      "positive_plants": 282,
+      "proxy_capacity_mw": 6067.227,
+      "sites": 65
+    }
+  },
+  "cases": {
+    "both": {
+      "artificial_mwh": 0.0,
+      "bias_mw": 18.60506680798514,
+      "daily_mae_mw_utc": {
+        "2026-03-23": 455.8398775476191,
+        "2026-03-24": 618.1977840527159,
+        "2026-03-25": 293.81795550977273,
+        "2026-03-26": 388.33790606245503,
+        "2026-03-27": 335.2751534141998,
+        "2026-03-28": 338.8216640146709,
+        "2026-03-29": 445.3307690837815
+      },
+      "demand": {
+        "applied_proxy_mwh": 2777142.7445086297,
+        "excess_proxy_mwh": 1085.9863683700053,
+        "max_change_to_zonal_total_mw": 1.3642420526593924e-11,
+        "moved_mwh": 1436466.0497372493,
+        "quarters_capped": 223,
+        "served_mwh": 2881256.8654612503
+      },
+      "feasible_quarters": 672,
+      "flows_sha256": "1d5aacd27ce79b2b6115a59174a3bde8a15762a05494eeddfb65fa3e8af2363f",
+      "generation": {
+        "applied_proxy_mwh": 1247121.099619615,
+        "max_change_to_zonal_total_mw": 2.7284841053187847e-11,
+        "moved_mwh": 841295.5208821167
+      },
+      "headroom": {
+        "applied_proxy_mwh": 1237212.452346459,
+        "max_change_to_zonal_total_mw": 2.1827872842550278e-11,
+        "moved_mwh": 836660.4796861553
+      },
+      "maximum_net_deviation_mw": 6.754135029041207e-10,
+      "meter_mae_mw": 410.8030156693164,
+      "redispatch_mwh": 0.016800000000000002,
+      "regional_solve_seconds": 66.69639860000461,
+      "rerouted_border_mwh": 119945.51568798433,
+      "rmse_mw": 528.3342208554401,
+      "unserved_mwh": 0.0
+    },
+    "control": {
+      "artificial_mwh": 0.0,
+      "bias_mw": 81.31580545196059,
+      "daily_mae_mw_utc": {
+        "2026-03-23": 464.07916227789406,
+        "2026-03-24": 677.7662548169492,
+        "2026-03-25": 347.07626568647794,
+        "2026-03-26": 405.53567413755235,
+        "2026-03-27": 377.7923386239633,
+        "2026-03-28": 406.76995994700064,
+        "2026-03-29": 498.063560996529
+      },
+      "feasible_quarters": 672,
+      "flows_sha256": "ebe949506e439bdb34384fe027cd05b3e616eb12b1c4883fd498a42fc7a8420a",
+      "maximum_net_deviation_mw": 7.147491487558e-10,
+      "meter_mae_mw": 453.8690309266238,
+      "redispatch_mwh": 0.016800000000000002,
+      "regional_solve_seconds": 78.05439089999709,
+      "rerouted_border_mwh": 128971.50153622606,
+      "rmse_mw": 574.9307140316251,
+      "unserved_mwh": 0.0
+    },
+    "demand": {
+      "artificial_mwh": 0.0,
+      "bias_mw": 10.415531913241058,
+      "daily_mae_mw_utc": {
+        "2026-03-23": 449.2832402211971,
+        "2026-03-24": 642.5444068479253,
+        "2026-03-25": 326.3483323027697,
+        "2026-03-26": 401.1823256802748,
+        "2026-03-27": 323.8152004387638,
+        "2026-03-28": 380.75713454220175,
+        "2026-03-29": 486.7514800022789
+      },
+      "demand": {
+        "applied_proxy_mwh": 2777142.7445086297,
+        "excess_proxy_mwh": 1085.9863683700053,
+        "max_change_to_zonal_total_mw": 1.3642420526593924e-11,
+        "moved_mwh": 1436466.0497372493,
+        "quarters_capped": 223,
+        "served_mwh": 2881256.8654612503
+      },
+      "feasible_quarters": 672,
+      "flows_sha256": "e3978e01920ecb505b5c864a2e15e9d25de631adc5f5fee901ccdef7e5718542",
+      "maximum_net_deviation_mw": 1.5712657841504551e-09,
+      "meter_mae_mw": 430.09744571934453,
+      "redispatch_mwh": 0.016800000000000002,
+      "regional_solve_seconds": 66.65944859999581,
+      "rerouted_border_mwh": 140847.1645095587,
+      "rmse_mw": 548.2178758394879,
+      "unserved_mwh": 0.0
+    },
+    "hydro": {
+      "artificial_mwh": 0.0,
+      "bias_mw": 98.24277128709582,
+      "daily_mae_mw_utc": {
+        "2026-03-23": 480.4440044352316,
+        "2026-03-24": 647.2978462472587,
+        "2026-03-25": 313.5484701722423,
+        "2026-03-26": 390.93352308867634,
+        "2026-03-27": 403.33402668893774,
+        "2026-03-28": 356.56794765099454,
+        "2026-03-29": 459.43246309679813
+      },
+      "feasible_quarters": 672,
+      "flows_sha256": "d908a5fff2acce8c99a80c4ba508ec92bedc6d724d58f12f883cf4a8ec6a1788",
+      "generation": {
+        "applied_proxy_mwh": 1247121.099619615,
+        "max_change_to_zonal_total_mw": 2.7284841053187847e-11,
+        "moved_mwh": 841295.5208821167
+      },
+      "headroom": {
+        "applied_proxy_mwh": 1237212.452346459,
+        "max_change_to_zonal_total_mw": 2.1827872842550278e-11,
+        "moved_mwh": 836660.4796861553
+      },
+      "maximum_net_deviation_mw": 4.812932274944615e-10,
+      "meter_mae_mw": 435.9368973400199,
+      "redispatch_mwh": 0.016800000000000002,
+      "regional_solve_seconds": 68.57875489999424,
+      "rerouted_border_mwh": 112021.5392149085,
+      "rmse_mw": 551.9525209584663,
+      "unserved_mwh": 0.0
+    },
+    "mixed": {
+      "artificial_mwh": 0.0,
+      "bias_mw": 3.9642157037669676,
+      "daily_mae_mw_utc": {
+        "2026-03-23": 475.79544302511545,
+        "2026-03-24": 624.104398348548,
+        "2026-03-25": 306.21022774063294,
+        "2026-03-26": 392.40181499598253,
+        "2026-03-27": 334.77156986380345,
+        "2026-03-28": 337.3587554277304,
+        "2026-03-29": 458.5894024883539
+      },
+      "demand": {
+        "applied_proxy_mwh": 1517567.9647719997,
+        "excess_proxy_mwh": 0.0,
+        "max_change_to_zonal_total_mw": 1.3642420526593924e-11,
+        "moved_mwh": 737942.8630466275,
+        "quarters_capped": 0,
+        "served_mwh": 2881256.8654612503
+      },
+      "feasible_quarters": 672,
+      "flows_sha256": "5cf0cf9e4c900be753722516ea918e3cf01592f883c410cd09bfbecc01b03947",
+      "generation": {
+        "applied_proxy_mwh": 1247121.099619615,
+        "max_change_to_zonal_total_mw": 2.7284841053187847e-11,
+        "moved_mwh": 841295.5208821167
+      },
+      "headroom": {
+        "applied_proxy_mwh": 1237212.452346459,
+        "max_change_to_zonal_total_mw": 2.1827872842550278e-11,
+        "moved_mwh": 836660.4796861553
+      },
+      "maximum_net_deviation_mw": 5.197193786443677e-10,
+      "meter_mae_mw": 418.4616588414524,
+      "redispatch_mwh": 0.016800000000000002,
+      "regional_solve_seconds": 77.75228740000603,
+      "rerouted_border_mwh": 111936.54202082138,
+      "rmse_mw": 539.1913885469592,
+      "unserved_mwh": 0.0
+    },
+    "nonindustrial": {
+      "artificial_mwh": 0.0,
+      "bias_mw": -14.265091127604396,
+      "daily_mae_mw_utc": {
+        "2026-03-23": 469.87920994675125,
+        "2026-03-24": 650.9365349117403,
+        "2026-03-25": 338.53316316831666,
+        "2026-03-26": 408.6689435436735,
+        "2026-03-27": 321.77433545798175,
+        "2026-03-28": 385.2732980482406,
+        "2026-03-29": 494.2850805941586
+      },
+      "demand": {
+        "applied_proxy_mwh": 1517567.9647719997,
+        "excess_proxy_mwh": 0.0,
+        "max_change_to_zonal_total_mw": 1.3642420526593924e-11,
+        "moved_mwh": 737942.8630466275,
+        "quarters_capped": 0,
+        "served_mwh": 2881256.8654612503
+      },
+      "feasible_quarters": 672,
+      "flows_sha256": "af76182ddfbe53ac1937b0095120e918ce1cce46ffbfc728944a288878cceae4",
+      "maximum_net_deviation_mw": 4.5876049625803725e-09,
+      "meter_mae_mw": 438.47865223869456,
+      "redispatch_mwh": 0.016800000000000002,
+      "regional_solve_seconds": 74.22469719999935,
+      "rerouted_border_mwh": 140599.38579392957,
+      "rmse_mw": 556.7346754431273,
+      "unserved_mwh": 0.0
+    }
+  },
+  "demand": {
+    "allocated_industry_mwh": 1260660.766105,
+    "allocated_proxy_mwh": 2778228.730877,
+    "geocoded_municipalities": 357,
+    "geography": {
+      "Basisdata_0000_Norge_4258_Kommuner2026_GeoJSON.zip": {
+        "bytes": 8932265,
+        "effective_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Kommuner2026/GeoJSON/Basisdata_0000_Norge_4258_Kommuner2026_GeoJSON.zip",
+        "last_modified": "Thu, 30 Jul 2026 12:18:33 GMT",
+        "retrieved_utc": "2026-12-14T17:26:03.883011+00:00",
+        "sha256": "9e5f311fa17f5c2d7df4f5b97f7f2d930486af0818649565f02684c933480d0e",
+        "status": 200,
+        "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Kommuner2026/GeoJSON/Basisdata_0000_Norge_4258_Kommuner2026_GeoJSON.zip"
+      },
+      "Befolkning_0000_Norge_4258_BefolkningsstatistikkRutenett1km2025_GML.zip": {
+        "bytes": 12651174,
+        "effective_url": "https://nedlasting.geonorge.no/geonorge/Befolkning/BefolkningsstatistikkRutenett1km2025/GML/Befolkning_0000_Norge_4258_BefolkningsstatistikkRutenett1km2025_GML.zip",
+        "last_modified": "Mon, 06 Oct 2025 09:16:35 GMT",
+        "retrieved_utc": "2026-12-14T17:27:49.133801+00:00",
+        "sha256": "a6094dc68f2a9601a31fabee32903e2b7a46e6066237a9150d6348cb5942dc4f",
+        "status": 200,
+        "url": "https://nedlasting.geonorge.no/geonorge/Befolkning/BefolkningsstatistikkRutenett1km2025/GML/Befolkning_0000_Norge_4258_BefolkningsstatistikkRutenett1km2025_GML.zip"
+      }
+    },
+    "interpretation": "Spatial sensitivity only. Resident counts proxy within-municipality distribution.",
+    "metered_mwh": 2780070.879947,
+    "municipal_consumption": {
+      "license": "CC BY 4.0",
+      "native_minutes": 60,
+      "native_unit": "kWh",
+      "retrieved_utc": "2026-12-14T09:47:25.778686+00:00",
+      "sha256": "a41cad10c8f297e60d9b06b1fd6bb4c043f9097c35ad601289bfd26e6a69a0cf",
+      "url": "https://data.elhub.no/download/consumption_per_group_municipality_hour/2026/consumption_per_group_municipality_hour-all-en-2026-03-00.csv"
+    },
+    "municipalities": 357,
+    "municipality_geometry_repairs": {
+      "4621": {
+        "relative_area_change": 1.3178347302300608e-13
+      },
+      "4641": {
+        "relative_area_change": 1.8385293287792592e-13
+      }
+    },
+    "native_hours": 168,
+    "population_year": 2025,
+    "resident_cells": 55268,
+    "residents": 5585868,
+    "residents_by_max_km": {
+      "10": 3122680,
+      "25": 4775481,
+      "5": 1822480,
+      "50": 5308193
+    },
+    "residents_outside_municipality": 222,
+    "residents_without_site": 222,
+    "unallocated_mwh": 1842.149070000276,
+    "unidentified_municipality_mwh": 1842.14907
+  },
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "hydro": {
+    "bus_assignment": {
+      "geographic_candidate": {
+        "positive_mw": 18864.626099999998,
+        "positive_plants": 294,
+        "records": 294
+      },
+      "inferred_station_voltage": {
+        "positive_mw": 250.0,
+        "positive_plants": 1,
+        "records": 1
+      },
+      "unresolved": {
+        "positive_mw": 14795.9516,
+        "positive_plants": 1492,
+        "records": 1525
+      }
+    },
+    "inventory": {
+      "positive_mw": 33910.5777,
+      "positive_plants": 1787,
+      "records": 1820
+    },
+    "later_commissioning": 4,
+    "max_candidate_km": 5.0,
+    "module_zone_matches": 673,
+    "nearest_bus_zone_conflicts": 88,
+    "non_generation_signed_mw": -104.088,
+    "scope": "End-2024 inventory capacity. Dispatch and outages at individual plants remain unknown.",
+    "station_evidence": {
+      "operator_document": "https://www.statnett.no/contentassets/0b93953a778f438e946bb4c5e0513a03/melding---420-kv-blafalli-mauranger-samnanger-.pdf",
+      "osm_relation": 7805329,
+      "osm_sha256": "f163b66fa648650f342d6d8c913a1d2845231bd47d6161a111eaae3bf76ef984",
+      "retrieved_utc": "2026-12-14T17:31:28.660477+00:00",
+      "scope": "Operator-confirmed station connection. The modelled 300 kV injection is inferred.",
+      "section": "5.3.1",
+      "sha256": "2c1e321392c61af11179cd6e5ee4bf262eb2b308765063cf8274414b26e4693c"
+    },
+    "station_links": {
+      "operator_confirmed": {
+        "positive_mw": 250.0,
+        "positive_plants": 1,
+        "records": 1
+      },
+      "registry_linked": {
+        "positive_mw": 32002.1697,
+        "positive_plants": 1752,
+        "records": 1785
+      },
+      "unresolved": {
+        "positive_mw": 1658.4080000000001,
+        "positive_plants": 34,
+        "records": 34
+      }
+    },
+    "station_points_ambiguous": 24,
+    "station_points_missing": 6,
+    "station_snapshot": {
+      "objects": 1894,
+      "receipt_sha256": "34d9c6ea30a131d03f9983ccf46f7e3184a0584a8e41623797e46c02876d4ce6",
+      "retrieved_utc": "2026-12-14T04:39:59.853576+00:00",
+      "url": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/0"
+    },
+    "workbook": "https://www.nve.no/media/19113/nettside_2025.zip",
+    "workbook_retrieved_utc": "2026-12-14T04:02:08.367723+00:00",
+    "workbook_sha256": "b1966dd7b7dd22b26a402ee42636b4ede123ead98e9dedff3fc9327e1115fbd5"
+  },
+  "planning": {
+    "basis": "Inferred from onshore TYNDP connectivity, excluding offshore nodes. No capacity transfer.",
+    "by_reference_year": {
+      "2030": {
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3"
+      },
+      "2035": {
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3"
+      },
+      "2040": {
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3"
+      },
+      "2050": {
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3"
+      }
+    },
+    "remote_assumptions": {
+      "DE-LU": "DE00",
+      "DK1": "DKW1",
+      "FI": "FI00",
+      "GB": "UK00",
+      "NL": "NL00",
+      "SE1": "SE01",
+      "SE2": "SE02",
+      "SE3": "SE03"
+    },
+    "sha256": {
+      "Line-data.zip": "44914c34ca51e7ff59a5922d2959c0d8ae91f5d0f701fe14850bd50f7118f873",
+      "Nodes.zip": "7559f40fe67c69597cacd05267fc1c9c74f3f351d912ef08e141081723ab61cc"
+    }
+  },
+  "quarters": 672,
+  "schema_version": 1,
+  "scope": "NO5 to NO2 development replay, fixed national net exchange",
+  "sources": {
+    "grid_sha256": {
+      "buses.csv": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+      "converters.csv": "bac72748cdd69cefd2f8e2a6aa1f6aee2fcdbaced6dba2975e3bd9118ca3be03",
+      "lines.csv": "034cabeafc3f06b075409d4a61a39c83d758e6bff882c2194b3779ab72754ed5",
+      "links.csv": "1b46f989ca26627aed198d64f134a0d4d8aa184839491347e7a5997d5f5b8a17",
+      "transformers.csv": "527c6ce8f98cf1a197f35a979a6a247ab2451d4f06ad2ab7e7cd5c71b89e8afd"
+    },
+    "observation_receipt_sha256": "94c07d61d68e4421679da2aaf55f4c2a31d6c730fd972d4d8062b95fc5354fb1",
+    "registry_sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+    "replay_sha256": {
+      "border_exchanges.csv": "2bc1572b6832b782a69f2772a5fb4ac2437838ca8e42be817d904149ac310707",
+      "generation_dispatch.csv": "992b2bb7967df3872832d14e4f0033a676983f16dba5f8e71d736b9457c6dfe8",
+      "summary.json": "eb84aa0610da81cbf1fdbfce3e1240b96aaab77cafb8ae48c4ccdb5f31ebb9c0",
+      "zonal_clearing.csv": "96455e6563cc6a2eca8ec2e005f55c09e7fe002efc42dae027e2fed567d913aa"
+    }
+  },
+  "spatial_files_sha256": {
+    "hydro_plants.csv": "8472d85eb08d0ad5a247accf3e7660f6c6684a5518b56063d4078276028e9d9d",
+    "municipal_demand.csv": "83ba3d930448e98afcce5c5e02f0ce993b6364c4be7ea95b2d125411f3d8f209",
+    "municipal_mwh.csv": "c6684b90d0e53c70481bbf6795f10afa9576abd43613803dfcac0b1b73a14423",
+    "nonindustrial_mwh.csv": "d92158c91dbdaa39bcade0deb0b73188cfd2a5958bb05512104e16885a7db450",
+    "sites.csv": "0e9e856899bb1e518bddaffef94499d5c4265e04e84b5bdd97787f656f19a23e"
+  },
+  "start": "2026-03-23T00:00:00+00:00"
+}

@@ -2,6 +2,8 @@
 
 ## Scope
 
+The [hydropower and municipal demand comparison](norwegian-spatial.md) tests six allocations on this replay. The combined allocation reduced NO5 to NO2 cut MAE from 453.87 to 410.80 MW with national net exchange fixed.
+
 This historical reconstruction clears NO1, NO2, NO3, NO4 and NO5 separately within the European replay. The development period runs from 23 March 00:00 UTC to 30 March 00:00 UTC, exclusive of the end. The preceding 672 quarters provide calibration. All cases apply the same verified Utsjoki country correction. The [July and November checks](replay.md#independent-historical-checks) remain separate.
 
 The [market registry](../data/norway-market-march-2026.json) defines the delivery validity, time zone, market time unit, control area, coupling, bidding zones and border endpoints used for this study. Those dates bound the evidence used here. The [SDAC timeline](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/) and [Nordic flow-based methodology](https://nordic-rcc.net/high-level-overview-of-the-nordic-flow-based-process/) describe the market arrangements. The replay approximates commercial limits using pre-replay exchange peaks, with the reference rating fallback for missing or zero peaks. It does not reconstruct the Nordic flow-based domain. The market and physical stages use distinct limits.
