@@ -61,6 +61,7 @@ from euroenergy.tyndp_supply import import_tyndp_supply
 from euroenergy.zonal_inputs import acquire_zonal_archive
 from euroenergy.zonal_comparison import compare_zonal_replays
 from euroenergy.zonal_flow import run_zonal_flow
+from euroenergy.replay_coverage import replay_coverage
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -96,6 +97,10 @@ def main():
     zone_flow.add_argument("--preserve-net-exchange", action="store_true",
                            help="Test rated boundary paths with fixed national net exchange")
     zone_flow.add_argument("--output", required=True)
+    coverage = commands.add_parser("replay-coverage", help="Audit European historical market and price coverage")
+    coverage.add_argument("--replay-dir", required=True)
+    coverage.add_argument("--price-catalog", help="ENTSO-E 12.1.D ZIP for a separate inventory of price metadata")
+    coverage.add_argument("--output", required=True, help="New JSON report")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
@@ -534,6 +539,12 @@ def main():
         for receipt in receipts:
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
+    elif args.command == "replay-coverage":
+        try:
+            result = replay_coverage(args.replay_dir, args.output, price_catalog=args.price_catalog)
+        except (OSError, KeyError, ValueError) as error:
+            coverage.exit(1, f"{error}\n")
+        print(json.dumps({key: result[key] for key in ("market_areas", "zone_counts", "catalog_zone_counts")}))
     elif args.command == "zonal-flow":
         try:
             result = run_zonal_flow(

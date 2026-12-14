@@ -72,6 +72,34 @@ See the [source register](data-sources.md) for units, provenance and data terms.
 
 See the [day-ahead price benchmark](price-benchmark.md) for a comparison with previous-day and previous-week prices on matched intervals.
 
+## European coverage report
+
+The `replay-coverage` command reconciles the replay's country inventory, market areas, grid bus counts, observed prices and matched quarters. It writes one JSON record per country or territory and one per expected or catalogued price zone. Germany and Luxembourg have separate grid and load records and share a single DE-LU price comparison. Grid-only areas and countries outside the reference grid remain visible. Each report includes the SHA-256 hashes of its input files.
+
+Run this example after the [Norwegian development cases](zonal-replay.md#reproduction). The optional [ENTSO-E 12.1.D catalog](data-sources.md#bidding-zone-identifiers-and-native-intervals) adds source metadata for the chosen replay window. It reads identifiers, delivery timestamps, cadence and currency without importing price values. The catalog need not supply the observations used in the replay. Only include a catalog that covers the study window.
+
+```powershell
+$runs = 'outputs/data-foundation/market-geography/no-march-2026'
+$catalog = 'data/raw/entsoe/prices/2026_03_EnergyPrices_12.1.D_r3.1.zip'
+foreach ($case in 'national', 'split', 'reservoir') {
+    python -m euroenergy replay-coverage --replay-dir "$runs/$case" --price-catalog $catalog --output "$runs/$case-coverage.json"
+    if ($LASTEXITCODE -ne 0) { throw "Coverage failed for $case" }
+}
+```
+
+The status measures the ability to compare historical quarter-hour prices. It makes no claim about model accuracy, eligibility for forecasting or the completeness of the physical grid.
+
+| Price comparison in the 23–29 March 2026 catalog | National control | Each Norwegian split |
+| --- | ---: | ---: |
+| Supported with matching geography, complete 15-minute observations and no cadence flags | 19 | 24 |
+| Approximated by an area proxy or flagged for cadence or gaps | 21 | 16 |
+| Unsupported with no matched price | 10 | 10 |
+| Supported zone-quarters after excluding ten diagnostic quarters | 12,578 | 15,888 |
+
+Both split cases gained NO1–NO5. Their 16 approximated areas comprise DK1–DK2, SE1–SE4, six Italian zones, Ireland's SEM, Switzerland, Montenegro and Serbia. The 10 unsupported codes were AL, CY, GR, IT-SACOAC, IT-SACODC, IT-Sicily, MK, NO2NSL, UA-IPS and XK. The report also includes BA, GB and MD from the replay geography outside this catalog, with no price comparison. The country inventory covers 36 grid countries and territories and 13 outside the source grid.
+
+The Energy-Charts price files for Ireland's SEM, Montenegro and Serbia had 15-minute timestamps and one unique price within each of the 168 hours. ENTSO-E reported hourly records for SEM and Montenegro and quarter-hour records for Serbia. The report conservatively flags a series with no variation within any complete hour for review. Constant prices alone do not prove the source resolution. The raw series, original scorecards and counts of observed quarters remain unchanged. The country records separately expose coarser native load inputs and interpolated demand.
+
 ## Bidding-zone benchmark
 
 The [Norwegian multi-zone workflow](zonal-replay.md) replaces the national area with five market balances, tests separate reservoir offers and compares both cases with the national control.
