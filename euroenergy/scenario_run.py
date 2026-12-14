@@ -353,6 +353,32 @@ def _response_budgets(config, offers, profiles, timeline, profile_names, quarter
     return duration, weighted
 
 
+def _opening_response_usage(config, offers, start, label, quarter, duration, weighted):
+    opening = config.get("opening_demand_response_usage")
+    if opening is None:
+        return {}, {}
+    if (not isinstance(opening, dict) or set(opening) != {"utc_start", "duration_hours", "weighted_hours"}
+            or _quarter_hour(opening["utc_start"]) != start):
+        raise ValueError("Opening demand-response usage must identify the scenario's first UTC quarter")
+    usage = []
+    for mode, caps, scale in (("duration", duration.get(label, {}), HOURS),
+                              ("weighted", weighted.get(label, {}), 1.0)):
+        declared = opening[f"{mode}_hours"]
+        if not isinstance(declared, dict):
+            raise ValueError("Opening demand-response usage must map offer IDs to hours")
+        values = {}
+        for offer, hours in declared.items():
+            column = offers.get_indexer([offer])[0]
+            maximum = min(quarter * HOURS, caps.get(column, 0) * scale)
+            tolerance = WEIGHTED_RESPONSE_HOURS_TOLERANCE if mode == "weighted" and quarter else 0
+            if (column not in caps or type(hours) not in (int, float) or not np.isfinite(hours)
+                    or not 0 <= hours <= maximum + tolerance or (mode == "duration" and hours % HOURS != 0)):
+                raise ValueError(f"Invalid opening {mode} demand-response usage for {offer}")
+            values[column] = int(hours / HOURS) if mode == "duration" else min(hours, maximum)
+        usage.append(values)
+    return tuple(usage)
+
+
 def _export_periods(streams, periods, data, market, stores, demand, available, lower, upper):
     def frame(field, objects, values):
         index = pd.MultiIndex.from_product([periods, objects], names=["utc_start", field])
@@ -521,6 +547,9 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     quarter = clocks[PER_DAY]
     certify_response = config.get("certify_demand_response_with_lp", False)
     daily_hours, weighted_daily_hours = _response_budgets(config, offers.index, profiles, timeline, profile_names, quarter)
+    opening_duration, opening_weighted = _opening_response_usage(
+        config, offers.index, start, profile_names[0], quarter[0], daily_hours, weighted_daily_hours,
+    )
     envelope = config.get("storage_minimum_envelope_utc")
     reserve_timeline = timeline
     if envelope is not None:
@@ -569,8 +598,10 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
     renewable = types.isin(["wind", "solar"]).to_numpy()
     response_bands = {kind: types.eq(kind).to_numpy() for kind in RESPONSE_TYPES if kind in set(types)}
     response_mwh = progress.get("response_mwh", dict.fromkeys(response_bands, 0.0))
-    used_daily_quarters = {int(offer): count for offer, count in progress.get("used_daily_quarters", {}).items()}
-    used_daily_weighted_hours = {int(offer): hours for offer, hours in progress.get("used_daily_weighted_hours", {}).items()}
+    used_daily_quarters = {int(offer): count for offer, count in progress.get("used_daily_quarters", opening_duration).items()}
+    used_daily_weighted_hours = {
+        int(offer): hours for offer, hours in progress.get("used_daily_weighted_hours", opening_weighted).items()
+    }
     limited_hours = progress.get("limited_demand_response_hours", {
         offers.index[offer]: 0.0 for caps in daily_hours.values() for offer in caps
     })
@@ -846,6 +877,8 @@ def run_chronological_scenario(input_path, output, first, end, *, lookahead_hour
         if weighted_hours:
             report["weighted_demand_response_hours"] = weighted_hours
             report["demand_response_daily_clock"] = "UTC"
+        if "opening_demand_response_usage" in config:
+            report["opening_demand_response_usage"] = config["opening_demand_response_usage"]
         (temp / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
         for name in (*filenames, "summary.json"):
             (temp / name).replace(output / name)

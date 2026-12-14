@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from euroenergy.chronological import HOURS, POWER_TOLERANCE, WEIGHTED_RESPONSE_HOURS_TOLERANCE
-from euroenergy.scenario_run import PER_DAY, _response_budgets, _timeline_profiles
+from euroenergy.scenario_run import PER_DAY, _opening_response_usage, _response_budgets, _timeline_profiles
 
 
 BUDGET_KEYS = ("demand_response_max_daily_hours_by_profile", "demand_response_max_daily_weighted_hours_by_profile")
@@ -21,6 +21,9 @@ class DemandResponseAudit:
         labels = _timeline_profiles(config["phases"], profiles, timeline)
         quarter = (timeline.hour.to_numpy() * 60 + timeline.minute.to_numpy()) // 15
         duration, weighted = _response_budgets(config, offers, profiles, timeline, labels, quarter)
+        opening_duration, opening_weighted = _opening_response_usage(
+            config, offers, start, labels[0], quarter[0], duration, weighted,
+        )
         day_starts = np.r_[0, 1 + np.flatnonzero(quarter[1:] == 0)]
         self.days = timeline[day_starts].normalize()
         self.offers = offers
@@ -30,7 +33,8 @@ class DemandResponseAudit:
         self.columns = {}
         self.limits = {}
         self.used = {}
-        for mode, caps, scale in (("duration", duration, HOURS), ("weighted", weighted, 1.0)):
+        for mode, caps, carried, scale in (("duration", duration, opening_duration, HOURS),
+                                           ("weighted", weighted, opening_weighted, 1.0)):
             columns = sorted({offer for limit in caps.values() for offer in limit})
             limits = np.full((len(self.days), len(columns)), np.inf)
             positions = {offer: i for i, offer in enumerate(columns)}
@@ -38,6 +42,8 @@ class DemandResponseAudit:
                 day_rows = labels[day_starts] == name
                 for offer, limit in budgets.items():
                     limits[day_rows, positions[offer]] = limit * scale
+            for offer, used in carried.items():
+                limits[0, positions[offer]] -= used * scale
             self.columns[mode] = np.asarray(columns, dtype=int)
             self.limits[mode] = limits
             self.used[mode] = np.zeros_like(limits)

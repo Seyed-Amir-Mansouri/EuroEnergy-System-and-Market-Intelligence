@@ -189,7 +189,8 @@ def test_duration_can_be_certified_by_feasible_dispatch_and_lp_bound(monkeypatch
 
 
 @pytest.mark.parametrize("weighted", [False, True])
-def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, monkeypatch, weighted):
+@pytest.mark.parametrize("opening_used", [False, True])
+def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, monkeypatch, weighted, opening_used):
     start, stop = "2030-01-01T23:00Z", "2030-01-03T01:00Z"
     gas_prices = [0.] * 96
     gas_prices[0], gas_prices[92] = 100., 40.
@@ -205,6 +206,12 @@ def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, mon
     }
     key = "demand_response_max_daily_weighted_hours_by_profile" if weighted else "demand_response_max_daily_hours_by_profile"
     config[key] = {"year": {"response": 0.25}}
+    if opening_used:
+        config["opening_demand_response_usage"] = {
+            "utc_start": start,
+            "duration_hours": {} if weighted else {"response": 0.25},
+            "weighted_hours": {"response": 0.25} if weighted else {},
+        }
     source = tmp_path / "scenario.json"
     source.write_text(json.dumps(config), encoding="utf-8")
     baseline, output = tmp_path / "baseline", tmp_path / "interrupted"
@@ -223,7 +230,11 @@ def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, mon
     checkpoint, = output.glob("scenario-checkpoint-*")
     actual = run_chronological_scenario(source, output, start, stop, compact=True, use_cache=False, resume_from=checkpoint)
     hours_key = "weighted_demand_response_hours" if weighted else "duration_limited_demand_response_hours"
-    assert actual[hours_key] == expected[hours_key] == {"response": 0.5 if weighted else 0.75}
+    total_hours = 0.5 if weighted else 0.75
+    if opening_used:
+        total_hours -= 0.125 if weighted else 0.25
+        assert actual["opening_demand_response_usage"] == config["opening_demand_response_usage"]
+    assert actual[hours_key] == expected[hours_key] == {"response": total_hours}
     audit = audit_scenario_archive(output, source, tmp_path / "audit.json")["demand_response_budgets"]
     checked = audit["weighted" if weighted else "duration"]
     assert checked["used_hours_by_offer"] == actual[hours_key]
@@ -237,6 +248,8 @@ def test_duration_budget_carries_across_commit_boundary_and_resume(tmp_path, mon
     dispatch_times = ["2030-01-01T23:00Z", "2030-01-02T00:00Z", "2030-01-03T00:00Z"]
     if weighted:
         dispatch_times.insert(2, "2030-01-02T23:00Z")
+    if opening_used:
+        dispatch_times.pop(0)
     response = generation.loc[generation.offer.eq("response") & generation.generation_mw.gt(0), "utc_start"]
     assert pd.to_datetime(response, utc=True).tolist() == pd.to_datetime(dispatch_times, utc=True).tolist()
 
