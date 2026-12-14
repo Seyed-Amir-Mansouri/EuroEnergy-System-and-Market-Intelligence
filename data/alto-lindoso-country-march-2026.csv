@@ -1,0 +1,2 @@
+bus_id,area,valid_from_utc,valid_to_utc,available_at_utc,grid_buses_sha256,file,sha256,source_ref,country_override
+way/135457230-400,PT,2026-03-16T00:00Z,2026-03-30T00:00Z,2024-12-31T23:00Z,a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64,raw/ren/iberian-grid/ren-2024-base-prospectus.pdf,c0078329facf6635c5cb15dc649c7ecf3464185ab88798d5b81b86325ab317fc,https://www.ren.pt/media/uginnajn/base-prospectus-2024.pdf#page=154,PT
