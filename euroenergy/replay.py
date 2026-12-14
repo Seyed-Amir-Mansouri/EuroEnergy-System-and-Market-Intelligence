@@ -142,13 +142,13 @@ def run_replay(
     if not start <= selected < end:
         raise ValueError("Grid timestamp must fall inside the replay period")
     timeline = pd.date_range(first, end, freq="15min", inclusive="left")
-    panel = None
+    panel = danish_inputs = None
     if independent_inputs:
         from euroenergy.independent_panel import PLAN, _select_window, load_panel, read_plan
 
         if validate_prices or last != end:
             raise ValueError("Independent replay needs its own full source window, without the March price option")
-        _select_window(read_plan(PLAN), timeline, start)
+        independent_window = _select_window(read_plan(PLAN), timeline, start)
     if validate_prices:
         from euroenergy.replay_prices import END, TIMES, historical_panel
 
@@ -176,7 +176,12 @@ def run_replay(
 
         grid, country_provenance = load_grid_with_country_assignments(grid_dir, bus_country_assignments, first, end)
     assumptions = OFFER_CASES[offer_case]
-    history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case)
+    if independent_inputs and independent_window == "november":
+        from euroenergy.danish_replay import november_denmark
+
+        danish_inputs = november_denmark(root, archive, timeline)
+    history = load_history(archive, grid, timeline, start, assumptions, transfer_case=transfer_case,
+                           **({"danish_inputs": danish_inputs} if danish_inputs is not None else {}))
     if independent_inputs:
         panel = load_panel(root, timeline, start)
         # Only the preceding week is available to hydro calibration. Do not
@@ -437,6 +442,8 @@ def run_replay(
         audit_path = output / "base_sources.json"
         audit_path.write_text(json.dumps(inventory, indent=2, allow_nan=False, sort_keys=True) + "\n", encoding="utf-8")
         summary["base_sources_sha256"] = _sha256(audit_path)
+    if danish_inputs is not None:
+        summary["danish_replacement"] = danish_inputs[1]
     if validate_prices or independent_inputs:
         price_path = output / "native_prices.csv"
         native_prices.to_csv(price_path, index=False)

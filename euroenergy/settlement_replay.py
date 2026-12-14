@@ -225,6 +225,13 @@ def allocate_market(history, grid, grid_dir, registry, archive, crosswalk, timel
     sites = grid.buses.area.value_counts()
     label = "eSett EXP15" if settlement_demand else "Energy-Charts allocated by eSett EXP15 shares"
     label += " / Energy-Charts offers allocated by " + ("eSett EXP16" if country == "SE" else "Energinet hourly shares")
+    if country == "DK" and not settlement_demand:
+        from euroenergy.danish_replay import LABEL
+
+        national = history.coverage.loc[history.coverage.country.eq(country)].iloc[0]
+        if national.demand_and_generation_source == LABEL:
+            label = national.demand_and_generation_source + " / eSett EXP15 demand shares and Energinet production shares"
+            provenance["national_load_native_minutes"] = int(national.native_load_minutes)
     coverage = history.coverage.loc[history.coverage.country.ne(country)]
     new_rows = [
         dict(country=country, model_market_area=z, market_status="modelled", delivery_timezone=spec["delivery_timezone"],

@@ -260,6 +260,7 @@ def _transfer_limits(calibration_trade, rating, *, directional=False):
 
 def load_history(
     folder, grid, timeline, start, offer_assumptions=OFFER_CASES["reference"], *, transfer_case="symmetric_peak",
+    danish_inputs=None,
 ):
     if transfer_case not in TRANSFER_CASES:
         raise ValueError(f"Unknown transfer case: {transfer_case}")
@@ -305,6 +306,9 @@ def load_history(
         }
         frame, native = _series_frame(record, series, timeline)
         input_source = "Fraunhofer ISE Energy-Charts"
+        if country == "DK" and danish_inputs is not None:
+            frame, evidence = danish_inputs
+            native, input_source = evidence["native_minutes"], evidence["source"]
         if country == "GB" and frame.empty:
             frame, native = _gb_history(folder, timeline)
             input_source = "NESO demand and Elexon FUELHH generation"

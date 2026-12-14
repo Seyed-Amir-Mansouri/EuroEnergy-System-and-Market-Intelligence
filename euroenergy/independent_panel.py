@@ -42,13 +42,15 @@ def _select_window(plan, timeline, start):
     raise ValueError("Independent inputs require the exact July or November calibration and replay weeks")
 
 
-def _block(period, curve, field):
+def _block(period, curve, field, *, minutes=15):
     start, end = [pd.Timestamp(period.findtext(f"{{*}}timeInterval/{{*}}{k}")) for k in ("start", "end")]
-    if (curve not in ("A01", "A03") or period.findtext("{*}resolution") != "PT15M"
+    step = pd.Timedelta(minutes=minutes)
+    if (minutes not in (15, 60) or curve not in ("A01", "A03")
+            or period.findtext("{*}resolution") != f"PT{minutes}M"
             or start.tzinfo is None or end.tzinfo is None or start >= end or end-start > pd.Timedelta(days=16)
-            or start.floor(STEP) != start or end.floor(STEP) != end):
+            or start.floor(step) != start or end.floor(step) != end):
         raise ValueError("Invalid curve or native delivery clock")
-    index = pd.date_range(start, end, freq=STEP, inclusive="left").tz_convert("UTC")
+    index = pd.date_range(start, end, freq=step, inclusive="left").tz_convert("UTC")
     points = {}
     for point in period.findall("{*}Point"):
         if len(point.findall("{*}position")) != 1 or len(point.findall(f"{{*}}{field}")) != 1:
@@ -182,6 +184,16 @@ def recheck_panel(root, replay_dir, summary):
     first, start, end = [pd.Timestamp(summary[k]) for k in ("calibration_start", "start", "end_exclusive")]
     timeline = pd.date_range(first, end, freq=STEP, inclusive="left")
     panel = load_panel(root, timeline, start)
+    if panel.window == "november":
+        from euroenergy.danish_replay import november_denmark
+        from euroenergy.sources import market_folder
+
+        archive = market_folder(root, first.strftime("%Y-%m-%dT%H:%MZ"), end.strftime("%Y-%m-%dT%H:%MZ"))
+        _, replacement = november_denmark(root, archive, timeline)
+        if replacement != summary.get("danish_replacement"):
+            raise ValueError("Danish load or generation archive changed since clearing")
+    elif "danish_replacement" in summary:
+        raise ValueError("Unexpected Danish replacement outside November")
     coverage = pd.read_csv(replay_dir / "coverage.csv")
     history, mapped, native, evidence = panel.observations(coverage)
     if not mapped.price_series.fillna("").equals(coverage.price_series.fillna("")):

@@ -91,6 +91,29 @@ def test_dated_terna_join_uses_rome_calendar(monkeypatch):
         terna._months(times + pd.Timedelta(days=40))
 
 
+def test_hourly_danish_load_requires_correct_area_and_complete_native_clock():
+    from euroenergy.bidding_zones import BIDDING_ZONE_EIC
+    from euroenergy.danish_replay import TIMES, _load, november_denmark
+
+    raw = f"""<GL_MarketDocument><type>A65</type><process.processType>A16</process.processType>
+      <TimeSeries><businessType>A04</businessType>
+      <outBiddingZone_Domain.mRID>{BIDDING_ZONE_EIC["DK1"]}</outBiddingZone_Domain.mRID>
+      <quantity_Measure_Unit.name>MAW</quantity_Measure_Unit.name><curveType>A03</curveType>
+      <Period><timeInterval><start>2026-11-02T00:00Z</start><end>2026-11-02T02:00Z</end></timeInterval>
+      <resolution>PT60M</resolution><Point><position>1</position><quantity>20</quantity></Point>
+      </Period></TimeSeries></GL_MarketDocument>""".encode()
+    hours = TIMES[:8:4]
+    assert _load(raw, "DK1", hours).tolist() == [20, 20]
+    with pytest.raises(ValueError, match="area"):
+        _load(raw, "DK2", hours)
+    with pytest.raises(ValueError, match="hours"):
+        _load(raw, "DK1", hours[:1])
+    with pytest.raises(ValueError, match="unit"):
+        _load(raw.replace(b"MAW", b"MWH"), "DK1", hours)
+    with pytest.raises(ValueError, match="November"):
+        november_denmark(None, None, TIMES - pd.Timedelta(days=119))
+
+
 def test_endpoint_spacing_applies_only_to_uncached_requests(tmp_path, monkeypatch):
     folder = tmp_path / "public_power"
     folder.mkdir()

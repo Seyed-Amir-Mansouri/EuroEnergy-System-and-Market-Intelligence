@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pandas as pd
 import pytest
 import requests
 
@@ -79,6 +80,32 @@ def test_periods_only_no_values_and_no_gaps_or_wrong_units():
                  raw.replace(b"<revisionNumber>2</revisionNumber>", b"")):
         with pytest.raises(ValueError):
             _periods(data, "NO1", QUERY)
+
+
+def test_offline_points_bind_original_receipt_clock_revision_and_area(tmp_path, monkeypatch):
+    from euroenergy.independent_panel import _document
+
+    raw = _xml(QUERY["in_Domain"]).replace(b"<price.amount>do-not-evaluate",
+                                           b"<position>1</position><price.amount>-5.25")
+    response = SimpleNamespace(content=raw, status_code=200)
+    monkeypatch.setattr(requests, "get", lambda *a, **k: response)
+    record = _capture(tmp_path, "july", "NO1", QUERY, "example-token")
+    record["retrieved_utc"] = "2026-08-03T08:13:01Z"
+    receipt = tmp_path / "july-NO1.json"
+    receipt.write_text(json.dumps(record))
+    timeline = pd.date_range("2026-06-29T00:00Z", periods=1344, freq="15min")
+    args = (tmp_path, "july", "NO1", QUERY, record["sha256"], timeline)
+    series, meta = _document(*args)
+    assert series.index.equals(timeline) and series.eq(-5.25).all() and meta["revision"] == "2"
+    for edit in (dict(retrieved_utc="2026-08-03T08:12:59Z"), dict(zone="NO2"),
+                 dict(metadata={**record["metadata"], "revision": "3"})):
+        receipt.write_text(json.dumps({**record, **edit}))
+        with pytest.raises(ValueError):
+            _document(*args)
+    receipt.write_text(json.dumps(record))
+    (tmp_path / "july-NO1.xml").write_bytes(raw.replace(b"-5.25", b"-5.26"))
+    with pytest.raises(ValueError, match="changed"):
+        _document(*args)
 
 
 def test_archive_reuse_is_offline_and_catches_changed_bytes(tmp_path, monkeypatch):
