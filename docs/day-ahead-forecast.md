@@ -102,6 +102,24 @@ python -m euroenergy entsoe-price-snapshots --manifest data/local/price-captures
 
 Pass the normalized revision CSV to `forecast-development --price-revisions` for pre-holdout comparisons. With `--include-merit-order`, use `--merit-calibration-end` to set the UTC split between offer-curve fitting and the separate residual fitting period. The input-only preflight reports any coverage gaps before the release benchmark.
 
+### Prospective DE-LU price observations
+
+This archive begins with delivery on 15 December 2026 in Berlin. Each invocation observes one delivery day once. Use an authorized ENTSO-E API key in `ENTSOE_API_KEY`. No scheduler is installed. Keep the underlying responses and price tables local. The [ENTSO-E price product](https://transparencyplatform.zendesk.com/hc/en-us/articles/16647234190100-Energy-Prices-12-1-D) supports updates. [Nord Pool](https://www.nordpoolgroup.com/en/services/power-market-data-services/faq/faq-premium-container/technical3/) distinguishes preliminary and confirmed results.
+
+```powershell
+$archive = 'data/raw/prospective/de-lu/paired'
+python -m euroenergy de-lu-capture --archive $archive --delivery-date 2026-12-15
+python -m euroenergy de-lu-capture-audit --archive $archive --from-date 2026-12-15 --through-date 2026-12-15 --output outputs/data-foundation/forecast/de-lu/verification
+```
+
+Choose the Berlin delivery date to monitor, up to tomorrow. Repeat the first command for additional observations within your access terms. It writes each pair of responses into a separate directory and records any failures. The offline audit accepts inclusive dates and a fresh output directory. It verifies source parameters, timestamps and file hashes, rechecks all quarters, and reports days without a complete final pair. Failed responses and preliminary results cannot supply a paired price curve. A conflicting value for a previously seen Nord Pool version stops the audit.
+
+The comparison requires native 15-minute ENTSO-E A44 sequence 1 for DE-LU and Nord Pool GER in EUR/MWh. Each day has 92, 96 or 100 quarters. The later response receipt determines the earliest demonstrated availability of the pair. A changed curve creates a new observation, including a return to previous values. The exported `revision_id` identifies the local receipt. The operator version, operator update time and ENTSO-E document creation time are recorded separately.
+
+The [15 December capture audit](benchmarks/de-lu-prospective-2026-12-15.json) verified two final pairs on 14 December at 17:56 and 17:57 UTC, each with 96 exact matches. Both recorded version 2. They yielded one observed curve. A separate schema check matched sequence 1 on 96 quarters and sequence 2 on zero. The [historical sequence comparison](pilot-validation.md#de-lu-weather-and-price-sequence-experiments) predates the new archive.
+
+Sampling can miss intermediate changes. The observations cannot certify a first publication, all revisions or the actual order-book closure. The April–May holdout and its acceptance rules are unchanged. The archive has no access to the dates in that holdout.
+
 ### Model comparison
 
 The optional `--evaluation-prices` file supplies `area,utc_start,observed_price_eur_per_mwh` for holdout scoring. Use `smard-prices` to normalize an English DE-LU quarter-hour SMARD export. The scoring file has no input availability timestamps. Lagged prices, training labels and candidate selection continue to use `--actual-revisions` and the relevant cutoff times. Preflight can check evaluation coverage independently of revision coverage.

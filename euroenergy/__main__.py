@@ -169,6 +169,14 @@ def main():
     forecast_archive = commands.add_parser("forecast-archive", help="Run a calendar of pre-auction forecasts")
     entsoe_import = commands.add_parser("entsoe-import", help="Import timestamped ENTSO-E prices or day-ahead load")
     entsoe_snapshots = commands.add_parser("entsoe-price-snapshots", help="Import dated ENTSO-E A44 price captures")
+    capture = commands.add_parser("de-lu-capture", help="Observe one Berlin delivery day at ENTSO-E and Nord Pool")
+    capture.add_argument("--archive", required=True, help="Local archive for append-only observations")
+    capture.add_argument("--delivery-date", required=True, help="Berlin delivery date, YYYY-MM-DD")
+    audit_prices = commands.add_parser("de-lu-capture-audit", help="Verify paired price captures offline")
+    audit_prices.add_argument("--archive", required=True)
+    audit_prices.add_argument("--from-date", required=True, help="First Berlin delivery date")
+    audit_prices.add_argument("--through-date", required=True, help="Last Berlin delivery date, inclusive")
+    audit_prices.add_argument("--output", required=True)
     smard_import = commands.add_parser("smard-prices", help="Import German day-ahead prices for holdout scoring")
     forecast_preflight = commands.add_parser("forecast-preflight", help="Check archive coverage before a forecast backtest")
     benchmark = commands.add_parser("forecast-benchmark", help="Backtest pre-auction prices on a chronological holdout")
@@ -819,6 +827,20 @@ def main():
         except (OSError, ValueError) as error:
             entsoe_import.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
+    elif args.command in ("de-lu-capture", "de-lu-capture-audit"):
+        from euroenergy import prospective_prices
+        online = args.command == "de-lu-capture"
+        selected = capture if online else audit_prices
+        try:
+            if online:
+                result = prospective_prices.capture_prices(args.archive, args.delivery_date)
+            else:
+                result = prospective_prices.audit_prices(args.archive, args.from_date, args.through_date, args.output)
+        except (OSError, KeyError, TypeError, ValueError) as error:
+            selected.exit(1, f"{error}\n")
+        print(json.dumps(result, indent=2))
+        if result.get("issues") or result.get("missing_final_paired_dates"):
+            selected.exit(1)
     elif args.command == "entsoe-price-snapshots":
         try:
             summary = import_price_snapshots(
