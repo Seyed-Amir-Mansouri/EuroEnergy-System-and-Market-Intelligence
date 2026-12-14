@@ -72,6 +72,8 @@ See the [day-ahead price benchmark](price-benchmark.md) for a comparison with pr
 
 ## Bidding-zone benchmark
 
+The [Norwegian multi-zone workflow](zonal-replay.md) replaces the national area with five market balances, tests separate reservoir offers and compares both cases with the national control.
+
 The reference at commit `978f785` uses one price for each of the four countries below. The table measures the error that remains even if we could choose the best single price after observing every zone. For each quarter, the median of the observed zonal prices minimises the sum of absolute errors. Both columns give every observed zone and quarter equal weight.
 
 | Market | Observed zones | Replay MAE (€/MWh) | Lowest possible MAE with one price (€/MWh) |

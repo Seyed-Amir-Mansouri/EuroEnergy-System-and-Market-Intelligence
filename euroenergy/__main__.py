@@ -58,6 +58,8 @@ from euroenergy.tyndp_kpi import compare_tyndp_kpis
 from euroenergy.tyndp_reference import YEARS, import_tyndp_reference, import_tyndp_weather
 from euroenergy.tyndp_scenario import build_tyndp_scenario
 from euroenergy.tyndp_supply import import_tyndp_supply
+from euroenergy.zonal_inputs import acquire_zonal_archive
+from euroenergy.zonal_comparison import compare_zonal_replays
 
 
 SOURCE_START = "2026-03-16T00:00Z"
@@ -69,6 +71,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     download = commands.add_parser("download", help="Fetch grid and market inputs")
+    zone_data = commands.add_parser("zonal-archive", help="Acquire historical load, generation and zonal schedules")
+    zone_data.add_argument("--registry", required=True, help="Dated market geography JSON")
+    zone_data.add_argument("--output", required=True, help="New directory for official XML and receipt")
+    zone_check = commands.add_parser("zonal-compare", help="Score national and multi-zone historical runs together")
+    zone_check.add_argument("--baseline", required=True, help="National replay results directory")
+    zone_check.add_argument("--candidate", required=True, help="Multi-zone replay results directory")
+    zone_check.add_argument("--registry", required=True, help="Dated market geography JSON")
+    zone_check.add_argument("--archive", required=True, help="Historical inputs from zonal-archive")
+    zone_check.add_argument("--output", required=True, help="New comparison JSON path")
     replay = commands.add_parser("replay", help="Clear the market and replay a grid interval")
     drivers = commands.add_parser("price-drivers", help="Compare controlled price-formation scenarios")
     scenario = commands.add_parser("scenario", help="Simulate a continuous quarter-hour scenario with storage")
@@ -132,6 +143,11 @@ def main():
     replay.add_argument("--end", default=SOURCE_END)
     replay.add_argument("--grid-interval")
     replay.add_argument("--bus-country-assignments", help="Dated operator evidence correcting physical bus countries")
+    replay.add_argument("--zone-registry", help="Dated market geography JSON for a split market")
+    replay.add_argument("--zonal-archive", help="Historical ENTSO-E inputs from zonal-archive")
+    replay.add_argument("--zone-crosswalk", help="Dated grid-zone-crosswalk output for the split market")
+    replay.add_argument("--reservoir-price-proxy", action="store_true",
+                        help="Use the zonal calibration median for reservoir offers in the split market")
     replay.add_argument("--hvdc-ratings", help="CSV of dated HVDC operating ratings for the grid interval")
     replay.add_argument("--day-ahead-exchanges", help="CSV of published directional exchanges to fix in the historical replay")
     replay.add_argument("--offer-case", choices=OFFER_CASES, default="reference")
@@ -502,11 +518,27 @@ def main():
         for receipt in receipts:
             if receipt["status"] == "unavailable":
                 print(f"{receipt['path']}: {receipt['detail']}")
+    elif args.command == "zonal-compare":
+        try:
+            result = compare_zonal_replays(args.baseline, args.candidate, args.registry, args.archive, args.output)
+        except (OSError, KeyError, ValueError) as error:
+            zone_check.exit(1, f"{error}\n")
+        print(json.dumps(result, indent=2))
+    elif args.command == "zonal-archive":
+        try:
+            receipt = acquire_zonal_archive(args.registry, args.output)
+        except (OSError, KeyError, ValueError) as error:
+            zone_data.exit(1, f"{error}\n")
+        issues = {name: row["issue"] for name, row in receipt["files"].items() if "issue" in row}
+        print(json.dumps({"documents": len(receipt["files"]), "issues": issues}, indent=2))
+        if issues:
+            zone_data.exit(1, "Incomplete archive. See source-receipt.json for the affected requests.\n")
     elif args.command == "replay":
         experiment = (
             args.offer_case != "reference" or args.transfer_case != "symmetric_peak"
             or args.flow_based_domain or args.alegro_limits or args.hvdc_ratings or args.day_ahead_exchanges
-            or args.bus_country_assignments
+            or args.bus_country_assignments or args.zone_registry or args.zonal_archive or args.zone_crosswalk
+            or args.reservoir_price_proxy
         )
         if experiment and not args.output:
             replay.error("--output is required for experimental settings")
@@ -515,6 +547,8 @@ def main():
             args.start, args.end, args.grid_interval, offer_case=args.offer_case, transfer_case=args.transfer_case,
             flow_based_domain=args.flow_based_domain, alegro_limits=args.alegro_limits, hvdc_ratings=args.hvdc_ratings,
             day_ahead_exchanges=args.day_ahead_exchanges, bus_country_assignments=args.bus_country_assignments,
+            zone_registry=args.zone_registry, zonal_archive=args.zonal_archive, zone_crosswalk=args.zone_crosswalk,
+            reservoir_price_proxy=args.reservoir_price_proxy,
         )
         print(json.dumps(summary, indent=2))
     elif args.command == "scenario-seed":

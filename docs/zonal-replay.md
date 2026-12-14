@@ -1,0 +1,68 @@
+# Norwegian bidding-zone replay
+
+## Scope
+
+This historical reconstruction clears NO1, NO2, NO3, NO4 and NO5 separately within the European replay. The development period runs from 23 March 00:00 UTC to 30 March 00:00 UTC, exclusive of the end. The preceding 672 quarters provide calibration. All cases apply the same verified Utsjoki country correction. The [July and November checks](replay.md#independent-historical-checks) remain separate.
+
+The [market registry](../data/norway-market-march-2026.json) defines the delivery validity, time zone, market time unit, control area, coupling, bidding zones and border endpoints used for this study. Those dates bound the evidence used here. The [SDAC timeline](https://www.entsoe.eu/network_codes/cacm/implementation/sdac/) and [Nordic flow-based methodology](https://nordic-rcc.net/high-level-overview-of-the-nordic-flow-based-process/) describe the market arrangements. The replay approximates commercial limits using pre-replay exchange peaks, with the reference rating fallback for missing or zero peaks. It does not reconstruct the Nordic flow-based domain. The market and physical stages use distinct limits.
+
+## Source and timing controls
+
+- The [ENTSO-E document types](https://transparencyplatform.zendesk.com/hc/en-us/articles/15857043092756-DocumentType) are A65 for actual load, A75 for actual generation by production type and A09 for commercial schedules. The archive records SHA-256 checksums, document creation times, revisions, native resolution, retrieval times and API parameters without the credential. Check [reuse terms](https://www.entsoe.eu/data/transparency-platform/) before distributing source data.
+- The [actual load definition](https://transparencyplatform.zendesk.com/hc/en-us/articles/16647979768084-Actual-Total-Load-Day-ahead-Per-Bidding-Zone-6-1-A-6-1-B) excludes storage absorption. The model adds the reported consumption direction of pumped storage as fixed demand and treats the generation direction separately. Variable blocks extend only within their declared periods. Unresolved data gaps fail the import.
+- [Production codes](https://transparencyplatform.zendesk.com/hc/en-us/articles/15856995130004-PsrType) use the reference technology assumptions, with B15 and B20 priced as other supply. Wind, solar and run-of-river availability use actual production. Dispatchable offers use the calibration peak and the reference headroom. The optional reservoir sensitivity replaces the generic reservoir offer price with each zone's median observed price during calibration. This proxy tests the influence of regional water values. It cannot establish the true value of stored water.
+- The A09 directions are subtracted before aggregation. Swedish and Danish counterparts retain their national proxies in the European solve. The Great Britain schedule stays fixed at the original aggregate value on NO2–GB. External commercial exchange scores exclude fixed trades and compare native quarter-hours and hourly means separately. The six internal schedules are hourly, so the comparison first averages the four simulated values in each hour. Physical meter readings are excluded from clearing.
+- All these archives are retrospective. Retrieval timestamps and document creation times cannot establish auction-time availability. Keep them out of the Germany–Luxembourg forecast inputs.
+
+## Reproduction
+
+Use Python 3.11 or later with the spatial extra and the [reference market and grid archive](replay.md#run-the-replay). The Norwegian [dated boundary and terminal manifests](data-sources.md#dated-bidding-zone-crosswalk-for-grid-buses) and the Fingrid country correction require local source files. The archive command requires the ENTSOE_API_KEY environment variable and writes to a new directory. Reuse an existing verified download offline by skipping that command. Keep new runs in a separate output directory.
+
+```powershell
+$registry = 'data/norway-market-march-2026.json'
+$archive = 'data/raw/entsoe/norway-20260316-20260330'
+$geo = 'data/raw/pilot-market-geography/norway-march-2026'
+$runs = 'outputs/data-foundation/market-geography/no-march-2026'
+python -m euroenergy zonal-archive --registry $registry --output $archive
+if ($LASTEXITCODE -ne 0) { throw 'Source acquisition incomplete' }
+python -m euroenergy grid-zone-crosswalk --grid-dir data/grid --boundaries "$geo/boundaries.csv" --electrical-assignments "$geo/electrical-terminals.csv" --at 2026-03-23T12:00Z --as-of 2026-03-22T23:59Z --output "$runs/crosswalk"
+if ($LASTEXITCODE -ne 0) { throw 'Grid crosswalk failed' }
+$common = @('--bus-country-assignments', "$geo/fingrid-utsjoki/replay-country-assignments.csv")
+$zonal = @('--zone-registry', $registry, '--zonal-archive', $archive, '--zone-crosswalk', "$runs/crosswalk")
+foreach ($case in 'national', 'split', 'reservoir') {
+    $options = $common
+    if ($case -ne 'national') { $options += $zonal }
+    if ($case -eq 'reservoir') { $options += '--reservoir-price-proxy' }
+    $timer = [System.Diagnostics.Stopwatch]::StartNew()
+    python -m euroenergy replay @options --output "$runs/$case"
+    if ($LASTEXITCODE -ne 0) { throw "Replay failed for $case" }
+    $timer.Stop()
+    $timer.Elapsed.TotalSeconds.ToString([Globalization.CultureInfo]::InvariantCulture) | Set-Content "$runs/$case/replay_seconds.txt" -Encoding ascii
+    python -m euroenergy scorecard --replay-dir "$runs/$case" --border-spreads
+    if ($LASTEXITCODE -ne 0) { throw "Scoring failed for $case" }
+    if ($case -ne 'national') {
+        python -m euroenergy zonal-compare --baseline "$runs/national" --candidate "$runs/$case" --registry $registry --archive $archive --output "$runs/$case-comparison.json"
+        if ($LASTEXITCODE -ne 0) { throw "Paired comparison failed for $case" }
+    }
+}
+```
+
+## Development results
+
+The archive returned all **38** requested documents. It contains five load and five generation documents at 15-minute cadence, twelve hourly domestic schedule directions and sixteen 15-minute international directions. The original November and July validation outcomes were not used. The Norwegian demand series sum to 2,865,123.47 MWh before pumping, within 0.16 MWh of the original 2,865,123.63 MWh. Adding 16,133.40 MWh of measured pumping gives 2,881,256.87 MWh.
+
+The zonal runs covered **37 European market areas and 77 corridors**, up from 33 and 69. Of the 294 Norwegian buses after the Finnish correction, 286 used geographic assignments, two used operator evidence and six inherited a unique adjacent domestic zone. The six inferred assignments include four DC terminals and both voltage levels of NO26. These assignments carry lower confidence than confirmed terminals. The number of same-area price comparisons rose from 14,564 to 17,874 after excluding the same ten flagged quarters.
+
+| Metric across the full development week | National control | Five zones | Five zones with reservoir price proxy |
+| --- | ---: | ---: | ---: |
+| Norwegian price MAE, 3,360 zone-quarters (€/MWh) | 32.25 | 32.25 | 29.73 |
+| Price spread MAE on six internal borders (€/MWh) | 26.58 | 26.58 | 21.14 |
+| Quarters with any modelled price separation | 0 | 0 | 658 |
+| Total Norwegian generation MAE (MW) | 3,344.55 | 2,668.41 | 2,487.24 |
+| Commercial exchange MAE, five international counterparts, 15 minutes (MW) | 924.56 | 823.01 | 886.47 |
+| Commercial exchange MAE, six internal borders, hourly (MW) | Unrepresented | 1,459.42 | 1,395.46 |
+| Single local replay including one European grid snapshot (seconds) | 12.20 | 13.14 | 12.66 |
+
+Weights are equal across the listed zones or borders and common time intervals. The price MAEs on the 662 quarters without market diagnostics were 32.21, 32.21 and 29.70 €/MWh. Each case had 38.47 GWh of unmet demand and 0.95 GWh of artificial balance across Europe, with no Norwegian unmet demand. Each selected grid snapshot had zero post-redispatch thermal violations, zero unserved load and zero artificial balancing. The market runs change the source of supply and demand as well as geography. Only the two zonal runs isolate the reservoir offer change.
+
+The reservoir proxy improved aggregate price and generation error but increased international exchange error relative to the plain split. On the Germany–Luxembourg border, 15-minute exchange MAE increased from 553.6 to 1,305.7 MW. NO4 price MAE remained 74.57 €/MWh. The model dispatched the full NO4 reservoir offer in every quarter despite its low offer price. Scheduled volume peaks can differ substantially from physical ratings under [Nordic flow-based coupling](https://nordic-rcc.net/flow-based/qa-post-go-live/). Treat these as development cases until Nordic constraints and independent validation are available.
