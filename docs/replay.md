@@ -165,8 +165,34 @@ Invoke-EuroEnergy european-compare --reference "$study/joint" --cases "$study/na
 
 The plan pins the input dates, configuration names, split order, offer and transfer settings, grid snapshot, selected country correction, 38 price zones, 17 oriented domestic spreads and 27 common commercial corridors. The March rehearsal reproduced the unrestricted three-case comparison on those same observations. It verifies implemented settings and panel membership. It does not certify the underlying sources or the physical network.
 
-The native price importer is still pinned to the March archive. July requires the June and July price and capacity files for calibration and replay. November requires November files. Each period also needs its own base market archive, crosswalks, Norwegian zonal load, generation and schedules, eSett volumes for Sweden and Denmark, Danish production, Terna load and the separate validation meters. The check has not established those inputs for either week.
+The native price importer is still pinned to the March archive. A File Library reproduction would require the June and July price and capacity files for the first comparison, and November files for the second. The [Web API alternative](#independent-web-api-archives) provides a separate source path. Each period also needs its own base market archive, crosswalks, Norwegian zonal load, generation and schedules, eSett volumes for Sweden and Denmark, Danish production, Terna load and the separate validation meters. The check has not established those inputs for either week.
 
 On 14 December 2026, the [File Library catalog check](benchmarks/independent-replay-entsoe-access-2026.json) found the June, July and November files for both `EnergyPrices_12.1.D_r3.1` and `OfferedTransferCapacitiesImplicit_11.1_r3.1`. The two [catalog requests](https://transparencyplatform.zendesk.com/hc/en-us/articles/38943763721105-How-to-list-folder-content-from-FMS-via-Python) returned HTTP 200. The June download for each dataset returned HTTP 403 without a File Library token. The July and November requests were skipped after each authorization failure. The [download service](https://transparencyplatform.zendesk.com/hc/en-us/articles/36523801579025-How-to-download-file-from-FMS-via-Python) uses separate account authentication. These access checks inspected no prices or capacities. The catalog timestamps describe the file versions and do not establish original publication times.
 
 Compare all cases on identical timestamps and observed zones. Report zonal and spread MAE, generation, commercial exchanges, metered flows, unserved energy, artificial balancing and elapsed time. Report missing observations and diagnostic intervals separately. Keep the validation meters out of model inputs and report any conditioned boundary flows. These weeks are separate from the [Germany–Luxembourg day-ahead forecast holdout](pilot-validation.md#germany-luxembourg-acceptance-period).
+
+### Independent Web API archives
+
+The [offline archive check](benchmarks/independent-replay-entsoe-archives-2026.json) verifies the metadata and records original file hashes for 108 responses obtained from the [ENTSO-E Web API](https://web-api.tp.entsoe.eu/api) on 14 December 2026. Each independent window includes the preceding seven days of calibration. A preliminary NO1 request for 2–15 November UTC timed out after 15 seconds. The subsequent archive collection obtained both complete sets of documents.
+
+| UTC window, end exclusive | A44 price documents | A31 implicit capacity documents | Quarter-hours covered by declared periods per document |
+| --- | ---: | ---: | ---: |
+| 29 June–13 July 2026 | 38 | 16 | 1,344 |
+| 2–16 November 2026 | 38 | 16 | 1,344 |
+
+The collector checks the document type, revision, creation time, contract, origin and destination EICs, unit, auction, sequence, curve type and native 15-minute delivery periods. It clips full local delivery days to the requested UTC window and rejects gaps or overlaps. A44 uses the frozen March price selection. A31 covers both directions of eight Italian links, including both legs of the SACOI transit route. The implicit day-ahead query uses auction type A01 and contract A01. See the [query parameter reference](https://entsoe-apy.berrisch.biz/ENTSOE/market/).
+
+Only the **March development sample** was compared numerically. For IT-Centre-North to IT-North, the Web API's A31 capacities and the archived 11.1 file agreed on all 1,344 quarters from 16 to 29 March UTC. That one-direction cross-check cannot establish equality elsewhere. For July and November, individual points and their coverage remain unexamined. The API response creation time and revision number provide no first-publication guarantee. The XML archives still require a replay adapter and point-level checks before they can replace the File Library inputs.
+
+For acquisition, set `ENTSOE_API_KEY` through the local environment. Existing receipts and raw responses are checked offline and preserved. Use a fresh directory for a new acquisition vintage. Keep the source files and per-request receipts local. The offline audit takes no credentials. It verifies every archived response and writes a new aggregate inventory.
+
+```powershell
+$plan = 'data/independent-replay-2026.json'
+$prices = 'data/raw/entsoe/independent-prices-2026/capture-01'
+$capacities = 'data/raw/entsoe/implicit-web-2026/capture-01'
+python -m euroenergy.independent_prices --plan $plan --directory $prices --output "$prices-recheck.json"
+python -m euroenergy.independent_prices --plan $plan --kind italian-capacity --directory $capacities --output "$capacities-recheck.json"
+python -m scripts.audit_independent_archives --plan $plan --prices $prices --capacities $capacities --output outputs/data-foundation/independent-archive-check.json
+```
+
+For the optional development comparison, add `--march-sample data/raw/entsoe/implicit-web-2026/first-check/march_rehearsal.xml` to the last command. The sample is the archived A31 response to the exact request in `march_capacity_check.request`. The [Italian reproduction guide](italian-replay.md#reproduction) identifies the comparison ZIP. A new API request can return a different revision.
