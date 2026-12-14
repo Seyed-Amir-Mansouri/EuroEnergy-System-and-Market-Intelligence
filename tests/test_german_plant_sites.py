@@ -50,10 +50,27 @@ def test_german_audit_reports_geographic_ambiguity_and_exact_id_checks(tmp_path,
     jrc = tmp_path / "jrc.zip"
     with ZipFile(jrc, "w") as archive:
         archive.writestr("JRC_OPEN_UNITS.csv", f"eic_g,country,lon,lat\n{eic},Germany,10.051,51\n")
+    connection_page = tmp_path / "ehv-01.json"
+    connection_page.write_text(json.dumps({
+        "Total": 2, "Errors": None, "Data": [
+            {"LokationMaStRNummer": "SEL000000000001", "NetzanschlusspunktMaStRNummer": "SAN000000000001",
+             "EinheitenMaStRNummern": f"{ids[2]}, {ids[4]}, {ids[5]}, {ids[2]}",
+             "NetzanschlusspunktBezeichnung": "Registered site", "IsGeplant": False, "SpannungsebeneDovId": 348},
+            {"LokationMaStRNummer": "SEL000000000001", "NetzanschlusspunktMaStRNummer": "SAN000000000002",
+             "EinheitenMaStRNummern": ids[2], "IsGeplant": True, "SpannungsebeneDovId": 348},
+        ],
+    }), encoding="utf-8")
+    mastr = tmp_path / "mastr-receipt.json"
+    mastr.write_text(json.dumps({
+        "captured_at_utc": "2026-12-14T03:00Z", "connection_points": 2, "voltage_category_id": 348, "pages": [{
+            "file": connection_page.name, "rows": 2, "sha256": hashlib.sha256(connection_page.read_bytes()).hexdigest(),
+        }],
+    }), encoding="utf-8")
     config = {
         "bnetza": _entry(register, "2026-11-05", "2026-11-06T15:00Z"),
         "smard": _entry(smard, "2026-11-25", "2026-11-25T18:00Z"),
         "jrc": _entry(jrc, "2019-12-13", "2026-12-14T02:25Z"),
+        "mastr": _entry(mastr, "2026-12-14", "2026-12-14T03:00Z"),
     }
     manifest = tmp_path / "manifest.json"
     manifest.write_text(json.dumps(config), encoding="utf-8")
@@ -69,10 +86,32 @@ def test_german_audit_reports_geographic_ambiguity_and_exact_id_checks(tmp_path,
     assert rows.loc[ids[3], "candidate_status"] == "ambiguous_smard_identifier"
     assert rows.loc[ids[4], "candidate_status"] == "no_exact_smard_identifier"
     assert rows.loc[ids[5], "candidate_status"] == "outside_single_transmission_voltage_class"
+    coverage = report["mastr_connection_coverage"]
+    assert coverage["units_with_registered_points"] == 2
+    assert coverage["units_with_nonplanned_points"] == 2
+    assert coverage["units_with_multiple_points"] == 1
+    assert coverage["published_net_capacity_mw"] == 201
+    points = pd.read_csv(output / "registered_connection_points.csv")
+    assert set(points.mastr_id) == {ids[2], ids[4]}
+    assert len(points) == 3
+    assert "candidate_bus_ids" not in points
+
+    config["mastr"]["available_at_utc"] = "2026-12-14T02:59Z"
+    manifest.write_text(json.dumps(config), encoding="utf-8")
+    with pytest.raises(ValueError, match="availability precedes the capture"):
+        run_german_plant_site_audit(tmp_path, manifest, output)
+    config["mastr"]["available_at_utc"] = "2026-12-14T03:00Z"
+    manifest.write_text(json.dumps(config), encoding="utf-8")
+
+    connection_page.write_text("{}")
+    with pytest.raises(ValueError, match="ehv-01.json checksum mismatch"):
+        run_german_plant_site_audit(tmp_path, manifest, output)
 
     jrc.unlink()
     report = run_german_plant_site_audit(tmp_path, manifest, output, as_of="2026-11-30T00:00Z")
-    assert report["excluded_sources"] == ["jrc"]
+    assert report["excluded_sources"] == ["jrc", "mastr"]
     assert report["coordinate_crosscheck"] is None
+    assert not report["mastr_connection_coverage"]["source_eligible"]
+    assert pd.read_csv(output / "registered_connection_points.csv").empty
     with pytest.raises(ValueError, match="unavailable at the requested cutoff"):
         run_german_plant_site_audit(tmp_path, manifest, output, as_of="2026-11-20T00:00Z")

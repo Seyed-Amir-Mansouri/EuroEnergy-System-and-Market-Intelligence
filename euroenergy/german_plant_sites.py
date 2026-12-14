@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import re
 from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -19,6 +20,19 @@ from euroenergy.sources import GRID_FILES, _sha256, read_verified_snapshot, snap
 
 
 UNIT_ID = r"SEE[0-9]{12}"
+LOCATION_ID = r"SEL[0-9]{12}"
+CONNECTION_ID = r"SAN[0-9]{12}"
+EXTRA_HIGH_VOLTAGE_CODE = 348
+CONNECTION_FIELDS = {
+    "NetzanschlusspunktMaStRNummer": "connection_point_id",
+    "LokationMaStRNummer": "technical_location_id",
+    "NetzanschlusspunktBezeichnung": "connection_point_name",
+    "LokationName": "technical_location_name",
+    "NetzbetreiberMaStRNummer": "network_operator_id",
+    "NetzbetreiberName": "network_operator_name",
+    "Regelzone": "control_area",
+    "IsGeplant": "planned",
+}
 RESOURCE_EIC = r"[0-9]{2}W[A-Z0-9-]{13}"
 EARTH_RADIUS_KM = 6371.009
 REGISTRY_FIELDS = {
@@ -81,6 +95,45 @@ def _read_jrc(raw):
             .rename(columns={"eic_g": "unique_unit_eic", "lon": "jrc_longitude", "lat": "jrc_latitude"}))
 
 
+def _read_mastr_connections(source, selected_units):
+    receipt = json.loads(read_verified_snapshot(source))
+    captured = _utc(pd.Series([receipt.get("captured_at_utc")], dtype="string"), "MaStR capture").iat[0]
+    if captured > pd.Timestamp(source[AVAILABLE]):
+        raise ValueError("MaStR availability precedes the capture recorded in its receipt")
+    count = receipt.get("connection_points")
+    pages = receipt.get("pages")
+    if (receipt.get("voltage_category_id") != EXTRA_HIGH_VOLTAGE_CODE or not isinstance(count, int)
+            or count <= 0 or not isinstance(pages, list) or not pages):
+        raise ValueError("The MaStR receipt must enumerate the extra-high-voltage connection inventory")
+    directory = Path(source["path"]).parent
+    connections, identifiers, page_files = [], set(), set()
+    for page in pages:
+        name, digest = page["file"], page["sha256"]
+        if not re.fullmatch(r"ehv-[0-9]+\.json", name) or name in page_files:
+            raise ValueError("The MaStR receipt requires distinct connection page filenames")
+        page_files.add(name)
+        payload = json.loads(read_verified_snapshot({"path": directory / name, "sha256": digest}))
+        rows = payload.get("Data")
+        if (payload.get("Errors") or payload.get("Total") != count
+                or not isinstance(rows, list) or len(rows) != page["rows"]):
+            raise ValueError(f"{name}: MaStR connection pagination does not match the receipt")
+        for row in rows:
+            location = row.get("LokationMaStRNummer") or ""
+            point = row.get("NetzanschlusspunktMaStRNummer") or ""
+            if (not re.fullmatch(LOCATION_ID, location) or not re.fullmatch(CONNECTION_ID, point)
+                    or point in identifiers or row.get("SpannungsebeneDovId") != EXTRA_HIGH_VOLTAGE_CODE
+                    or not isinstance(row.get("IsGeplant"), bool)):
+                raise ValueError(f"{name}: invalid or duplicate MaStR connection point {point}")
+            identifiers.add(point)
+            unit_list = (row.get("EinheitenMaStRNummern") or "").split(",")
+            unit_ids = selected_units.intersection(unit.strip() for unit in unit_list)
+            details = {column: row.get(field) for field, column in CONNECTION_FIELDS.items()}
+            connections.extend({"mastr_id": unit, **details} for unit in sorted(unit_ids))
+    if len(identifiers) != count:
+        raise ValueError("The MaStR connection pages do not cover the full declared inventory")
+    return pd.DataFrame(connections, columns=["mastr_id", *CONNECTION_FIELDS.values()])
+
+
 def _located(longitude, latitude):
     return longitude.between(-180, 180).fillna(False) & latitude.between(-90, 90).fillna(False)
 
@@ -135,14 +188,15 @@ def run_german_plant_site_audit(grid_dir, manifest, output, *, as_of=None, max_k
     if not isinstance(spec, dict) or not {"bnetza", "smard"}.issubset(spec):
         raise ValueError("Supply checksummed BNetzA and SMARD entries in the manifest")
     entries = {name: snapshot_source(manifest, spec[name], "Europe/Berlin")
-               for name in ("bnetza", "smard", "jrc") if name in spec}
+               for name in ("bnetza", "smard", "jrc", "mastr") if name in spec}
     cutoff = _utc(pd.Series([as_of], dtype="string"), "Plant mapping cutoff").iat[0] if as_of is not None else None
     late = [name for name, item in entries.items() if cutoff is not None and pd.Timestamp(item[AVAILABLE]) > cutoff]
     if any(name in late for name in ("bnetza", "smard")):
         raise ValueError("The required plant registry or coordinates were unavailable at the requested cutoff")
     files = ("plant_site_candidates.csv", "summary.json")
+    connection_file = "registered_connection_points.csv"
     inputs = {manifest, *[Path(entry["path"]) for entry in entries.values()]}
-    if inputs.intersection(output / name for name in files):
+    if inputs.intersection(output / name for name in (*files, connection_file)):
         raise ValueError("The plant site audit must write to paths separate from its inputs")
 
     registry = _read_bnetza(read_verified_snapshot(entries["bnetza"]))
@@ -214,7 +268,26 @@ def run_german_plant_site_audit(grid_dir, manifest, output, *, as_of=None, max_k
         csv_path, manifest_path = (Path(temp) / name for name in files)
         rows.to_csv(csv_path, index=False)
         report["output_sha256"] = _sha256(csv_path)
+        if "mastr" in entries:
+            connection_path = Path(temp) / connection_file
+            connections = (
+                _read_mastr_connections(entries["mastr"], set(scope.mastr_id))
+                if "mastr" not in late else pd.DataFrame(columns=["mastr_id", *CONNECTION_FIELDS.values()])
+            )
+            points_by_unit = connections.groupby("mastr_id").connection_point_id.nunique()
+            capacities = scope.set_index("mastr_id").net_capacity_mw.reindex(points_by_unit.index)
+            connections.to_csv(connection_path, index=False)
+            report["mastr_connection_coverage"] = {
+                "source_eligible": "mastr" not in late,
+                "units_with_registered_points": len(points_by_unit),
+                "units_with_multiple_points": int(points_by_unit.gt(1).sum()),
+                "units_with_nonplanned_points": int(connections.loc[~connections.planned.astype(bool), "mastr_id"].nunique()),
+                "published_net_capacity_mw": float(capacities.sum()) if capacities.notna().any() else None,
+                "output_sha256": _sha256(connection_path),
+            }
         manifest_path.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
         csv_path.replace(output / csv_path.name)
+        if "mastr" in entries:
+            connection_path.replace(output / connection_file)
         manifest_path.replace(output / manifest_path.name)
     return report
