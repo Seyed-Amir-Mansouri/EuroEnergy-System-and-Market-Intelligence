@@ -72,7 +72,7 @@ def _infer_terminals(branches, zones):
     return zones, inferred
 
 
-def _assign_grid(grid, grid_dir, crosswalk, spec, start, end):
+def _assign_grid(grid, grid_dir, crosswalk, spec, start, end, *, transit_cuts=None):
     folder = Path(crosswalk)
     receipt = (folder / "summary.json").read_bytes()
     report = json.loads(receipt)
@@ -100,7 +100,12 @@ def _assign_grid(grid, grid_dir, crosswalk, spec, start, end):
     terminal_map = {r["bus_id"]: r["area"] for r in terminals}
     if terminal_map != table.loc[table.status.eq("mapped_electrically"), "bidding_zone"].to_dict():
         raise ValueError("Electrical mapping disagrees with crosswalk evidence")
-    assignment, inferred = _infer_terminals(grid.branches, table.bidding_zone)
+    candidates = table.bidding_zone.copy()
+    for bus, zone in (transit_cuts or {}).items():
+        if bus not in selected or pd.notna(candidates.at[bus]) or zone not in zones:
+            raise ValueError(f"Cannot replace an assigned bus with a transit cut at {bus}")
+        candidates.at[bus] = zone
+    assignment, inferred = _infer_terminals(grid.branches, candidates)
     buses.loc[selected, "area"] = assignment
     result = Grid(buses, grid.branches, grid.excluded)
     weights = bus_weights(result)

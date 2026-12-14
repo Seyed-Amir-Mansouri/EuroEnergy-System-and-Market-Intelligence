@@ -22,6 +22,7 @@ ANNUAL = {
 }
 MONTHLY = {
     "TotalLoad": ("Date", "Total Load [MW]", "Forecast Total Load [MW]", "Bidding Zone"),
+    "MarketLoad": ("Date", "Market Load [MW]", "Forecast Market Load [MW]", "Bidding Zone"),
     "SchedInternalExchg": ("Date", "Flow", "Scheduled Internal Exchange"),
     "PhysInternalFlow": ("Date", "Flow", "Physical Internal Flow"),
     "SchedForeignExchg": ("Date", "Country", "Import", "Export", "Scheduled Foreign Exchange"),
@@ -108,10 +109,12 @@ def _quarters(frame, key, value, labels, timeline):
     return wide.loc[timeline].rename_axis(index=None, columns=None)
 
 
-def demand(root, timeline):
-    frame, source = _workbook(root, "TotalLoad")
+def demand(root, timeline, name="TotalLoad"):
+    if name not in ("MarketLoad", "TotalLoad"):
+        raise ValueError("Expected Terna market or total load")
+    frame, source = _workbook(root, name)
     zones = {z.removeprefix("IT-"): z for z in PRICE_ZONES["IT"]}
-    loads = _quarters(frame, "Bidding Zone", "Total Load [MW]", {*zones, "Italy"}, timeline)
+    loads = _quarters(frame, "Bidding Zone", MONTHLY[name][1], {*zones, "Italy"}, timeline)
     total = loads.pop("Italy")
     if (loads.lt(0).any().any() or total.le(0).any()
             or not np.allclose(loads.sum(axis=1), total, rtol=0, atol=0.01)):

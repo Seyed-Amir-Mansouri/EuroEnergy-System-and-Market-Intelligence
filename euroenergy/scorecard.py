@@ -154,6 +154,14 @@ def run_scorecard(root, replay_dir, source_start, source_end, *, border_spreads=
     ):
         raise ValueError("The market archive manifest has changed. Rerun the replay before scoring.")
     history = _load_prices(archive, pd.date_range(first, end, freq="15min", inclusive="left"))
+    for split in [replay.get("zonal_reconstruction", {}), *replay.get("additional_zonal_reconstructions", [])]:
+        if split.get("registry", {}).get("country") == "IT" and "prices" in split:
+            from euroenergy.italian_market import italian_prices
+
+            italian, evidence = italian_prices(root, pd.date_range(first, end, freq="15min", inclusive="left"))
+            if evidence != split["prices"]:
+                raise ValueError("Italian price archive changed since replay")
+            history.update(italian)
     prices = pd.read_csv(replay_dir / "price_comparison.csv")
     prices["utc_start"] = pd.to_datetime(prices.utc_start, utc=True)
     zones = pd.read_csv(replay_dir / "zonal_clearing.csv", usecols=["area", "delivery_timezone"])

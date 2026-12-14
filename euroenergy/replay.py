@@ -126,7 +126,7 @@ def run_replay(
     hvdc_ratings=None, day_ahead_exchanges=None, bus_country_assignments=None,
     zone_registry=None, zonal_archive=None, zone_crosswalk=None, reservoir_price_proxy=False,
     settlement_markets=(), settlement_demand=False, danish_folder=None,
-    swedish_transfer=False, swedish_hydro=False,
+    swedish_transfer=False, swedish_hydro=False, italian_market=None, italian_production=False, italian_load=None,
 ):
     start = _quarter_hour(replay_start)
     end = _quarter_hour(replay_end)
@@ -188,6 +188,18 @@ def run_replay(
         raise ValueError("Swedish sensitivities need a Swedish settlement market")
     if danish_folder and not any("energinet_sha256" in s for s in splits):
         raise ValueError("Energinet production requires a Danish settlement allocation")
+    dynamic = None
+    if italian_market:
+        from euroenergy.italian_replay import allocate_italy
+
+        history, grid, evidence, dynamic = allocate_italy(
+            history, grid, root, *italian_market, timeline, transfer_case,
+            annual="ElectricityBySource" if italian_production else "GenerationPlants",
+            load_basis=italian_load or "shares",
+        )
+        splits.append(evidence)
+    elif italian_production or italian_load:
+        raise ValueError("Italian sensitivities require the Italian registry and crosswalk")
     physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     routes = None
     corridors, positions = history.corridors, None
@@ -209,6 +221,10 @@ def run_replay(
     reverse = history.corridors.reverse_limit_mw.to_numpy()
     forward = history.corridors.forward_limit_mw.to_numpy()
     fixed = reported_corridors.fixed_trade.to_numpy(dtype=bool)
+    if dynamic is not None:
+        variable = reported_corridors.index.get_indexer(dynamic[0].columns)
+        if (variable < 0).any() or fixed[variable].any():
+            raise ValueError("Variable commercial limits require matching optimised borders")
     supplied = reported_corridors.index.isin(scheduled.columns) if scheduled is not None else np.zeros(len(fixed), dtype=bool)
     market_rows, border_rows, dispatch_rows = [], [], []
     flow_rows, route_rows, core_positions = [], [], []
@@ -223,6 +239,9 @@ def run_replay(
             fixed_schedule[supplied] = scheduled.loc[period, reported_corridors.index[supplied]]
         lower = np.where(fixed, fixed_schedule, -reverse)
         upper = np.where(fixed, fixed_schedule, forward)
+        if dynamic is not None:
+            lower[variable] = -dynamic[0].loc[period].to_numpy()
+            upper[variable] = dynamic[1].loc[period].to_numpy()
         if routes is not None:
             lower, upper = routes.bounds(period, lower, upper)
         try:
@@ -246,6 +265,10 @@ def run_replay(
             fixed_trade_source=np.where(supplied, "supplied_day_ahead",
                                         np.where(fixed, np.where(observed.notna(), "observed", "assumed_zero"), "")),
         )
+        if dynamic is not None:
+            border_report.loc[dynamic[0].columns, ["reverse_limit_mw", "forward_limit_mw", "limit_mw"]] = (
+                np.column_stack((-lower[variable], upper[variable], np.maximum(-lower[variable], upper[variable])))
+            )
         if routes is not None:
             component_indices = [routes.border_index, -1]
             component_exchanges = cleared.exchanges.loc[[ALEGRO_BORDER, ALEGRO_ROUTE]].to_numpy()

@@ -48,8 +48,9 @@ class _Boundary:
         return delta
 
 
-def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=False, exclude_isolated=False):
-    inside = grid.buses.index[grid.buses.country.eq(country)]
+def _regional_inputs(folder, grid, country, areas, timeline, *, preserve_net=False, exclude_isolated=False,
+                     extra_transit=()):
+    inside = grid.buses.index[grid.buses.country.eq(country) | grid.buses.index.isin(extra_transit)]
     first, second = (grid.branches[k].isin(inside) for k in ("bus0", "bus1"))
     cut = grid.branches.loc[first ^ second].copy()
     region = Grid(grid.buses.loc[inside], grid.branches.loc[first & second], grid.excluded)

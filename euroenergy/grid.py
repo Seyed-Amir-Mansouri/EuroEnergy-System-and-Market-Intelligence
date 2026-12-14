@@ -138,6 +138,8 @@ def bus_weights(grid):
     """Allocate area totals across the voltage levels of mapped AC substations."""
     endpoints = pd.Index(pd.unique(grid.branches[["bus0", "bus1"]].to_numpy().ravel()))
     buses = grid.buses.loc[grid.buses.index.isin(endpoints) & grid.buses.is_ac].copy()
+    if "transit_only" in buses:
+        buses = buses.loc[~buses.transit_only]
     sites = buses.sort_values("voltage", ascending=False).drop_duplicates(
         ["area", "x", "y"]
     )
