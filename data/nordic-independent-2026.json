@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "study": "nordic_independent_historical_reconstruction",
+  "frozen_on": "2026-12-15",
+  "development_commit": "9717924730d23e419bb09a2f867e87647943407a",
+  "inherited_replay_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "cadence_minutes": 15,
+  "selection": "Non-overlapping Monday weeks after the prior study. The last full August week and the October week of the autumn clock change, both in UTC. No selection using observed outcomes.",
+  "windows": {
+    "august": {
+      "role": "independent",
+      "calibration_start": "2026-08-17T00:00Z",
+      "start": "2026-08-24T00:00Z",
+      "end_exclusive": "2026-08-31T00:00Z"
+    },
+    "october": {
+      "role": "independent",
+      "calibration_start": "2026-10-12T00:00Z",
+      "start": "2026-10-19T00:00Z",
+      "end_exclusive": "2026-10-26T00:00Z"
+    }
+  },
+  "controls": {
+    "national": "national-eur",
+    "geography": "joint",
+    "assumptions": "Inherit the pinned independent replay design, reference offers, Danish production fallback and the 38 price zones, 17 spreads and 27 free commercial corridors. Require verified effective dates for every area, bus assignment and input."
+  },
+  "design": {
+    "swedish_demand": [
+      "settlement_shares",
+      "observed_load"
+    ],
+    "norwegian_offer": [
+      "fixed",
+      "water",
+      "blocks"
+    ],
+    "transfer": [
+      "control",
+      "retain_external",
+      "nordic_only"
+    ],
+    "reference": "settlement_shares/control",
+    "hypotheses": {
+      "price": "settlement_shares/blocks_retain_external",
+      "meter": "observed_load/retain_external"
+    },
+    "rules": [
+      "Combine all 18 cases. The controls retain the original transport formulation. Use the other domains and offer rules unchanged from the March implementation in the development commit.",
+      "Use only the preceding 672 UTC quarters for medians, quantity quantiles and fitting. Keep the realised generation proxies explicit. Never fit using scored quarters or replace a missing week.",
+      "Use A65 area levels only if the Swedish A65 sum matches the common national load within 0.000001 MW in every quarter. Otherwise mark that branch unavailable. Do not silently rescale.",
+      "Use A44 for historical price comparison and preceding-week calibration only. Use A31 for Italian offered capacity. Preserve distinct terminal identities and report unsupported assignments.",
+      "Use JAO finalComputation NonRedundant and Border_CNEC inputs for market constraints and projection. JAO shadow-price positions and flows, meters and comparison schedules remain evaluation-only."
+    ]
+  },
+  "validation": {
+    "meter_quarters_utc": [
+      "FI--NO4",
+      "NO1--SE3",
+      "NO3--SE2",
+      "NO4--SE1",
+      "NO4--SE2",
+      "DE-LU--NO2",
+      "DK1--NO2",
+      "NL--NO2",
+      "NO2--NO5",
+      "SE1--SE2",
+      "SE2--SE3",
+      "SE3--SE4"
+    ],
+    "meter_sources": "Use ENTSO-E A11 for the first nine cuts and Svenska kraftnät for the Swedish cuts. A11 is a cross-check for the Swedish meters. Add parallel SouthWest Link to the Sweden 3 to Sweden 4 projection. Report the two Energinet Great Belt ends separately in native hours.",
+    "report": [
+      "Show both weeks separately on identical intervals. Compare the national and joint transport controls on the inherited common market panel and the 18 cases against the joint reference. Keep every failure visible.",
+      "Primary errors are equally weighted absolute errors for observed zone-quarters in EUR/MWh and for observed physical cut-quarters in MW. Require all 672 quarters of the price and spread panels. Report each meter count and missing timestamps. Use common available meters with no zero filling.",
+      "Report spread, generation including and excluding realised proxies, exchange and net-position MAE. Compare native bilateral schedules only with identifiable commercial trades. Report each model's unserved, artificial supply, artificial absorption, maximum balance error and runtime.",
+      "Report the full panel and a common secondary panel excluding the union of artificial balancing flags. Preserve failed or incomplete cases. Do not declare a winner on incomplete panels or use independent results to select a new configuration."
+    ]
+  },
+  "exclusions": [
+    "2026-04-13/2026-05-10 DE-LU forecast holdout",
+    "Earlier March, July and November windows remain unchanged."
+  ]
+}
