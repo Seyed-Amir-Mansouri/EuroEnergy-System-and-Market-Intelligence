@@ -10,7 +10,7 @@ import pandas as pd
 from euroenergy.eraa_bridge import ANCHORS, HYDRO_STORAGE, THERMAL
 from euroenergy.scenario_run import DATED_STORAGE_FIELDS
 from euroenergy.sources import _sha256
-from euroenergy.tyndp_reference import BASE_WEATHER, HOURS, YEARS
+from euroenergy.tyndp_reference import BASE_WEATHER, HOURS, PUBLISHED_WEATHER, YEARS
 
 
 WEATHER_TECH = {"Wind_Onshore": "Wind_Onshore", "Wind_Offshore_Hub": "Wind_Offshore", "Wind_Offshore_Radial": "Wind_Offshore",
@@ -181,10 +181,21 @@ def _condition_on_published_outputs(path, native_and_ev, power, technology, *, f
     return demand, evidence
 
 
-def _year_inputs(root, year, *, hourly_root=None, weekly_checkpoints=False, daily_demand_response=False):
-    weather = BASE_WEATHER[year].lower()
-    reference, resource, supply = (root / f"tyndp-{year}-{weather}", root / f"tyndp-weather-{year}-{weather}",
-                                   root / f"tyndp-supply-{year}")
+def _weather_receipt(folder, year, weather, *, year_field="target_year"):
+    receipt = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+    if (receipt.get(year_field), receipt.get("weather_scenario")) != (year, weather):
+        raise ValueError(f"{folder}: expected inputs for {year}/{weather}")
+    return receipt
+
+
+def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=False, daily_demand_response=False):
+    suffix = f"{year}-{weather.lower()}"
+    supply_suffix = str(year) if weather == BASE_WEATHER[year] else suffix
+    reference, resource, supply = (root / f"tyndp-{suffix}", root / f"tyndp-weather-{suffix}",
+                                   root / f"tyndp-supply-{supply_suffix}")
+    source_coverage = _weather_receipt(reference, year, weather)
+    _weather_receipt(resource, year, weather)
+    _weather_receipt(supply, year, weather)
     nodes = set(pd.read_csv(reference / "nodes.csv").node)
     corridors = pd.read_csv(reference / "corridors.csv")
     thermal = pd.read_csv(supply / "thermal_offers.csv")
@@ -262,8 +273,9 @@ def _year_inputs(root, year, *, hourly_root=None, weekly_checkpoints=False, dail
     electrolyzer_path = reference / "electrolyzer_grid_capacity_mw.csv"
     prosumer_load, electrolyzer_capacity = {}, {}
     if hourly_root is not None:
-        conditioned_path = hourly_root / f"tyndp-hourly-{year}" / "official_hourly.npz"
-        source_coverage = json.loads((reference / "summary.json").read_text(encoding="utf-8"))
+        conditioned_folder = hourly_root / f"tyndp-hourly-{supply_suffix}"
+        _weather_receipt(conditioned_folder, year, weather, year_field="year")
+        conditioned_path = conditioned_folder / "official_hourly.npz"
         if source_coverage.get("prosumer_load_nodes"):
             with np.load(prosumer_path, allow_pickle=False) as archive:
                 prosumer_load = dict(archive.items())
@@ -312,13 +324,14 @@ def _year_inputs(root, year, *, hourly_root=None, weekly_checkpoints=False, dail
     if electrolyzer_capacity:
         paths.append(electrolyzer_path)
     paths.extend(restricted_paths)
-    evidence = {"year": year, "weather": weather, "unmatched_weather_capacity_mw": missing_weather,
+    evidence = {"year": year, "weather": weather.lower(), "unmatched_weather_capacity_mw": missing_weather,
                 "stores_without_inflow": missing_inflows, "omitted_cross_border_corridors": skipped_corridors[["origin", "destination"]].values.tolist(),
                 "shared_renewable_surplus_outside_market_nodes_mwh": excluded_surplus, "thermal_fixed_reduction_mw": fixed_reductions,
                 "input_sha256": {str(path.relative_to(root)): _sha256(path) for path in paths}}
     if hourly_root is not None:
         evidence["conditioning_from_published_outputs"] = {
             **conditioning, "hourly_input_sha256": _sha256(conditioned_path),
+            "hourly_receipt_sha256": _sha256(conditioned_path.with_name("summary.json")),
         }
     if daily_demand_response:
         evidence["demand_response_max_daily_hours"] = daily_hours
@@ -424,17 +437,28 @@ def _bridge_inputs(root, year):
 
 
 def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, conditioned=False, hourly_root=None,
-                         weekly_checkpoints=False, daily_demand_response=False, weighted_daily_demand_response=False):
+                         weekly_checkpoints=False, daily_demand_response=False, weighted_daily_demand_response=False,
+                         weather_scenarios=()):
     """Assemble a planning-year dispatch prototype and report unmatched official inputs."""
     root, output = Path(reference_root), Path(output)
     years = sorted(set(years))
     if not years or set(years) - set(YEARS):
         raise ValueError("Select one or more TYNDP planning years")
+    weather_year = {weather: year for year in years for weather in PUBLISHED_WEATHER[year]}
+    selected = {}
+    for weather in weather_scenarios:
+        if weather not in weather_year:
+            raise ValueError(f"{weather} is not a published weather case for the selected planning years")
+        year = weather_year[weather]
+        if year in selected:
+            raise ValueError(f"Select only one weather case for {year}")
+        selected[year] = weather
+    weather_by_year = {year: selected.get(year, BASE_WEATHER[year]) for year in years}
     hourly_root = Path(hourly_root) if hourly_root is not None else root
     daily_demand_response = daily_demand_response or weighted_daily_demand_response
-    year_inputs = [_year_inputs(root, year, hourly_root=hourly_root if conditioned else None,
+    year_inputs = [_year_inputs(root, year, weather, hourly_root=hourly_root if conditioned else None,
                                 weekly_checkpoints=weekly_checkpoints,
-                                daily_demand_response=daily_demand_response) for year in years]
+                                daily_demand_response=daily_demand_response) for year, weather in weather_by_year.items()]
     if eraa_bridge:
         year_inputs = [_bridge_inputs(root, year) for year in ANCHORS] + year_inputs
         years = [*ANCHORS, *years]
@@ -474,6 +498,7 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
               "market": {"available_at_utc": "2026-12-03T23:00Z", "areas": areas, "corridors": corridors,
                          "offers": {name: name.split(":", 1)[0] for name in technologies}},
               "technology": technologies, "storage": storage, "profiles": profiles, "phases": phases,
+              "weather_scenarios": weather_by_year,
               "aggregate_identical_hours": True, "interpolate_dated_storage": True, "initialize_dated_storage": True}
     response_assumption = ("Demand-response bands with 24-hour availability enter at their published activation price. "
                            "The source's administrative bands are labeled separately.")

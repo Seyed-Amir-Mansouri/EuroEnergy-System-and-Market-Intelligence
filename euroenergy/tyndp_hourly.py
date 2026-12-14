@@ -9,7 +9,7 @@ from zipfile import ZipFile
 import numpy as np
 
 from euroenergy.sources import _sha256
-from euroenergy.tyndp_reference import BASE_WEATHER, HOURS, _read_book
+from euroenergy.tyndp_reference import HOURS, _read_book, published_weather
 
 
 PRODUCTS = {"Native Demand [MW_e]": "native_load", "Fixed Demand [MW_e]": "fixed_load",
@@ -43,12 +43,10 @@ def _dashboard_series(sheet, member, products):
     return series
 
 
-def import_tyndp_hourly(source, output, year):
+def import_tyndp_hourly(source, output, year, *, weather=None):
     """Archive separately identified dispatch outputs for one published weather case."""
     source, output = Path(source), Path(output)
-    if year not in BASE_WEATHER:
-        raise ValueError("Select an NT+ planning year")
-    weather = BASE_WEATHER[year]
+    weather = published_weather(year, weather)
     pattern = re.compile(rf"NT\+_TimeSeriesDashboard/{year}/Weather scenario {weather[2:]}/[A-Z]+_TimeSeriesDashboard_TY{year}_{weather}_SoS\.xlsx")
     with ZipFile(source) as archive:
         selected = sorted(member for member in archive.namelist() if pattern.fullmatch(member))

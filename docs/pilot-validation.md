@@ -2517,3 +2517,33 @@ The November 2026 scenario-building archive matches the local ENTSO-E line archi
 The **6,200 MW** Spain-to-Portugal and **5,500 MW** Portugal-to-Spain limits for 2050 each include a **2,000 MW** concept allowance. Their source base limits are **4,200 MW** and **3,500 MW**. Those base limits also match the European Commission's July 2026 interconnector announcement. See `tyndp-transmission-investment-crosswalk/` for the dated directional capacities, project references and unresolved differences. [Open-TYNDP November dataset](https://github.com/open-energy-transition/open-tyndp/pull/1148) · [Open-TYNDP archive specification](https://open-tyndp.readthedocs.io/en/latest/tyndp_2026/#cba_correctionsline-datazip) · [European Commission interconnector announcement](https://energy.ec.europa.eu/news/energy-union-new-spain-portugal-electricity-interconnection-inaugurated-2026-07-02_en)
 
 Using the base limits in the same **288-quarter** October episode increased PT00 unserved energy from **100.45 to 162.60 GWh** and EU27 price MAE from **88.14 to 92.94 EUR/MWh**. Only the two interconnector limits changed. The 48-hour lookahead, opening stocks and carried demand-response budgets matched the control. The full episode again passed physical checks with zero artificial balancing. This sensitivity isolates the 2050 concept on the selected dates. See `economic-horizon-sensitivity/PT00/iberian-base-transfer/`.
+
+### Matched benchmarks for alternate TYNDP weather cases
+
+The published NT+ hourly dashboard has three cases per planning year.
+
+| Planning year | Default | Other published cases |
+|---|---|---|
+| 2030 | WS003 | WS021, WS029 |
+| 2035 | WS032 | WS037, WS059 |
+| 2040 | WS065 | WS071, WS077 |
+| 2050 | WS091 | WS092, WS106 |
+
+Use the same weather ID for the demand, renewable and hydro files, and weather-dependent supply bands. The scenario records the selected case for each anchor in its checksummed inputs. The KPI command uses that case to select the workbook column and check the hourly dashboard receipt. It rejects a conflicting weather selection. For archives predating this metadata, use the default case in the table. [Official TYNDP 2026 scenario files](https://2026.entsos-tyndp-scenarios.eu/download/)
+
+```powershell
+$source = 'data/raw/tyndp-2026'
+$case = 'outputs/data-foundation/commodities/other-non-res/weather-replication'
+python -m euroenergy tyndp-reference --archive-root $source --year 2050 --weather WS092 --prosumer-loads --output "$case/tyndp-2050-ws092"
+python -m euroenergy tyndp-weather --archive-root $source --year 2050 --weather WS092 --output "$case/tyndp-weather-2050-ws092"
+python -m euroenergy tyndp-supply --archive-root $source --year 2050 --weather WS092 --output "$case/tyndp-supply-2050-ws092"
+python -m euroenergy tyndp-hourly --archive "$source/NT+_TimeSeriesDashboard.zip" --year 2050 --weather WS092 --output "$case/tyndp-hourly-2050-ws092"
+python -m euroenergy tyndp-scenario --reference-root $case --years 2050 --weather WS092 --weekly-reservoir-checkpoints --weighted-daily-demand-response --output "$case/ws092-inputs"
+python -m euroenergy scenario --inputs "$case/ws092-inputs/scenario.json" --start 2050-01-01T00:00Z --end 2050-01-04T00:00Z --lookahead-hours 48 --compact --no-cache --output "$case/ws092-january-smoke"
+python -m euroenergy scenario-audit --scenario-dir "$case/ws092-january-smoke" --inputs "$case/ws092-inputs/scenario.json" --output "$case/ws092-january-physical-audit.json"
+python -m euroenergy tyndp-kpi --scenario-dir "$case/ws092-january-smoke" --inputs "$case/ws092-inputs/scenario.json" --year 2050 --workbook "$source/NT+_KPI_Dashboard.xlsx" --hourly-reference "$case/tyndp-hourly-2050-ws092/official_hourly.npz" --overlap-only --price-error-breakdown --output "$case/ws092-january-kpi"
+```
+
+The WS092 import recovered 212 renewable capacity-factor profiles, 111 hydro inflow series and hourly results from all 39 workbooks, including 49 price series. The independent 1–3 January check verified all **288 quarters** across **116 areas** and **133 stores**. On the common EU27 native demand weights, modeled prices averaged **12.96 EUR/MWh** and published prices averaged **199.12 EUR/MWh**, with an MAE of **186.16 EUR/MWh**. This standalone case uses the documented opening stocks, market demand and fixed EV inputs, and installed nuclear capacity after published fixed reductions. All **174** tests passed with the spatial dependency installed.
+
+Adding `--condition-on-nt-plus` to the WS092 build reduced the same three-day MAE to **143.13 EUR/MWh** and passed the physical audit on the same quarters. This diagnostic uses published load adjustments and weekly nuclear output peaks from WS092. Finland accounted for **50.83%** of the remaining weighted absolute error. Its published hourly price reached **2,601.47 EUR/MWh**, with zero published unserved energy during the period. See `ws092-january-conditioned-kpi/` and `ws092-january-conditioned-physical-audit.json`.

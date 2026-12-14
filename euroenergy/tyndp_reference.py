@@ -13,14 +13,30 @@ import pandas as pd
 from euroenergy.sources import _sha256
 
 
-YEARS = (2030, 2035, 2040, 2050)
-BASE_WEATHER = dict(zip(YEARS, ("WS003", "WS032", "WS065", "WS091"), strict=True))
+PUBLISHED_WEATHER = {
+    2030: ("WS003", "WS021", "WS029"),
+    2035: ("WS032", "WS037", "WS059"),
+    2040: ("WS065", "WS071", "WS077"),
+    2050: ("WS091", "WS092", "WS106"),
+}
+YEARS = tuple(PUBLISHED_WEATHER)
+BASE_WEATHER = {year: cases[0] for year, cases in PUBLISHED_WEATHER.items()}
 HOURS = pd.date_range("2007-01-01", "2008-01-01", freq="h", inclusive="left")
 SOURCE_CLOCK = list(zip(HOURS.strftime("%d.%m."), HOURS.hour + 1, strict=True))
 WEATHER_NAME = re.compile(
     r"(?:(?P<node>[A-Z0-9_]+)_CapacityFactors_(?P<technology>Wind_Onshore|Wind_Offshore|CSP_noStorage_0h_dispatched)_\d{4}"
     r"|Solar PV (?P<solar>Rooftop|Utility) (?P<solar_node>[A-Z0-9_]+))\.csv"
 )
+
+
+def published_weather(year, weather=None):
+    """Resolve the default or validate an explicit published reference case."""
+    if year not in PUBLISHED_WEATHER:
+        raise ValueError("Select an NT+ planning year")
+    weather = BASE_WEATHER[year] if weather is None else weather
+    if weather not in PUBLISHED_WEATHER[year]:
+        raise ValueError(f"No published NT+ weather case {year}/{weather}")
+    return weather
 
 
 def _read_book(path, member):

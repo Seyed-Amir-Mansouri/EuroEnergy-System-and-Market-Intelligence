@@ -153,12 +153,18 @@ def test_tyndp_other_non_res_preserves_source_offer_and_adds_reported_carbon(mon
         tyndp_supply._other_supply(book, "CZ00", "WS091", 502.74131271)
 
 
-def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resolution(tmp_path, monkeypatch):
+@pytest.mark.parametrize("configured_weather", [None, "WS092"])
+def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resolution(tmp_path, monkeypatch,
+                                                                                 configured_weather):
     scenario = tmp_path / "scenario"
     scenario.mkdir()
     inputs = tmp_path / "inputs.json"
-    inputs.write_text(json.dumps({"market": {"offers": {"band": "CZ00", "wind": "CZ00"}},
-                                  "technology": {"band": "other non-RES", "wind": "wind"}}), encoding="utf-8")
+    config = {"market": {"offers": {"band": "CZ00", "wind": "CZ00"}},
+              "technology": {"band": "other non-RES", "wind": "wind"}}
+    if configured_weather:
+        config["weather_scenarios"] = {"2050": configured_weather}
+    inputs.write_text(json.dumps(config), encoding="utf-8")
+    expected_weather = configured_weather or "WS091"
     (scenario / "summary.json").write_text(json.dumps({
         "export_format": "window_archive_v1", "scenario_sha256": hashlib.sha256(inputs.read_bytes()).hexdigest(),
         "start": "2050-01-01T00:15Z", "end_exclusive": "2050-01-01T02:15Z", "areas": ["CZ00"],
@@ -187,13 +193,19 @@ def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resoluti
         "CZ00:native_load": np.full(8760, 4), "CZ00:price": prices,
         "CZ00:unserved": unserved, "SK00:unserved": np.zeros(8760),
     })
-    (tmp_path / "summary.json").write_text(json.dumps({"year": 2050, "weather_scenario": "WS091"}), encoding="utf-8")
+    reference_receipt = tmp_path / "summary.json"
+    reference_receipt.write_text(json.dumps({"year": 2050, "weather_scenario": expected_weather}), encoding="utf-8")
     workbook = tmp_path / "kpi.xlsx"
     workbook.touch()
-    monkeypatch.setattr(tyndp_kpi, "_official_kpis", lambda *args: {})
+    def official_kpis(path, year, weather):
+        assert (path, year, weather) == (workbook, 2050, expected_weather)
+        return {}
+
+    monkeypatch.setattr(tyndp_kpi, "_official_kpis", official_kpis)
     output = tmp_path / "comparison"
     result = tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, output,
                                          hourly_reference=reference, overlap_only=True, price_error_breakdown=True)
+    assert result["weather_scenario"] == expected_weather
     assert result["other_non_res_hourly_reference"]["unmatched_published_zones"] == ["SK00"]
     assert result["other_non_res_hourly_reference"]["complete_hours_per_matched_zone"] == 1
     assert pd.read_csv(output / "other_non_res_hourly_comparison.csv").iloc[0].to_dict() == {
@@ -230,3 +242,9 @@ def test_tyndp_other_non_res_comparison_combines_commits_at_native_hour_resoluti
     with pytest.raises(ValueError, match="within the UTC planning year"):
         tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, bounded,
                                     start="2049-12-31T23:45Z", end="2050-01-01T01:00Z")
+    with pytest.raises(ValueError, match="comparison requests WS106"):
+        tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, bounded, overlap_only=True, weather="WS106")
+    reference_receipt.write_text(json.dumps({"year": 2050, "weather_scenario": "WS106"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="different planning year or weather scenario"):
+        tyndp_kpi.compare_tyndp_kpis(scenario, inputs, workbook, 2050, bounded,
+                                    overlap_only=True, hourly_reference=reference)

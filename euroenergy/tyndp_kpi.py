@@ -12,7 +12,7 @@ from euroenergy.chronological import HOURS
 from euroenergy.replay import _quarter_hour
 from euroenergy.scenario_run import ARCHIVE_NAME, INDEX_NAME, _load_archive_window, _read_archive_index
 from euroenergy.sources import _sha256
-from euroenergy.tyndp_reference import BASE_WEATHER
+from euroenergy.tyndp_reference import published_weather
 
 
 EU27 = set("AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK".split())
@@ -86,7 +86,7 @@ class _PriceErrorBreakdown:
         }
 
 
-def _official_kpis(path, year):
+def _official_kpis(path, year, weather):
     try:
         from openpyxl import load_workbook
     except ImportError:
@@ -95,7 +95,6 @@ def _official_kpis(path, year):
     with closing(load_workbook(path, read_only=True, data_only=True)) as book:
         for region in ("EU27", "TR"):
             rows = list(book[region].iter_rows(max_row=max(KPI_ROWS), values_only=True))
-            weather = BASE_WEATHER[year]
             columns = [i for i, value in enumerate(rows[3]) if value == weather]
             if len(columns) != 1:
                 raise ValueError(f"{region}: missing unique KPI column for {year}/{weather}")
@@ -118,10 +117,10 @@ def _reference_area_indices(zone, areas):
     return [i for i, area in enumerate(areas) if len(zone) == 2 and area.startswith(zone)]
 
 
-def _hourly_price_references(path, year, areas):
+def _hourly_price_references(path, year, areas, *, weather=None):
     profile = Path(path)
     receipts = json.loads((profile.parent / "summary.json").read_text(encoding="utf-8"))
-    if (receipts["year"], receipts["weather_scenario"]) != (year, BASE_WEATHER[year]):
+    if (receipts["year"], receipts["weather_scenario"]) != (year, published_weather(year, weather)):
         raise ValueError("The hourly price reference has a different planning year or weather scenario")
     mappings, prices, native_load = {}, {}, {}
     with np.load(profile, allow_pickle=False) as archive:
@@ -219,7 +218,7 @@ def _calendar_year_windows(index, start, stop):
 
 
 def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hourly_reference=None, overlap_only=False,
-                      price_error_breakdown=False, start=None, end=None):
+                      price_error_breakdown=False, start=None, end=None, weather=None):
     """Score demand, price, unserved energy and activated DSR on common official regions."""
     if price_error_breakdown and hourly_reference is None:
         raise ValueError("The price error breakdown requires an hourly reference")
@@ -230,9 +229,11 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     if _sha256(input_path) != summary["scenario_sha256"]:
         raise ValueError("Scenario and archive checksums differ")
     config = json.loads(input_path.read_text(encoding="utf-8"))
+    scenario_weather = published_weather(year, config.get("weather_scenarios", {}).get(str(year)))
+    if weather is not None and published_weather(year, weather) != scenario_weather:
+        raise ValueError(f"The modeled scenario uses {year}/{scenario_weather}, but the comparison requests {weather}")
+    weather = scenario_weather
     index = _read_archive_index(root, summary)
-    if year not in BASE_WEATHER:
-        raise ValueError("Select an NT+ planning year")
     year_start, year_end = pd.Timestamp(f"{year}-01-01", tz="UTC"), pd.Timestamp(f"{year + 1}-01-01", tz="UTC")
     first, last = year_start, year_end
     if start is not None:
@@ -250,7 +251,7 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     matched_quarters = int(index.intervals.sum())
     if full_year and matched_quarters != 35_040:
         raise ValueError("The annual KPI comparison requires each quarter of the standard weather year")
-    actual = _official_kpis(workbook, year)
+    actual = _official_kpis(workbook, year, weather)
     area_names = summary["areas"]
     areas = np.array([name[:2] for name in area_names])
     offers = config["market"]["offers"]
@@ -262,7 +263,8 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     modeled = {region: dict.fromkeys(("demand_mwh", "net_export_mwh", "unserved_mwh", "demand_response_mwh", "load_value_eur"), 0.0)
                for region in columns}
     mappings, reference_prices, native_weights, unmatched_native = (
-        _hourly_price_references(hourly_reference, year, area_names) if hourly_reference else ({}, {}, {}, np.zeros(8760))
+        _hourly_price_references(hourly_reference, year, area_names, weather=weather)
+        if hourly_reference else ({}, {}, {}, np.zeros(8760))
     )
     quantities = {}
     if hourly_reference:
@@ -335,7 +337,7 @@ def compare_tyndp_kpis(scenario_dir, input_path, workbook, year, output, *, hour
     else:
         reference_scope = {"score_period": {"start": first.isoformat(), "end_exclusive": last.isoformat()},
                            "official_full_calendar_year": actual}
-    checks = {"planning_year": year, "weather_scenario": BASE_WEATHER[year], "matched_quarters": matched_quarters,
+    checks = {"planning_year": year, "weather_scenario": weather, "matched_quarters": matched_quarters,
               "scenario_quarters": scenario_quarters, "excluded_leap_day_quarters": scenario_quarters - matched_quarters,
               **reference_scope, "modeled": modeled, "official_workbook_sha256": _sha256(workbook),
               "scenario_sha256": summary["scenario_sha256"], "window_archive_sha256": _sha256(root / ARCHIVE_NAME),

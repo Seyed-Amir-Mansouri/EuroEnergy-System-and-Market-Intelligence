@@ -152,10 +152,14 @@ def main():
     the_gas.add_argument("--output", required=True, help="Directory for the gas index and capture audit")
     for source_import in (tyndp, tyndp_weather):
         source_import.add_argument("--weather", required=True, help="Source weather scenario ID, for example WS003")
+    for weather_command in (tyndp_supply, tyndp_hourly, tyndp_kpi):
+        weather_command.add_argument("--weather", help="Published weather scenario ID, for example WS092")
     tyndp.add_argument("--prosumer-loads", action="store_true",
                        help="Import zonal prosumer demand used to apportion national net exchanges")
     tyndp_case.add_argument("--reference-root", required=True, help="Directory with normalized TYNDP reference cases")
     tyndp_case.add_argument("--years", nargs="+", type=int, choices=YEARS, default=YEARS)
+    tyndp_case.add_argument("--weather", action="append", default=[],
+                           help="Published weather ID for its planning year. Repeat to select other years.")
     tyndp_case.add_argument("--eraa-bridge", action="store_true", help="Prepend the normalized 2026 and 2028 ERAA anchors")
     tyndp_case.add_argument("--condition-on-nt-plus", action="store_true", help="Use published hourly NT+ fixed loads and nuclear dispatch limits")
     tyndp_case.add_argument("--hourly-root", help="Use normalized hourly dashboard cases from a separate directory")
@@ -781,7 +785,7 @@ def main():
         print(json.dumps(summary, indent=2))
     elif args.command == "tyndp-supply":
         try:
-            summary = import_tyndp_supply(args.archive_root, args.output, args.year)
+            summary = import_tyndp_supply(args.archive_root, args.output, args.year, weather=args.weather)
         except (OSError, ValueError, KeyError) as error:
             tyndp_supply.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
@@ -804,13 +808,14 @@ def main():
                                            eraa_bridge=args.eraa_bridge, conditioned=args.condition_on_nt_plus,
                                            hourly_root=args.hourly_root, weekly_checkpoints=args.weekly_reservoir_checkpoints,
                                            daily_demand_response=args.daily_demand_response,
-                                           weighted_daily_demand_response=args.weighted_daily_demand_response)
+                                           weighted_daily_demand_response=args.weighted_daily_demand_response,
+                                           weather_scenarios=args.weather)
         except (OSError, ValueError, KeyError) as error:
             tyndp_case.exit(1, f"{error}\n")
         print(json.dumps({key: value for key, value in summary.items() if key != "annual_inputs"}, indent=2))
     elif args.command == "tyndp-hourly":
         try:
-            summary = import_tyndp_hourly(args.archive, args.output, args.year)
+            summary = import_tyndp_hourly(args.archive, args.output, args.year, weather=args.weather)
         except (OSError, ValueError, KeyError) as error:
             tyndp_hourly.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
@@ -818,7 +823,8 @@ def main():
         try:
             summary = compare_tyndp_kpis(args.scenario_dir, args.inputs, args.workbook, args.year, args.output,
                                          hourly_reference=args.hourly_reference, overlap_only=args.overlap_only,
-                                         price_error_breakdown=args.price_error_breakdown, start=args.start, end=args.end)
+                                         price_error_breakdown=args.price_error_breakdown, start=args.start, end=args.end,
+                                         weather=args.weather)
         except (OSError, ValueError, KeyError) as error:
             tyndp_kpi.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))

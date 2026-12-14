@@ -13,7 +13,7 @@ import numpy as np
 
 from euroenergy.sources import _sha256
 from euroenergy.tyndp_costs import CARBON, _number, pricing_fuel, read_tyndp_cost_inputs
-from euroenergy.tyndp_reference import BASE_WEATHER, SOURCE_CLOCK, YEARS
+from euroenergy.tyndp_reference import SOURCE_CLOCK, YEARS, published_weather
 
 
 RENEWABLE_LABELS = {
@@ -171,15 +171,16 @@ def _demand_response(book, node, weather):
     return offers, limited
 
 
-def import_tyndp_supply(archive_root, output, year):
+def import_tyndp_supply(archive_root, output, year, *, weather=None):
     """Export installed generation and storage limits with separate fuel and carbon costs."""
     try:
         from openpyxl import load_workbook
     except ImportError:
         raise ValueError('Install the workbook reader with pip install -e ".[metered]"') from None
     root, output = Path(archive_root), Path(output)
-    if year not in YEARS or output.resolve() == root.resolve():
-        raise ValueError("Select a TYNDP reference year and a separate output directory")
+    weather = published_weather(year, weather)
+    if output.resolve() == root.resolve():
+        raise ValueError("Select a separate TYNDP supply output directory")
     source = root / "PEMMDB_2.X.zip"
     prices, common, factors, assumption_paths = _fuel_assumptions(load_workbook, root, year)
     thermal, renewable, storage, nodes = [], [], [], []
@@ -194,8 +195,8 @@ def import_tyndp_supply(archive_root, output, year):
             node = matched[1]
             with closing(load_workbook(BytesIO(archive.read(member)), read_only=True, data_only=True)) as book:
                 offers, renewables, stores = _plant_tables(book, node, (prices, common, factors))
-                response, limited = _demand_response(book, node, BASE_WEATHER[year])
-                other = _other_supply(book, node, BASE_WEATHER[year], prices[CARBON])
+                response, limited = _demand_response(book, node, weather)
+                other = _other_supply(book, node, weather, prices[CARBON])
                 unrestricted = [(offer, kind, cost, 0.0, 0.0, available) for offer, kind, cost, available in response]
                 for identifier, technology, cost, factor, carbon, available in [*other, *unrestricted]:
                     if identifier in hourly_capacity:
@@ -243,7 +244,7 @@ def import_tyndp_supply(archive_root, output, year):
         "unrestricted_demand_response_offers": int(hourly_offers.technology.str.endswith("demand response").sum()),
         "duration_limited_demand_response_offers": len(limited_cost),
         "duration_limited_demand_response_installed_mw": sum(row[3] for row in limited_cost),
-        "weather_scenario": BASE_WEATHER[year],
+        "weather_scenario": weather,
         "input_sha256": {path.name: _sha256(path) for path in (source, *assumption_paths)},
     }
     (output / "summary.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
