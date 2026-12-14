@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "replay_plan_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "study": "Secondary metered checks of the three frozen market reconstructions",
+  "windows": ["july", "november"],
+  "cases": ["national-eur", "joint", "sweden-italy"],
+  "boundary": "Preserve each simulated national net position and permit redistribution among exterior paths at minimum redispatch. Retain all original regional sites.",
+  "allocation": "Use the default network-based allocation for every market case.",
+  "meters": {
+    "NO": {"pairs": [["NO5", "NO2"]], "native_minutes": 15, "source": "ENTSO-E A11"},
+    "SE": {"pairs": [["SE1", "SE2"], ["SE2", "SE3"], ["SE3", "SE4"]], "native_minutes": 15, "source": "Svenska kraftnät"},
+    "DK": {"pairs": [["DK1", "DK2"]], "native_minutes": 60, "source": "Energinet Great Belt west and east ends separately"},
+    "IT": {"pairs": "All seven oriented domestic Italian cuts in the replay plan", "native_minutes": 15, "source": "Terna PhysInternalFlow"}
+  },
+  "italian_dc": "Free for all three cases. Additionally fix dedicated DC lines to simulated domestic trades in the two split cases.",
+  "scoring": "Report MAE per cut and direction for all available periods, then exclude the union of market diagnostics and regional unserved or artificial energy within each country. Require all four quarters for a clean hour. No refitting or case selection."
+}
