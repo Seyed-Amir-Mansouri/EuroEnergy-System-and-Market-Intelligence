@@ -12,11 +12,10 @@ import pandas as pd
 import numpy as np
 
 from euroenergy.sources import _sha256
+from euroenergy.tyndp_costs import CARBON, pricing_fuel, read_tyndp_cost_inputs
 from euroenergy.tyndp_reference import BASE_WEATHER, SOURCE_CLOCK, YEARS
 
 
-LIGNITE_GROUPS = ({"BG", "MK", "CZ"}, {"SK", "DE", "RS", "PL", "ME", "UKNI", "BA", "IE"},
-                  {"SI", "RO", "HU"}, {"GR", "TR"})
 RENEWABLE_LABELS = {
     "Installed capacities Onshore wind e-market (GW)": "Wind_Onshore",
     "Installed capacities Offshore wind e-market - hub ready (GW)": "Wind_Offshore_Hub",
@@ -33,48 +32,25 @@ HYDRO_LABELS = {
 
 
 def _fuel_assumptions(reader, root, year):
-    fuel_path = root / "TYNDP2026Scenarios_Fuel_CO2_Prices.xlsx"
-    common_path = root / "PEMMDB_CommonData.xlsx"
-    factors_path = root / "CO2_emission_factors_in_TYNDP2026.xlsx"
-    with closing(reader(fuel_path, read_only=True, data_only=True)) as book:
-        rows = book["NT"].iter_rows(min_row=4, max_col=7, values_only=True)
-        column = next(rows).index(year)
-        prices = {}
-        for row in rows:
-            label = row[2]
-            if isinstance(label, str):
-                prices[label] = float(row[column])
-            if label == "CO2 price":
-                break
-    with closing(reader(common_path, read_only=True, data_only=True)) as book:
-        common = {(row[2], row[3].lower()): (float(row[5]), float(row[7]))
-                  for row in book["Common Data"].iter_rows(min_row=9, max_row=35, max_col=8, values_only=True)}
-    with closing(reader(factors_path, read_only=True, data_only=True)) as book:
-        rows = book["CO2 emission factor"].iter_rows(min_row=3, max_col=9, values_only=True)
-        column = next(rows).index(f"NT{year}")
-        factors = {(row[2], row[3].lower()): float(row[column]) for row in rows if isinstance(row[1], int)}
-    if set(common) != set(factors):
-        raise ValueError(f"TYNDP common data and emissions technology IDs differ for {year}")
-    return prices, common, factors, (fuel_path, common_path, factors_path)
+    prices, common, factors, _, _, paths = read_tyndp_cost_inputs(reader, root)
+    index = YEARS.index(year)
+    return {fuel: value[index] for fuel, value in prices.items()}, common, {
+        key: value[index] for key, value in factors.items()
+    }, paths
 
 
 def _thermal_cost(node, fuel, plant_type, prices, common, factors, *, biofuel_fraction=0.0, biofuel_price=None):
     efficiency, variable = common[fuel, plant_type]
     factor = factors[fuel, plant_type]
-    if fuel == "Lignite":
-        country = node if node == "UKNI" else node[:2]
-        group = next((index for index, areas in enumerate(LIGNITE_GROUPS, 1) if country in areas), None)
-        if group is None:
-            raise ValueError(f"No regional TYNDP lignite price for {node}")
-        fuel = f"Lignite G{group}"
-    if (not 0 < efficiency <= 1 or not all(math.isfinite(value) for value in (variable, factor, prices[fuel], prices["CO2 price"]))):
+    fuel = pricing_fuel(node, fuel)
+    if (not 0 < efficiency <= 1 or not all(math.isfinite(value) for value in (variable, factor, prices[fuel], prices[CARBON]))):
         raise ValueError(f"Invalid thermal offer parameters for {node}/{fuel}/{plant_type}")
     primary_price = prices[fuel]
     secondary_price = primary_price if biofuel_price is None else float(biofuel_price)
     if not 0 <= biofuel_fraction <= 1 or not math.isfinite(secondary_price):
         raise ValueError(f"Invalid biofuel offer parameters for {node}/{fuel}/{plant_type}")
     fuel_cost = 3.6 * ((1 - biofuel_fraction) * primary_price + biofuel_fraction * secondary_price) / efficiency
-    carbon_cost = 3.6 * factor / 1000 * prices["CO2 price"] / efficiency * (1 - biofuel_fraction)
+    carbon_cost = 3.6 * factor / 1000 * prices[CARBON] / efficiency * (1 - biofuel_fraction)
     return fuel_cost, carbon_cost, variable, fuel_cost + carbon_cost + variable
 
 
@@ -246,7 +222,7 @@ def import_tyndp_supply(archive_root, output, year):
                                        "max_daily_hours"]).to_csv(output / "limited_demand_response_offers.csv", index=False)
     np.savez_compressed(output / "limited_demand_response_hourly_mw.npz", **limited_capacity)
     result = {
-        "target_year": year, "pemmdb_nodes": nodes, "co2_eur_per_tonne": prices["CO2 price"],
+        "target_year": year, "pemmdb_nodes": nodes, "co2_eur_per_tonne": prices[CARBON],
         "row_counts": {name: len(table) for name, table in tables.items()},
         "thermal_capacity_with_biofuel_mw": float(tables["thermal_offers"].loc[
             tables["thermal_offers"].biofuel_fraction.gt(0), "installed_mw"].sum()),

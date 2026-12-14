@@ -75,6 +75,31 @@ python -m euroenergy german-plant-site-audit --grid-dir data/grid --manifest dat
 
 The [README source index](../README.md#data-sources) lists the providers. The [Swiss grid validation](swiss-grid-validation.md) documents the Swissgrid commercial and metered inputs, the canton boundaries, and the Greenlink extension. The [Swiss scarcity audit](scarcity-audit.md) documents the Gösgen operating records, unit rating, and EPEX SPOT auction conventions. The Swiss price benchmark uses the Energy-Charts archive.
 
+## Historical German gas index
+
+`the-gas-prices` archives Trading Hub Europe's final `PricesEnergyImbalance` XML and extracts its German virtual trading point gas-day index in EUR/MWh. Each gas day runs from 06:00 Berlin time to 06:00 the following day. The export keeps the native UTC boundaries and distinguishes the original publication clock from the documented snapshot time. This product is a gas-day average. TTF and THE day-ahead exchange indices are separate products. [THE imbalance prices](https://tradinghub.eu/en-gb/Publications/Prices/Imbalance-Prices) · [THE DataExport API manual](https://api.tradinghub.eu/api/dataexport/manual/en)
+
+The 14 December 2026 capture supplied **137 of 137 gas days from 25 December 2025 through 10 May 2026**, with all 137 values matching the operator's public table. It contains 136 ordinary gas days and a 23-hour gas day beginning 28 March. The table returned no update timestamps and the XML supplied no original publication clocks. At the 12 April 2026 09:00 UTC cutoff, the importer excluded the December capture and yielded **zero eligible observations**. Use this archive for retrospective checks. Historical forecast inputs require contemporaneous snapshots or verified original release records.
+
+The legacy THE `datenservice.tradinghub.eu/XmlInterface/getXML.ashx` endpoint failed TLS hostname verification for the final reports requested for 16–29 March 2026 and 25 December 2025–10 May 2026, and for the undated preliminary report. The current documented `api.tradinghub.eu` endpoint provided the final values. The XML capture SHA-256 is `2164c2cccbaf6cba4589b02acb739c126cc165b3ffd31ed8224b630f4ca09813`. The importer checks that hash on replay. The API manual calls for an identifying User-Agent and local caching of closed periods. Redistribution rights for this capture remain unverified. [THE DataExport API manual](https://api.tradinghub.eu/api/dataexport/manual/en) · [THE disclaimer](https://tradinghub.eu/en-gb/Home/Disclaimer)
+
+```powershell
+python -m euroenergy the-gas-prices --archive-root data/raw/pilot-commodities/the/xml --start 2025-12-25 --end 2026-05-10 --output outputs/data-foundation/commodities/the
+python -m euroenergy the-gas-prices --manifest data/raw/pilot-commodities/the/xml/2025-12-25_2026-05-10/manifest.json --start 2025-12-25 --end 2026-05-10 --as-of 2026-04-12T09:00Z --output outputs/data-foundation/commodities/the-prior-cutoff
+```
+
+## TYNDP thermal fuel and carbon assumptions
+
+`tyndp-commodity-audit` exports the National Trends+ assumptions for 2030, 2035, 2040 and 2050 from the public fuel price, common data and emissions workbooks. It checks plant technology identifiers, net calorific value efficiencies, fuel prices in real 2024 EUR/net GJ, CO₂ prices in EUR/tCO₂, and combustion factors in kg CO₂/net GJ. It reconstructs the dispatch gas price from natural gas, biomethane, and domestic and imported synthetic methane. A separate set of workbook shares determines the effective gas emissions factors. The export identifies the commodity prices used in dispatch and the upstream reference prices. [TYNDP input workbooks](https://2026.entsos-tyndp-scenarios.eu/download/) · [TYNDP supply methodology](https://2026.entsos-tyndp-scenarios.eu/scenarios-methodology-report/supply/)
+
+The dispatch gas blend rises from **34.72 EUR2024/MWh thermal in 2030 to 51.10 in 2050**, while its carbon-bearing share falls from **92% to 27%**. The contemporaneous workbook download matched the archived price file byte for byte. Its 2035 upstream natural gas entry is **8.41 EUR2024/net GJ** and the methodology table gives **9.8**. The dispatch reproduction uses the workbook's blended gas value of **9.42 EUR2024/net GJ** in that year. The audit preserves the workbook value and reports the discrepancy here. [TYNDP input workbooks](https://2026.entsos-tyndp-scenarios.eu/download/) · [TYNDP supply methodology](https://2026.entsos-tyndp-scenarios.eu/scenarios-methodology-report/supply/)
+
+The archived supply exports cite the same three workbook hashes. Across all **856 thermal offers**, the carbon, variable operation and maintenance, and total cost components reconciled within **1.2 × 10⁻¹³ EUR/MWh**. The check independently recomputed the fuel component for 780 offers without a secondary biofuel share. The other 76 fuel components use the separate biofuel input workflow described in the [pilot validation](pilot-validation.md). A fresh 2050 supply import matched every shared field in the 165 archived thermal offers. These are input and cost checks. Dispatch calibration uses the separate price, generation, and adequacy comparisons. The publisher releases the scenario data files under CC BY 4.0 with the attribution “TYNDP 2026 Scenarios.” [TYNDP terms of use](https://2026.entsos-tyndp-scenarios.eu/download/#use-of-data)
+
+```powershell
+python -m euroenergy tyndp-commodity-audit --archive-root data/raw/tyndp-2026 --supply-root outputs/pilot/verification-2026-12-04/tyndp-2050-biofuel-reference/reference-root --output outputs/data-foundation/commodities/tyndp
+```
+
 ## Additional sources and integration status
 
 | Input | Candidate source | Use and current status |

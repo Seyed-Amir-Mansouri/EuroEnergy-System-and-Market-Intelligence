@@ -47,6 +47,8 @@ from euroenergy.swiss_balance import run_swiss_balance_audit, run_swiss_input_se
 from euroenergy.swiss_price import acquire_swiss_price_data, run_swiss_price_forecast
 from euroenergy.swiss_schedule import run_swiss_schedule_audit
 from euroenergy.transfer_audit import run_transfer_audit
+from euroenergy.the_gas import archive_the_gas_prices, import_the_gas_prices
+from euroenergy.tyndp_costs import audit_tyndp_commodities
 from euroenergy.tyndp_hourly import import_tyndp_hourly
 from euroenergy.tyndp_kpi import compare_tyndp_kpis
 from euroenergy.tyndp_reference import YEARS, import_tyndp_reference, import_tyndp_weather
@@ -78,6 +80,8 @@ def main():
     tyndp = commands.add_parser("tyndp-reference", help="Import TYNDP 2026 electricity market demand and transfer limits")
     tyndp_weather = commands.add_parser("tyndp-weather", help="Import TYNDP 2026 PECD factors and hydro data")
     tyndp_supply = commands.add_parser("tyndp-supply", help="Import TYNDP 2026 generation and storage capacities")
+    tyndp_costs = commands.add_parser("tyndp-commodity-audit", help="Validate dated TYNDP fuel and carbon assumptions")
+    the_gas = commands.add_parser("the-gas-prices", help="Archive or normalize the THE gas-day index")
     tyndp_case = commands.add_parser("tyndp-scenario", help="Assemble a TYNDP electricity-market dispatch case")
     tyndp_hourly = commands.add_parser("tyndp-hourly", help="Import the official hourly NT+ dispatch dashboard")
     tyndp_kpi = commands.add_parser("tyndp-kpi", help="Compare a modeled calendar year with published TYNDP KPIs")
@@ -131,6 +135,16 @@ def main():
         source_import.add_argument("--archive-root", required=True, help="Directory with the original TYNDP 2026 ZIP files")
         source_import.add_argument("--year", type=int, choices=YEARS, required=True)
         source_import.add_argument("--output", required=True)
+    tyndp_costs.add_argument("--archive-root", required=True, help="Directory holding the published TYNDP workbooks")
+    tyndp_costs.add_argument("--supply-root", help="Optional directory holding all four dated supply imports")
+    tyndp_costs.add_argument("--output", required=True, help="Directory for audited commodity and thermal inputs")
+    the_source = the_gas.add_mutually_exclusive_group(required=True)
+    the_source.add_argument("--archive-root", help="Cache directory for an original closed-period XML response")
+    the_source.add_argument("--manifest", help="Use original checksummed XML captures offline")
+    the_gas.add_argument("--start", required=True, help="First gas day, YYYY-MM-DD")
+    the_gas.add_argument("--end", required=True, help="Last gas day, inclusive, YYYY-MM-DD")
+    the_gas.add_argument("--as-of", help="UTC cutoff for when the capture was available")
+    the_gas.add_argument("--output", required=True, help="Directory for the gas index and capture audit")
     for source_import in (tyndp, tyndp_weather):
         source_import.add_argument("--weather", required=True, help="Source weather scenario ID, for example WS003")
     tyndp.add_argument("--prosumer-loads", action="store_true",
@@ -728,6 +742,19 @@ def main():
             summary = import_tyndp_supply(args.archive_root, args.output, args.year)
         except (OSError, ValueError, KeyError) as error:
             tyndp_supply.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "tyndp-commodity-audit":
+        try:
+            summary = audit_tyndp_commodities(args.archive_root, args.output, supply_root=args.supply_root)
+        except (OSError, ValueError, KeyError) as error:
+            tyndp_costs.exit(1, f"{error}\n")
+        print(json.dumps(summary, indent=2))
+    elif args.command == "the-gas-prices":
+        try:
+            manifest = args.manifest or archive_the_gas_prices(args.archive_root, args.start, args.end)
+            summary = import_the_gas_prices(manifest, args.output, args.start, args.end, as_of=args.as_of)
+        except (OSError, ValueError, KeyError) as error:
+            the_gas.exit(1, f"{error}\n")
         print(json.dumps(summary, indent=2))
     elif args.command == "tyndp-scenario":
         try:

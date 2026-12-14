@@ -1,0 +1,121 @@
+import hashlib
+import json
+
+import pandas as pd
+import pytest
+
+from euroenergy.the_gas import import_the_gas_prices
+from euroenergy.tyndp_costs import (
+    BLEND_COMPONENTS, CARBON, MODEL_FUELS, REFERENCE_FUELS, SOURCE_FILES, read_tyndp_cost_inputs,
+)
+from euroenergy.tyndp_reference import YEARS
+
+
+def _gas_entry(tmp_path, name, records, when):
+    entries = "".join(
+        f"<PricesEnergyImbalance><Gasday>{day}</Gasday><Unit>EUR/MWh</Unit>"
+        f"<VTPDailyAveragePrice>{value}</VTPDailyAveragePrice></PricesEnergyImbalance>"
+        for day, value in records
+    )
+    content = f"<PricesEnergyImbalance>{entries}</PricesEnergyImbalance>".encode()
+    (tmp_path / name).write_bytes(content)
+    return {"file": name, "sha256": hashlib.sha256(content).hexdigest(), "snapshot_date": when[:10],
+            "available_at_utc": when, "source_ref": "test observation"}
+
+
+def test_the_preserves_gas_day_dst_and_excludes_late_revision(tmp_path):
+    first = _gas_entry(tmp_path, "first.xml", [("2026-03-28", 26.25), ("2026-03-29", "")], "2026-04-01T10:00Z")
+    later = _gas_entry(tmp_path, "later.xml", [("2026-03-29", 31)], "2026-04-02T10:00Z")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"captures": [first, later]}), encoding="utf-8")
+    output = tmp_path / "export"
+    later_path = tmp_path / later["file"]
+    later_path.unlink()
+    report = import_the_gas_prices(manifest, output, "2026-03-28", "2026-03-30", as_of="2026-04-01T12:00Z")
+    frame = pd.read_csv(output / "gas_index.csv")
+    assert report["excluded_captures"] == [str(later_path)]
+    assert report["missing_gas_days"] == ["2026-03-30"]
+    assert report["gas_days_without_values"] == ["2026-03-29"]
+    assert frame.published_at_utc.isna().all()
+    assert frame.native_minutes.tolist() == [1380]
+    assert pd.to_datetime(frame.gas_day_start_utc, utc=True).iat[0] == pd.Timestamp("2026-03-28T05:00Z")
+    assert pd.to_datetime(frame.gas_day_end_exclusive_utc, utc=True).iat[0] == pd.Timestamp("2026-03-29T04:00Z")
+
+
+def test_the_rejects_revisions_that_conflict_at_one_capture_time(tmp_path):
+    captures = [
+        _gas_entry(tmp_path, f"index-{value}.xml", [("2026-03-28", value)], "2026-04-01T10:00Z")
+        for value in (26, 27)
+    ]
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"captures": captures}), encoding="utf-8")
+    with pytest.raises(ValueError, match="Conflicting THE revisions"):
+        import_the_gas_prices(manifest, tmp_path / "export", "2026-03-28", "2026-03-28")
+
+
+def _cost_workbooks(tmp_path, openpyxl, *, gas_price=7.2, gas_factor=50):
+    costs = openpyxl.Workbook()
+    nt = costs.active
+    nt.title = "NT"
+    nt.append([])
+    nt.append([])
+    nt.append([])
+    nt.append([None, None, None, *YEARS])
+    for fuel in sorted(MODEL_FUELS | REFERENCE_FUELS):
+        price = gas_price if fuel == "Gas" else 4
+        nt.append(["€/net GJ", None, fuel, *([price] * 4)])
+    nt.append(["€/ton", None, CARBON, *([100] * 4)])
+    for index, value in enumerate(("Shares for gas calculation", *YEARS), start=2):
+        nt.cell(row=24, column=index, value=value)
+    for label, share in (("Natural gas", 0.5), ("Biomethane", 0.25), ("E-methane", 0.25)):
+        nt.append([None, label, *([share] * 4)])
+    detail = costs.create_sheet("Gasblend_calculation")
+    for row, heading, values in ((11, "Shares", (0.5, 0.25, 0.2, 0.05)), (18, "Gas prices (€/Gj)", (4, 8, 12, 16))):
+        for index, value in enumerate((heading, *YEARS), start=2):
+            detail.cell(row=row, column=index, value=value)
+        for label, value in zip(BLEND_COMPONENTS, values, strict=True):
+            detail.append([None, label, *([value] * 4)])
+    costs.save(tmp_path / SOURCE_FILES[0])
+
+    common = openpyxl.Workbook()
+    common.active.title = "Common Data"
+    common.active.cell(row=8, column=6, value="%")
+    common.active.cell(row=8, column=8, value="€/MWh")
+    emissions = openpyxl.Workbook()
+    emissions.active.title = "CO2 emission factor"
+    for index, year in enumerate(YEARS, start=6):
+        emissions.active.cell(row=3, column=index, value=f"NT{year}")
+    emissions.active.cell(row=4, column=5, value="kg / Net GJ")
+    shares = emissions.create_sheet("Gas Blend")
+    for index, year in enumerate(YEARS, start=4):
+        shares.cell(row=3, column=index, value=year)
+        shares.cell(row=4, column=index, value=0.5)
+    for number in range(1, 28):
+        fuel, name = ("Gas", "CCGT new") if number == 1 else ("Hard coal", f"Technology {number}")
+        factor = gas_factor if fuel == "Gas" else 100
+        common.active.append([None, number, fuel, name, None, 0.5, None, 2])
+        emissions.active.append([None, number, fuel, name, 100, *([factor] * 4)])
+    common.save(tmp_path / SOURCE_FILES[1])
+    emissions.save(tmp_path / SOURCE_FILES[2])
+
+
+def test_tyndp_costs_check_gas_blend_and_effective_emissions(tmp_path):
+    openpyxl = pytest.importorskip("openpyxl")
+    _cost_workbooks(tmp_path, openpyxl)
+    prices, common, factors, blend, shares, _ = read_tyndp_cost_inputs(openpyxl.load_workbook, tmp_path)
+    assert prices["Gas"] == (7.2,) * 4
+    assert shares == (0.5,) * 4
+    assert common["Gas", "ccgt new"] == (0.5, 2.0)
+    assert factors["Gas", "ccgt new"] == (50,) * 4
+    assert len(blend) == 16
+
+
+@pytest.mark.parametrize(("change", "message"), [
+    ({"gas_price": 7.3}, "Gas blend does not reproduce"),
+    ({"gas_factor": 52}, "Gas emissions factors do not reproduce"),
+])
+def test_tyndp_costs_reject_inconsistent_workbooks(tmp_path, change, message):
+    openpyxl = pytest.importorskip("openpyxl")
+    _cost_workbooks(tmp_path, openpyxl, **change)
+    with pytest.raises(ValueError, match=message):
+        read_tyndp_cost_inputs(openpyxl.load_workbook, tmp_path)
