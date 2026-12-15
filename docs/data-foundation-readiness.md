@@ -24,7 +24,7 @@ The March price exceptions are CH, IE(SEM), ME, MK, RS and XK (approximated), pl
 
 ## Physical assignment evidence
 
-The denominators differ by source. A registry connection or a match on coordinates alone cannot identify the correct model bus, transformer side or voltage for a specific historical date.
+The [combined assignment audit](physical-assignments.md) keeps each register's denominator and separates network boundaries from plant injection buses. It checks 107 German unit-to-point links, compares two French snapshots and reconstructs the Norwegian demand allocation across 290 sites. The [coverage report](benchmarks/physical-assignments-2026.json) keeps missing evidence explicit.
 
 | Scope | Evidence and coverage | Remaining uncertainty |
 | --- | --- | --- |
