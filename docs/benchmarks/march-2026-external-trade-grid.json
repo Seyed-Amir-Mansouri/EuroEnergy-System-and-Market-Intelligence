@@ -1,0 +1,818 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "market_verification_sha256": "31fb93e6014db13ebe85b2d63b775a570faee233c6cbb5a7738e349f1cd549f4",
+  "meter_evidence_digest": "ff35f8a81ae940458c4ffb8bc1cc70a14c4a870b1e97ba4f898b0047831374a9",
+  "cases": {
+    "reference": {
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "case": "reference",
+      "market_case": "reference",
+      "quarters": 672,
+      "market_files": {
+        "balance": "be35338eef6fe2c984a56b7c336fdd4d6a5a3d77e41faeca26626460b9f23fb3",
+        "dispatch": "b1cdd5f36c497531e705ab961b71d38054f21716577fa08cdb75c494f0144454",
+        "transfers": "4f4b87d0f4bc2b13d2a46f1948294b41ae1ada35280396f8c844f33e6eee5631"
+      },
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "market_checks": {
+        "max_balance_difference_mw": 2.637534635141492e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "nuclear_dispatch_gwh": 8752.243583229663,
+        "france_net_export_gwh": 2924.6394546882643,
+        "nuclear_offer_binding_quarters": 592
+      },
+      "buses": 6737,
+      "branches": 9974,
+      "exterior_sha256": "a4893192d93f331bb5c088587c508d3a150dc19cf88b63489128c8ee3b4669d7",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "crossings": {
+        "AL-to-GR": 1,
+        "AL-to-XK": 2,
+        "AL-to-ME": 2,
+        "UA-IPS-to-MD": 6,
+        "UA-IPS-to-PL": 2,
+        "UA-IPS-to-RO": 2,
+        "UA-IPS-to-SK": 1,
+        "UA-IPS-to-HU": 4
+      },
+      "active_exterior_buses": {
+        "AL": 0,
+        "UA": 0
+      },
+      "points_digest": "6d6a3a78f85dc78b25b834cc484105f34ed3dbc0091e11112a97afba3bd3091f",
+      "identical_points": true,
+      "version": "1.16.1",
+      "solver_seconds": [
+        84.77431500000239,
+        84.91703460023564
+      ],
+      "wall_seconds": [
+        118.84759140000097,
+        119.75497629999882
+      ],
+      "cold_retries": 0,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 3.689285949803889e-05,
+          "bounds_mw": 9.961615887732478e-08,
+          "dual_error": 3.884806837328725e-09,
+          "complementarity_error": 0.00012694335281282498,
+          "objective_difference": 0.0001423867197445361
+        },
+        "residuals": {
+          "balance_mw": 9.724085323625786e-06,
+          "angle_mw": 3.580102202249691e-06,
+          "overload_mw": 9.961615887732478e-08
+        }
+      },
+      "max_position_error_mw": 3.000032222644222e-08,
+      "external_hourly": {
+        "count": 1344,
+        "mae_mw": 374.2512165326091,
+        "bias_mw": 80.48274758306982,
+        "by_border_mae_mw": {
+          "AL-to-GR": 287.5966112601409,
+          "AL-to-XK": 333.4702314660998,
+          "AL-to-ME": 284.0767506524948,
+          "UA-IPS-to-MD": 422.42734456988694,
+          "UA-IPS-to-PL": 251.09976954361585,
+          "UA-IPS-to-RO": 546.0614754809454,
+          "UA-IPS-to-SK": 331.734114744166,
+          "UA-IPS-to-HU": 537.5434345435223
+        },
+        "by_border_bias_mw": {
+          "AL-to-GR": 100.34474778319843,
+          "AL-to-XK": -333.4702314660998,
+          "AL-to-ME": -210.9879925075701,
+          "UA-IPS-to-MD": 291.5076789766821,
+          "UA-IPS-to-PL": -14.338506823351809,
+          "UA-IPS-to-RO": 543.7812378298833,
+          "UA-IPS-to-SK": -264.64386839193924,
+          "UA-IPS-to-HU": 531.6689152637558
+        },
+        "opposite": {
+          "AL-to-GR": 33,
+          "AL-to-XK": 158,
+          "AL-to-ME": 64,
+          "UA-IPS-to-MD": 78,
+          "UA-IPS-to-PL": 11,
+          "UA-IPS-to-RO": 87,
+          "UA-IPS-to-SK": 37,
+          "UA-IPS-to-HU": 95
+        },
+        "daily_mae_mw": [
+          353.7809236787474,
+          384.80390110368484,
+          404.23994563490015,
+          393.127214574999,
+          376.97266866245207,
+          347.2079132953322,
+          359.62594877814763
+        ]
+      },
+      "poland_quarter_hourly": {
+        "count": 672,
+        "mae_mw": 262.5332135616673,
+        "bias_mw": -14.338506823351818,
+        "by_border_mae_mw": {
+          "UA-IPS-to-PL": 262.5332135616673
+        },
+        "by_border_bias_mw": {
+          "UA-IPS-to-PL": -14.338506823351818
+        },
+        "opposite": {
+          "UA-IPS-to-PL": 45
+        },
+        "daily_mae_mw": [
+          283.07851630964217,
+          233.81432919523692,
+          199.08708025147143,
+          251.03705398495163,
+          310.388578417452,
+          258.6433624577224,
+          301.6835743151947
+        ]
+      },
+      "other_balkan_hourly": {
+        "count": 1008,
+        "mae_mw": 359.4626621684603,
+        "bias_mw": -22.26171477288156,
+        "by_border_mae_mw": {
+          "BG--GR": 452.6468693137791,
+          "BG--RO": 442.17045257896797,
+          "GR--IT-South": 237.76509768225208,
+          "BG--RS": 156.39315010938205,
+          "BG--MK": 185.4625427374652,
+          "GR--MK": 682.3378605889151
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 425.22542700719123,
+          "BG--RO": -224.39257397766977,
+          "GR--IT-South": 198.7921259025042,
+          "BG--RS": -93.63986373775043,
+          "BG--MK": 150.91115327527777,
+          "GR--MK": -590.4665571068425
+        },
+        "opposite": {
+          "BG--GR": 84,
+          "BG--RO": 43,
+          "GR--IT-South": 40,
+          "BG--RS": 22,
+          "BG--MK": 54,
+          "GR--MK": 75
+        },
+        "daily_mae_mw": [
+          350.1062487385453,
+          402.99850494570137,
+          378.55726555288675,
+          372.61248824798577,
+          292.387003686886,
+          399.07351928112206,
+          320.5036047260947
+        ]
+      },
+      "swiss_quarter_hourly": {
+        "count": 2688,
+        "mae_mw": 899.9981618884425,
+        "bias_mw": -25.781179361405695,
+        "by_border_mae_mw": {
+          "CH--AT": 564.7153266081425,
+          "CH--DE-LU": 1048.108662751584,
+          "CH--FR": 1250.6159039137206,
+          "CH--IT-North": 736.5527542803228
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 181.99226576490219,
+          "CH--DE-LU": 989.1483060932005,
+          "CH--FR": -1194.7869241955887,
+          "CH--IT-North": -79.4783651081368
+        },
+        "opposite": {
+          "CH--AT": 175,
+          "CH--DE-LU": 162,
+          "CH--FR": 1,
+          "CH--IT-North": 27
+        },
+        "daily_mae_mw": [
+          1139.6836623430436,
+          751.8674950256615,
+          789.9019671289897,
+          825.000409495759,
+          1108.896428952653,
+          907.8726283285426,
+          776.7645419444488
+        ]
+      },
+      "external_net_position_mae_mw": {
+        "AL": 444.1134761904716,
+        "UA": 1087.9754568550302
+      },
+      "grid_redispatch_mwh": 224886.53230966747,
+      "grid_unserved_mwh": 0.0,
+      "grid_artificial_mwh": 0.0
+    },
+    "sites": {
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "case": "sites",
+      "market_case": "network",
+      "quarters": 672,
+      "market_files": {
+        "balance": "dec747c6b4ddc6d390261eae9bb69dfbacdfb680f3d99e79fd75f90ab2fe00c7",
+        "dispatch": "f04302b07a0c7d5cd7d2b717c6abd7a0cc26db9a86a99bdebd546256c347da70",
+        "transfers": "a4d4d7b47902eb71c3391a1f106c468a1ddfe44744fdce77ec773af39271abe5"
+      },
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "market_checks": {
+        "max_balance_difference_mw": 2.8194335754960775e-11,
+        "unserved_mwh": 19533.007499999978,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 1110.2735042735044,
+        "nuclear_dispatch_gwh": 8759.967498229664,
+        "france_net_export_gwh": 2939.815060647789,
+        "nuclear_offer_binding_quarters": 596
+      },
+      "buses": 6737,
+      "branches": 9974,
+      "exterior_sha256": "8ed8bda285695134db09488bb2f31c7251fde32d71882387d0c5eb59205dc655",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "crossings": {
+        "AL-to-GR": 1,
+        "AL-to-XK": 2,
+        "AL-to-ME": 2,
+        "UA-IPS-to-MD": 6,
+        "UA-IPS-to-PL": 2,
+        "UA-IPS-to-RO": 2,
+        "UA-IPS-to-SK": 1,
+        "UA-IPS-to-HU": 4
+      },
+      "active_exterior_buses": {
+        "AL": 22,
+        "UA": 294
+      },
+      "points_digest": "a35f8cb226229a4f7ca0d57fbac9a44b107b244e6bc9c661f593c2f230b223b1",
+      "identical_points": true,
+      "version": "1.16.1",
+      "solver_seconds": [
+        102.00640180011396,
+        102.48122900015733
+      ],
+      "wall_seconds": [
+        136.14590780000435,
+        137.13151650001237
+      ],
+      "cold_retries": 1,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 6.7189497663378e-05,
+          "bounds_mw": 2.4752398530836217e-07,
+          "dual_error": 2.4449738121599848e-09,
+          "complementarity_error": 0.00021649056829442515,
+          "objective_difference": 0.00021687205662601627
+        },
+        "residuals": {
+          "balance_mw": 6.7189497663378e-05,
+          "angle_mw": 2.3878139927546727e-06,
+          "overload_mw": 2.4752398530836217e-07
+        }
+      },
+      "max_position_error_mw": 7.383823685813695e-08,
+      "external_hourly": {
+        "count": 1344,
+        "mae_mw": 327.9260201684078,
+        "bias_mw": -33.04329408491677,
+        "by_border_mae_mw": {
+          "AL-to-GR": 302.3331011402624,
+          "AL-to-XK": 224.38468166622292,
+          "AL-to-ME": 223.44704477497578,
+          "UA-IPS-to-MD": 376.64285192923427,
+          "UA-IPS-to-PL": 321.06403653773333,
+          "UA-IPS-to-RO": 447.8680914113773,
+          "UA-IPS-to-SK": 481.5129622084575,
+          "UA-IPS-to-HU": 246.15539167899956
+        },
+        "by_border_bias_mw": {
+          "AL-to-GR": 118.42470947177074,
+          "AL-to-XK": -223.93757588871506,
+          "AL-to-ME": -92.04703834495902,
+          "UA-IPS-to-MD": 62.29372776573881,
+          "UA-IPS-to-PL": -276.1204014761711,
+          "UA-IPS-to-RO": 435.3958939124454,
+          "UA-IPS-to-SK": -476.70163378814783,
+          "UA-IPS-to-HU": 188.3459656687037
+        },
+        "opposite": {
+          "AL-to-GR": 33,
+          "AL-to-XK": 95,
+          "AL-to-ME": 35,
+          "UA-IPS-to-MD": 76,
+          "UA-IPS-to-PL": 0,
+          "UA-IPS-to-RO": 75,
+          "UA-IPS-to-SK": 30,
+          "UA-IPS-to-HU": 49
+        },
+        "daily_mae_mw": [
+          274.6079794921813,
+          334.5996599996365,
+          352.4532318617088,
+          345.39781654500706,
+          330.50202230986366,
+          301.3462007685819,
+          356.57523020187546
+        ]
+      },
+      "poland_quarter_hourly": {
+        "count": 672,
+        "mae_mw": 327.6008402623232,
+        "bias_mw": -276.120401476171,
+        "by_border_mae_mw": {
+          "UA-IPS-to-PL": 327.6008402623232
+        },
+        "by_border_bias_mw": {
+          "UA-IPS-to-PL": -276.120401476171
+        },
+        "opposite": {
+          "UA-IPS-to-PL": 0
+        },
+        "daily_mae_mw": [
+          219.8856830124308,
+          245.86684375819036,
+          242.1759129145622,
+          316.4733840448112,
+          286.6118274476259,
+          435.5813810153004,
+          546.6108496433413
+        ]
+      },
+      "other_balkan_hourly": {
+        "count": 1008,
+        "mae_mw": 323.06815694095803,
+        "bias_mw": 7.416209703980525,
+        "by_border_mae_mw": {
+          "BG--GR": 394.6575850180897,
+          "BG--RO": 377.86945677408835,
+          "GR--IT-South": 235.11129934185465,
+          "BG--RS": 162.50618312503713,
+          "BG--MK": 164.3975514472338,
+          "GR--MK": 603.8668659394444
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 359.80689940872355,
+          "BG--RO": -45.36995883133045,
+          "GR--IT-South": 204.33390552928367,
+          "BG--RS": -110.54409159297215,
+          "BG--MK": 110.15726392344683,
+          "GR--MK": -473.88676021326836
+        },
+        "opposite": {
+          "BG--GR": 69,
+          "BG--RO": 33,
+          "GR--IT-South": 39,
+          "BG--RS": 20,
+          "BG--MK": 56,
+          "GR--MK": 61
+        },
+        "daily_mae_mw": [
+          312.59093674740615,
+          364.4320989451829,
+          331.3934615294011,
+          338.5488714511842,
+          279.93041522569024,
+          347.8624195126733,
+          286.71889517516826
+        ]
+      },
+      "swiss_quarter_hourly": {
+        "count": 2688,
+        "mae_mw": 901.845162822875,
+        "bias_mw": -25.42357078347344,
+        "by_border_mae_mw": {
+          "CH--AT": 553.8517270031731,
+          "CH--DE-LU": 1017.0754220802364,
+          "CH--FR": 1271.855547670201,
+          "CH--IT-North": 764.5979545378892
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 177.06644741088152,
+          "CH--DE-LU": 951.5070649539474,
+          "CH--FR": -1210.8333291713247,
+          "CH--IT-North": -19.434466327398045
+        },
+        "opposite": {
+          "CH--AT": 181,
+          "CH--DE-LU": 154,
+          "CH--FR": 1,
+          "CH--IT-North": 26
+        },
+        "daily_mae_mw": [
+          1147.470201869901,
+          766.7265374313447,
+          793.9504563176014,
+          797.1237139938163,
+          1102.5699996069031,
+          910.804599319939,
+          794.2706312206195
+        ]
+      },
+      "external_net_position_mae_mw": {
+        "AL": 200.12965476190337,
+        "UA": 118.94021875069625
+      },
+      "grid_redispatch_mwh": 224032.99150900406,
+      "grid_unserved_mwh": 0.0,
+      "grid_artificial_mwh": 0.0
+    },
+    "terminals": {
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "case": "terminals",
+      "market_case": "network",
+      "quarters": 672,
+      "market_files": {
+        "balance": "dec747c6b4ddc6d390261eae9bb69dfbacdfb680f3d99e79fd75f90ab2fe00c7",
+        "dispatch": "f04302b07a0c7d5cd7d2b717c6abd7a0cc26db9a86a99bdebd546256c347da70",
+        "transfers": "a4d4d7b47902eb71c3391a1f106c468a1ddfe44744fdce77ec773af39271abe5"
+      },
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "market_checks": {
+        "max_balance_difference_mw": 2.8194335754960775e-11,
+        "unserved_mwh": 19533.007499999978,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 1110.2735042735044,
+        "nuclear_dispatch_gwh": 8759.967498229664,
+        "france_net_export_gwh": 2939.815060647789,
+        "nuclear_offer_binding_quarters": 596
+      },
+      "buses": 6737,
+      "branches": 9974,
+      "exterior_sha256": "ae91ae893b811316e1265c7c7f7bba3c988620c2ceaf8b2bd1e9e86f71b7c4c4",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "crossings": {
+        "AL-to-GR": 1,
+        "AL-to-XK": 2,
+        "AL-to-ME": 2,
+        "UA-IPS-to-MD": 6,
+        "UA-IPS-to-PL": 2,
+        "UA-IPS-to-RO": 2,
+        "UA-IPS-to-SK": 1,
+        "UA-IPS-to-HU": 4
+      },
+      "active_exterior_buses": {
+        "AL": 5,
+        "UA": 10
+      },
+      "points_digest": "8ee9448754757b477bfd8f1a1e06de343c23d20d7f5a025cd35e09036c572285",
+      "identical_points": true,
+      "version": "1.16.1",
+      "solver_seconds": [
+        100.37539170014497,
+        101.33780389968888
+      ],
+      "wall_seconds": [
+        134.57893500001228,
+        136.05041739999433
+      ],
+      "cold_retries": 1,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 4.4931075535714626e-05,
+          "bounds_mw": 1.683131358731771e-07,
+          "dual_error": 7.775297017342808e-09,
+          "complementarity_error": 0.0002221218485809473,
+          "objective_difference": 0.00022216133766050916
+        },
+        "residuals": {
+          "balance_mw": 2.1684745036054665e-05,
+          "angle_mw": 3.622812755565974e-06,
+          "overload_mw": 1.683131358731771e-07
+        }
+      },
+      "max_position_error_mw": 9.892437446978875e-08,
+      "external_hourly": {
+        "count": 1344,
+        "mae_mw": 314.0573844126772,
+        "bias_mw": -33.04329408455475,
+        "by_border_mae_mw": {
+          "AL-to-GR": 294.9335923555403,
+          "AL-to-XK": 215.04650776231205,
+          "AL-to-ME": 215.5957834046608,
+          "UA-IPS-to-MD": 410.8516664730826,
+          "UA-IPS-to-PL": 285.1681384340861,
+          "UA-IPS-to-RO": 300.5610248390384,
+          "UA-IPS-to-SK": 542.2281972889654,
+          "UA-IPS-to-HU": 248.07416474373258
+        },
+        "by_border_bias_mw": {
+          "AL-to-GR": 98.1121015814154,
+          "AL-to-XK": -213.3369368216307,
+          "AL-to-ME": -82.3350695216919,
+          "UA-IPS-to-MD": 279.5336179189194,
+          "UA-IPS-to-PL": -213.16795218856342,
+          "UA-IPS-to-RO": 217.43171214614225,
+          "UA-IPS-to-SK": -541.3573886054616,
+          "UA-IPS-to-HU": 190.77356281443258
+        },
+        "opposite": {
+          "AL-to-GR": 30,
+          "AL-to-XK": 89,
+          "AL-to-ME": 35,
+          "UA-IPS-to-MD": 70,
+          "UA-IPS-to-PL": 0,
+          "UA-IPS-to-RO": 53,
+          "UA-IPS-to-SK": 30,
+          "UA-IPS-to-HU": 52
+        },
+        "daily_mae_mw": [
+          289.4694096194516,
+          302.3883260139614,
+          323.186709554471,
+          315.06494328275096,
+          302.30702289105204,
+          305.0871942319144,
+          360.8980852951393
+        ]
+      },
+      "poland_quarter_hourly": {
+        "count": 672,
+        "mae_mw": 293.17675112421284,
+        "bias_mw": -213.16795218856342,
+        "by_border_mae_mw": {
+          "UA-IPS-to-PL": 293.17675112421284
+        },
+        "by_border_bias_mw": {
+          "UA-IPS-to-PL": -213.16795218856342
+        },
+        "opposite": {
+          "UA-IPS-to-PL": 2
+        },
+        "daily_mae_mw": [
+          210.7923760818204,
+          198.27180339343553,
+          204.9712455635123,
+          286.77384856902717,
+          283.2342548172539,
+          381.08123257847615,
+          487.1124968659644
+        ]
+      },
+      "other_balkan_hourly": {
+        "count": 1008,
+        "mae_mw": 327.7201834646533,
+        "bias_mw": 4.984653036732876,
+        "by_border_mae_mw": {
+          "BG--GR": 400.65868524274964,
+          "BG--RO": 380.9011905007058,
+          "GR--IT-South": 235.12313602363204,
+          "BG--RS": 164.73041658727513,
+          "BG--MK": 166.50591738949106,
+          "GR--MK": 618.401755044066
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 365.5301672834065,
+          "BG--RO": -53.89911094848879,
+          "GR--IT-South": 204.367623759397,
+          "BG--RS": -110.49169481549883,
+          "BG--MK": 112.9107513884438,
+          "GR--MK": -488.5098184468626
+        },
+        "opposite": {
+          "BG--GR": 73,
+          "BG--RO": 33,
+          "GR--IT-South": 39,
+          "BG--RS": 22,
+          "BG--MK": 56,
+          "GR--MK": 65
+        },
+        "daily_mae_mw": [
+          314.39515921300125,
+          364.8142944802141,
+          338.49965237438613,
+          341.8228651478734,
+          285.32476193212966,
+          354.99891369942674,
+          294.18563740554174
+        ]
+      },
+      "swiss_quarter_hourly": {
+        "count": 2688,
+        "mae_mw": 900.8163834553386,
+        "bias_mw": -25.43402897901554,
+        "by_border_mae_mw": {
+          "CH--AT": 553.1450227253739,
+          "CH--DE-LU": 1016.6755333265804,
+          "CH--FR": 1270.2204818622845,
+          "CH--IT-North": 763.2244959071156
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 176.1050462736427,
+          "CH--DE-LU": 950.7333384351407,
+          "CH--FR": -1209.9503592485707,
+          "CH--IT-North": -18.624141376274803
+        },
+        "opposite": {
+          "CH--AT": 181,
+          "CH--DE-LU": 154,
+          "CH--FR": 1,
+          "CH--IT-North": 24
+        },
+        "daily_mae_mw": [
+          1147.0563035689188,
+          767.068579021817,
+          793.797859947424,
+          795.9284920965894,
+          1099.8905577293779,
+          908.3766604278502,
+          793.5962313953936
+        ]
+      },
+      "external_net_position_mae_mw": {
+        "AL": 200.12965476190718,
+        "UA": 118.94021875238052
+      },
+      "grid_redispatch_mwh": 223967.1797117144,
+      "grid_unserved_mwh": 0.0,
+      "grid_artificial_mwh": 0.0
+    }
+  },
+  "cold_reference": {
+    "external_hourly": {
+      "count": 1344,
+      "mae_mw": 374.5504720770744,
+      "bias_mw": 80.48274758356494,
+      "by_border_mae_mw": {
+        "AL-to-GR": 289.28188116638364,
+        "AL-to-XK": 334.9061795879648,
+        "AL-to-ME": 286.9347058662132,
+        "UA-IPS-to-MD": 421.6320149681846,
+        "UA-IPS-to-PL": 250.90938938277927,
+        "UA-IPS-to-RO": 545.2441951082541,
+        "UA-IPS-to-SK": 331.177168095668,
+        "UA-IPS-to-HU": 536.3182424411477
+      },
+      "by_border_bias_mw": {
+        "AL-to-GR": 96.06982703014678,
+        "AL-to-XK": -334.9061795879648,
+        "AL-to-ME": -205.27712363269845,
+        "UA-IPS-to-MD": 290.69171532981045,
+        "UA-IPS-to-PL": -12.473924384501577,
+        "UA-IPS-to-RO": 542.7233267269819,
+        "UA-IPS-to-SK": -263.40938387516826,
+        "UA-IPS-to-HU": 530.4437230619142
+      },
+      "opposite": {
+        "AL-to-GR": 33,
+        "AL-to-XK": 159,
+        "AL-to-ME": 64,
+        "UA-IPS-to-MD": 77,
+        "UA-IPS-to-PL": 11,
+        "UA-IPS-to-RO": 88,
+        "UA-IPS-to-SK": 37,
+        "UA-IPS-to-HU": 95
+      },
+      "daily_mae_mw": [
+        354.38970924766903,
+        383.22562182094225,
+        404.2448927010148,
+        393.9269262880698,
+        383.2811754413868,
+        343.19103659038467,
+        359.5939424500535
+      ]
+    },
+    "poland_quarter_hourly": {
+      "count": 672,
+      "mae_mw": 262.3109386405186,
+      "bias_mw": -12.473924384501597,
+      "by_border_mae_mw": {
+        "UA-IPS-to-PL": 262.3109386405186
+      },
+      "by_border_bias_mw": {
+        "UA-IPS-to-PL": -12.473924384501597
+      },
+      "opposite": {
+        "UA-IPS-to-PL": 46
+      },
+      "daily_mae_mw": [
+        284.13891820676594,
+        231.18240079408437,
+        199.0978857426544,
+        251.48449853911643,
+        313.22050603287715,
+        255.44336029180806,
+        301.6090008763239
+      ]
+    },
+    "other_balkan_hourly": {
+      "count": 1008,
+      "mae_mw": 360.46345417494786,
+      "bias_mw": -23.3119548752125,
+      "by_border_mae_mw": {
+        "BG--GR": 451.52158635456493,
+        "BG--RO": 441.8498398627659,
+        "GR--IT-South": 245.99170342281693,
+        "BG--RS": 155.86285196122995,
+        "BG--MK": 184.5741900711011,
+        "GR--MK": 682.9805533772085
+      },
+      "by_border_bias_mw": {
+        "BG--GR": 423.19890715283594,
+        "BG--RO": -222.4784666836521,
+        "GR--IT-South": 186.74637254640692,
+        "BG--RS": -92.80815382247239,
+        "BG--MK": 150.19185592033978,
+        "GR--MK": -584.7222443647331
+      },
+      "opposite": {
+        "BG--GR": 84,
+        "BG--RO": 43,
+        "GR--IT-South": 40,
+        "BG--RS": 21,
+        "BG--MK": 55,
+        "GR--MK": 75
+      },
+      "daily_mae_mw": [
+        351.6338817962309,
+        402.5301997002621,
+        378.5573025363686,
+        373.85189535618974,
+        301.2093066784551,
+        394.9610315265125,
+        320.5005616306161
+      ]
+    },
+    "swiss_quarter_hourly": {
+      "count": 2688,
+      "mae_mw": 901.677473869941,
+      "bias_mw": -25.764549996232486,
+      "by_border_mae_mw": {
+        "CH--AT": 566.4992762757797,
+        "CH--DE-LU": 1050.1201361657409,
+        "CH--FR": 1250.4648433945902,
+        "CH--IT-North": 739.6256396436532
+      },
+      "by_border_bias_mw": {
+        "CH--AT": 190.10990467644305,
+        "CH--DE-LU": 999.5439091116234,
+        "CH--FR": -1210.4190471261604,
+        "CH--IT-North": -82.29296664683595
+      },
+      "opposite": {
+        "CH--AT": 179,
+        "CH--DE-LU": 163,
+        "CH--FR": 1,
+        "CH--IT-North": 28
+      },
+      "daily_mae_mw": [
+        1140.0590733385982,
+        743.4426865167405,
+        789.9234233729801,
+        829.6612867995007,
+        1132.8404447000812,
+        899.376206191305,
+        776.4391961703813
+      ]
+    },
+    "external_net_position_mae_mw": {
+      "AL": 444.11347619051645,
+      "UA": 1087.975456859036
+    },
+    "maximum_change_mw": 651.9665827922961,
+    "quarters_above_one_mw": 40
+  },
+  "fixed_dispatch": {
+    "feasible_quarters": 149,
+    "component_mismatch_quarters": 0,
+    "worst_overload_mw": 2.7023570336806415,
+    "same_cost_quarters": 18,
+    "largest_equal_cost_difference_mw": 34.94640596165317,
+    "feasible_hours": 32,
+    "feasible_mae_mw": {
+      "sites": 334.32883798281375,
+      "held": 327.25445804381206,
+      "terminals": 327.54245575223706
+    },
+    "same_cost_hours": 1,
+    "same_cost_mae_mw": {
+      "sites": 346.5174033615865,
+      "held": 288.8504471647427,
+      "terminals": 288.1589939493757
+    }
+  }
+}

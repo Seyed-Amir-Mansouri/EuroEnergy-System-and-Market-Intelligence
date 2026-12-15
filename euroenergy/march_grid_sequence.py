@@ -67,6 +67,13 @@ def generate(output, case="reference", runs=RUNS, archive=ARCHIVE, reference=REF
     if output.exists():
         raise FileExistsError("Use a new sequence folder")
     grid, cuts, schedules, _, report = setup(runs, archive, reference, case)
+    write_sequence(output, grid, cuts, schedules, report)
+
+
+def write_sequence(output, grid, cuts, schedules, report):
+    """Solve and retain both optimizer vectors for each quarter of the March study."""
+    if report["quarters"] != len(study.CLOCK) or len(schedules) != len(study.CLOCK):
+        raise ValueError("Incomplete March sequence")
     output.mkdir(parents=True, exist_ok=False)
     routing = GridRouting(grid)
     started = perf_counter()

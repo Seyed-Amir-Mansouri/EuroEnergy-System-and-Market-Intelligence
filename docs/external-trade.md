@@ -41,6 +41,44 @@ After clearing, compare each input with both directions of [ENTSO-E day-ahead sc
 * **Meters.** All eleven A11 pairs cover 23 March 00:00 through 30 March 00:00 UTC exclusive. The first Malta to IT-Sicily request returned HTTP 599. The retry succeeded. Across 2,856 comparisons, the per-border MAE between reported trade and measured flow ranges from 29.93 MW on Sicily–Malta to 366.25 MW on Hungary–Ukraine. These are differences between sources. Physical dispatch is evaluated separately.
 * **Availability.** The evidence records query parameters, source IDs, hashes, document revisions, retrieval times, native frequencies, missing intervals and terms. Retrieval and document creation times cannot establish original publication or complete revision history. Keep downloads local and review [provider terms](data-sources.md) before reuse.
 
+## Physical grid comparison
+
+The [grid audit](benchmarks/march-2026-external-trade-grid.json) covers all 672 quarter-hours on the unchanged network of 6,737 buses and 9,974 branches. The 20 crossing lines connect three Albanian and five Ukrainian borders to the market. This network contains no lines to Türkiye or Malta. Apply only the eight corresponding trades and their matching market dispatch. The UA grid footprint approximates the UA-IPS endpoint. Neither external country has a domestic dispatch model here.
+
+* **Reference** keeps the original market dispatch and zero net exterior injection. Transit remains possible.
+* **Sites** distributes each external country's signed net position equally at the highest AC voltage of each represented site. That uses 22 buses in Albania and 294 in Ukraine.
+* **Terminals** assigns each bilateral position to the buses on the external side in proportion to crossing line ratings. That uses five buses in Albania and ten in Ukraine.
+
+The placements represent two hypotheses about injections. Neither establishes the actual generating or consuming bus. Net imports inject power on the external side. Exports withdraw it there. These fixed terms cannot be redispatched or shed and remain separate from modeled assistance. Flows on individual lines are free to respond to network physics. No measured flows enter placement or optimization.
+
+| Hourly physical flow MAE (MW) | Reference | Sites | Terminals |
+| --- | ---: | ---: | ---: |
+| Albania → Greece | 287.60 | 302.33 | 294.93 |
+| Albania → Kosovo | 333.47 | 224.38 | 215.05 |
+| Albania → Montenegro | 284.08 | 223.45 | 215.60 |
+| Ukraine → Moldova | 422.43 | 376.64 | 410.85 |
+| Ukraine → Poland | 251.10 | 321.06 | 285.17 |
+| Ukraine → Romania | 546.06 | 447.87 | 300.56 |
+| Ukraine → Slovakia | 331.73 | 481.51 | 542.23 |
+| Ukraine → Hungary | 537.54 | 246.16 | 248.07 |
+| **Eight borders, 1,344 observations** | **374.25** | **327.93** | **314.06** |
+| Six other Bulgarian and Greek borders, 1,008 observations | 359.46 | 323.07 | 327.72 |
+
+The external comparison uses 168 whole hours per border. The independent quarter-hour calculation for Poland gives 262.53, 327.60 and 293.18 MW over 672 observations. Four Swiss borders give 900.00, 901.85 and 900.82 MW over 2,688 quarter-hours. The six other Balkan borders exclude Greece–Albania to avoid double counting.
+
+Both placements reduced the error of Albania's net exports from 444.11 to 200.13 MW and Ukraine's from 1,087.98 to 118.94 MW. The terminal approach reduced aggregate external flow MAE by 16.1%, with sizeable gains on Romania and Hungary. Slovakia deteriorated by 210.50 MW and Poland and Greece also worsened. Retain the original grid reference pending independent evaluation and better location evidence.
+
+| Dispatch check | Reference | Sites | Terminals |
+| --- | ---: | ---: | ---: |
+| Up plus down redispatch (GWh) | 224.887 | 224.033 | 223.967 |
+| Solver time, two runs (s) | 84.8 / 84.9 | 102.0 / 102.5 | 100.4 / 101.3 |
+
+All three chronological LP sequences reproduced the saved primal and dual vectors in separate runs. Each point passed independent balance, angle, branch rating, action bound and optimality checks. The largest exterior position discrepancy was below 0.000001 MW. No grid case required additional unserved energy or artificial balancing. The market deficits above remain.
+
+The control also reproduced the [earlier chronological solution](swiss-grid-sequence.md). Rechecking the original cold-start dispatch at the same optimal cost gave 374.55 MW across the eight borders. Its flows differed by over 1 MW from the chronological result in 40 quarters and by as much as 651.97 MW in a single quarter.
+
+Moving from sites to terminals with dispatch and controllable branches held fixed was feasible in 149 quarters. The worst overload was 2.70 MW. On the 32 complete feasible hours, flow MAE was 334.33 MW at sites, 327.25 MW with held actions and 327.54 MW after reoptimization. Only 18 quarters retained the same optimal cost, including one complete hour. Equal-cost terminal flows differed by up to 34.95 MW in this subset. The full-week comparison combines placement and redispatch effects.
+
 ## Reproduction
 
 Use the [audited March inputs](european-price-evidence.md) and [Bulgaria and Greece receipts](bulgarian-capacity.md#reproduction). Keep the original raw captures. The following acquisition commands show the original sequence for empty capture folders. The second ENTSO-E request retries only unresolved documents. Set `ENTSOE_API_KEY` in the environment. If the first attempt covers everything, use `--attempts 1` for replay and verification. Revisions require reconciliation against the prior archive.
@@ -59,4 +97,20 @@ python -m euroenergy.external_trade_replay --output "$work/run-01"
 python -m euroenergy.external_trade_replay --output "$work/run-02"
 python -m euroenergy.external_trade_verify --first "$work/run-01" --second "$work/run-02" --output "$work/verification.json"
 python -m pytest -q tests/test_external_trade.py
+```
+
+For the grid comparison, prepare the [cold grid archive](balkan-grid.md#full-week-comparison) and [Swiss meter data](swiss-grid-sequence.md#reproduction). The audit checks the HiGHS 1.16.1 control digest. Other solver versions may select a different optimum. Run the following in the same shell after market verification.
+
+```powershell
+python -m pip install -e '.[test,sequence,spatial]' 'highspy==1.16.1'
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+foreach ($mode in 'reference','sites','terminals') {
+    foreach ($id in '01','02') {
+        python -m euroenergy.external_trade_grid --market "$work/run-$id" --mode $mode --output "$work/grid/$mode/$id"
+        if ($LASTEXITCODE -ne 0) { throw "Grid run failed for $mode $id" }
+    }
+}
+python -m euroenergy.external_trade_grid_audit --root "$work" --output "$work/grid-audit.json"
+python -m pytest -q tests/test_external_trade_grid.py tests/test_grid_sequence.py
 ```
