@@ -114,6 +114,17 @@ Statnett identifies the Mauranger terminal of the 300 kV Mauranger–Blåfalli l
 
 ## Sources used in validation and sensitivity studies
 
+The [independent Nordic comparison](nordic-independent.md) uses the source windows 17–30 August and 12–25 October 2026 UTC. The first seven days in each window are reserved for calibration. The [frozen study design](../data/nordic-independent-2026.json) distinguishes the two evaluation weeks from the March development period, earlier independent studies and the Germany–Luxembourg forecast holdout.
+
+| Source and product | Time and units | Evidence and scope |
+| --- | --- | --- |
+| ENTSO-E A44 day-ahead prices and A31 Italian capacity | 15 minutes, €/MWh and MW | [Document identifiers and receipts](benchmarks/nordic-independent-entsoe-2026.json) for the observed price zones and directed capacity legs. Only earlier prices reach reservoir calibration. |
+| JAO Nordic final calculation and post-clearing publications | 15 minutes, MW and dimensionless shift factors | [Batch inventory](benchmarks/nordic-independent-jao-2026.json) for constraints, monitors, published positions and flows. Post-clearing results remain evaluation-only. Invalid border projections are missing. |
+| ENTSO-E A11, Svenska kraftnät and Energinet | 15-minute signed MW and hourly MWh converted to mean MW | [Meter inventory](benchmarks/nordic-independent-meters-2026.json) with separate Great Belt ends. Physical observations are excluded from dispatch. |
+| Terna TotalLoad and ENTSO-E A65 | 15-minute MW, Rome civil time and UTC | [Clock comparison](benchmarks/october-2026-italian-clock.json) of actual and day-ahead load series. The repeated Italian hour lacks verified offsets. No series substitution was made. |
+
+These are retrospective snapshots. A document creation time, an API retrieval time or a current revision number cannot establish the complete publication history. Keep raw captures local and consult each provider's terms before reuse.
+
 The [README source index](../README.md#data-sources) lists the providers. The [Swiss grid validation](swiss-grid-validation.md) documents the Swissgrid commercial and metered inputs, the canton boundaries, and the Greenlink extension. The [Swiss scarcity audit](scarcity-audit.md) documents the Gösgen operating records, unit rating, and EPEX SPOT auction conventions. The Swiss price benchmark uses the Energy-Charts archive.
 
 ## Belgian border measurements and schedules

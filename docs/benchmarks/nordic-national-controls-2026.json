@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+  "scope": "National controls only. This report cannot establish a paired regional gain.",
+  "windows": {
+    "august": {
+      "status": "verified",
+      "role": "independent",
+      "calibration_start": "2026-08-17T00:00Z",
+      "start": "2026-08-24T00:00Z",
+      "end_exclusive": "2026-08-31T00:00Z",
+      "base_manifest_sha256": "4781f2c703111eaae89d3c90575ace6edbdf5453296b91ab1c20973d08d607c9",
+      "base_status": {
+        "unavailable": 3,
+        "available": 74
+      },
+      "unavailable_inputs": [
+        {
+          "source_id": "cbet/AL.json",
+          "dataset": "reported_net_commercial_import",
+          "url": "https://api.energy-charts.info/cbet",
+          "parameters": {
+            "start": "2026-08-17T00:00Z",
+            "end": "2026-08-31T00:00Z",
+            "country": "al"
+          },
+          "unit": "GW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/AL.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-08-17T00:00Z",
+            "end": "2026-08-31T00:00Z",
+            "country": "al"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/UA.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-08-17T00:00Z",
+            "end": "2026-08-31T00:00Z",
+            "country": "ua"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "UA",
+          "issue": "HTTP 404"
+        }
+      ],
+      "summary_sha256": "fcfcb2ca833e2c2cb804b7abbf4b689669e735930a74bdf98ab9f762cd855968",
+      "export_sha256": {
+        "zonal_clearing.csv": "8477de5689abe07dcac41c5946eabc7e71bc6d5f24c7bd49d92b2903ed382159",
+        "generation_dispatch.csv": "c1b789ae693a4dc1168bbe18fc2d8cd1382e138817fa82291c9a3be1cf565f7e",
+        "border_exchanges.csv": "7ad39e3b0bab9a3d7e4af2e22b4ae64a0feb7fdc1bf77c9c92b6c253a69c8d95",
+        "native_prices.csv": "0bbb7df085f64cfa48d37465d91af534c3e9aedac6ce1c9e67664b7bb863ae3d",
+        "price_comparison.csv": "06149e8fb11dd507df47cf788ece83b7938df82e642e23b32500596e69782a29",
+        "base_sources.json": "1bd48947036b85ea46ac581f742515b79c1f4e15a49e9fe9efea3e9a60334eee",
+        "coverage.csv": "4ef3e8a423424388cd159766811f5bcacbc4b7e3a1571873b933c2f50426ca9e",
+        "replay_seconds.txt": "80456555068835cad85afb66b988cd4e7379848a6728d312dbf0bdd0defcd68d"
+      },
+      "market_areas": 33,
+      "catalog_zone_counts": {
+        "supported": 20,
+        "approximated": 18
+      },
+      "unserved_mwh": 105289.04999999994,
+      "unserved_mwh_by_area": {
+        "CH": 3536.994999999987,
+        "IE": 60361.94999999999,
+        "IT": 2116.224999999984,
+        "MD": 38422.6,
+        "ME": 569.5199999999996,
+        "XK": 281.7599999999991
+      },
+      "demand_interpolations": 1,
+      "balance": {
+        "max_abs_recomputed_balance_mw": 3.8198777474462986e-11,
+        "area_quarters": 22176,
+        "offer_quarters": 198912,
+        "corridor_quarters": 46368,
+        "generation_mwh": 53913179.75,
+        "demand_mwh": 54018468.8,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "fixed_trade_quarters": 17472,
+        "free_trade_quarters_without_observations": 672
+      },
+      "elapsed_seconds": 38.053913,
+      "diagnostic_utc": [],
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 78.63129503446116,
+          "bias": -29.443289082080202,
+          "rmse": 219.088631585275
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.603342962184875,
+          "bias": -5.894640231092437,
+          "rmse": 38.21201015321269
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1149.317290388007,
+          "bias_mw": -112.36587473544981
+        }
+      },
+      "without_own_diagnostics": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 78.63129503446116,
+          "bias": -29.443289082080202,
+          "rmse": 219.088631585275
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.603342962184875,
+          "bias": -5.894640231092437,
+          "rmse": 38.21201015321269
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1149.317290388007,
+          "bias_mw": -112.36587473544981
+        }
+      }
+    },
+    "october": {
+      "role": "independent",
+      "calibration_start": "2026-10-12T00:00Z",
+      "start": "2026-10-19T00:00Z",
+      "end_exclusive": "2026-10-26T00:00Z",
+      "status": "incomplete",
+      "all": null,
+      "without_own_diagnostics": null,
+      "reason": "Missing national loads exclude BG, DK1 and DK2 from the required 38-zone panel.",
+      "base_manifest_sha256": "b8c7b647995c2d4419c437b8d5d4caba3404d44711ec9a934d49298a78c1fd61",
+      "base_status": {
+        "unavailable": 3,
+        "available": 74
+      },
+      "unavailable_inputs": [
+        {
+          "source_id": "cbet/AL.json",
+          "dataset": "reported_net_commercial_import",
+          "url": "https://api.energy-charts.info/cbet",
+          "parameters": {
+            "start": "2026-10-12T00:00Z",
+            "end": "2026-10-26T00:00Z",
+            "country": "al"
+          },
+          "unit": "GW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/AL.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-10-12T00:00Z",
+            "end": "2026-10-26T00:00Z",
+            "country": "al"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/UA.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-10-12T00:00Z",
+            "end": "2026-10-26T00:00Z",
+            "country": "ua"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "UA",
+          "issue": "HTTP 404"
+        }
+      ],
+      "load_evidence": {
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "product": "A65/A16",
+        "unit": "MW",
+        "native_minutes": 60,
+        "receipts": {
+          "capture-01": "65af987bec1552fe70acbbd4794bcaa875c444032020ee4eefde2982782417ac",
+          "focused-01": "08d72efcb9a1652810bc8926411965846e4e7fb0fa2d80f0ea002d263ea92f80"
+        },
+        "repeat_start": "2026-10-24T00:00:00+00:00",
+        "repeat_end_exclusive": "2026-10-26T00:00Z",
+        "same_values_and_gaps": true,
+        "missing_hours_utc": {
+          "BG": [
+            "2026-10-24T21:00:00+00:00",
+            "2026-10-24T22:00:00+00:00",
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T00:00:00+00:00",
+            "2026-10-25T01:00:00+00:00",
+            "2026-10-25T02:00:00+00:00"
+          ],
+          "DK1": [
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T00:00:00+00:00",
+            "2026-10-25T01:00:00+00:00",
+            "2026-10-25T02:00:00+00:00"
+          ],
+          "DK2": [
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T00:00:00+00:00",
+            "2026-10-25T01:00:00+00:00",
+            "2026-10-25T02:00:00+00:00"
+          ]
+        },
+        "countries": {
+          "BG": {
+            "energy_charts_sha256": "e2ead9c0967b069ecfcc88f0d11cf03a5d31ee9def405540010e5c4c14050c91",
+            "energy_charts_native_minutes": 60,
+            "overlap_quarters": 1320,
+            "maximum_difference_mw": 0.04967000000033295,
+            "unresolved_quarters_utc": [
+              "2026-10-24T21:00:00+00:00",
+              "2026-10-24T21:15:00+00:00",
+              "2026-10-24T21:30:00+00:00",
+              "2026-10-24T21:45:00+00:00",
+              "2026-10-24T22:00:00+00:00",
+              "2026-10-24T22:15:00+00:00",
+              "2026-10-24T22:30:00+00:00",
+              "2026-10-24T22:45:00+00:00",
+              "2026-10-24T23:00:00+00:00",
+              "2026-10-24T23:15:00+00:00",
+              "2026-10-24T23:30:00+00:00",
+              "2026-10-24T23:45:00+00:00",
+              "2026-10-25T00:00:00+00:00",
+              "2026-10-25T00:15:00+00:00",
+              "2026-10-25T00:30:00+00:00",
+              "2026-10-25T00:45:00+00:00",
+              "2026-10-25T01:00:00+00:00",
+              "2026-10-25T01:15:00+00:00",
+              "2026-10-25T01:30:00+00:00",
+              "2026-10-25T01:45:00+00:00",
+              "2026-10-25T02:00:00+00:00",
+              "2026-10-25T02:15:00+00:00",
+              "2026-10-25T02:30:00+00:00",
+              "2026-10-25T02:45:00+00:00"
+            ]
+          },
+          "DK": {
+            "energy_charts_sha256": "2e86ed16a97bc6c9ddc5dc39d24e53b402cd03a9d6e797c2727dd9f3875c3733",
+            "energy_charts_native_minutes": 15,
+            "overlap_quarters": 1328,
+            "maximum_difference_mw": 0.0500000000001819,
+            "unresolved_quarters_utc": [
+              "2026-10-24T23:00:00+00:00",
+              "2026-10-24T23:15:00+00:00",
+              "2026-10-24T23:30:00+00:00",
+              "2026-10-24T23:45:00+00:00",
+              "2026-10-25T00:00:00+00:00",
+              "2026-10-25T00:15:00+00:00",
+              "2026-10-25T00:30:00+00:00",
+              "2026-10-25T00:45:00+00:00",
+              "2026-10-25T01:00:00+00:00",
+              "2026-10-25T01:15:00+00:00",
+              "2026-10-25T01:30:00+00:00",
+              "2026-10-25T01:45:00+00:00",
+              "2026-10-25T02:00:00+00:00",
+              "2026-10-25T02:15:00+00:00",
+              "2026-10-25T02:30:00+00:00",
+              "2026-10-25T02:45:00+00:00"
+            ]
+          }
+        },
+        "alternative": {
+          "provider": "Energinet",
+          "dataset": "ProductionConsumptionSettlement",
+          "field": "GrossConsumptionMWh",
+          "sha256": {
+            "ProductionConsumptionSettlement-calibration-limit500": "402eea36544ee396d6a8947c05622421dfbd4ab1e3b3b36f0d6c4449fe1dfaf2",
+            "ProductionConsumptionSettlement-week-limit500": "3dd3ba34e5f80b6d5ca4e87029b39a9ef356d269caa7eac1683b951e86084040"
+          },
+          "overlap_hours": 332,
+          "mae_mw": 221.91261956927715,
+          "used": false,
+          "reason": "Gross settlement consumption differs from the original national load."
+        }
+      }
+    }
+  }
+}

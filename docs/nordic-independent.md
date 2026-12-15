@@ -58,13 +58,32 @@ The [meter inventory](benchmarks/nordic-independent-meters-2026.json) verifies 8
 
 - **ENTSO-E A09.** The NO1 to NO3 day-ahead schedule request for 17–30 August 2026 UTC returned HTTP 599. The complete Norwegian capture was repeated into `august/no-retry-1`. All 38 requests succeeded. Both original and retry receipts are pinned. The solver uses only the retry.
 - **Energinet ProductionConsumptionSettlement.** Requests for 24–30 August, 12–18 October and 19–25 October 2026 UTC returned HTTP 429. Following the provider's 300-second retry instruction resolved each request. The four calibration and evaluation files together contain 1,344 area-hour records.
-- **Energy-Charts.** For 17–30 August UTC, Albanian `public_power` and `cbet` returned HTTP 400 and Ukrainian `public_power` returned HTTP 404. The two countries remain outside the modeled market. No load or production was invented.
+- **Energy-Charts.** For 17–30 August and 12–25 October 2026 UTC, Albanian `public_power` and `cbet` returned HTTP 400 and Ukrainian `public_power` returned HTTP 404. The two countries remain outside the modeled market. No load or production was invented.
+
+## October national inputs
+
+The [national control audit](benchmarks/nordic-national-controls-2026.json) verifies the August control and records October as **incomplete**. The October attempt failed the 38-zone check because BG, DK1 and DK2 were absent. Energy-Charts returned files for both countries, with gaps exceeding the existing three-hour interpolation limit. ENTSO-E A65 actual load confirmed the same missing hours. Repeating the request for just 24–25 October UTC reproduced every overlapping value and gap.
+
+| Load | First missing quarter UTC | Last missing quarter UTC | Missing quarters | Available quarters compared | Largest absolute difference |
+| --- | --- | --- | ---: | ---: | ---: |
+| Bulgaria | 24 Oct 21:00 | 25 Oct 02:45 | 24 | 1,320 | 0.04967 MW |
+| Denmark, DK1 plus DK2 | 24 Oct 23:00 | 25 Oct 02:45 | 16 | 1,328 | 0.05000 MW |
+
+Energinet's `GrossConsumptionMWh` was available for both areas. It differed from the original national source by 221.91 MW MAE over 332 available hours. The [Energinet data catalog](https://www.energidataservice.dk/Data_catalog_EN.pdf#page=6) describes gross consumption as a production and exchange calculation. No substitution was made. Neither the calibration design nor the comparison geography has been changed. A complete joint study would additionally require offset evidence for Italian demand and the missing Norwegian projections.
+
+For fresh A65 captures use the first two commands below in separate empty archive directories. The final command verifies the pinned inputs and original national exports, writes both statuses, and exits with code 1 while October is incomplete. An absent score is never interpreted as zero.
+
+```powershell
+python -m euroenergy.october_load
+python -m euroenergy.october_load --focused
+python -m euroenergy.nordic_controls --controls outputs/data-foundation/nordic-independent-2026/controls-01 --output outputs/data-foundation/nordic-independent-2026/national-controls.json
+```
 
 ## Italian demand and the autumn clock change
 
 The [clock audit](benchmarks/october-2026-italian-clock.json) covers the 12–25 October UTC input archive. Terna's October `TotalLoad` workbook contains 2,980 quarter hours per zone. The 25 October 02:00, 02:15, 02:30 and 02:45 local labels each occur twice per area without an offset. This affects **00:00–01:45 UTC**. The Download Center CSV also lacks offsets. The JSON request returned HTTP 500. Terna's [Total Load API](https://developer.terna.it/docs/apis_catalog/load/Total_Load) lists explicit offsets and requires OAuth 2.0. The unauthenticated request for 25 October 2026 returned HTTP 401 at 00:06:25 UTC on 15 December 2026. No Terna credentials were configured.
 
-The audit compares each local pair without assuming file order. Neither the ENTSO-E A65 actual series (A16) nor the day-ahead load series (A01) matches Terna's repeated-hour values to within half a megawatt in any of the seven zones. Both archives are used for clock checks only. The joint October control and its 18 combinations require unambiguous Terna demand shares. They remain unavailable until those timestamps can be resolved. The national control, network evidence and meter coverage can be checked independently. Do not select a different week or silently substitute another demand series.
+The audit compares each local pair without assuming file order. Neither the ENTSO-E A65 actual series (A16) nor the day-ahead load series (A01) matches Terna's repeated-hour values to within half a megawatt in any of the seven zones. Both archives are used for clock checks only. The joint October control and its 18 combinations require unambiguous Terna demand shares. They remain unavailable until those timestamps can be resolved. Network evidence and meter coverage can be checked independently. The national load gaps are documented above. Do not select a different week or silently substitute another demand series.
 
 The first command acquires the August and October workbooks. Use `--acquire` with the second command only for a fresh capture of the 14 independent A65 documents.
 
