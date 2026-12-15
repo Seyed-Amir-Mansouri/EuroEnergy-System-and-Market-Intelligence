@@ -1,0 +1,69 @@
+# Cross-source evidence for European electricity studies
+
+The [December 2026 inventory](benchmarks/source-inventory-2026.json) checks the source chain for historical replay, DE-LU forecast development and the continuous planning case. The common schema is `euroenergy.source/1`. Its 6,581 records count different kinds of evidence. A weather feature for one day, an outage segment at one cutoff, a market document and a group of annual profiles each count as one record. The total cannot measure European data completeness.
+
+| Evidence | What the check establishes | Remaining limits |
+| --- | --- | --- |
+| 198 [ENTSO-E documents](swedish-demand.md#interface-and-scope) | The six products retain the original geography, native interval, units, gaps, rights statements and request receipts. Eight repeat captures agree, leaving 190 distinct delivery scopes. | The archive covers selected Norwegian and Swedish observations and July and November comparisons. A document revision alone cannot establish initial publication. |
+| 102 NOAA GFS runs | All 4,080 GRIB slices in 1,020 lead objects pass checks on run time, lead, field, height, grid, unit, byte range and checksum. The three derived features reproduce 29,364 saved values across 9,788 quarters within an absolute tolerance of 1e-10. | The source cadence is three hours. Temperature and wind are interpolated. Radiation uses adjacent three-hour averages. The nine sampling locations approximate the zone. |
+| Five ENTSO-E generation outage archives | The January–12 April 2026 delivery study uses the UTC monthly archives from December 2025 through April 2026. All 5,961 active segments for 135 units agree with the saved daily snapshots. There are 1,262 distinct visible notice versions. For 181 notices, different versions were visible on different days. | The source reports the publication time of each version. The absence of a notice does not establish a unit's availability. |
+| Six planning years | The workflow checks 23 raw files, 92 normalized inputs and four hourly conditioning files. It validates 320 demand series and 1,213 renewable series of 8,760 hours each, 758 storage rows and 1,077 thermal cost rows across the six years. | The annual profiles use a standard year. The TYNDP case conditions on published model outputs. Neither the native profiles nor the commissioning assumptions constitute observed quarter-hour history. |
+
+## Development boundary
+
+Weather and outage delivery starts at 00:00 Berlin time on 1 January 2026 and stops before 00:00 on 13 April. The 29 March transition contains 92 quarters. The prior day's 11:00 Berlin cutoff is a development convention. The archive's legacy GFS publication column repeats HTTP Last-Modified. The common schema retains that timestamp only as an availability proxy. Original publication remains unknown.
+
+The workflow opens no DE-LU price file for the holdout. Every record has `forecast_eligible=false`. The [auction evidence and price revision requirements](pilot-validation.md#germany-luxembourg-acceptance-period) remain in force. Forecast acceptance requires all 2,688 holdout quarters, MAE at most €25/MWh and strict wins against 24-hour and 168-hour persistence after preflight.
+
+## Planning inputs and exclusions
+
+The workflow rebuilds the reference case with the six original planning years and weekly reservoir checkpoints. The current exporter adds an 82-byte `weather_scenarios` field that explicitly lists WS003, WS032, WS065 and WS091. After removing that exact field in memory, the SHA-256 matches the archived 372,873,710-byte input. Both hashes are in the report. The archived input remains unchanged. This check covers scenario assembly. The [chronological validation](planning-bridge.md) separately covers all 844,224 quarters.
+
+The ERAA 2024 assumptions for 2026 use 2023 euros. The 2028 ERAA 2025 final assumptions and the TYNDP 2026 Scenarios inputs for 2030–2050 use 2024 euros. The inventory preserves the workbook units for fuel and carbon. No currency rebasing is applied. These prices represent planning assumptions. Historical fuel trades and allowance quotes require separate evidence. See the [commodity source register](data-sources.md) for the TYNDP cost reconciliation and its biofuel limitations.
+
+| Planning year | Weather case | Capacity without matched profiles or technology (MW) | Stores without inflows |
+| --- | --- | ---: | ---: |
+| 2026 | WS1 | 70.00 | 1 |
+| 2028 | WS01 | 0.00 | 0 |
+| 2030 | WS003 | 12,346.23 | 4 |
+| 2035 | WS032 | 19,736.23 | 4 |
+| 2040 | WS065 | 26,056.23 | 4 |
+| 2050 | WS091 | 32,246.23 | 4 |
+
+For the four TYNDP years, each CSV key in the relevant `PECD.zip` year directory matches a normalized series. The report lists each unmatched node and technology. In 2050, 22,589.43 MW of utility solar lacks a matching profile, including 16,017 MW across the five Norwegian planning areas. Türkiye lacks a matching offshore wind series for 5,000 MW in 2035, 2040 and 2050. Spain and Portugal together have 4,074 MW of solar thermal generation with storage in 2050 without a mapped technology. A profile for generation without storage would change the operating assumptions.
+
+For every TYNDP year, `Hydro-Inflow.zip` lacks the corresponding FR15 run-of-river input and the FR15 and SI00 reservoir and NON1 and NOS1 open-loop pumping inflow files. No neighboring profiles or new weather years are substituted. The 2026 ERAA case separately lacks a matching 70 MW thermal solar profile at GR03. These omissions can change supply and prices. None of the capacity figures estimates unserved energy.
+
+### Storage coverage
+
+In 2026, 115 of 119 normalized ERAA storage rows match positive market generation capacity by node and technology. Among the matched rows, 32 batteries with 57,293.446 MWh of energy capacity use discharge capacity as the charging limit, totaling 32,676 MW of inferred charging power. All 102 storage rows match in 2028.
+
+| Unpaired 2026 entry | Energy (MWh) | Reason |
+| --- | ---: | --- |
+| FR00 pondage | 13,600.000 | No matching generation key. Charging power is also absent. |
+| LUV1 closed-loop pumping | 5,000.000 | No matching generation key. The storage input reports 1,100 MW of pumping. |
+| NON1 open-loop pumping | 2,826.200 | Market generation capacity is zero. |
+| NOS1 open-loop pumping | 30,092.300 | Market generation capacity is zero. |
+
+The four unpaired entries total 51,518.500 MWh. They remain outside the 2026 dispatch case. The audit preserves absent and zero values separately. A positive storage volume does not substantiate generation or a connection to another node. The 2026 demand source also includes 120,694,957 MWh at UA00 outside the modeled ERAA scope. The 2028 demand source contains no UA00 series.
+
+## Reproduction
+
+Use the archived inputs with the test, weather and metered dependencies from `pyproject.toml`. This offline command reads only the named archives. Use a new output directory for each run. The two sets of archived TYNDP hourly outputs differ. The run below uses the four hashes matched to the continuous case.
+
+```powershell
+$pilot = 'outputs/pilot/verification-2026-12-04'
+$case = 'outputs/data-foundation/commodities/other-non-res'
+$out = 'outputs/data-foundation/input-lineage/reproduction'
+python -m euroenergy.source_inventory `
+    --swedish data/raw/entsoe/sweden-20260316-recheck-20261215 `
+    --meters data/raw/entsoe/sweden-20260323-recheck-20261215 `
+    --development outputs/pilot/de-lu-walk-forward `
+    --weather-archive "$pilot/de-lu-gfs-development" `
+    --case $case --hourly "$pilot/nt-plus-hourly" --output $out
+python -m pytest -q tests/test_gfs_evidence.py tests/test_planning_sources.py tests/test_source_inventory.py
+```
+
+Compare `inventory.json` with the checked-in report. The local `records.json` preserves source IDs, licensing notes, units, geography, validity, revision evidence and usage. `gfs-receipts.json` resolves daily bundles to NOAA object URLs, ETags, ranges and field hashes. `planning-files.json` links planning input and receipt hashes to the verified raw file manifest. The compact report contains their canonical digests. Source data, individual records and local archives remain outside Git. Review source-specific reuse rights before redistributing any of them.
+
+The inventory covers the named workflows. It does not yet include every national import, the August and October Nordic archives, historical commodity transactions or all physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits and the remaining physical validation work.

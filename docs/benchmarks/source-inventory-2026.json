@@ -1,0 +1,487 @@
+{
+  "schema": "euroenergy.source/1",
+  "records": 6581,
+  "records_sha256": "416e9ccaa3d7e5ef176000f372a926ac0a2d226a764f26ce15b42c75b93ff725",
+  "records_by_field": {
+    "actual_generation_by_type": 9,
+    "actual_load": 9,
+    "carbon_price": 6,
+    "day_ahead_offered_capacity": 32,
+    "day_ahead_price": 76,
+    "day_ahead_schedule": 64,
+    "fuel_price": 82,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "metered_physical_flow": 8,
+    "outage_available_capacity": 5961,
+    "planning_demand": 6,
+    "renewable_capacity_factor": 6,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6
+  },
+  "forecast_eligible_records": 0,
+  "entsoe": {
+    "documents": 198,
+    "unique_delivery_scopes": 190,
+    "canonical_records_sha256": "635b64014387be838d55128c7492c9cdc5147e5dff249371ca8ea8209962700d"
+  },
+  "development": {
+    "start_utc": "2025-12-31T23:00:00+00:00",
+    "end_exclusive_utc": "2026-04-12T22:00:00+00:00",
+    "quarters": 9788,
+    "cutoffs": 102,
+    "weather": {
+      "runs": 102,
+      "lead_objects": 1020,
+      "verified_grib_slices": 4080,
+      "features": 29364,
+      "archive_sha256": "eacf66cf88a672b68fa7007d8dcdcb07a3ed628c08e53621936d61315fff4e24",
+      "availability": "Last-Modified proxy. Original publication unknown."
+    },
+    "outages": {
+      "archive_sha256": "1fc42f1704b0be17e84391bc38772cbf8f92c562a065dcb00aa4ae84eef80ab0",
+      "monthly_archives": 5,
+      "segments": 5961,
+      "units": 135,
+      "distinct_visible_versions": 1262,
+      "instances_with_multiple_visible_versions": 181,
+      "cutoffs_with_active_segments": 102
+    }
+  },
+  "planning": {
+    "scenario_sha256": "c8b7244c3363786d1323ac1004581f636ee521e159972a4a329ef401cd77ae1f",
+    "without_weather_selector_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+    "raw_files_verified": 23,
+    "normalized_files_verified": 92,
+    "conditioned_hourly_files": 4,
+    "years": {
+      "2026": {
+        "weather": "WS1",
+        "unmatched_weather_capacity_mw": 70,
+        "stores_without_inflow": 1,
+        "source_demand_mwh": 3955854933.401,
+        "excluded_ua00_demand_mwh": 120694957.015,
+        "planning_demand_series": 52,
+        "renewable_capacity_factor_series": 158,
+        "storage_rows": 119,
+        "missing_charge_mw_rows": 33,
+        "inferred_battery_charge_rows": 32,
+        "battery_mwh_with_inferred_charge": 57293.446,
+        "eligible_storage_rows": 115,
+        "unpaired_storage": {
+          "FR00:Pondage": {
+            "energy_mwh": 13600.0,
+            "charge_mw": null,
+            "reason": "no_generation_key"
+          },
+          "LUV1:Closed loop pumping": {
+            "energy_mwh": 5000.0,
+            "charge_mw": 1100.0,
+            "reason": "no_generation_key"
+          },
+          "NON1:Open loop pumping": {
+            "energy_mwh": 2826.2,
+            "charge_mw": 1.980000056,
+            "reason": "no_positive_market_mw"
+          },
+          "NOS1:Open loop pumping": {
+            "energy_mwh": 30092.3,
+            "charge_mw": 0.0,
+            "reason": "no_positive_market_mw"
+          }
+        },
+        "unpaired_storage_mwh": 51518.5,
+        "inferred_battery_charge_mw": 32676.0,
+        "thermal_rows_checked": 107,
+        "currency_base_year": 2023
+      },
+      "2028": {
+        "weather": "WS01",
+        "unmatched_weather_capacity_mw": 0,
+        "stores_without_inflow": 0,
+        "source_demand_mwh": 3628462377.705,
+        "excluded_ua00_demand_mwh": 0,
+        "planning_demand_series": 52,
+        "renewable_capacity_factor_series": 307,
+        "storage_rows": 102,
+        "missing_charge_mw_rows": 0,
+        "inferred_battery_charge_rows": 0,
+        "battery_mwh_with_inferred_charge": 0.0,
+        "eligible_storage_rows": 102,
+        "unpaired_storage": {},
+        "unpaired_storage_mwh": 0.0,
+        "inferred_battery_charge_mw": 0.0,
+        "thermal_rows_checked": 114,
+        "currency_base_year": 2024
+      },
+      "2030": {
+        "weather": "ws003",
+        "unmatched_weather_capacity_mw": 12346.23,
+        "stores_without_inflow": 4,
+        "source_demand_mwh": 4088547863.203,
+        "excluded_ua00_demand_mwh": 0,
+        "planning_demand_series": 54,
+        "resource_gaps": {
+          "EE00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1570.0
+          },
+          "ES00:Solar_Thermal_Storage": {
+            "reason": "no_technology_mapping",
+            "unmatched_mw": 3534.0
+          },
+          "FR15:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "FR15:HRR": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": 14.0
+          },
+          "FR15:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 340.0
+          },
+          "FR15:Wind_Onshore": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 28.8
+          },
+          "HR00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 124.59
+          },
+          "MD00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 413.87
+          },
+          "ME00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 749.97
+          },
+          "NOM1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1321.0
+          },
+          "NON1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NOS1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NOS1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1966.0
+          },
+          "NOS2:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1685.0
+          },
+          "NOS3:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 599.0
+          },
+          "SI00:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          }
+        },
+        "renewable_capacity_factor_series": 157,
+        "storage_rows": 131,
+        "missing_charge_mw_rows": 0,
+        "inferred_battery_charge_rows": 0,
+        "battery_mwh_with_inferred_charge": 0.0,
+        "thermal_rows_checked": 261,
+        "currency_base_year": 2024
+      },
+      "2035": {
+        "weather": "ws032",
+        "unmatched_weather_capacity_mw": 19736.23,
+        "stores_without_inflow": 4,
+        "source_demand_mwh": 4513812448.192,
+        "excluded_ua00_demand_mwh": 0,
+        "planning_demand_series": 54,
+        "resource_gaps": {
+          "EE00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1600.0
+          },
+          "ES00:Solar_Thermal_Storage": {
+            "reason": "no_technology_mapping",
+            "unmatched_mw": 3534.0
+          },
+          "FR15:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "FR15:HRR": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": 14.0
+          },
+          "FR15:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 340.0
+          },
+          "FR15:Wind_Onshore": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 28.8
+          },
+          "HR00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 475.59
+          },
+          "MD00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 576.87
+          },
+          "ME00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 749.97
+          },
+          "NOM1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1701.0
+          },
+          "NON1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NON1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 100.0
+          },
+          "NOS1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NOS1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 2715.0
+          },
+          "NOS2:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 2201.0
+          },
+          "NOS3:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 700.0
+          },
+          "SI00:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "TR00:Wind_Offshore_Radial": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 5000.0
+          }
+        },
+        "renewable_capacity_factor_series": 182,
+        "storage_rows": 136,
+        "missing_charge_mw_rows": 0,
+        "inferred_battery_charge_rows": 0,
+        "battery_mwh_with_inferred_charge": 0.0,
+        "thermal_rows_checked": 235,
+        "currency_base_year": 2024
+      },
+      "2040": {
+        "weather": "ws065",
+        "unmatched_weather_capacity_mw": 26056.23,
+        "stores_without_inflow": 4,
+        "source_demand_mwh": 4974716904.813,
+        "excluded_ua00_demand_mwh": 0,
+        "planning_demand_series": 54,
+        "resource_gaps": {
+          "EE00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 2500.0
+          },
+          "ES00:Solar_Thermal_Storage": {
+            "reason": "no_technology_mapping",
+            "unmatched_mw": 3534.0
+          },
+          "FR15:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "FR15:HRR": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": 14.0
+          },
+          "FR15:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 340.0
+          },
+          "FR15:Wind_Onshore": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 28.8
+          },
+          "HR00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 475.59
+          },
+          "MD00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 616.87
+          },
+          "ME00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 749.97
+          },
+          "NOM1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 3101.0
+          },
+          "NON1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NON1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 200.0
+          },
+          "NOS1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NOS1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 4415.0
+          },
+          "NOS2:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 3101.0
+          },
+          "NOS3:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 900.0
+          },
+          "PT00:Solar_Thermal": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 540.0
+          },
+          "PT00:Solar_Thermal_Storage": {
+            "reason": "no_technology_mapping",
+            "unmatched_mw": 540.0
+          },
+          "SI00:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "TR00:Wind_Offshore_Radial": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 5000.0
+          }
+        },
+        "renewable_capacity_factor_series": 197,
+        "storage_rows": 137,
+        "missing_charge_mw_rows": 0,
+        "inferred_battery_charge_rows": 0,
+        "battery_mwh_with_inferred_charge": 0.0,
+        "thermal_rows_checked": 195,
+        "currency_base_year": 2024
+      },
+      "2050": {
+        "weather": "ws091",
+        "unmatched_weather_capacity_mw": 32246.23,
+        "stores_without_inflow": 4,
+        "source_demand_mwh": 5697269082.782,
+        "excluded_ua00_demand_mwh": 0,
+        "planning_demand_series": 54,
+        "resource_gaps": {
+          "EE00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 4000.0
+          },
+          "ES00:Solar_Thermal_Storage": {
+            "reason": "no_technology_mapping",
+            "unmatched_mw": 3534.0
+          },
+          "FR15:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "FR15:HRR": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": 14.0
+          },
+          "FR15:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 340.0
+          },
+          "FR15:Wind_Onshore": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 28.8
+          },
+          "HR00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 865.59
+          },
+          "MD00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 616.87
+          },
+          "ME00:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 749.97
+          },
+          "NOM1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 4401.0
+          },
+          "NON1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NON1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 300.0
+          },
+          "NOS1:HOL": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "NOS1:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 5815.0
+          },
+          "NOS2:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 4301.0
+          },
+          "NOS3:Solar_PV_Utility": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 1200.0
+          },
+          "PT00:Solar_Thermal": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 540.0
+          },
+          "PT00:Solar_Thermal_Storage": {
+            "reason": "no_technology_mapping",
+            "unmatched_mw": 540.0
+          },
+          "SI00:HRI": {
+            "reason": "no_matching_inflow_file",
+            "unmatched_mw": null
+          },
+          "TR00:Wind_Offshore_Radial": {
+            "reason": "no_matching_pecd_file",
+            "unmatched_mw": 5000.0
+          }
+        },
+        "renewable_capacity_factor_series": 212,
+        "storage_rows": 133,
+        "missing_charge_mw_rows": 0,
+        "inferred_battery_charge_rows": 0,
+        "battery_mwh_with_inferred_charge": 0.0,
+        "thermal_rows_checked": 165,
+        "currency_base_year": 2024
+      }
+    }
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

@@ -235,7 +235,7 @@ def inventory(rows):
             "by_dataset": groups}
 
 
-def build(data, swedish, meters, output):
+def collect(data, swedish, meters):
     from euroenergy.nordic_archive import CLOCK
 
     entsoe = data / "raw/entsoe"
@@ -249,6 +249,11 @@ def build(data, swedish, meters, output):
         name = f"{a}--{b}"
         batches[name] = validation_pair(se, meters / name, (a, b), CLOCK)[1]
     batches["independent_validation"] = independent(data)
+    return batches
+
+
+def build(data, swedish, meters, output):
+    batches = collect(data, swedish, meters)
     rows = [r for batch in batches.values() for r in batch]
     report = inventory(rows)
     report["batches"] = {name: inventory(group) for name, group in batches.items()}

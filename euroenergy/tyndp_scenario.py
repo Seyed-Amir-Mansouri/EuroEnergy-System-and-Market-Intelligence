@@ -378,6 +378,13 @@ def _eraa_corridors(path):
     )
 
 
+def eraa_market_generation(generation):
+    """Apply the same market eligibility and technology keys to dispatch and storage audits."""
+    market = generation.loc[generation.market_status.isin({"Market", "Available on market"})
+                            & generation.capacity_mw.gt(0)]
+    return market.assign(technology=market.technology.replace(dict.fromkeys(ERAA_BATTERIES, "Battery")))
+
+
 def _bridge_inputs(root, year):
     folder = root / f"eraa-{year}"
     demand_path, ntc_path, factor_path = (folder / f"{name}.npz" for name in (
@@ -391,9 +398,7 @@ def _bridge_inputs(root, year):
         del demand[node]
     factors = planning_profiles(factor_path, renewable=True)
     corridors = _eraa_corridors(ntc_path)
-    generation = pd.read_csv(generation_path)
-    generation = generation.loc[generation.market_status.isin({"Market", "Available on market"})
-                                & generation.capacity_mw.gt(0)]
+    generation = eraa_market_generation(pd.read_csv(generation_path))
     reference_cost = pd.read_csv(cost_path).set_index(["node", "technology"]).offer_eur_per_mwh
     storage_capacity = pd.read_csv(capacity_path).set_index(["node", "technology"])
     inflows = _by_technology(pd.read_csv(inflow_path))
@@ -402,7 +407,6 @@ def _bridge_inputs(root, year):
     power, costs, technology, missing_weather, omitted, fallback = {}, {}, {}, {}, {}, []
     storage_rows = []
     storage_kinds = {**HYDRO_STORAGE, **dict.fromkeys(ERAA_BATTERIES, "Battery")}
-    generation = generation.assign(technology=generation.technology.replace(dict.fromkeys(ERAA_BATTERIES, "Battery")))
     for (node, kind), capacity in generation.groupby(["node", "technology"]).capacity_mw.sum().items():
         identifier = f"{node}:{kind}"
         if kind in storage_kinds:
