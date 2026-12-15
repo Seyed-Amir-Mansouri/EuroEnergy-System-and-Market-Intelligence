@@ -16,6 +16,30 @@ SE01 changed from the largest cumulative reduction at year 15 to the largest inc
 
 An independent reader reproduced shortage hours exactly in all 120 areas and matched each reported shortage total within 0.0005 MWh. System shortages increased in 33,722 quarters and decreased in 34,249. The mean absolute price change was €1.971217/MWh across all area-quarters. The 7,310-day checkpoint had archive SHA-256 `9da22a6d0bc8d08d07268745694cfd89b768e518dce28fe4bc83bbc2177dc2fd`. This comparison excludes its final five days. The revised simulation and physical audit through 2050 are pending.
 
+## Quarter-hour and hourly comparisons
+
+Two builds produced byte-identical reports. The [independent archive reader](benchmarks/closed-loop-hours-7305.json) recovers the first 701,280 quarters without using the scenario export or trajectory reader. It checks each daily index entry and archive checksum, reads the price and unserved power arrays directly, and discards the uncommitted part of the 48-hour solve. It reproduced all 120 regional shortage durations at seven earlier checkpoints. The largest discrepancy in any reported regional or system unserved-energy total was below 0.0005 MWh. The largest difference from a reported mean absolute price change was below €0.0000005/MWh.
+
+| First 20 years | Original storage allocation | Revised split |
+| --- | ---: | ---: |
+| Simulated unserved energy (GWh) | 54,042.414 | 54,553.478 |
+| Hours with system shortages, counted by quarter-hours | 34,258.00 | 33,989.75 |
+| Clock hours with a system shortage for part of the hour | 7,514 | 7,453 |
+| Regional hours with any shortage, summed across areas | 46,448 | 46,213 |
+| Regional shortage duration, summed in quarter-hours and converted to hours | 40,204.00 | 39,989.00 |
+
+The split reduced the duration of system shortages by 268.25 hours and increased their total energy by 511.063 GWh. Counting each affected area-hour as a full hour would overstate the original regional duration by 6,244 hours. The mean absolute price change across the 120 areas was €1.971217/MWh at quarter-hour resolution and €1.970603/MWh after averaging the prices within each hour. Both are comparisons between simulations. Neither measures price error against observed markets.
+
+The report includes a partial first and last year and every complete year between them. The European year boundary is 23:00 UTC on 31 December. Every hour contains four consecutive UTC intervals. Shortage duration uses a power threshold of 0.00001 MW. The count of system quarters with a change uses an energy threshold of 0.00001 MWh.
+
+```powershell
+$work = 'outputs/data-foundation/eraa-closed-loop/split-01'
+python -m euroenergy.closed_loop_hours --split "$work/checkpoint-7305" --output "$work/twenty-year-hours.json"
+python -m pytest -q tests/test_closed_loop_hours.py tests/test_closed_loop_trajectory.py
+```
+
+The checkpoint command requires the reviewed archive with 7,310 days. For a completed split use `--split "$work/continuous"` and supply the 8,794-day trajectory report via `--complete-report`. That mode also requires the matching physical audit. It repeats all seven earlier checks and compares all 844,224 quarters.
+
 ## Fifteen-year comparison
 
 The [first 5,479 days](benchmarks/closed-loop-first-5479-days.json) cover 525,984 committed quarters across 120 planning areas. The revised storage split raised simulated unserved energy by **221.491 GWh** over the reference, or 0.595%. The increase was 11.614 GWh at the midpoint of the full horizon. This longer comparison supports retaining the original storage allocation. The revised simulation and physical audit through 2050 are still outstanding.
