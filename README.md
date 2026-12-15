@@ -10,7 +10,9 @@ The reference transmission network covers **36 countries and territories**, with
 
 Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova, Montenegro, the Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom.
 
-The [expanded market replay](docs/european-price-evidence.md) clears **47 market areas on 92 corridors**. It models Norway’s five bidding zones, Sweden’s four, Denmark’s two and Italy’s seven separately. Of the 50 area codes in the March 2026 ENTSO-E price catalogue, the [coverage report](docs/benchmarks/march-2026-verified-coverage.json) identifies 38 with direct quarter-hour comparisons, six with approximations and six without comparable prices. Albania and Ukraine appear only in the grid model.
+The [expanded market replay](docs/european-price-evidence.md) clears **47 market areas on 92 corridors**. It models Norway’s five bidding zones, Sweden’s four, Denmark’s two and Italy’s seven separately. Of the 50 area codes in the March 2026 ENTSO-E price catalogue, the [coverage report](docs/benchmarks/march-2026-verified-coverage.json) identifies 38 with direct quarter-hour comparisons, six with approximations and six without comparable prices.
+
+Albania and Ukraine are part of the transmission network. An optional [historical replay](docs/external-trade.md) includes reported exchanges with Albania, Ukraine, Malta and Türkiye. The engine treats those exchanges as fixed inputs and does not calculate domestic prices for those four markets in this replay.
 
 ## What the engine produces
 
@@ -52,6 +54,7 @@ These figures measure historical reconstruction. [Independent day-ahead forecast
 
 - **Grid flows.** In the [Norwegian replay](docs/norwegian-routes.md), Nordic flow-based market clearing reduced flow MAE from 610 to 309 MW across eight cross-border connections. The [Italian comparison](docs/italian-replay.md#meter-and-exchange-results) tested seven boundaries against 4,704 metered observations. The [Belgian study](docs/pilot-validation.md#belgian-border-meter-validation) compares modelled flows with commercial schedules and physical measurements.
 - **Regional demand and generation.** The [French comparison](docs/france-independent.md) reduced regional demand error by 79% in February and 83% in June using national observations. The same allocation increased July cross-border flow error in seven grid snapshots, so the grid model retains its original weights.
+- **Generator connections.** The [four-country registry](docs/physical-assignments.md#four-country-registry) distinguishes documented connections from candidate grid buses. The [French unit comparison](docs/french-unit-check.md) checks output from 57 nuclear units against reported outages across 38,304 quarter-hour observations.
 - **Price drivers.** [Fourteen controlled cases across 47 market areas](docs/joint-price-drivers.md) show how demand, renewable output, generation availability, fuel costs and cross-border transfer limits affect modeled prices.
 - **Long-term scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. [Additional scenarios](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
 
