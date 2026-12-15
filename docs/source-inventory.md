@@ -366,3 +366,21 @@ python -m pytest -q tests/test_external_trade_inventory.py tests/test_market_evi
 ```
 
 All five files matched byte for byte. The canonical records digest is `9f70baf653a0e8c8b25aac5487174e3959190f7857725e7fd7f859a6832d8c36`.
+
+## French unit generation and registers
+
+The [French extension](benchmarks/source-inventory-french-units-2026.json) preserves the 13,368 preceding records and adds two A95 register snapshots for 23 and 30 March 2026 and eight A73 daily nuclear generation documents. The latter span 764 native quarters from 23 through 30 March in Paris time, including 92 quarters on 29 March. The register dates describe the endpoints of the study. They do not establish that a specific bus connection was in service throughout the week.
+
+For 23–29 March UTC, the [unit check](french-unit-check.md) matches all 57 units and 62,990 MW to registered resources. The 38,304 readings include 31,852 generation and 6,452 withdrawal readings. Signed output totals 7,352,450.8825 MWh. No injection bus is operator-confirmed. All ten documents remain for validation only. The inventory preserves the unit order, resource links, direction and value hashes separately. Neither document creation nor retrieval certifies the original publication time.
+
+Start from the [external trade inventory](#external-trade-and-physical-flows) and two [verified French builds](french-unit-check.md#reproduction). Adjust the paths to those builds as needed. The reader also rechecks the original local ENTSO-E capture.
+
+```powershell
+$base = 'outputs/data-foundation/input-lineage'
+$study = 'outputs/data-foundation/fr-march-unit-check'
+python -m euroenergy.french_unit_inventory --study-dir "$study/run-04" --original "$base/verified-external-trade-01" --output "$base/french-units-a"
+python -m euroenergy.french_unit_inventory --study-dir "$study/run-05" --original "$base/verified-external-trade-01" --output "$base/french-units-b"
+python -m pytest -q tests/test_french_unit_inventory.py tests/test_french_unit_check.py
+```
+
+All five files matched byte for byte across the two builds. The digest of the 13,378 records is `570efde3a8ea0c765f5ff7d5108aeff8ff5b5d045afd9f27d4313869c1da41c4`.

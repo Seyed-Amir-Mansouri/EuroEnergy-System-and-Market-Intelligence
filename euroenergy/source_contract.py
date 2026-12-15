@@ -73,6 +73,11 @@ def _validate(row):
     if (row["forecast_eligible"] is not False or row["original_publication_utc"] is not None
             or row["revision_history_verified"] is not False):
         raise ValueError("This inventory cannot certify forecast eligibility or original publication")
+    if field in {"registered_generation_capacity", "actual_generation_by_unit"} and row["areas"] == ["FR"]:
+        from euroenergy.french_unit_inventory import validate
+
+        validate(row)
+        return
     if field == "registered_generation_capacity":
         from euroenergy.zone_configuration import validate
 
