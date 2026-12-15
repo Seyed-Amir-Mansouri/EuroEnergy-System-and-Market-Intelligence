@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+  "forecast_eligible": false,
+  "periods": {
+    "winter_trade": {
+      "role": "independent",
+      "calibration_start": "2026-01-12T00:00Z",
+      "start": "2026-01-19T00:00Z",
+      "end_exclusive": "2026-01-26T00:00Z"
+    },
+    "summer_trade": {
+      "role": "independent",
+      "calibration_start": "2026-07-13T00:00Z",
+      "start": "2026-07-20T00:00Z",
+      "end_exclusive": "2026-07-27T00:00Z"
+    }
+  },
+  "requests": 108,
+  "verified": 108,
+  "verified_windows": [
+    "winter_trade",
+    "summer_trade"
+  ],
+  "issues": {},
+  "recovered": {
+    "winter_trade/prices/BE": [
+      "HTTP 599"
+    ],
+    "summer_trade/prices/BE": [
+      "HTTP 599"
+    ],
+    "summer_trade/prices/IT-Calabria": [
+      "HTTP 599"
+    ],
+    "summer_trade/prices/SE2": [
+      "HTTP 599"
+    ]
+  },
+  "complete_panel_sha256": {
+    "winter_trade": "561a4f2167fe638511052298b9d9eadd1c5a560deceb58b686e5e27d57c0c353",
+    "summer_trade": "2230c54c51efd0a9e7330205737748be8e361b923a654ded1f228dcd4f40b6c7"
+  }
+}

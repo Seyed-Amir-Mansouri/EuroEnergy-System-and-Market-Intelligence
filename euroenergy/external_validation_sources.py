@@ -13,7 +13,7 @@ from euroenergy.bidding_zones import BIDDING_ZONE_EIC, check_zone_delivery_windo
 from euroenergy.entsoe_schedule import STEP
 from euroenergy.external_trade import checked_direction
 from euroenergy.external_validation_plan import ARCHIVE, PIN, STUDY, read_external_plan
-from euroenergy.italian_independent_inputs import acquire_terna
+from euroenergy.italian_independent_inputs import acquire_nordic_window, acquire_terna
 from euroenergy.sources import _sha256
 from euroenergy.zonal_inputs import _validation_queries
 
@@ -79,6 +79,7 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path, default=Path("data"))
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--acquire-terna", action="store_true")
+    mode.add_argument("--acquire-nordic", action="store_true")
     mode.add_argument("--borders", choices=("winter_trade", "summer_trade", "both"))
     mode.add_argument("--audit-borders", choices=("winter_trade", "summer_trade"))
     parser.add_argument("--attempt", type=int, default=1)
@@ -87,6 +88,11 @@ if __name__ == "__main__":
     plan = read_external_plan()
     if args.acquire_terna:
         acquire_terna(args.data, plan=plan)
+    elif args.acquire_nordic:
+        from euroenergy.external_validation_plan import external_inputs
+
+        for name in external_inputs()[0]["windows"]:
+            acquire_nordic_window(args.data, STUDY, name)
     elif args.borders:
         for name in plan["windows"] if args.borders == "both" else (args.borders,):
             acquire_borders(args.data, name, args.attempt)

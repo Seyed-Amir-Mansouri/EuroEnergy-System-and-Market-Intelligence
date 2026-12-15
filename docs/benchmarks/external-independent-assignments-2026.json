@@ -1,0 +1,268 @@
+{
+  "country_manifest_sha256": "7c061006184b256bcd7524630c8d1bf1ce1d9714098d5830201b312b73e3748e",
+  "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+  "schema_version": 1,
+  "scope": "Replay network after electrical country corrections. Geographic matches and adjacency inferences remain unconfirmed. Excludes the French SACOI transit bus from Italian counts.",
+  "windows": {
+    "summer_trade": {
+      "assignments": {
+        "DK": {
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          },
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "electrical_terminals": {},
+          "geographic_candidates": 43,
+          "inferred_from_domestic_connectivity": {
+            "DK13-220": "DK2",
+            "DK5-400": "DK1",
+            "DK7-220": "DK1",
+            "SE57-220": "DK2",
+            "way/1101832649": "DK1",
+            "way/1271587268": "DK1",
+            "way/1271587272": "DK1",
+            "way/133555503-400": "DK1",
+            "way/142321228": "DK2",
+            "way/160792651": "DK2",
+            "way/199713891-400": "DK2",
+            "way/214266451-220": "DK1",
+            "way/301369285-400": "DK2",
+            "way/69412925": "DK1",
+            "way/889061694-220": "DK2",
+            "way/98216482": "DK1",
+            "way/99220741": "DK1"
+          },
+          "network_buses": 60,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {}
+        },
+        "IT": {
+          "buses_per_zone": {
+            "IT-Calabria": 16,
+            "IT-Centre-North": 29,
+            "IT-Centre-South": 106,
+            "IT-North": 345,
+            "IT-Sardinia": 20,
+            "IT-Sicily": 34,
+            "IT-South": 42
+          },
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "electrical_terminals": {},
+          "geographic_candidates": 583,
+          "inferred_from_domestic_connectivity": {
+            "way/100113593-380": "IT-Centre-North",
+            "way/103386958": "IT-South",
+            "way/1158716725": "IT-Centre-South",
+            "way/136762727": "IT-Sardinia",
+            "way/136789074": "IT-Centre-North",
+            "way/203225567": "IT-Sardinia",
+            "way/435433908-220": "IT-Centre-South",
+            "way/577074555": "IT-Centre-South"
+          },
+          "network_buses": 592,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {
+            "IT140-380": "IT-Sicily"
+          }
+        },
+        "NO": {
+          "buses_per_zone": {
+            "NO1": 40,
+            "NO2": 96,
+            "NO3": 48,
+            "NO4": 45,
+            "NO5": 65
+          },
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "electrical_terminals": {
+            "relation/7805329-300": "NO5",
+            "way/432965765-300": "NO2"
+          },
+          "geographic_candidates": 286,
+          "inferred_from_domestic_connectivity": {
+            "NO26-400": "NO3",
+            "NO26-420": "NO3",
+            "relation/11981383": "NO2",
+            "relation/12832053": "NO2",
+            "relation/7928148": "NO2",
+            "relation/8890887": "NO2"
+          },
+          "network_buses": 294,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {}
+        },
+        "SE": {
+          "buses_per_zone": {
+            "SE1": 15,
+            "SE2": 68,
+            "SE3": 115,
+            "SE4": 17
+          },
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "electrical_terminals": {},
+          "geographic_candidates": 205,
+          "inferred_from_domestic_connectivity": {
+            "relation/10629005": "SE4",
+            "relation/14939275": "SE4",
+            "way/1265541077": "SE3",
+            "way/1275744416": "SE3",
+            "way/1302589312": "SE4",
+            "way/140248140": "SE3",
+            "way/140248147": "SE3",
+            "way/140248154": "SE3",
+            "way/235724487": "SE4",
+            "way/24534144": "SE3"
+          },
+          "network_buses": 215,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {}
+        }
+      },
+      "calibration_start": "2026-07-13T00:00Z",
+      "corrections_in_window": true,
+      "dated_metadata_complete": true,
+      "end_exclusive": "2026-07-27T00:00Z",
+      "expected_quarters": 672,
+      "missing_registries": [],
+      "registry_sha256": {
+        "DK": "9450b5e51760174a3306b1fe89acbd5189d526f251ae4f3a0a9a578066382a6d",
+        "IT": "68c4b9240c00c7ff45306c37b9ff815edd23355ae38083e38c5660a2dab8d833",
+        "NO": "6cf3e50b4a3ba090e87826acd494c1c98d6a7366dea1971576a298adedc0b39c",
+        "SE": "0dbebba0abf34c170649c10a1cb761357e2672523a5dc8b3716b88d0250b69bd"
+      },
+      "role": "independent",
+      "start": "2026-07-20T00:00Z"
+    },
+    "winter_trade": {
+      "assignments": {
+        "DK": {
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          },
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "electrical_terminals": {},
+          "geographic_candidates": 43,
+          "inferred_from_domestic_connectivity": {
+            "DK13-220": "DK2",
+            "DK5-400": "DK1",
+            "DK7-220": "DK1",
+            "SE57-220": "DK2",
+            "way/1101832649": "DK1",
+            "way/1271587268": "DK1",
+            "way/1271587272": "DK1",
+            "way/133555503-400": "DK1",
+            "way/142321228": "DK2",
+            "way/160792651": "DK2",
+            "way/199713891-400": "DK2",
+            "way/214266451-220": "DK1",
+            "way/301369285-400": "DK2",
+            "way/69412925": "DK1",
+            "way/889061694-220": "DK2",
+            "way/98216482": "DK1",
+            "way/99220741": "DK1"
+          },
+          "network_buses": 60,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {}
+        },
+        "IT": {
+          "buses_per_zone": {
+            "IT-Calabria": 16,
+            "IT-Centre-North": 29,
+            "IT-Centre-South": 106,
+            "IT-North": 345,
+            "IT-Sardinia": 20,
+            "IT-Sicily": 34,
+            "IT-South": 42
+          },
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "electrical_terminals": {},
+          "geographic_candidates": 583,
+          "inferred_from_domestic_connectivity": {
+            "way/100113593-380": "IT-Centre-North",
+            "way/103386958": "IT-South",
+            "way/1158716725": "IT-Centre-South",
+            "way/136762727": "IT-Sardinia",
+            "way/136789074": "IT-Centre-North",
+            "way/203225567": "IT-Sardinia",
+            "way/435433908-220": "IT-Centre-South",
+            "way/577074555": "IT-Centre-South"
+          },
+          "network_buses": 592,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {
+            "IT140-380": "IT-Sicily"
+          }
+        },
+        "NO": {
+          "buses_per_zone": {
+            "NO1": 40,
+            "NO2": 96,
+            "NO3": 48,
+            "NO4": 45,
+            "NO5": 65
+          },
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "electrical_terminals": {
+            "relation/7805329-300": "NO5",
+            "way/432965765-300": "NO2"
+          },
+          "geographic_candidates": 286,
+          "inferred_from_domestic_connectivity": {
+            "NO26-400": "NO3",
+            "NO26-420": "NO3",
+            "relation/11981383": "NO2",
+            "relation/12832053": "NO2",
+            "relation/7928148": "NO2",
+            "relation/8890887": "NO2"
+          },
+          "network_buses": 294,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {}
+        },
+        "SE": {
+          "buses_per_zone": {
+            "SE1": 15,
+            "SE2": 68,
+            "SE3": 115,
+            "SE4": 17
+          },
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "electrical_terminals": {},
+          "geographic_candidates": 205,
+          "inferred_from_domestic_connectivity": {
+            "relation/10629005": "SE4",
+            "relation/14939275": "SE4",
+            "way/1265541077": "SE3",
+            "way/1275744416": "SE3",
+            "way/1302589312": "SE4",
+            "way/140248140": "SE3",
+            "way/140248147": "SE3",
+            "way/140248154": "SE3",
+            "way/235724487": "SE4",
+            "way/24534144": "SE3"
+          },
+          "network_buses": 215,
+          "unresolved": 0,
+          "zero_injection_reporting_cuts": {}
+        }
+      },
+      "calibration_start": "2026-01-12T00:00Z",
+      "corrections_in_window": true,
+      "dated_metadata_complete": true,
+      "end_exclusive": "2026-01-26T00:00Z",
+      "expected_quarters": 672,
+      "missing_registries": [],
+      "registry_sha256": {
+        "DK": "b6dde17e2d434ea6da42e15a0602aba9a42e534d3df90c9aef1a453d99ae6e8e",
+        "IT": "9cfeb11e01c3992eb68f8df2c678da1d6f0095306c1dfeb5fa10073ecbeaa82c",
+        "NO": "bfdf81825bd9cbc74510aed91cd3eecb5a66f9d08215720a824d2ad7027fa60a",
+        "SE": "3dc61e8a520ba19d0cedb05a1d18bcf9c704c38ae43928635260a082ed3ba663"
+      },
+      "role": "independent",
+      "start": "2026-01-19T00:00Z"
+    }
+  }
+}

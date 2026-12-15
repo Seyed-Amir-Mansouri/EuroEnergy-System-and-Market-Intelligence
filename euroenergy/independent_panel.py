@@ -201,6 +201,11 @@ def select_panel(timeline, start):
 
         plan, loader, _ = may_inputs()
         return _select_window(plan, timeline, start), loader
+    if start in (pd.Timestamp("2026-01-19T00:00Z"), pd.Timestamp("2026-07-20T00:00Z")):
+        from euroenergy.external_validation_plan import external_inputs
+
+        plan, loader, _ = external_inputs()
+        return _select_window(plan, timeline, start), loader
     return _select_window(read_plan(PLAN), timeline, start), load_panel
 
 

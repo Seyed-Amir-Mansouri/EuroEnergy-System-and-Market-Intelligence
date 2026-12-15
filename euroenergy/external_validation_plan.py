@@ -34,3 +34,49 @@ def read_external_plan(path=PLAN):
     for key in ("model", "observed_zones", "internal_spreads", "commercial_corridors"):
         study[key] = original[key]
     return study
+
+
+COVERAGE = BENCHMARKS/"external-independent-panel-2026.json"
+COVERAGE_SHA = "707f98a2167e38f0f295235e675c0048453998daa1e6b94b2920dc987c784c54"
+INVENTORIES = Path("outputs/data-foundation")/STUDY/"panel-audit-01"
+
+
+def _coverage():
+    report = verified(COVERAGE, COVERAGE_SHA)
+    plan = read_external_plan()
+    complete = report.get("complete_panel_sha256", {})
+    if (report["periods"] != plan["windows"] or list(complete) != report["verified_windows"]
+            or report["plan_sha256"] != PIN or report["forecast_eligible"] is not False
+            or set(complete) != {w for w in plan["windows"] if not any(
+                k.startswith(w+"/") for k in report["issues"])}):
+        raise ValueError("Unexpected external validation coverage")
+    return dict(plan, windows={w: plan["windows"][w] for w in complete}), complete
+
+
+def inventory_path(window):
+    if window not in _coverage()[1]:
+        raise ValueError("No complete inventory for the selected window")
+    return INVENTORIES/(window+".json")
+
+
+def inventory(window, path=None):
+    from euroenergy.nordic_panel import _inventory
+
+    expected = _coverage()[1][window]
+    return _inventory(path or inventory_path(window), expected, PIN)[window], expected
+
+
+def external_inputs():
+    from euroenergy.independent_panel import _select_window
+    from euroenergy.nordic_panel import _load
+
+    plan, hashes = _coverage()
+    if not hashes:
+        raise ValueError("No verified prices and capacities for the external trade comparison")
+
+    def load(root, timeline, start, *, inventory_path=None):
+        window = _select_window(plan, timeline, start)
+        source = inventory_path or INVENTORIES/(window+".json")
+        return _load(root, timeline, start, source, plan, ARCHIVE, hashes[window], PIN)
+
+    return plan, load, PIN

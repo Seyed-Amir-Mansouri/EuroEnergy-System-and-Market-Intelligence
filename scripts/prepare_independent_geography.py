@@ -64,9 +64,13 @@ def _assignments(source, output, windows, basis):
     pd.concat(inputs, ignore_index=True).to_csv(output, mode="x", index=False, lineterminator="\n")
 
 
-def _design(nordic, routing, italian_may=False):
-    if sum((nordic, routing, italian_may)) > 1:
+def _design(nordic, routing, italian_may=False, external=False):
+    if sum((nordic, routing, italian_may, external)) > 1:
         raise ValueError("Choose only one independent study")
+    if external:
+        from euroenergy.external_validation_plan import external_inputs
+
+        return external_inputs()
     if italian_may:
         from euroenergy.italian_validation_plan import may_inputs
 
@@ -80,8 +84,8 @@ def _design(nordic, routing, italian_may=False):
     return read_plan(PLAN), load_panel, PLAN_SHA256
 
 
-def prepare(root, output, *, nordic=False, routing=False, italian_may=False):
-    plan, loader, plan_hash = _design(nordic, routing, italian_may)
+def prepare(root, output, *, nordic=False, routing=False, italian_may=False, external=False):
+    plan, loader, plan_hash = _design(nordic, routing, italian_may, external)
     windows = {n: v for n, v in plan["windows"].items() if v["role"] == "independent"}
     output.mkdir(parents=True, exist_ok=False)
     norwegian = root / "raw/pilot-market-geography/norway-march-2026"
@@ -114,8 +118,8 @@ def prepare(root, output, *, nordic=False, routing=False, italian_may=False):
     return report
 
 
-def crosswalks(root, output, *, nordic=False, routing=False, italian_may=False):
-    plan, _, _ = _design(nordic, routing, italian_may)
+def crosswalks(root, output, *, nordic=False, routing=False, italian_may=False, external=False):
+    plan, _, _ = _design(nordic, routing, italian_may, external)
     for period, window in plan["windows"].items():
         if window["role"] != "independent":
             continue
@@ -127,11 +131,11 @@ def crosswalks(root, output, *, nordic=False, routing=False, italian_may=False):
             )
 
 
-def verify_assignments(root, output, *, nordic=False, routing=False, italian_may=False):
+def verify_assignments(root, output, *, nordic=False, routing=False, italian_may=False, external=False):
     """Rebuild the four assignments and distinguish evidence from network inference."""
     from euroenergy.italian_replay import italian_grid
 
-    plan, _, digest = _design(nordic, routing, italian_may)
+    plan, _, digest = _design(nordic, routing, italian_may, external)
     correction = output / "country-assignments.csv"
     windows = {key: w for key, w in plan["windows"].items() if w["role"] == "independent"}
     registries = [output / w / f"{c}.json" for w in windows for c in COUNTRIES]
@@ -180,11 +184,12 @@ if __name__ == "__main__":
     group.add_argument("--nordic", action="store_true", help="Use the frozen August and October plan")
     group.add_argument("--routing", action="store_true", help="Use the frozen June and September plan")
     group.add_argument("--italian-may", action="store_true", help="Prepare the verified May panel only")
+    group.add_argument("--external", action="store_true", help="Use verified panels from the external trade design")
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--crosswalks", action="store_true", help="Build crosswalks from previously prepared inputs")
     phase.add_argument("--verify-assignments", type=Path, help="Write an offline assignment audit")
     args = parser.parse_args()
-    options = dict(nordic=args.nordic, routing=args.routing, italian_may=args.italian_may)
+    options = dict(nordic=args.nordic, routing=args.routing, italian_may=args.italian_may, external=args.external)
     if args.verify_assignments:
         audit = verify_assignments(args.root, args.output, **options)
         args.verify_assignments.parent.mkdir(exist_ok=True, parents=True)

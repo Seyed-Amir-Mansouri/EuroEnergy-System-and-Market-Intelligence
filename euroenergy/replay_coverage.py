@@ -150,11 +150,14 @@ def _validate_panel(root, panel, groups, start, end, price_catalog):
     independent = panel["schema_version"] == 2
     expected_source = MONTH_SHA
     if independent:
-        from euroenergy import italian_validation_plan, nordic_panel
+        from euroenergy import external_validation_plan as external, italian_validation_plan, nordic_panel
 
         archives = {NORDIC_SHA256: nordic_panel, routing_plan.PLAN_DIGEST: routing_plan,
                     italian_validation_plan.PIN: italian_validation_plan}
-        if panel["plan_sha256"] in archives:
+        if panel["plan_sha256"] == external.PIN:
+            inventory, expected_source = external.inventory(panel["window"], price_catalog)
+            hashes = {key: doc["metadata"]["sha256"] for key, doc in inventory["prices"]["documents"].items()}
+        elif panel["plan_sha256"] in archives:
             source = archives[panel["plan_sha256"]]
             expected_source = source.INVENTORY_SHA
             inventory = source.inventory(price_catalog or source.INVENTORY)[panel["window"]]

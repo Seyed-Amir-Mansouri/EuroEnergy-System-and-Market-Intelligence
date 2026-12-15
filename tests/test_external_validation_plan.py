@@ -1,10 +1,15 @@
 import json
 
+import pandas as pd
 import pytest
 
-from euroenergy.external_validation_plan import PLAN, read_external_plan
+from euroenergy.external_validation_plan import PLAN, PIN, STUDY, external_inputs, inventory, read_external_plan
+from euroenergy.independent_panel import select_panel
 from euroenergy.independent_prices import _requests
 from euroenergy.nordic_panel import audit
+from euroenergy.nordic_replay import _reference_study
+from scripts.prepare_independent_geography import _design
+from scripts.run_independent_replay import _study, settings
 
 
 def test_frozen_market_request_scope():
@@ -25,3 +30,30 @@ def test_reject_replacement_window_and_combined_requests(tmp_path):
         read_external_plan(path)
     with pytest.raises(ValueError):
         audit(tmp_path, external=True, italian=True, acquire=True)
+
+
+def test_external_study_controls_bind_exact_windows_and_panel_hashes(tmp_path):
+    plan, _, pin = external_inputs()
+    assert pin == PIN and _design(False, False, external=True)[2] == PIN
+    with pytest.raises(ValueError, match="only one"):
+        _design(False, True, external=True)
+    for name in ("winter_trade", "summer_trade"):
+        selected, plan_path, path, geography = _study(name)
+        assert (selected, plan_path, geography) == (plan, PLAN, STUDY)
+        assert path.name == name+".json"
+        clock, digest = _reference_study(name)
+        window = plan["windows"][name]
+        assert digest == PIN and len(clock) == 672
+        full = pd.date_range(window["calibration_start"], window["end_exclusive"], freq="15min", inclusive="left")
+        assert select_panel(full, clock[0])[0] == name and full[672:].equals(clock)
+        with pytest.raises(ValueError, match="exact"):
+            select_panel(full[1:], clock[0])
+        wrong = tmp_path/path.name
+        wrong.write_text("{}")
+        with pytest.raises(ValueError, match="inventory"):
+            inventory(name, wrong)
+        opts = settings(tmp_path, name, "joint")
+        assert opts["zone_registry"] == tmp_path/"local"/STUDY/name/"NO.json"
+        assert "zone_registry" not in settings(tmp_path, name, "national-eur")
+        with pytest.raises(ValueError, match="Unspecified"):
+            settings(tmp_path, name, "sweden-italy")

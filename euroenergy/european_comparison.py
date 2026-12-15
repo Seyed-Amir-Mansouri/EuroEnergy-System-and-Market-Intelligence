@@ -68,6 +68,7 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data", plan
         from euroenergy.nordic_plan import NORDIC_SHA256, read_nordic_plan
         from euroenergy.routing_plan import PLAN_DIGEST, read_routing_plan
         from euroenergy.italian_validation_plan import PIN as ITALIAN_PIN, read_italian_plan
+        from euroenergy.external_validation_plan import PIN as EXTERNAL_PIN, read_external_plan
 
         plan_hash = first.get("price_panel", {}).get("plan_sha256", PLAN_SHA256)
         if plan_hash == NORDIC_SHA256:
@@ -76,6 +77,8 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data", plan
             plan = read_routing_plan(plan_path)
         elif plan_hash == ITALIAN_PIN:
             plan = read_italian_plan(plan_path)
+        elif plan_hash == EXTERNAL_PIN:
+            plan = read_external_plan(plan_path)
         elif plan_hash == PLAN_SHA256:
             plan = read_plan(plan_path)
         else:
