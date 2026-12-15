@@ -26,6 +26,8 @@ The [restriction report](benchmarks/march-2026-cut-limits.json) gives daily dist
 
 The [dated Mauranger experiment](mauranger-limit.md) then tested the operator's published 981 MW day-ahead base-case limit. Combined-case MAE fell by 4.42 MW with the default solver. No other rating changed.
 
+The [47-area routing experiment](norwegian-routes.md) separately checks whether changing Nordic clearing and external route targets improves measured flows without fitting any paths to meters. It retains the original ratings and compares all nine Norwegian external connections.
+
 ## Reproduction
 
 First run the [cut range workflow](norwegian-cut-range.md#reproduction) on the same captured market, weights, corrected grid and meter archive. The first command below can resume in blocks of 24 quarters. The second runs the fixed-injection comparison. The last validator reads the observations after both restriction runs pass input and nesting checks. Use new destinations for the two JSON reports.

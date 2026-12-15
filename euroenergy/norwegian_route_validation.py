@@ -156,11 +156,80 @@ def validate(folder, raw=Path("data/raw/entsoe")):
     return report
 
 
+def compare_priorities(folder, run, raw=Path("data/raw/entsoe"), *, repeat=None):
+    from euroenergy.norwegian_route_limits import CASE, PATH_TOLERANCE_MW, REFERENCE, _check_repeat
+
+    original = json.loads(REFERENCE.read_bytes())
+    proof = json.loads((run / "run.json").read_bytes())
+    if (proof["routes_sha256"] != _sha256(REFERENCE) or proof["case"] != CASE
+            or set(proof["files"]) != {"protect_dc", "protect_ac"} or set(proof["bounds"]) != set(CASES)):
+        raise ValueError("Unexpected alternative dispatch evidence")
+    terminals = pd.DataFrame.from_dict(original["inputs"]["terminals"], orient="index")
+    ids = terminals.index
+    dc = terminals.border.isin([*DC, GB])
+    path = folder / (CASE + ".csv")
+    if _sha256(path) != original["inputs"]["runs"][CASE]["sha256"]:
+        raise ValueError("Expected the original dispatch")
+    table = pd.read_csv(path, parse_dates=["utc_start"], index_col="utc_start")
+    _verify(table, terminals, CASE)
+    targets = table["target/" + ids].set_axis(ids, axis=1)
+    change = (table["actual/" + ids].set_axis(ids, axis=1) - targets).abs()
+    base = change.loc[:, dc].sum(axis=1)
+    total = change.sum(axis=1)
+    actual, receipts = _meters(raw, json.loads(MARKET.read_bytes()))
+    if receipts != original["source_receipts_sha256"]:
+        raise ValueError("Different A11 evidence")
+    result = {"proof": proof, "run_sha256": _sha256(run / "run.json"), "unit": "MW unless specified",
+              "base_dc_change_mwh": float(base.sum()/4), "alternatives": {}}
+    if repeat is not None:
+        if repeat.samefile(folder):
+            raise ValueError("Provide a separate grid run")
+        repeated = validate(repeat, raw)
+        _check_repeat(original["inputs"], repeated["inputs"])
+        if repeated["cases"] != original["cases"] or repeated["source_receipts_sha256"] != receipts:
+            raise ValueError("Meter comparisons differ on repeat")
+        result["repeated_run"] = {"run_sha256": repeated["run_sha256"], "runs": repeated["inputs"]["runs"],
+                                  "matched_all_scores": True}
+    for label, digest in proof["files"].items():
+        file = run / (label + ".csv")
+        if _sha256(file) != digest:
+            raise ValueError(f"Unverified alternative {label}")
+        alt = pd.read_csv(file, parse_dates=["utc_start"], index_col="utc_start")
+        flows = alt[ids]
+        metrics = alt.drop(columns=[*ids, DOMESTIC])
+        movement = (flows - targets).abs()
+        dc_mw = movement.loc[:, dc].sum(axis=1)
+        ac_mw = movement.loc[:, ~dc].sum(axis=1)
+        improvement = (base - dc_mw) if label == "protect_dc" else (total - base - ac_mw)
+        threshold = PATH_TOLERANCE_MW + TOL
+        if (not alt.index.equals(STUDY) or not np.isfinite(alt.values).all() or metrics.min().min() < -TOL
+                or metrics.drop(columns=["dc_change_mw", "ac_change_mw"]).max().max() > threshold
+                or alt.shortfall_and_slack_mw.max() > TOL or (flows.abs() - terminals.rating_mw).max().max() > TOL
+                or (flows.sum(axis=1) - table.market_import_mw).abs().max() > TOL
+                or (ac_mw + dc_mw - total).abs().max() > threshold or improvement.min() < -threshold
+                or (dc_mw - alt.dc_change_mw).abs().max() > TOL or (ac_mw - alt.ac_change_mw).abs().max() > TOL):
+            raise ValueError("Inconsistent terminal movement or physical witness")
+        grid = flows.T.groupby(terminals.border).sum().T[list(BORDERS)]
+        grid[DOMESTIC] = alt[DOMESTIC]
+        result["alternatives"][label] = {
+            "grid": _score(actual, grid), "dc_change_mwh": float(dc_mw.sum()/4),
+            "ac_change_mwh": float(ac_mw.sum()/4), "improved_group_quarters_gt_1kw": int((improvement > .001).sum()),
+            "maxima": metrics.max().to_dict(),
+            "domestic_abs_change_mw": float((grid[DOMESTIC] - table[DOMESTIC]).abs().mean()),
+        }
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--folder", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--priorities", type=Path, help="Compare alternate dispatch priorities to the original run")
+    parser.add_argument("--repeat", type=Path, help="Also require identical exports and scores for a second run")
     args = parser.parse_args()
-    result = validate(args.folder)
+    if args.repeat and not args.priorities:
+        parser.error("--repeat requires --priorities")
+    result = (compare_priorities(args.folder, args.priorities, repeat=args.repeat)
+              if args.priorities else validate(args.folder))
     with args.output.open("x", encoding="utf-8") as file:
         file.write(json.dumps(result, indent=2, allow_nan=False) + "\n")

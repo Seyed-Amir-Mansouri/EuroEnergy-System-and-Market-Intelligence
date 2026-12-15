@@ -1,0 +1,1457 @@
+{
+  "schema_version": 1,
+  "purpose": "historical_development_only",
+  "unit": "MW unless specified",
+  "start": "2026-03-23T00:00:00+00:00",
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "positive": "into Norway, domestic NO5 to NO2",
+  "quarters": 672,
+  "without_european_artificial_balance": 662,
+  "source_receipts_sha256": {
+    "norway-external-physical-march-2026": "7fa0f79fd3c0b01bb1686dfe571e388a901adebc7015a192e28f917c7fd34955",
+    "no5-no2-20260323-20260330": "94c07d61d68e4421679da2aaf55f4c2a31d6c730fd972d4d8062b95fc5354fb1",
+    "nordic-external-meters-20260323/capture-01": "1cffa371307c28df2eb250b58a8392b2c90b9e0b1ac6b015f7bb6a256d4789cd"
+  },
+  "run_sha256": "3b9b0a51551ff0b1bb8a34f79b7d600d97867acaa02ba00e640edcdc5f584bdb",
+  "inputs": {
+    "schema_version": 1,
+    "market_sha256": "5cbb4033069ac82d5c837114c7ec2e74dead9458f8205323ba868e1f828007f7",
+    "spatial_sha256": "d5f3d6ef6a676b49fe99223f1fe937df66a300ec856d7f473d9b24054203e554",
+    "numpy": "2.3.4",
+    "scipy": "1.17.1",
+    "terminals": {
+      "merged_way/150243327-400+3": {
+        "bus1": "NO26-400",
+        "rating_mw": 1787.476,
+        "border": "NO3--SE2"
+      },
+      "merged_way/150486182-220+3": {
+        "bus1": "relation/8473044-220",
+        "rating_mw": 491.556,
+        "border": "NO4--SE2"
+      },
+      "merged_way/232662155-420+2": {
+        "bus1": "way/232893576-420",
+        "rating_mw": 1876.85,
+        "border": "NO1--SE3"
+      },
+      "merged_way/400415359-220+1": {
+        "bus1": "way/257192868-220",
+        "rating_mw": 491.556,
+        "border": "FI--NO4"
+      },
+      "way/292593505-400": {
+        "bus1": "NO5-400",
+        "rating_mw": 1787.476,
+        "border": "NO4--SE1"
+      },
+      "way/585198893-420": {
+        "bus1": "way/60495669-420",
+        "rating_mw": 1876.85,
+        "border": "NO1--SE3"
+      },
+      "relation/13295785-515-DC": {
+        "bus1": "relation/12832053",
+        "rating_mw": 1400.0,
+        "border": "GB--NO2"
+      },
+      "relation/16213216-525-DC": {
+        "bus1": "relation/8890887",
+        "rating_mw": 1400.0,
+        "border": "DE-LU--NO2"
+      },
+      "relation/3391931-350-DC": {
+        "bus1": "relation/7928148",
+        "rating_mw": 940.0,
+        "border": "DK1--NO2"
+      },
+      "relation/8184632-500-DC": {
+        "bus1": "relation/7928148",
+        "rating_mw": 700.0,
+        "border": "DK1--NO2"
+      },
+      "relation/9965201-450-DC": {
+        "bus1": "relation/11981383",
+        "rating_mw": 700.0,
+        "border": "NL--NO2"
+      }
+    },
+    "cut_branches": {
+      "way/289304152-300": -1,
+      "way/546502353-300": 1,
+      "way/546502370-300": -1
+    },
+    "runs": {
+      "bilateral": {
+        "sha256": "c96d04228cadb46e9336ea3ca79a22a0ffee1af4696a9b79396c84f3ebabfc35",
+        "grid_seconds": 63.55418259999715
+      },
+      "control": {
+        "sha256": "195d8fb5908041657faea70f8b6d84f5c673fb5a6931716d7720bc7ce45eefb1",
+        "grid_seconds": 73.5883407999936
+      },
+      "retain_external": {
+        "sha256": "611af6dc276d932d6f29b3d6dbd869f5d015e096ca148a4282d91052f37c8d21",
+        "grid_seconds": 73.800081399997
+      },
+      "blocks_retain_external": {
+        "sha256": "f8d2f13757f402e6c2e746cd9e0d14c8ada456997ed899daa9b02e14cb3e69d1",
+        "grid_seconds": 75.27803800000402
+      }
+    }
+  },
+  "cases": {
+    "bilateral": {
+      "target": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 120.84703429428339,
+            "bias": 88.3401391615879,
+            "rmse": 128.6638838134961
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 1035.3832881493556,
+            "bias": -1035.3832881493556,
+            "rmse": 1080.4166610014204
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 1600.6847554227459,
+            "bias": 1365.2600812507696,
+            "rmse": 1634.5654416955265
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 1227.9344061290662,
+            "bias": 1227.9344061290662,
+            "rmse": 1248.653026149107
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 880.8679540984942,
+            "bias": 802.303646848695,
+            "rmse": 893.6437889357953
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 559.3197058187982,
+            "bias": 175.14211038471944,
+            "rmse": 807.3472674994217
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 735.4721803647457,
+            "bias": -414.43782534443744,
+            "rmse": 1078.374723192871
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 208.31195124255905,
+            "bias": -79.00840957589237,
+            "rmse": 316.8146248627717
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 31.41011618303572,
+            "bias": 12.62473609970238,
+            "rmse": 43.683803216751
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 1472.8183718960447,
+            "bias": 1325.9582209871364,
+            "rmse": 1654.308747567983
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 2621.072564765377,
+          "bias": 2142.775596804855,
+          "rmse": 2976.044373042892
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 711.1368213003426,
+          "bias": 238.0861774227617,
+          "rmse": 950.4603431973882
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 796.102659440006,
+          "bias": 266.2688575881441,
+          "rmse": 1007.9971168891427
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 973.143487618789,
+          "bias": 489.69099704815267,
+          "rmse": 1114.7548915136072
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 501.03461247536757,
+          "bias": -106.10137484520347,
+          "rmse": 798.9729157877262
+        }
+      },
+      "grid": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 81.66276469482185,
+            "bias": 81.66276469482185,
+            "rmse": 89.50852146802379
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 521.2914189302193,
+            "bias": -342.343159079406,
+            "rmse": 685.2593763248377
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 1173.9792518347974,
+            "bias": 966.7809179565979,
+            "rmse": 1214.9557539993918
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 1275.536491007086,
+            "bias": 1275.4896594307538,
+            "rmse": 1300.8510737928916
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 383.5713485162337,
+            "bias": 343.8120475783923,
+            "rmse": 393.0857274467706
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 575.9786735274221,
+            "bias": 192.0288882100311,
+            "rmse": 820.720809279119
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 652.4311340876199,
+            "bias": -295.17047084832103,
+            "rmse": 959.4107955392816
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 211.6479675777588,
+            "bias": -77.77118807768908,
+            "rmse": 319.4612735543704
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 188.67048043901022,
+            "bias": -1.713863060326159,
+            "rmse": 450.9590049015274
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 600.7825883196056,
+            "bias": -387.47599821471056,
+            "rmse": 690.1562441725788
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 2621.0725647653767,
+          "bias": 2142.7755968048546,
+          "rmse": 2976.044373042891
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 562.7521700683299,
+          "bias": 238.08617742276164,
+          "rmse": 795.8162007598829
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 609.5123812719949,
+          "bias": 268.06118248314766,
+          "rmse": 828.8958623091078
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 687.2082549966316,
+          "bias": 465.080446116232,
+          "rmse": 871.830210275281
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 480.0192583976002,
+          "bias": -60.304256905326305,
+          "rmse": 751.9102842498497
+        }
+      },
+      "physical": {
+        "redispatch_mwh": 0.016800000000000002,
+        "unserved_mwh": 0.0,
+        "artificial_mwh": 0.0,
+        "max_residual_mw": 1.0722629895099091e-08,
+        "max_net_error_mw": 1.064108801074326e-10,
+        "max_target_gap_mw": 1.8189894035458565e-12,
+        "absolute_path_change_mwh": 366828.23813886486
+      },
+      "grid_without_diagnostics_mae": {
+        "net_import": 2603.043926928297,
+        "nine_external": 561.965750957737,
+        "eight_excluding_gb": 609.3525290164986,
+        "five_ac": 686.8249905786299,
+        "three_coupled_dc": 480.2317597462797,
+        "NO5--NO2": 601.459163799815
+      },
+      "grid_daily_mae": {
+        "2026-03-23": {
+          "eight_excluding_gb": 634.3128976891625,
+          "NO5--NO2": 714.5808903654979
+        },
+        "2026-03-24": {
+          "eight_excluding_gb": 543.53443724344,
+          "NO5--NO2": 699.8385058377389
+        },
+        "2026-03-25": {
+          "eight_excluding_gb": 583.521663365746,
+          "NO5--NO2": 568.0010517524005
+        },
+        "2026-03-26": {
+          "eight_excluding_gb": 567.881946175586,
+          "NO5--NO2": 674.869859562964
+        },
+        "2026-03-27": {
+          "eight_excluding_gb": 689.3342968242506,
+          "NO5--NO2": 558.9626891539436
+        },
+        "2026-03-28": {
+          "eight_excluding_gb": 582.0295257632077,
+          "NO5--NO2": 439.9367754418806
+        },
+        "2026-03-29": {
+          "eight_excluding_gb": 665.9719018425708,
+          "NO5--NO2": 549.2883461228134
+        }
+      },
+      "terminal_effect": {
+        "FI--NO4": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 672,
+          "absolute_change_mwh": 13372.862133507746,
+          "worse_quarters": 93,
+          "better_quarters": 579,
+          "delta_mae_mw": -39.18426959946152
+        },
+        "NO1--SE3": {
+          "rating_mw": 3753.7,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 503,
+          "absolute_change_mwh": 116595.23852292221,
+          "worse_quarters": 29,
+          "better_quarters": 474,
+          "delta_mae_mw": -514.0918692191365
+        },
+        "NO3--SE2": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 614,
+          "max_target_excess_mw": 438.5239999999999,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 656,
+          "absolute_change_mwh": 77334.711344421,
+          "worse_quarters": 15,
+          "better_quarters": 641,
+          "delta_mae_mw": -426.70550358794833
+        },
+        "NO4--SE1": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 615,
+          "absolute_change_mwh": 15563.33909609736,
+          "worse_quarters": 587,
+          "better_quarters": 28,
+          "delta_mae_mw": 47.60208487801963
+        },
+        "NO4--SE2": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 650,
+          "max_target_excess_mw": 529.444,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 651,
+          "absolute_change_mwh": 83551.45348581977,
+          "worse_quarters": 1,
+          "better_quarters": 650,
+          "delta_mae_mw": -497.29660558226055
+        },
+        "DE-LU--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 103,
+          "change_quarters": 38,
+          "absolute_change_mwh": 3933.2893580481505,
+          "worse_quarters": 27,
+          "better_quarters": 11,
+          "delta_mae_mw": 16.658967708623976
+        },
+        "DK1--NO2": {
+          "rating_mw": 1640.0,
+          "target_over_rating_quarters": 602,
+          "max_target_excess_mw": 40.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 611,
+          "absolute_change_mwh": 26616.915555347565,
+          "worse_quarters": 35,
+          "better_quarters": 576,
+          "delta_mae_mw": -83.04104627712586
+        },
+        "NL--NO2": {
+          "rating_mw": 700.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 19,
+          "absolute_change_mwh": 1117.0986301188957,
+          "worse_quarters": 14,
+          "better_quarters": 5,
+          "delta_mae_mw": 3.3360163351997327
+        },
+        "GB--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 232,
+          "max_target_excess_mw": 49.0,
+          "meter_over_rating_quarters": 198,
+          "change_quarters": 314,
+          "absolute_change_mwh": 28743.330012582166,
+          "worse_quarters": 290,
+          "better_quarters": 24,
+          "delta_mae_mw": 157.26036425597454
+        }
+      }
+    },
+    "control": {
+      "target": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 43.91390377859673,
+            "bias": 41.301264726030766,
+            "rmse": 50.22127997225293
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 769.6598591459815,
+            "bias": 465.57651920013024,
+            "rmse": 954.0720340479514
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 841.2561129421489,
+            "bias": 836.7882569551488,
+            "rmse": 885.8800720279388
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 896.3499825258432,
+            "bias": 877.4713032046444,
+            "rmse": 929.2228032015181
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 228.5876324781089,
+            "bias": 227.28966061804965,
+            "rmse": 242.44765126457835
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 559.3197058187982,
+            "bias": 175.1421103847195,
+            "rmse": 807.3472674994217
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 735.4721803647457,
+            "bias": -414.43782534443756,
+            "rmse": 1078.374723192871
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 208.31195124255905,
+            "bias": -79.00840957589237,
+            "rmse": 316.8146248627717
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 31.41011618303572,
+            "bias": 12.62473609970238,
+            "rmse": 43.683803216751
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 760.8760613225955,
+            "bias": -521.8702870210295,
+            "rmse": 874.6086519623841
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 2621.051454352728,
+          "bias": 2142.747616268096,
+          "rmse": 2976.0298295392904
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 479.364604942202,
+          "bias": 238.08306847423285,
+          "rmse": 709.9903318492422
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 535.3589160370977,
+          "bias": 266.2653600210492,
+          "rmse": 752.9000736494762
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 555.9534981741358,
+          "bias": 489.6854009408008,
+          "rmse": 723.8501235371962
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 501.0346124753676,
+          "bias": -106.10137484520347,
+          "rmse": 798.9729157877262
+        }
+      },
+      "grid": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 81.66271506683121,
+            "bias": 81.66271506683121,
+            "rmse": 89.50847693291861
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 748.2561196353787,
+            "bias": 447.5666878468276,
+            "rmse": 922.1010594869795
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 834.8782786792115,
+            "bias": 815.8428130691946,
+            "rmse": 883.1009503632393
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 922.2908136739227,
+            "bias": 903.4121343527243,
+            "rmse": 961.0307156409427
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 235.52026331137486,
+            "bias": 234.22229145131564,
+            "rmse": 251.07102408657934
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 554.2133078364704,
+            "bias": 169.00493994192286,
+            "rmse": 802.585525583608
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 699.6742886131655,
+            "bias": -417.80660025952403,
+            "rmse": 1055.0908724049143
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 221.64379304145564,
+            "bias": -89.874510562804,
+            "rmse": 326.27602094870474
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 215.83410984789953,
+            "bias": -1.2548741016330658,
+            "rmse": 413.8750144671614
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 636.1678649496944,
+            "bias": -452.0612287700991,
+            "rmse": 733.1716522293341
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 2621.0725647653767,
+          "bias": 2142.775596804855,
+          "rmse": 2976.044373042891
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 501.5526321895233,
+          "bias": 238.0861774227617,
+          "rmse": 719.5581174719767
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 537.2674474822263,
+          "bias": 268.003808863311,
+          "rmse": 749.0479317255124
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 564.5216380733439,
+          "bias": 496.54132835737863,
+          "rmse": 724.5365574522164
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 491.84379649703044,
+          "bias": -112.89205696013505,
+          "rmse": 788.2081613285075
+        }
+      },
+      "physical": {
+        "redispatch_mwh": 0.016800000000000002,
+        "unserved_mwh": 0.0,
+        "artificial_mwh": 0.0,
+        "max_residual_mw": 6.646153849487746e-09,
+        "max_net_error_mw": 2.7284841053187847e-12,
+        "max_target_gap_mw": 1.120758240899704,
+        "absolute_path_change_mwh": 89807.06825607923
+      },
+      "grid_without_diagnostics_mae": {
+        "net_import": 2603.043926928298,
+        "nine_external": 501.1250930739316,
+        "eight_excluding_gb": 536.5927500472118,
+        "five_ac": 563.2074503279367,
+        "three_coupled_dc": 492.2349162460036,
+        "NO5--NO2": 636.1316579400602
+      },
+      "grid_daily_mae": {
+        "2026-03-23": {
+          "eight_excluding_gb": 447.1608522612739,
+          "NO5--NO2": 784.038911778278
+        },
+        "2026-03-24": {
+          "eight_excluding_gb": 473.9725983819876,
+          "NO5--NO2": 760.1833774883306
+        },
+        "2026-03-25": {
+          "eight_excluding_gb": 547.9490054923675,
+          "NO5--NO2": 633.1025547644064
+        },
+        "2026-03-26": {
+          "eight_excluding_gb": 539.8375539375309,
+          "NO5--NO2": 720.325962451217
+        },
+        "2026-03-27": {
+          "eight_excluding_gb": 584.6516777911819,
+          "NO5--NO2": 568.5870705007168
+        },
+        "2026-03-28": {
+          "eight_excluding_gb": 536.1463269341285,
+          "NO5--NO2": 401.48388608741453
+        },
+        "2026-03-29": {
+          "eight_excluding_gb": 631.1541175771139,
+          "NO5--NO2": 585.4532915774976
+        }
+      },
+      "terminal_effect": {
+        "FI--NO4": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 672,
+          "absolute_change_mwh": 6783.41870234296,
+          "worse_quarters": 654,
+          "better_quarters": 18,
+          "delta_mae_mw": 37.74881128823448
+        },
+        "NO1--SE3": {
+          "rating_mw": 3753.7,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 171,
+          "absolute_change_mwh": 24442.085164359523,
+          "worse_quarters": 49,
+          "better_quarters": 122,
+          "delta_mae_mw": -21.403739510602865
+        },
+        "NO3--SE2": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 58,
+          "max_target_excess_mw": 106.76004360372895,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 149,
+          "absolute_change_mwh": 6234.487407825483,
+          "worse_quarters": 66,
+          "better_quarters": 83,
+          "delta_mae_mw": -6.377834262937471
+        },
+        "NO4--SE1": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 21,
+          "max_target_excess_mw": 108.68438271482432,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 133,
+          "absolute_change_mwh": 5290.015664098818,
+          "worse_quarters": 88,
+          "better_quarters": 45,
+          "delta_mae_mw": 25.94083114807961
+        },
+        "NO4--SE2": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 72,
+          "absolute_change_mwh": 1172.2088484031078,
+          "worse_quarters": 71,
+          "better_quarters": 1,
+          "delta_mae_mw": 6.932630833266
+        },
+        "DE-LU--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 103,
+          "change_quarters": 117,
+          "absolute_change_mwh": 1723.8856356353228,
+          "worse_quarters": 38,
+          "better_quarters": 79,
+          "delta_mae_mw": -5.106397982327713
+        },
+        "DK1--NO2": {
+          "rating_mw": 1640.0,
+          "target_over_rating_quarters": 602,
+          "max_target_excess_mw": 40.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 602,
+          "absolute_change_mwh": 6014.045814265468,
+          "worse_quarters": 0,
+          "better_quarters": 602,
+          "delta_mae_mw": -35.79789175158017
+        },
+        "NL--NO2": {
+          "rating_mw": 700.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 128,
+          "absolute_change_mwh": 2299.6542666249447,
+          "worse_quarters": 123,
+          "better_quarters": 5,
+          "delta_mae_mw": 13.331841798896605
+        },
+        "GB--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 232,
+          "max_target_excess_mw": 49.0,
+          "meter_over_rating_quarters": 198,
+          "change_quarters": 587,
+          "absolute_change_mwh": 35847.26675252362,
+          "worse_quarters": 479,
+          "better_quarters": 108,
+          "delta_mae_mw": 184.4239936648638
+        }
+      }
+    },
+    "retain_external": {
+      "target": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 25.856877431883504,
+            "bias": 0.7736626057678799,
+            "rmse": 31.572805846586608
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 401.57017213875804,
+            "bias": -142.21805604883366,
+            "rmse": 511.5954058848414
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 375.0760999912997,
+            "bias": 373.3440706331624,
+            "rmse": 426.83233507376957
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 243.52347706798017,
+            "bias": 220.12959583724816,
+            "rmse": 316.6791577481
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 84.54970876639825,
+            "bias": 77.84537710444434,
+            "rmse": 108.03748697258104
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 542.424960521398,
+            "bias": -4.515007365736234,
+            "rmse": 806.6869827077227
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 527.8309816966106,
+            "bias": -243.332689101778,
+            "rmse": 787.303455228241
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 210.0157794240856,
+            "bias": -101.73149906065836,
+            "rmse": 314.6302567016991
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 31.41011618303572,
+            "bias": 12.62473609970238,
+            "rmse": 43.683803216751
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 308.18754988886525,
+            "bias": 20.919177102589202,
+            "rmse": 377.2751683961052
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 1185.98304424707,
+          "bias": 192.920190703319,
+          "rmse": 1618.5771914460029
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 271.3620192468277,
+          "bias": 21.43557674481321,
+          "rmse": 462.8848456485214
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 301.3560071298017,
+          "bias": 22.53693182545207,
+          "rmse": 490.7205350701174
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 226.11526707926393,
+          "bias": 105.97493002635781,
+          "rmse": 333.7275329365035
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 426.7572405473648,
+          "bias": -116.52639850939086,
+          "rmse": 675.6682660193027
+        }
+      },
+      "grid": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 68.42877654741372,
+            "bias": 67.67014436825536,
+            "rmse": 78.07625498391604
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 401.3681851124506,
+            "bias": -142.4200430751411,
+            "rmse": 511.49423938116763
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 375.0760999912997,
+            "bias": 373.3440706331624,
+            "rmse": 426.83233507376957
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 243.52347706798017,
+            "bias": 220.12959583724816,
+            "rmse": 316.6791577481
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 84.54970876639825,
+            "bias": 77.84537710444434,
+            "rmse": 108.03748697258104
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 540.4065139306632,
+            "bias": -17.031051233833544,
+            "rmse": 805.7472665393191
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 527.8309816966106,
+            "bias": -243.332689101778,
+            "rmse": 787.303455228241
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 234.06634924949867,
+            "bias": -125.78206888607144,
+            "rmse": 332.4554223865015
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 49.00041023737545,
+            "bias": -17.477199979862185,
+            "rmse": 60.55274101915719
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 268.0053402872255,
+            "bias": -2.197128543910518,
+            "rmse": 350.6833436677589
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 1186.0018109621626,
+          "bias": 192.94613566642406,
+          "rmse": 1618.5587766350766
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 280.4722780666322,
+          "bias": 21.438459518491552,
+          "rmse": 464.8935981956143
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 309.40626154528934,
+          "bias": 26.302916955785772,
+          "rmse": 492.6291562048036
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 234.58924949710848,
+          "bias": 119.31382897359383,
+          "rmse": 335.2210877377364
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 434.1012816255908,
+          "bias": -128.71526974056098,
+          "rmse": 678.135187118345
+        }
+      },
+      "physical": {
+        "redispatch_mwh": 0.016800000000000002,
+        "unserved_mwh": 0.0,
+        "artificial_mwh": 0.0,
+        "max_residual_mw": 4.072276738043001e-09,
+        "max_net_error_mw": 2.7284841053187847e-12,
+        "max_target_gap_mw": 1.1179937314527706,
+        "absolute_path_change_mwh": 27500.859118394146
+      },
+      "grid_without_diagnostics_mae": {
+        "net_import": 1181.6120386447494,
+        "nine_external": 278.6534606364942,
+        "eight_excluding_gb": 307.3636929969581,
+        "five_ac": 233.63949325480442,
+        "three_coupled_dc": 430.2373592338809,
+        "NO5--NO2": 268.7213374125903
+      },
+      "grid_daily_mae": {
+        "2026-03-23": {
+          "eight_excluding_gb": 322.02169499053235,
+          "NO5--NO2": 384.8292644726668
+        },
+        "2026-03-24": {
+          "eight_excluding_gb": 227.79606828399173,
+          "NO5--NO2": 304.5728918144603
+        },
+        "2026-03-25": {
+          "eight_excluding_gb": 249.86307014035626,
+          "NO5--NO2": 194.9950293415188
+        },
+        "2026-03-26": {
+          "eight_excluding_gb": 298.279300608677,
+          "NO5--NO2": 315.3357692695947
+        },
+        "2026-03-27": {
+          "eight_excluding_gb": 361.60231470328614,
+          "NO5--NO2": 316.2261611925589
+        },
+        "2026-03-28": {
+          "eight_excluding_gb": 304.84707268166557,
+          "NO5--NO2": 231.44628303150935
+        },
+        "2026-03-29": {
+          "eight_excluding_gb": 401.43430940851675,
+          "NO5--NO2": 128.6319828882696
+        }
+      },
+      "terminal_effect": {
+        "FI--NO4": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 672,
+          "absolute_change_mwh": 11238.608936097899,
+          "worse_quarters": 529,
+          "better_quarters": 143,
+          "delta_mae_mw": 42.571899115530215
+        },
+        "NO1--SE3": {
+          "rating_mw": 3753.7,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 4,
+          "absolute_change_mwh": 33.93382041965114,
+          "worse_quarters": 0,
+          "better_quarters": 4,
+          "delta_mae_mw": -0.20198702630744728
+        },
+        "NO3--SE2": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NO4--SE1": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NO4--SE2": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "DE-LU--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 103,
+          "change_quarters": 208,
+          "absolute_change_mwh": 2102.6953698403495,
+          "worse_quarters": 120,
+          "better_quarters": 88,
+          "delta_mae_mw": -2.0184465907347247
+        },
+        "DK1--NO2": {
+          "rating_mw": 1640.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NL--NO2": {
+          "rating_mw": 700.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 146,
+          "absolute_change_mwh": 4040.4957306693977,
+          "worse_quarters": 146,
+          "better_quarters": 0,
+          "delta_mae_mw": 24.05056982541308
+        },
+        "GB--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 232,
+          "max_target_excess_mw": 49.0,
+          "meter_over_rating_quarters": 198,
+          "change_quarters": 672,
+          "absolute_change_mwh": 10085.125261366846,
+          "worse_quarters": 410,
+          "better_quarters": 262,
+          "delta_mae_mw": 17.59029405433973
+        }
+      }
+    },
+    "blocks_retain_external": {
+      "target": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 37.68567256289742,
+            "bias": -30.256388908131846,
+            "rmse": 46.190060350983714
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 423.6734692004305,
+            "bias": -246.86876609386005,
+            "rmse": 526.2385995097962
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 161.75892686856844,
+            "bias": 60.88813556044827,
+            "rmse": 192.78942680728116
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 298.96347375988876,
+            "bias": -261.37112515872514,
+            "rmse": 390.2930232581576
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 57.34290539935534,
+            "bias": -25.79206267533303,
+            "rmse": 72.11963524086163
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 1156.1847710671002,
+            "bias": 655.0572669556881,
+            "rmse": 1460.358016464762
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 1150.8054960314985,
+            "bias": 576.6741363115066,
+            "rmse": 1556.3202668202086
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 460.0690114765386,
+            "bias": 171.83948917729725,
+            "rmse": 552.8999081751558
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 31.41011618303572,
+            "bias": 12.62473609970238,
+            "rmse": 43.683803216751
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 365.20922465393534,
+            "bias": -363.10999653717215,
+            "rmse": 417.810743505955
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 2525.6285157590623,
+          "bias": 912.7954212685926,
+          "rmse": 3190.4568643202238
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 419.76598250547926,
+          "bias": 101.42171347428805,
+          "rmse": 770.003111570986
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 468.3104657957847,
+          "bias": 112.52133564611124,
+          "rmse": 816.5655861439975
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 195.88488955822808,
+          "bias": -100.68004145512039,
+          "rmse": 307.81755446017274
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 922.3530928583791,
+          "bias": 467.85696414816397,
+          "rmse": 1272.8546156347832
+        }
+      },
+      "grid": {
+        "by_cut": {
+          "FI--NO4": {
+            "count": 672,
+            "mae": 59.81838871232567,
+            "bias": 57.84821022637401,
+            "rmse": 69.20592878560203
+          },
+          "NO1--SE3": {
+            "count": 672,
+            "mae": 423.6734692004305,
+            "bias": -246.86876609386005,
+            "rmse": 526.2385995097962
+          },
+          "NO3--SE2": {
+            "count": 672,
+            "mae": 161.75892686856844,
+            "bias": 60.88813556044827,
+            "rmse": 192.78942680728116
+          },
+          "NO4--SE1": {
+            "count": 672,
+            "mae": 298.96347375988876,
+            "bias": -261.37112515872514,
+            "rmse": 390.2930232581576
+          },
+          "NO4--SE2": {
+            "count": 672,
+            "mae": 57.34290539935534,
+            "bias": -25.79206267533303,
+            "rmse": 72.11963524086163
+          },
+          "DE-LU--NO2": {
+            "count": 672,
+            "mae": 1119.7216239728998,
+            "bias": 615.2930959977572,
+            "rmse": 1423.1677546862006
+          },
+          "DK1--NO2": {
+            "count": 672,
+            "mae": 1150.8054960314985,
+            "bias": 576.6741363115066,
+            "rmse": 1556.3202668202086
+          },
+          "NL--NO2": {
+            "count": 672,
+            "mae": 458.55226319312817,
+            "bias": 169.63353481580558,
+            "rmse": 551.1378674747267
+          },
+          "GB--NO2": {
+            "count": 672,
+            "mae": 62.219338844174366,
+            "bias": -33.488294487025826,
+            "rmse": 73.04320149565346
+          },
+          "NO5--NO2": {
+            "count": 672,
+            "mae": 291.12265878850616,
+            "bias": -284.4154679785669,
+            "rmse": 353.65459492504766
+          }
+        },
+        "net_import": {
+          "count": 672,
+          "mae": 2525.706242984191,
+          "bias": 912.8168644969476,
+          "rmse": 3190.5405194076475
+        },
+        "nine_external": {
+          "count": 6048,
+          "mae": 421.4284317758077,
+          "bias": 101.4240960552164,
+          "rmse": 762.5280805187343
+        },
+        "eight_excluding_gb": {
+          "count": 5376,
+          "mae": 466.32956839226193,
+          "bias": 118.28814487299665,
+          "rmse": 808.3707652534459
+        },
+        "five_ac": {
+          "count": 3360,
+          "mae": 200.31143278811373,
+          "bias": -83.0591216282192,
+          "rmse": 308.6791774879081
+        },
+        "three_coupled_dc": {
+          "count": 2016,
+          "mae": 909.6931277325089,
+          "bias": 453.8669223750231,
+          "rmse": 1258.4768809766929
+        }
+      },
+      "physical": {
+        "redispatch_mwh": 0.016800000000000002,
+        "unserved_mwh": 0.0,
+        "artificial_mwh": 0.0,
+        "max_residual_mw": 3.4219880262753573e-09,
+        "max_net_error_mw": 1.8189894035458565e-12,
+        "max_target_gap_mw": 1.1158971301670135,
+        "absolute_path_change_mwh": 34627.54284683032
+      },
+      "grid_without_diagnostics_mae": {
+        "net_import": 2531.231202783198,
+        "nine_external": 421.83627564184894,
+        "eight_excluding_gb": 466.8086952641939,
+        "five_ac": 200.6091627243452,
+        "three_coupled_dc": 910.4745828306085,
+        "NO5--NO2": 290.5500906486852
+      },
+      "grid_daily_mae": {
+        "2026-03-23": {
+          "eight_excluding_gb": 672.5658500857368,
+          "NO5--NO2": 407.1972569081547
+        },
+        "2026-03-24": {
+          "eight_excluding_gb": 295.6574803973118,
+          "NO5--NO2": 218.12559304765355
+        },
+        "2026-03-25": {
+          "eight_excluding_gb": 384.22490893012514,
+          "NO5--NO2": 244.81757084529826
+        },
+        "2026-03-26": {
+          "eight_excluding_gb": 427.55006872878874,
+          "NO5--NO2": 345.70189391049706
+        },
+        "2026-03-27": {
+          "eight_excluding_gb": 487.27638987314793,
+          "NO5--NO2": 369.95889255306764
+        },
+        "2026-03-28": {
+          "eight_excluding_gb": 547.251432287816,
+          "NO5--NO2": 267.13840384079725
+        },
+        "2026-03-29": {
+          "eight_excluding_gb": 449.7808484429067,
+          "NO5--NO2": 184.9190004140744
+        }
+      },
+      "terminal_effect": {
+        "FI--NO4": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 672,
+          "absolute_change_mwh": 14801.572654596986,
+          "worse_quarters": 447,
+          "better_quarters": 225,
+          "delta_mae_mw": 22.13271614942824
+        },
+        "NO1--SE3": {
+          "rating_mw": 3753.7,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NO3--SE2": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NO4--SE1": {
+          "rating_mw": 1787.476,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NO4--SE2": {
+          "rating_mw": 491.556,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "DE-LU--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 103,
+          "change_quarters": 207,
+          "absolute_change_mwh": 6680.380720932398,
+          "worse_quarters": 8,
+          "better_quarters": 199,
+          "delta_mae_mw": -36.46314709420041
+        },
+        "DK1--NO2": {
+          "rating_mw": 1640.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 0,
+          "absolute_change_mwh": 0.0,
+          "worse_quarters": 0,
+          "better_quarters": 0,
+          "delta_mae_mw": 0.0
+        },
+        "NL--NO2": {
+          "rating_mw": 700.0,
+          "target_over_rating_quarters": 0,
+          "max_target_excess_mw": 0.0,
+          "meter_over_rating_quarters": 0,
+          "change_quarters": 9,
+          "absolute_change_mwh": 370.6003327306002,
+          "worse_quarters": 1,
+          "better_quarters": 8,
+          "delta_mae_mw": -1.5167482834103405
+        },
+        "GB--NO2": {
+          "rating_mw": 1400.0,
+          "target_over_rating_quarters": 232,
+          "max_target_excess_mw": 49.0,
+          "meter_over_rating_quarters": 198,
+          "change_quarters": 672,
+          "absolute_change_mwh": 12774.989138570338,
+          "worse_quarters": 493,
+          "better_quarters": 179,
+          "delta_mae_mw": 30.80922266113865
+        }
+      }
+    }
+  }
+}
