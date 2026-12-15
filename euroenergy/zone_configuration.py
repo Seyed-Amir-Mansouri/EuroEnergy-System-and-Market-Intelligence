@@ -23,7 +23,7 @@ from euroenergy.zone_configuration_sources import API_URL, DATES, ROOT, ZONES, q
 RECEIPT = "c5f36f2a1c129da263dc8c468a54a9ca8aebfd7220692f08bc12f6471cb9e6c0"
 RETRY = "9b69274fef19ddc811e429a9ca5721d65d2117a229f9742b6273b5a90dfbb3a6"
 START, END = DATES[1:]
-CONTROLS = {"NO": "10YNO-0--------C", "SE": "10YSE-1--------K",
+CONTROLS = {"NO": "10YNO-0--------C", "SE": "10YSE-1--------K", "FR": "10YFR-RTE------C",
             "DK": "10Y1001A1001A796", "IT": "10YIT-GRTN-----B"}
 
 

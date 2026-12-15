@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [French unit check](french-unit-check.md) verifies two A95 configuration registers and eight A73 nuclear production and withdrawal documents. The [evidence report](benchmarks/march-2026-french-unit-check.json) identifies the 23-hour local day, source clocks, effective dates, coverage and notification discrepancies. These captures remain separate from the consolidated source inventory.
+
 The [external trade study](external-trade.md) reconciles ten Energy-Charts net import files with the original March archive. The [evidence report](benchmarks/march-2026-external-trade.json) separates commercial inputs from 44 ENTSO-E schedule and meter documents, including a failed Malta meter request recovered on retry and the unresolved Bulgaria–Türkiye schedule gap.
 
 The [independent routing study](routing-independent.md) checks two new 2026 windows. The source inventories preserve all [108 European market captures](benchmarks/routing-independent-entsoe-2026.json), [64 regional documents](benchmarks/routing-independent-borders-2026.json) and [four focused checks](benchmarks/routing-independent-gaps-2026.json) of incomplete September offers.

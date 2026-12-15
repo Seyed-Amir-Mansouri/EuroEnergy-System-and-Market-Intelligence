@@ -2,6 +2,8 @@
 
 In the [23–29 March 2026 UTC replay](benchmarks/march-2026-french-nuclear.json), using six monthly files instead of March alone recovered **104 additional notice versions**. Versions that moved an outage beyond March changed the result in all 672 quarters. The March file alone would have put the nuclear offer ceiling below reported production in **537 quarters**. With the additional versions, that count fell to zero.
 
+The [unit-by-unit check](french-unit-check.md) compares the same four dispatches against individual production and withdrawal readings. The national total can conceal discrepancies at individual units. The six-file case still has 28.67 GWh of reported production above individual ceilings within registered ratings.
+
 Against the existing market model, the revised ceiling reduced French nuclear generation MAE by 57% and improved commercial exchange estimates. French and European price errors increased. **Keep the reference configuration for prices.** This is a development experiment prompted by the [July export discrepancy](france-routing.md). It uses no July fit or independent validation scores to set parameters.
 
 ## From the archive to a unit limit

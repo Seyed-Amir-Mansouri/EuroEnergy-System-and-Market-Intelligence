@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "usage": "historical_validation_only",
+  "registry_sha256": "3b7d43f1398257e1bc1470a96e1efe3f012a4015a5db3d7b732f1a20bd37dbe7",
+  "rte_candidates_sha256": "4cfee5aa0195ab24024ce044380f8fd7ab31e72bc52e5894c15c007a31283b16",
+  "sources": {
+    "schema_version": 1,
+    "source": "https://web-api.tp.entsoe.eu/api",
+    "terms": "https://www.entsoe.eu/data/transparency-platform/",
+    "usage": "validation_only",
+    "forecast_eligible": false,
+    "files": {
+      "A73-FR-20260323": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603222300",
+          "periodEnd": "202603232300"
+        },
+        "requested_utc": "2026-12-15T11:25:21.215738+00:00",
+        "retrieved_utc": "2026-12-15T11:25:45.676161+00:00",
+        "http_status": 200,
+        "sha256": "8c90f234b5da07aeba5b40396f88af1c0b7ad0d05153314b5b10edc4e61ce99a",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "fa78db2377634e22a2d0bb3ad88a6f9f",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:25:44Z"
+      },
+      "A73-FR-20260324": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603232300",
+          "periodEnd": "202603242300"
+        },
+        "requested_utc": "2026-12-15T11:25:21.215738+00:00",
+        "retrieved_utc": "2026-12-15T11:25:44.428280+00:00",
+        "http_status": 200,
+        "sha256": "ea92ab45dfc5765393631adac7c152d68e1aef52908b352a9e8151e49cf6f452",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "81f8460dcb4048c58f4c0d4a985b2b47",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:25:43Z"
+      },
+      "A73-FR-20260325": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603242300",
+          "periodEnd": "202603252300"
+        },
+        "requested_utc": "2026-12-15T11:25:21.224129+00:00",
+        "retrieved_utc": "2026-12-15T11:25:44.333994+00:00",
+        "http_status": 200,
+        "sha256": "085bf088fa5cafd231eaaf99cd58781a7281e7ac51637003ddaaba4d3c395a9a",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "51078adcc5264265aa531c86bddafcc3",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:25:43Z"
+      },
+      "A73-FR-20260326": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603252300",
+          "periodEnd": "202603262300"
+        },
+        "requested_utc": "2026-12-15T11:25:21.229620+00:00",
+        "retrieved_utc": "2026-12-15T11:25:44.222762+00:00",
+        "http_status": 200,
+        "sha256": "d05e3a106f61a17c30948289cfeac4eea64ee4a5c43fcf65d4b1cae499854446",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "fda577d9c6f143c2b52e64529508f9a8",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:25:43Z"
+      },
+      "A73-FR-20260327": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603262300",
+          "periodEnd": "202603272300"
+        },
+        "requested_utc": "2026-12-15T11:25:44.296401+00:00",
+        "retrieved_utc": "2026-12-15T11:26:04.694142+00:00",
+        "http_status": 200,
+        "sha256": "79bfd13c890db3e8218d6c96fbe3c5fe9cd543dd9d553656a8a29491d52c43cf",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "ec8873632f6749038bd79609e7361a3e",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:26:04Z"
+      },
+      "A73-FR-20260328": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603272300",
+          "periodEnd": "202603282300"
+        },
+        "requested_utc": "2026-12-15T11:25:44.419460+00:00",
+        "retrieved_utc": "2026-12-15T11:26:10.114004+00:00",
+        "http_status": 200,
+        "sha256": "05be19caab0074357f20beccae2aebd86b9ab5d6ee4c7801410c33367b1d3ba7",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "2e39c03879b3428cbc97a673c475368c",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:26:06Z"
+      },
+      "A73-FR-20260329": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603282300",
+          "periodEnd": "202603292200"
+        },
+        "requested_utc": "2026-12-15T11:25:44.568765+00:00",
+        "retrieved_utc": "2026-12-15T11:26:05.563696+00:00",
+        "http_status": 200,
+        "sha256": "0614c5d0c98d2cb7f404ec904f2706ae589c2c20b58db1125f4c8541ac66cfff",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "f8b4fa11056a44a79b633e33d7ac22c8",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:26:05Z"
+      },
+      "A73-FR-20260330": {
+        "request": {
+          "documentType": "A73",
+          "processType": "A16",
+          "psrType": "B14",
+          "in_Domain": "10YFR-RTE------C",
+          "periodStart": "202603292200",
+          "periodEnd": "202603302200"
+        },
+        "requested_utc": "2026-12-15T11:25:45.746228+00:00",
+        "retrieved_utc": "2026-12-15T11:26:07.131782+00:00",
+        "http_status": 200,
+        "sha256": "28068d6d4bd682e76e82a2991c9d7b76ad5ac99ed1de995b2a085e474635e40e",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "9f825c3b86a04d20affc3e03bbbecaad",
+        "revision": "1",
+        "created_utc": "2026-12-15T11:26:05Z"
+      }
+    },
+    "registers": {
+      "A95-FR-2026-03-23.xml": {
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "request": {
+          "documentType": "A95",
+          "businessType": "B11",
+          "biddingZone_Domain": "10YFR-RTE------C",
+          "implementation_DateAndOrTime": "2026-03-23"
+        },
+        "requested_utc": "2026-12-15T11:24:42.551437+00:00",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "status": 200,
+        "received_utc": "2026-12-15T11:25:02.406369+00:00",
+        "document": "345f00c9aae645be986778b232257728",
+        "created_utc": "2026-12-15T11:25:01Z",
+        "series": 181,
+        "sha256": "3afb32d728412d1eb182e928af8276914788c92e49d7d3b0414699b5bdcc4788",
+        "bytes": 302922
+      },
+      "A95-FR-2026-03-30.xml": {
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "request": {
+          "documentType": "A95",
+          "businessType": "B11",
+          "biddingZone_Domain": "10YFR-RTE------C",
+          "implementation_DateAndOrTime": "2026-03-30"
+        },
+        "requested_utc": "2026-12-15T11:25:02.439232+00:00",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "status": 200,
+        "received_utc": "2026-12-15T11:25:21.116288+00:00",
+        "document": "8e4b87103a844e5fb477e4611aab1bb4",
+        "created_utc": "2026-12-15T11:25:20Z",
+        "series": 181,
+        "sha256": "e6c2f7805403c004f0d17cec09ac6f2245c773b0d51d8e51d8203621247971f6",
+        "bytes": 302922
+      }
+    },
+    "receipt_sha256": "b64900c9718eb49e7d18be57bbf12beeca9b6e98f2dd6a93c31445e577b12139",
+    "register_audit": {
+      "endpoints": {
+        "2026-03-23": {
+          "facilities": 174,
+          "known_facility_mw": 93930.9,
+          "duplicate_unit_rows": 0,
+          "units": 241,
+          "raw_unit_mw_unchecked": 87773.7,
+          "reconciled_facilities": 126,
+          "reconciled_units": 199,
+          "reconciled_mw": 81033.7,
+          "excluded_facilities": 48,
+          "exclusion_reasons": {
+            "no_listed_units": 35,
+            "parent_unit_mismatch": 13
+          },
+          "without_units": 35,
+          "without_units_mw": 5736.2,
+          "parent_capacity_differences": 13,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0,
+          "series": 181,
+          "future_versions": 7,
+          "future_only": 6,
+          "earlier_versions": 0,
+          "control_areas": [
+            "10YFR-RTE------C"
+          ],
+          "selected_sha256": "7792a1ed24f1037b1255371f47bd6ef2cbda5cf9a330efc965155a0154006d93"
+        },
+        "2026-03-30": {
+          "facilities": 174,
+          "known_facility_mw": 93930.9,
+          "duplicate_unit_rows": 0,
+          "units": 241,
+          "raw_unit_mw_unchecked": 87773.7,
+          "reconciled_facilities": 126,
+          "reconciled_units": 199,
+          "reconciled_mw": 81033.7,
+          "excluded_facilities": 48,
+          "exclusion_reasons": {
+            "no_listed_units": 35,
+            "parent_unit_mismatch": 13
+          },
+          "without_units": 35,
+          "without_units_mw": 5736.2,
+          "parent_capacity_differences": 13,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0,
+          "series": 181,
+          "future_versions": 7,
+          "future_only": 6,
+          "earlier_versions": 0,
+          "control_areas": [
+            "10YFR-RTE------C"
+          ],
+          "selected_sha256": "7792a1ed24f1037b1255371f47bd6ef2cbda5cf9a330efc965155a0154006d93"
+        }
+      },
+      "effective_changes": {
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": []
+      },
+      "nuclear": {
+        "facilities": 57,
+        "known_facility_mw": 62990.0,
+        "duplicate_unit_rows": 0,
+        "units": 57,
+        "raw_unit_mw_unchecked": 62990.0,
+        "reconciled_facilities": 57,
+        "reconciled_units": 57,
+        "reconciled_mw": 62990.0,
+        "excluded_facilities": 0,
+        "exclusion_reasons": {},
+        "without_units": 0,
+        "without_units_mw": 0,
+        "parent_capacity_differences": 0,
+        "missing_facility_mw": 0,
+        "missing_unit_mw": 0,
+        "missing_or_zero_voltage": 0
+      }
+    },
+    "segments": [
+      {
+        "key": "A73-FR-20260323",
+        "quarters": 96,
+        "generation_cells": 4450,
+        "withdrawal_cells": 1022,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "3148a5601324bcea712005df59a007c8f1232260a7509bb35cba711ccc61e7fc",
+        "direction_sha256": "5f9b7c33f33c26da686a0a39f9ee52f5c038c4c2bc06779211624798dc4b20cc"
+      },
+      {
+        "key": "A73-FR-20260324",
+        "quarters": 96,
+        "generation_cells": 4615,
+        "withdrawal_cells": 857,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "a95e1b14759c9b66b781ad95bcb90ee147dddb1251c7256745409311b2644345",
+        "direction_sha256": "7300d76ab6e75a2209290c80815adba46c96d7ae9603d5df8b5a73f7e5506d78"
+      },
+      {
+        "key": "A73-FR-20260325",
+        "quarters": 96,
+        "generation_cells": 4570,
+        "withdrawal_cells": 902,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "8d30f23e66dc6152f505ae31d2317204f711c63653a85266ab484ecfad5b50bc",
+        "direction_sha256": "b19a5e176a097af05f3bf1530c1bc0f109a00aa67c6135abb61105e0118c369d"
+      },
+      {
+        "key": "A73-FR-20260326",
+        "quarters": 96,
+        "generation_cells": 4631,
+        "withdrawal_cells": 841,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "97008618a537ea9550ff02df314acd0899ec9b97d12c17de90a4fff3317c0805",
+        "direction_sha256": "d41b373296fb408973b185f661764f8ca1fa943470d2fd54cb7982dce4307756"
+      },
+      {
+        "key": "A73-FR-20260327",
+        "quarters": 96,
+        "generation_cells": 4602,
+        "withdrawal_cells": 870,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "617bb75373f2df4748c96660927ddde68354c6761f81712975f55bddbe78880a",
+        "direction_sha256": "ab5c1792344b0a8217ee3591e6c0f78502e8d2d03c34726abf9c896d20ec5e72"
+      },
+      {
+        "key": "A73-FR-20260328",
+        "quarters": 96,
+        "generation_cells": 4428,
+        "withdrawal_cells": 1044,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "3fbb02d952f45cba91aa64cae2ed95413c6c7d49f9b1ec5a2c551b979953ec18",
+        "direction_sha256": "59bbd2bcb594ea52381a6aeeee04e1386b88268b559865372af1440a4353d8fa"
+      },
+      {
+        "key": "A73-FR-20260329",
+        "quarters": 92,
+        "generation_cells": 4356,
+        "withdrawal_cells": 888,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "5475cea3927fa709015c8ebeb382c4d58838041a4a30674a9b29c2742f105283",
+        "direction_sha256": "6f032d85b9108000b2e30433f65f3f173064be71fcbfbc7e932c86b97d10c80b"
+      },
+      {
+        "key": "A73-FR-20260330",
+        "quarters": 96,
+        "generation_cells": 4608,
+        "withdrawal_cells": 864,
+        "unit_order_sha256": "c00f7effe77b5096bcbb693c47cf08410f02e20579d685aa795da3d89dbb04ad",
+        "mw_sha256": "979f0e33517684b138ea77ab6a68c0040df80bc38b767913ce5c7079d90b13eb",
+        "direction_sha256": "0dd673f53f1e6577e324141767121e716db277fffd5d8978a80e1e4037cff6de"
+      }
+    ]
+  },
+  "quarters": 672,
+  "units": 57,
+  "capacity_mw": 62990.0,
+  "site_codes": 18,
+  "candidate_buses": 7,
+  "candidate_units": 24,
+  "candidate_mw": 25340.0,
+  "confirmed_injections": 0,
+  "voltage_disagreement_units": 0,
+  "voltage_disagreement_mw": 0.0,
+  "candidate_voltage_disagreements": 0,
+  "reference_generation_mwh": 8752243.583229663,
+  "above_nameplate_cells": 4696,
+  "units_above_nameplate": 18,
+  "excess_mwh": 15631.642500000002,
+  "production_cells": 31852,
+  "withdrawal_cells": 6452,
+  "production_mwh": 7376313.175000001,
+  "withdrawal_mwh": 23862.2925,
+  "signed_mwh": 7352450.8825,
+  "candidate_signed_mwh": 2844356.075,
+  "reference_minus_signed_mae_mw": 8332.099409105134,
+  "reference_minus_signed_bias_mw": 8332.099409105134,
+  "outage_report_sha256": "f7005303fba7f6e943988ff2f586c9827a823b2fc34c320f6b06c47ad34b1c9c",
+  "outage_cases": {
+    "reference": {
+      "generation_mae_mw": 8332.099409105134,
+      "bias_mw": 8332.099409105134,
+      "quarters_above_signed_output": 672
+    },
+    "march_only": {
+      "generation_mae_mw": 2970.380520833334,
+      "bias_mw": -2107.094538690476,
+      "quarters_above_signed_output": 134,
+      "unit_ceiling_check": {
+        "cells": 38304,
+        "above_limit_cells": 9513,
+        "above_limit_mwh": 971388.7475,
+        "within_rating_excess_mwh": 955757.1050000001,
+        "within_rating_excess_cells": 4817,
+        "positive_at_zero_limit": 4226,
+        "positive_at_zero_limit_mwh": 942451.7650000001,
+        "notice_cells": 14156
+      }
+    },
+    "cross_month": {
+      "generation_mae_mw": 3603.406770833334,
+      "bias_mw": 3603.406770833334,
+      "quarters_above_signed_output": 672,
+      "unit_ceiling_check": {
+        "cells": 38304,
+        "above_limit_cells": 6443,
+        "above_limit_mwh": 44305.72750000001,
+        "within_rating_excess_mwh": 28674.085,
+        "within_rating_excess_cells": 1747,
+        "positive_at_zero_limit": 1154,
+        "positive_at_zero_limit_mwh": 15189.71,
+        "notice_cells": 11086
+      }
+    },
+    "final_retrospective": {
+      "generation_mae_mw": 2841.0848958333336,
+      "bias_mw": 2839.8935267857146,
+      "quarters_above_signed_output": 671,
+      "unit_ceiling_check": {
+        "cells": 38304,
+        "above_limit_cells": 6463,
+        "above_limit_mwh": 18874.695,
+        "within_rating_excess_mwh": 3243.0524999999993,
+        "within_rating_excess_cells": 1767,
+        "positive_at_zero_limit": 978,
+        "positive_at_zero_limit_mwh": 701.045,
+        "notice_cells": 12106
+      }
+    }
+  },
+  "voltage_screen": {
+    "site": "TRI.P",
+    "units": 4,
+    "installed_mw": 3660.0,
+    "metered_basis": "signed_A73_at_candidate_site",
+    "peak_reported_mw": 2725.87,
+    "other_incident_mw": 2513.6399999999994,
+    "transformer_rating_mw": 14300.0,
+    "above_other_incident_quarters": 637,
+    "above_other_incident_mwh": 29771.57500000009,
+    "as_modeled": {
+      "transfer_bound_mw": 15312.231735430389,
+      "transformer_fraction": 0.9338939122056112,
+      "unit_transfer_residuals_mw": {
+        "balance_mw": 1.610821193190607e-16,
+        "angle_mw": 1.7674973997496433e-16,
+        "overload_mw": 0.0
+      },
+      "peak_loading_fraction": 0.17801911877369994,
+      "quarters_above_bound": 0
+    },
+    "without_transformer": {
+      "transfer_bound_mw": 1533.3244066165596,
+      "transformer_fraction": 0.0,
+      "unit_transfer_residuals_mw": {
+        "balance_mw": 7.16093850883226e-15,
+        "angle_mw": 6.6162856170646305e-15,
+        "overload_mw": 0.0
+      },
+      "peak_loading_fraction": 1.7777516540122889,
+      "quarters_above_bound": 672
+    }
+  },
+  "files": {
+    "unit-links.csv": "ade1b4566c940aa6a388f17a9f698df5b7b523042fbd96dd35f0a86582573bf0",
+    "mw.csv": "08ff85faad7609db168acdde48cc10c4cb07f90024f21b9c6ed3450a8bd6c398",
+    "generation-direction.csv": "34d24e1212774bbbe5428d3b08c9055e1eabd9d568dd828c61f299636cf1f901"
+  }
+}

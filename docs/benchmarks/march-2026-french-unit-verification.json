@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "study_sha256": "e7389f445a25767c5efe2c406f96a1b1e17aa39409ce24f247264d7d5d80daaa",
+  "repeated_files": 4,
+  "cells": 38304,
+  "signed_mwh": 7352450.8825,
+  "cases": {
+    "march_only": {
+      "within_rating_excess_mwh": 955757.105,
+      "above_rating_mwh": 15631.6425,
+      "units_above_applied_limit_within_rating": 21,
+      "largest_unit_within_rating_excess_mwh": 217306.08,
+      "positive_at_zero_limit": 4226,
+      "positive_at_zero_limit_mwh": 942451.765,
+      "above_10_mw_at_zero_limit": 3255,
+      "above_10_mw_at_zero_limit_mwh": 942227.695
+    },
+    "cross_month": {
+      "within_rating_excess_mwh": 28674.085,
+      "above_rating_mwh": 15631.6425,
+      "units_above_applied_limit_within_rating": 16,
+      "largest_unit_within_rating_excess_mwh": 13243.195,
+      "positive_at_zero_limit": 1154,
+      "positive_at_zero_limit_mwh": 15189.71,
+      "above_10_mw_at_zero_limit": 183,
+      "above_10_mw_at_zero_limit_mwh": 14965.64
+    },
+    "final_retrospective": {
+      "within_rating_excess_mwh": 3243.0525,
+      "above_rating_mwh": 15631.6425,
+      "units_above_applied_limit_within_rating": 20,
+      "largest_unit_within_rating_excess_mwh": 1064.185,
+      "positive_at_zero_limit": 978,
+      "positive_at_zero_limit_mwh": 701.045,
+      "above_10_mw_at_zero_limit": 8,
+      "above_10_mw_at_zero_limit_mwh": 477.0075
+    }
+  }
+}
