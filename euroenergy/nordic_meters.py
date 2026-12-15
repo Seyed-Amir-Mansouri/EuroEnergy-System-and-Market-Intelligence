@@ -21,17 +21,18 @@ from euroenergy.zonal_inputs import _capture_zonal_documents, _validation_querie
 
 EXTERNAL = ("FI--NO4", "NO1--SE3", "NO3--SE2", "NO4--SE1", "NO4--SE2",
             "DE-LU--NO2", "DK1--NO2", "NL--NO2")
+GB = "GB--NO2"  # Fixed outside the coupled positions, still a physical connection.
 DC = {"DE-LU--NO2": "NO2--NO2_NK", "DK1--NO2": "NO2--NO2_SK", "NL--NO2": "NO2--NO2_ND"}
 
 
-def _queries():
-    for link in EXTERNAL:
+def _queries(include_gb=False):
+    for link in EXTERNAL + ((GB,) if include_gb else ()):
         for name, query in _validation_queries(link.split("--"), CLOCK[0], CLOCK[-1] + STEP):
             if query["documentType"] == "A11":
                 yield name, query
 
 
-def acquire_external(folder):
+def acquire_external(folder, *, include_gb=False):
     token = os.environ.get("ENTSOE_API_KEY")
     if not token:
         raise ValueError("Set ENTSOE_API_KEY for the directional meter requests")
@@ -40,14 +41,14 @@ def acquire_external(folder):
               "source_publication_history_verified": False, "terms": "https://www.entsoe.eu/data/transparency-platform/",
               "start_utc": CLOCK[0].isoformat(), "end_exclusive_utc": (CLOCK[-1] + STEP).isoformat(),
               "unit": "MW", "files": {}}
-    _capture_zonal_documents(_queries(), folder, report, token)
-    return _external(folder)
+    _capture_zonal_documents(_queries(include_gb), folder, report, token)
+    return _external(folder, include_gb=include_gb)
 
 
-def _external(folder):
+def _external(folder, *, include_gb=False):
     receipt = json.loads((folder / "source-receipt.json").read_bytes())
     if "files" in receipt:
-        expected = dict(_queries())
+        expected = dict(_queries(include_gb))
         if (receipt["schema_version"] != 1 or receipt["usage"] != "validation_only"
                 or receipt["unit"] != "MW" or receipt["source_publication_history_verified"] is not False
                 or set(receipt["files"]) != set(expected)):
@@ -69,6 +70,8 @@ def _external(folder):
 
     def direction(a, b):
         name = f"A11-{a}-to-{b}.xml"
+        if name not in records:
+            raise ValueError(f"Missing Nordic meter {name}")
         item = records[name]
         path = folder / name
         query = {"documentType": "A11", "out_Domain": EIC[a], "in_Domain": EIC[b],
@@ -88,7 +91,7 @@ def _external(folder):
         return series
 
     observed = {}
-    for link in EXTERNAL:
+    for link in EXTERNAL + ((GB,) if include_gb else ()):
         a, b = link.split("--")
         observed[link] = direction(a, b) - direction(b, a)
     return pd.DataFrame(observed)
@@ -141,10 +144,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--acquire", action="store_true")
+    parser.add_argument("--include-gb", action="store_true", help="Include both GB–NO2 physical directions")
     parser.add_argument("--compare-with", type=Path, help="Compare signed MW against an earlier capture")
     args = parser.parse_args()
-    observed = acquire_external(args.output) if args.acquire else _external(args.output)
+    observed = (acquire_external if args.acquire else _external)(args.output, include_gb=args.include_gb)
     print(len(observed), "quarters on", len(observed.columns), "metered cuts")
     if args.compare_with:
-        delta = (observed - _external(args.compare_with)).abs()
+        delta = (observed - _external(args.compare_with, include_gb=args.include_gb)).abs()
         print(int((delta > 1e-6).sum().sum()), "changed observations, maximum difference (MW)", delta.max().max())

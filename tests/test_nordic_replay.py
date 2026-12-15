@@ -102,7 +102,7 @@ def test_meter_capture_requires_complete_signed_directional_evidence(tmp_path, m
         assert not allow_redirects
         assert params["documentType"] == "A11"
         assert params["periodStart"] == "202603230000" and params["periodEnd"] == "202603300000"
-        mw = 20 if params["out_Domain"] == nm.EIC["NO4"] else 3
+        mw = {nm.EIC["NO4"]: 20, nm.EIC["GB"]: 11}.get(params["out_Domain"], 3)
         body = f"""<doc><type>A11</type><TimeSeries>
             <out_Domain.mRID>{params["out_Domain"]}</out_Domain.mRID>
             <in_Domain.mRID>{params["in_Domain"]}</in_Domain.mRID>
@@ -120,6 +120,14 @@ def test_meter_capture_requires_complete_signed_directional_evidence(tmp_path, m
     assert values.shape == (672, 8)
     assert values["FI--NO4"].eq(-17).all()
     assert values["NO4--SE2"].eq(17).all()
+    full_path = tmp_path / "with_gb"
+    full = nm.acquire_external(full_path, include_gb=True)
+    assert full[nm.GB].eq(8).all() and full[list(nm.EXTERNAL)].equals(values)
+    with pytest.raises(ValueError, match="Incomplete A11"):
+        nm._external(path, include_gb=True)
+    (full_path / "A11-NO2-to-GB.xml").write_text("changed")
+    with pytest.raises(ValueError, match="meter"):
+        nm._external(full_path, include_gb=True)
     assert "synthetic-test-secret" not in (path / "source-receipt.json").read_text()
     with pytest.raises(FileExistsError):
         nm.acquire_external(path)
