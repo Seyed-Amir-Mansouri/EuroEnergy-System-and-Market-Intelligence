@@ -384,3 +384,30 @@ python -m pytest -q tests/test_french_unit_inventory.py tests/test_french_unit_c
 ```
 
 All five files matched byte for byte across the two builds. The digest of the 13,378 records is `570efde3a8ea0c765f5ff7d5108aeff8ff5b5d045afd9f27d4313869c1da41c4`.
+
+## January and July trade studies
+
+The [independent trade inventory](benchmarks/source-inventory-external-independent-2026.json) preserves all 13,378 preceding records. It adds 303 ENTSO-E documents covering 259,391 native delivery intervals across the series. A generation document can have multiple technology columns per interval. The [document index](benchmarks/external-independent-documents-2026.json) identifies each direction, delivery period and product by a digest of its complete record. The inventory includes source checksums, retrieval and document times, revision identifiers, usage restrictions, geography and coverage. None establishes a price publication history.
+
+| Product | Documents | Native intervals | Use |
+| --- | ---: | ---: | --- |
+| A44 day-ahead prices | 76 | 102,144 | Validation across 38 areas per period. DE-LU and AT use auction sequence 1. |
+| A31 capacity | 32 | 43,008 | Validation of 16 Italian directions per period. |
+| A65 actual demand | 17 | 22,848 | Ten Norwegian reconstruction series and seven January Italian coverage checks. |
+| A75 generation by type | 10 | 13,440 | Norwegian reconstruction with each zone's component order preserved. |
+| A09 day-ahead schedules | 100 | 62,496 | 56 Norwegian reconstruction documents and 44 external comparison documents. |
+| A11 physical flows | 68 | 15,455 | Validation only. Sixty hourly and eight quarter-hourly directions across the two weeks. |
+
+Prices, capacity and Norwegian sources cover 12–25 January and 13–26 July 2026 UTC, including calibration. Italian A65 covers the January period only. External schedules and meters cover the replay weeks of 19–25 January and 20–26 July. Malta to Sicily has 671 readings in January. The absent 23 January 20:45–21:00 UTC observation stays missing in the gross and net flow comparisons. The seven Italian load checks cannot replace Terna data for 14–15 January local time. [Winter coverage](external-independent.md#winter-coverage) remains insufficient for scoring the full model.
+
+Use the original receipts and the two panel inventories from the [trade study](external-independent.md#reproduction), plus the [French parent builds](#french-unit-generation-and-registers). Adjust paths to match the verified builds and use fresh destinations.
+
+```powershell
+$base = 'outputs/data-foundation/input-lineage'
+python -m euroenergy.external_validation_inventory --document-index --output "$base/external-documents-check.json"
+python -m euroenergy.external_validation_inventory --original "$base/verified-french-units-01" --output "$base/independent-trade-a"
+python -m euroenergy.external_validation_inventory --original "$base/verified-french-units-02" --output "$base/independent-trade-b"
+python -m pytest -q tests/test_external_validation_inventory.py
+```
+
+All five output files matched byte for byte across builds. The digest of the 13,681 records is `ac16367297d17bef0c8feb3203ade37c7480992ff982bb87d1acac6e4d3b0264`. The common Web API inventory now covers 1,079 documents and 1,055 distinct delivery scopes. All 24 repeated schedule captures agree.

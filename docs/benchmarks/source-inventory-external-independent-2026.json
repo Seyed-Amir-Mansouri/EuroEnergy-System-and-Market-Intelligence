@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 13681,
+  "records_sha256": "ac16367297d17bef0c8feb3203ade37c7480992ff982bb87d1acac6e4d3b0264",
+  "records_by_field": {
+    "actual_generation_by_type": 56,
+    "actual_generation_by_unit": 132,
+    "actual_load": 80,
+    "carbon_price": 6,
+    "country_bilateral_import": 1050,
+    "country_generation": 2215,
+    "country_load": 238,
+    "country_reported_trade": 231,
+    "country_storage_withdrawal": 155,
+    "country_total_import": 238,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 112,
+    "day_ahead_price": 296,
+    "day_ahead_schedule": 332,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "external_net_import": 11,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 70,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 196,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "registered_generation_capacity": 56,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 13378,
+  "extension": {
+    "schema_version": 1,
+    "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+    "panel_sha256": "707f98a2167e38f0f295235e675c0048453998daa1e6b94b2920dc987c784c54",
+    "forecast_eligible": false,
+    "index_sha256": "d62abae1a2ef50b13baae334791544a51bfe9d968b744405c4a234461afa8ee4",
+    "inputs_sha256": {
+      "winter_trade": "0a755c8be52bc16607df855446e635c19af741de5a7d5d348daf386d59077308",
+      "summer_trade": "f2bebfadca9b1005d22ad9426daf01d6d68d4edaa11345532de190f3de6a13eb"
+    },
+    "bilateral_sha256": {
+      "winter_trade": "219f501377dea1df9bb5069f0a799f75f8ae540544d45304506344997bc2da6f",
+      "summer_trade": "10f98a9b5372ee9ff747925bf372f8e2afa91102fa163cdec813cd747da5db4a"
+    },
+    "delivery": {
+      "schema_version": 1,
+      "documents": 303,
+      "canonical_records_sha256": "97e043896c7d9ae6e7c2d7cfcc840136e18ba69c1e4fffcbc3fe704fca552fd7",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 303,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A44": {
+          "field": "day_ahead_price",
+          "unit": "EUR/MWh",
+          "documents": 76,
+          "native_intervals": 102144,
+          "covered_quarters": 102144,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 76
+          },
+          "verified_repeat_captures": 0
+        },
+        "A31": {
+          "field": "day_ahead_offered_capacity",
+          "unit": "MW",
+          "documents": 32,
+          "native_intervals": 43008,
+          "covered_quarters": 43008,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 32
+          },
+          "verified_repeat_captures": 0
+        },
+        "A65": {
+          "field": "actual_load",
+          "unit": "MW",
+          "documents": 17,
+          "native_intervals": 22848,
+          "covered_quarters": 22848,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 17
+          },
+          "verified_repeat_captures": 0
+        },
+        "A75": {
+          "field": "actual_generation_by_type",
+          "unit": "MW",
+          "documents": 10,
+          "native_intervals": 13440,
+          "covered_quarters": 13440,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "15": 10
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 100,
+          "native_intervals": 62496,
+          "covered_quarters": 104832,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "60": 60,
+            "15": 40
+          },
+          "verified_repeat_captures": 0
+        },
+        "A11": {
+          "field": "metered_physical_flow",
+          "unit": "MW",
+          "documents": 68,
+          "native_intervals": 15455,
+          "covered_quarters": 45695,
+          "missing_quarters": 1,
+          "source_cadences_minutes": {
+            "60": 60,
+            "15": 8
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "gaps_utc": {
+      "winter_trade/A11/MT/IT-Sicily": [
+        [
+          "2026-01-23T20:45:00+00:00",
+          "2026-01-23T21:00:00+00:00"
+        ]
+      ]
+    },
+    "periods": {
+      "winter_trade": {
+        "schema": "euroenergy.source/1",
+        "records": 155,
+        "records_sha256": "823ed21eb3615d2058687b684293f2e212a9ef12e00640e649c70ea3debbe5b7",
+        "records_by_field": {
+          "actual_generation_by_type": 5,
+          "actual_load": 12,
+          "day_ahead_offered_capacity": 16,
+          "day_ahead_price": 38,
+          "day_ahead_schedule": 50,
+          "metered_physical_flow": 34
+        },
+        "forecast_eligible_records": 0
+      },
+      "summer_trade": {
+        "schema": "euroenergy.source/1",
+        "records": 148,
+        "records_sha256": "9b9387ca3183562799a48a5b71174d311aee5c81fbd1e3f60eb3befc7ca40760",
+        "records_by_field": {
+          "actual_generation_by_type": 5,
+          "actual_load": 5,
+          "day_ahead_offered_capacity": 16,
+          "day_ahead_price": 38,
+          "day_ahead_schedule": 50,
+          "metered_physical_flow": 34
+        },
+        "forecast_eligible_records": 0
+      }
+    },
+    "preceding_records_sha256": "570efde3a8ea0c765f5ff7d5108aeff8ff5b5d045afd9f27d4313869c1da41c4"
+  },
+  "entsoe": {
+    "documents": 1079,
+    "unique_delivery_scopes": 1055,
+    "canonical_records_sha256": "ced275f14ea16d05d9e17ce6217d3eb08dd3052df661ec6459d595417823ca15"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

@@ -188,7 +188,14 @@ def _validate(row):
             raise ValueError("Invalid French nuclear notice, version cutoff, units or historical use")
         return
     if field in ENTSOE_FIELDS:
+        from euroenergy.external_validation_plan import PIN as external_plan
+
         validate_delivery(row, start, stop)
+        if ("external_period" in row or row.get("plan_sha256") == external_plan
+                or row.get("purpose") == "terna_coverage_check"):
+            from euroenergy.external_validation_inventory import validate
+
+            validate(row)
         if "study_period" in row:
             from euroenergy.italian_independent_contract import validate
 
