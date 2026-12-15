@@ -34,6 +34,8 @@ The model interpolates storage limits between 1 January 2026 and 1 January 2028.
 
 The eight-day solves took 31.30 and 29.55 seconds respectively, excluding input preparation and the audit. Both passed balance, stock continuity and capacity checks. Maximum market residuals were below 5e-11 MW and storage residuals below 4e-9 MWh. The comparison covers the opening week only. The original continuous case remains the reference until the revised chronology and its audit are complete.
 
+The [180-day comparison](closed-loop-trajectory.md) extends the same experiment through 1 June 2027 at 23:00 UTC. It traces regional increases in unserved energy to changes in net imports and reservoir output.
+
 ## Reproduction
 
 Use a fresh work directory and the local [planning archives](source-inventory.md#reproduction). The preparation step checks the full rebuilt case against the archived inputs with the specified split, removes the extra weather metadata for the paired experiment, restores the control ordering and binds the storage envelope. The solve and comparison commands check the resulting digests.
