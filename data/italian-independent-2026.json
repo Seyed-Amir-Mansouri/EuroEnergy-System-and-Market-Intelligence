@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "study": "italian_zonal_supply_and_metered_flows",
+  "frozen_on": "2026-12-15",
+  "development_commit": "0d0d48b3d22b8de52945590a0fb05da42cb227e4",
+  "development_sha256": "ff1b7f5884ad4287ec00f537b047432dd44cbd5efcd2dcda30e8af3b37569502",
+  "inherited_replay_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "routing_plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "cadence_minutes": 15,
+  "forecast_eligible": false,
+  "selection": "First full Monday calibration following the sealed German delivery window, and first full Monday calibration after the previous November validation. Each calibration and study lasts seven UTC days. Both windows are reserved before inspecting case outcomes. No substitutions. Existing November monthly Terna files have previously supported other weeks.",
+  "windows": {
+    "may": {
+      "role": "independent",
+      "calibration_start": "2026-05-11T00:00Z",
+      "start": "2026-05-18T00:00Z",
+      "end_exclusive": "2026-05-25T00:00Z"
+    },
+    "late_november": {
+      "role": "independent",
+      "calibration_start": "2026-11-16T00:00Z",
+      "start": "2026-11-23T00:00Z",
+      "end_exclusive": "2026-11-30T00:00Z"
+    }
+  },
+  "controls": {
+    "national": "national-eur",
+    "geography": "joint",
+    "reference": "47 areas and 92 corridors with the same four countries split as the March joint market. Preserve the 38 observed zones, 17 domestic spreads and 27 free commercial corridors. Use the existing market assumptions, retrospective inputs, dated boundaries and the same country correction. No outage or charging adjustments.",
+    "national_role": "Reproduce the 33-area control for context only. A reduced market is diagnostic only."
+  },
+  "comparison": {
+    "cases": [
+      "reference",
+      "geography",
+      "combined"
+    ],
+    "geography": "Keep reference zonal demand. Relocate Italian realized wind, solar and run-of-river by reported A75 MW in each quarter. Allocate dispatchable national ceilings in proportion to preceding-week zonal A75 peaks. Preserve geothermal allocation and national supply of each technology. Keep national offer prices and identifiers.",
+    "combined": "Use geography and zonal A65 load shares while preserving national Italian demand each quarter.",
+    "grid": "Same regional network in each case with national net exchange preserved, two modeled HVDC setpoints, signed Terna cut orientations and zero-injection transit sites. Meters and published internal schedules are scoring only.",
+    "price_test": "Geography must strictly reduce Italian price MAE against reference over all 4,704 price observations in each week.",
+    "flow_test": "Combined must strictly reduce physical MAE against reference across all 4,704 Terna observations in each week.",
+    "guardrails": "Report both tests separately. No recommendation to change defaults if either week lacks coverage, if the relevant case increases European price MAE or unserved or artificial energy in either week, or if the physical case increases regional unserved or artificial energy. Never tune on these weeks.",
+    "secondary": [
+      "Italian price and spread MAE",
+      "Italian reported dispatchable generation MAE excluding conditioned output and missing values",
+      "signed internal schedule MAE",
+      "physical MAE by cut",
+      "regional redispatch and boundary rerouting",
+      "European price and spread MAE",
+      "European generation and commercial exchange MAE",
+      "unserved and artificial energy",
+      "solver time"
+    ]
+  },
+  "evidence": {
+    "source_use": "Review ENTSO-E A44 zonal identities, A31 Italian implicit capacity, Nordic and Italian native A65 and A75, fixed exchanges, Terna and base national input coverage before scoring. Preserve the original national interpolation rules. Never infer publication history. Keep prices for evaluation separate from features.",
+    "coverage": "Require the same market, registry windows, bounds, complete clocks and comparison panels. Count one observed storage direction only when the paired series is inactive in that zone. A completely published pair retains both measured directions. Reject ambiguous missing directions. Report all gaps and unreported technologies.",
+    "allocation": "Require complete A75 calibration for each relocated dispatchable series, and complete conditioned series with zonal totals equal to national availability within 0.000001 MW. Require positive national A65 load and complete zonal series. Unreported zone and technology combinations receive no weight. If a fuel has no positive prior peak, an active fuel lacks an offer, or evidence is incomplete, publish the blocker and keep partial comparisons diagnostic only.",
+    "independent_input_test": "Separately compare the original Terna 2024 annual capacity shares with the preceding-week peak shares on positive dispatchable technologies excluding geothermal. Allocate each observed national production total by each set of shares. Compare absolute MW error on identical reported zonal cells and report coverage, including production in unreported locations under the reference. Require strict improvement in each week to claim transfer. This test conditions on the observed national output and cannot demonstrate a market or forecast improvement."
+  }
+}
