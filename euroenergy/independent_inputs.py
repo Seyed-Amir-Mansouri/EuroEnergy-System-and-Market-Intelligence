@@ -104,10 +104,15 @@ if __name__ == "__main__":
     group.add_argument("--nordic", action="store_true", help="Require the frozen August and October plan")
     group.add_argument("--routing", action="store_true", help="Require the frozen June and September plan")
     group.add_argument("--italian", action="store_true", help="Require the frozen May and late November plan")
+    group.add_argument("--external", action="store_true", help="Require the frozen January and July trade plan")
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--danish-only", action="store_true", help="Collect Energinet production settlements")
     args = parser.parse_args()
-    if args.italian:
+    if args.external:
+        from euroenergy.external_validation_plan import read_external_plan
+
+        plan = read_external_plan(args.plan)
+    elif args.italian:
         from euroenergy.italian_validation_plan import read_italian_plan
 
         plan = read_italian_plan(args.plan)

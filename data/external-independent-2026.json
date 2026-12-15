@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "study": "external_trade_and_grid_positions",
+  "frozen_on": "2026-12-15",
+  "development_commit": "88e12ac1b737b2d8ea098d52f6cf7d72bd8c57f5",
+  "development_market_sha256": "2fee38b0c3af890417c67ebce4338035f9957435a18e476b92b6c9b17fa0f94c",
+  "development_grid_sha256": "949d73da09f582e3c828732ae81f920f0ab65a47913bdd597fdef9a6795f6427",
+  "inherited_replay_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "cadence_minutes": 15,
+  "forecast_eligible": false,
+  "selection": "Second Monday of January and July 2026 starts calibration. Evaluate the next seven UTC days. Both windows reserved before fetching the panels or inspecting the comparison. No substitutions, refitting or selection on outcomes. The January price period overlaps DE-LU forecast development. Other weeks in the monthly Terna sources may have been used. Only the external trade comparison is new.",
+  "windows": {
+    "winter_trade": {
+      "role": "independent",
+      "calibration_start": "2026-01-12T00:00Z",
+      "start": "2026-01-19T00:00Z",
+      "end_exclusive": "2026-01-26T00:00Z"
+    },
+    "summer_trade": {
+      "role": "independent",
+      "calibration_start": "2026-07-13T00:00Z",
+      "start": "2026-07-20T00:00Z",
+      "end_exclusive": "2026-07-27T00:00Z"
+    }
+  },
+  "controls": {
+    "national": "national-eur",
+    "geography": "joint",
+    "reference": "Original 33-area national control for context. Reproduce the joint market of 47 areas and 92 corridors with the four split countries, unchanged assumptions, the preceding week's calibration and dated zonal geography. The February 2026 grid is a fixed retrospective proxy including in January. Do not infer the contemporaneous operational network."
+  },
+  "design": {
+    "market_cases": [
+      "reference",
+      "network",
+      "all"
+    ],
+    "grid_cases": [
+      "reference",
+      "sites",
+      "terminals"
+    ],
+    "external_markets": "Use the March net commercial import convention for all eleven pairs. Network fixes the three Albanian and five UA-IPS trades. All also fixes two Turkish trades and Sicily to Malta. Domestic demand, original internal border limits, generation ceilings, bid prices and load shedding bounds remain unchanged.",
+    "physical": "Apply only the network case to the two exterior placements from March. Use the same bus weights, unchanged grid and the same chronological HiGHS settings. Compare external flows on all eight borders and spillovers on six other Bulgarian and Greek boundaries. Keep meters and schedules out of the intervention. Do not tune on any results.",
+    "market_test": "Network must strictly reduce all-area unserved energy against the joint reference in each week.",
+    "flow_test": "Terminal placement must strictly reduce MAE over all 1344 matched hourly A11 observations against the joint reference in each week. Site placement is a sensitivity only.",
+    "guardrails": "Report both decisions separately. Retain the reference if either week lacks coverage, either primary condition fails, or the network case increases European price or spread MAE, total market assistance, or additional grid unserved energy or assistance in either week.",
+    "secondary": [
+      "38-zone price and 17-spread MAE in EUR/MWh",
+      "country and fuel production MAE in MW",
+      "27 free commercial exchange MAEs in MW",
+      "positive and negative artificial energy separately",
+      "shortage by area",
+      "native and hourly meter errors by cut",
+      "six additional Balkan boundaries",
+      "redispatch, network assistance and unserved energy",
+      "market and grid solver runtime"
+    ]
+  },
+  "evidence": {
+    "market": "Require 1344 aligned input quarters for the existing calibration and validation rules. Enforce the same A44 sequences, A31 Italian capacities, national load rules, zonal controls and scoring panel. Verify the 11 commercial inputs on all 672 replay quarters, source units and clock. No silent replacement of changed reporters. Incomplete controls remain unscored.",
+    "observations": "Capture both directions of A09/A01 and A11 during evaluation on the eleven external borders, plus A11 on the six other Balkan boundaries. Report source differences over complete shared intervals only. Require complete A11 pairs on the eight physical boundaries for the primary test. Never fill gaps or replace an area, date, product or auction sequence. Incomplete diagnostics do not invalidate complete separate tests.",
+    "reproducibility": "Check hashes, geography, dates, native coverage, interval identities, signed energy balances, feasibility and repeated market exports. Recheck grid equations and primal and dual certificates on all quarters."
+  }
+}

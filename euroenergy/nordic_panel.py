@@ -96,10 +96,14 @@ def _retrieve(root, request, token, attempts, *, archive=ARCHIVE, plan_sha256=NO
     return history
 
 
-def audit(root, *, acquire=False, attempts=1, routing=False, italian=False):
-    if routing and italian:
+def audit(root, *, acquire=False, attempts=1, routing=False, italian=False, external=False):
+    if sum((routing, italian, external)) > 1:
         raise ValueError("Choose one validation design")
-    if italian:
+    if external:
+        from euroenergy.external_validation_plan import ARCHIVE as archive, PIN as plan_sha256, read_external_plan
+
+        plan = read_external_plan()
+    elif italian:
         from euroenergy.italian_validation_plan import ARCHIVE as archive, PIN as plan_sha256, read_italian_plan
 
         plan = read_italian_plan()
@@ -153,12 +157,13 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--routing", action="store_true", help="Use the June and September routing design")
     parser.add_argument("--italian", action="store_true", help="Use the May and late November Italian design")
+    parser.add_argument("--external", action="store_true", help="Use the winter and summer external trade design")
     parser.add_argument("--acquire", action="store_true", help="Request only missing captures")
     parser.add_argument("--attempts", type=int, default=1, help="Include separate receipts for transient failures")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     result = audit(args.root, acquire=args.acquire, attempts=args.attempts, routing=args.routing,
-                   italian=args.italian)
+                   italian=args.italian, external=args.external)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     with args.output.open("x", encoding="utf-8", newline="\n") as file:
         file.write(json.dumps(result, indent=2, allow_nan=False) + "\n")
