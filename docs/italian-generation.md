@@ -59,3 +59,46 @@ Fixed before clearing these alternatives. March is a development period. Use the
 Leave geothermal offers in Centre-North and preserve offer identifiers. A zone without a reported series receives no weight in the alternative supply allocations. That is a modeling assumption. It gives no evidence that installed capacity is zero. Keep realized variable production separate from dispatchable generation scores. Do not fit dispatchable capacity to study output.
 
 Report European price, spread, generation and exchange errors, unserved energy, artificial supply and absorption, runtime, local prices and spreads, zonal dispatch against reported technologies, and the seven domestic commercial exchanges against Terna schedules. Use the same Italian regional network with the original national net exchange constraint and model-scheduled HVDC in each case. Score all seven signed cuts against Terna physical flows. Keep the existing reference pending independent validation.
+
+## March results
+
+The [seven-case report](benchmarks/march-2026-italian-generation.json) contains individual zone prices, technology errors, schedules, signed physical flows, solver timings and file hashes. Each Italian price, spread, schedule and physical comparison uses 4,704 matched values. Zonal dispatchable generation uses 32,732 comparable cells. Another 14,784 values for realized technologies are reported separately because the model conditions on them.
+
+| Case | Italy price €/MWh | Italy spread €/MWh | Dispatchable MW | Schedule MW | Metered flow MW | Redispatch MWh |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Reference | 57.56 | 12.32 | 223.87 | 1,015.30 | 1,005.62 | 2,659 |
+| A65 load only | 57.65 | 12.22 | 224.78 | 1,041.43 | 1,017.82 | 3,002 |
+| Variable generation only | 56.76 | 12.80 | 218.85 | 945.27 | 927.68 | 2,892 |
+| Generation geography | **56.32** | 12.15 | **191.05** | **813.50** | 821.97 | 3,839 |
+| Generation geography and A65 | 56.77 | 11.61 | 192.80 | 819.60 | **804.40** | 4,302 |
+| Zonal peaks and A65 | 56.77 | **11.59** | 197.56 | 833.53 | 817.81 | 4,328 |
+| Zonal peaks, A65 and charging | 59.75 | 11.98 | 198.32 | 852.44 | 834.16 | 4,395 |
+
+The first five numeric columns give mean absolute errors. Redispatch sums upward and downward energy. Each of the two cases with conserved national supply and complete generation relocation improved all seven physical cuts. The combined case reduced flow MAE by 20.0%. The largest residuals were Centre-North to North at 1,571 MW and Centre-South to Centre-North at 1,485 MW. Published schedules themselves differ from meters by 320.77 MW on average. These comparisons use scheduled model HVDC, the same regional network, within-zone allocation and signed endpoints throughout. They leave boundary rerouting and solver-dependent paths unresolved.
+
+| Case | European price €/MWh | Spread €/MWh | Generation MW | Exchange MW |
+| --- | ---: | ---: | ---: | ---: |
+| Reference | 44.105 | 18.782 | 334.26 | 1,393.02 |
+| A65 load only | 44.119 | 18.742 | 334.25 | 1,393.35 |
+| Variable generation only | 43.955 | 18.982 | 333.88 | 1,389.83 |
+| Generation geography | **43.874** | 18.714 | 333.44 | **1,369.22** |
+| Generation geography and A65 | 43.957 | 18.491 | **333.34** | 1,369.37 |
+| Zonal peaks and A65 | 43.967 | **18.482** | 333.86 | 1,370.23 |
+| Zonal peaks, A65 and charging | 44.525 | 18.641 | 333.51 | 1,371.16 |
+
+The unchanged European panels contain 25,536 prices, 11,424 spreads, 197,049 production and 18,144 free exchange values. All runs left 38.47 GWh of European demand unserved, used 0.952 GWh of artificial absorption and required no artificial supply. Regional redispatch required no additional shedding or artificial balancing. The market balance residual stayed below 0.000001 MW. Maximum grid residual and national net change were below that bound. The zonal peak method increased Italian dispatchable ceilings from 33,312.4 to 35,803.9 MW. Charging added 120.50 GWh of demand. These assumptions reduced some spread errors but did not improve the best price or meter results.
+
+Prioritize generation geography for the next price comparison and the combination with A65 for physical flows. Gas generation error remains above 900 MW in both, and generation relocation alone increased price errors in the northern and central zones. No production default has changed. These conditional historical errors have no bearing on the sealed forecast score.
+
+## Replay commands
+
+Run the data audit first. The original experiment reproduced all 21 market CSV hashes in a second build. Clearing took 8.3–11.2 seconds per case. Grid runs took 173–177 seconds each using four worker processes. The verification command rereads the exported traces and independently recomputes 32,928 signed flow errors and as many schedule errors. Supply the original crosswalk using `--crosswalk` if its location differs.
+
+```powershell
+$study = 'outputs/data-foundation/italian-generation'
+python -m euroenergy.italian_generation_replay --output "$study/market-first"
+python -m euroenergy.italian_generation_replay --output "$study/market-second"
+python -m euroenergy.italian_generation_grid --market "$study/market-first" --output "$study/grid-first" --workers 4
+python -m euroenergy.italian_generation_verify --first "$study/market-first" --second "$study/market-second" --grid "$study/grid-first"
+python -m pytest -q tests/test_italian_generation.py tests/test_italian_generation_replay.py
+```

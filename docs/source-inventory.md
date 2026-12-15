@@ -314,3 +314,7 @@ python -m pytest -q tests/test_swiss_unit_inventory.py
 ```
 
 Both Swiss builds matched on all five files, preserving the preceding records in order. The combined digest for 13,104 records is `d9efdfc43f7f28fe94f6e381d5a969dc7bffbb6aa1fd2f00f0306c7450d3150d`. None is forecast eligible.
+
+## Italian zonal production and load
+
+The [dated register](zone-configuration.md) added 54 snapshots. The [Italian production and load audit](italian-generation.md) then added 14 documents, preserving 13,158 earlier records and reaching 13,172. The [combined report](benchmarks/source-inventory-italian-generation-2026.json) distinguishes 591 Web API documents from 567 delivery scopes. Repeat generation captures corroborate seven records. Coverage of the complete document clock does not imply continuous coverage of each production series. None is eligible for forecasting.
