@@ -185,12 +185,10 @@ def regional_market_grid(grid, zonal_grid, case, splits):
     return market_grid
 
 
-def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, origin, destination, output,
-                   *, country_assignments=None, preserve_net=False, exclude_isolated=False,
-                   norway_spatial=None, spatial_demand=None, spatial_hydro=False):
-    folder, grid_dir, output, observations = map(Path, (replay_dir, grid_dir, output, observations))
-    if output.exists():
-        raise ValueError("Supply a new output directory for the physical comparison")
+def _prepare_regional_flow(folder, grid_dir, registry, crosswalk, origin, destination, *,
+                           country_assignments=None, preserve_net=False, exclude_isolated=False,
+                           norway_spatial=None, spatial_demand=None, spatial_hydro=False):
+    """Reconstruct the physical inputs and signed cut without reading validation observations."""
     summary = json.loads((folder / "summary.json").read_bytes())
     spec, registry_hash = read_registry(registry)
     country, zones = spec["country"], spec["zones"]
@@ -231,6 +229,21 @@ def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, orig
         folder, market_grid, country, zones if case else [country], timeline,
         preserve_net=preserve_net, exclude_isolated=exclude_isolated, spatial=spatial,
     )
+    return region, powers, boundary, signed, verified, timeline, registry_hash, assignments
+
+
+def run_zonal_flow(replay_dir, grid_dir, registry, crosswalk, observations, origin, destination, output,
+                   *, country_assignments=None, preserve_net=False, exclude_isolated=False,
+                   norway_spatial=None, spatial_demand=None, spatial_hydro=False):
+    folder, grid_dir, output, observations = map(Path, (replay_dir, grid_dir, output, observations))
+    if output.exists():
+        raise ValueError("Supply a new output directory for the physical comparison")
+    region, powers, boundary, signed, verified, timeline, registry_hash, assignments = _prepare_regional_flow(
+        folder, grid_dir, registry, crosswalk, origin, destination, country_assignments=country_assignments,
+        preserve_net=preserve_net, exclude_isolated=exclude_isolated, norway_spatial=norway_spatial,
+        spatial_demand=spatial_demand, spatial_hydro=spatial_hydro,
+    )
+    start, end = timeline[0], timeline[-1] + STEP
     anchor = boundary.anchor(region) if preserve_net else None
     adjustments = []
     started = perf_counter()

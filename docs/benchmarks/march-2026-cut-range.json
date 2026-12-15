@@ -1,0 +1,271 @@
+{
+  "cases": {
+    "both": {
+      "archived_flows_sha256": "1d5aacd27ce79b2b6115a59174a3bde8a15762a05494eeddfb65fa3e8af2363f",
+      "diagnostic_mae_ceiling_mw": 438.28302127502405,
+      "diagnostic_mae_floor_mw": 388.1700902762631,
+      "max_reproduction_difference_mw": 1.1368683772161603e-13,
+      "max_width_mw": 168.8641926085594,
+      "maximum_schedule_difference_mw": 157.86790023367394,
+      "mean_width_mw": 51.969693698030156,
+      "median_width_mw": 49.9137114096056,
+      "meter_outside_by_over_1_mw": 627,
+      "point_scores": {
+        "alternate": {
+          "bias_mw": -7.13494299627812,
+          "daily_mae_mw": [
+            465.2386659856215,
+            611.870935378863,
+            309.84541800165977,
+            396.0477534612173,
+            326.0306929375206,
+            342.14107105798956,
+            443.0913499861674
+          ],
+          "mae_mw": 413.46655525843414
+        },
+        "default": {
+          "bias_mw": 18.60506680798514,
+          "daily_mae_mw": [
+            455.83987754761915,
+            618.1977840527159,
+            293.81795550977273,
+            388.33790606245503,
+            335.2751534141998,
+            338.8216640146709,
+            445.3307690837815
+          ],
+          "mae_mw": 410.8030156693164
+        },
+        "midpoint": {
+          "bias_mw": -6.887703750980731,
+          "daily_mae_mw": [
+            462.0695645268924,
+            612.21327753523,
+            306.01675169985657,
+            397.2695321135322,
+            324.58112894571025,
+            343.62444642467625,
+            440.3125197361656
+          ],
+          "mae_mw": 412.298174426009
+        }
+      },
+      "primary_difference_over_1_mw": 639,
+      "primary_mean_abs_difference_mw": 256.5966048989733,
+      "quarters_allowing_both_signs_over_1_mw": 31,
+      "quarters_wider_than_100_mw": 160,
+      "quarters_wider_than_1_mw": 436,
+      "run": {
+        "bound_tolerance_mw": 1e-05,
+        "bounds": "lower_and_upper_at_fixed_action_limits",
+        "case": "both",
+        "code_sha256": {
+          "cut_range.py": "835505a5229b38476bf5e220e67c35282864f253fbee8d56ebe50dee960a3109",
+          "grid.py": "e1de3d184aa0fae1fff393ae328df1cc3415acf58c49cf2c02dc9948560fc22e",
+          "norwegian_cut_range.py": "7a159945555c04fc6ce480f22eec6928b924ab0444f6d84e5bdea1281536797d",
+          "zonal_flow.py": "a8e1420717520b03e086966617c3867cd13b5c926c245e5e3d10829e097b277a"
+        },
+        "cut_branches": {
+          "way/289304152-300": -1,
+          "way/546502353-300": 1,
+          "way/546502370-300": -1
+        },
+        "dispatch_sha256": "45195879ba16cdc73bf3f1bd4da5b55cc9d480fb9839407d22666149845d1e54",
+        "grid_sha256": {
+          "buses.csv": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+          "converters.csv": "bac72748cdd69cefd2f8e2a6aa1f6aee2fcdbaced6dba2975e3bd9118ca3be03",
+          "lines.csv": "034cabeafc3f06b075409d4a61a39c83d758e6bff882c2194b3779ab72754ed5",
+          "links.csv": "1b46f989ca26627aed198d64f134a0d4d8aa184839491347e7a5997d5f5b8a17",
+          "transformers.csv": "527c6ce8f98cf1a197f35a979a6a247ab2451d4f06ad2ab7e7cd5c71b89e8afd"
+        },
+        "numpy": "2.3.4",
+        "objective": "minimum_redispatch_then_absolute_path_deviation",
+        "path_tolerance_mw": 0.0001,
+        "point_rule": "midpoint",
+        "quarters": 672,
+        "registry_sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+        "replay_sha256": {
+          "border_exchanges.csv": "2bc1572b6832b782a69f2772a5fb4ac2437838ca8e42be817d904149ac310707",
+          "generation_dispatch.csv": "992b2bb7967df3872832d14e4f0033a676983f16dba5f8e71d736b9457c6dfe8",
+          "summary.json": "eb84aa0610da81cbf1fdbfce3e1240b96aaab77cafb8ae48c4ccdb5f31ebb9c0",
+          "zonal_clearing.csv": "96455e6563cc6a2eca8ec2e005f55c09e7fe002efc42dae027e2fed567d913aa"
+        },
+        "residual_tolerance_mw": 0.0001,
+        "schema_version": 1,
+        "scipy": "1.17.1",
+        "solutions_sha256": "fce3af04efe439c632d8818ed0cb505d8323dc11160e115e7166b7758c85194c",
+        "solve_seconds": 100.71198290001485,
+        "spatial_files_sha256": {
+          "hydro_plants.csv": "8472d85eb08d0ad5a247accf3e7660f6c6684a5518b56063d4078276028e9d9d",
+          "municipal_demand.csv": "83ba3d930448e98afcce5c5e02f0ce993b6364c4be7ea95b2d125411f3d8f209",
+          "municipal_mwh.csv": "c6684b90d0e53c70481bbf6795f10afa9576abd43613803dfcac0b1b73a14423",
+          "nonindustrial_mwh.csv": "d92158c91dbdaa39bcade0deb0b73188cfd2a5958bb05512104e16885a7db450",
+          "sites.csv": "0e9e856899bb1e518bddaffef94499d5c4265e04e84b5bdd97787f656f19a23e"
+        }
+      },
+      "schedule_difference_over_1_mw": 377,
+      "schedule_mean_abs_difference_mw": 26.20774731748834,
+      "solver_counts": {
+        "ds_primary": {
+          "highs-ds": 672
+        },
+        "ds_schedule": {
+          "highs-ds": 672
+        },
+        "ipm_primary": {
+          "highs-ipm": 672
+        },
+        "ipm_schedule": {
+          "highs-ipm": 672
+        },
+        "lower": {
+          "highs-ds": 672
+        },
+        "upper": {
+          "highs-ds": 672
+        }
+      },
+      "worst_constraint_violation_mw": 5.889705789741129e-08,
+      "worst_net_deviation_mw": 1.5068621905811597e-09,
+      "worst_path_excess_mw": 0.00010000558256706427
+    },
+    "control": {
+      "archived_flows_sha256": "ebe949506e439bdb34384fe027cd05b3e616eb12b1c4883fd498a42fc7a8420a",
+      "diagnostic_mae_ceiling_mw": 473.4719802440944,
+      "diagnostic_mae_floor_mw": 428.9226246065733,
+      "max_reproduction_difference_mw": 2.2737367544323206e-13,
+      "max_width_mw": 150.281072362994,
+      "maximum_schedule_difference_mw": 150.2809300104746,
+      "mean_width_mw": 45.646807526700556,
+      "median_width_mw": 35.38168032659753,
+      "meter_outside_by_over_1_mw": 637,
+      "point_scores": {
+        "alternate": {
+          "bias_mw": 58.23305073239567,
+          "daily_mae_mw": [
+            467.41157523522514,
+            675.6110808160955,
+            347.04344577065257,
+            395.2590151214061,
+            368.5808334798177,
+            412.6289267665538,
+            488.0438911444522
+          ],
+          "mae_mw": 450.65410976202907
+        },
+        "default": {
+          "bias_mw": 81.31580545196059,
+          "daily_mae_mw": [
+            464.07916227789406,
+            677.7662548169492,
+            347.07626568647794,
+            405.53567413755235,
+            377.7923386239633,
+            406.76995994700064,
+            498.063560996529
+          ],
+          "mae_mw": 453.8690309266238
+        },
+        "midpoint": {
+          "bias_mw": 58.86065018088419,
+          "daily_mae_mw": [
+            466.5271732540156,
+            676.1558151590726,
+            346.3830141519007,
+            399.4346629564555,
+            369.82763569015464,
+            408.9578513488454,
+            487.2538828047644
+          ],
+          "mae_mw": 450.6485764807441
+        }
+      },
+      "primary_difference_over_1_mw": 642,
+      "primary_mean_abs_difference_mw": 209.73529079438563,
+      "quarters_allowing_both_signs_over_1_mw": 21,
+      "quarters_wider_than_100_mw": 139,
+      "quarters_wider_than_1_mw": 409,
+      "run": {
+        "bound_tolerance_mw": 1e-05,
+        "bounds": "lower_and_upper_at_fixed_action_limits",
+        "case": "control",
+        "code_sha256": {
+          "cut_range.py": "835505a5229b38476bf5e220e67c35282864f253fbee8d56ebe50dee960a3109",
+          "grid.py": "e1de3d184aa0fae1fff393ae328df1cc3415acf58c49cf2c02dc9948560fc22e",
+          "norwegian_cut_range.py": "7a159945555c04fc6ce480f22eec6928b924ab0444f6d84e5bdea1281536797d",
+          "zonal_flow.py": "a8e1420717520b03e086966617c3867cd13b5c926c245e5e3d10829e097b277a"
+        },
+        "cut_branches": {
+          "way/289304152-300": -1,
+          "way/546502353-300": 1,
+          "way/546502370-300": -1
+        },
+        "dispatch_sha256": "199e7bec0ceeb84727733eb24806341ec3829f7277b90eb17604abe0cb7ecb01",
+        "grid_sha256": {
+          "buses.csv": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+          "converters.csv": "bac72748cdd69cefd2f8e2a6aa1f6aee2fcdbaced6dba2975e3bd9118ca3be03",
+          "lines.csv": "034cabeafc3f06b075409d4a61a39c83d758e6bff882c2194b3779ab72754ed5",
+          "links.csv": "1b46f989ca26627aed198d64f134a0d4d8aa184839491347e7a5997d5f5b8a17",
+          "transformers.csv": "527c6ce8f98cf1a197f35a979a6a247ab2451d4f06ad2ab7e7cd5c71b89e8afd"
+        },
+        "numpy": "2.3.4",
+        "objective": "minimum_redispatch_then_absolute_path_deviation",
+        "path_tolerance_mw": 0.0001,
+        "point_rule": "midpoint",
+        "quarters": 672,
+        "registry_sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+        "replay_sha256": {
+          "border_exchanges.csv": "2bc1572b6832b782a69f2772a5fb4ac2437838ca8e42be817d904149ac310707",
+          "generation_dispatch.csv": "992b2bb7967df3872832d14e4f0033a676983f16dba5f8e71d736b9457c6dfe8",
+          "summary.json": "eb84aa0610da81cbf1fdbfce3e1240b96aaab77cafb8ae48c4ccdb5f31ebb9c0",
+          "zonal_clearing.csv": "96455e6563cc6a2eca8ec2e005f55c09e7fe002efc42dae027e2fed567d913aa"
+        },
+        "residual_tolerance_mw": 0.0001,
+        "schema_version": 1,
+        "scipy": "1.17.1",
+        "solutions_sha256": "4f08ff3a60d1282a981caca51a42c7f3df48ab227da3d87bcaaa21124d3db16a",
+        "solve_seconds": 125.64373129999149,
+        "spatial_files_sha256": {}
+      },
+      "schedule_difference_over_1_mw": 328,
+      "schedule_mean_abs_difference_mw": 23.458516938283598,
+      "solver_counts": {
+        "ds_primary": {
+          "highs-ds": 672
+        },
+        "ds_schedule": {
+          "highs-ds": 672
+        },
+        "ipm_primary": {
+          "highs-ipm": 672
+        },
+        "ipm_schedule": {
+          "highs-ipm": 672
+        },
+        "lower": {
+          "highs-ds": 672
+        },
+        "upper": {
+          "highs-ds": 672
+        }
+      },
+      "worst_constraint_violation_mw": 9.052764937678148e-08,
+      "worst_net_deviation_mw": 7.147491487558e-10,
+      "worst_path_excess_mw": 0.00010001023275663101
+    }
+  },
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "gain_lower_bound_mw": -9.360396668450733,
+  "gain_upper_bound_mw": 85.3018899678313,
+  "mae_improvement_mw": {
+    "alternate": 37.187554503594924,
+    "default": 43.06601525730741,
+    "midpoint": 38.35040205473513
+  },
+  "observation_receipt_sha256": "94c07d61d68e4421679da2aaf55f4c2a31d6c730fd972d4d8062b95fc5354fb1",
+  "quarters": 672,
+  "schema_version": 1,
+  "scope": "NO5 to NO2 development replay, fixed national net exchange",
+  "start": "2026-03-23T00:00:00+00:00"
+}

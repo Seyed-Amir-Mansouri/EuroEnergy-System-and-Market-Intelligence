@@ -147,7 +147,7 @@ def bus_weights(grid):
     return (1 / counts).rename("weight")
 
 
-def _solve_grid_lp(objective, *, retry_infeasible=False, prefer_ipm=False, **constraints):
+def _solve_grid_lp(objective, *, retry_infeasible=False, prefer_ipm=False, solver_log=None, **constraints):
     retry_status = (2, 4) if retry_infeasible else (4,)
     rejected_residual = None
     methods = ("highs-ipm", "highs-ds") if prefer_ipm else ("highs-ds", "highs-ipm")
@@ -160,6 +160,8 @@ def _solve_grid_lp(objective, *, retry_infeasible=False, prefer_ipm=False, **con
             if "A_ub" in constraints:
                 excess = (constraints["A_ub"] @ result.x - constraints["b_ub"]).max(initial=0.0)
             if np.isfinite([balance, excess]).all() and max(balance, excess) <= EQUATION_TOLERANCE_MW:
+                if solver_log is not None:
+                    solver_log.append(method if options is None else method + "-no-presolve")
                 return result.x
             rejected_residual = max(balance, excess)
         elif result.status not in retry_status and rejected_residual is None:
@@ -169,7 +171,8 @@ def _solve_grid_lp(objective, *, retry_infeasible=False, prefer_ipm=False, **con
     raise ValueError(f"Physical dispatch failed: {result.message}")
 
 
-def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n_bus, anchor, allowance_pct):
+def _schedule_lp(primary, coefficients, targets, limits, n_branch, n_bus, anchor, allowance_pct):
+    """Build the same action caps and absolute schedule deviations for dispatch and ambiguity tests."""
     directions, scheduled_mw = anchor
     directions = sparse.csc_matrix(directions)
     scheduled_mw = np.asarray(scheduled_mw, dtype=float)
@@ -195,11 +198,17 @@ def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n
     inequalities = sparse.bmat([[flow_rows, deviations], [-flow_rows, deviations], [budget_rows, None]], format="csc")
     inequality_targets = np.r_[scheduled_mw, -scheduled_mw, allowed_totals]
     expanded_eq = sparse.hstack((coefficients, sparse.csc_matrix((len(targets), n_border))), format="csc")
-    refined = _solve_grid_lp(
-        np.r_[np.zeros(n_original), np.ones(n_border)], retry_infeasible=True,
-        A_eq=expanded_eq, b_eq=targets, A_ub=inequalities, b_ub=inequality_targets,
-        bounds=[*limits, *([(0, None)] * n_border)],
+    constraints = dict(A_eq=expanded_eq, b_eq=targets, A_ub=inequalities, b_ub=inequality_targets,
+                       bounds=[*limits, *([(0, None)] * n_border)])
+    return np.r_[np.zeros(n_original), np.ones(n_border)], constraints, flow_rows
+
+
+def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n_bus, anchor, allowance_pct):
+    objective, constraints, flow_rows = _schedule_lp(
+        primary, coefficients, targets, limits, n_branch, n_bus, anchor, allowance_pct,
     )
+    refined = _solve_grid_lp(objective, retry_infeasible=True, **constraints)
+    n_original, scheduled_mw = len(primary), anchor[1]
     deviation_before = np.abs(flow_rows @ primary - scheduled_mw).sum()
     deviation_after = np.abs(flow_rows @ refined[:n_original] - scheduled_mw).sum()
     if deviation_after > deviation_before + 1e-4:
@@ -207,13 +216,8 @@ def _closest_border_schedule(primary, coefficients, targets, limits, n_branch, n
     return refined[:n_original]
 
 
-def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal, *,
-                      border_anchor=None, anchor_redispatch_allowance_pct=0.0, hvdc_setpoints=None,
-                      prefer_ipm=False):
-    """Find feasible flows with minimum energy adjustments from the schedule."""
-    if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
-            or (border_anchor is None and anchor_redispatch_allowance_pct != 0)):
-        raise ValueError("A redispatch allowance requires an anchor and a finite nonnegative percentage")
+def _dispatch_lp(grid, injections, up_limit, down_limit, load, enforce_thermal, hvdc_setpoints=None):
+    """Build the physical LP without selecting a point on its optimal face."""
     branches = grid.branches
     setpoints = pd.Series(hvdc_setpoints, dtype=float)
     setpoint_branches = branches.reindex(setpoints.index)
@@ -268,10 +272,26 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
     objective = np.r_[np.zeros(n_branch + n_bus),
                       np.repeat([1.0, 1.0, 10_000.0, 100_000.0, 100_000.0], n_bus)]
     targets = np.r_[injections, np.zeros(len(ac))]
-    solution = _solve_grid_lp(objective, A_eq=coefficients, b_eq=targets, bounds=limits, prefer_ipm=prefer_ipm)
+    return objective, dict(A_eq=coefficients, b_eq=targets, bounds=limits), incidence
+
+
+def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal, *,
+                      border_anchor=None, anchor_redispatch_allowance_pct=0.0, hvdc_setpoints=None,
+                      prefer_ipm=False):
+    """Find feasible flows with minimum energy adjustments from the schedule."""
+    if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
+            or (border_anchor is None and anchor_redispatch_allowance_pct != 0)):
+        raise ValueError("A redispatch allowance requires an anchor and a finite nonnegative percentage")
+    branches = grid.branches
+    n_bus, n_branch = len(grid.buses), len(branches)
+    objective, constraints, incidence = _dispatch_lp(
+        grid, injections, up_limit, down_limit, load, enforce_thermal, hvdc_setpoints,
+    )
+    solution = _solve_grid_lp(objective, **constraints, prefer_ipm=prefer_ipm)
     if border_anchor is not None:
         solution = _closest_border_schedule(
-            solution, coefficients, targets, limits, n_branch, n_bus, border_anchor, anchor_redispatch_allowance_pct,
+            solution, constraints["A_eq"], constraints["b_eq"], constraints["bounds"],
+            n_branch, n_bus, border_anchor, anchor_redispatch_allowance_pct,
         )
     offsets = n_branch + n_bus
     up, down, shed, residual_plus, residual_minus = solution[offsets:].reshape(5, n_bus)

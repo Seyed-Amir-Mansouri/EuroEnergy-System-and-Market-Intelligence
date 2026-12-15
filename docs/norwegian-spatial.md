@@ -2,6 +2,8 @@
 
 The combined allocation reduced NO5 to NO2 flow MAE from **453.87 to 410.80 MW** across the 672 UTC quarters of 23–29 March 2026. Every day improved relative to the equal-site control. The market replay and meter series were identical across all six cases. The new control reproduced the [earlier five-zone control](zonal-replay.md) flow CSV byte for byte.
 
+The [solver comparison](norwegian-cut-range.md) repeated both allocations over all 672 quarters. The improvement was 37.19 MW with an interior-point schedule solve and 38.35 MW using the midpoint of the feasible interval. In 627 quarters the meter was still outside the combined case's interval by more than 1 MW.
+
 ## Development results
 
 | Allocation | Cut MAE (MW) | Mean signed error (MW) | External energy rerouted (GWh) | Days with lower MAE than control | Solve time (s) |
@@ -63,8 +65,9 @@ Use Python 3.11 with the `metered` and `spatial` extras. Prepare the five-zone [
 $runs = 'outputs/data-foundation/market-geography/no-march-2026'
 $prefix = "$runs/sites-v1"
 $geo = 'data/raw/pilot-market-geography/norway-march-2026'
-$market = "$runs/split"
-$grid = @('--zone-crosswalk', "$runs/crosswalk", '--zone-registry', 'data/norway-market-march-2026.json',
+$market = "$runs/split-eur"
+$crosswalk = 'outputs/data-foundation/commodities/other-non-res/norway-march-electrical'
+$grid = @('--zone-crosswalk', $crosswalk, '--zone-registry', 'data/norway-market-march-2026.json',
           '--bus-country-assignments', "$geo/fingrid-utsjoki/replay-country-assignments.csv")
 python -m euroenergy.norwegian_archive --root data
 if ($LASTEXITCODE -ne 0) { throw 'Required spatial archives could not be verified' }
