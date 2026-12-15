@@ -1,0 +1,1221 @@
+{
+  "candidate": "water_median",
+  "detail_sha256": "728158bc7ee7787e7f4889c668222b4029a344eff45326aa81dbf9cfad7f18df",
+  "nomination_sha256": "0400d6b22e6f7770035c996083e3c8c6c4da276bc8d02337be3b617b3954c5a0",
+  "production": "retain_incumbent",
+  "qualified_regions": [],
+  "regression": {
+    "free_exchange": {
+      "all": {
+        "expected": 90720,
+        "missing_timestamps": 0,
+        "negative_net": 0,
+        "null_values": 0,
+        "paired": 90720,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -157.11183187289294,
+            "mae_mw": 1166.110995656002
+          },
+          "joint": {
+            "bias_mw": -140.2613928648288,
+            "mae_mw": 1138.800012457266
+          },
+          "national": {
+            "bias_mw": -121.79224741221341,
+            "mae_mw": 1137.1959293652337
+          }
+        }
+      },
+      "clean": {
+        "expected": 89424,
+        "missing_timestamps": 0,
+        "negative_net": 0,
+        "null_values": 0,
+        "paired": 89424,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -156.108805411161,
+            "mae_mw": 1160.8375656491446
+          },
+          "joint": {
+            "bias_mw": -140.10061727823972,
+            "mae_mw": 1134.5546369240158
+          },
+          "national": {
+            "bias_mw": -120.50707627190502,
+            "mae_mw": 1135.7399346423063
+          }
+        }
+      },
+      "flagged": {
+        "expected": 1296,
+        "missing_timestamps": 0,
+        "negative_net": 0,
+        "null_values": 0,
+        "paired": 1296,
+        "weekly_mean": null
+      }
+    },
+    "generation": {
+      "all": {
+        "expected": 493080,
+        "missing_timestamps": 0,
+        "negative_net": 932,
+        "null_values": 6716,
+        "paired": 485432,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -10.011863371615895,
+            "mae_mw": 496.51603237256023
+          },
+          "joint": {
+            "bias_mw": -6.942499590223716,
+            "mae_mw": 496.4681145774481
+          },
+          "national": {
+            "bias_mw": -7.260507031650644,
+            "mae_mw": 492.3739839688021
+          }
+        }
+      },
+      "clean": {
+        "expected": 486018,
+        "missing_timestamps": 0,
+        "negative_net": 908,
+        "null_values": 6589,
+        "paired": 478521,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -8.538307896151704,
+            "mae_mw": 495.7477201175278
+          },
+          "joint": {
+            "bias_mw": -5.551502651394039,
+            "mae_mw": 495.61288986569264
+          },
+          "national": {
+            "bias_mw": -5.943459650902091,
+            "mae_mw": 491.7803249801055
+          }
+        }
+      },
+      "flagged": {
+        "expected": 7062,
+        "missing_timestamps": 0,
+        "negative_net": 24,
+        "null_values": 127,
+        "paired": 6911,
+        "weekly_mean": null
+      }
+    }
+  },
+  "regression_by_minutes": {
+    "15": {
+      "expected": 426720,
+      "missing_timestamps": 0,
+      "negative_net": 0,
+      "null_values": 6701,
+      "paired": 420019,
+      "weekly_mean": {
+        "candidate": {
+          "bias_mw": -4.944135373242854,
+          "mae_mw": 529.1724713244726
+        },
+        "joint": {
+          "bias_mw": -0.3227132687111352,
+          "mae_mw": 528.898284095212
+        },
+        "national": {
+          "bias_mw": -0.5489466781942152,
+          "mae_mw": 523.934322164448
+        }
+      }
+    },
+    "30": {
+      "expected": 14784,
+      "missing_timestamps": 0,
+      "negative_net": 932,
+      "null_values": 6,
+      "paired": 13846,
+      "weekly_mean": {
+        "candidate": {
+          "bias_mw": -110.32538284633905,
+          "mae_mw": 588.6078729947651
+        },
+        "joint": {
+          "bias_mw": -110.32538284633905,
+          "mae_mw": 588.6078729947651
+        },
+        "national": {
+          "bias_mw": -110.32538284633905,
+          "mae_mw": 588.6078729947651
+        }
+      }
+    },
+    "60": {
+      "expected": 51576,
+      "missing_timestamps": 0,
+      "negative_net": 0,
+      "null_values": 9,
+      "paired": 51567,
+      "weekly_mean": {
+        "candidate": {
+          "bias_mw": -25.09484401126243,
+          "mae_mw": 208.09627473831318
+        },
+        "joint": {
+          "bias_mw": -33.722063453857885,
+          "mae_mw": 209.64461852824317
+        },
+        "national": {
+          "bias_mw": -35.312328000182625,
+          "mae_mw": 212.08475644960794
+        }
+      }
+    }
+  },
+  "schema_version": 1,
+  "seasonal": {
+    "autumn": {
+      "free_exchange": {
+        "all": {
+          "expected": 18144,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 18144,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -237.6511803775563,
+              "mae_mw": 1227.341885178866
+            },
+            "joint": {
+              "bias_mw": -232.22884090090017,
+              "mae_mw": 1186.8403590165046
+            },
+            "national": {
+              "bias_mw": -123.64828593672831,
+              "mae_mw": 1234.1311336647927
+            }
+          }
+        },
+        "clean": {
+          "expected": 17172,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 17172,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -233.05174356920105,
+              "mae_mw": 1207.387950459727
+            },
+            "joint": {
+              "bias_mw": -232.59747085935695,
+              "mae_mw": 1172.4902254517972
+            },
+            "national": {
+              "bias_mw": -118.19917764249934,
+              "mae_mw": 1235.567845287037
+            }
+          }
+        },
+        "flagged": {
+          "expected": 972,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 972,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -318.90789732516413,
+              "mae_mw": 1579.8613985503227
+            },
+            "joint": {
+              "bias_mw": -225.7163783014968,
+              "mae_mw": 1440.359385326342
+            },
+            "national": {
+              "bias_mw": -219.9158658014401,
+              "mae_mw": 1208.7492283384775
+            }
+          }
+        }
+      },
+      "generation": {
+        "all": {
+          "expected": 98952,
+          "missing_timestamps": 0,
+          "negative_net": 176,
+          "null_values": 2186,
+          "paired": 96590,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -2.274144867686732,
+              "mae_mw": 559.9504785611701
+            },
+            "joint": {
+              "bias_mw": 2.8002842066150033,
+              "mae_mw": 555.01973645644
+            },
+            "national": {
+              "bias_mw": -2.3444131823661545,
+              "mae_mw": 563.652762302974
+            }
+          }
+        },
+        "clean": {
+          "expected": 93651,
+          "missing_timestamps": 0,
+          "negative_net": 158,
+          "null_values": 2079,
+          "paired": 91414,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": 2.3353487211127115,
+              "mae_mw": 554.7840607413717
+            },
+            "joint": {
+              "bias_mw": 6.927694784906711,
+              "mae_mw": 549.9150759480069
+            },
+            "national": {
+              "bias_mw": 1.305794261002175,
+              "mae_mw": 559.3587965784482
+            }
+          }
+        },
+        "flagged": {
+          "expected": 5301,
+          "missing_timestamps": 0,
+          "negative_net": 18,
+          "null_values": 107,
+          "paired": 5176,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -83.6830024655446,
+              "mae_mw": 651.1952464473878
+            },
+            "joint": {
+              "bias_mw": -70.094443498941,
+              "mae_mw": 645.1738005441345
+            },
+            "national": {
+              "bias_mw": -66.81119510432762,
+              "mae_mw": 639.4890418125966
+            }
+          }
+        }
+      }
+    },
+    "spring": {
+      "free_exchange": {
+        "all": {
+          "expected": 18144,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 18144,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -177.06392434546294,
+              "mae_mw": 1127.6731465935927
+            },
+            "joint": {
+              "bias_mw": -155.77226601173672,
+              "mae_mw": 1108.7037168357438
+            },
+            "national": {
+              "bias_mw": -156.1101600970018,
+              "mae_mw": 1103.7964790123458
+            }
+          }
+        },
+        "clean": {
+          "expected": 18036,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 18036,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -177.6957165293901,
+              "mae_mw": 1126.3872018071716
+            },
+            "joint": {
+              "bias_mw": -156.27656323558165,
+              "mae_mw": 1107.304182649575
+            },
+            "national": {
+              "bias_mw": -156.54496921712132,
+              "mae_mw": 1101.3240194721668
+            }
+          }
+        },
+        "flagged": {
+          "expected": 108,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 108,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -71.55462962962966,
+              "mae_mw": 1342.425925925926
+            },
+            "joint": {
+              "bias_mw": -71.55462962962966,
+              "mae_mw": 1342.425925925926
+            },
+            "national": {
+              "bias_mw": -83.49703703703699,
+              "mae_mw": 1516.6972222222228
+            }
+          }
+        }
+      },
+      "generation": {
+        "all": {
+          "expected": 97272,
+          "missing_timestamps": 0,
+          "negative_net": 192,
+          "null_values": 1017,
+          "paired": 96063,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -21.376364433795764,
+              "mae_mw": 445.42196244527804
+            },
+            "joint": {
+              "bias_mw": -18.11338409440674,
+              "mae_mw": 434.9022791936903
+            },
+            "national": {
+              "bias_mw": -16.785393488648058,
+              "mae_mw": 438.03457225530684
+            }
+          }
+        },
+        "clean": {
+          "expected": 96693,
+          "missing_timestamps": 0,
+          "negative_net": 190,
+          "null_values": 1016,
+          "paired": 95487,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -20.566591325151308,
+              "mae_mw": 446.0240985943579
+            },
+            "joint": {
+              "bias_mw": -17.28392792235587,
+              "mae_mw": 435.246745531423
+            },
+            "national": {
+              "bias_mw": -15.91531270958349,
+              "mae_mw": 438.4723586473713
+            }
+          }
+        },
+        "flagged": {
+          "expected": 579,
+          "missing_timestamps": 0,
+          "negative_net": 2,
+          "null_values": 1,
+          "paired": 576,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -155.61734503298612,
+              "mae_mw": 345.6022151064272
+            },
+            "joint": {
+              "bias_mw": -155.61734503298612,
+              "mae_mw": 377.7980132369374
+            },
+            "national": {
+              "bias_mw": -161.02394097222225,
+              "mae_mw": 365.4600770833334
+            }
+          }
+        }
+      }
+    },
+    "summer": {
+      "free_exchange": {
+        "all": {
+          "expected": 54432,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 54432,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -123.61468488048179,
+              "mae_mw": 1158.513315502517
+            },
+            "joint": {
+              "bias_mw": -104.43528580383567,
+              "mae_mw": 1132.8186621446937
+            },
+            "national": {
+              "bias_mw": -109.73426367577898,
+              "mae_mw": 1116.0173447163434
+            }
+          }
+        },
+        "clean": {
+          "expected": 54216,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 54216,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -123.2655223190713,
+              "mae_mw": 1156.804225326275
+            },
+            "joint": {
+              "bias_mw": -103.87635076541999,
+              "mae_mw": 1130.9929255062355
+            },
+            "national": {
+              "bias_mw": -109.26374483330147,
+              "mae_mw": 1113.935936150776
+            }
+          }
+        },
+        "flagged": {
+          "expected": 216,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 216,
+          "weekly_mean": null
+        }
+      },
+      "generation": {
+        "all": {
+          "expected": 296856,
+          "missing_timestamps": 0,
+          "negative_net": 564,
+          "null_values": 3513,
+          "paired": 292779,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -8.802935852198994,
+              "mae_mw": 492.40257361878434
+            },
+            "joint": {
+              "bias_mw": -6.466466021108947,
+              "mae_mw": 497.47285241237006
+            },
+            "national": {
+              "bias_mw": -5.72424282907967,
+              "mae_mw": 486.7275284285766
+            }
+          }
+        },
+        "clean": {
+          "expected": 295674,
+          "missing_timestamps": 0,
+          "negative_net": 560,
+          "null_values": 3494,
+          "paired": 291620,
+          "weekly_mean": {
+            "candidate": {
+              "bias_mw": -8.153432292239973,
+              "mae_mw": 492.6434804173031
+            },
+            "joint": {
+              "bias_mw": -5.800426706507013,
+              "mae_mw": 497.6342092830111
+            },
+            "national": {
+              "bias_mw": -5.03592660197638,
+              "mae_mw": 487.0234898915693
+            }
+          }
+        },
+        "flagged": {
+          "expected": 1182,
+          "missing_timestamps": 0,
+          "negative_net": 4,
+          "null_values": 19,
+          "paired": 1159,
+          "weekly_mean": null
+        }
+      }
+    },
+    "winter": null
+  },
+  "selection_unchanged": true,
+  "separate_march": {
+    "free_exchange": {
+      "all": {
+        "expected": 18144,
+        "missing_timestamps": 0,
+        "negative_net": 0,
+        "null_values": 0,
+        "paired": 18144,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -82.19829060138483,
+            "mae_mw": 1437.653801402091
+          },
+          "joint": {
+            "bias_mw": -73.8503793101546,
+            "mae_mw": 1393.017184296129
+          },
+          "national": {
+            "bias_mw": -63.40355831128738,
+            "mae_mw": 1380.8783923059966
+          }
+        }
+      },
+      "clean": {
+        "expected": 17874,
+        "missing_timestamps": 0,
+        "negative_net": 0,
+        "null_values": 0,
+        "paired": 17874,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -83.05149570863338,
+            "mae_mw": 1435.4330761250976
+          },
+          "joint": {
+            "bias_mw": -74.23793172081419,
+            "mae_mw": 1390.9670759726841
+          },
+          "national": {
+            "bias_mw": -64.0325207116481,
+            "mae_mw": 1378.86953657827
+          }
+        }
+      },
+      "flagged": {
+        "expected": 270,
+        "missing_timestamps": 0,
+        "negative_net": 0,
+        "null_values": 0,
+        "paired": 270,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -25.71611250152993,
+            "mae_mw": 1584.6658147390444
+          },
+          "joint": {
+            "bias_mw": -48.19440972448954,
+            "mae_mw": 1528.734355308194
+          },
+          "national": {
+            "bias_mw": -21.76624740740728,
+            "mae_mw": 1513.8646414814814
+          }
+        }
+      }
+    },
+    "generation": {
+      "all": {
+        "expected": 100632,
+        "missing_timestamps": 0,
+        "negative_net": 193,
+        "null_values": 1764,
+        "paired": 98675,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -9.273030331765122,
+            "mae_mw": 569.4139403694106
+          },
+          "joint": {
+            "bias_mw": -6.588442702334323,
+            "mae_mw": 573.8658888469408
+          },
+          "national": {
+            "bias_mw": -7.0494625646482385,
+            "mae_mw": 594.6634068038173
+          }
+        }
+      },
+      "clean": {
+        "expected": 99032,
+        "missing_timestamps": 0,
+        "negative_net": 190,
+        "null_values": 1730,
+        "paired": 97112,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -9.407121789823787,
+            "mae_mw": 569.8142278761889
+          },
+          "joint": {
+            "bias_mw": -6.676394073558204,
+            "mae_mw": 574.0459517953486
+          },
+          "national": {
+            "bias_mw": -7.037817989652252,
+            "mae_mw": 595.1479722857229
+          }
+        }
+      },
+      "flagged": {
+        "expected": 1600,
+        "missing_timestamps": 0,
+        "negative_net": 3,
+        "null_values": 34,
+        "paired": 1563,
+        "weekly_mean": {
+          "candidate": {
+            "bias_mw": -0.94168696964528,
+            "mae_mw": 544.5433579265167
+          },
+          "joint": {
+            "bias_mw": -1.1238658870472011,
+            "mae_mw": 562.6782541407418
+          },
+          "national": {
+            "bias_mw": -7.77296094405346,
+            "mae_mw": 564.5564822492358
+          }
+        }
+      }
+    }
+  },
+  "trial_eligible": false,
+  "use": "historical_native_frequency_sensitivity",
+  "weeks": {
+    "august": {
+      "diagnostic_quarters": 0,
+      "excluded_pairs": [
+        [
+          "NO",
+          "Others"
+        ]
+      ],
+      "nonproxy_generation": {
+        "all": {
+          "complete": false,
+          "expected": 99456,
+          "losses": {
+            "candidate": {
+              "bias_mw": -20.318751301581038,
+              "mae_mw": 455.0839867923751
+            },
+            "joint": {
+              "bias_mw": -17.277896683968567,
+              "mae_mw": 454.6406820736519
+            },
+            "national": {
+              "bias_mw": -17.27887499719958,
+              "mae_mw": 459.78545707477525
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 188,
+          "null_values": 1067,
+          "paired": 98201
+        },
+        "clean": {
+          "complete": false,
+          "expected": 99456,
+          "losses": {
+            "candidate": {
+              "bias_mw": -20.318751301581038,
+              "mae_mw": 455.0839867923751
+            },
+            "joint": {
+              "bias_mw": -17.277896683968567,
+              "mae_mw": 454.6406820736519
+            },
+            "national": {
+              "bias_mw": -17.27887499719958,
+              "mae_mw": 459.78545707477525
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 188,
+          "null_values": 1067,
+          "paired": 98201
+        },
+        "flagged": {
+          "complete": false,
+          "expected": 0,
+          "losses": {
+            "candidate": {
+              "bias_mw": null,
+              "mae_mw": null
+            },
+            "joint": {
+              "bias_mw": null,
+              "mae_mw": null
+            },
+            "national": {
+              "bias_mw": null,
+              "mae_mw": null
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 0
+        }
+      },
+      "series_per_cadence": {
+        "15": 128,
+        "30": 9,
+        "60": 62
+      }
+    },
+    "july": {
+      "diagnostic_quarters": 0,
+      "excluded_pairs": [
+        [
+          "NO",
+          "Others"
+        ],
+        [
+          "SI",
+          "Fossil oil"
+        ]
+      ],
+      "nonproxy_generation": {
+        "all": {
+          "complete": false,
+          "expected": 98112,
+          "losses": {
+            "candidate": {
+              "bias_mw": 1.2537621936001824,
+              "mae_mw": 535.5393282464643
+            },
+            "joint": {
+              "bias_mw": 2.166176116998119,
+              "mae_mw": 556.0786307158367
+            },
+            "national": {
+              "bias_mw": 3.996278141697412,
+              "mae_mw": 525.0703053297023
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 180,
+          "null_values": 1360,
+          "paired": 96572
+        },
+        "clean": {
+          "complete": false,
+          "expected": 98112,
+          "losses": {
+            "candidate": {
+              "bias_mw": 1.2537621936001824,
+              "mae_mw": 535.5393282464643
+            },
+            "joint": {
+              "bias_mw": 2.166176116998119,
+              "mae_mw": 556.0786307158367
+            },
+            "national": {
+              "bias_mw": 3.996278141697412,
+              "mae_mw": 525.0703053297023
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 180,
+          "null_values": 1360,
+          "paired": 96572
+        },
+        "flagged": {
+          "complete": false,
+          "expected": 0,
+          "losses": {
+            "candidate": {
+              "bias_mw": null,
+              "mae_mw": null
+            },
+            "joint": {
+              "bias_mw": null,
+              "mae_mw": null
+            },
+            "national": {
+              "bias_mw": null,
+              "mae_mw": null
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 0
+        }
+      },
+      "series_per_cadence": {
+        "15": 127,
+        "30": 8,
+        "60": 60
+      }
+    },
+    "march": {
+      "diagnostic_quarters": 10,
+      "excluded_pairs": [
+        [
+          "NO",
+          "Others"
+        ]
+      ],
+      "nonproxy_generation": {
+        "all": {
+          "complete": false,
+          "expected": 100632,
+          "losses": {
+            "candidate": {
+              "bias_mw": -9.273030331765122,
+              "mae_mw": 569.4139403694106
+            },
+            "joint": {
+              "bias_mw": -6.588442702334323,
+              "mae_mw": 573.8658888469408
+            },
+            "national": {
+              "bias_mw": -7.0494625646482385,
+              "mae_mw": 594.6634068038173
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 193,
+          "null_values": 1764,
+          "paired": 98675
+        },
+        "clean": {
+          "complete": false,
+          "expected": 99032,
+          "losses": {
+            "candidate": {
+              "bias_mw": -9.407121789823787,
+              "mae_mw": 569.8142278761889
+            },
+            "joint": {
+              "bias_mw": -6.676394073558204,
+              "mae_mw": 574.0459517953486
+            },
+            "national": {
+              "bias_mw": -7.037817989652252,
+              "mae_mw": 595.1479722857229
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 190,
+          "null_values": 1730,
+          "paired": 97112
+        },
+        "flagged": {
+          "complete": false,
+          "expected": 1600,
+          "losses": {
+            "candidate": {
+              "bias_mw": -0.94168696964528,
+              "mae_mw": 544.5433579265167
+            },
+            "joint": {
+              "bias_mw": -1.1238658870472011,
+              "mae_mw": 562.6782541407418
+            },
+            "national": {
+              "bias_mw": -7.77296094405346,
+              "mae_mw": 564.5564822492358
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 3,
+          "null_values": 34,
+          "paired": 1563
+        }
+      },
+      "series_per_cadence": {
+        "15": 130,
+        "30": 8,
+        "60": 63
+      }
+    },
+    "may": {
+      "diagnostic_quarters": 4,
+      "excluded_pairs": [
+        [
+          "NO",
+          "Others"
+        ]
+      ],
+      "nonproxy_generation": {
+        "all": {
+          "complete": false,
+          "expected": 97272,
+          "losses": {
+            "candidate": {
+              "bias_mw": -21.376364433795764,
+              "mae_mw": 445.42196244527804
+            },
+            "joint": {
+              "bias_mw": -18.11338409440674,
+              "mae_mw": 434.9022791936903
+            },
+            "national": {
+              "bias_mw": -16.785393488648058,
+              "mae_mw": 438.03457225530684
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 192,
+          "null_values": 1017,
+          "paired": 96063
+        },
+        "clean": {
+          "complete": false,
+          "expected": 96693,
+          "losses": {
+            "candidate": {
+              "bias_mw": -20.566591325151308,
+              "mae_mw": 446.0240985943579
+            },
+            "joint": {
+              "bias_mw": -17.28392792235587,
+              "mae_mw": 435.246745531423
+            },
+            "national": {
+              "bias_mw": -15.91531270958349,
+              "mae_mw": 438.4723586473713
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 190,
+          "null_values": 1016,
+          "paired": 95487
+        },
+        "flagged": {
+          "complete": false,
+          "expected": 579,
+          "losses": {
+            "candidate": {
+              "bias_mw": -155.61734503298612,
+              "mae_mw": 345.6022151064272
+            },
+            "joint": {
+              "bias_mw": -155.61734503298612,
+              "mae_mw": 377.7980132369374
+            },
+            "national": {
+              "bias_mw": -161.02394097222225,
+              "mae_mw": 365.4600770833334
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 2,
+          "null_values": 1,
+          "paired": 576
+        }
+      },
+      "series_per_cadence": {
+        "15": 126,
+        "30": 8,
+        "60": 59
+      }
+    },
+    "november": {
+      "diagnostic_quarters": 36,
+      "excluded_pairs": [
+        [
+          "DK",
+          "Biomass"
+        ],
+        [
+          "DK",
+          "Fossil gas"
+        ],
+        [
+          "DK",
+          "Fossil oil"
+        ],
+        [
+          "DK",
+          "Solar"
+        ],
+        [
+          "DK",
+          "Waste"
+        ],
+        [
+          "DK",
+          "Wind offshore"
+        ],
+        [
+          "DK",
+          "Wind onshore"
+        ],
+        [
+          "IT",
+          "Fossil coal-derived gas"
+        ],
+        [
+          "NO",
+          "Others"
+        ],
+        [
+          "NO",
+          "Wind offshore"
+        ]
+      ],
+      "nonproxy_generation": {
+        "all": {
+          "complete": false,
+          "expected": 98952,
+          "losses": {
+            "candidate": {
+              "bias_mw": -2.274144867686732,
+              "mae_mw": 559.9504785611701
+            },
+            "joint": {
+              "bias_mw": 2.8002842066150033,
+              "mae_mw": 555.01973645644
+            },
+            "national": {
+              "bias_mw": -2.3444131823661545,
+              "mae_mw": 563.652762302974
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 176,
+          "null_values": 2186,
+          "paired": 96590
+        },
+        "clean": {
+          "complete": false,
+          "expected": 93651,
+          "losses": {
+            "candidate": {
+              "bias_mw": 2.3353487211127115,
+              "mae_mw": 554.7840607413717
+            },
+            "joint": {
+              "bias_mw": 6.927694784906711,
+              "mae_mw": 549.9150759480069
+            },
+            "national": {
+              "bias_mw": 1.305794261002175,
+              "mae_mw": 559.3587965784482
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 158,
+          "null_values": 2079,
+          "paired": 91414
+        },
+        "flagged": {
+          "complete": false,
+          "expected": 5301,
+          "losses": {
+            "candidate": {
+              "bias_mw": -83.6830024655446,
+              "mae_mw": 651.1952464473878
+            },
+            "joint": {
+              "bias_mw": -70.094443498941,
+              "mae_mw": 645.1738005441345
+            },
+            "national": {
+              "bias_mw": -66.81119510432762,
+              "mae_mw": 639.4890418125966
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 18,
+          "null_values": 107,
+          "paired": 5176
+        }
+      },
+      "series_per_cadence": {
+        "15": 126,
+        "30": 10,
+        "60": 65
+      }
+    },
+    "summer_trade": {
+      "diagnostic_quarters": 8,
+      "excluded_pairs": [
+        [
+          "NO",
+          "Others"
+        ]
+      ],
+      "nonproxy_generation": {
+        "all": {
+          "complete": false,
+          "expected": 99288,
+          "losses": {
+            "candidate": {
+              "bias_mw": -7.343818448616128,
+              "mae_mw": 486.58440581751375
+            },
+            "joint": {
+              "bias_mw": -4.287677496356394,
+              "mae_mw": 481.69924444762165
+            },
+            "national": {
+              "bias_mw": -3.8901316317368417,
+              "mae_mw": 475.3268228812522
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 196,
+          "null_values": 1086,
+          "paired": 98006
+        },
+        "clean": {
+          "complete": false,
+          "expected": 98106,
+          "losses": {
+            "candidate": {
+              "bias_mw": -5.395307768739065,
+              "mae_mw": 487.3071262130701
+            },
+            "joint": {
+              "bias_mw": -2.289559552550589,
+              "mae_mw": 482.1833150595448
+            },
+            "national": {
+              "bias_mw": -1.8251829504269725,
+              "mae_mw": 476.2147072702304
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 192,
+          "null_values": 1067,
+          "paired": 96847
+        },
+        "flagged": {
+          "complete": false,
+          "expected": 1182,
+          "losses": {
+            "candidate": {
+              "bias_mw": -170.16298481104394,
+              "mae_mw": 426.1932909353321
+            },
+            "joint": {
+              "bias_mw": -171.25206792237958,
+              "mae_mw": 441.24990315950805
+            },
+            "national": {
+              "bias_mw": -176.43895383951678,
+              "mae_mw": 401.13446790336496
+            }
+          },
+          "missing_timestamps": 0,
+          "negative_net": 4,
+          "null_values": 19,
+          "paired": 1159
+        }
+      },
+      "series_per_cadence": {
+        "15": 128,
+        "30": 9,
+        "60": 61
+      }
+    }
+  }
+}
