@@ -1,0 +1,292 @@
+{
+  "access_authorized": false,
+  "clock_assumption": "Europe/Brussels",
+  "component_labels_A44": {
+    "additional_whole_day_quarters": 43776,
+    "checkpoint_cells": 10944,
+    "first_checkpoint_utc": "2027-01-03T12:30:00Z",
+    "instruments": 38,
+    "last_checkpoint_utc": "2027-12-28T12:00:00Z",
+    "required_quarters": 306432,
+    "series_days": 3648
+  },
+  "component_limits_A31": {
+    "additional_whole_day_quarters": 18432,
+    "checkpoint_cells": 3072,
+    "first_checkpoint_utc": "2027-01-03T09:00:00Z",
+    "instruments": 16,
+    "last_checkpoint_utc": "2027-12-28T12:00:00Z",
+    "required_quarters": 129024,
+    "series_days": 1536
+  },
+  "design_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "historical_metadata_sha256": "b4741c551d623760562d050b90144362f8abca81702c5c6882c5e8539e9f721f",
+  "lock_before_utc": "2027-01-01T00:00:00Z",
+  "mode": "calendar_only",
+  "prior_A44": {
+    "checkpoints_registered": false,
+    "delivery_quarters_before_lock": 3456,
+    "instruments_by_role": {
+      "candidate": [
+        "SE1",
+        "SE2",
+        "SE3",
+        "SE4",
+        "NO1",
+        "NO2",
+        "NO3",
+        "NO4",
+        "NO5"
+      ],
+      "joint": [
+        "SE1",
+        "SE2",
+        "SE3",
+        "SE4"
+      ],
+      "national": []
+    },
+    "required_quarters": 72576,
+    "reserved_conflict_series_days": 198,
+    "reserved_quarters_on_full_days": {
+      "components": 9936,
+      "integrated": 360
+    },
+    "role_approved": false,
+    "series_days": 864,
+    "shared_with_component_labels_series_days": 144,
+    "shared_with_earlier_component_dates": [
+      "2027-02-22",
+      "2027-04-26",
+      "2027-06-28",
+      "2027-10-25"
+    ]
+  },
+  "schema_version": 1,
+  "source_windows_sha256": "98d0c671f35048703fb7f8afb09fd46fc0699ad0541db7b08f124a42346f2919",
+  "trial_scores": 0,
+  "weeks": {
+    "2027-01-04": {
+      "evidence_deadline_utc": "2027-02-10T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-01-03T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-01-03T12:30:00Z",
+      "last_checkpoint_utc": "2027-01-12T12:00:00Z",
+      "prior_first_date": "2026-12-28",
+      "prior_on_shared_day": 4,
+      "shared_date": "2027-01-04",
+      "trial_last_date": "2027-01-11",
+      "trial_on_shared_day": 92,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-01-04": {
+          "2027-01-04": 92
+        }
+      }
+    },
+    "2027-02-15": {
+      "evidence_deadline_utc": "2027-03-24T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-02-14T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-02-14T12:30:00Z",
+      "last_checkpoint_utc": "2027-02-23T12:00:00Z",
+      "prior_first_date": "2027-02-08",
+      "prior_on_shared_day": 4,
+      "shared_date": "2027-02-15",
+      "trial_last_date": "2027-02-22",
+      "trial_on_shared_day": 92,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-02-08": {
+          "2027-02-01": 4
+        },
+        "2027-02-15": {
+          "2027-02-15": 92
+        }
+      }
+    },
+    "2027-03-01": {
+      "evidence_deadline_utc": "2027-04-07T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-02-28T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-02-28T12:30:00Z",
+      "last_checkpoint_utc": "2027-03-09T12:00:00Z",
+      "prior_first_date": "2027-02-22",
+      "prior_on_shared_day": 4,
+      "shared_date": "2027-03-01",
+      "trial_last_date": "2027-03-08",
+      "trial_on_shared_day": 92,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-02-22": {
+          "2027-02-15": 4
+        },
+        "2027-03-01": {
+          "2027-03-01": 92
+        }
+      }
+    },
+    "2027-04-19": {
+      "evidence_deadline_utc": "2027-05-26T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-04-18T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-04-18T12:30:00Z",
+      "last_checkpoint_utc": "2027-04-27T12:00:00Z",
+      "prior_first_date": "2027-04-12",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-04-19",
+      "trial_last_date": "2027-04-26",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-04-12": {
+          "2027-04-05": 8
+        },
+        "2027-04-19": {
+          "2027-04-19": 88
+        }
+      }
+    },
+    "2027-05-03": {
+      "evidence_deadline_utc": "2027-06-09T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-05-02T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-05-02T12:30:00Z",
+      "last_checkpoint_utc": "2027-05-11T12:00:00Z",
+      "prior_first_date": "2027-04-26",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-05-03",
+      "trial_last_date": "2027-05-10",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-04-26": {
+          "2027-04-19": 8
+        },
+        "2027-05-03": {
+          "2027-05-03": 88
+        }
+      }
+    },
+    "2027-06-21": {
+      "evidence_deadline_utc": "2027-07-28T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-06-20T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-06-20T12:30:00Z",
+      "last_checkpoint_utc": "2027-06-29T12:00:00Z",
+      "prior_first_date": "2027-06-14",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-06-21",
+      "trial_last_date": "2027-06-28",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-06-14": {
+          "2027-06-07": 8
+        },
+        "2027-06-21": {
+          "2027-06-21": 88
+        }
+      }
+    },
+    "2027-07-05": {
+      "evidence_deadline_utc": "2027-08-11T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-07-04T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-07-04T12:30:00Z",
+      "last_checkpoint_utc": "2027-07-13T12:00:00Z",
+      "prior_first_date": "2027-06-28",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-07-05",
+      "trial_last_date": "2027-07-12",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-06-28": {
+          "2027-06-21": 8
+        },
+        "2027-07-05": {
+          "2027-07-05": 88
+        }
+      }
+    },
+    "2027-08-16": {
+      "evidence_deadline_utc": "2027-09-22T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-08-15T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-08-15T12:30:00Z",
+      "last_checkpoint_utc": "2027-08-24T12:00:00Z",
+      "prior_first_date": "2027-08-09",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-08-16",
+      "trial_last_date": "2027-08-23",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-08-09": {
+          "2027-08-02": 8
+        },
+        "2027-08-16": {
+          "2027-08-16": 88
+        }
+      }
+    },
+    "2027-09-06": {
+      "evidence_deadline_utc": "2027-10-13T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-09-05T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-09-05T12:30:00Z",
+      "last_checkpoint_utc": "2027-09-14T12:00:00Z",
+      "prior_first_date": "2027-08-30",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-09-06",
+      "trial_last_date": "2027-09-13",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-09-06": {
+          "2027-09-06": 88
+        }
+      }
+    },
+    "2027-10-18": {
+      "evidence_deadline_utc": "2027-11-24T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-10-17T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-10-17T12:30:00Z",
+      "last_checkpoint_utc": "2027-10-26T12:00:00Z",
+      "prior_first_date": "2027-10-11",
+      "prior_on_shared_day": 8,
+      "shared_date": "2027-10-18",
+      "trial_last_date": "2027-10-25",
+      "trial_on_shared_day": 88,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-10-11": {
+          "2027-10-04": 8
+        },
+        "2027-10-18": {
+          "2027-10-18": 88
+        }
+      }
+    },
+    "2027-11-01": {
+      "evidence_deadline_utc": "2027-12-08T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-10-31T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-10-31T12:30:00Z",
+      "last_checkpoint_utc": "2027-11-09T12:00:00Z",
+      "prior_first_date": "2027-10-25",
+      "prior_on_shared_day": 4,
+      "shared_date": "2027-11-01",
+      "trial_last_date": "2027-11-08",
+      "trial_on_shared_day": 92,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-10-25": {
+          "2027-10-18": 8
+        },
+        "2027-11-01": {
+          "2027-11-01": 92
+        }
+      }
+    },
+    "2027-12-20": {
+      "evidence_deadline_utc": "2028-01-26T12:00:00Z",
+      "first_capacity_checkpoint_utc": "2027-12-19T09:00:00Z",
+      "first_price_checkpoint_utc": "2027-12-19T12:30:00Z",
+      "last_checkpoint_utc": "2027-12-28T12:00:00Z",
+      "prior_first_date": "2027-12-13",
+      "prior_on_shared_day": 4,
+      "shared_date": "2027-12-20",
+      "trial_last_date": "2027-12-27",
+      "trial_on_shared_day": 92,
+      "whole_prior_day_conflicts_per_zone": {
+        "2027-12-13": {
+          "2027-12-06": 4
+        },
+        "2027-12-20": {
+          "2027-12-20": 92
+        }
+      }
+    }
+  }
+}
