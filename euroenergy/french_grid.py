@@ -117,7 +117,8 @@ def _solve(grid, inputs, cuts):
     }
 
 
-def snapshots(root, allocations, output, window, panel):
+def snapshot_inputs(root, allocations, window, panel):
+    """Reconstruct both frozen dispatches without loading any metered flows."""
     directory, files = joint(root, window)
     for name in ("summary.json", "generation_dispatch.csv", "zonal_clearing.csv"):
         if _sha256(directory / name) != files[name]:
@@ -139,16 +140,13 @@ def snapshots(root, allocations, output, window, panel):
         return pd.read_csv(directory / name, float_precision="round_trip", parse_dates=["utc_start"])
 
     offers, zonal = table("generation_dispatch.csv"), table("zonal_clearing.csv")
-    data = {"branches": len(grid.branches), "buses": len(grid.buses),
-            "paths": {k: int(np.abs(v).sum()) for k, v in cuts.items()},
-            "grid_branches_sha256": _sha256(directory / "grid_branches.csv"), "samples": []}
-    flows = []
+    times = {}
     for i in range(48, len(clock), 96):
         stamp = clock[i]
         chosen = offers.loc[offers.utc_start.eq(stamp)]
         clearing = zonal.loc[zonal.utc_start.eq(stamp)].set_index("area", verify_integrity=True)
         reference = _original(grid, chosen, clearing)
-        sample = {"utc_start": stamp.isoformat()}
+        times[stamp] = {}
         for case, arrays in inputs.items():
             replacement = tuple(x[i] for x in arrays)
             if case == CASES[0]:
@@ -157,8 +155,21 @@ def snapshots(root, allocations, output, window, panel):
                 values = reference
             else:
                 values = replace_fr(reference, positions, replacement)
+            times[stamp][case] = values
+    return grid, cuts, times, archived, _sha256(directory / "grid_branches.csv")
+
+
+def snapshots(root, allocations, output, window, panel):
+    grid, cuts, times, archived, original_hash = snapshot_inputs(root, allocations, window, panel)
+    data = {"branches": len(grid.branches), "buses": len(grid.buses),
+            "paths": {k: int(np.abs(v).sum()) for k, v in cuts.items()},
+            "grid_branches_sha256": original_hash, "samples": []}
+    flows = []
+    for i, (stamp, dispatches) in enumerate(times.items()):
+        sample = {"utc_start": stamp.isoformat()}
+        for case, values in dispatches.items():
             flow, sample[case] = _solve(grid, values, cuts)
-            if i == 48 and case == CASES[0]:
+            if i == 0 and case == CASES[0]:
                 data["max_control_gap_mw"] = _match(flow, archived.constrained_flow_mw, "First constrained grid")
                 print("Archived control maximum difference MW", data["max_control_gap_mw"], flush=True)
             flows.append(flow.values)
@@ -166,7 +177,7 @@ def snapshots(root, allocations, output, window, panel):
         data["samples"].append(sample)
     path = output / (window + ".npz")
     np.savez_compressed(path, branches=np.asarray(grid.branches.index, dtype=str), cases=np.asarray(CASES[:2]),
-                        utc_start_ns=clock[48::96].as_unit("ns").asi8,
+                        utc_start_ns=pd.DatetimeIndex(times).as_unit("ns").asi8,
                         flow_mw=np.stack(flows).reshape(7, 2, -1))
     data["flows_sha256"] = _sha256(path)
     return data

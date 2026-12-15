@@ -277,7 +277,7 @@ def _dispatch_lp(grid, injections, up_limit, down_limit, load, enforce_thermal, 
 
 def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_thermal, *,
                       border_anchor=None, anchor_redispatch_allowance_pct=0.0, hvdc_setpoints=None,
-                      prefer_ipm=False):
+                      prefer_ipm=False, solver_log=None):
     """Find feasible flows with minimum energy adjustments from the schedule."""
     if (not np.isfinite(anchor_redispatch_allowance_pct) or anchor_redispatch_allowance_pct < 0
             or (border_anchor is None and anchor_redispatch_allowance_pct != 0)):
@@ -287,7 +287,7 @@ def physical_dispatch(grid, injections, up_limit, down_limit, load, enforce_ther
     objective, constraints, incidence = _dispatch_lp(
         grid, injections, up_limit, down_limit, load, enforce_thermal, hvdc_setpoints,
     )
-    solution = _solve_grid_lp(objective, **constraints, prefer_ipm=prefer_ipm)
+    solution = _solve_grid_lp(objective, **constraints, prefer_ipm=prefer_ipm, solver_log=solver_log)
     if border_anchor is not None:
         solution = _closest_border_schedule(
             solution, constraints["A_eq"], constraints["b_eq"], constraints["bounds"],
