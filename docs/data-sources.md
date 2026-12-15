@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [five independent register studies](independent-configuration.md) use 252 ENTSO-E A95/B11 documents and two [Terna statistics products](https://www.terna.it/it/sistema-elettrico/statistiche/pubblicazioni-statistiche) to check facility identity, capacity scale and dated bus candidates. [Fifteen initial HTTP 599 responses](independent-configuration.md#scope-and-acquisition) were recovered. [Six Italian dates](independent-configuration.md#capacity-quality-and-exclusions) remain unsuitable for capacity comparisons. See the [reviewed inventory](benchmarks/source-inventory-independent-configuration-2026.json).
+
 The [Italian generation location audit](italian-locations.md) uses Istat's 1 January 2026 generalized and detailed municipal boundaries, the 21 February municipality list and the 377-entry Sardinian correspondence. The [source receipt and coverage](benchmarks/italian-locations-2026.json) bind all four inputs to the March A95 snapshot and grid. The archive is retrospective. The location encoding and physical connection remain unverified.
 
 The [dated market and planning checks](planning-bridge.md#dated-planning-links-for-independent-replays) verify the 18 priority bidding zones in nine independent windows. The [four additional national panels](source-inventory.md#four-additional-national-comparisons) trace reporting-country trade to schedules and metered flows and compare late-November British demand from NESO and Elexon. All are retrospective.

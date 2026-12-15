@@ -1,5 +1,7 @@
 # Cross-source evidence for European electricity studies
 
+The [latest inventory](benchmarks/source-inventory-independent-configuration-2026.json) checks 16,333 records. The [independent production register comparison](independent-configuration.md) adds 252 A95/B11 documents to the four additional national panels. It separates raw quantities from screened capacity and excludes 42 Italian documents with inconsistent scale from quantitative use. No source is eligible for day-ahead forecast training in this inventory.
+
 The [December 2026 inventory](benchmarks/source-inventory-2026.json) checks the source chain for historical replay, DE-LU forecast development and the continuous planning case. The common schema is `euroenergy.source/1`. Its 6,581 records count different kinds of evidence. A weather feature for one day, an outage segment at one cutoff, a market document and a group of annual profiles each count as one record. The total cannot measure European data completeness.
 
 | Evidence | What the check establishes | Remaining limits |

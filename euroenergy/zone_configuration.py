@@ -158,10 +158,12 @@ def snapshot(raw, zone, day, receipt):
     return versions, by_date, counts
 
 
-def stable_period(first, last, versions):
+def stable_period(first, last, versions, *, start=START, end=END):
     """Restrict the weekly panel to unchanged records, including the end-date check."""
-    projected = resolve(versions, END)
-    changes = {r["resource_eic"] for r in versions if START <= r["effective_date"] <= END}
+    if (date.fromisoformat(end)-date.fromisoformat(start)).days != 7:
+        raise ValueError("Expected one week between dated registers")
+    projected = resolve(versions, end)
+    changes = {r["resource_eic"] for r in versions if start <= r["effective_date"] <= end}
     disagreement = {k for k in set(projected) | set(last) if projected.get(k) != last.get(k)}
     stable = {k: v for k, v in first.items() if k not in changes | disagreement and v == last.get(k)}
     return stable, {"changed_in_interval": sorted(changes),
@@ -183,7 +185,13 @@ def validate(row):
     zone, = row["areas"]
     day = row["implementation_date"]
     counts = row["counts"]
-    if (zone not in ZONES or day not in DATES or row["series_id"] != day or row["receipt_sha256"] not in (RECEIPT, RETRY)
+    if "independent_registry_sha256" in row:
+        from euroenergy.independent_configuration import validate_source
+
+        validate_source(row)
+    elif day not in DATES or row["receipt_sha256"] not in (RECEIPT, RETRY):
+        raise ValueError("Unverified register date or receipt")
+    if (zone not in ZONES or row["series_id"] != day
             or row["dataset"] != "A95/B11" or row["terms"] != TERMS or row["usage"] != "historical_mapping"
             or row["availability_basis"] != "retrospective_capture" or row["native_minutes"] is not None
             or row["zone_eic"] != BIDDING_ZONE_EIC[zone] or not row["document"]

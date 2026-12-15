@@ -1,5 +1,7 @@
 # Dated generation registers for 18 bidding zones
 
+The [five later studies](independent-configuration.md) extend the comparison to 14 additional dates. A separate Italian capacity scale check excludes the August and November registers from screened quantitative results, including otherwise consistent unit ratings. The March evidence below retains its original scope.
+
 The [verified register inventory](benchmarks/source-inventory-zone-configuration-2026.json) links 478 facilities to 18 bidding zones and 18 planning areas on 23 March 2026. All 54 requested ENTSO-E A95/B11 responses are present after two retries. The opening register lists 652 distinct generating units. **306 of the 475 facilities with stable records** pass the additional unit capacity and technology checks. These 306 account for 580 generating units and 95,037.5 MW. This is a conservative set of internally consistent ratings. Operating status, outage-adjusted capacity, historical dispatch and injection points require independent evidence.
 
 ## Coverage by area
