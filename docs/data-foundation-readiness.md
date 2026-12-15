@@ -2,6 +2,8 @@
 
 Assessment as of 15 December 2026. Historical comparisons are reproducible for the listed periods. The data foundation remains under development. The [pilot release criteria](pilot-validation.md) are separate and unchanged.
 
+The [European evidence report](european-evidence.md) and [machine-readable tables](benchmarks/european-evidence-2026.json) connect price coverage, generation, grid assignments and planning references. Across five independent weeks the joint reconstruction lowered price MAE from €73.29 to €71.56/MWh but increased domestic spread MAE from €19.07 to €19.52/MWh. Both differences held in every week.
+
 ## What can be used
 
 | Use | Verified evidence | Limitation |

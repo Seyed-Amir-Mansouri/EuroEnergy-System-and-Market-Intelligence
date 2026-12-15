@@ -1,0 +1,6316 @@
+{
+  "areas": {
+    "AL": {
+      "eic": "10YAL-KESH-----5",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": "AL",
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": true,
+      "price_minutes": null,
+      "reasons": [
+        "grid_only",
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "AT": {
+      "eic": "10YAT-APG------L",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 80.45929464285713,
+          "joint_minus_national": -0.39868452380953556,
+          "national": 80.85797916666667
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 79.6508484299517,
+          "joint_minus_national": -0.3821195652173941,
+          "national": 80.03296799516909
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "AT",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "BA": {
+      "eic": "10YBA-JPCC-----D",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": "BA",
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": false,
+      "price_minutes": null,
+      "reasons": [
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "BE": {
+      "eic": "10YBE----------2",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 69.03937797619048,
+          "joint_minus_national": -0.5057916666666671,
+          "national": 69.54516964285715
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 68.51072161835748,
+          "joint_minus_national": -0.4907789855072622,
+          "national": 69.00150060386474
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "BE",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "BG": {
+      "eic": "10YCA-BULGARIA-R",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 82.17126488095238,
+          "joint_minus_national": -0.38236904761903645,
+          "national": 82.55363392857141
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 81.08183574879229,
+          "joint_minus_national": -0.3655676328502153,
+          "national": 81.4474033816425
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "BG",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "CH": {
+      "eic": "10YCH-SWISSGRIDZ",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "approximated",
+      "market_area": "CH",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 60,
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "split_market": null
+    },
+    "CY": {
+      "eic": "10YCY-1001A0003J",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": null,
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": true,
+      "price_minutes": null,
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "CZ": {
+      "eic": "10YCZ-CEPS-----N",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 74.79420238095238,
+          "joint_minus_national": -0.3297738095238003,
+          "national": 75.12397619047618
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 74.22111413043478,
+          "joint_minus_national": -0.3122101449275334,
+          "national": 74.53332427536232
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "CZ",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "DE-LU": {
+      "eic": "10Y1001A1001A82H",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 68.68499702380953,
+          "joint_minus_national": -0.5744166666666501,
+          "national": 69.25941369047618
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 68.12521437198066,
+          "joint_minus_national": -0.5603985507246563,
+          "national": 68.68561292270532
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "DE-LU",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "DK1": {
+      "eic": "10YDK-1--------W",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 65.25093452380952,
+          "joint_minus_national": -1.2803154761904807,
+          "national": 66.53125
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 64.65071859903381,
+          "joint_minus_national": -1.27290458937199,
+          "national": 65.9236231884058
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "DK1",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 12,
+            "facility_only": 3,
+            "no_annual_record": 1
+          },
+          "discrepancies": {},
+          "exact_positive": 15,
+          "exact_positive_mw": 4412.2,
+          "exactly_thousandfold": 0,
+          "resources": 16,
+          "without_reconciled_units": 3,
+          "without_reconciled_units_mw": 1529.1
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10Y1001A1001A796"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 43,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 5412.2,
+              "reconciled_facilities": 12,
+              "reconciled_mw": 2883.1,
+              "reconciled_units": 12,
+              "units": 16
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 43,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 5412.2,
+              "reconciled_facilities": 12,
+              "reconciled_mw": 2883.1,
+              "reconciled_units": 12,
+              "units": 16
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 43,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 5412.2,
+              "reconciled_facilities": 12,
+              "reconciled_mw": 2883.1,
+              "reconciled_units": 12,
+              "units": 16
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 43,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 5412.2,
+              "reconciled_facilities": 12,
+              "reconciled_mw": 2883.1,
+              "reconciled_units": 12,
+              "units": 16
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 43,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 5412.2,
+              "reconciled_facilities": 12,
+              "reconciled_mw": 2883.1,
+              "reconciled_units": 12,
+              "units": 16
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 2883.1,
+        "march_reconciled_units": 12,
+        "march_stable_facilities": 16,
+        "norway_demand_proxy": null,
+        "planning_reference": "DKW1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 82876.01101256012
+      }
+    },
+    "DK2": {
+      "eic": "10YDK-2--------M",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 75.31170089285715,
+          "joint_minus_national": 7.865052083333339,
+          "national": 67.44664880952381
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 74.75521588164251,
+          "joint_minus_national": 7.990541968599032,
+          "national": 66.76467391304348
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "DK2",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 6,
+            "facility_only": 3
+          },
+          "discrepancies": {},
+          "exact_positive": 9,
+          "exact_positive_mw": 3956.2,
+          "exactly_thousandfold": 0,
+          "resources": 9,
+          "without_reconciled_units": 3,
+          "without_reconciled_units_mw": 1304.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10Y1001A1001A796"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 9,
+              "known_facility_mw": 3956.2,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 2652.2,
+              "reconciled_units": 8,
+              "units": 13
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 9,
+              "known_facility_mw": 3956.2,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 2652.2,
+              "reconciled_units": 8,
+              "units": 13
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 9,
+              "known_facility_mw": 3956.2,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 2652.2,
+              "reconciled_units": 8,
+              "units": 13
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 9,
+              "known_facility_mw": 3956.2,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 2652.2,
+              "reconciled_units": 8,
+              "units": 13
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 9,
+              "known_facility_mw": 3956.2,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 2652.2,
+              "reconciled_units": 8,
+              "units": 13
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 2652.2,
+        "march_reconciled_units": 8,
+        "march_stable_facilities": 9,
+        "norway_demand_proxy": null,
+        "planning_reference": "DKE1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 101220.95311232023
+      }
+    },
+    "EE": {
+      "eic": "10Y1001A1001A39I",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 57.89247619047618,
+          "joint_minus_national": -7.8000565476190715,
+          "national": 65.69253273809525
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 57.603131038647334,
+          "joint_minus_national": -7.879556159420304,
+          "national": 65.48268719806764
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "EE",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "ES": {
+      "eic": "10YES-REE------0",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 50.77851488095238,
+          "joint_minus_national": -0.06477380952381395,
+          "national": 50.84328869047619
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 50.57392814009661,
+          "joint_minus_national": -0.043369565217396655,
+          "national": 50.61729770531401
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "ES",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "FI": {
+      "eic": "10YFI-1--------U",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 54.56860863095239,
+          "joint_minus_national": -10.98903124999999,
+          "national": 65.55763988095238
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 54.706828200483095,
+          "joint_minus_national": -10.936909722222218,
+          "national": 65.64373792270531
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "FI",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "FR": {
+      "eic": "10YFR-RTE------C",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 61.222479166666666,
+          "joint_minus_national": -0.06133333333333013,
+          "national": 61.283812499999996
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 60.5716847826087,
+          "joint_minus_national": -0.039879227053134514,
+          "national": 60.61156400966183
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "FR",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "GB": {
+      "eic": "10YGB----------A",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": "GB",
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": false,
+      "price_minutes": null,
+      "reasons": [
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "GR": {
+      "eic": "10YGR-HTSO-----Y",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 77.26478273809524,
+          "joint_minus_national": -0.372601190476189,
+          "national": 77.63738392857142
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 76.11850241545893,
+          "joint_minus_national": -0.3556582125603853,
+          "national": 76.47416062801932
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "GR",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "HR": {
+      "eic": "10YHR-HEP------M",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 82.44989732142857,
+          "joint_minus_national": -0.3619300595238144,
+          "national": 82.81182738095238
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 81.66074426328503,
+          "joint_minus_national": -0.34483242753621823,
+          "national": 82.00557669082124
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "HR",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "HU": {
+      "eic": "10YHU-MAVIR----U",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 84.47978422619047,
+          "joint_minus_national": -0.370965773809516,
+          "national": 84.85074999999999
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 83.75503472222222,
+          "joint_minus_national": -0.353999094202905,
+          "national": 84.10903381642512
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "HU",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "IE(SEM)": {
+      "eic": "10Y1001A1001A59C",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "approximated",
+      "market_area": "IE",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 60,
+      "reasons": [
+        "partial_area_proxy",
+        "coarser_native_price"
+      ],
+      "split_market": null
+    },
+    "IT-Calabria": {
+      "eic": "10Y1001C--00096J",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 97.13513095238095,
+          "joint_minus_national": 0.06269642857142799,
+          "national": 97.07243452380952
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 96.9340368357488,
+          "joint_minus_national": 0.06360507246377267,
+          "national": 96.87043176328503
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-Calabria",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 7,
+            "facility_only": 4
+          },
+          "discrepancies": {},
+          "exact_positive": 11,
+          "exact_positive_mw": 4160.0,
+          "exactly_thousandfold": 0,
+          "resources": 11,
+          "without_reconciled_units": 4,
+          "without_reconciled_units_mw": 1028.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 16,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 16,
+            "screened_register": {
+              "facilities": 11,
+              "known_facility_mw": 2357.0,
+              "reconciled_facilities": 4,
+              "reconciled_mw": 1962.0,
+              "reconciled_units": 4,
+              "units": 7
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 16,
+            "screened_register": {
+              "facilities": 5,
+              "known_facility_mw": 2357.0,
+              "reconciled_facilities": 4,
+              "reconciled_mw": 1962.0,
+              "reconciled_units": 4,
+              "units": 4
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 16,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 16,
+            "screened_register": {
+              "facilities": 11,
+              "known_facility_mw": 2357.0,
+              "reconciled_facilities": 4,
+              "reconciled_mw": 1962.0,
+              "reconciled_units": 4,
+              "units": 7
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 4,
+          "known_mw": 2055.0,
+          "reconciled_facilities": 4,
+          "reconciled_mw": 2055.0,
+          "reconciled_units": 4,
+          "units": 4
+        },
+        "march_reconciled_mw": 3132.0,
+        "march_reconciled_units": 7,
+        "march_stable_facilities": 11,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITCA",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 0.0
+      }
+    },
+    "IT-Centre-North": {
+      "eic": "10Y1001A1001A70O",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 99.41814583333333,
+          "joint_minus_national": -0.14117261904762302,
+          "national": 99.55931845238095
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 99.39702898550723,
+          "joint_minus_national": -0.14321859903382972,
+          "national": 99.54024758454106
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-Centre-North",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 4,
+            "facility_only": 4
+          },
+          "discrepancies": {},
+          "exact_positive": 8,
+          "exact_positive_mw": 2264.0,
+          "exactly_thousandfold": 0,
+          "resources": 8,
+          "without_reconciled_units": 4,
+          "without_reconciled_units_mw": 596.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 29,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 29,
+            "screened_register": {
+              "facilities": 8,
+              "known_facility_mw": 1376.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 882.0,
+              "reconciled_units": 2,
+              "units": 4
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 29,
+            "screened_register": {
+              "facilities": 5,
+              "known_facility_mw": 1376.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 882.0,
+              "reconciled_units": 2,
+              "units": 2
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 29,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 29,
+            "screened_register": {
+              "facilities": 8,
+              "known_facility_mw": 1376.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 882.0,
+              "reconciled_units": 2,
+              "units": 4
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 2,
+          "known_mw": 786.0,
+          "reconciled_facilities": 2,
+          "reconciled_mw": 786.0,
+          "reconciled_units": 2,
+          "units": 2
+        },
+        "march_reconciled_mw": 1668.0,
+        "march_reconciled_units": 4,
+        "march_stable_facilities": 8,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITCN",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 4151.907481002264
+      }
+    },
+    "IT-Centre-South": {
+      "eic": "10Y1001A1001A71M",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 97.50989583333333,
+          "joint_minus_national": 0.0001964285714421976,
+          "national": 97.50969940476189
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 97.4611231884058,
+          "joint_minus_national": 0.00019927536233410592,
+          "national": 97.46092391304346
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-Centre-South",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 21,
+            "facility_only": 10,
+            "no_annual_record": 1
+          },
+          "discrepancies": {
+            "net_mw": 1
+          },
+          "exact_positive": 31,
+          "exact_positive_mw": 11038.0,
+          "exactly_thousandfold": 0,
+          "resources": 33,
+          "without_reconciled_units": 10,
+          "without_reconciled_units_mw": 4031.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 106,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 106,
+            "screened_register": {
+              "facilities": 32,
+              "known_facility_mw": 5574.0,
+              "reconciled_facilities": 13,
+              "reconciled_mw": 5344.0,
+              "reconciled_units": 13,
+              "units": 21
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 106,
+            "screened_register": {
+              "facilities": 14,
+              "known_facility_mw": 5574.0,
+              "reconciled_facilities": 13,
+              "reconciled_mw": 5344.0,
+              "reconciled_units": 13,
+              "units": 13
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 106,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 106,
+            "screened_register": {
+              "facilities": 32,
+              "known_facility_mw": 5574.0,
+              "reconciled_facilities": 13,
+              "reconciled_mw": 5344.0,
+              "reconciled_units": 13,
+              "units": 21
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 7,
+          "known_mw": 3524.0,
+          "reconciled_facilities": 7,
+          "reconciled_mw": 3524.0,
+          "reconciled_units": 7,
+          "units": 7
+        },
+        "march_reconciled_mw": 8202.0,
+        "march_reconciled_units": 23,
+        "march_stable_facilities": 33,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITCS",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 0.0
+      }
+    },
+    "IT-North": {
+      "eic": "10Y1001A1001A73I",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 98.03763095238094,
+          "joint_minus_national": -0.13373214285715562,
+          "national": 98.17136309523809
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 97.99650664251207,
+          "joint_minus_national": -0.1356702898550708,
+          "national": 98.13217693236714
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-North",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 64,
+            "facility_only": 16,
+            "zero_rating": 2
+          },
+          "discrepancies": {
+            "net_mw": 1
+          },
+          "exact_positive": 80,
+          "exact_positive_mw": 37162.0,
+          "exactly_thousandfold": 0,
+          "resources": 83,
+          "without_reconciled_units": 16,
+          "without_reconciled_units_mw": 4988.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 345,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 345,
+            "screened_register": {
+              "facilities": 84,
+              "known_facility_mw": 26434.0,
+              "reconciled_facilities": 45,
+              "reconciled_mw": 24545.0,
+              "reconciled_units": 45,
+              "units": 68
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 345,
+            "screened_register": {
+              "facilities": 50,
+              "known_facility_mw": 26032.0,
+              "reconciled_facilities": 42,
+              "reconciled_mw": 24143.0,
+              "reconciled_units": 42,
+              "units": 43
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 345,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 345,
+            "screened_register": {
+              "facilities": 84,
+              "known_facility_mw": 26434.0,
+              "reconciled_facilities": 45,
+              "reconciled_mw": 24545.0,
+              "reconciled_units": 45,
+              "units": 68
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 24,
+          "known_mw": 11554.0,
+          "reconciled_facilities": 24,
+          "reconciled_mw": 11554.0,
+          "reconciled_units": 24,
+          "units": 24
+        },
+        "march_reconciled_mw": 33551.0,
+        "march_reconciled_units": 65,
+        "march_stable_facilities": 83,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITN1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 30390.667299865727
+      }
+    },
+    "IT-SACOAC": {
+      "eic": "10Y1001A1001A885",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": null,
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": true,
+      "price_minutes": null,
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "IT-SACODC": {
+      "eic": "10Y1001A1001A893",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": null,
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": true,
+      "price_minutes": null,
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "IT-Sardinia": {
+      "eic": "10Y1001A1001A74G",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 94.00584523809522,
+          "joint_minus_national": 0.0001964285714137759,
+          "national": 94.0056488095238
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 93.90628925120772,
+          "joint_minus_national": 0.00019927536231989507,
+          "national": 93.9060899758454
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-Sardinia",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 2,
+            "facility_and_units_reconciled": 9,
+            "facility_only": 4
+          },
+          "discrepancies": {
+            "net_mw": 2,
+            "voltage_kv": 1
+          },
+          "exact_positive": 13,
+          "exact_positive_mw": 2317.0,
+          "exactly_thousandfold": 0,
+          "resources": 15,
+          "without_reconciled_units": 4,
+          "without_reconciled_units_mw": 713.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 20,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 20,
+            "screened_register": {
+              "facilities": 15,
+              "known_facility_mw": 1103.0,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 977.0,
+              "reconciled_units": 6,
+              "units": 7
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 20,
+            "screened_register": {
+              "facilities": 8,
+              "known_facility_mw": 1103.0,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 977.0,
+              "reconciled_units": 6,
+              "units": 7
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 20,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 20,
+            "screened_register": {
+              "facilities": 15,
+              "known_facility_mw": 1103.0,
+              "reconciled_facilities": 6,
+              "reconciled_mw": 977.0,
+              "reconciled_units": 6,
+              "units": 7
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 5,
+          "known_mw": 1370.0,
+          "reconciled_facilities": 5,
+          "reconciled_mw": 1370.0,
+          "reconciled_units": 5,
+          "units": 5
+        },
+        "march_reconciled_mw": 2194.0,
+        "march_reconciled_units": 10,
+        "march_stable_facilities": 15,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITSA",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 0.0
+      }
+    },
+    "IT-Sicily": {
+      "eic": "10Y1001A1001A75E",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 106.25255654761904,
+          "joint_minus_national": 0.06269642857141378,
+          "national": 106.18986011904762
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 106.18359903381644,
+          "joint_minus_national": 0.06360507246378688,
+          "national": 106.11999396135265
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-Sicily",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 18,
+            "facility_only": 3
+          },
+          "discrepancies": {},
+          "exact_positive": 21,
+          "exact_positive_mw": 6402.0,
+          "exactly_thousandfold": 0,
+          "resources": 21,
+          "without_reconciled_units": 3,
+          "without_reconciled_units_mw": 864.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 34,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 34,
+            "screened_register": {
+              "facilities": 21,
+              "known_facility_mw": 3975.0,
+              "reconciled_facilities": 10,
+              "reconciled_mw": 3975.0,
+              "reconciled_units": 10,
+              "units": 18
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 34,
+            "screened_register": {
+              "facilities": 10,
+              "known_facility_mw": 3975.0,
+              "reconciled_facilities": 10,
+              "reconciled_mw": 3975.0,
+              "reconciled_units": 10,
+              "units": 10
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 34,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 34,
+            "screened_register": {
+              "facilities": 21,
+              "known_facility_mw": 3975.0,
+              "reconciled_facilities": 10,
+              "reconciled_mw": 3975.0,
+              "reconciled_units": 10,
+              "units": 18
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 1,
+          "known_mw": 794.0,
+          "reconciled_facilities": 1,
+          "reconciled_mw": 794.0,
+          "reconciled_units": 1,
+          "units": 1
+        },
+        "march_reconciled_mw": 5538.0,
+        "march_reconciled_units": 18,
+        "march_stable_facilities": 21,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITSI",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 0.0
+      }
+    },
+    "IT-South": {
+      "eic": "10Y1001A1001A788",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 96.07688988095238,
+          "joint_minus_national": 0.0001964285714421976,
+          "national": 96.07669345238094
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 96.00734903381641,
+          "joint_minus_national": 0.0001992753623056842,
+          "national": 96.0071497584541
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "IT-South",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 11,
+            "facility_only": 5
+          },
+          "discrepancies": {},
+          "exact_positive": 16,
+          "exact_positive_mw": 6787.0,
+          "exactly_thousandfold": 0,
+          "resources": 16,
+          "without_reconciled_units": 5,
+          "without_reconciled_units_mw": 2870.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": true,
+            "network_buses": 42,
+            "screened_register": null
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 42,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 1160.0,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 710.0,
+              "reconciled_units": 3,
+              "units": 11
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 42,
+            "screened_register": {
+              "facilities": 4,
+              "known_facility_mw": 1160.0,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 710.0,
+              "reconciled_units": 3,
+              "units": 3
+            }
+          },
+          "november": {
+            "excluded_scale": true,
+            "network_buses": 42,
+            "screened_register": null
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 42,
+            "screened_register": {
+              "facilities": 16,
+              "known_facility_mw": 1160.0,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 710.0,
+              "reconciled_units": 3,
+              "units": 11
+            }
+          }
+        },
+        "italian_geographic_candidates": {
+          "facilities": 2,
+          "known_mw": 1169.0,
+          "reconciled_facilities": 2,
+          "reconciled_mw": 1169.0,
+          "reconciled_units": 2,
+          "units": 2
+        },
+        "march_reconciled_mw": 3917.0,
+        "march_reconciled_units": 11,
+        "march_stable_facilities": 16,
+        "norway_demand_proxy": null,
+        "planning_reference": "ITS1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 0.0
+      }
+    },
+    "LT": {
+      "eic": "10YLT-1001A0008Q",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 67.06392559523809,
+          "joint_minus_national": -5.021366071428588,
+          "national": 72.08529166666668
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 66.02701992753623,
+          "joint_minus_national": -5.060594806763291,
+          "national": 71.08761473429952
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "LT",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "LV": {
+      "eic": "10YLV-1001A00074",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 66.30836904761905,
+          "joint_minus_national": -5.031752976190475,
+          "national": 71.34012202380953
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 65.26051328502416,
+          "joint_minus_national": -5.071132246376791,
+          "national": 70.33164553140095
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "LV",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "MD": {
+      "eic": "10Y1001A1001A990",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": "MD",
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": false,
+      "price_minutes": null,
+      "reasons": [
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "ME": {
+      "eic": "10YCS-CG-TSO---S",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "approximated",
+      "market_area": "ME",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 60,
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "split_market": null
+    },
+    "MK": {
+      "eic": "10YMK-MEPSO----8",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "approximated",
+      "market_area": "MK",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 60,
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "split_market": null
+    },
+    "NL": {
+      "eic": "10YNL----------L",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 69.05717559523809,
+          "joint_minus_national": -0.5296904761904813,
+          "national": 69.58686607142857
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 68.51541062801934,
+          "joint_minus_national": -0.515024154589355,
+          "national": 69.0304347826087
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "NL",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "NO1": {
+      "eic": "10YNO-1--------2",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 48.01219791666667,
+          "joint_minus_national": -1.1445223214285676,
+          "national": 49.15672023809524
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 47.576979166666675,
+          "joint_minus_national": -1.0970697463768104,
+          "national": 48.674048913043485
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "NO1",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 19
+          },
+          "discrepancies": {},
+          "exact_positive": 19,
+          "exact_positive_mw": 2652.3,
+          "exactly_thousandfold": 0,
+          "resources": 19,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 40,
+            "screened_register": {
+              "facilities": 19,
+              "known_facility_mw": 2652.3,
+              "reconciled_facilities": 19,
+              "reconciled_mw": 2652.3,
+              "reconciled_units": 67,
+              "units": 67
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 40,
+            "screened_register": {
+              "facilities": 19,
+              "known_facility_mw": 2652.3,
+              "reconciled_facilities": 19,
+              "reconciled_mw": 2652.3,
+              "reconciled_units": 67,
+              "units": 67
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 40,
+            "screened_register": {
+              "facilities": 19,
+              "known_facility_mw": 2652.3,
+              "reconciled_facilities": 19,
+              "reconciled_mw": 2652.3,
+              "reconciled_units": 67,
+              "units": 67
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 40,
+            "screened_register": {
+              "facilities": 19,
+              "known_facility_mw": 2654.8,
+              "reconciled_facilities": 18,
+              "reconciled_mw": 2544.3,
+              "reconciled_units": 65,
+              "units": 67
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 40,
+            "screened_register": {
+              "facilities": 19,
+              "known_facility_mw": 2652.3,
+              "reconciled_facilities": 19,
+              "reconciled_mw": 2652.3,
+              "reconciled_units": 67,
+              "units": 67
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 2652.3,
+        "march_reconciled_units": 67,
+        "march_stable_facilities": 19,
+        "norway_demand_proxy": {
+          "applied_proxy_mwh": 697941.1239617297,
+          "applied_share": 0.9581101015071221,
+          "excess_proxy_mwh": 3.189487976487726,
+          "fallback_mwh": 30514.951038270257,
+          "served_mwh": 728456.075,
+          "sites": 40
+        },
+        "planning_reference": "NOS1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 392694.2810380542
+      }
+    },
+    "NO2": {
+      "eic": "10YNO-2--------T",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 53.17093005952381,
+          "joint_minus_national": -0.22929017857142497,
+          "national": 53.40022023809524
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 52.650735205314014,
+          "joint_minus_national": -0.17612167874395368,
+          "national": 52.82685688405797
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "NO2",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 43
+          },
+          "discrepancies": {},
+          "exact_positive": 43,
+          "exact_positive_mw": 10065.6,
+          "exactly_thousandfold": 0,
+          "resources": 43,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 96,
+            "screened_register": {
+              "facilities": 44,
+              "known_facility_mw": 10187.6,
+              "reconciled_facilities": 44,
+              "reconciled_mw": 10187.6,
+              "reconciled_units": 113,
+              "units": 113
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 96,
+            "screened_register": {
+              "facilities": 44,
+              "known_facility_mw": 10187.6,
+              "reconciled_facilities": 44,
+              "reconciled_mw": 10187.6,
+              "reconciled_units": 113,
+              "units": 113
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 96,
+            "screened_register": {
+              "facilities": 44,
+              "known_facility_mw": 10187.6,
+              "reconciled_facilities": 44,
+              "reconciled_mw": 10187.6,
+              "reconciled_units": 113,
+              "units": 113
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 96,
+            "screened_register": {
+              "facilities": 44,
+              "known_facility_mw": 10189.3,
+              "reconciled_facilities": 43,
+              "reconciled_mw": 9817.6,
+              "reconciled_units": 111,
+              "units": 113
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 96,
+            "screened_register": {
+              "facilities": 44,
+              "known_facility_mw": 10187.6,
+              "reconciled_facilities": 44,
+              "reconciled_mw": 10187.6,
+              "reconciled_units": 113,
+              "units": 113
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 10065.6,
+        "march_reconciled_units": 111,
+        "march_stable_facilities": 43,
+        "norway_demand_proxy": {
+          "applied_proxy_mwh": 765243.1105399494,
+          "applied_share": 0.9653288590390101,
+          "excess_proxy_mwh": 52.1129193555098,
+          "fallback_mwh": 27484.78045230056,
+          "served_mwh": 792727.89099225,
+          "sites": 92
+        },
+        "planning_reference": "NOS2",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 419058.36126749363
+      }
+    },
+    "NO2NSL": {
+      "eic": "50Y0JVU59B4JWQCU",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": null,
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": true,
+      "price_minutes": null,
+      "reasons": [
+        "outside_replay",
+        "no_replay_observations"
+      ],
+      "split_market": null
+    },
+    "NO3": {
+      "eic": "10YNO-3--------J",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 35.01658333333334,
+          "joint_minus_national": -1.4621666666666684,
+          "national": 36.478750000000005
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 34.78898248792271,
+          "joint_minus_national": -1.4193176328502446,
+          "national": 36.208300120772954
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "NO3",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "facility_and_units_reconciled": 31
+          },
+          "discrepancies": {},
+          "exact_positive": 31,
+          "exact_positive_mw": 4023.5,
+          "exactly_thousandfold": 0,
+          "resources": 31,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 48,
+            "screened_register": {
+              "facilities": 31,
+              "known_facility_mw": 4023.5,
+              "reconciled_facilities": 31,
+              "reconciled_mw": 4023.5,
+              "reconciled_units": 111,
+              "units": 111
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 48,
+            "screened_register": {
+              "facilities": 31,
+              "known_facility_mw": 4023.5,
+              "reconciled_facilities": 31,
+              "reconciled_mw": 4023.5,
+              "reconciled_units": 111,
+              "units": 111
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 48,
+            "screened_register": {
+              "facilities": 31,
+              "known_facility_mw": 4023.5,
+              "reconciled_facilities": 31,
+              "reconciled_mw": 4023.5,
+              "reconciled_units": 111,
+              "units": 111
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 48,
+            "screened_register": {
+              "facilities": 31,
+              "known_facility_mw": 4025.9,
+              "reconciled_facilities": 31,
+              "reconciled_mw": 4025.9,
+              "reconciled_units": 111,
+              "units": 111
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 48,
+            "screened_register": {
+              "facilities": 31,
+              "known_facility_mw": 4023.5,
+              "reconciled_facilities": 31,
+              "reconciled_mw": 4023.5,
+              "reconciled_units": 111,
+              "units": 111
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 4023.5,
+        "march_reconciled_units": 111,
+        "march_stable_facilities": 31,
+        "norway_demand_proxy": {
+          "applied_proxy_mwh": 561012.9250174381,
+          "applied_share": 0.9671571440217904,
+          "excess_proxy_mwh": 0.495980657171458,
+          "fallback_mwh": 19050.954451561905,
+          "served_mwh": 580063.879469,
+          "sites": 48
+        },
+        "planning_reference": "NOM1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 2452959.150145777
+      }
+    },
+    "NO4": {
+      "eic": "10YNO-4--------9",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 70.26153422619048,
+          "joint_minus_national": -3.6354062500000026,
+          "national": 73.89694047619048
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 70.13125150966184,
+          "joint_minus_national": -3.5908408816425066,
+          "national": 73.72209239130434
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "NO4",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 3,
+            "facility_and_units_reconciled": 19,
+            "facility_only": 1
+          },
+          "discrepancies": {
+            "net_mw": 3
+          },
+          "exact_positive": 20,
+          "exact_positive_mw": 3862.3,
+          "exactly_thousandfold": 0,
+          "resources": 23,
+          "without_reconciled_units": 1,
+          "without_reconciled_units_mw": 400.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 45,
+            "screened_register": {
+              "facilities": 24,
+              "known_facility_mw": 4832.6,
+              "reconciled_facilities": 23,
+              "reconciled_mw": 4432.6,
+              "reconciled_units": 57,
+              "units": 72
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 45,
+            "screened_register": {
+              "facilities": 24,
+              "known_facility_mw": 4832.6,
+              "reconciled_facilities": 23,
+              "reconciled_mw": 4432.6,
+              "reconciled_units": 57,
+              "units": 72
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 45,
+            "screened_register": {
+              "facilities": 24,
+              "known_facility_mw": 4832.6,
+              "reconciled_facilities": 23,
+              "reconciled_mw": 4432.6,
+              "reconciled_units": 57,
+              "units": 72
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 45,
+            "screened_register": {
+              "facilities": 24,
+              "known_facility_mw": 4841.0,
+              "reconciled_facilities": 23,
+              "reconciled_mw": 4441.0,
+              "reconciled_units": 57,
+              "units": 72
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 45,
+            "screened_register": {
+              "facilities": 24,
+              "known_facility_mw": 4832.6,
+              "reconciled_facilities": 23,
+              "reconciled_mw": 4432.6,
+              "reconciled_units": 57,
+              "units": 72
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 3907.7,
+        "march_reconciled_units": 53,
+        "march_stable_facilities": 23,
+        "norway_demand_proxy": {
+          "applied_proxy_mwh": 388886.39411269367,
+          "applied_share": 0.941782951981105,
+          "excess_proxy_mwh": 19.063185546488967,
+          "fallback_mwh": 24039.31588730635,
+          "served_mwh": 412925.71,
+          "sites": 45
+        },
+        "planning_reference": "NON1",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 2066624.9681597655
+      }
+    },
+    "NO5": {
+      "eic": "10Y1001A1001A48H",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 45.01486458333333,
+          "joint_minus_national": 0.1539687499999971,
+          "national": 44.86089583333333
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 44.661480978260876,
+          "joint_minus_national": 0.21269172705314077,
+          "national": 44.448789251207735
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "NO5",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 27
+          },
+          "discrepancies": {
+            "net_mw": 1
+          },
+          "exact_positive": 27,
+          "exact_positive_mw": 6547.3,
+          "exactly_thousandfold": 0,
+          "resources": 28,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 65,
+            "screened_register": {
+              "facilities": 28,
+              "known_facility_mw": 6702.1,
+              "reconciled_facilities": 28,
+              "reconciled_mw": 6702.1,
+              "reconciled_units": 69,
+              "units": 69
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 65,
+            "screened_register": {
+              "facilities": 28,
+              "known_facility_mw": 6702.1,
+              "reconciled_facilities": 28,
+              "reconciled_mw": 6702.1,
+              "reconciled_units": 69,
+              "units": 69
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 65,
+            "screened_register": {
+              "facilities": 28,
+              "known_facility_mw": 6702.1,
+              "reconciled_facilities": 28,
+              "reconciled_mw": 6702.1,
+              "reconciled_units": 69,
+              "units": 69
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 65,
+            "screened_register": {
+              "facilities": 28,
+              "known_facility_mw": 6702.4,
+              "reconciled_facilities": 28,
+              "reconciled_mw": 6702.4,
+              "reconciled_units": 69,
+              "units": 69
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 65,
+            "screened_register": {
+              "facilities": 28,
+              "known_facility_mw": 6702.1,
+              "reconciled_facilities": 28,
+              "reconciled_mw": 6702.1,
+              "reconciled_units": 69,
+              "units": 69
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 6702.1,
+        "march_reconciled_units": 69,
+        "march_stable_facilities": 28,
+        "norway_demand_proxy": {
+          "applied_proxy_mwh": 364059.19087681925,
+          "applied_share": 0.9917617634994608,
+          "excess_proxy_mwh": 1011.1247948342934,
+          "fallback_mwh": 3024.119123180746,
+          "served_mwh": 367083.31,
+          "sites": 65
+        },
+        "planning_reference": "NOS3",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 9529552.550144091
+      }
+    },
+    "PL": {
+      "eic": "10YPL-AREA-----S",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 75.87264583333334,
+          "joint_minus_national": -0.016238095238094274,
+          "national": 75.88888392857143
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 75.29463466183574,
+          "joint_minus_national": -0.00859299516909573,
+          "national": 75.30322765700484
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "PL",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "PT": {
+      "eic": "10YPT-REN------W",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 51.22208630952381,
+          "joint_minus_national": -0.014654761904765223,
+          "national": 51.236741071428575
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 51.023928140096615,
+          "joint_minus_national": 0.007475845410624515,
+          "national": 51.01645229468599
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "PT",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "RO": {
+      "eic": "10YRO-TEL------P",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 85.20222916666667,
+          "joint_minus_national": -0.3624047619047559,
+          "national": 85.56463392857142
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 84.09425120772949,
+          "joint_minus_national": -0.3453140096618057,
+          "national": 84.43956521739129
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "RO",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "RS": {
+      "eic": "10YCS-SERBIATSOV",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "approximated",
+      "market_area": "RS",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [
+        "no_within_hour_variation"
+      ],
+      "split_market": null
+    },
+    "SE1": {
+      "eic": "10Y1001A1001A44P",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 53.5098869047619,
+          "joint_minus_national": -11.005726190476196,
+          "national": 64.5156130952381
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 53.744592391304344,
+          "joint_minus_national": -10.937240338164251,
+          "national": 64.6818327294686
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "SE1",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 3,
+            "facility_and_units_reconciled": 2,
+            "facility_only": 21
+          },
+          "discrepancies": {
+            "net_mw": 3
+          },
+          "exact_positive": 23,
+          "exact_positive_mw": 6369.0,
+          "exactly_thousandfold": 0,
+          "resources": 26,
+          "without_reconciled_units": 21,
+          "without_reconciled_units_mw": 6068.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 15,
+            "screened_register": {
+              "facilities": 26,
+              "known_facility_mw": 7140.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 301.0,
+              "reconciled_units": 2,
+              "units": 21
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 15,
+            "screened_register": {
+              "facilities": 26,
+              "known_facility_mw": 7140.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 301.0,
+              "reconciled_units": 2,
+              "units": 21
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 15,
+            "screened_register": {
+              "facilities": 26,
+              "known_facility_mw": 7140.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 301.0,
+              "reconciled_units": 2,
+              "units": 21
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 15,
+            "screened_register": {
+              "facilities": 26,
+              "known_facility_mw": 7140.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 301.0,
+              "reconciled_units": 2,
+              "units": 21
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 15,
+            "screened_register": {
+              "facilities": 26,
+              "known_facility_mw": 7140.0,
+              "reconciled_facilities": 2,
+              "reconciled_mw": 301.0,
+              "reconciled_units": 2,
+              "units": 21
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 635.0,
+        "march_reconciled_units": 3,
+        "march_stable_facilities": 26,
+        "norway_demand_proxy": null,
+        "planning_reference": "SE01",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 44350162.647239156
+      }
+    },
+    "SE2": {
+      "eic": "10Y1001A1001A45N",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 52.01370386904762,
+          "joint_minus_national": -10.861031249999996,
+          "national": 62.874735119047614
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 52.203567330917885,
+          "joint_minus_national": -10.823660929951679,
+          "national": 63.02722826086956
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "SE2",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 1,
+            "facility_only": 52,
+            "no_annual_record": 1
+          },
+          "discrepancies": {
+            "net_mw": 1
+          },
+          "exact_positive": 52,
+          "exact_positive_mw": 9046.0,
+          "exactly_thousandfold": 0,
+          "resources": 54,
+          "without_reconciled_units": 52,
+          "without_reconciled_units_mw": 9046.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 68,
+            "screened_register": {
+              "facilities": 54,
+              "known_facility_mw": 9292.0,
+              "reconciled_facilities": 0,
+              "reconciled_mw": 0,
+              "reconciled_units": 0,
+              "units": 5
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 68,
+            "screened_register": {
+              "facilities": 54,
+              "known_facility_mw": 9292.0,
+              "reconciled_facilities": 0,
+              "reconciled_mw": 0,
+              "reconciled_units": 0,
+              "units": 5
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 68,
+            "screened_register": {
+              "facilities": 54,
+              "known_facility_mw": 9292.0,
+              "reconciled_facilities": 0,
+              "reconciled_mw": 0,
+              "reconciled_units": 0,
+              "units": 5
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 68,
+            "screened_register": {
+              "facilities": 54,
+              "known_facility_mw": 9292.0,
+              "reconciled_facilities": 0,
+              "reconciled_mw": 0,
+              "reconciled_units": 0,
+              "units": 5
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 68,
+            "screened_register": {
+              "facilities": 54,
+              "known_facility_mw": 9292.0,
+              "reconciled_facilities": 0,
+              "reconciled_mw": 0,
+              "reconciled_units": 0,
+              "units": 5
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 0,
+        "march_reconciled_units": 0,
+        "march_stable_facilities": 54,
+        "norway_demand_proxy": null,
+        "planning_reference": "SE02",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 206007.94530820518
+      }
+    },
+    "SE3": {
+      "eic": "10Y1001A1001A46L",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 42.1125074404762,
+          "joint_minus_national": -6.911522321428556,
+          "national": 49.02402976190476
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 41.89420138888889,
+          "joint_minus_national": -6.947951388888889,
+          "national": 48.84215277777778
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "SE3",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "conflicting_annual_records": 1,
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 3,
+            "facility_only": 22
+          },
+          "discrepancies": {
+            "net_mw": 1
+          },
+          "exact_positive": 25,
+          "exact_positive_mw": 9236.2,
+          "exactly_thousandfold": 0,
+          "resources": 27,
+          "without_reconciled_units": 22,
+          "without_reconciled_units_mw": 6372.2
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 115,
+            "screened_register": {
+              "facilities": 27,
+              "known_facility_mw": 10474.8,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 2864.0,
+              "reconciled_units": 6,
+              "units": 17
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 115,
+            "screened_register": {
+              "facilities": 27,
+              "known_facility_mw": 10474.8,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 2864.0,
+              "reconciled_units": 6,
+              "units": 17
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 115,
+            "screened_register": {
+              "facilities": 27,
+              "known_facility_mw": 10474.8,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 2864.0,
+              "reconciled_units": 6,
+              "units": 17
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 115,
+            "screened_register": {
+              "facilities": 28,
+              "known_facility_mw": 10504.8,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 2864.0,
+              "reconciled_units": 6,
+              "units": 17
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 115,
+            "screened_register": {
+              "facilities": 27,
+              "known_facility_mw": 10474.8,
+              "reconciled_facilities": 3,
+              "reconciled_mw": 2864.0,
+              "reconciled_units": 6,
+              "units": 17
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 2864.0,
+        "march_reconciled_units": 6,
+        "march_stable_facilities": 27,
+        "norway_demand_proxy": null,
+        "planning_reference": "SE03",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 1038149.4231557925
+      }
+    },
+    "SE4": {
+      "eic": "10Y1001A1001A47J",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 68.2699449404762,
+          "joint_minus_national": -3.3676562500000102,
+          "national": 71.6376011904762
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 67.51910477053141,
+          "joint_minus_national": -3.352724939613509,
+          "national": 70.87182971014492
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "SE4",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": {
+        "annual_facility_match": {
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 1,
+            "facility_only": 10
+          },
+          "discrepancies": {
+            "net_mw": 1
+          },
+          "exact_positive": 11,
+          "exact_positive_mw": 2488.0,
+          "exactly_thousandfold": 0,
+          "resources": 12,
+          "without_reconciled_units": 10,
+          "without_reconciled_units_mw": 2038.0
+        },
+        "connected_phases": [
+          "2026",
+          "2028",
+          "2030",
+          "2035",
+          "2040",
+          "2050"
+        ],
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "independent_weeks": {
+          "august": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 13,
+              "known_facility_mw": 2744.9,
+              "reconciled_facilities": 1,
+              "reconciled_mw": 450.0,
+              "reconciled_units": 2,
+              "units": 6
+            }
+          },
+          "july": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 13,
+              "known_facility_mw": 2744.9,
+              "reconciled_facilities": 1,
+              "reconciled_mw": 450.0,
+              "reconciled_units": 2,
+              "units": 6
+            }
+          },
+          "may": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 12,
+              "known_facility_mw": 2598.4,
+              "reconciled_facilities": 1,
+              "reconciled_mw": 450.0,
+              "reconciled_units": 2,
+              "units": 6
+            }
+          },
+          "november": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 13,
+              "known_facility_mw": 2744.9,
+              "reconciled_facilities": 1,
+              "reconciled_mw": 450.0,
+              "reconciled_units": 2,
+              "units": 6
+            }
+          },
+          "summer_trade": {
+            "excluded_scale": false,
+            "network_buses": 17,
+            "screened_register": {
+              "facilities": 13,
+              "known_facility_mw": 2744.9,
+              "reconciled_facilities": 1,
+              "reconciled_mw": 450.0,
+              "reconciled_units": 2,
+              "units": 6
+            }
+          }
+        },
+        "italian_geographic_candidates": null,
+        "march_reconciled_mw": 450.0,
+        "march_reconciled_units": 2,
+        "march_stable_facilities": 12,
+        "norway_demand_proxy": null,
+        "planning_reference": "SE04",
+        "planning_status": "inferred_reference",
+        "reference_scenario_unserved_mwh": 330797.1680096571
+      }
+    },
+    "SI": {
+      "eic": "10YSI-ELES-----O",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 82.75157291666667,
+          "joint_minus_national": -0.35273363095237187,
+          "national": 83.10430654761905
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 82.00954257246379,
+          "joint_minus_national": -0.335502717391293,
+          "national": 82.34504528985508
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "SI",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "SK": {
+      "eic": "10YSK-SEPS-----K",
+      "independent_price_mae_eur_per_mwh": {
+        "all": {
+          "count": 3360,
+          "joint": 81.53133482142859,
+          "joint_minus_national": -0.2862812499999876,
+          "national": 81.81761607142857
+        },
+        "common_without_diagnostics": {
+          "count": 3312,
+          "joint": 80.77969957729468,
+          "joint_minus_national": -0.2680872584541163,
+          "national": 81.0477868357488
+        }
+      },
+      "march_price_status": "supported",
+      "market_area": "SK",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 15,
+      "reasons": [],
+      "split_market": null
+    },
+    "UA-IPS": {
+      "eic": "10Y1001C--000182",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "unsupported",
+      "market_area": "UA",
+      "matched_quarters": 0,
+      "observed_quarters": 0,
+      "price_catalogued": true,
+      "price_minutes": null,
+      "reasons": [
+        "grid_only",
+        "no_replay_observations",
+        "missing_or_unsupported_price_unit"
+      ],
+      "split_market": null
+    },
+    "XK": {
+      "eic": "10Y1001C--00100H",
+      "independent_price_mae_eur_per_mwh": null,
+      "march_price_status": "approximated",
+      "market_area": "XK",
+      "matched_quarters": 672,
+      "observed_quarters": 672,
+      "price_catalogued": true,
+      "price_minutes": 60,
+      "reasons": [
+        "coarser_native_price"
+      ],
+      "split_market": null
+    }
+  },
+  "benchmark_sha256": {
+    "italian-locations-2026": "1f99c3349555b4b87e9921d1a4bcbf2d031b7d2516bcb5be9ed2b6174577441d",
+    "march-2026-transformer-groups": "8bde27db1b43f033630576ffe8cd3a13e45d0217feab5182a9054b493e9c7c0c",
+    "march-2026-verified-coverage": "70f769f4532c0de5490996af7b4436034905d2c7c4e3f648cff5c00c13f7da4f",
+    "planning-bridge-2026-2050": "f96dab222f8c731df031b625625e95137f9dc91ad0e88c16a8ef13996e6e5da4",
+    "planning-independent-replays-2026": "9ea2ef49460846f54b04bc231123eecd2b95e29326ab7aff874569f38e7f073d",
+    "source-inventory-annual-capacity-2026": "d981602413e45d9eca67700d25015682cee721f4f46430f9a0ddc1ca2151c183",
+    "source-inventory-independent-configuration-2026": "50f67ea5ca448fdc9578a27a658b83bb65619727bb40f156dcf52d0cadfdfd87",
+    "source-inventory-zone-configuration-2026": "943d7777646ddc7f6c8a6755be5df6150342453238dff300c1329b13ddebb30e"
+  },
+  "country_and_territory_coverage": {
+    "AD": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "AL": {
+      "grid_buses": 22,
+      "markets": [
+        {
+          "area": "AL",
+          "expected_price_zones": [
+            "AL"
+          ],
+          "grid_buses": 22,
+          "interpolated_load_quarters": 0,
+          "load_minutes": null,
+          "load_source": null,
+          "observed_load_quarters": 0,
+          "scope": "grid_only"
+        }
+      ],
+      "scope": "grid_only"
+    },
+    "AT": {
+      "grid_buses": 108,
+      "markets": [
+        {
+          "area": "AT",
+          "expected_price_zones": [
+            "AT"
+          ],
+          "grid_buses": 108,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "BA": {
+      "grid_buses": 40,
+      "markets": [
+        {
+          "area": "BA",
+          "expected_price_zones": [
+            "BA"
+          ],
+          "grid_buses": 40,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "BE": {
+      "grid_buses": 71,
+      "markets": [
+        {
+          "area": "BE",
+          "expected_price_zones": [
+            "BE"
+          ],
+          "grid_buses": 71,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "BG": {
+      "grid_buses": 113,
+      "markets": [
+        {
+          "area": "BG",
+          "expected_price_zones": [
+            "BG"
+          ],
+          "grid_buses": 113,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "BY": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "CH": {
+      "grid_buses": 193,
+      "markets": [
+        {
+          "area": "CH",
+          "expected_price_zones": [
+            "CH"
+          ],
+          "grid_buses": 193,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "CY": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "CZ": {
+      "grid_buses": 68,
+      "markets": [
+        {
+          "area": "CZ",
+          "expected_price_zones": [
+            "CZ"
+          ],
+          "grid_buses": 68,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "DE": {
+      "grid_buses": 795,
+      "markets": [
+        {
+          "area": "DE-LU",
+          "expected_price_zones": [
+            "DE-LU"
+          ],
+          "grid_buses": 795,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "DK": {
+      "grid_buses": 60,
+      "markets": [
+        {
+          "area": "DK1",
+          "expected_price_zones": [
+            "DK1"
+          ],
+          "grid_buses": 43,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by Energinet hourly shares",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "DK2",
+          "expected_price_zones": [
+            "DK2"
+          ],
+          "grid_buses": 17,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by Energinet hourly shares",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "EE": {
+      "grid_buses": 19,
+      "markets": [
+        {
+          "area": "EE",
+          "expected_price_zones": [
+            "EE"
+          ],
+          "grid_buses": 19,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "ES": {
+      "grid_buses": 1047,
+      "markets": [
+        {
+          "area": "ES",
+          "expected_price_zones": [
+            "ES"
+          ],
+          "grid_buses": 1047,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "FI": {
+      "grid_buses": 108,
+      "markets": [
+        {
+          "area": "FI",
+          "expected_price_zones": [
+            "FI"
+          ],
+          "grid_buses": 108,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "FO": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "FR": {
+      "grid_buses": 1215,
+      "markets": [
+        {
+          "area": "FR",
+          "expected_price_zones": [
+            "FR"
+          ],
+          "grid_buses": 1215,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "GB": {
+      "grid_buses": 501,
+      "markets": [
+        {
+          "area": "GB",
+          "expected_price_zones": [
+            "GB"
+          ],
+          "grid_buses": 501,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 30,
+          "load_source": "NESO demand and Elexon FUELHH generation",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "GI": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "GR": {
+      "grid_buses": 34,
+      "markets": [
+        {
+          "area": "GR",
+          "expected_price_zones": [
+            "GR"
+          ],
+          "grid_buses": 34,
+          "interpolated_load_quarters": 4,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 668,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "HR": {
+      "grid_buses": 25,
+      "markets": [
+        {
+          "area": "HR",
+          "expected_price_zones": [
+            "HR"
+          ],
+          "grid_buses": 25,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "HU": {
+      "grid_buses": 58,
+      "markets": [
+        {
+          "area": "HU",
+          "expected_price_zones": [
+            "HU"
+          ],
+          "grid_buses": 58,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "IE": {
+      "grid_buses": 54,
+      "markets": [
+        {
+          "area": "IE",
+          "expected_price_zones": [
+            "IE(SEM)"
+          ],
+          "grid_buses": 54,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 30,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "IS": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "IT": {
+      "grid_buses": 592,
+      "markets": [
+        {
+          "area": "IT-North",
+          "expected_price_zones": [
+            "IT-North"
+          ],
+          "grid_buses": 345,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "IT-Centre-North",
+          "expected_price_zones": [
+            "IT-Centre-North"
+          ],
+          "grid_buses": 29,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "IT-Centre-South",
+          "expected_price_zones": [
+            "IT-Centre-South"
+          ],
+          "grid_buses": 106,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "IT-South",
+          "expected_price_zones": [
+            "IT-South"
+          ],
+          "grid_buses": 42,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "IT-Calabria",
+          "expected_price_zones": [
+            "IT-Calabria"
+          ],
+          "grid_buses": 16,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "IT-Sicily",
+          "expected_price_zones": [
+            "IT-Sicily"
+          ],
+          "grid_buses": 34,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "IT-Sardinia",
+          "expected_price_zones": [
+            "IT-Sardinia"
+          ],
+          "grid_buses": 20,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by Terna TotalLoad shares / offers allocated by GenerationPlants 2024",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "LI": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "LT": {
+      "grid_buses": 25,
+      "markets": [
+        {
+          "area": "LT",
+          "expected_price_zones": [
+            "LT"
+          ],
+          "grid_buses": 25,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "LU": {
+      "grid_buses": 14,
+      "markets": [
+        {
+          "area": "DE-LU",
+          "expected_price_zones": [
+            "DE-LU"
+          ],
+          "grid_buses": 14,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "LV": {
+      "grid_buses": 23,
+      "markets": [
+        {
+          "area": "LV",
+          "expected_price_zones": [
+            "LV"
+          ],
+          "grid_buses": 23,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "MC": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "MD": {
+      "grid_buses": 5,
+      "markets": [
+        {
+          "area": "MD",
+          "expected_price_zones": [
+            "MD"
+          ],
+          "grid_buses": 5,
+          "interpolated_load_quarters": 12,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 660,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "ME": {
+      "grid_buses": 12,
+      "markets": [
+        {
+          "area": "ME",
+          "expected_price_zones": [
+            "ME"
+          ],
+          "grid_buses": 12,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "MK": {
+      "grid_buses": 8,
+      "markets": [
+        {
+          "area": "MK",
+          "expected_price_zones": [
+            "MK"
+          ],
+          "grid_buses": 8,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "MT": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "NL": {
+      "grid_buses": 65,
+      "markets": [
+        {
+          "area": "NL",
+          "expected_price_zones": [
+            "NL"
+          ],
+          "grid_buses": 65,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "NO": {
+      "grid_buses": 294,
+      "markets": [
+        {
+          "area": "NO1",
+          "expected_price_zones": [
+            "NO1"
+          ],
+          "grid_buses": 40,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        },
+        {
+          "area": "NO2",
+          "expected_price_zones": [
+            "NO2"
+          ],
+          "grid_buses": 96,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        },
+        {
+          "area": "NO3",
+          "expected_price_zones": [
+            "NO3"
+          ],
+          "grid_buses": 48,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        },
+        {
+          "area": "NO4",
+          "expected_price_zones": [
+            "NO4"
+          ],
+          "grid_buses": 45,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        },
+        {
+          "area": "NO5",
+          "expected_price_zones": [
+            "NO5"
+          ],
+          "grid_buses": 65,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "ENTSO-E A65/A75 actuals",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "PL": {
+      "grid_buses": 225,
+      "markets": [
+        {
+          "area": "PL",
+          "expected_price_zones": [
+            "PL"
+          ],
+          "grid_buses": 225,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "PT": {
+      "grid_buses": 145,
+      "markets": [
+        {
+          "area": "PT",
+          "expected_price_zones": [
+            "PT"
+          ],
+          "grid_buses": 145,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "RO": {
+      "grid_buses": 165,
+      "markets": [
+        {
+          "area": "RO",
+          "expected_price_zones": [
+            "RO"
+          ],
+          "grid_buses": 165,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "RS": {
+      "grid_buses": 51,
+      "markets": [
+        {
+          "area": "RS",
+          "expected_price_zones": [
+            "RS"
+          ],
+          "grid_buses": 51,
+          "interpolated_load_quarters": 8,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 664,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "RU": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "SE": {
+      "grid_buses": 215,
+      "markets": [
+        {
+          "area": "SE1",
+          "expected_price_zones": [
+            "SE1"
+          ],
+          "grid_buses": 15,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "SE2",
+          "expected_price_zones": [
+            "SE2"
+          ],
+          "grid_buses": 68,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "SE3",
+          "expected_price_zones": [
+            "SE3"
+          ],
+          "grid_buses": 115,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        },
+        {
+          "area": "SE4",
+          "expected_price_zones": [
+            "SE4"
+          ],
+          "grid_buses": 17,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 15,
+          "load_source": "Energy-Charts allocated by eSett EXP15 shares / Energy-Charts offers allocated by eSett EXP16",
+          "observed_load_quarters": 0,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "SI": {
+      "grid_buses": 18,
+      "markets": [
+        {
+          "area": "SI",
+          "expected_price_zones": [
+            "SI"
+          ],
+          "grid_buses": 18,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "SK": {
+      "grid_buses": 45,
+      "markets": [
+        {
+          "area": "SK",
+          "expected_price_zones": [
+            "SK"
+          ],
+          "grid_buses": 45,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    },
+    "SM": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "TR": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "UA": {
+      "grid_buses": 294,
+      "markets": [
+        {
+          "area": "UA",
+          "expected_price_zones": [
+            "UA-IPS"
+          ],
+          "grid_buses": 294,
+          "interpolated_load_quarters": 0,
+          "load_minutes": null,
+          "load_source": null,
+          "observed_load_quarters": 0,
+          "scope": "grid_only"
+        }
+      ],
+      "scope": "grid_only"
+    },
+    "VA": {
+      "grid_buses": 0,
+      "markets": [],
+      "scope": "outside_source_grid"
+    },
+    "XK": {
+      "grid_buses": 10,
+      "markets": [
+        {
+          "area": "XK",
+          "expected_price_zones": [
+            "XK"
+          ],
+          "grid_buses": 10,
+          "interpolated_load_quarters": 0,
+          "load_minutes": 60,
+          "load_source": "Fraunhofer ISE Energy-Charts",
+          "observed_load_quarters": 672,
+          "scope": "modelled"
+        }
+      ],
+      "scope": "modelled"
+    }
+  },
+  "development": {
+    "all": {
+      "by_border": {
+        "DK1--DK2": {
+          "count": 672,
+          "joint": 24.41627245833333,
+          "joint_minus_national": 17.442670982142854,
+          "national": 6.973601476190477
+        },
+        "IT-Calabria--IT-South": {
+          "count": 672,
+          "joint": 0.0,
+          "joint_minus_national": 0.0,
+          "national": 0.0
+        },
+        "IT-Centre-North--IT-North": {
+          "count": 672,
+          "joint": 0.0,
+          "joint_minus_national": 0.0,
+          "national": 0.0
+        },
+        "IT-Centre-South--IT-Centre-North": {
+          "count": 672,
+          "joint": 1.8286160714285713,
+          "joint_minus_national": 0.39434523809523814,
+          "national": 1.4342708333333332
+        },
+        "IT-Sardinia--IT-Centre-North": {
+          "count": 672,
+          "joint": 27.458973214285713,
+          "joint_minus_national": 0.39434523809523725,
+          "national": 27.064627976190476
+        },
+        "IT-Sardinia--IT-Centre-South": {
+          "count": 672,
+          "joint": 25.63035714285714,
+          "joint_minus_national": 0.0,
+          "national": 25.63035714285714
+        },
+        "IT-Sicily--IT-Calabria": {
+          "count": 672,
+          "joint": 8.292886904761904,
+          "joint_minus_national": 0.0,
+          "national": 8.292886904761904
+        },
+        "IT-South--IT-Centre-South": {
+          "count": 672,
+          "joint": 23.00425595238095,
+          "joint_minus_national": -0.2901785714285694,
+          "national": 23.29443452380952
+        },
+        "NO1--NO2": {
+          "count": 672,
+          "joint": 5.742470238095239,
+          "joint_minus_national": 0.0,
+          "national": 5.742470238095239
+        },
+        "NO1--NO3": {
+          "count": 672,
+          "joint": 33.99952380952381,
+          "joint_minus_national": 0.0,
+          "national": 33.99952380952381
+        },
+        "NO1--NO5": {
+          "count": 672,
+          "joint": 11.582247023809524,
+          "joint_minus_national": 0.0,
+          "national": 11.582247023809524
+        },
+        "NO2--NO5": {
+          "count": 672,
+          "joint": 15.904151785714285,
+          "joint_minus_national": 0.0,
+          "national": 15.904151785714285
+        },
+        "NO3--NO4": {
+          "count": 672,
+          "joint": 44.652767857142855,
+          "joint_minus_national": -6.104970238095234,
+          "national": 50.75773809523809
+        },
+        "NO3--NO5": {
+          "count": 672,
+          "joint": 41.48043154761905,
+          "joint_minus_national": 0.0,
+          "national": 41.48043154761905
+        },
+        "SE1--SE2": {
+          "count": 672,
+          "joint": 3.3646874999999996,
+          "joint_minus_national": 0.0,
+          "national": 3.3646874999999996
+        },
+        "SE2--SE3": {
+          "count": 672,
+          "joint": 23.170751488095238,
+          "joint_minus_national": -0.10722470238095383,
+          "national": 23.277976190476192
+        },
+        "SE3--SE4": {
+          "count": 672,
+          "joint": 28.768333333333334,
+          "joint_minus_national": 0.0,
+          "national": 28.768333333333334
+        }
+      },
+      "by_zone": {
+        "AT": {
+          "count": 672,
+          "joint": 40.84099702380953,
+          "joint_minus_national": 0.04119047619047933,
+          "national": 40.79980654761905
+        },
+        "BE": {
+          "count": 672,
+          "joint": 36.176607142857144,
+          "joint_minus_national": -0.340327380952381,
+          "national": 36.516934523809525
+        },
+        "BG": {
+          "count": 672,
+          "joint": 39.84315476190476,
+          "joint_minus_national": -0.1264880952380949,
+          "national": 39.96964285714286
+        },
+        "CZ": {
+          "count": 672,
+          "joint": 34.99041666666667,
+          "joint_minus_national": -0.03449404761904162,
+          "national": 35.02491071428571
+        },
+        "DE-LU": {
+          "count": 672,
+          "joint": 40.866056547619046,
+          "joint_minus_national": -0.31562500000000426,
+          "national": 41.18168154761905
+        },
+        "DK1": {
+          "count": 672,
+          "joint": 39.69666666964285,
+          "joint_minus_national": -0.8285714345238162,
+          "national": 40.52523810416667
+        },
+        "DK2": {
+          "count": 672,
+          "joint": 47.1962724077381,
+          "joint_minus_national": 0.8448140238095263,
+          "national": 46.35145838392857
+        },
+        "EE": {
+          "count": 672,
+          "joint": 44.41366071428571,
+          "joint_minus_national": -20.82910714285714,
+          "national": 65.24276785714285
+        },
+        "ES": {
+          "count": 672,
+          "joint": 60.050892857142856,
+          "joint_minus_national": -0.2306547619047592,
+          "national": 60.281547619047615
+        },
+        "FI": {
+          "count": 672,
+          "joint": 48.68403273809523,
+          "joint_minus_national": -25.872410714285714,
+          "national": 74.55644345238095
+        },
+        "FR": {
+          "count": 672,
+          "joint": 33.32861607142858,
+          "joint_minus_national": -0.3382440476190425,
+          "national": 33.66686011904762
+        },
+        "GR": {
+          "count": 672,
+          "joint": 42.20982142857143,
+          "joint_minus_national": -0.1339285714285694,
+          "national": 42.34375
+        },
+        "HR": {
+          "count": 672,
+          "joint": 39.71395833333333,
+          "joint_minus_national": 0.0035416666666634455,
+          "national": 39.71041666666667
+        },
+        "HU": {
+          "count": 672,
+          "joint": 47.44177083333334,
+          "joint_minus_national": -0.009970238095235118,
+          "national": 47.45174107142857
+        },
+        "IT-Calabria": {
+          "count": 672,
+          "joint": 58.386160714285715,
+          "joint_minus_national": -0.6592261904761898,
+          "national": 59.045386904761905
+        },
+        "IT-Centre-North": {
+          "count": 672,
+          "joint": 54.426443452380944,
+          "joint_minus_national": -0.05401785714285978,
+          "national": 54.480461309523804
+        },
+        "IT-Centre-South": {
+          "count": 672,
+          "joint": 54.90595238095237,
+          "joint_minus_national": 0.279761904761898,
+          "national": 54.62619047619047
+        },
+        "IT-North": {
+          "count": 672,
+          "joint": 54.426443452380944,
+          "joint_minus_national": -0.05401785714285978,
+          "national": 54.480461309523804
+        },
+        "IT-Sardinia": {
+          "count": 672,
+          "joint": 56.13035714285715,
+          "joint_minus_national": 0.2797619047619122,
+          "national": 55.85059523809524
+        },
+        "IT-Sicily": {
+          "count": 672,
+          "joint": 66.29315476190476,
+          "joint_minus_national": -0.6592261904761898,
+          "national": 66.95238095238095
+        },
+        "IT-South": {
+          "count": 672,
+          "joint": 58.386160714285715,
+          "joint_minus_national": -0.6592261904761898,
+          "national": 59.045386904761905
+        },
+        "LT": {
+          "count": 672,
+          "joint": 43.338630952380946,
+          "joint_minus_national": -13.176190476190484,
+          "national": 56.51482142857143
+        },
+        "LV": {
+          "count": 672,
+          "joint": 47.124553571428564,
+          "joint_minus_national": -18.675758928571426,
+          "national": 65.80031249999999
+        },
+        "NL": {
+          "count": 672,
+          "joint": 40.74866071428571,
+          "joint_minus_national": -0.11678571428571871,
+          "national": 40.86544642857143
+        },
+        "NO1": {
+          "count": 672,
+          "joint": 20.000997023809525,
+          "joint_minus_national": 0.03720238095238315,
+          "national": 19.963794642857142
+        },
+        "NO2": {
+          "count": 672,
+          "joint": 23.981592261904762,
+          "joint_minus_national": 0.03720238095238315,
+          "national": 23.94438988095238
+        },
+        "NO3": {
+          "count": 672,
+          "joint": 24.83081845238095,
+          "joint_minus_national": -0.0372023809523796,
+          "national": 24.86802083333333
+        },
+        "NO4": {
+          "count": 672,
+          "joint": 68.20541666666665,
+          "joint_minus_national": -7.175967261904773,
+          "national": 75.38138392857142
+        },
+        "NO5": {
+          "count": 672,
+          "joint": 17.111011904761902,
+          "joint_minus_national": 0.0372023809523796,
+          "national": 17.073809523809523
+        },
+        "PL": {
+          "count": 672,
+          "joint": 37.81346726190476,
+          "joint_minus_national": 0.14107142857142918,
+          "national": 37.67239583333333
+        },
+        "PT": {
+          "count": 672,
+          "joint": 60.00754464285714,
+          "joint_minus_national": -0.2306547619047663,
+          "national": 60.23819940476191
+        },
+        "RO": {
+          "count": 672,
+          "joint": 41.89497023809523,
+          "joint_minus_national": -0.0967261904761898,
+          "national": 41.99169642857142
+        },
+        "SE1": {
+          "count": 672,
+          "joint": 49.13959821428571,
+          "joint_minus_national": -26.9060863095238,
+          "national": 76.04568452380951
+        },
+        "SE2": {
+          "count": 672,
+          "joint": 51.79752976190476,
+          "joint_minus_national": -26.906086309523808,
+          "national": 78.70361607142857
+        },
+        "SE3": {
+          "count": 672,
+          "joint": 31.122031250000003,
+          "joint_minus_national": -25.941555059523804,
+          "national": 57.06358630952381
+        },
+        "SE4": {
+          "count": 672,
+          "joint": 40.25290922619048,
+          "joint_minus_national": -14.22549851190476,
+          "national": 54.47840773809524
+        },
+        "SI": {
+          "count": 672,
+          "joint": 38.83427083333333,
+          "joint_minus_national": 0.0111607142857153,
+          "national": 38.82311011904761
+        },
+        "SK": {
+          "count": 672,
+          "joint": 41.37157738095238,
+          "joint_minus_national": 0.014702380952378746,
+          "national": 41.356875
+        }
+      },
+      "free_commercial_exchange": {
+        "count": 18144,
+        "joint": 1393.0171842961292,
+        "joint_minus_national": 12.138791990132631,
+        "national": 1380.8783923059966
+      },
+      "generation": {
+        "count": 197049,
+        "joint": 334.2607787448659,
+        "joint_minus_national": -10.395359064737022,
+        "national": 344.6561378096029
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 132904,
+        "joint": 495.50873169767664,
+        "joint_minus_national": -15.438154938291234,
+        "national": 510.94688663596787
+      },
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "joint": 44.10482045191102,
+        "joint_minus_national": -4.813327262687984,
+        "national": 48.918147714599
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "joint": 18.78216037219888,
+        "joint_minus_national": 0.6899404674369727,
+        "national": 18.092219904761908
+      }
+    },
+    "artificial_absorption_mwh": {
+      "joint": 951.6773504273505,
+      "national-eur": 951.6773504273505
+    },
+    "artificial_supply_mwh": {
+      "joint": 0.0,
+      "national-eur": 0.0
+    },
+    "common_without_diagnostics": {
+      "by_border": {
+        "DK1--DK2": {
+          "count": 662,
+          "joint": 24.672454821752265,
+          "joint_minus_national": 17.603360876132932,
+          "national": 7.0690939456193345
+        },
+        "IT-Calabria--IT-South": {
+          "count": 662,
+          "joint": 0.0,
+          "joint_minus_national": 0.0,
+          "national": 0.0
+        },
+        "IT-Centre-North--IT-North": {
+          "count": 662,
+          "joint": 0.0,
+          "joint_minus_national": 0.0,
+          "national": 0.0
+        },
+        "IT-Centre-South--IT-Centre-North": {
+          "count": 662,
+          "joint": 1.3087009063444108,
+          "joint_minus_national": 0.4003021148036253,
+          "national": 0.9083987915407855
+        },
+        "IT-Sardinia--IT-Centre-North": {
+          "count": 662,
+          "joint": 26.904350453172206,
+          "joint_minus_national": 0.4003021148036261,
+          "national": 26.50404833836858
+        },
+        "IT-Sardinia--IT-Centre-South": {
+          "count": 662,
+          "joint": 25.595649546827794,
+          "joint_minus_national": 0.0,
+          "national": 25.595649546827794
+        },
+        "IT-Sicily--IT-Calabria": {
+          "count": 662,
+          "joint": 8.418157099697885,
+          "joint_minus_national": 0.0,
+          "national": 8.418157099697885
+        },
+        "IT-South--IT-Centre-South": {
+          "count": 662,
+          "joint": 23.351752265861027,
+          "joint_minus_national": -0.29456193353474447,
+          "national": 23.64631419939577
+        },
+        "NO1--NO2": {
+          "count": 662,
+          "joint": 5.670891238670695,
+          "joint_minus_national": 0.0,
+          "national": 5.670891238670695
+        },
+        "NO1--NO3": {
+          "count": 662,
+          "joint": 34.027915407854984,
+          "joint_minus_national": 0.0,
+          "national": 34.027915407854984
+        },
+        "NO1--NO5": {
+          "count": 662,
+          "joint": 11.39394259818731,
+          "joint_minus_national": 0.0,
+          "national": 11.39394259818731
+        },
+        "NO2--NO5": {
+          "count": 662,
+          "joint": 15.622809667673717,
+          "joint_minus_national": 0.0,
+          "national": 15.622809667673717
+        },
+        "NO3--NO4": {
+          "count": 662,
+          "joint": 44.770105740181265,
+          "joint_minus_national": -6.1971903323262865,
+          "national": 50.96729607250755
+        },
+        "NO3--NO5": {
+          "count": 662,
+          "joint": 41.32527190332326,
+          "joint_minus_national": 0.0,
+          "national": 41.32527190332326
+        },
+        "SE1--SE2": {
+          "count": 662,
+          "joint": 3.3564954682779455,
+          "joint_minus_national": 0.0,
+          "national": 3.3564954682779455
+        },
+        "SE2--SE3": {
+          "count": 662,
+          "joint": 23.179267371601206,
+          "joint_minus_national": -0.10884441087613439,
+          "national": 23.28811178247734
+        },
+        "SE3--SE4": {
+          "count": 662,
+          "joint": 28.74377643504532,
+          "joint_minus_national": 0.0,
+          "national": 28.74377643504532
+        }
+      },
+      "by_zone": {
+        "AT": {
+          "count": 662,
+          "joint": 40.891601208459214,
+          "joint_minus_national": 0.026706948640480732,
+          "national": 40.86489425981873
+        },
+        "BE": {
+          "count": 662,
+          "joint": 36.004561933534745,
+          "joint_minus_national": -0.3303625377643513,
+          "national": 36.3349244712991
+        },
+        "BG": {
+          "count": 662,
+          "joint": 39.86918429003021,
+          "joint_minus_national": -0.11329305135951984,
+          "national": 39.98247734138973
+        },
+        "CZ": {
+          "count": 662,
+          "joint": 35.06552870090635,
+          "joint_minus_national": -0.038247734138963096,
+          "national": 35.10377643504531
+        },
+        "DE-LU": {
+          "count": 662,
+          "joint": 40.703685800604234,
+          "joint_minus_national": -0.3052870090634414,
+          "national": 41.008972809667675
+        },
+        "DK1": {
+          "count": 662,
+          "joint": 39.52436556193353,
+          "joint_minus_national": -0.8259818791540852,
+          "national": 40.350347441087614
+        },
+        "DK2": {
+          "count": 662,
+          "joint": 47.24990190030211,
+          "joint_minus_national": 0.9754758670694912,
+          "national": 46.27442603323262
+        },
+        "EE": {
+          "count": 662,
+          "joint": 44.47613293051359,
+          "joint_minus_national": -20.988081570996975,
+          "national": 65.46421450151057
+        },
+        "ES": {
+          "count": 662,
+          "joint": 60.167341389728094,
+          "joint_minus_national": -0.23413897280966722,
+          "national": 60.40148036253776
+        },
+        "FI": {
+          "count": 662,
+          "joint": 48.44323262839879,
+          "joint_minus_national": -26.10756797583082,
+          "national": 74.55080060422961
+        },
+        "FR": {
+          "count": 662,
+          "joint": 33.52954682779456,
+          "joint_minus_national": -0.34335347432024577,
+          "national": 33.87290030211481
+        },
+        "GR": {
+          "count": 662,
+          "joint": 42.17723564954682,
+          "joint_minus_national": -0.12084592145015449,
+          "national": 42.29808157099698
+        },
+        "HR": {
+          "count": 662,
+          "joint": 39.77744712990936,
+          "joint_minus_national": -0.011510574018132047,
+          "national": 39.788957703927494
+        },
+        "HU": {
+          "count": 662,
+          "joint": 47.57187311178248,
+          "joint_minus_national": -0.025226586102711224,
+          "national": 47.59709969788519
+        },
+        "IT-Calabria": {
+          "count": 662,
+          "joint": 58.54353474320241,
+          "joint_minus_national": -0.6691842900302092,
+          "national": 59.21271903323262
+        },
+        "IT-Centre-North": {
+          "count": 662,
+          "joint": 54.31864048338369,
+          "joint_minus_national": -0.05483383685800902,
+          "national": 54.3734743202417
+        },
+        "IT-Centre-South": {
+          "count": 662,
+          "joint": 55.01075528700907,
+          "joint_minus_national": 0.28398791540785595,
+          "national": 54.72676737160121
+        },
+        "IT-North": {
+          "count": 662,
+          "joint": 54.31864048338369,
+          "joint_minus_national": -0.05483383685800902,
+          "national": 54.3734743202417
+        },
+        "IT-Sardinia": {
+          "count": 662,
+          "joint": 55.85456193353475,
+          "joint_minus_national": 0.28398791540785595,
+          "national": 55.57057401812689
+        },
+        "IT-Sicily": {
+          "count": 662,
+          "joint": 66.56996978851964,
+          "joint_minus_national": -0.6691842900302021,
+          "national": 67.23915407854984
+        },
+        "IT-South": {
+          "count": 662,
+          "joint": 58.54353474320241,
+          "joint_minus_national": -0.6691842900302092,
+          "national": 59.21271903323262
+        },
+        "LT": {
+          "count": 662,
+          "joint": 43.37033232628398,
+          "joint_minus_national": -13.219561933534742,
+          "national": 56.58989425981872
+        },
+        "LV": {
+          "count": 662,
+          "joint": 47.21344410876133,
+          "joint_minus_national": -18.802205438066473,
+          "national": 66.0156495468278
+        },
+        "NL": {
+          "count": 662,
+          "joint": 40.603564954682774,
+          "joint_minus_national": -0.11854984894260667,
+          "national": 40.72211480362538
+        },
+        "NO1": {
+          "count": 662,
+          "joint": 19.971344410876135,
+          "joint_minus_national": 0.03776435045317328,
+          "national": 19.933580060422962
+        },
+        "NO2": {
+          "count": 662,
+          "joint": 23.853746223564954,
+          "joint_minus_national": 0.037764350453169726,
+          "national": 23.815981873111784
+        },
+        "NO3": {
+          "count": 662,
+          "joint": 24.727870090634443,
+          "joint_minus_national": -0.03776435045316617,
+          "national": 24.76563444108761
+        },
+        "NO4": {
+          "count": 662,
+          "joint": 68.20049848942598,
+          "joint_minus_national": -7.284365558912384,
+          "national": 75.48486404833837
+        },
+        "NO5": {
+          "count": 662,
+          "joint": 17.065770392749247,
+          "joint_minus_national": 0.03776435045317328,
+          "national": 17.028006042296074
+        },
+        "PL": {
+          "count": 662,
+          "joint": 38.02513595166163,
+          "joint_minus_national": 0.1583081570996967,
+          "national": 37.866827794561935
+        },
+        "PT": {
+          "count": 662,
+          "joint": 60.123338368580065,
+          "joint_minus_national": -0.23413897280966722,
+          "national": 60.35747734138973
+        },
+        "RO": {
+          "count": 662,
+          "joint": 41.97561933534743,
+          "joint_minus_national": -0.11329305135951984,
+          "national": 42.08891238670695
+        },
+        "SE1": {
+          "count": 662,
+          "joint": 48.90611782477342,
+          "joint_minus_national": -27.1568580060423,
+          "national": 76.06297583081572
+        },
+        "SE2": {
+          "count": 662,
+          "joint": 51.54518126888218,
+          "joint_minus_national": -27.15685800604229,
+          "national": 78.70203927492447
+        },
+        "SE3": {
+          "count": 662,
+          "joint": 30.841367069486406,
+          "joint_minus_national": -26.177756797583083,
+          "national": 57.01912386706949
+        },
+        "SE4": {
+          "count": 662,
+          "joint": 40.2315332326284,
+          "joint_minus_national": -14.284720543806635,
+          "national": 54.516253776435036
+        },
+        "SI": {
+          "count": 662,
+          "joint": 38.88480362537764,
+          "joint_minus_national": -0.003776435045317328,
+          "national": 38.88858006042296
+        },
+        "SK": {
+          "count": 662,
+          "joint": 41.357205438066465,
+          "joint_minus_national": -0.000181268882172958,
+          "national": 41.35738670694864
+        }
+      },
+      "free_commercial_exchange": {
+        "count": 17874,
+        "joint": 1390.9670759726841,
+        "joint_minus_national": 12.09753939441407,
+        "national": 1378.86953657827
+      },
+      "generation": {
+        "count": 194126,
+        "joint": 334.1902274648664,
+        "joint_minus_national": -10.512600727361644,
+        "national": 344.702828192228
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 130933,
+        "joint": 495.4475093703008,
+        "joint_minus_national": -15.612304793177259,
+        "national": 511.05981416347805
+      },
+      "price_eur_per_mwh": {
+        "count": 25156,
+        "joint": 44.092319727301636,
+        "joint_minus_national": -4.850247057560814,
+        "national": 48.94256678486245
+      },
+      "spread_eur_per_mwh": {
+        "count": 11254,
+        "joint": 18.725972995557132,
+        "joint_minus_national": 0.6943157899413492,
+        "national": 18.031657205615783
+      }
+    },
+    "demand_mwh": {
+      "joint": 60296559.94046125,
+      "national-eur": 60280426.7
+    },
+    "generation_mwh": {
+      "joint": 60259039.83031167,
+      "national-eur": 60242906.589850426
+    },
+    "runtime_seconds": {
+      "joint": 61.5583653,
+      "national-eur": 56.4400761
+    },
+    "unserved_mwh": {
+      "joint": 38471.787499999984,
+      "national-eur": 38471.787499999984
+    }
+  },
+  "dispatch_eligible": false,
+  "five_country_candidate_coverage": {
+    "CH_A95": {
+      "all_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "mw": 2983.0,
+          "records": 4
+        },
+        "unresolved": {
+          "mw": 9940.7,
+          "records": 38
+        }
+      },
+      "candidate_count_share": 0.09523809523809523,
+      "candidate_mw_share": 0.2308162523116445,
+      "control_area_name": {},
+      "distinct_buses": 3,
+      "documented_export_voltage": {
+        "mw": 1750.0,
+        "records": 3
+      },
+      "mapped": {
+        "mw": 2983.0,
+        "records": 4
+      },
+      "march_status": {
+        "consistent_A95_snapshots": {
+          "mw": 12923.7,
+          "records": 42
+        }
+      },
+      "mw_basis": "A95_unit",
+      "network_boundary": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "other_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "population": {
+        "mw": 12923.7,
+        "records": 42
+      },
+      "site_evidence": {
+        "registry_linked": {
+          "mw": 2983.0,
+          "records": 4
+        },
+        "unresolved": {
+          "mw": 9940.7,
+          "records": 38
+        }
+      },
+      "zone": {
+        "CH": {
+          "mw": 12923.7,
+          "records": 42
+        }
+      }
+    },
+    "DE_EHV": {
+      "all_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "mw": 18641.705,
+          "records": 76
+        },
+        "unresolved": {
+          "mw": 11921.25,
+          "records": 40
+        }
+      },
+      "candidate_count_share": 0.6551724137931034,
+      "candidate_mw_share": 0.6099444572686117,
+      "control_area_name": {
+        "50Hertz": {
+          "mw": 11654.8,
+          "records": 34
+        },
+        "Amprion": {
+          "mw": 12679.55,
+          "records": 43
+        },
+        "TenneT": {
+          "mw": 3276.0,
+          "records": 15
+        },
+        "TransnetBW": {
+          "mw": 1797.2,
+          "records": 7
+        }
+      },
+      "distinct_buses": 22,
+      "documented_export_voltage": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "mapped": {
+        "mw": 18641.705,
+        "records": 76
+      },
+      "march_status": {
+        "later_register_only": {
+          "mw": 30562.955,
+          "records": 116
+        }
+      },
+      "mw_basis": "net",
+      "network_boundary": {
+        "mw": 4948.0,
+        "records": 6
+      },
+      "other_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "population": {
+        "mw": 30562.955,
+        "records": 116
+      },
+      "site_evidence": {
+        "corroborated_boundary": {
+          "mw": 4948.0,
+          "records": 6
+        },
+        "registry_linked": {
+          "mw": 24459.55,
+          "records": 93
+        },
+        "unresolved": {
+          "mw": 1155.405,
+          "records": 17
+        }
+      },
+      "zone": {
+        "DE-LU": {
+          "mw": 30562.955,
+          "records": 116
+        }
+      }
+    },
+    "FR_DIRECT": {
+      "all_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "mw": 43372.688122,
+          "records": 173
+        },
+        "unresolved": {
+          "mw": 56087.052617,
+          "records": 569
+        }
+      },
+      "candidate_count_share": 0.23315363881401618,
+      "candidate_mw_share": 0.43608285925274665,
+      "control_area_name": {},
+      "distinct_buses": 91,
+      "documented_export_voltage": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "mapped": {
+        "mw": 43372.688122,
+        "records": 173
+      },
+      "march_status": {
+        "inferred_between_snapshots": {
+          "mw": 99459.740739,
+          "records": 742
+        }
+      },
+      "mw_basis": "installed",
+      "network_boundary": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "other_incident_screen": {
+        "assets": 4,
+        "buses": 1,
+        "capacity_mw": 3660.0,
+        "excess_mw": 1146.36
+      },
+      "population": {
+        "mw": 99459.740739,
+        "records": 742
+      },
+      "site_evidence": {
+        "registry_linked": {
+          "mw": 99459.740739,
+          "records": 742
+        }
+      },
+      "zone": {
+        "FR": {
+          "mw": 99459.740739,
+          "records": 742
+        }
+      }
+    },
+    "IT_A95": {
+      "all_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "mw": 21252.0,
+          "records": 45
+        },
+        "unresolved": {
+          "mw": 36950.0,
+          "records": 93
+        }
+      },
+      "candidate_count_share": 0.32608695652173914,
+      "candidate_mw_share": 0.36514209133706743,
+      "control_area_name": {},
+      "distinct_buses": 36,
+      "documented_export_voltage": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "mapped": {
+        "mw": 21252.0,
+        "records": 45
+      },
+      "march_status": {
+        "consistent_A95_snapshots": {
+          "mw": 58202.0,
+          "records": 138
+        }
+      },
+      "mw_basis": "A95_unit",
+      "network_boundary": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "other_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "population": {
+        "mw": 58202.0,
+        "records": 138
+      },
+      "site_evidence": {
+        "unresolved": {
+          "mw": 58202.0,
+          "records": 138
+        }
+      },
+      "zone": {
+        "IT-Calabria": {
+          "mw": 3132.0,
+          "records": 7
+        },
+        "IT-Centre-North": {
+          "mw": 1668.0,
+          "records": 4
+        },
+        "IT-Centre-South": {
+          "mw": 8202.0,
+          "records": 23
+        },
+        "IT-North": {
+          "mw": 33551.0,
+          "records": 65
+        },
+        "IT-Sardinia": {
+          "mw": 2194.0,
+          "records": 10
+        },
+        "IT-Sicily": {
+          "mw": 5538.0,
+          "records": 18
+        },
+        "IT-South": {
+          "mw": 3917.0,
+          "records": 11
+        }
+      }
+    },
+    "NO_HYDRO": {
+      "all_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "mw": 18864.6261,
+          "records": 294
+        },
+        "inferred_station_voltage": {
+          "mw": 250.0,
+          "records": 1
+        },
+        "unresolved": {
+          "mw": 14795.9516,
+          "records": 1492
+        }
+      },
+      "candidate_count_share": 0.1650811415780638,
+      "candidate_mw_share": 0.5636773949740173,
+      "control_area_name": {},
+      "distinct_buses": 152,
+      "documented_export_voltage": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "mapped": {
+        "mw": 19114.6261,
+        "records": 295
+      },
+      "march_status": {
+        "end_2024_carried_forward": {
+          "mw": 33910.5777,
+          "records": 1787
+        }
+      },
+      "mw_basis": "positive_inventory",
+      "network_boundary": {
+        "mw": 0.0,
+        "records": 0
+      },
+      "other_incident_screen": {
+        "assets": 0,
+        "buses": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "population": {
+        "mw": 33910.5777,
+        "records": 1787
+      },
+      "site_evidence": {
+        "operator_confirmed": {
+          "mw": 250.0,
+          "records": 1
+        },
+        "registry_linked": {
+          "mw": 32002.1697,
+          "records": 1752
+        },
+        "unresolved": {
+          "mw": 1658.408,
+          "records": 34
+        }
+      },
+      "zone": {
+        "NO1": {
+          "mw": 3778.4945,
+          "records": 195
+        },
+        "NO2": {
+          "mw": 11537.5501,
+          "records": 499
+        },
+        "NO3": {
+          "mw": 4915.3196,
+          "records": 537
+        },
+        "NO4": {
+          "mw": 5351.2596,
+          "records": 274
+        },
+        "NO5": {
+          "mw": 8327.9539,
+          "records": 282
+        }
+      }
+    }
+  },
+  "forecast_eligible": false,
+  "independent": {
+    "all": {
+      "by_border": {
+        "DK1--DK2": {
+          "count": 3360,
+          "joint": 13.28563244047619,
+          "joint_minus_national": 8.602745535714286,
+          "national": 4.682886904761904
+        },
+        "IT-Calabria--IT-South": {
+          "count": 3360,
+          "joint": 3.134693452380952,
+          "joint_minus_national": -0.03682142857142923,
+          "national": 3.1715148809523814
+        },
+        "IT-Centre-North--IT-North": {
+          "count": 3360,
+          "joint": 1.3834910714285715,
+          "joint_minus_national": -0.0044642857142858094,
+          "national": 1.3879553571428573
+        },
+        "IT-Centre-South--IT-Centre-North": {
+          "count": 3360,
+          "joint": 5.527863095238096,
+          "joint_minus_national": -0.024571428571428022,
+          "national": 5.552434523809524
+        },
+        "IT-Sardinia--IT-Centre-North": {
+          "count": 3360,
+          "joint": 11.892526785714285,
+          "joint_minus_national": -0.02457142857142891,
+          "national": 11.917098214285714
+        },
+        "IT-Sardinia--IT-Centre-South": {
+          "count": 3360,
+          "joint": 6.36466369047619,
+          "joint_minus_national": 0.0,
+          "national": 6.36466369047619
+        },
+        "IT-Sicily--IT-Calabria": {
+          "count": 3360,
+          "joint": 9.665139880952381,
+          "joint_minus_national": 0.0,
+          "national": 9.665139880952381
+        },
+        "IT-South--IT-Centre-South": {
+          "count": 3360,
+          "joint": 4.359285714285714,
+          "joint_minus_national": 0.0,
+          "national": 4.359285714285714
+        },
+        "NO1--NO2": {
+          "count": 3360,
+          "joint": 7.598238095238096,
+          "joint_minus_national": 0.843839285714286,
+          "national": 6.75439880952381
+        },
+        "NO1--NO3": {
+          "count": 3360,
+          "joint": 44.177069940476194,
+          "joint_minus_national": -0.20268601190475977,
+          "national": 44.379755952380954
+        },
+        "NO1--NO5": {
+          "count": 3360,
+          "joint": 9.168223214285716,
+          "joint_minus_national": 0.8540297619047621,
+          "national": 8.314193452380954
+        },
+        "NO2--NO5": {
+          "count": 3360,
+          "joint": 12.284372023809526,
+          "joint_minus_national": 0.0,
+          "national": 12.284372023809526
+        },
+        "NO3--NO4": {
+          "count": 3360,
+          "joint": 70.44020089285715,
+          "joint_minus_national": -2.1459419642857114,
+          "national": 72.58614285714286
+        },
+        "NO3--NO5": {
+          "count": 3360,
+          "joint": 43.52100148809524,
+          "joint_minus_national": 0.6011592261904823,
+          "national": 42.919842261904755
+        },
+        "SE1--SE2": {
+          "count": 3360,
+          "joint": 5.566561011904762,
+          "joint_minus_national": 0.14274255952380965,
+          "national": 5.423818452380952
+        },
+        "SE2--SE3": {
+          "count": 3360,
+          "joint": 49.012526785714286,
+          "joint_minus_national": -1.0398809523809547,
+          "national": 50.05240773809524
+        },
+        "SE3--SE4": {
+          "count": 3360,
+          "joint": 34.391125,
+          "joint_minus_national": 0.0,
+          "national": 34.391125
+        }
+      },
+      "by_zone": {
+        "AT": {
+          "count": 3360,
+          "joint": 80.45929464285713,
+          "joint_minus_national": -0.39868452380953556,
+          "national": 80.85797916666667
+        },
+        "BE": {
+          "count": 3360,
+          "joint": 69.03937797619048,
+          "joint_minus_national": -0.5057916666666671,
+          "national": 69.54516964285715
+        },
+        "BG": {
+          "count": 3360,
+          "joint": 82.17126488095238,
+          "joint_minus_national": -0.38236904761903645,
+          "national": 82.55363392857141
+        },
+        "CZ": {
+          "count": 3360,
+          "joint": 74.79420238095238,
+          "joint_minus_national": -0.3297738095238003,
+          "national": 75.12397619047618
+        },
+        "DE-LU": {
+          "count": 3360,
+          "joint": 68.68499702380953,
+          "joint_minus_national": -0.5744166666666501,
+          "national": 69.25941369047618
+        },
+        "DK1": {
+          "count": 3360,
+          "joint": 65.25093452380952,
+          "joint_minus_national": -1.2803154761904807,
+          "national": 66.53125
+        },
+        "DK2": {
+          "count": 3360,
+          "joint": 75.31170089285715,
+          "joint_minus_national": 7.865052083333339,
+          "national": 67.44664880952381
+        },
+        "EE": {
+          "count": 3360,
+          "joint": 57.89247619047618,
+          "joint_minus_national": -7.8000565476190715,
+          "national": 65.69253273809525
+        },
+        "ES": {
+          "count": 3360,
+          "joint": 50.77851488095238,
+          "joint_minus_national": -0.06477380952381395,
+          "national": 50.84328869047619
+        },
+        "FI": {
+          "count": 3360,
+          "joint": 54.56860863095239,
+          "joint_minus_national": -10.98903124999999,
+          "national": 65.55763988095238
+        },
+        "FR": {
+          "count": 3360,
+          "joint": 61.222479166666666,
+          "joint_minus_national": -0.06133333333333013,
+          "national": 61.283812499999996
+        },
+        "GR": {
+          "count": 3360,
+          "joint": 77.26478273809524,
+          "joint_minus_national": -0.372601190476189,
+          "national": 77.63738392857142
+        },
+        "HR": {
+          "count": 3360,
+          "joint": 82.44989732142857,
+          "joint_minus_national": -0.3619300595238144,
+          "national": 82.81182738095238
+        },
+        "HU": {
+          "count": 3360,
+          "joint": 84.47978422619047,
+          "joint_minus_national": -0.370965773809516,
+          "national": 84.85074999999999
+        },
+        "IT-Calabria": {
+          "count": 3360,
+          "joint": 97.13513095238095,
+          "joint_minus_national": 0.06269642857142799,
+          "national": 97.07243452380952
+        },
+        "IT-Centre-North": {
+          "count": 3360,
+          "joint": 99.41814583333333,
+          "joint_minus_national": -0.14117261904762302,
+          "national": 99.55931845238095
+        },
+        "IT-Centre-South": {
+          "count": 3360,
+          "joint": 97.50989583333333,
+          "joint_minus_national": 0.0001964285714421976,
+          "national": 97.50969940476189
+        },
+        "IT-North": {
+          "count": 3360,
+          "joint": 98.03763095238094,
+          "joint_minus_national": -0.13373214285715562,
+          "national": 98.17136309523809
+        },
+        "IT-Sardinia": {
+          "count": 3360,
+          "joint": 94.00584523809522,
+          "joint_minus_national": 0.0001964285714137759,
+          "national": 94.0056488095238
+        },
+        "IT-Sicily": {
+          "count": 3360,
+          "joint": 106.25255654761904,
+          "joint_minus_national": 0.06269642857141378,
+          "national": 106.18986011904762
+        },
+        "IT-South": {
+          "count": 3360,
+          "joint": 96.07688988095238,
+          "joint_minus_national": 0.0001964285714421976,
+          "national": 96.07669345238094
+        },
+        "LT": {
+          "count": 3360,
+          "joint": 67.06392559523809,
+          "joint_minus_national": -5.021366071428588,
+          "national": 72.08529166666668
+        },
+        "LV": {
+          "count": 3360,
+          "joint": 66.30836904761905,
+          "joint_minus_national": -5.031752976190475,
+          "national": 71.34012202380953
+        },
+        "NL": {
+          "count": 3360,
+          "joint": 69.05717559523809,
+          "joint_minus_national": -0.5296904761904813,
+          "national": 69.58686607142857
+        },
+        "NO1": {
+          "count": 3360,
+          "joint": 48.01219791666667,
+          "joint_minus_national": -1.1445223214285676,
+          "national": 49.15672023809524
+        },
+        "NO2": {
+          "count": 3360,
+          "joint": 53.17093005952381,
+          "joint_minus_national": -0.22929017857142497,
+          "national": 53.40022023809524
+        },
+        "NO3": {
+          "count": 3360,
+          "joint": 35.01658333333334,
+          "joint_minus_national": -1.4621666666666684,
+          "national": 36.478750000000005
+        },
+        "NO4": {
+          "count": 3360,
+          "joint": 70.26153422619048,
+          "joint_minus_national": -3.6354062500000026,
+          "national": 73.89694047619048
+        },
+        "NO5": {
+          "count": 3360,
+          "joint": 45.01486458333333,
+          "joint_minus_national": 0.1539687499999971,
+          "national": 44.86089583333333
+        },
+        "PL": {
+          "count": 3360,
+          "joint": 75.87264583333334,
+          "joint_minus_national": -0.016238095238094274,
+          "national": 75.88888392857143
+        },
+        "PT": {
+          "count": 3360,
+          "joint": 51.22208630952381,
+          "joint_minus_national": -0.014654761904765223,
+          "national": 51.236741071428575
+        },
+        "RO": {
+          "count": 3360,
+          "joint": 85.20222916666667,
+          "joint_minus_national": -0.3624047619047559,
+          "national": 85.56463392857142
+        },
+        "SE1": {
+          "count": 3360,
+          "joint": 53.5098869047619,
+          "joint_minus_national": -11.005726190476196,
+          "national": 64.5156130952381
+        },
+        "SE2": {
+          "count": 3360,
+          "joint": 52.01370386904762,
+          "joint_minus_national": -10.861031249999996,
+          "national": 62.874735119047614
+        },
+        "SE3": {
+          "count": 3360,
+          "joint": 42.1125074404762,
+          "joint_minus_national": -6.911522321428556,
+          "national": 49.02402976190476
+        },
+        "SE4": {
+          "count": 3360,
+          "joint": 68.2699449404762,
+          "joint_minus_national": -3.3676562500000102,
+          "national": 71.6376011904762
+        },
+        "SI": {
+          "count": 3360,
+          "joint": 82.75157291666667,
+          "joint_minus_national": -0.35273363095237187,
+          "national": 83.10430654761905
+        },
+        "SK": {
+          "count": 3360,
+          "joint": 81.53133482142859,
+          "joint_minus_national": -0.2862812499999876,
+          "national": 81.81761607142857
+        }
+      },
+      "free_commercial_exchange": {
+        "count": 90720,
+        "joint": 1138.800012457266,
+        "joint_minus_national": 1.6040830920321696,
+        "national": 1137.1959293652337
+      },
+      "generation": {
+        "count": 976849,
+        "joint": 288.8992927990742,
+        "joint_minus_national": 1.7709234972255672,
+        "national": 287.12836930184864
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 653979,
+        "joint": 431.50949042887737,
+        "joint_minus_national": 2.6449078900778886,
+        "national": 428.8645825387995
+      },
+      "price_eur_per_mwh": {
+        "count": 127680,
+        "joint": 71.55778692825814,
+        "joint_minus_national": -1.7330102208646707,
+        "national": 73.29079714912281
+      },
+      "spread_eur_per_mwh": {
+        "count": 57120,
+        "joint": 19.516036151960787,
+        "joint_minus_national": 0.445034051120448,
+        "national": 19.07100210084034
+      }
+    },
+    "artificial_absorption_mwh": {
+      "joint": 994.6000000000001,
+      "national-eur": 994.6000000000001
+    },
+    "artificial_supply_mwh": {
+      "joint": 0.0,
+      "national-eur": 0.0
+    },
+    "common_without_diagnostics": {
+      "by_border": {
+        "DK1--DK2": {
+          "count": 3312,
+          "joint": 13.347721920289855,
+          "joint_minus_national": 8.73130283816425,
+          "national": 4.616419082125604
+        },
+        "IT-Calabria--IT-South": {
+          "count": 3312,
+          "joint": 3.0332336956521737,
+          "joint_minus_national": -0.03735507246376857,
+          "national": 3.0705887681159423
+        },
+        "IT-Centre-North--IT-North": {
+          "count": 3312,
+          "joint": 1.403541666666667,
+          "joint_minus_national": -0.004528985507246341,
+          "national": 1.4080706521739133
+        },
+        "IT-Centre-South--IT-Centre-North": {
+          "count": 3312,
+          "joint": 5.607977053140098,
+          "joint_minus_national": -0.02492753623188282,
+          "national": 5.6329045893719805
+        },
+        "IT-Sardinia--IT-Centre-North": {
+          "count": 3312,
+          "joint": 12.064882246376811,
+          "joint_minus_national": -0.024927536231883707,
+          "national": 12.089809782608695
+        },
+        "IT-Sardinia--IT-Centre-South": {
+          "count": 3312,
+          "joint": 6.456905193236715,
+          "joint_minus_national": 0.0,
+          "national": 6.456905193236715
+        },
+        "IT-Sicily--IT-Calabria": {
+          "count": 3312,
+          "joint": 9.805214371980677,
+          "joint_minus_national": 0.0,
+          "national": 9.805214371980677
+        },
+        "IT-South--IT-Centre-South": {
+          "count": 3312,
+          "joint": 4.422463768115942,
+          "joint_minus_national": 0.0,
+          "national": 4.422463768115942
+        },
+        "NO1--NO2": {
+          "count": 3312,
+          "joint": 7.548599033816425,
+          "joint_minus_national": 0.8485205314009656,
+          "national": 6.700078502415459
+        },
+        "NO1--NO3": {
+          "count": 3312,
+          "joint": 44.419998490338166,
+          "joint_minus_national": -0.20562349033816218,
+          "national": 44.62562198067633
+        },
+        "NO1--NO5": {
+          "count": 3312,
+          "joint": 9.16397342995169,
+          "joint_minus_national": 0.8630253623188402,
+          "national": 8.30094806763285
+        },
+        "NO2--NO5": {
+          "count": 3312,
+          "joint": 12.177391304347825,
+          "joint_minus_national": 0.0,
+          "national": 12.177391304347825
+        },
+        "NO3--NO4": {
+          "count": 3312,
+          "joint": 69.97888134057972,
+          "joint_minus_national": -2.177042572463762,
+          "national": 72.15592391304348
+        },
+        "NO3--NO5": {
+          "count": 3312,
+          "joint": 43.77018568840579,
+          "joint_minus_national": 0.6023233695652124,
+          "national": 43.16786231884058
+        },
+        "SE1--SE2": {
+          "count": 3312,
+          "joint": 5.553201992753624,
+          "joint_minus_national": 0.14481129227053202,
+          "national": 5.408390700483092
+        },
+        "SE2--SE3": {
+          "count": 3312,
+          "joint": 48.78208031400966,
+          "joint_minus_national": -0.8303140096618336,
+          "national": 49.612394323671495
+        },
+        "SE3--SE4": {
+          "count": 3312,
+          "joint": 33.977551328502415,
+          "joint_minus_national": 0.0,
+          "national": 33.977551328502415
+        }
+      },
+      "by_zone": {
+        "AT": {
+          "count": 3312,
+          "joint": 79.6508484299517,
+          "joint_minus_national": -0.3821195652173941,
+          "national": 80.03296799516909
+        },
+        "BE": {
+          "count": 3312,
+          "joint": 68.51072161835748,
+          "joint_minus_national": -0.4907789855072622,
+          "national": 69.00150060386474
+        },
+        "BG": {
+          "count": 3312,
+          "joint": 81.08183574879229,
+          "joint_minus_national": -0.3655676328502153,
+          "national": 81.4474033816425
+        },
+        "CZ": {
+          "count": 3312,
+          "joint": 74.22111413043478,
+          "joint_minus_national": -0.3122101449275334,
+          "national": 74.53332427536232
+        },
+        "DE-LU": {
+          "count": 3312,
+          "joint": 68.12521437198066,
+          "joint_minus_national": -0.5603985507246563,
+          "national": 68.68561292270532
+        },
+        "DK1": {
+          "count": 3312,
+          "joint": 64.65071859903381,
+          "joint_minus_national": -1.27290458937199,
+          "national": 65.9236231884058
+        },
+        "DK2": {
+          "count": 3312,
+          "joint": 74.75521588164251,
+          "joint_minus_national": 7.990541968599032,
+          "national": 66.76467391304348
+        },
+        "EE": {
+          "count": 3312,
+          "joint": 57.603131038647334,
+          "joint_minus_national": -7.879556159420304,
+          "national": 65.48268719806764
+        },
+        "ES": {
+          "count": 3312,
+          "joint": 50.57392814009661,
+          "joint_minus_national": -0.043369565217396655,
+          "national": 50.61729770531401
+        },
+        "FI": {
+          "count": 3312,
+          "joint": 54.706828200483095,
+          "joint_minus_national": -10.936909722222218,
+          "national": 65.64373792270531
+        },
+        "FR": {
+          "count": 3312,
+          "joint": 60.5716847826087,
+          "joint_minus_national": -0.039879227053134514,
+          "national": 60.61156400966183
+        },
+        "GR": {
+          "count": 3312,
+          "joint": 76.11850241545893,
+          "joint_minus_national": -0.3556582125603853,
+          "national": 76.47416062801932
+        },
+        "HR": {
+          "count": 3312,
+          "joint": 81.66074426328503,
+          "joint_minus_national": -0.34483242753621823,
+          "national": 82.00557669082124
+        },
+        "HU": {
+          "count": 3312,
+          "joint": 83.75503472222222,
+          "joint_minus_national": -0.353999094202905,
+          "national": 84.10903381642512
+        },
+        "IT-Calabria": {
+          "count": 3312,
+          "joint": 96.9340368357488,
+          "joint_minus_national": 0.06360507246377267,
+          "national": 96.87043176328503
+        },
+        "IT-Centre-North": {
+          "count": 3312,
+          "joint": 99.39702898550723,
+          "joint_minus_national": -0.14321859903382972,
+          "national": 99.54024758454106
+        },
+        "IT-Centre-South": {
+          "count": 3312,
+          "joint": 97.4611231884058,
+          "joint_minus_national": 0.00019927536233410592,
+          "national": 97.46092391304346
+        },
+        "IT-North": {
+          "count": 3312,
+          "joint": 97.99650664251207,
+          "joint_minus_national": -0.1356702898550708,
+          "national": 98.13217693236714
+        },
+        "IT-Sardinia": {
+          "count": 3312,
+          "joint": 93.90628925120772,
+          "joint_minus_national": 0.00019927536231989507,
+          "national": 93.9060899758454
+        },
+        "IT-Sicily": {
+          "count": 3312,
+          "joint": 106.18359903381644,
+          "joint_minus_national": 0.06360507246378688,
+          "national": 106.11999396135265
+        },
+        "IT-South": {
+          "count": 3312,
+          "joint": 96.00734903381641,
+          "joint_minus_national": 0.0001992753623056842,
+          "national": 96.0071497584541
+        },
+        "LT": {
+          "count": 3312,
+          "joint": 66.02701992753623,
+          "joint_minus_national": -5.060594806763291,
+          "national": 71.08761473429952
+        },
+        "LV": {
+          "count": 3312,
+          "joint": 65.26051328502416,
+          "joint_minus_national": -5.071132246376791,
+          "national": 70.33164553140095
+        },
+        "NL": {
+          "count": 3312,
+          "joint": 68.51541062801934,
+          "joint_minus_national": -0.515024154589355,
+          "national": 69.0304347826087
+        },
+        "NO1": {
+          "count": 3312,
+          "joint": 47.576979166666675,
+          "joint_minus_national": -1.0970697463768104,
+          "national": 48.674048913043485
+        },
+        "NO2": {
+          "count": 3312,
+          "joint": 52.650735205314014,
+          "joint_minus_national": -0.17612167874395368,
+          "national": 52.82685688405797
+        },
+        "NO3": {
+          "count": 3312,
+          "joint": 34.78898248792271,
+          "joint_minus_national": -1.4193176328502446,
+          "national": 36.208300120772954
+        },
+        "NO4": {
+          "count": 3312,
+          "joint": 70.13125150966184,
+          "joint_minus_national": -3.5908408816425066,
+          "national": 73.72209239130434
+        },
+        "NO5": {
+          "count": 3312,
+          "joint": 44.661480978260876,
+          "joint_minus_national": 0.21269172705314077,
+          "national": 44.448789251207735
+        },
+        "PL": {
+          "count": 3312,
+          "joint": 75.29463466183574,
+          "joint_minus_national": -0.00859299516909573,
+          "national": 75.30322765700484
+        },
+        "PT": {
+          "count": 3312,
+          "joint": 51.023928140096615,
+          "joint_minus_national": 0.007475845410624515,
+          "national": 51.01645229468599
+        },
+        "RO": {
+          "count": 3312,
+          "joint": 84.09425120772949,
+          "joint_minus_national": -0.3453140096618057,
+          "national": 84.43956521739129
+        },
+        "SE1": {
+          "count": 3312,
+          "joint": 53.744592391304344,
+          "joint_minus_national": -10.937240338164251,
+          "national": 64.6818327294686
+        },
+        "SE2": {
+          "count": 3312,
+          "joint": 52.203567330917885,
+          "joint_minus_national": -10.823660929951679,
+          "national": 63.02722826086956
+        },
+        "SE3": {
+          "count": 3312,
+          "joint": 41.89420138888889,
+          "joint_minus_national": -6.947951388888889,
+          "national": 48.84215277777778
+        },
+        "SE4": {
+          "count": 3312,
+          "joint": 67.51910477053141,
+          "joint_minus_national": -3.352724939613509,
+          "national": 70.87182971014492
+        },
+        "SI": {
+          "count": 3312,
+          "joint": 82.00954257246379,
+          "joint_minus_national": -0.335502717391293,
+          "national": 82.34504528985508
+        },
+        "SK": {
+          "count": 3312,
+          "joint": 80.77969957729468,
+          "joint_minus_national": -0.2680872584541163,
+          "national": 81.0477868357488
+        }
+      },
+      "free_commercial_exchange": {
+        "count": 89424,
+        "joint": 1134.2656446335657,
+        "joint_minus_national": -0.5582170821817272,
+        "national": 1134.8238617157474
+      },
+      "generation": {
+        "count": 962888,
+        "joint": 288.23474508292185,
+        "joint_minus_national": 1.705862764189476,
+        "national": 286.52888231873237
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 644562,
+        "joint": 430.56923643057365,
+        "joint_minus_national": 2.5480039686544274,
+        "national": 428.0212324619192
+      },
+      "price_eur_per_mwh": {
+        "count": 125856,
+        "joint": 71.10650922482837,
+        "joint_minus_national": -1.716519236270031,
+        "national": 72.8230284610984
+      },
+      "spread_eur_per_mwh": {
+        "count": 56304,
+        "joint": 19.500811931656724,
+        "joint_minus_national": 0.46383907004831215,
+        "national": 19.03697286160841
+      }
+    },
+    "demand_mwh": {
+      "joint": 278235619.39691925,
+      "national-eur": 278179458.94
+    },
+    "generation_mwh": {
+      "joint": 277737582.68941927,
+      "national-eur": 277681422.2325
+    },
+    "runtime_seconds": {
+      "joint": 321.036513,
+      "national-eur": 231.56764900000002
+    },
+    "unserved_mwh": {
+      "joint": 499031.3075,
+      "national-eur": 499031.30749999994
+    }
+  },
+  "leave_one_week_out": {
+    "august": {
+      "free_commercial_exchange": {
+        "count": 72576,
+        "joint": 1135.9991699562527,
+        "joint_minus_national": 1.833580846712266,
+        "national": 1134.1655891095404
+      },
+      "generation": {
+        "count": 779422,
+        "joint": 294.8036512607148,
+        "joint_minus_national": 3.005654451615783,
+        "national": 291.797996809099
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 521694,
+        "joint": 440.4193284006733,
+        "joint_minus_national": 4.490191648206235,
+        "national": 435.92913675246706
+      },
+      "price_eur_per_mwh": {
+        "count": 102144,
+        "joint": 70.01578638980263,
+        "joint_minus_national": -1.9398862879856011,
+        "national": 71.95567267778823
+      },
+      "spread_eur_per_mwh": {
+        "count": 45696,
+        "joint": 19.923958223914568,
+        "joint_minus_national": 0.48604133841036656,
+        "national": 19.4379168855042
+      }
+    },
+    "july": {
+      "free_commercial_exchange": {
+        "count": 72576,
+        "joint": 1137.0342980403839,
+        "joint_minus_national": -7.082105630444175,
+        "national": 1144.116403670828
+      },
+      "generation": {
+        "count": 782504,
+        "joint": 281.8470851270336,
+        "joint_minus_national": -1.5776042170995197,
+        "national": 283.4246893441331
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 524686,
+        "joint": 420.3158246817398,
+        "joint_minus_national": -2.3531215271195265,
+        "national": 422.6689462088593
+      },
+      "price_eur_per_mwh": {
+        "count": 102144,
+        "joint": 78.60344454887218,
+        "joint_minus_national": -1.5525078320802095,
+        "national": 80.15595238095239
+      },
+      "spread_eur_per_mwh": {
+        "count": 45696,
+        "joint": 20.97059217436975,
+        "joint_minus_national": 0.5304829744397779,
+        "national": 20.44010919992997
+      }
+    },
+    "may": {
+      "free_commercial_exchange": {
+        "count": 72576,
+        "joint": 1146.3240863626465,
+        "joint_minus_national": 0.7782944091909485,
+        "national": 1145.5457919534556
+      },
+      "generation": {
+        "count": 784218,
+        "joint": 296.6211093891414,
+        "joint_minus_national": 2.71683430685556,
+        "national": 293.90427508228584
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 525690,
+        "joint": 442.4858741792952,
+        "joint_minus_national": 4.052622649914724,
+        "national": 438.43325152938047
+      },
+      "price_eur_per_mwh": {
+        "count": 102144,
+        "joint": 78.69408971647869,
+        "joint_minus_national": -1.9257230968045178,
+        "national": 80.6198128132832
+      },
+      "spread_eur_per_mwh": {
+        "count": 45696,
+        "joint": 21.10054829744398,
+        "joint_minus_national": 0.5035625656512615,
+        "national": 20.596985731792717
+      }
+    },
+    "november": {
+      "free_commercial_exchange": {
+        "count": 72576,
+        "joint": 1126.7899258174564,
+        "joint_minus_national": 13.827797527112352,
+        "national": 1112.962128290344
+      },
+      "generation": {
+        "count": 781147,
+        "joint": 280.49004150538707,
+        "joint_minus_national": 3.2150174532412734,
+        "national": 277.2750240521458
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 521445,
+        "joint": 420.1673548391039,
+        "joint_minus_national": 4.815903366251462,
+        "national": 415.35145147285243
+      },
+      "price_eur_per_mwh": {
+        "count": 102144,
+        "joint": 54.933356878524435,
+        "joint_minus_national": -1.7446053121084049,
+        "national": 56.67796219063284
+      },
+      "spread_eur_per_mwh": {
+        "count": 45696,
+        "joint": 15.162171196603643,
+        "joint_minus_national": 0.2960833552170872,
+        "national": 14.866087841386555
+      }
+    },
+    "summer_trade": {
+      "free_commercial_exchange": {
+        "count": 72576,
+        "joint": 1147.8525821095905,
+        "joint_minus_national": -1.3371516924100888,
+        "national": 1149.1897338020005
+      },
+      "generation": {
+        "count": 780105,
+        "joint": 290.7319533883462,
+        "joint_minus_national": 1.499177919221495,
+        "national": 289.2327754691247
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 522401,
+        "joint": 434.130227016665,
+        "joint_minus_national": 2.238412285564607,
+        "national": 431.8918147311004
+      },
+      "price_eur_per_mwh": {
+        "count": 102144,
+        "joint": 75.54225710761278,
+        "joint_minus_national": -1.502328575344606,
+        "national": 77.04458568295739
+      },
+      "spread_eur_per_mwh": {
+        "count": 45696,
+        "joint": 20.42291086747199,
+        "joint_minus_national": 0.40900002188375595,
+        "national": 20.013910845588235
+      }
+    }
+  },
+  "planning_windows_sha256": "d3b7d12e46a27941730da10cacf22454d8b142476a304209e4810f53f6d2e8d5",
+  "price_catalog_counts": {
+    "approximated": 6,
+    "supported": 38,
+    "unsupported": 6
+  },
+  "price_classification_scope": "March quarter-hour comparison only",
+  "purpose": "historical_reconstruction",
+  "schema_version": 1,
+  "windows": {
+    "august": {
+      "common_quarters": 672,
+      "comparison_sha256": "dd3c1ac554d44b769b0917c02b31885b6d07f2539513a75e23b30f4e2a79ac12",
+      "end_exclusive": "2026-08-31T00:00:00+00:00",
+      "errors": {
+        "all": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1150.0033824613188,
+            "joint_minus_national": 0.6860920733117837,
+            "national": 1149.317290388007
+          },
+          "generation": {
+            "count": 197427,
+            "joint": 265.58947762238176,
+            "joint_minus_national": -3.1036705042675976,
+            "national": 268.69314812664936
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132285,
+            "joint": 396.3716515895677,
+            "joint_minus_national": -4.632360620433474,
+            "national": 401.0040122100012
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 77.7257890820802,
+            "joint_minus_national": -0.9055059523809632,
+            "national": 78.63129503446116
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 17.88434786414566,
+            "joint_minus_national": 0.28100490196078454,
+            "national": 17.603342962184875
+          }
+        },
+        "common_without_diagnostics": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1150.0033824613188,
+            "joint_minus_national": 0.6860920733117837,
+            "national": 1149.317290388007
+          },
+          "generation": {
+            "count": 197427,
+            "joint": 265.58947762238176,
+            "joint_minus_national": -3.1036705042675976,
+            "national": 268.69314812664936
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132285,
+            "joint": 396.3716515895677,
+            "joint_minus_national": -4.632360620433474,
+            "national": 401.0040122100012
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 77.7257890820802,
+            "joint_minus_national": -0.9055059523809632,
+            "national": 78.63129503446116
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 17.88434786414566,
+            "joint_minus_national": 0.28100490196078454,
+            "national": 17.603342962184875
+          }
+        }
+      },
+      "quarters": 672,
+      "start": "2026-08-24T00:00:00+00:00"
+    },
+    "july": {
+      "common_quarters": 672,
+      "comparison_sha256": "89bcca0ebef74916ceead0f57111d2bc51b4178345d13f979f945f9ad46f4d70",
+      "end_exclusive": "2026-07-13T00:00:00+00:00",
+      "errors": {
+        "all": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1145.8628701247944,
+            "joint_minus_national": 36.34883798193732,
+            "national": 1109.514032142857
+          },
+          "generation": {
+            "count": 194345,
+            "joint": 317.2940583562144,
+            "joint_minus_national": 15.253319908608319,
+            "national": 302.0407384476061
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 129293,
+            "joint": 476.93468518963505,
+            "joint_minus_national": 22.927491346194188,
+            "national": 454.00719384344086
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 43.37515644580201,
+            "joint_minus_national": -2.4550197760024943,
+            "national": 45.83017622180451
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 13.69781206232493,
+            "joint_minus_national": 0.10323835784313928,
+            "national": 13.59457370448179
+          }
+        },
+        "common_without_diagnostics": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1145.8628701247944,
+            "joint_minus_national": 36.34883798193732,
+            "national": 1109.514032142857
+          },
+          "generation": {
+            "count": 194345,
+            "joint": 317.2940583562144,
+            "joint_minus_national": 15.253319908608319,
+            "national": 302.0407384476061
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 129293,
+            "joint": 476.93468518963505,
+            "joint_minus_national": 22.927491346194188,
+            "national": 454.00719384344086
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 43.37515644580201,
+            "joint_minus_national": -2.4550197760024943,
+            "national": 45.83017622180451
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 13.69781206232493,
+            "joint_minus_national": 0.10323835784313928,
+            "national": 13.59457370448179
+          }
+        }
+      },
+      "quarters": 672,
+      "start": "2026-07-06T00:00:00+00:00"
+    },
+    "march": {
+      "common_quarters": 662,
+      "comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "end_exclusive": "2026-03-30T00:00:00+00:00",
+      "errors": {
+        "all": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1393.0171842961292,
+            "joint_minus_national": 12.138791990132631,
+            "national": 1380.8783923059966
+          },
+          "generation": {
+            "count": 197049,
+            "joint": 334.2607787448659,
+            "joint_minus_national": -10.395359064737022,
+            "national": 344.6561378096029
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132904,
+            "joint": 495.50873169767664,
+            "joint_minus_national": -15.438154938291234,
+            "national": 510.94688663596787
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 44.10482045191102,
+            "joint_minus_national": -4.813327262687984,
+            "national": 48.918147714599
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 18.78216037219888,
+            "joint_minus_national": 0.6899404674369727,
+            "national": 18.092219904761908
+          }
+        },
+        "common_without_diagnostics": {
+          "free_commercial_exchange": {
+            "count": 17874,
+            "joint": 1390.9670759726841,
+            "joint_minus_national": 12.09753939441407,
+            "national": 1378.86953657827
+          },
+          "generation": {
+            "count": 194126,
+            "joint": 334.1902274648664,
+            "joint_minus_national": -10.512600727361644,
+            "national": 344.702828192228
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 130933,
+            "joint": 495.4475093703008,
+            "joint_minus_national": -15.612304793177259,
+            "national": 511.05981416347805
+          },
+          "price_eur_per_mwh": {
+            "count": 25156,
+            "joint": 44.092319727301636,
+            "joint_minus_national": -4.850247057560814,
+            "national": 48.94256678486245
+          },
+          "spread_eur_per_mwh": {
+            "count": 11254,
+            "joint": 18.725972995557132,
+            "joint_minus_national": 0.6943157899413492,
+            "national": 18.031657205615783
+          }
+        }
+      },
+      "quarters": 672,
+      "start": "2026-03-23T00:00:00+00:00"
+    },
+    "may": {
+      "common_quarters": 668,
+      "comparison_sha256": "2e2e0bd3eade5ef7fc7c50a633211a08e3318b88f14c50b5b39648cdfd169873",
+      "end_exclusive": "2026-05-25T00:00:00+00:00",
+      "errors": {
+        "all": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1108.7037168357438,
+            "joint_minus_national": 4.907237823397963,
+            "national": 1103.7964790123458
+          },
+          "generation": {
+            "count": 192631,
+            "joint": 257.46308802087464,
+            "joint_minus_national": -2.079963864136289,
+            "national": 259.5430518850109
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 128289,
+            "joint": 386.53154864308794,
+            "joint_minus_national": -3.1234866885581596,
+            "national": 389.6550353316461
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 43.01257577537594,
+            "joint_minus_national": -0.962158717105261,
+            "national": 43.974734492481204
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 13.17798757002801,
+            "joint_minus_national": 0.21091999299720143,
+            "national": 12.967067577030809
+          }
+        },
+        "common_without_diagnostics": {
+          "free_commercial_exchange": {
+            "count": 18036,
+            "joint": 1107.304182649575,
+            "joint_minus_national": 5.980163177408258,
+            "national": 1101.3240194721668
+          },
+          "generation": {
+            "count": 191480,
+            "joint": 257.6848216189348,
+            "joint_minus_national": -2.1320923838934505,
+            "national": 259.81691400282824
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 127522,
+            "joint": 386.87257675733315,
+            "joint_minus_national": -3.20177192965059,
+            "national": 390.07434868698374
+          },
+          "price_eur_per_mwh": {
+            "count": 25384,
+            "joint": 42.93570063819729,
+            "joint_minus_national": -0.9686489520957977,
+            "national": 43.90434959029309
+          },
+          "spread_eur_per_mwh": {
+            "count": 11356,
+            "joint": 13.238108488904546,
+            "joint_minus_national": 0.21331454737583933,
+            "national": 13.024793941528706
+          }
+        }
+      },
+      "quarters": 672,
+      "start": "2026-05-18T00:00:00+00:00"
+    },
+    "november": {
+      "common_quarters": 636,
+      "comparison_sha256": "6cc7e02c5e9ea86112760b2938875114ff2cb2162c590532f35c9dccdd5cda2d",
+      "end_exclusive": "2026-11-16T00:00:00+00:00",
+      "errors": {
+        "all": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1186.8403590165046,
+            "joint_minus_national": -47.29077464828811,
+            "national": 1234.1311336647927
+          },
+          "generation": {
+            "count": 195702,
+            "joint": 322.46492534401415,
+            "joint_minus_national": -3.9931957323162237,
+            "national": 326.4581210763304
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 132534,
+            "joint": 476.1342651478886,
+            "joint_minus_national": -5.896709627489884,
+            "national": 482.03097477537847
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 138.05550712719298,
+            "joint_minus_national": -1.68662985588972,
+            "national": 139.7421369830827
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 36.93149597338936,
+            "joint_minus_national": 1.040836834733895,
+            "national": 35.890659138655465
+          }
+        },
+        "common_without_diagnostics": {
+          "free_commercial_exchange": {
+            "count": 17172,
+            "joint": 1172.4902254517972,
+            "joint_minus_national": -63.07761983523983,
+            "national": 1235.567845287037
+          },
+          "generation": {
+            "count": 185225,
+            "joint": 319.93737007161184,
+            "joint_minus_national": -4.392535071095722,
+            "national": 324.32990514270756
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 125441,
+            "joint": 472.41272793668173,
+            "joint_minus_national": -6.486265853689929,
+            "national": 478.89899379037166
+          },
+          "price_eur_per_mwh": {
+            "count": 24168,
+            "joint": 139.0481210691824,
+            "joint_minus_national": -1.7096069182389897,
+            "national": 140.7577279874214
+          },
+          "spread_eur_per_mwh": {
+            "count": 10812,
+            "joint": 37.57815760266371,
+            "joint_minus_national": 1.1629041805401457,
+            "national": 36.41525342212356
+          }
+        }
+      },
+      "quarters": 672,
+      "start": "2026-11-09T00:00:00+00:00"
+    },
+    "summer_trade": {
+      "common_quarters": 664,
+      "comparison_sha256": "ea1619e10756f684b575ea45509eb3c84d4db5ddb65667da1102f08179be9864",
+      "end_exclusive": "2026-07-27T00:00:00+00:00",
+      "errors": {
+        "all": {
+          "free_commercial_exchange": {
+            "count": 18144,
+            "joint": 1102.589733847968,
+            "joint_minus_national": 13.36902222980234,
+            "national": 1089.2207116181658
+          },
+          "generation": {
+            "count": 196744,
+            "joint": 281.6326534657575,
+            "joint_minus_national": 2.848415487470959,
+            "national": 278.78423797828657
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 131578,
+            "joint": 421.1044423646354,
+            "joint_minus_national": 4.258807708385859,
+            "national": 416.84563465624956
+          },
+          "price_eur_per_mwh": {
+            "count": 25536,
+            "joint": 55.6199062108396,
+            "joint_minus_national": -2.6557368029448583,
+            "national": 58.27564301378446
+          },
+          "spread_eur_per_mwh": {
+            "count": 11424,
+            "joint": 15.888537289915966,
+            "joint_minus_national": 0.5891701680672288,
+            "national": 15.299367121848737
+          }
+        },
+        "common_without_diagnostics": {
+          "free_commercial_exchange": {
+            "count": 17928,
+            "joint": 1097.112523932593,
+            "joint_minus_national": 14.136038011129358,
+            "national": 1082.9764859214636
+          },
+          "generation": {
+            "count": 194411,
+            "joint": 282.0665530165684,
+            "joint_minus_national": 2.637489866849478,
+            "national": 279.4290631497189
+          },
+          "generation_excluding_realised_output_proxies": {
+            "count": 130021,
+            "joint": 421.7437048712137,
+            "joint_minus_national": 3.9433188105003865,
+            "national": 417.8003860607133
+          },
+          "price_eur_per_mwh": {
+            "count": 25232,
+            "joint": 55.73685260779961,
+            "joint_minus_national": -2.5489019895371,
+            "national": 58.28575459733671
+          },
+          "spread_eur_per_mwh": {
+            "count": 11288,
+            "joint": 15.995049610205527,
+            "joint_minus_national": 0.5962686038270721,
+            "national": 15.398781006378455
+          }
+        }
+      },
+      "quarters": 672,
+      "start": "2026-07-20T00:00:00+00:00"
+    }
+  }
+}
