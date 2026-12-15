@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "retrospective_net_position_diagnostic",
+  "plan_sha256": "c1e202889906760182000e50843ad210cddde070b27da251d089805baf126f06",
+  "comparison_sha256": "c05771e071f3216e00354c8afcfeb545d95b2a2edff8018c207b1f23a9d1f336",
+  "start": "2026-07-06T00:00Z",
+  "end_exclusive": "2026-07-13T00:00Z",
+  "quarters": 672,
+  "common_hours": 168,
+  "borders": [
+    "BE",
+    "CH",
+    "DE-LU",
+    "ES",
+    "GB",
+    "IT-NORD"
+  ],
+  "energy_charts": {
+    "cbet/FR.json": {
+      "dataset": "reported_net_commercial_import",
+      "geography": "FR",
+      "local_file_time_utc": "2026-12-14T19:00:37.077375+00:00",
+      "missing_native_starts": [],
+      "missing_timestamp_quarters": 0.0,
+      "native_minutes": 15,
+      "notice_sha256": null,
+      "observed_points": 1344,
+      "parameters": {
+        "country": "fr",
+        "end": "2026-07-13T00:00Z",
+        "start": "2026-06-29T00:00Z"
+      },
+      "reuse": "review_provider_terms",
+      "series": [
+        "Belgium",
+        "Germany",
+        "Italy",
+        "Spain",
+        "Switzerland",
+        "United Kingdom",
+        "sum"
+      ],
+      "series_with_null_values": {},
+      "sha256": "50b3752f1e0bd182ee291c9d3d2b416153b93965ec96c1e3e6f5a7cdf223fdf4",
+      "source_id": "cbet/FR.json",
+      "status": "available",
+      "unit": "GW",
+      "url": "https://api.energy-charts.info/cbet"
+    },
+    "public_power/FR.json": {
+      "dataset": "country_demand_and_generation",
+      "geography": "FR",
+      "local_file_time_utc": "2026-12-14T19:00:36.383440+00:00",
+      "missing_native_starts": [],
+      "missing_timestamp_quarters": 0.0,
+      "native_minutes": 15,
+      "notice_sha256": null,
+      "observed_points": 1344,
+      "parameters": {
+        "country": "fr",
+        "end": "2026-07-13T00:00Z",
+        "start": "2026-06-29T00:00Z"
+      },
+      "reuse": "review_provider_terms",
+      "series": [
+        "Hydro pumped storage consumption",
+        "Battery Consumption",
+        "Cross border electricity trading",
+        "Nuclear",
+        "Hydro Run-of-River",
+        "Biomass",
+        "Fossil oil",
+        "Fossil gas",
+        "Hydro water reservoir",
+        "Hydro pumped storage",
+        "Battery",
+        "Waste",
+        "Wind offshore",
+        "Wind onshore",
+        "Solar",
+        "Load",
+        "Residual load",
+        "Renewable share of load",
+        "Renewable share of generation"
+      ],
+      "series_with_null_values": {},
+      "sha256": "6db31545f27a31782049c0cb643a1790d3e1c9515988e0b48f6c5f5d8985f0ee",
+      "source_id": "public_power/FR.json",
+      "status": "available",
+      "unit": "MW",
+      "url": "https://api.energy-charts.info/public_power"
+    }
+  },
+  "rte_source_sha256": "cc39f67920a621d125999e6385b156ec7b6e24fb56111968847fbdf94a1d3ded",
+  "a11_receipts_sha256": [
+    "3c611683ff221d0155b5de26de9af7614a2663988f78c021047469324478b7f0",
+    "43bceaa9a1fd6645d97ff8ae8e8f23efebb07cb21303045153cac754a8cb6d3d"
+  ],
+  "prior_nuclear_peak_mw": 46154.4,
+  "nuclear_offer_mw": 50769.840000000004,
+  "reported_nuclear_mw": 41048.50193452381,
+  "regional_nuclear_mw": 41282.857142857145,
+  "energy_charts_minus_regional_nuclear": {
+    "mean_mw": -234.35520833333345,
+    "mae_mw": 356.8180059523809,
+    "max_abs_mw": 1440.550000000003
+  },
+  "reported_exports_mw": 12080.965773809523,
+  "measured_exports_mw": 11955.02200907738,
+  "reported_exports_minus_meter": {
+    "mean_mw": 125.94376473214284,
+    "mae_mw": 633.4723197916667,
+    "max_abs_mw": 2021.3586250000008
+  },
+  "sum_of_partner_imports_minus_reported_total": {
+    "mean_mw": -0.011904761904765965,
+    "mae_mw": 0.29464285714288285,
+    "max_abs_mw": 2.0
+  },
+  "power_trade_field_minus_reported_total": {
+    "mean_mw": -2.0064637781945836e-14,
+    "mae_mw": 0.24672619047618577,
+    "max_abs_mw": 0.5000000000009095
+  },
+  "cases": {
+    "national-eur": {
+      "mean_export_mw": 18737.139732142856,
+      "net_position_minus_meter": {
+        "mean_mw": 6782.117723065476,
+        "mae_mw": 6801.944966815476,
+        "max_abs_mw": 19829.868150000002
+      },
+      "positive_export_bias_hours": 167,
+      "generation_minus_reported_mw": {
+        "Battery": {
+          "mean_mw": -52.609375,
+          "mae_mw": 52.609375,
+          "max_abs_mw": 433.1
+        },
+        "Biomass": {
+          "mean_mw": -46.01459821428575,
+          "mae_mw": 123.75843750000008,
+          "max_abs_mw": 305.7
+        },
+        "Fossil gas": {
+          "mean_mw": -1435.7656845238096,
+          "mae_mw": 1637.646190476191,
+          "max_abs_mw": 5121.0
+        },
+        "Fossil oil": {
+          "mean_mw": -70.0592261904762,
+          "mae_mw": 70.0592261904762,
+          "max_abs_mw": 955.2
+        },
+        "Hydro Run-of-River": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Hydro pumped storage": {
+          "mean_mw": -778.0424107142857,
+          "mae_mw": 778.0424107142857,
+          "max_abs_mw": 3370.1
+        },
+        "Hydro water reservoir": {
+          "mean_mw": 254.39008928571408,
+          "mae_mw": 1108.1715476190473,
+          "max_abs_mw": 2656.14
+        },
+        "Nuclear": {
+          "mean_mw": 8592.824122023807,
+          "mae_mw": 8592.824122023807,
+          "max_abs_mw": 19907.719999999998
+        },
+        "Solar": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Waste": {
+          "mean_mw": -83.71845238095229,
+          "mae_mw": 194.42127976190474,
+          "max_abs_mw": 431.6
+        },
+        "Wind offshore": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Wind onshore": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        }
+      },
+      "nuclear_quarters_above_reported": 672,
+      "mean_hourly_components_mw": {
+        "nuclear": 8592.824122023807,
+        "other_generation": -2211.8196577380954,
+        "reported_storage_consumption": 735.7313988095239,
+        "remaining_generation_load_trade_residual": -460.5619047619043,
+        "reported_trade_minus_meter": 125.94376473214284
+      },
+      "daily_net_export_bias_mw": {
+        "2026-07-06": 5397.398869791666,
+        "2026-07-07": 5239.864003124999,
+        "2026-07-08": 5140.212157291665,
+        "2026-07-09": 5594.289996874999,
+        "2026-07-10": 8121.758286458334,
+        "2026-07-11": 8137.4207177083335,
+        "2026-07-12": 9843.880030208335
+      },
+      "max_hourly_accounting_difference_mw": 1.4551915228366852e-11,
+      "six_border_mae_floor_at_fixed_net_mw": 1133.6574944692459
+    },
+    "sweden-italy": {
+      "mean_export_mw": 18479.62888335134,
+      "net_position_minus_meter": {
+        "mean_mw": 6524.606874273957,
+        "mae_mw": 6552.500368023956,
+        "max_abs_mw": 19829.868150000002
+      },
+      "positive_export_bias_hours": 167,
+      "generation_minus_reported_mw": {
+        "Battery": {
+          "mean_mw": -52.609375,
+          "mae_mw": 52.609375,
+          "max_abs_mw": 433.1
+        },
+        "Biomass": {
+          "mean_mw": -44.62171130952381,
+          "mae_mw": 122.832574404762,
+          "max_abs_mw": 305.7
+        },
+        "Fossil gas": {
+          "mean_mw": -1613.8000515755095,
+          "mae_mw": 1678.7419917195443,
+          "max_abs_mw": 5121.0
+        },
+        "Fossil oil": {
+          "mean_mw": -70.0592261904762,
+          "mae_mw": 70.0592261904762,
+          "max_abs_mw": 955.2
+        },
+        "Hydro Run-of-River": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Hydro pumped storage": {
+          "mean_mw": -778.0424107142857,
+          "mae_mw": 778.0424107142857,
+          "max_abs_mw": 3370.1
+        },
+        "Hydro water reservoir": {
+          "mean_mw": 232.6698369047615,
+          "mae_mw": 1093.522545238095,
+          "max_abs_mw": 2449.3399999999997
+        },
+        "Nuclear": {
+          "mean_mw": 8538.597782738092,
+          "mae_mw": 8538.597782738092,
+          "max_abs_mw": 19907.719999999998
+        },
+        "Solar": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Waste": {
+          "mean_mw": -88.64122935886591,
+          "mae_mw": 197.95753888267558,
+          "max_abs_mw": 431.6
+        },
+        "Wind offshore": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Wind onshore": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        }
+      },
+      "nuclear_quarters_above_reported": 672,
+      "mean_hourly_components_mw": {
+        "nuclear": 8538.597782738094,
+        "other_generation": -2415.1041672439,
+        "reported_storage_consumption": 735.7313988095239,
+        "remaining_generation_load_trade_residual": -460.5619047619043,
+        "reported_trade_minus_meter": 125.94376473214284
+      },
+      "daily_net_export_bias_mw": {
+        "2026-07-06": 4635.343453124999,
+        "2026-07-07": 5133.127276779603,
+        "2026-07-08": 4850.918800228855,
+        "2026-07-09": 5389.703008905463,
+        "2026-07-10": 8055.358791295445,
+        "2026-07-11": 9156.859259375002,
+        "2026-07-12": 8450.937530208335
+      },
+      "max_hourly_accounting_difference_mw": 1.4551915228366852e-11,
+      "six_border_mae_floor_at_fixed_net_mw": 1092.0833946706593
+    },
+    "joint": {
+      "mean_export_mw": 19156.39296019089,
+      "net_position_minus_meter": {
+        "mean_mw": 7201.370951113508,
+        "mae_mw": 7201.370951113508,
+        "max_abs_mw": 19358.51205330618
+      },
+      "positive_export_bias_hours": 168,
+      "generation_minus_reported_mw": {
+        "Battery": {
+          "mean_mw": -52.609375,
+          "mae_mw": 52.609375,
+          "max_abs_mw": 433.1
+        },
+        "Biomass": {
+          "mean_mw": -43.431755952380946,
+          "mae_mw": 122.04229166666676,
+          "max_abs_mw": 305.7
+        },
+        "Fossil gas": {
+          "mean_mw": -1122.5416282154824,
+          "mae_mw": 1540.4552349004025,
+          "max_abs_mw": 5121.0
+        },
+        "Fossil oil": {
+          "mean_mw": -70.0592261904762,
+          "mae_mw": 70.0592261904762,
+          "max_abs_mw": 955.2
+        },
+        "Hydro Run-of-River": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Hydro pumped storage": {
+          "mean_mw": -778.0424107142857,
+          "mae_mw": 778.0424107142857,
+          "max_abs_mw": 3370.1
+        },
+        "Hydro water reservoir": {
+          "mean_mw": 177.70160924352598,
+          "mae_mw": 1063.4110792604693,
+          "max_abs_mw": 2656.14
+        },
+        "Nuclear": {
+          "mean_mw": 8773.969349188195,
+          "mae_mw": 8773.969349188195,
+          "max_abs_mw": 19821.71609684875
+        },
+        "Solar": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Waste": {
+          "mean_mw": -84.7288700253517,
+          "mae_mw": 194.44282835868515,
+          "max_abs_mw": 431.6
+        },
+        "Wind offshore": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        },
+        "Wind onshore": {
+          "mean_mw": 0.0,
+          "mae_mw": 0.0,
+          "max_abs_mw": 0.0
+        }
+      },
+      "nuclear_quarters_above_reported": 672,
+      "mean_hourly_components_mw": {
+        "nuclear": 8773.969349188195,
+        "other_generation": -1973.711656854451,
+        "reported_storage_consumption": 735.7313988095239,
+        "remaining_generation_load_trade_residual": -460.5619047619043,
+        "reported_trade_minus_meter": 125.94376473214284
+      },
+      "daily_net_export_bias_mw": {
+        "2026-07-06": 5288.616956621015,
+        "2026-07-07": 5452.6323596199845,
+        "2026-07-08": 5618.728672524459,
+        "2026-07-09": 6176.611325864925,
+        "2026-07-10": 8315.867867111669,
+        "2026-07-11": 10252.397945420453,
+        "2026-07-12": 9304.741530632058
+      },
+      "max_hourly_accounting_difference_mw": 1.4551915228366852e-11,
+      "six_border_mae_floor_at_fixed_net_mw": 1200.2284918522514
+    }
+  }
+}

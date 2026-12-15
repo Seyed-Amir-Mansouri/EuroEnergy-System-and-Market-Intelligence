@@ -71,7 +71,7 @@ def paired_exports(outbound, inbound):
     return outbound - inbound
 
 
-def meters(window, folder, retry):
+def meters(window, folder, retry, *, include_native_hours=False):
     start, end = period(window, "meter")
     queries = dict(_meter_queries(window))
     initial, digest = _receipt(folder / window, queries)
@@ -103,6 +103,12 @@ def meters(window, folder, retry):
             status["status"] = "incomplete"
         elif any(len(d) != 672 for d in directions):
             status["status"] = "hourly_excluded"
+            if include_native_hours:
+                # Only a separate common-hour comparison may consume these intervals.
+                hourly = pd.date_range(start, end, freq="h", inclusive="left")
+                if not all(d.index.equals(hourly) for d in directions):
+                    raise ValueError("Expected paired complete native hourly series")
+                values[key] = directions[0] - directions[1]
         else:
             values[key] = paired_exports(*directions)
             status["status"] = "complete_quarters"

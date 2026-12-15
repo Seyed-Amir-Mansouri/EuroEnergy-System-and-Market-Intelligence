@@ -32,6 +32,8 @@ The primary comparison retains all valid half-hours. Restricting observations to
 
 ## Metered border results
 
+The [July routing and national energy reconciliation](france-routing.md) separates the effects of relocating generation and demand from redispatch and converter movement. It also checks the French net position on all 168 common hours.
+
 At 12:00 UTC on each of 6–12 July we reran constrained DC dispatch for the same 6,737 buses and 9,974 branches. The first equal-site control duplicated every archived branch flow exactly. We kept the replay's zone assignments, Italian transit cuts, branch ratings, non-French bus inputs, market slack and national flexibility unchanged. We compared net exports from France using paired [ENTSO-E Transparency Platform](https://www.entsoe.eu/data/transparency-platform/) A11 observations in MW. Each eligible border had 672 native quarters in both directions. Only the seven prespecified intervals enter each score.
 
 | Border | Model branches | Equal sites MAE (MW) | Profiles and shares MAE (MW) |
