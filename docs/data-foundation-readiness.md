@@ -63,7 +63,7 @@ The [combined assignment audit](physical-assignments.md) keeps each register's d
 | [Mauranger line limit](mauranger-limit.md) | The JAO base-case Fmax agreed across both terminals and two captures in 672 quarters. Replacing the nominal limit with 981 MW reduced combined NO5–NO2 MAE from 410.80 to 406.38 MW. | A day-ahead capacity calculation does not establish historical operating ratings. Missing interval-specific limits and the large residual flow error constrain use. |
 | [Norwegian cross-border routing](norwegian-routes.md) | With matched spatial inputs in the 47-area replay, fixed-offer Nordic flow-based clearing reduced physical MAE from 609.51 to 309.41 MW across eight coupled borders and from 600.78 to 268.01 MW on NO5–NO2. | National net import MAE was still 1,186 MW. Varangerbotn lacks domestic branches in this grid. Preserving converter targets improved some borders and worsened others. These are March development results. |
 
-There is no defensible European percentage of operator-confirmed injection buses in these samples. Preserve the country-specific denominators and evidence classes until a common asset, connection, substation, bus and planning-area inventory exists.
+The [four-country registry](physical-assignments.md#four-country-registry) reconciles 2,687 records with the same 47-area network, including 548 candidate assignments at 268 buses. It also checks 290 Norwegian demand allocations against the served volume of each zone. None of the four samples establishes an operator-confirmed historical injection bus. Coverage percentages use the separate national populations and MW definitions.
 
 ## Outstanding work
 

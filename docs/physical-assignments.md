@@ -56,3 +56,34 @@ python -m pytest -q tests/test_assignment_evidence.py
 - `summary.json` records source references by hash, dated inventory evidence, coverage and output digests. Both archived Norwegian weight reproductions gave byte-identical combined exports.
 
 The [source notes](data-sources.md) and [Norwegian study](norwegian-spatial.md) give the providers and reuse terms, including Bundesnetzagentur, RTE, NVE, Elhub and Statistics Norway. All assignments here are retrospective. No source receipt supplies contemporaneous day-ahead eligibility.
+
+## Four-country registry
+
+The [March registry](benchmarks/march-2026-physical-registry.json) links the French municipal screen, German connection points, Norwegian hydropower and Swiss generating units to the same 47-area network and planning registry. It retains **2,687 records**, including 548 candidate assignments at 268 buses. Of those assignments, 547 are geographic candidates and one uses an operator-confirmed station with inferred voltage. None establishes a historical injection bus.
+
+| Population used for the week | Units with candidate / population | Distinct buses | Candidate MW / sample MW | MW coverage |
+| --- | ---: | ---: | ---: | ---: |
+| German extra-high-voltage screen | 76 / 116 | 22 | 18,641.705 / 30,562.955 | 60.99% |
+| French stable direct connections | 173 / 742 | 91 | 43,372.688 / 99,459.741 | 43.61% |
+| Norwegian positive-capacity hydro | 295 / 1,787 | 152 | 19,114.626 / 33,910.578 | 56.37% |
+| Swiss listed A95 units | 4 / 42 | 3 | 2,983.000 / 12,923.700 | 23.08% |
+
+These are separate denominators with different capacity definitions. German evidence comes from later registers, Norwegian values carry forward end-2024 data and the Swiss resources have separate effective dates. The French snapshots contain 862 distinct identifiers. Only the 742 consistent March pairs enter the table and each enters once. The Swiss parent resource table retains 32 facilities and flags the seven without unit detail. It stays separate from the unit capacities.
+
+The German links recover control area names for 99 units. The six corroborated German network boundaries remain separate from candidate injection buses. Each candidate, boundary and alternative Swiss voltage is checked against the commercial zone of its actual model bus. The common study interval covers 23–29 March 2026 UTC. This interval bounds the retrospective comparison. It cannot certify that a connection was in service. No record is eligible for operational dispatch or day-ahead forecast use.
+
+The 290 Norwegian site allocations reconcile with served demand in each of the five zones in the 47-area replay. The municipal proxies supply 2,777.143 GWh of 2,881.257 GWh (96.39%). The remaining 104.114 GWh retains the original fallback allocation.
+
+A screening calculation sums modeled ratings on all branches incident to each candidate bus. This is a necessary bound on exports without local consumption. It cannot prove that the network can carry those exports simultaneously. Counting all incident branches, no assigned capacity exceeds this bound. Removing transformer paths from the sum flags one French bus with four candidate units totaling 3,660 MW against 2,513.64 MW of other branch ratings. This identifies a voltage-sensitive mapping for investigation.
+
+### Rebuild the registry
+
+Use the [assignment export with French candidates](french-spatial.md), the [Swiss register](swiss-configuration.md) and the original March joint grid. Choose a fresh destination. The source receipts, asset identifiers and full exports remain local.
+
+```powershell
+$base = 'outputs/data-foundation'
+python -m euroenergy.physical_registry --folder "$base/generation-assets/fr-regional-02/assignments" --swiss "$base/swiss-units-2026/configuration-01" --output "$base/physical-registry-repeat"
+python -m pytest -q tests/test_physical_registry.py tests/test_assignment_evidence.py tests/test_swiss_configuration.py
+```
+
+The two local builds used separate upstream exports. All five CSVs and the report were identical. The schema `euroenergy.assignment/1` uses the pair `cohort, asset_id` as its key and retains the study dates, original evidence status, candidate voltage, zone EIC and planning basis. Join the separate German point table by MaStR ID and the Swiss resource table by resource EIC. Use the Norwegian bus ID to link the municipal demand table.

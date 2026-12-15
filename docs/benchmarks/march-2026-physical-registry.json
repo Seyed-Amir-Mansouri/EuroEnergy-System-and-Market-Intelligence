@@ -1,0 +1,402 @@
+{
+  "schema": "euroenergy.assignment/1",
+  "purpose": "retrospective_assignment_audit",
+  "forecast_eligible": false,
+  "dispatch_eligible": false,
+  "study_start_utc": "2026-03-23T00:00:00+00:00",
+  "study_end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+  "input_digests": {
+    "germany_france_norway": "5693addb9afa8d093c31d45f80a5b0770e5fc3992a1e0a0da6d687001503d01a",
+    "switzerland": "faa9cc22b9371fa78035e5f6a976cfb5e964ac426521f2b25074bc6338f539b6",
+    "market": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+    "buses": "2cca0d91ec789fc9cabeae57fa27d1f94bb27e84a45e3e1d35837c6384b47434",
+    "branches": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+    "planning": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f"
+  },
+  "source_rows": 3622,
+  "french_snapshot_rows": 1677,
+  "french_snapshot_ids": 862,
+  "french_paired_ids": 742,
+  "german_point_edges": 107,
+  "german_points": 40,
+  "swiss_resources": 32,
+  "asset_records": 2687,
+  "candidate_assignments": 548,
+  "distinct_candidate_buses": 268,
+  "confirmed_injection_buses": 0,
+  "cohorts": {
+    "CH_A95": {
+      "mw_basis": "A95_unit",
+      "population": {
+        "records": 42,
+        "mw": 12923.7
+      },
+      "mapped": {
+        "records": 4,
+        "mw": 2983.0
+      },
+      "distinct_buses": 3,
+      "candidate_count_share": 0.09523809523809523,
+      "candidate_mw_share": 0.2308162523116445,
+      "network_boundary": {
+        "records": 0,
+        "mw": 0.0
+      },
+      "documented_export_voltage": {
+        "records": 3,
+        "mw": 1750.0
+      },
+      "site_evidence": {
+        "registry_linked": {
+          "records": 4,
+          "mw": 2983.0
+        },
+        "unresolved": {
+          "records": 38,
+          "mw": 9940.7
+        }
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "records": 4,
+          "mw": 2983.0
+        },
+        "unresolved": {
+          "records": 38,
+          "mw": 9940.7
+        }
+      },
+      "march_status": {
+        "consistent_A95_snapshots": {
+          "records": 42,
+          "mw": 12923.7
+        }
+      },
+      "zone": {
+        "CH": {
+          "records": 42,
+          "mw": 12923.7
+        }
+      },
+      "control_area_name": {},
+      "all_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "other_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      }
+    },
+    "DE_EHV": {
+      "mw_basis": "net",
+      "population": {
+        "records": 116,
+        "mw": 30562.955
+      },
+      "mapped": {
+        "records": 76,
+        "mw": 18641.705
+      },
+      "distinct_buses": 22,
+      "candidate_count_share": 0.6551724137931034,
+      "candidate_mw_share": 0.6099444572686117,
+      "network_boundary": {
+        "records": 6,
+        "mw": 4948.0
+      },
+      "documented_export_voltage": {
+        "records": 0,
+        "mw": 0.0
+      },
+      "site_evidence": {
+        "corroborated_boundary": {
+          "records": 6,
+          "mw": 4948.0
+        },
+        "registry_linked": {
+          "records": 93,
+          "mw": 24459.55
+        },
+        "unresolved": {
+          "records": 17,
+          "mw": 1155.405
+        }
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "records": 76,
+          "mw": 18641.705
+        },
+        "unresolved": {
+          "records": 40,
+          "mw": 11921.25
+        }
+      },
+      "march_status": {
+        "later_register_only": {
+          "records": 116,
+          "mw": 30562.955
+        }
+      },
+      "zone": {
+        "DE-LU": {
+          "records": 116,
+          "mw": 30562.955
+        }
+      },
+      "control_area_name": {
+        "50Hertz": {
+          "records": 34,
+          "mw": 11654.8
+        },
+        "Amprion": {
+          "records": 43,
+          "mw": 12679.55
+        },
+        "TenneT": {
+          "records": 15,
+          "mw": 3276.0
+        },
+        "TransnetBW": {
+          "records": 7,
+          "mw": 1797.2
+        }
+      },
+      "all_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "other_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      }
+    },
+    "FR_DIRECT": {
+      "mw_basis": "installed",
+      "population": {
+        "records": 742,
+        "mw": 99459.740739
+      },
+      "mapped": {
+        "records": 173,
+        "mw": 43372.688122
+      },
+      "distinct_buses": 91,
+      "candidate_count_share": 0.23315363881401618,
+      "candidate_mw_share": 0.43608285925274665,
+      "network_boundary": {
+        "records": 0,
+        "mw": 0.0
+      },
+      "documented_export_voltage": {
+        "records": 0,
+        "mw": 0.0
+      },
+      "site_evidence": {
+        "registry_linked": {
+          "records": 742,
+          "mw": 99459.740739
+        }
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "records": 173,
+          "mw": 43372.688122
+        },
+        "unresolved": {
+          "records": 569,
+          "mw": 56087.052617
+        }
+      },
+      "march_status": {
+        "inferred_between_snapshots": {
+          "records": 742,
+          "mw": 99459.740739
+        }
+      },
+      "zone": {
+        "FR": {
+          "records": 742,
+          "mw": 99459.740739
+        }
+      },
+      "control_area_name": {},
+      "all_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "other_incident_screen": {
+        "buses": 1,
+        "assets": 4,
+        "capacity_mw": 3660.0,
+        "excess_mw": 1146.36
+      }
+    },
+    "NO_HYDRO": {
+      "mw_basis": "positive_inventory",
+      "population": {
+        "records": 1787,
+        "mw": 33910.5777
+      },
+      "mapped": {
+        "records": 295,
+        "mw": 19114.6261
+      },
+      "distinct_buses": 152,
+      "candidate_count_share": 0.1650811415780638,
+      "candidate_mw_share": 0.5636773949740173,
+      "network_boundary": {
+        "records": 0,
+        "mw": 0.0
+      },
+      "documented_export_voltage": {
+        "records": 0,
+        "mw": 0.0
+      },
+      "site_evidence": {
+        "operator_confirmed": {
+          "records": 1,
+          "mw": 250.0
+        },
+        "registry_linked": {
+          "records": 1752,
+          "mw": 32002.1697
+        },
+        "unresolved": {
+          "records": 34,
+          "mw": 1658.408
+        }
+      },
+      "bus_evidence": {
+        "geographic_candidate": {
+          "records": 294,
+          "mw": 18864.6261
+        },
+        "inferred_station_voltage": {
+          "records": 1,
+          "mw": 250.0
+        },
+        "unresolved": {
+          "records": 1492,
+          "mw": 14795.9516
+        }
+      },
+      "march_status": {
+        "end_2024_carried_forward": {
+          "records": 1787,
+          "mw": 33910.5777
+        }
+      },
+      "zone": {
+        "NO1": {
+          "records": 195,
+          "mw": 3778.4945
+        },
+        "NO2": {
+          "records": 499,
+          "mw": 11537.5501
+        },
+        "NO3": {
+          "records": 537,
+          "mw": 4915.3196
+        },
+        "NO4": {
+          "records": 274,
+          "mw": 5351.2596
+        },
+        "NO5": {
+          "records": 282,
+          "mw": 8327.9539
+        }
+      },
+      "control_area_name": {},
+      "all_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      },
+      "other_incident_screen": {
+        "buses": 0,
+        "assets": 0,
+        "capacity_mw": 0.0,
+        "excess_mw": 0.0
+      }
+    }
+  },
+  "demand": {
+    "NO1": {
+      "served_mwh": 728456.075,
+      "applied_proxy_mwh": 697941.1239617297,
+      "fallback_mwh": 30514.951038270257,
+      "sites": 40,
+      "excess_proxy_mwh": 3.189487976487726,
+      "applied_share": 0.9581101015071221
+    },
+    "NO2": {
+      "served_mwh": 792727.89099225,
+      "applied_proxy_mwh": 765243.1105399494,
+      "fallback_mwh": 27484.78045230056,
+      "sites": 92,
+      "excess_proxy_mwh": 52.1129193555098,
+      "applied_share": 0.9653288590390101
+    },
+    "NO3": {
+      "served_mwh": 580063.879469,
+      "applied_proxy_mwh": 561012.9250174381,
+      "fallback_mwh": 19050.954451561905,
+      "sites": 48,
+      "excess_proxy_mwh": 0.495980657171458,
+      "applied_share": 0.9671571440217904
+    },
+    "NO4": {
+      "served_mwh": 412925.71,
+      "applied_proxy_mwh": 388886.39411269367,
+      "fallback_mwh": 24039.31588730635,
+      "sites": 45,
+      "excess_proxy_mwh": 19.063185546488967,
+      "applied_share": 0.941782951981105
+    },
+    "NO5": {
+      "served_mwh": 367083.31,
+      "applied_proxy_mwh": 364059.19087681925,
+      "fallback_mwh": 3024.119123180746,
+      "sites": 65,
+      "excess_proxy_mwh": 1011.1247948342934,
+      "applied_share": 0.9917617634994608
+    }
+  },
+  "exports": {
+    "assets.csv": {
+      "sha256": "9d37ba7aed1d009efa71a8b35ed5b4e07894ae695c8ac7cf662747b844ce23e0",
+      "rows": 2687
+    },
+    "candidate-buses.csv": {
+      "sha256": "a9430a1d22865326d20d21dbca49c1ce74df84c514645fadd1c8cf7a209f68d1",
+      "rows": 268
+    },
+    "german-points.csv": {
+      "sha256": "dd7f59a746f2f28baae957a6158b0f20a2d66957ea22067d4eacf0f55f47f284",
+      "rows": 107
+    },
+    "swiss-resources.csv": {
+      "sha256": "d7944fb542625b076006a77b149795192537a10517b01dbc62f5203b145ffa0d",
+      "rows": 32
+    },
+    "norwegian-demand.csv": {
+      "sha256": "818127035a36579a4650ae25a351522dadc69e18891a9c1038b73dcbfa27d655",
+      "rows": 290
+    }
+  }
+}
