@@ -40,7 +40,16 @@ def settings(root, window, case):
                    italian_market=(g / "IT.json", g / "IT-grid"))
     if case == "joint":
         markets.append((g / "DK.json", a / "dk", g / "DK-grid"))
-        norway = norwegian_archive(a, window)
+        if window == "june":
+            from euroenergy.zonal_retry import verify
+
+            norway = a / "no-retry-1"
+            proof = verify(g / "NO.json", a / "no", norway)
+            if (proof["receipt_sha256"] != "44bdf5b686f6ead469251ae832c241bcf2e258b30da79357067ded4534145df2"
+                    or proof["repeated_requests"] != ["A65-NO4", "A75-NO2"]):
+                raise ValueError("Unexpected June source lineage")
+        else:
+            norway = norwegian_archive(a, window)
         options.update(zone_registry=g / "NO.json", zonal_archive=norway, zone_crosswalk=g / "NO-grid",
                        danish_folder=a / "energinet")
     elif case == "sweden-italy":

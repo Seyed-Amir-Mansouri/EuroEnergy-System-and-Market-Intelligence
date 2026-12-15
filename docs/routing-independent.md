@@ -15,6 +15,23 @@ The [geographic audit](benchmarks/routing-independent-geography-2026.json) rebui
 
 The [regional delivery records](benchmarks/routing-independent-borders-2026.json) keep the six market inputs separate from 26 validation documents per week. Both directions of all seven A11 physical boundaries have 168 hourly measurements in each week. Six borders also have day-ahead schedules. Three use native quarter-hour schedules and three use hourly schedules. Greece–Albania enters only the physical comparison. Market inputs use A31 implicit offers and the daily A26/B08 nomination horizon on Bulgaria–Romania.
 
+## Demand and production
+
+The [source audit](benchmarks/routing-independent-inputs-2026.json) checks both 1,344-quarter windows. For 1–14 June, ENTSO-E returned HTTP 599 on NO4 demand (A65) and NO2 generation (A75). Repeating just those requests restored both series. The other 36 documents and their original receipts remain unchanged. Both weeks have all five Norwegian generation records and all 28 directional schedules over the full calibration and replay periods.
+
+The [September demand rechecks](benchmarks/routing-independent-norwegian-load-2026.json) returned HTTP 200 and acknowledgement 999 with no observations for each of the 11 missing area-quarters. Every gap spans 06:00–06:15 UTC. The September joint comparison remains unscored.
+
+| Date in September 2026 | Missing Norwegian A65 observations | Role |
+| --- | --- | --- |
+| 11 | NO2, NO5 | Calibration |
+| 18 | NO1, NO2, NO3, NO4 | Replay |
+| 19 | NO1, NO3, NO4, NO5 | Replay |
+| 20 | NO2 | Replay |
+
+eSett EXP15 consumption covers all five Norwegian zones, including the missing quarters. Across the 6,709 overlapping September area-quarters, mean absolute differences from A65 range from 24.7 MW in NO1 to 125.1 MW in NO3. Settlement consumption remains a cross-check. The comparison retains its specified A65 source.
+
+The audit verifies 56 eSett documents for Norway, Sweden and Denmark. EXP15 supplies Swedish and Danish consumption shares. EXP16 supplies Swedish production. For June, exact reconciliation to reported totals implies zero for 1,052 missing SE3 offshore wind observations and 376 NO5 storage observations. The latter are only for corroboration. Entirely unreported categories remain flagged. Danish production shares use hourly Energinet ProductionConsumptionSettlement records. After HTTP 429 on 8–14 June, 7–13 September and 14–20 September, the retries succeeded with 336 area-hours each. Terna TotalLoad reconciles seven Italian areas to national demand within 0.01 MW per quarter. Terna GenerationPlants uses 2024 net capacity as an allocation proxy.
+
 ## September capacity gaps
 
 The [four focused ENTSO-E rechecks](benchmarks/routing-independent-gaps-2026.json) each returned HTTP 200 with acknowledgement 999 and no series. All intervals below use UTC with the end excluded. Simultaneous gaps count separately in each direction.
@@ -50,4 +67,27 @@ All four offline reports reproduced byte for byte. New retrievals have new ident
 ```powershell
 python -m euroenergy.independent_inputs --routing --plan $plan
 python -m euroenergy.independent_inputs --routing --plan $plan --danish-only
+```
+
+For initial multi-zone acquisition, run the following after preparing the registries. Only repeat transient failures in their own directory. The June retry below is specific to the archived failures. Keep both receipts. Terna's 2024 GenerationPlants workbook is a prerequisite.
+
+```powershell
+$raw = 'data/raw/nordic-independent'
+foreach ($w in 'june','september') {
+  python -m euroenergy zonal-archive --registry "$geo/$w/NO.json" --output "$raw/$w/no"
+  python -m euroenergy settlement-archive --registry "$geo/$w/NO.json" --output "$raw/$w/no-esett"
+  python -m euroenergy settlement-archive --registry "$geo/$w/SE.json" --output "$raw/$w/se"
+  python -m euroenergy settlement-archive --registry "$geo/$w/DK.json" --output "$raw/$w/dk"
+}
+python -m euroenergy.zonal_retry --registry "$geo/june/NO.json" --source "$raw/june/no" --output "$raw/june/no-retry-1" --acquire
+python -m euroenergy.routing_load --acquire --output "$out/load-acquired.json"
+python -m euroenergy.routing_inputs --acquire-italy --output "$out/inputs-acquired.json"
+```
+
+The following offline checks reproduced both linked reports byte for byte.
+
+```powershell
+python -m euroenergy.routing_load --output "$out/load-check.json"
+python -m euroenergy.routing_inputs --output "$out/inputs-check.json"
+python -m pytest -q tests/test_routing_inputs.py
 ```

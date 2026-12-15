@@ -1,0 +1,1226 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "forecast_eligible": false,
+  "source_publication_history_verified": false,
+  "windows": {
+    "june": {
+      "window": {
+        "role": "independent",
+        "calibration_start": "2026-06-01T00:00Z",
+        "start": "2026-06-08T00:00Z",
+        "end_exclusive": "2026-06-15T00:00Z"
+      },
+      "quarters": 1344,
+      "esett": {
+        "source": "https://api.opendata.esett.com/",
+        "terms": "https://opendata.esett.com/",
+        "native_minutes": 15,
+        "use": {
+          "NO": "corroboration only",
+          "SE": "consumption shares and production",
+          "DK": "consumption shares only"
+        },
+        "countries": {
+          "SE": {
+            "registry_sha256": "8d7b94de486d3977ca588dcb4e7544c49d6081317902d4e0ee0da6cd3a2c946a",
+            "source_receipt_sha256": "158a3121343a533db577f2bd7cbd8795536ea87ba62cce81c0d44e64f6d8ed2b",
+            "usage": "historical_settlement",
+            "source_files": 10,
+            "settlement_area_codes": {
+              "EXP15": {
+                "SE1": "10Y1001A1001A44P",
+                "SE2": "10Y1001A1001A45N",
+                "SE3": "10Y1001A1001A46L",
+                "SE4": "10Y1001A1001A47J"
+              },
+              "EXP16": {
+                "SE1": "10Y1001A1001A44P",
+                "SE2": "10Y1001A1001A45N",
+                "SE3": "10Y1001A1001A46L",
+                "SE4": "10Y1001A1001A47J"
+              }
+            },
+            "unreported_components": {
+              "EXP15-SE1": [
+                "flex"
+              ],
+              "EXP15-SE2": [
+                "flex"
+              ],
+              "EXP15-SE3": [
+                "flex"
+              ],
+              "EXP15-SE4": [
+                "flex"
+              ],
+              "EXP16-SE1": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-SE2": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-SE3": [],
+              "EXP16-SE4": []
+            },
+            "inferred_production": {
+              "EXP16-SE3": {
+                "windOffshore": {
+                  "basis": "Inferred zero residual from exact reported MWh total and other components",
+                  "quarters": 1052,
+                  "first_utc": "2026-06-01T00:00:00+00:00",
+                  "last_utc": "2026-06-11T22:45:00+00:00"
+                }
+              }
+            },
+            "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
+            "columns": {
+              "SE1": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "SE2": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "SE3": [
+                "load",
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage",
+                "other"
+              ],
+              "SE4": [
+                "load",
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage",
+                "other"
+              ]
+            },
+            "mw_sha256": {
+              "SE1": "4ee98dbf108fd94b41d1409fd3ea7cc4955b72d899f4c433a5ec352cfa827ab0",
+              "SE2": "4d9b851995db6cb42ac583b4de4e09581e1737d9def599ec02f544c4aaf9156b",
+              "SE3": "629f01aaa1bedd7d18630d3cc04b15def3fa0c682a540ad7f8066df9fc77ad18",
+              "SE4": "53e95b86fd40c593a964cbf252e878bfe798aa6684f4ae4348e751f0a5b41808"
+            }
+          },
+          "DK": {
+            "registry_sha256": "8bf0b9afeac9b4c683d813a4764b9a618384b4d5f92ad92059bbbc54b33cf760",
+            "source_receipt_sha256": "be3e15dc87c69f26ef837a3963d055294deb421aab757ed081ff840522e20761",
+            "usage": "historical_settlement",
+            "source_files": 6,
+            "settlement_area_codes": {
+              "EXP15": {
+                "DK1": "10YDK-1--------W",
+                "DK2": "10YDK-2--------M"
+              },
+              "EXP16": {
+                "DK1": "10YDK-1--------W",
+                "DK2": "10YDK-2--------M"
+              }
+            },
+            "unreported_components": {
+              "EXP15-DK1": [],
+              "EXP15-DK2": [
+                "profiled"
+              ],
+              "EXP16-DK1": [
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage"
+              ],
+              "EXP16-DK2": [
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage"
+              ]
+            },
+            "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
+            "columns": {
+              "DK1": [
+                "load",
+                "other"
+              ],
+              "DK2": [
+                "load",
+                "other"
+              ]
+            },
+            "mw_sha256": {
+              "DK1": "2cc7372afccb846533f7c57f35de2080b29f7b51df03c70ef90724e9b0c140c6",
+              "DK2": "eb1e7a88060d38312ae519b56a95e692340d279237c89da01c67b10856a882b1"
+            }
+          },
+          "NO": {
+            "registry_sha256": "be5f8bd56c37678d1ac41ac99769c9d13a77b016c7ecc484480e9cbbd5de1166",
+            "source_receipt_sha256": "8cd985d34d29feeaf30038e06e34b4061af46d38e60d9b31b0d97d779e95ea5d",
+            "usage": "historical_settlement",
+            "source_files": 12,
+            "settlement_area_codes": {
+              "EXP15": {
+                "NO1": "10YNO_1________2",
+                "NO2": "10YNO_2________T",
+                "NO3": "10YNO_3________J",
+                "NO4": "10YNO_4________9",
+                "NO5": "10Y1001A1001A48H"
+              },
+              "EXP16": {
+                "NO1": "10YNO_1________2",
+                "NO2": "10YNO_2________T",
+                "NO3": "10YNO_3________J",
+                "NO4": "10YNO_4________9",
+                "NO5": "10Y1001A1001A48H"
+              }
+            },
+            "unreported_components": {
+              "EXP15-NO1": [
+                "flex"
+              ],
+              "EXP15-NO2": [
+                "flex"
+              ],
+              "EXP15-NO3": [
+                "flex"
+              ],
+              "EXP15-NO4": [
+                "flex"
+              ],
+              "EXP15-NO5": [
+                "flex"
+              ],
+              "EXP16-NO1": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-NO2": [
+                "nuclear"
+              ],
+              "EXP16-NO3": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-NO4": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-NO5": [
+                "nuclear",
+                "windOffshore"
+              ]
+            },
+            "inferred_production": {
+              "EXP16-NO5": {
+                "energyStorage": {
+                  "basis": "Inferred zero residual from exact reported MWh total and other components",
+                  "quarters": 376,
+                  "first_utc": "2026-06-01T00:00:00+00:00",
+                  "last_utc": "2026-06-04T21:45:00+00:00"
+                }
+              }
+            },
+            "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
+            "columns": {
+              "NO1": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "NO2": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage",
+                "other"
+              ],
+              "NO3": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "NO4": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "NO5": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ]
+            },
+            "mw_sha256": {
+              "NO1": "92b1956d48c052a03840c8692369d8eac0d4c31d66549e18eb0dfe37eb7bf8e8",
+              "NO2": "514893f942e9785fdcd684120afa70417ff9205ea495bb2b6e2fcb33d75b79de",
+              "NO3": "e8b58a02eb851fda668b0844233066402ac67b9b3eb89760116b78994a3aad7a",
+              "NO4": "910553d9277aaf10f80d91eaf894fc91464d6f7535d43ab19a243a0c763cdc05",
+              "NO5": "f02931b47bb37a4964dfbfe79ab2dab1cc63a686c1b7b0fb36f5f7c0237ae15e"
+            }
+          }
+        }
+      },
+      "energinet": {
+        "product": "ProductionConsumptionSettlement",
+        "sources": {
+          "ProductionConsumptionSettlement-calibration-limit500": {
+            "url": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement?start=2026-06-01T00%3A00&end=2026-06-08T00%3A00&timezone=UTC&limit=500",
+            "status": 200,
+            "records": 336,
+            "retrieved_utc": "2026-12-15T06:51:04.862897+00:00",
+            "last_modified": "Tue, 15 Dec 2026 06:51:04 GMT",
+            "sha256": "8a70477d7f7b48a7b059487535ff3eb39b531a86f784fe41807d79749ab3df91"
+          },
+          "ProductionConsumptionSettlement-week-limit500": {
+            "url": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement?start=2026-06-08T00%3A00&end=2026-06-15T00%3A00&timezone=UTC&limit=500",
+            "status": 200,
+            "records": 336,
+            "retrieved_utc": "2026-12-15T06:56:06.380971+00:00",
+            "last_modified": "Tue, 15 Dec 2026 06:56:05 GMT",
+            "sha256": "5486f8a4e79142a01f775b836e11ab1a39508673ce09ad0c88d54bf1a634dbe7"
+          }
+        },
+        "native_minutes": 60,
+        "use": "Generation allocation shares by technology from hourly MWh",
+        "normalized_sha256": {
+          "DK1": "05b130c05c896d349ef70fce56a4c872965980de8f474029be516d9afe0dbf0f",
+          "DK2": "4c2b8a28aa60bf693bc669c134372fa61d515da8a03fb49e8ac8b5779491638f"
+        }
+      },
+      "terna": {
+        "registry_sha256": "e08554baf301f9cacd0c5b56f5318692d2ce33bc5cee3f1493130d15d1939ba0",
+        "TotalLoad": {
+          "monthly_sources": {
+            "2026-06": {
+              "sha256": "a69d1a87df40e09cb024c0bc5c07eb1b3018d1df4a6fcb1c06ea4ff24af260ad",
+              "retrieved_utc": "2026-12-14T18:56:33.282790+00:00",
+              "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&db=dati&pageSize=120000&filterYear=2026&filterMonth=6"
+            }
+          }
+        },
+        "native_minutes": 15,
+        "zones": [
+          "IT-Calabria",
+          "IT-Centre-North",
+          "IT-Centre-South",
+          "IT-North",
+          "IT-Sardinia",
+          "IT-Sicily",
+          "IT-South"
+        ],
+        "mw_sha256": "2acf998b31429a4e9ffe346820dab2d77dc2d82a77ab9e9ace111048a5688cb9",
+        "national_tolerance_mw": 0.01,
+        "GenerationPlants_2024_allocation_proxy": {
+          "sha256": "889020581267cc3a5a1b55bd121a3ec68a02ff7d48daad7bffe597f9b3852b8f",
+          "retrieved_utc": "2026-12-14T16:51:27.483933+00:00",
+          "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=GenerationPlants&filterYear=2024&orderByColumn=Anno&orderByDir=desc&db=dati&pageSize=120000",
+          "net_unit": "Potenza efficiente (MW)",
+          "net_by_zone": {
+            "accumulo stand alone": {
+              "IT-Calabria": 0.0,
+              "IT-Centre-North": 17.8,
+              "IT-Centre-South": 177.70000000000002,
+              "IT-North": 762.469,
+              "IT-Sardinia": 61.9,
+              "IT-Sicily": 13.963,
+              "IT-South": 8.78
+            },
+            "eolico": {
+              "IT-Calabria": 1248.356,
+              "IT-Centre-North": 164.108,
+              "IT-Centre-South": 2528.837,
+              "IT-North": 212.98649999999998,
+              "IT-Sardinia": 1193.203,
+              "IT-Sicily": 2481.688,
+              "IT-South": 5130.984
+            },
+            "fotovoltaico": {
+              "IT-Calabria": 833.09,
+              "IT-Centre-North": 2982.386,
+              "IT-Centre-South": 6667.173,
+              "IT-North": 17656.051,
+              "IT-Sardinia": 1722.093,
+              "IT-Sicily": 2673.971,
+              "IT-South": 4467.376
+            },
+            "geotermoelettrico": {
+              "IT-Calabria": 0.0,
+              "IT-Centre-North": 771.79,
+              "IT-Centre-South": 0.0,
+              "IT-North": 0.0,
+              "IT-Sardinia": 0.0,
+              "IT-Sicily": 0.0,
+              "IT-South": 0.0
+            },
+            "idrico": {
+              "IT-Calabria": 833.364,
+              "IT-Centre-North": 623.19755,
+              "IT-Centre-South": 3326.1393799999996,
+              "IT-North": 17108.73238,
+              "IT-Sardinia": 463.419,
+              "IT-Sicily": 713.793,
+              "IT-South": 225.32915
+            },
+            "termoelettrico": {
+              "IT-Calabria": 3619.967,
+              "IT-Centre-North": 2600.5100700000003,
+              "IT-Centre-South": 9983.012,
+              "IT-North": 29317.0821,
+              "IT-Sardinia": 2174.92,
+              "IT-Sicily": 4978.5603,
+              "IT-South": 7656.322999999999
+            }
+          },
+          "multiple_thermal_rows_provinces": 15
+        }
+      },
+      "norway": {
+        "receipt_sha256": "44bdf5b686f6ead469251ae832c241bcf2e258b30da79357067ded4534145df2",
+        "registry_sha256": "be5f8bd56c37678d1ac41ac99769c9d13a77b016c7ecc484480e9cbbd5de1166",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "documents": 38,
+        "retry": {
+          "receipt_sha256": "44bdf5b686f6ead469251ae832c241bcf2e258b30da79357067ded4534145df2",
+          "parent_receipt_sha256": "310edfdb8d0d2f40b3e5f04849582b3c8c297b766ed6c0bffe68792049776eb6",
+          "repeated_requests": [
+            "A65-NO4",
+            "A75-NO2"
+          ],
+          "original_failures": {
+            "A75-NO2": {
+              "request": {
+                "periodStart": "202606010000",
+                "periodEnd": "202606150000",
+                "documentType": "A75",
+                "processType": "A16",
+                "in_Domain": "10YNO-2--------T"
+              },
+              "requested_utc": "2026-12-15T07:00:07.584685+00:00",
+              "retrieved_utc": "2026-12-15T07:00:13.837022+00:00",
+              "http_status": 599,
+              "issue": "HTTP 599"
+            },
+            "A65-NO4": {
+              "request": {
+                "periodStart": "202606010000",
+                "periodEnd": "202606150000",
+                "documentType": "A65",
+                "processType": "A16",
+                "outBiddingZone_Domain": "10YNO-4--------9"
+              },
+              "requested_utc": "2026-12-15T07:00:27.106003+00:00",
+              "retrieved_utc": "2026-12-15T07:00:32.910676+00:00",
+              "http_status": 599,
+              "issue": "HTTP 599"
+            }
+          }
+        },
+        "complete": true,
+        "missing_area_quarters": 0,
+        "a65_vs_exp15": {
+          "NO1": {
+            "matched_quarters": 1344,
+            "a65_missing_utc": [],
+            "settlement_only_quarters": 0,
+            "mae_mw": 33.72431013095237,
+            "settlement_minus_a65_mw": 29.864697922619037,
+            "max_absolute_mw": 157.33531200000016,
+            "a65_observed_mw_sha256": "03494c712db7c002b028afc23a46a8443d483d3d9bf25d335ab5784b0bae2170",
+            "settlement_mw_sha256": "af2b47841d8992c65ddbefe5c6181ef78bb9e30d0f6f7699b5ab090d9f12e67d"
+          },
+          "NO2": {
+            "matched_quarters": 1344,
+            "a65_missing_utc": [],
+            "settlement_only_quarters": 0,
+            "mae_mw": 257.87735119345234,
+            "settlement_minus_a65_mw": 257.62867432440476,
+            "max_absolute_mw": 461.12791599999946,
+            "a65_observed_mw_sha256": "4eaf9741837f628223a78bd652fd13300a0586a077d605603ec76dae061d6058",
+            "settlement_mw_sha256": "9a170a6ce23d08262d6cf5dcb29d80b5db96d8763f06195c16f1bf64d23c4f5d"
+          },
+          "NO3": {
+            "matched_quarters": 1344,
+            "a65_missing_utc": [],
+            "settlement_only_quarters": 0,
+            "mae_mw": 103.39243691369046,
+            "settlement_minus_a65_mw": 103.39243691369046,
+            "max_absolute_mw": 226.38928399999986,
+            "a65_observed_mw_sha256": "15d44fa04fa751e51184bdc09dd254aedf90a2f71a16486a6eeb9312bae56f1f",
+            "settlement_mw_sha256": "42f9000190f13f11c05ef22f54f7aec8c02c1a9d2e8e890ce6b1c0facc86b0c2"
+          },
+          "NO5": {
+            "matched_quarters": 1344,
+            "a65_missing_utc": [],
+            "settlement_only_quarters": 0,
+            "mae_mw": 371.52185875000004,
+            "settlement_minus_a65_mw": 371.52185875000004,
+            "max_absolute_mw": 463.6461760000002,
+            "a65_observed_mw_sha256": "3ee8e9e7e444567eb3feca31448e2e1817d1b1925eb97882a1049f6aedcf14a6",
+            "settlement_mw_sha256": "e743b782da1e508bb645ba4ee281ad652a4e56cb4a196ce94344559700076681"
+          },
+          "NO4": {
+            "matched_quarters": 1344,
+            "a65_missing_utc": [],
+            "settlement_only_quarters": 0,
+            "mae_mw": 94.64883442261903,
+            "settlement_minus_a65_mw": 94.64883442261903,
+            "max_absolute_mw": 147.44984799999997,
+            "a65_observed_mw_sha256": "1baff96ad998cb9eae9083b5ce685e522cb4fedea663670fe5be3afe253d9572",
+            "settlement_mw_sha256": "d019fc358df7e06dcee9bd8cd440090115e2760f16946dcb3623b2000d778587"
+          }
+        },
+        "a75": {
+          "NO1": {
+            "quarters": 1344,
+            "components": [
+              "B01",
+              "B04",
+              "B11",
+              "B12",
+              "B16",
+              "B17",
+              "B19"
+            ],
+            "mw_sha256": "b95130aabcbba3619208de72e6c5f29986e51b06b8c075da4638fcc4ac14fb7f"
+          },
+          "NO3": {
+            "quarters": 1344,
+            "components": [
+              "pumping",
+              "B01",
+              "B10",
+              "B11",
+              "B12",
+              "B15",
+              "B16",
+              "B17",
+              "B19",
+              "B20"
+            ],
+            "mw_sha256": "f8be7154cc473a58485c0c9576adc20f77b38dca69aaecfcf927740829c7f142"
+          },
+          "NO4": {
+            "quarters": 1344,
+            "components": [
+              "B04",
+              "B11",
+              "B12",
+              "B15",
+              "B19"
+            ],
+            "mw_sha256": "760d6af8a612289af165f45a782400f66a1654e015d79a75efeda4f9a44c8407"
+          },
+          "NO5": {
+            "quarters": 1344,
+            "components": [
+              "pumping",
+              "B04",
+              "B11",
+              "B12",
+              "B17"
+            ],
+            "mw_sha256": "43696f9e2d05f5c3651190859799b2a70d070943ea3686d83fe895e273d34e9b"
+          },
+          "NO2": {
+            "quarters": 1344,
+            "components": [
+              "B04",
+              "B10",
+              "B11",
+              "B12",
+              "B17",
+              "B18",
+              "B19",
+              "pumping"
+            ],
+            "mw_sha256": "0aca0b0bc85759b4bb21227bf9aca7dd51173ed47c3e7b4f3fd515f5b2d65d95"
+          }
+        },
+        "a09_mw_sha256": {
+          "NO1-to-NO2": "223a1e71f188531966f6dc33f5bdf0d4db9dbe9329db3e8d48d615f6d4710aac",
+          "NO2-to-NO1": "afc77fedd0719407f62a41b4d7c32842632a016207ab8ca435a783daa1c9fe80",
+          "NO1-to-NO3": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO3-to-NO1": "2f76f423e8f466dcec7c8f8089ee84e4c07a0b4bb8b86c827815f41bd007a69f",
+          "NO1-to-NO5": "729fc6f6f46e0d08f7b6ab90b827915ab6f3cfeddafa688ccc30b97e6bcf42ec",
+          "NO5-to-NO1": "9ee6f95f87c6a10ca8401aeeeed7e1c142174444fd4744f01e53702dd84ea149",
+          "NO2-to-NO5": "d2c3043e29178ba5ee18615cedbae436957f5d41e6191aa1f27dd04fbe369aad",
+          "NO5-to-NO2": "1c620c118556907eba5549d20216043433720959754e7d152a5a49dca065d4be",
+          "NO3-to-NO4": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO4-to-NO3": "69bdc91cf50f4a5a1d359e00db84acbafb8cf870334e2427b4e3ebabe723c71d",
+          "NO3-to-NO5": "b9816bfd5d1054c37f9d374679f8139255201c011c07dcd59ae81549e8a1c4d6",
+          "NO5-to-NO3": "617b2b8b5122f775cf0bb83df54c261ddfb466dc250390e254ab2923eb942d4f",
+          "NO1-to-SE3": "f757b85f802f9cd41034ad16eab69393f2f8325884b96464c2b1eb8b48196750",
+          "SE3-to-NO1": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO3-to-SE2": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "SE2-to-NO3": "fdae7a3ed6fcd06d521ec604c3eb3a8fe87b34852f5cd543203122ba67d54ede",
+          "NO4-to-SE1": "b75ff7af20ad8d84b1c0615a6f24e7ee685113728855aafb317761aa4d6077fb",
+          "SE1-to-NO4": "7805a47ac19c136870f82999be64de771e93caf5d37f917032bee1f6eae85c83",
+          "NO4-to-SE2": "d0bc25be99ac6bab983570b6eff13c436b7a1891a462286bf8e2c5a118ee6709",
+          "SE2-to-NO4": "699cef9e659c4ab613837414860f8d5a10334d6eb60460ef29d1d7fa14a888dd",
+          "NO4-to-FI": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "FI-to-NO4": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO2-to-DE-LU": "2fe53fe68682fbf5de8301a99a6dd39c726ef5819a06058c5d30fa3e084c4a04",
+          "DE-LU-to-NO2": "c518f2afa17943ff4553235d456f403da0cfe570c06334d96499631aa434386d",
+          "NO2-to-DK1": "09364113e9c9c27ed0afb3b91c45e450cfe38f33d8692ed99eb22fb89c5945f0",
+          "DK1-to-NO2": "0782be8e420605ba6781237f9dc3e56ecef91e840761e82325acd32cdc6811a3",
+          "NO2-to-NL": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NL-to-NO2": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735"
+        }
+      }
+    },
+    "september": {
+      "window": {
+        "role": "independent",
+        "calibration_start": "2026-09-07T00:00Z",
+        "start": "2026-09-14T00:00Z",
+        "end_exclusive": "2026-09-21T00:00Z"
+      },
+      "quarters": 1344,
+      "esett": {
+        "source": "https://api.opendata.esett.com/",
+        "terms": "https://opendata.esett.com/",
+        "native_minutes": 15,
+        "use": {
+          "NO": "corroboration only",
+          "SE": "consumption shares and production",
+          "DK": "consumption shares only"
+        },
+        "countries": {
+          "SE": {
+            "registry_sha256": "d9151676c950bc78589ea499c506457de611357333391f12c73fa3ecea637397",
+            "source_receipt_sha256": "4875a9c316aa7ab311c7350dd01875e36ec796ec7c2c8a4558738c0aeb1d0c6b",
+            "usage": "historical_settlement",
+            "source_files": 10,
+            "settlement_area_codes": {
+              "EXP15": {
+                "SE1": "10Y1001A1001A44P",
+                "SE2": "10Y1001A1001A45N",
+                "SE3": "10Y1001A1001A46L",
+                "SE4": "10Y1001A1001A47J"
+              },
+              "EXP16": {
+                "SE1": "10Y1001A1001A44P",
+                "SE2": "10Y1001A1001A45N",
+                "SE3": "10Y1001A1001A46L",
+                "SE4": "10Y1001A1001A47J"
+              }
+            },
+            "unreported_components": {
+              "EXP15-SE1": [
+                "flex"
+              ],
+              "EXP15-SE2": [
+                "flex"
+              ],
+              "EXP15-SE3": [
+                "flex"
+              ],
+              "EXP15-SE4": [
+                "flex"
+              ],
+              "EXP16-SE1": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-SE2": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-SE3": [
+                "windOffshore"
+              ],
+              "EXP16-SE4": [
+                "nuclear"
+              ]
+            },
+            "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
+            "columns": {
+              "SE1": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "SE2": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "SE3": [
+                "load",
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "SE4": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage",
+                "other"
+              ]
+            },
+            "mw_sha256": {
+              "SE1": "67fd83b6346b0b2c9218af4bacadd75bc943abc1f3531c7aa7b990a844d12db9",
+              "SE2": "af0be45577edc5d448ce8dafa0057ebcde028e03ab759ffd94992d6d09f4b996",
+              "SE3": "7e7a62314a0618f9dc847c1509b58c77900e34c9edc7a99ff272b2766eb4d358",
+              "SE4": "6b30d28d7b1451ea24b0ceae33004a2ffa537c424305afd2c7440a30cd5a4dc1"
+            }
+          },
+          "DK": {
+            "registry_sha256": "d529cfb0cadf8b8cb7fec054d6edf6dd514ead32a69bac0029985e5a2573a98e",
+            "source_receipt_sha256": "2243d918b9fa989018204ef031a0fdc8ec60041e845c2b1e420819de1336e16e",
+            "usage": "historical_settlement",
+            "source_files": 6,
+            "settlement_area_codes": {
+              "EXP15": {
+                "DK1": "10YDK-1--------W",
+                "DK2": "10YDK-2--------M"
+              },
+              "EXP16": {
+                "DK1": "10YDK-1--------W",
+                "DK2": "10YDK-2--------M"
+              }
+            },
+            "unreported_components": {
+              "EXP15-DK1": [],
+              "EXP15-DK2": [
+                "profiled"
+              ],
+              "EXP16-DK1": [
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage"
+              ],
+              "EXP16-DK2": [
+                "hydro",
+                "nuclear",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage"
+              ]
+            },
+            "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
+            "columns": {
+              "DK1": [
+                "load",
+                "other"
+              ],
+              "DK2": [
+                "load",
+                "other"
+              ]
+            },
+            "mw_sha256": {
+              "DK1": "d59a1ca09531ee508c7d6086ef8f87b68f9125eb243eb54ab03de24cde5ad820",
+              "DK2": "e62dfd92f2c3fedec06da49ad487e14944f88a66ee9ceae21a5fa8c218805ac1"
+            }
+          },
+          "NO": {
+            "registry_sha256": "83e104689837c6eb31a55cbc37b0291bf84fa5ad1b7ad6cd94077981b457bb14",
+            "source_receipt_sha256": "cfcbe8d999b05edbdde4c31f5961c9d2ca65baad2f1a41a1975e9aa8366c7676",
+            "usage": "historical_settlement",
+            "source_files": 12,
+            "settlement_area_codes": {
+              "EXP15": {
+                "NO1": "10YNO_1________2",
+                "NO2": "10YNO_2________T",
+                "NO3": "10YNO_3________J",
+                "NO4": "10YNO_4________9",
+                "NO5": "10Y1001A1001A48H"
+              },
+              "EXP16": {
+                "NO1": "10YNO_1________2",
+                "NO2": "10YNO_2________T",
+                "NO3": "10YNO_3________J",
+                "NO4": "10YNO_4________9",
+                "NO5": "10Y1001A1001A48H"
+              }
+            },
+            "unreported_components": {
+              "EXP15-NO1": [
+                "flex"
+              ],
+              "EXP15-NO2": [
+                "flex"
+              ],
+              "EXP15-NO3": [
+                "flex"
+              ],
+              "EXP15-NO4": [
+                "flex"
+              ],
+              "EXP15-NO5": [
+                "flex"
+              ],
+              "EXP16-NO1": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-NO2": [
+                "nuclear"
+              ],
+              "EXP16-NO3": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-NO4": [
+                "nuclear",
+                "windOffshore"
+              ],
+              "EXP16-NO5": [
+                "nuclear",
+                "windOffshore"
+              ]
+            },
+            "unit_conversion": "MWh per quarter multiplied by four, consumption sign reversed",
+            "columns": {
+              "NO1": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "NO2": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "windOffshore",
+                "energyStorage",
+                "other"
+              ],
+              "NO3": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "NO4": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ],
+              "NO5": [
+                "load",
+                "hydro",
+                "solar",
+                "thermal",
+                "wind",
+                "energyStorage",
+                "other"
+              ]
+            },
+            "mw_sha256": {
+              "NO1": "bea6456b2c051f8f19ec894b4a7d7e393f33af605323b47962530a7f9ddb13d6",
+              "NO2": "ac0ecf1cc213930b1a4a644a288f6af04d325d75a4f2c74902f72fb4502bb8ad",
+              "NO3": "a8c4c59c845371513d475658d9da543e6ba89bfdfeffdde9be948a5b534c4f31",
+              "NO4": "40abdcf1597bd781034b5bdac393e2abe769a53f707aa7c825f403717da3ce14",
+              "NO5": "9c9c1e3e619bec68be398fd240daa1e94474e0e8f314834cb28bc4e1de63ae1a"
+            }
+          }
+        }
+      },
+      "energinet": {
+        "product": "ProductionConsumptionSettlement",
+        "sources": {
+          "ProductionConsumptionSettlement-calibration-limit500": {
+            "url": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement?start=2026-09-07T00%3A00&end=2026-09-14T00%3A00&timezone=UTC&limit=500",
+            "status": 200,
+            "records": 336,
+            "retrieved_utc": "2026-12-15T07:01:07.483142+00:00",
+            "last_modified": "Tue, 15 Dec 2026 07:01:06 GMT",
+            "sha256": "f361d47e919d214944857c45c2caecb5f4045672a0678352ad3ecd2975fff894"
+          },
+          "ProductionConsumptionSettlement-week-limit500": {
+            "url": "https://api.energidataservice.dk/dataset/ProductionConsumptionSettlement?start=2026-09-14T00%3A00&end=2026-09-21T00%3A00&timezone=UTC&limit=500",
+            "status": 200,
+            "records": 336,
+            "retrieved_utc": "2026-12-15T07:06:08.201073+00:00",
+            "last_modified": "Tue, 15 Dec 2026 07:06:07 GMT",
+            "sha256": "4263569cda2c1cc11e31a385b5d66706efe914c1d04a6583c04c9a30d624923d"
+          }
+        },
+        "native_minutes": 60,
+        "use": "Generation allocation shares by technology from hourly MWh",
+        "normalized_sha256": {
+          "DK1": "8ef8d87fa7b18877a13c9bc78b424066c969325c1d8e73ed8066a312bee0a0e1",
+          "DK2": "07e93f4bbd614dd592e930050b7222e8319a399fe72d57585465938f82c94ce3"
+        }
+      },
+      "terna": {
+        "registry_sha256": "fdf46b8d860842db11f4c7ed0477eec289e7298ed3c32696f18961ea82f7c5d1",
+        "TotalLoad": {
+          "monthly_sources": {
+            "2026-09": {
+              "sha256": "6c67beb5f8deeac696fadc33b58af3fde017ad3fdd27f6d6664dcb01c08bdcc1",
+              "retrieved_utc": "2026-12-15T07:02:55.388631+00:00",
+              "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&db=dati&pageSize=120000&filterYear=2026&filterMonth=9"
+            }
+          }
+        },
+        "native_minutes": 15,
+        "zones": [
+          "IT-Calabria",
+          "IT-Centre-North",
+          "IT-Centre-South",
+          "IT-North",
+          "IT-Sardinia",
+          "IT-Sicily",
+          "IT-South"
+        ],
+        "mw_sha256": "fd8c99aa04ec9f2e203acde3ee76acc8e869e46fc2703320eefe6fba58648319",
+        "national_tolerance_mw": 0.01,
+        "GenerationPlants_2024_allocation_proxy": {
+          "sha256": "889020581267cc3a5a1b55bd121a3ec68a02ff7d48daad7bffe597f9b3852b8f",
+          "retrieved_utc": "2026-12-14T16:51:27.483933+00:00",
+          "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=GenerationPlants&filterYear=2024&orderByColumn=Anno&orderByDir=desc&db=dati&pageSize=120000",
+          "net_unit": "Potenza efficiente (MW)",
+          "net_by_zone": {
+            "accumulo stand alone": {
+              "IT-Calabria": 0.0,
+              "IT-Centre-North": 17.8,
+              "IT-Centre-South": 177.70000000000002,
+              "IT-North": 762.469,
+              "IT-Sardinia": 61.9,
+              "IT-Sicily": 13.963,
+              "IT-South": 8.78
+            },
+            "eolico": {
+              "IT-Calabria": 1248.356,
+              "IT-Centre-North": 164.108,
+              "IT-Centre-South": 2528.837,
+              "IT-North": 212.98649999999998,
+              "IT-Sardinia": 1193.203,
+              "IT-Sicily": 2481.688,
+              "IT-South": 5130.984
+            },
+            "fotovoltaico": {
+              "IT-Calabria": 833.09,
+              "IT-Centre-North": 2982.386,
+              "IT-Centre-South": 6667.173,
+              "IT-North": 17656.051,
+              "IT-Sardinia": 1722.093,
+              "IT-Sicily": 2673.971,
+              "IT-South": 4467.376
+            },
+            "geotermoelettrico": {
+              "IT-Calabria": 0.0,
+              "IT-Centre-North": 771.79,
+              "IT-Centre-South": 0.0,
+              "IT-North": 0.0,
+              "IT-Sardinia": 0.0,
+              "IT-Sicily": 0.0,
+              "IT-South": 0.0
+            },
+            "idrico": {
+              "IT-Calabria": 833.364,
+              "IT-Centre-North": 623.19755,
+              "IT-Centre-South": 3326.1393799999996,
+              "IT-North": 17108.73238,
+              "IT-Sardinia": 463.419,
+              "IT-Sicily": 713.793,
+              "IT-South": 225.32915
+            },
+            "termoelettrico": {
+              "IT-Calabria": 3619.967,
+              "IT-Centre-North": 2600.5100700000003,
+              "IT-Centre-South": 9983.012,
+              "IT-North": 29317.0821,
+              "IT-Sardinia": 2174.92,
+              "IT-Sicily": 4978.5603,
+              "IT-South": 7656.322999999999
+            }
+          },
+          "multiple_thermal_rows_provinces": 15
+        }
+      },
+      "norway": {
+        "receipt_sha256": "299de8c13d8369f82674c354f54be1accf9bd418caad80ee911d5dc7bd319b86",
+        "registry_sha256": "83e104689837c6eb31a55cbc37b0291bf84fa5ad1b7ad6cd94077981b457bb14",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "documents": 38,
+        "retry": null,
+        "complete": false,
+        "missing_area_quarters": 11,
+        "a65_vs_exp15": {
+          "NO1": {
+            "matched_quarters": 1342,
+            "a65_missing_utc": [
+              [
+                "2026-09-18T06:00:00+00:00",
+                "2026-09-18T06:15:00+00:00"
+              ],
+              [
+                "2026-09-19T06:00:00+00:00",
+                "2026-09-19T06:15:00+00:00"
+              ]
+            ],
+            "settlement_only_quarters": 2,
+            "mae_mw": 24.721163615499254,
+            "settlement_minus_a65_mw": 21.257638608047685,
+            "max_absolute_mw": 163.8320359999998,
+            "a65_observed_mw_sha256": "3f6cbbd8e5f0e16ae7041e5cadd5d4f7bfadc4a3c038e8be09974a6ce08acf5e",
+            "settlement_mw_sha256": "d01610b364e05268af7fe3c9833823a9b5354331cce8f9ac15cbec538644d45c"
+          },
+          "NO2": {
+            "matched_quarters": 1341,
+            "a65_missing_utc": [
+              [
+                "2026-09-11T06:00:00+00:00",
+                "2026-09-11T06:15:00+00:00"
+              ],
+              [
+                "2026-09-18T06:00:00+00:00",
+                "2026-09-18T06:15:00+00:00"
+              ],
+              [
+                "2026-09-20T06:00:00+00:00",
+                "2026-09-20T06:15:00+00:00"
+              ]
+            ],
+            "settlement_only_quarters": 3,
+            "mae_mw": 110.57804683668905,
+            "settlement_minus_a65_mw": 110.57804683668905,
+            "max_absolute_mw": 251.09148800000003,
+            "a65_observed_mw_sha256": "c6689336380555bfd0cc774fab38294375cc184e044055e5b392d90bb1dc421e",
+            "settlement_mw_sha256": "b024fe32bcb9c0ee2d59ea2ed673338a605a3870d7bc8f317f15a4bd0f6a0e4a"
+          },
+          "NO3": {
+            "matched_quarters": 1342,
+            "a65_missing_utc": [
+              [
+                "2026-09-18T06:00:00+00:00",
+                "2026-09-18T06:15:00+00:00"
+              ],
+              [
+                "2026-09-19T06:00:00+00:00",
+                "2026-09-19T06:15:00+00:00"
+              ]
+            ],
+            "settlement_only_quarters": 2,
+            "mae_mw": 125.14279605961252,
+            "settlement_minus_a65_mw": 125.14279605961252,
+            "max_absolute_mw": 243.46983199999977,
+            "a65_observed_mw_sha256": "91d4d6e38431272abc12aebc0474e0baa2999c0c4fdcf4414ae87b9e54a1bf12",
+            "settlement_mw_sha256": "6b44a9dcaf604af283ab04b368b59f1451ae57b1179defc44da5907bdcd4906f"
+          },
+          "NO4": {
+            "matched_quarters": 1342,
+            "a65_missing_utc": [
+              [
+                "2026-09-18T06:00:00+00:00",
+                "2026-09-18T06:15:00+00:00"
+              ],
+              [
+                "2026-09-19T06:00:00+00:00",
+                "2026-09-19T06:15:00+00:00"
+              ]
+            ],
+            "settlement_only_quarters": 2,
+            "mae_mw": 38.375596831594635,
+            "settlement_minus_a65_mw": 37.07355150223547,
+            "max_absolute_mw": 109.00584799999979,
+            "a65_observed_mw_sha256": "f7620274505027583f65a1b068c694107505e0b9169564cf973fc7edfde07627",
+            "settlement_mw_sha256": "644ac5bb7b441d4b8fee1a3e0e1f8e7d3c733804fc59384fa395cbd2c4e25c0c"
+          },
+          "NO5": {
+            "matched_quarters": 1342,
+            "a65_missing_utc": [
+              [
+                "2026-09-11T06:00:00+00:00",
+                "2026-09-11T06:15:00+00:00"
+              ],
+              [
+                "2026-09-19T06:00:00+00:00",
+                "2026-09-19T06:15:00+00:00"
+              ]
+            ],
+            "settlement_only_quarters": 2,
+            "mae_mw": 115.03974398509688,
+            "settlement_minus_a65_mw": 115.03277687332339,
+            "max_absolute_mw": 317.325372,
+            "a65_observed_mw_sha256": "cc71ac323491ca642aad17baa7404f8771dea25654e67299e77ae71a10ea0dc6",
+            "settlement_mw_sha256": "359443f0b82e798d85ff73b00451e0987dcdf805958d1a8b29c6a96fd5ca5c38"
+          }
+        },
+        "a75": {
+          "NO1": {
+            "quarters": 1344,
+            "components": [
+              "B01",
+              "B04",
+              "B11",
+              "B12",
+              "B16",
+              "B17",
+              "B19"
+            ],
+            "mw_sha256": "e2119e2748513bbf68d46d119553284325485097d17ecb82d6d30e65597a99ac"
+          },
+          "NO2": {
+            "quarters": 1344,
+            "components": [
+              "pumping",
+              "B04",
+              "B10",
+              "B11",
+              "B12",
+              "B17",
+              "B18",
+              "B19"
+            ],
+            "mw_sha256": "e0f9f13c1cbed315cc720ddfd73f2ece0cfba472b9a5d01be01cf5b869ddcec9"
+          },
+          "NO3": {
+            "quarters": 1344,
+            "components": [
+              "pumping",
+              "B10",
+              "B11",
+              "B12",
+              "B15",
+              "B16",
+              "B17",
+              "B19",
+              "B20"
+            ],
+            "mw_sha256": "b2ab58b0c8f2ab618b8f60e66c5a6809e6aa4fd12a62bcda23585fbd62398c0a"
+          },
+          "NO4": {
+            "quarters": 1344,
+            "components": [
+              "B04",
+              "B11",
+              "B12",
+              "B15",
+              "B19"
+            ],
+            "mw_sha256": "1e45027469dddab57612edb41a0058883406924a58e39c9e3132c823c8ff228b"
+          },
+          "NO5": {
+            "quarters": 1344,
+            "components": [
+              "pumping",
+              "B04",
+              "B10",
+              "B11",
+              "B12",
+              "B17"
+            ],
+            "mw_sha256": "cccbf7cb8a617d7b8ed38eb27d0472c744c4084789eb48ddeb61a33ece71a1c7"
+          }
+        },
+        "a09_mw_sha256": {
+          "NO1-to-NO2": "15711461df8252307f6a9c48997870fa818c6bfeb12e8730f859cdc35fb36f12",
+          "NO2-to-NO1": "5a965873a7e20e646858aba3ef5ff71928b4cd4cbada939d938f5d657d808602",
+          "NO1-to-NO3": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO3-to-NO1": "12c6ef411bdeb5c909429cf6a7f3910af2c214d0539d6d33a456dd02d0de5ce6",
+          "NO1-to-NO5": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO5-to-NO1": "ad0d68bb328db2023cc2e0b39cd6a73048f18716e38a14ed1b5871cc06a78f4b",
+          "NO2-to-NO5": "9e37740ec026c85201c43520cbe86d7145056a39c38fd2bb94dbecc99724ee2b",
+          "NO5-to-NO2": "8335dac59107c31b2e49539c2827e83627d58dd228267881d5108cea1650ec19",
+          "NO3-to-NO4": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO4-to-NO3": "af4c77f4ec0b233cfca9ff5335a6851031e16fc7c81aa4d7d17acdf4f3a3207b",
+          "NO3-to-NO5": "22857fe94b0c4c7606cabd109f5de6c6b0772149e3f20e4f6acf345d9bcdd500",
+          "NO5-to-NO3": "e954ab1f8d3d7eb1996be0d9bc6bb213ba43b9ee90082af5ae46d3a9b0c483de",
+          "NO1-to-SE3": "53174af20a2f8dd40adf26fd18451d064815130045f4363a21ad6bd5af7bb3d9",
+          "SE3-to-NO1": "6c2ae733ff4c1066d3cd0b23b692aa0f774223ec7a3f6292f44082d7392945a4",
+          "NO3-to-SE2": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "SE2-to-NO3": "acf3c6bd35a8a284b29972431d295ca4edefcac8c86bfcff0d0e214e43d15d1d",
+          "NO4-to-SE1": "47f8de457b4e49f7b1e9bef94f42a0264308223b09033b2b2bc211b9b475632d",
+          "SE1-to-NO4": "48d1011ec1c27e8db5af33fd6a87dc1b90e14e8261518097ce24ac2a12b113cd",
+          "NO4-to-SE2": "545506cc77e94092b0ff306438c38187a3e76a109d6a27055dd2980fd16eed7a",
+          "SE2-to-NO4": "1fff96948e5b7d88b24c0e90d8e3be714fdbf66aae82007f9f284ca5e920dd04",
+          "NO4-to-FI": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "FI-to-NO4": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+          "NO2-to-DE-LU": "9de4a9317f832f0d8660b4e6aa8a3ab230f06e807b5fed3b97a4de2edd83c184",
+          "DE-LU-to-NO2": "57dc33fa588b0fd5565c356e7ec657a3db179b8bf2b907ed79424c4dee6f7238",
+          "NO2-to-DK1": "fde48296a42980c99786687af69e17ecfba0e30bef6a725a0a97071cee342736",
+          "DK1-to-NO2": "8a2b54642f8650d6ff2d95cb1151db29a153eadaf8ac45641635f5f80116e60f",
+          "NO2-to-NL": "ef998966a7846e30507e0cf7b431230471beb93d0a1fe9b50c689c62f61de519",
+          "NL-to-NO2": "e859967a564d4bb3e7617abdf542b25e1497b5f85ed2650d5a2ceb9bff25dd37"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "source": "https://web-api.tp.entsoe.eu/api",
+  "terms": "https://www.entsoe.eu/data/transparency-platform/",
+  "original_receipt_sha256": "299de8c13d8369f82674c354f54be1accf9bd418caad80ee911d5dc7bd319b86",
+  "usage": "coverage_check_only",
+  "forecast_eligible": false,
+  "window": {
+    "role": "independent",
+    "calibration_start": "2026-09-07T00:00Z",
+    "start": "2026-09-14T00:00Z",
+    "end_exclusive": "2026-09-21T00:00Z"
+  },
+  "product": "A65",
+  "native_minutes": 15,
+  "unit": "MW",
+  "source_publication_history_verified": false,
+  "coverage": {
+    "NO1": {
+      "request": {
+        "periodStart": "202609070000",
+        "periodEnd": "202609210000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-1--------2"
+      },
+      "requested_utc": "2026-12-15T07:03:31.587631+00:00",
+      "retrieved_utc": "2026-12-15T07:03:49.185575+00:00",
+      "http_status": 200,
+      "sha256": "40e8dba5e8d45fcfb9724f4d3fd92615ac6c054b6309c83ae40a9fdf78268c4b",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "6f5f36ef7f604128918f3345ff629837",
+      "revision": "1",
+      "created_utc": "2026-12-15T07:03:48Z",
+      "missing_utc": [
+        [
+          "2026-09-18T06:00:00+00:00",
+          "2026-09-18T06:15:00+00:00"
+        ],
+        [
+          "2026-09-19T06:00:00+00:00",
+          "2026-09-19T06:15:00+00:00"
+        ]
+      ],
+      "observed_quarters": 1342,
+      "calibration_missing": 0,
+      "scored_missing": 2,
+      "normalized_mw_sha256": "3f6cbbd8e5f0e16ae7041e5cadd5d4f7bfadc4a3c038e8be09974a6ce08acf5e"
+    },
+    "NO2": {
+      "request": {
+        "periodStart": "202609070000",
+        "periodEnd": "202609210000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-2--------T"
+      },
+      "requested_utc": "2026-12-15T07:03:31.587631+00:00",
+      "retrieved_utc": "2026-12-15T07:03:49.219187+00:00",
+      "http_status": 200,
+      "sha256": "556408a414e35bd4a4158bcf70d9bc2ae3f6fb96ea405c112db20087d9337b09",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "4031d3e359a7422f8e9098b707bfe1fc",
+      "revision": "1",
+      "created_utc": "2026-12-15T07:03:48Z",
+      "missing_utc": [
+        [
+          "2026-09-11T06:00:00+00:00",
+          "2026-09-11T06:15:00+00:00"
+        ],
+        [
+          "2026-09-18T06:00:00+00:00",
+          "2026-09-18T06:15:00+00:00"
+        ],
+        [
+          "2026-09-20T06:00:00+00:00",
+          "2026-09-20T06:15:00+00:00"
+        ]
+      ],
+      "observed_quarters": 1341,
+      "calibration_missing": 1,
+      "scored_missing": 2,
+      "normalized_mw_sha256": "c6689336380555bfd0cc774fab38294375cc184e044055e5b392d90bb1dc421e"
+    },
+    "NO3": {
+      "request": {
+        "periodStart": "202609070000",
+        "periodEnd": "202609210000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-3--------J"
+      },
+      "requested_utc": "2026-12-15T07:03:49.185575+00:00",
+      "retrieved_utc": "2026-12-15T07:04:06.000786+00:00",
+      "http_status": 200,
+      "sha256": "c9151085de8b88999f63a57e8cafc38a1842105381a3e7a8ae59180659b8b34b",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "b3f7f46dbaae452383724ee3d6de5c96",
+      "revision": "1",
+      "created_utc": "2026-12-15T07:04:05Z",
+      "missing_utc": [
+        [
+          "2026-09-18T06:00:00+00:00",
+          "2026-09-18T06:15:00+00:00"
+        ],
+        [
+          "2026-09-19T06:00:00+00:00",
+          "2026-09-19T06:15:00+00:00"
+        ]
+      ],
+      "observed_quarters": 1342,
+      "calibration_missing": 0,
+      "scored_missing": 2,
+      "normalized_mw_sha256": "91d4d6e38431272abc12aebc0474e0baa2999c0c4fdcf4414ae87b9e54a1bf12"
+    },
+    "NO4": {
+      "request": {
+        "periodStart": "202609070000",
+        "periodEnd": "202609210000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-4--------9"
+      },
+      "requested_utc": "2026-12-15T07:03:49.358948+00:00",
+      "retrieved_utc": "2026-12-15T07:04:06.537081+00:00",
+      "http_status": 200,
+      "sha256": "a419ded6f24a3bde2325bd5a6a1484b345077ca43af35ea5709fcd0a64c14686",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "c9f6ab8e86a7436aae0506b1cd71782a",
+      "revision": "1",
+      "created_utc": "2026-12-15T07:04:06Z",
+      "missing_utc": [
+        [
+          "2026-09-18T06:00:00+00:00",
+          "2026-09-18T06:15:00+00:00"
+        ],
+        [
+          "2026-09-19T06:00:00+00:00",
+          "2026-09-19T06:15:00+00:00"
+        ]
+      ],
+      "observed_quarters": 1342,
+      "calibration_missing": 0,
+      "scored_missing": 2,
+      "normalized_mw_sha256": "f7620274505027583f65a1b068c694107505e0b9169564cf973fc7edfde07627"
+    },
+    "NO5": {
+      "request": {
+        "periodStart": "202609070000",
+        "periodEnd": "202609210000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A48H"
+      },
+      "requested_utc": "2026-12-15T07:04:06.016535+00:00",
+      "retrieved_utc": "2026-12-15T07:04:25.469487+00:00",
+      "http_status": 200,
+      "sha256": "13020a8e0bd019ddbe1b2c3703a0e67c69699bec9ad00d801768e597a4a80168",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "a6733dbc50cb4734af91e5112f3e9d27",
+      "revision": "1",
+      "created_utc": "2026-12-15T07:04:25Z",
+      "missing_utc": [
+        [
+          "2026-09-11T06:00:00+00:00",
+          "2026-09-11T06:15:00+00:00"
+        ],
+        [
+          "2026-09-19T06:00:00+00:00",
+          "2026-09-19T06:15:00+00:00"
+        ]
+      ],
+      "observed_quarters": 1342,
+      "calibration_missing": 1,
+      "scored_missing": 1,
+      "normalized_mw_sha256": "cc71ac323491ca642aad17baa7404f8771dea25654e67299e77ae71a10ea0dc6"
+    }
+  },
+  "receipt_sha256": "d4d36234971ad4d64ebe7796a70472dbf68c49ac1f3374dbbe0dc5fec97c4a79",
+  "rechecks": {
+    "A65-NO1-202609180600": {
+      "request": {
+        "periodStart": "202609180600",
+        "periodEnd": "202609180615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-1--------2"
+      },
+      "requested_utc": "2026-12-15T07:08:34.946258+00:00",
+      "retrieved_utc": "2026-12-15T07:08:52.508141+00:00",
+      "http_status": 200,
+      "sha256": "3e46ee2569018f1399615a5947372d64f3a820e1a47bd5efdb76cbd673f526a9",
+      "native_resolutions": [],
+      "document_id": "09ddf111-b711-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:08:52Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-1--------2) and interval 2026-09-18T06:00:00Z/2026-09-18T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-18T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-18T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO1-202609190600": {
+      "request": {
+        "periodStart": "202609190600",
+        "periodEnd": "202609190615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-1--------2"
+      },
+      "requested_utc": "2026-12-15T07:08:34.946258+00:00",
+      "retrieved_utc": "2026-12-15T07:08:51.124979+00:00",
+      "http_status": 200,
+      "sha256": "d033d296953e2dd50133dfeeb33c4f8f5fa9a599348c08c602029a62c2e2593b",
+      "native_resolutions": [],
+      "document_id": "86c0d2b5-92a2-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:08:50Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-1--------2) and interval 2026-09-19T06:00:00Z/2026-09-19T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-19T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-19T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO2-202609110600": {
+      "request": {
+        "periodStart": "202609110600",
+        "periodEnd": "202609110615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-2--------T"
+      },
+      "requested_utc": "2026-12-15T07:08:34.946258+00:00",
+      "retrieved_utc": "2026-12-15T07:08:51.526153+00:00",
+      "http_status": 200,
+      "sha256": "23baf4946f208ae8f359b86b484c6ae9cb7f556d12176886cbdee04ca8c0e419",
+      "native_resolutions": [],
+      "document_id": "c396d9a3-8d01-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:08:51Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-2--------T) and interval 2026-09-11T06:00:00Z/2026-09-11T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-11T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-11T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO2-202609180600": {
+      "request": {
+        "periodStart": "202609180600",
+        "periodEnd": "202609180615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-2--------T"
+      },
+      "requested_utc": "2026-12-15T07:08:34.946258+00:00",
+      "retrieved_utc": "2026-12-15T07:08:52.492340+00:00",
+      "http_status": 200,
+      "sha256": "7a39f727ef5d9572ffb7749c0426feac5cb3378b10930c31f4ea6ed338800ee7",
+      "native_resolutions": [],
+      "document_id": "9c5b6c1a-1427-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:08:52Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-2--------T) and interval 2026-09-18T06:00:00Z/2026-09-18T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-18T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-18T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO2-202609200600": {
+      "request": {
+        "periodStart": "202609200600",
+        "periodEnd": "202609200615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-2--------T"
+      },
+      "requested_utc": "2026-12-15T07:08:51.126998+00:00",
+      "retrieved_utc": "2026-12-15T07:09:07.669686+00:00",
+      "http_status": 200,
+      "sha256": "02743ed7c2274fed1fff77d4ce19f387061d7bb0e42eb44ecf681f8021030b79",
+      "native_resolutions": [],
+      "document_id": "12f83de2-1c21-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:07Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-2--------T) and interval 2026-09-20T06:00:00Z/2026-09-20T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-20T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-20T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO3-202609180600": {
+      "request": {
+        "periodStart": "202609180600",
+        "periodEnd": "202609180615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-3--------J"
+      },
+      "requested_utc": "2026-12-15T07:08:51.526153+00:00",
+      "retrieved_utc": "2026-12-15T07:09:06.886594+00:00",
+      "http_status": 200,
+      "sha256": "52ab6ec6405b0e9fb2cf6c25c1cc6576f6d653acf68220fe356b2f5a6eb30279",
+      "native_resolutions": [],
+      "document_id": "24d3cced-24aa-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:06Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-3--------J) and interval 2026-09-18T06:00:00Z/2026-09-18T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-18T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-18T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO3-202609190600": {
+      "request": {
+        "periodStart": "202609190600",
+        "periodEnd": "202609190615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-3--------J"
+      },
+      "requested_utc": "2026-12-15T07:08:52.492340+00:00",
+      "retrieved_utc": "2026-12-15T07:09:09.341118+00:00",
+      "http_status": 200,
+      "sha256": "572cd0f4d51341f6c890599eb2a2881ab86fc331c544a63a495ebf486929ba18",
+      "native_resolutions": [],
+      "document_id": "0fd7a540-188d-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:08Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-3--------J) and interval 2026-09-19T06:00:00Z/2026-09-19T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-19T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-19T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO4-202609180600": {
+      "request": {
+        "periodStart": "202609180600",
+        "periodEnd": "202609180615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-4--------9"
+      },
+      "requested_utc": "2026-12-15T07:08:52.508141+00:00",
+      "retrieved_utc": "2026-12-15T07:09:09.277763+00:00",
+      "http_status": 200,
+      "sha256": "224b8457cff41696b6231e7ed41bc833b6a19fc91461247d793ef47e892a09ec",
+      "native_resolutions": [],
+      "document_id": "793df803-a6f3-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:08Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-4--------9) and interval 2026-09-18T06:00:00Z/2026-09-18T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-18T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-18T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO4-202609190600": {
+      "request": {
+        "periodStart": "202609190600",
+        "periodEnd": "202609190615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YNO-4--------9"
+      },
+      "requested_utc": "2026-12-15T07:09:06.886594+00:00",
+      "retrieved_utc": "2026-12-15T07:09:22.329360+00:00",
+      "http_status": 200,
+      "sha256": "02a4a685c7faf381b456ded384812f756d4054f2f2d1410fc97e4ce56c24f261",
+      "native_resolutions": [],
+      "document_id": "c4a58646-defd-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:22Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10YNO-4--------9) and interval 2026-09-19T06:00:00Z/2026-09-19T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-19T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-19T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO5-202609110600": {
+      "request": {
+        "periodStart": "202609110600",
+        "periodEnd": "202609110615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A48H"
+      },
+      "requested_utc": "2026-12-15T07:09:07.678234+00:00",
+      "retrieved_utc": "2026-12-15T07:09:22.899294+00:00",
+      "http_status": 200,
+      "sha256": "50169eda32e5755ee201c8ed2fffdfe5d580ba4424aaa412f3d1f3059aeca217",
+      "native_resolutions": [],
+      "document_id": "de117d90-e102-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:22Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A48H) and interval 2026-09-11T06:00:00Z/2026-09-11T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-11T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-11T06:15:00+00:00",
+      "returned_quarters": 0
+    },
+    "A65-NO5-202609190600": {
+      "request": {
+        "periodStart": "202609190600",
+        "periodEnd": "202609190615",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A48H"
+      },
+      "requested_utc": "2026-12-15T07:09:09.277763+00:00",
+      "retrieved_utc": "2026-12-15T07:09:27.544532+00:00",
+      "http_status": 200,
+      "sha256": "7d28271dfa1902abc8223738b69d24678e2d26bdcfdbd701bd82f99b3b759722",
+      "native_resolutions": [],
+      "document_id": "d724cca1-ce78-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:09:27Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A48H) and interval 2026-09-19T06:00:00Z/2026-09-19T06:15:00Z."
+        }
+      ],
+      "start_utc": "2026-09-19T06:00:00+00:00",
+      "end_exclusive_utc": "2026-09-19T06:15:00+00:00",
+      "returned_quarters": 0
+    }
+  },
+  "recovered_quarters": 0
+}
