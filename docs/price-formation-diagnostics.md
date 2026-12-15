@@ -140,3 +140,41 @@ offer costs and quantities, water values and transfer assumptions. Preserve the
 [development ranking and trial locks](../data/validation/design-v1.json).
 To reproduce the incumbent, rerun the documented G01 scorecard in a new private
 directory. No production settings or registered inputs have changed.
+
+## Solver and dispatch reproduction
+
+The [historical cost inventory](price-formation-inputs.md) is a separate check.
+Neither command below reads a new cost source. Both use the G01 environment.
+
+```powershell
+python -B -m scripts.formation_clearing --output outputs/data-foundation/g02/clearing-repeat.json
+python -B -m scripts.formation_panel --output outputs/data-foundation/g02/panel-repeat.json
+python -B -m pytest -q tests/test_formation_panel.py
+```
+
+The first command rebuilds every 15-minute linear program using the recorded demand,
+offers and corridor bounds. It compares all area prices, dispatch, flows, unserved
+load, artificial energy and residuals with the solved tables. Across 8,064 solves,
+all 322,560 modeled area prices matched exactly. The largest dispatch or exchange
+difference was below 0.000000001 MW. The first run spent 37.4 seconds solving the
+six joint weeks and 33.1 seconds solving the national controls. Timings include
+model construction and exclude input verification and scoring. They vary by run.
+
+The second command verifies source manifests, reads the original generation and
+trade observations and rebuilds all five score families for both controls.
+The profile capture price in each zone is the sum of price times available energy
+divided by the sum of available energy. Identical joint solar, onshore wind and
+offshore wind profiles weight each price series. Zero profile volume gives a null
+price. Availability can be reconstructed or allocated production. These measures
+describe model profiles and carry no claim about a customer's metered capture.
+
+| Five-week dispatch metric | Matched | Missing in panel | Joint MAE, MW | National MAE, MW |
+| --- | ---: | ---: | ---: | ---: |
+| Country and fuel | 976,849 | 8,975 | 288.90 | 287.13 |
+| Excluding realized production proxies | 653,979 | 8,613 | 431.51 | 428.86 |
+| Free commercial exchange | 90,720 | 0 | 1,138.80 | 1,137.20 |
+
+These are pooled cells. Missing and negative net production observations provide
+no gross output label. Both controls use identical masks. The weekly score records
+retain the exclusions and the common diagnostic sensitivity. The panel JSON
+has SHA-256 `378d5a28d83151c93ab72d2042e3ee703a4d0714638e97c56b0b5f59f4d34d74`.
