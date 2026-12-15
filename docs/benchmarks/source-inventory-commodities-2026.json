@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 12980,
+  "records_sha256": "dd2a607602377edae74ddbf9e663474766373827beebad3f5b6f54e9d553a65a",
+  "records_by_field": {
+    "actual_generation_by_type": 27,
+    "actual_load": 37,
+    "carbon_price": 6,
+    "country_bilateral_import": 1050,
+    "country_generation": 2215,
+    "country_load": 238,
+    "country_reported_trade": 231,
+    "country_storage_withdrawal": 155,
+    "country_total_import": 238,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 64,
+    "day_ahead_price": 152,
+    "day_ahead_schedule": 184,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 70,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 106,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 12757,
+  "extension": {
+    "additional": {
+      "schema": "euroenergy.source/1",
+      "records": 223,
+      "records_sha256": "0a7699fc3f5f2fe09ed018e9a711c90473727928ea8959a1104d076675f86131",
+      "records_by_field": {
+        "eua_primary_auction_price": 86,
+        "gas_day_index": 137
+      },
+      "forecast_eligible_records": 0
+    },
+    "gas": {
+      "first": "2025-12-25",
+      "last_inclusive": "2026-05-10",
+      "matched_table_days": 137,
+      "native_day_minutes": {
+        "1440": 136,
+        "1380": 1
+      },
+      "xml_receipt_sha256": "b0e7a89eaa965daffc896a94fbe352987f591650a83cf6886ede1ea6a0bc1ea1",
+      "table_receipt_sha256": "af5a8a2a4f2af16b4d2f75a00d770d4eaad7154ca7fa560f51f08fd677dcf944",
+      "xml_sha256": "2164c2cccbaf6cba4589b02acb739c126cc165b3ffd31ed8224b630f4ca09813",
+      "table_sha256": "09049582dbc55ff4f618d71d8f76c48397e1a7e53f53f888eb0abe501e22b060",
+      "source": "https://api.tradinghub.eu/api/dataexport/xmlexport/PricesEnergyImbalance?startDate=2025-12-25&endDate=2026-05-10",
+      "captured_utc": "2026-12-14T02:38:51.450057+00:00",
+      "as_of_utc": "2026-04-12T09:00:00+00:00",
+      "gas_days_available_at_cutoff": 0
+    },
+    "carbon": {
+      "first": "2025-12-01",
+      "last_inclusive": "2026-05-10",
+      "last_event": "2026-05-08T11:00:24.808000",
+      "clock": "Workbook time without an explicit zone. Original publication unknown.",
+      "successful": {
+        "Auction 4. Period CAP3 EU": 58,
+        "Auction 4. Period DE": 18,
+        "Auction 4. Period CAP3 PL": 10
+      },
+      "receipt_sha256": "c455b812f5d06b5acc41023b790229ddbaffedb123a459580509a3df48b9ea19",
+      "sources": [
+        {
+          "name": "eex-eua-auctions-2012-2025.zip",
+          "url": "https://www.eex.com/fileadmin/EEX/Downloads/Markets/Environmentals/EUA_Emission_Spot_Primary_Market_Auction_Report/Archive_Reports/emission-spot-primary-market-auction-report-2012-2025-data.zip",
+          "status": 200,
+          "http_last_modified": "Wed, 07 Jan 2026 09:39:38 GMT",
+          "member_count": 15,
+          "bytes": 784392,
+          "sha256": "c3ff6ffaaf348cbd17f61d4726fdbd45a7ead089a0006568a490dd63bb080231"
+        },
+        {
+          "name": "eex-eua-auctions-2026.xlsx",
+          "url": "https://public.eex-group.com/eex/eua-auction-report/emission-spot-primary-market-auction-report-2026-data.xlsx",
+          "status": 200,
+          "http_last_modified": "Thu, 03 Dec 2026 10:02:01 GMT",
+          "member_count": 13,
+          "bytes": 85028,
+          "sha256": "216ce3a744f3637ab547de8685471508c832941c11bd76658691332d517bf8e7"
+        }
+      ],
+      "archive_member": "emission-spot-primary-market-auction-report-2012-2025-data/emission-spot-primary-market-auction-report-2025-data.xlsx",
+      "workbook_sha256": {
+        "2025": "37baf2b0175624e3c420f0d6ca265b14da0d6e48f4b3d459a18fcacaf0a2a6d8",
+        "2026": "216ce3a744f3637ab547de8685471508c832941c11bd76658691332d517bf8e7"
+      },
+      "excluded_ttf_ngp": {
+        "source": {
+          "name": "eex-ttf-ngp-60.csv",
+          "url": "https://gasandregistry.eex.com/Gas/NGP/TTF_NGP_60_Days.csv",
+          "status": 200,
+          "http_last_modified": "Thu, 03 Dec 2026 05:20:04 GMT",
+          "bytes": 3905,
+          "sha256": "ad4ad44e45f1a08032a84b36be43e36aef34f84bd0011838743558a5c49d3096"
+        },
+        "first": "2026-10-04",
+        "last": "2026-12-02",
+        "days": 60,
+        "overlap_with_gas_days": 0
+      }
+    },
+    "scope": "Historical THE gas-day index and primary EUA auctions only. No forecast inputs.",
+    "preceding_records_sha256": "a8cff6d8b4c3a189112a785e5958783caaad8becfdaf4f9a54006174b4acc6e6"
+  },
+  "entsoe": {
+    "documents": 577,
+    "unique_delivery_scopes": 553,
+    "canonical_records_sha256": "07ce352637edc725a94c6f706a26be3d83ee1c3d4be7890dee92653237ea9917"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

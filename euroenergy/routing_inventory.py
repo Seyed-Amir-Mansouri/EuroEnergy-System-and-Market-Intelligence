@@ -22,15 +22,14 @@ def verified(path, fingerprint):
     return json.loads(raw)
 
 
-def parent(original):
+def verified_parent(original, benchmark, field):
     read = national_inventory.read
-    benchmark = verified(BENCHMARKS / "source-inventory-national-2026.json", PARENT)
     previous = read(original, "records")
     base = read(original, "inventory")
-    if (read(original, "verified") != benchmark or base["national"] != benchmark["extension"]
+    if (read(original, "verified") != benchmark or base[field] != benchmark["extension"]
             or base["entsoe"] != benchmark["entsoe"]
             or any(base[k] != v or benchmark[k] != v for k, v in summarize(previous).items())):
-        raise ValueError("Require the original five-period national inventory")
+        raise ValueError(f"Require the preceding verified {field} inventory")
     for name in ("gfs-receipts", "planning-files"):
         field = name.replace("-", "_") + "_sha256"
         if digest(read(original, name)) != benchmark[field] or base[field] != benchmark[field]:
@@ -62,7 +61,8 @@ def build(data, original, output):
     coverage = verified(BENCHMARKS / "routing-independent-national-2026.json", COVERAGE)
     if coverage["plan_sha256"] != PLAN_DIGEST or coverage["forecast_eligible"] is not False:
         raise ValueError("Unexpected validation plan or eligibility")
-    previous, base = parent(original)
+    previous, base = verified_parent(original, verified(BENCHMARKS / "source-inventory-national-2026.json", PARENT),
+                                     "national")
     british, inputs = british_audit.panels(data, studies)
     additional, windows, imported = national_inventory.collect_windows(data, previous, studies, british)
     for window, span in studies.items():

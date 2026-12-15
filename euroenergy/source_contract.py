@@ -16,6 +16,8 @@ VERSION = "euroenergy.source/1"
 PRODUCTS = {name: (unit, basis) for name, unit, basis in KINDS.values()}
 PRODUCTS.update(national_contract.FIELDS)
 PRODUCTS.update({
+    "gas_day_index": ("EUR/MWh", "reported"),
+    "eua_primary_auction_price": ("EUR/tCO2", "reported"),
     "jao_remaining_margin": ("MW", "published_constraint"),
     "jao_border_projection": ("MW", "published_coefficients"),
     "jao_cleared_position": ("MW", "market_result"),
@@ -68,6 +70,11 @@ def _validate(row):
     if (row["forecast_eligible"] is not False or row["original_publication_utc"] is not None
             or row["revision_history_verified"] is not False):
         raise ValueError("This inventory cannot certify forecast eligibility or original publication")
+    if field in {"gas_day_index", "eua_primary_auction_price"}:
+        from euroenergy.commodity_inventory import validate
+
+        validate(row)
+        return
     if row["basis"] == "scenario_assumption":
         year = row["target_year"]
         minutes = 60 if field in {"planning_demand", "renewable_capacity_factor"} else None

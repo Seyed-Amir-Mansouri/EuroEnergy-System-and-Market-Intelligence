@@ -155,6 +155,18 @@ The workflow rebuilds the reference case with the six original planning years an
 
 The ERAA 2024 assumptions for 2026 use 2023 euros. The 2028 ERAA 2025 final assumptions and the TYNDP 2026 Scenarios inputs for 2030–2050 use 2024 euros. The inventory preserves the workbook units for fuel and carbon. No currency rebasing is applied. These prices represent planning assumptions. Historical fuel trades and allowance quotes require separate evidence. See the [commodity source register](data-sources.md) for the TYNDP cost reconciliation and its biofuel limitations.
 
+### Historical gas and carbon prices
+
+The [historical commodity inventory](benchmarks/source-inventory-commodities-2026.json) keeps the 12,757 preceding records and adds 223 observations. All **12,980 records** remain ineligible as proof of forecast availability. The historical products have their own fields, units and clocks, separate from the planning assumptions.
+
+| Product | Evidence | Limits on use |
+| --- | --- | --- |
+| [Trading Hub Europe gas-day index](data-sources.md#historical-german-gas-index), €/MWh | All 137 final XML index values from 25 December 2025 through 10 May 2026 matched the public table. A gas day runs from 06:00 Berlin time to 06:00 the next day. The day beginning 28 March contains 1,380 minutes. The other 136 have 1,440 minutes. | The operator table has no update timestamps. The XML was captured on 14 December 2026. A separate import at the 12 April 09:00 UTC cutoff returned zero values. This gas-day average cannot substitute for a day-ahead exchange index. |
+| [EEX primary EUA auctions](https://www.eex.com/en/market-data/market-data-hub/environmentals/eex-eua-primary-auction-spot-download), €/tCO₂ | The check verifies 86 successful T3PA events from 1 December 2025 through 8 May 2026. The workbooks label 58 CAP3 EU, 18 DE and 10 CAP3 PL. The checks cover event date, reported time, auction status, contract, volume and the range of submitted bids. | The workbook time has no explicit zone. The inventory preserves the literal timestamp without assigning a UTC delivery period, publication time or availability. It excludes any assumed next-day availability. |
+| EEX TTF Neutral Gas Price | The archived public export has 60 delivery dates, 4 October–2 December 2026. | Zero overlap with the requested historical gas dates. Excluded from the records. |
+
+The local record for each event or gas day carries its normalized value digest, the source identity and its receipt hash. Source redistribution rights require separate review. No raw price series is included in the published summary.
+
 | Planning year | Weather case | Gross unmatched rows (MW) | Excluding potentially overlapping solar storage rows (MW) | Stores without inflows |
 | --- | --- | ---: | ---: | ---: |
 | 2026 | WS1 | 70.00 | 70.00 | 1 |
@@ -264,3 +276,12 @@ python -m pytest -q tests/test_national_inventory.py tests/test_routing_inventor
 ```
 
 Two builds matched on all five files. The records digest is `a8cff6d8b4c3a189112a785e5958783caaad8becfdaf4f9a54006174b4acc6e6`. Rebuilding the five-period inventory separately also reproduced its original files.
+
+The historical commodity build uses the archived THE XML under `data/raw/pilot-commodities/the/xml`, its public table and receipt, and the two primary auction workbooks and TTF export listed in `data/raw/eex/commodity-audit.json`. Install the project's `metered` extra for Excel support. The build rechecks the archived files offline.
+
+```powershell
+python -m euroenergy.commodity_inventory --original "$base/routing" --output "$base/commodities"
+python -m pytest -q tests/test_commodity_inventory.py
+```
+
+Both builds reproduced all five files byte for byte and verified the preceding 12,757 records in order. The combined records digest is `dd2a607602377edae74ddbf9e663474766373827beebad3f5b6f54e9d553a65a`.
