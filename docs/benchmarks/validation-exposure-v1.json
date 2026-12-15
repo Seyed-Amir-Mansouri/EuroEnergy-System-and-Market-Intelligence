@@ -1,0 +1,657 @@
+{
+  "candidate_lock_complete": false,
+  "design_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "episodes": {
+    "ch-check": {
+      "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "hourly_development",
+      "source": "docs/swiss-price-forecast.md",
+      "start_utc": "2026-03-27T00:00:00+00:00"
+    },
+    "ch-fit": {
+      "end_exclusive_utc": "2026-03-27T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "hourly_training",
+      "source": "docs/swiss-price-forecast.md",
+      "start_utc": "2026-03-23T00:00:00+00:00"
+    },
+    "ch-incomplete": {
+      "end_exclusive_utc": "2026-04-06T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_unscored",
+      "source": "docs/swiss-price-forecast.md",
+      "start_utc": "2026-03-30T00:00:00+00:00"
+    },
+    "de-lu-fit": {
+      "end_exclusive_utc": "2026-03-15T23:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "training_and_proxy_fits_partial_coverage",
+      "source": "docs/pilot-validation.md",
+      "start_utc": "2025-12-31T23:00:00+00:00"
+    },
+    "de-lu-lag": {
+      "end_exclusive_utc": "2025-12-31T23:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "historical_label_lags",
+      "source": "docs/pilot-validation.md",
+      "start_utc": "2025-12-24T23:00:00+00:00"
+    },
+    "de-lu-sealed": {
+      "end_exclusive_utc": "2026-05-10T22:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "sealed_prior_coverage_checks_only",
+      "source": "docs/pilot-validation.md",
+      "start_utc": "2026-04-12T22:00:00+00:00"
+    },
+    "de-lu-select": {
+      "end_exclusive_utc": "2026-04-12T22:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "selection_scoring_and_rolling_refits",
+      "source": "docs/pilot-validation.md",
+      "start_utc": "2026-03-15T23:00:00+00:00"
+    },
+    "external-independent/summer_trade": {
+      "end_exclusive_utc": "2026-07-27T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/external-independent-2026.json",
+      "start_utc": "2026-07-20T00:00:00+00:00"
+    },
+    "external-independent/summer_trade/fit": {
+      "end_exclusive_utc": "2026-07-20T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/external-independent-2026.json",
+      "start_utc": "2026-07-13T00:00:00+00:00"
+    },
+    "external-independent/winter_trade": {
+      "end_exclusive_utc": "2026-01-26T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/external-independent-2026.json",
+      "start_utc": "2026-01-19T00:00:00+00:00"
+    },
+    "external-independent/winter_trade/fit": {
+      "end_exclusive_utc": "2026-01-19T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/external-independent-2026.json",
+      "start_utc": "2026-01-12T00:00:00+00:00"
+    },
+    "france-independent/august": {
+      "end_exclusive_utc": "2026-08-31T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "transfer",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-08-24T00:00:00+00:00"
+    },
+    "france-independent/august/fit": {
+      "end_exclusive_utc": "2026-08-24T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-08-17T00:00:00+00:00"
+    },
+    "france-independent/february": {
+      "end_exclusive_utc": "2026-02-16T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-02-09T00:00:00+00:00"
+    },
+    "france-independent/february/fit": {
+      "end_exclusive_utc": "2026-02-09T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-02-02T00:00:00+00:00"
+    },
+    "france-independent/july": {
+      "end_exclusive_utc": "2026-07-13T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "transfer",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-07-06T00:00:00+00:00"
+    },
+    "france-independent/july/fit": {
+      "end_exclusive_utc": "2026-07-06T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-06-29T00:00:00+00:00"
+    },
+    "france-independent/june": {
+      "end_exclusive_utc": "2026-06-15T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-06-08T00:00:00+00:00"
+    },
+    "france-independent/june/fit": {
+      "end_exclusive_utc": "2026-06-08T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-06-01T00:00:00+00:00"
+    },
+    "france-independent/november": {
+      "end_exclusive_utc": "2026-11-16T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "transfer",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-11-09T00:00:00+00:00"
+    },
+    "france-independent/november/fit": {
+      "end_exclusive_utc": "2026-11-09T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/france-independent-2026.json",
+      "start_utc": "2026-11-02T00:00:00+00:00"
+    },
+    "independent-replay/july": {
+      "end_exclusive_utc": "2026-07-13T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/independent-replay-2026.json",
+      "start_utc": "2026-07-06T00:00:00+00:00"
+    },
+    "independent-replay/july/fit": {
+      "end_exclusive_utc": "2026-07-06T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/independent-replay-2026.json",
+      "start_utc": "2026-06-29T00:00:00+00:00"
+    },
+    "independent-replay/march_rehearsal": {
+      "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "development",
+      "source": "data/independent-replay-2026.json",
+      "start_utc": "2026-03-23T00:00:00+00:00"
+    },
+    "independent-replay/march_rehearsal/fit": {
+      "end_exclusive_utc": "2026-03-23T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/independent-replay-2026.json",
+      "start_utc": "2026-03-16T00:00:00+00:00"
+    },
+    "independent-replay/november": {
+      "end_exclusive_utc": "2026-11-16T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/independent-replay-2026.json",
+      "start_utc": "2026-11-09T00:00:00+00:00"
+    },
+    "independent-replay/november/fit": {
+      "end_exclusive_utc": "2026-11-09T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/independent-replay-2026.json",
+      "start_utc": "2026-11-02T00:00:00+00:00"
+    },
+    "italian-independent/late_november": {
+      "end_exclusive_utc": "2026-11-30T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/italian-independent-2026.json",
+      "start_utc": "2026-11-23T00:00:00+00:00"
+    },
+    "italian-independent/late_november/fit": {
+      "end_exclusive_utc": "2026-11-23T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/italian-independent-2026.json",
+      "start_utc": "2026-11-16T00:00:00+00:00"
+    },
+    "italian-independent/may": {
+      "end_exclusive_utc": "2026-05-25T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/italian-independent-2026.json",
+      "start_utc": "2026-05-18T00:00:00+00:00"
+    },
+    "italian-independent/may/fit": {
+      "end_exclusive_utc": "2026-05-18T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/italian-independent-2026.json",
+      "start_utc": "2026-05-11T00:00:00+00:00"
+    },
+    "meters/july": {
+      "end_exclusive_utc": "2026-07-13T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "meter_validation",
+      "source": "data/independent-meter-2026.json",
+      "start_utc": "2026-07-06T00:00:00+00:00"
+    },
+    "meters/november": {
+      "end_exclusive_utc": "2026-11-16T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "meter_validation",
+      "source": "data/independent-meter-2026.json",
+      "start_utc": "2026-11-09T00:00:00+00:00"
+    },
+    "nordic-independent/august": {
+      "end_exclusive_utc": "2026-08-31T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "previous_comparison",
+      "source": "data/nordic-independent-2026.json",
+      "start_utc": "2026-08-24T00:00:00+00:00"
+    },
+    "nordic-independent/august/fit": {
+      "end_exclusive_utc": "2026-08-24T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/nordic-independent-2026.json",
+      "start_utc": "2026-08-17T00:00:00+00:00"
+    },
+    "nordic-independent/october": {
+      "end_exclusive_utc": "2026-10-26T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/nordic-independent-2026.json",
+      "start_utc": "2026-10-19T00:00:00+00:00"
+    },
+    "nordic-independent/october/fit": {
+      "end_exclusive_utc": "2026-10-19T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/nordic-independent-2026.json",
+      "start_utc": "2026-10-12T00:00:00+00:00"
+    },
+    "planning-replay-windows/august": {
+      "end_exclusive_utc": "2026-08-31T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "planning_crosswalk",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-08-24T00:00:00+00:00"
+    },
+    "planning-replay-windows/july": {
+      "end_exclusive_utc": "2026-07-13T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "planning_crosswalk",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-07-06T00:00:00+00:00"
+    },
+    "planning-replay-windows/june": {
+      "end_exclusive_utc": "2026-06-15T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "planning_crosswalk",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-06-08T00:00:00+00:00"
+    },
+    "planning-replay-windows/may": {
+      "end_exclusive_utc": "2026-05-25T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "planning_crosswalk",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-05-18T00:00:00+00:00"
+    },
+    "planning-replay-windows/november": {
+      "end_exclusive_utc": "2026-11-16T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "planning_crosswalk",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-11-09T00:00:00+00:00"
+    },
+    "planning-replay-windows/october": {
+      "end_exclusive_utc": "2026-10-26T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-10-19T00:00:00+00:00"
+    },
+    "planning-replay-windows/september": {
+      "end_exclusive_utc": "2026-09-21T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-09-14T00:00:00+00:00"
+    },
+    "planning-replay-windows/summer_trade": {
+      "end_exclusive_utc": "2026-07-27T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "planning_crosswalk",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-07-20T00:00:00+00:00"
+    },
+    "planning-replay-windows/winter_trade": {
+      "end_exclusive_utc": "2026-01-26T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/planning-replay-windows-2026.json",
+      "start_utc": "2026-01-19T00:00:00+00:00"
+    },
+    "prospective": {
+      "end_exclusive_utc": "2026-12-16T23:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "capture_quality_only",
+      "source": "data/validation/capture-v1.json",
+      "start_utc": "2026-12-14T23:00:00+00:00"
+    },
+    "regression/august": {
+      "end_exclusive_utc": "2026-08-31T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "regression",
+      "source": "docs/validation-baseline.md",
+      "start_utc": "2026-08-24T00:00:00+00:00"
+    },
+    "regression/july": {
+      "end_exclusive_utc": "2026-07-13T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "regression",
+      "source": "docs/validation-baseline.md",
+      "start_utc": "2026-07-06T00:00:00+00:00"
+    },
+    "regression/march": {
+      "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "regression",
+      "source": "docs/validation-baseline.md",
+      "start_utc": "2026-03-23T00:00:00+00:00"
+    },
+    "regression/may": {
+      "end_exclusive_utc": "2026-05-25T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "regression",
+      "source": "docs/validation-baseline.md",
+      "start_utc": "2026-05-18T00:00:00+00:00"
+    },
+    "regression/november": {
+      "end_exclusive_utc": "2026-11-16T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "regression",
+      "source": "docs/validation-baseline.md",
+      "start_utc": "2026-11-09T00:00:00+00:00"
+    },
+    "regression/summer_trade": {
+      "end_exclusive_utc": "2026-07-27T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "regression",
+      "source": "docs/validation-baseline.md",
+      "start_utc": "2026-07-20T00:00:00+00:00"
+    },
+    "routing-independent/june": {
+      "end_exclusive_utc": "2026-06-15T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/routing-independent-2026.json",
+      "start_utc": "2026-06-08T00:00:00+00:00"
+    },
+    "routing-independent/june/fit": {
+      "end_exclusive_utc": "2026-06-08T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/routing-independent-2026.json",
+      "start_utc": "2026-06-01T00:00:00+00:00"
+    },
+    "routing-independent/september": {
+      "end_exclusive_utc": "2026-09-21T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "partial_or_unscored",
+      "source": "data/routing-independent-2026.json",
+      "start_utc": "2026-09-14T00:00:00+00:00"
+    },
+    "routing-independent/september/fit": {
+      "end_exclusive_utc": "2026-09-14T00:00:00+00:00",
+      "fresh_eligible": false,
+      "prior_use": "prior_inputs_and_calibration",
+      "source": "data/routing-independent-2026.json",
+      "start_utc": "2026-09-07T00:00:00+00:00"
+    }
+  },
+  "fresh_labels_read": 0,
+  "overlapping_episodes": {
+    "ch-check": [
+      "de-lu-select",
+      "independent-replay/march_rehearsal",
+      "regression/march"
+    ],
+    "ch-fit": [
+      "de-lu-select",
+      "independent-replay/march_rehearsal",
+      "regression/march"
+    ],
+    "ch-incomplete": [
+      "de-lu-select"
+    ],
+    "de-lu-fit": [
+      "external-independent/winter_trade",
+      "external-independent/winter_trade/fit",
+      "france-independent/february",
+      "france-independent/february/fit",
+      "planning-replay-windows/winter_trade"
+    ],
+    "de-lu-lag": [],
+    "de-lu-sealed": [],
+    "de-lu-select": [
+      "ch-check",
+      "ch-fit",
+      "ch-incomplete",
+      "independent-replay/march_rehearsal",
+      "independent-replay/march_rehearsal/fit",
+      "regression/march"
+    ],
+    "external-independent/summer_trade": [
+      "planning-replay-windows/summer_trade",
+      "regression/summer_trade"
+    ],
+    "external-independent/summer_trade/fit": [],
+    "external-independent/winter_trade": [
+      "de-lu-fit",
+      "planning-replay-windows/winter_trade"
+    ],
+    "external-independent/winter_trade/fit": [
+      "de-lu-fit"
+    ],
+    "france-independent/august": [
+      "nordic-independent/august",
+      "planning-replay-windows/august",
+      "regression/august"
+    ],
+    "france-independent/august/fit": [
+      "nordic-independent/august/fit"
+    ],
+    "france-independent/february": [
+      "de-lu-fit"
+    ],
+    "france-independent/february/fit": [
+      "de-lu-fit"
+    ],
+    "france-independent/july": [
+      "independent-replay/july",
+      "meters/july",
+      "planning-replay-windows/july",
+      "regression/july"
+    ],
+    "france-independent/july/fit": [
+      "independent-replay/july/fit"
+    ],
+    "france-independent/june": [
+      "planning-replay-windows/june",
+      "routing-independent/june"
+    ],
+    "france-independent/june/fit": [
+      "routing-independent/june/fit"
+    ],
+    "france-independent/november": [
+      "independent-replay/november",
+      "meters/november",
+      "planning-replay-windows/november",
+      "regression/november"
+    ],
+    "france-independent/november/fit": [
+      "independent-replay/november/fit"
+    ],
+    "independent-replay/july": [
+      "france-independent/july",
+      "meters/july",
+      "planning-replay-windows/july",
+      "regression/july"
+    ],
+    "independent-replay/july/fit": [
+      "france-independent/july/fit"
+    ],
+    "independent-replay/march_rehearsal": [
+      "ch-check",
+      "ch-fit",
+      "de-lu-select",
+      "regression/march"
+    ],
+    "independent-replay/march_rehearsal/fit": [
+      "de-lu-select"
+    ],
+    "independent-replay/november": [
+      "france-independent/november",
+      "meters/november",
+      "planning-replay-windows/november",
+      "regression/november"
+    ],
+    "independent-replay/november/fit": [
+      "france-independent/november/fit"
+    ],
+    "italian-independent/late_november": [],
+    "italian-independent/late_november/fit": [],
+    "italian-independent/may": [
+      "planning-replay-windows/may",
+      "regression/may"
+    ],
+    "italian-independent/may/fit": [],
+    "meters/july": [
+      "france-independent/july",
+      "independent-replay/july",
+      "planning-replay-windows/july",
+      "regression/july"
+    ],
+    "meters/november": [
+      "france-independent/november",
+      "independent-replay/november",
+      "planning-replay-windows/november",
+      "regression/november"
+    ],
+    "nordic-independent/august": [
+      "france-independent/august",
+      "planning-replay-windows/august",
+      "regression/august"
+    ],
+    "nordic-independent/august/fit": [
+      "france-independent/august/fit"
+    ],
+    "nordic-independent/october": [
+      "planning-replay-windows/october"
+    ],
+    "nordic-independent/october/fit": [],
+    "planning-replay-windows/august": [
+      "france-independent/august",
+      "nordic-independent/august",
+      "regression/august"
+    ],
+    "planning-replay-windows/july": [
+      "france-independent/july",
+      "independent-replay/july",
+      "meters/july",
+      "regression/july"
+    ],
+    "planning-replay-windows/june": [
+      "france-independent/june",
+      "routing-independent/june"
+    ],
+    "planning-replay-windows/may": [
+      "italian-independent/may",
+      "regression/may"
+    ],
+    "planning-replay-windows/november": [
+      "france-independent/november",
+      "independent-replay/november",
+      "meters/november",
+      "regression/november"
+    ],
+    "planning-replay-windows/october": [
+      "nordic-independent/october"
+    ],
+    "planning-replay-windows/september": [
+      "routing-independent/september"
+    ],
+    "planning-replay-windows/summer_trade": [
+      "external-independent/summer_trade",
+      "regression/summer_trade"
+    ],
+    "planning-replay-windows/winter_trade": [
+      "de-lu-fit",
+      "external-independent/winter_trade"
+    ],
+    "prospective": [],
+    "regression/august": [
+      "france-independent/august",
+      "nordic-independent/august",
+      "planning-replay-windows/august"
+    ],
+    "regression/july": [
+      "france-independent/july",
+      "independent-replay/july",
+      "meters/july",
+      "planning-replay-windows/july"
+    ],
+    "regression/march": [
+      "ch-check",
+      "ch-fit",
+      "de-lu-select",
+      "independent-replay/march_rehearsal"
+    ],
+    "regression/may": [
+      "italian-independent/may",
+      "planning-replay-windows/may"
+    ],
+    "regression/november": [
+      "france-independent/november",
+      "independent-replay/november",
+      "meters/november",
+      "planning-replay-windows/november"
+    ],
+    "regression/summer_trade": [
+      "external-independent/summer_trade",
+      "planning-replay-windows/summer_trade"
+    ],
+    "routing-independent/june": [
+      "france-independent/june",
+      "planning-replay-windows/june"
+    ],
+    "routing-independent/june/fit": [
+      "france-independent/june/fit"
+    ],
+    "routing-independent/september": [
+      "planning-replay-windows/september"
+    ],
+    "routing-independent/september/fit": []
+  },
+  "quarters_per_panel": 8064,
+  "scenario_history": "Previous simulated 2026-2050 trajectories and planning references are development only. Calendar overlap with simulations does not supply observed labels.",
+  "schema_version": 1,
+  "scoring_enabled": false,
+  "sealed_history": "Prior SMARD coverage validation is documented. Historical access to individual values is not certified absent. No score, inspection or downstream use is authorized.",
+  "source_sha256": {
+    "C:/Users/appge/OneDrive - Delft University of Technology/Desktop/EuroEnergy Intelligence/EuroEnergy-System-and-Market-Intelligence/docs/benchmarks/de-lu-input-readiness-2026-12-14.json": "228d7ab05001d8b1d1ff6a357be702309aedbd990b600447545f336ef27bcf9c",
+    "data/external-independent-2026.json": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+    "data/france-independent-2026.json": "c1e202889906760182000e50843ad210cddde070b27da251d089805baf126f06",
+    "data/independent-meter-2026.json": "099a059e024493a7739abd5c069590f005032eb58f03b8bad37aeb94ba7ecb86",
+    "data/independent-replay-2026.json": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+    "data/italian-independent-2026.json": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+    "data/nordic-independent-2026.json": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+    "data/planning-replay-windows-2026.json": "d3b7d12e46a27941730da10cacf22454d8b142476a304209e4810f53f6d2e8d5",
+    "data/routing-independent-2026.json": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+    "data/validation/capture-v1.json": "923c8744a1fb72f74f35866c44777eae2a6ad082ea1ec7220064648a5a99cfd3",
+    "docs/data-foundation-readiness.md": "4caae8ab45da93aafe2abff7abb643a0c9949c991b5c31aebf629888465c91af",
+    "docs/european-evidence.md": "11ed805c967a56dace5ab47ead371f0a79b5445216476fc4dc6d26053eb72edd",
+    "docs/pilot-validation.md": "91cf18474ef256c6f4d9efa9100266fecd6a1f79c51b7213a35f9a4a3d2a63cc",
+    "docs/site-comparison.md": "c354fc000a3ce002471d6541664d7367602dd7a0f22cffcae8798492f034d5ca",
+    "docs/source-inventory.md": "2a4416ba5b07f85c9199bce759fa98993591f5de51368514a7e9ecf201a3fb19",
+    "docs/swiss-grid-validation.md": "ee178d87705b84e0dfc793e1db35d1fcb77b5286a11eab20db4b2e991127d6d4",
+    "docs/swiss-price-forecast.md": "7b0be454aca7fc6966bf18c19ea343fe6225051f060081d2adb5591fb114f2df",
+    "docs/validation-baseline.md": "3f2c9c166c9aaa39d3639cc93dc9e507afffe556dfffb6888af022e8deb58273"
+  },
+  "status": "registered_only",
+  "unknown_history": "Exclude all pre-2027 dates, including old archives, undocumented access, partial national studies, broad commodity and weather archives and unverified label history.",
+  "weeks": 24
+}
