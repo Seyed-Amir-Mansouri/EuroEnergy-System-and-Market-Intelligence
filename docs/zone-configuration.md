@@ -61,6 +61,8 @@ Of 115 stable hydro facilities covering 23,481.6 MW and 296 machines, 73 facilit
 
 Among the 73 name candidates, 17 also have matching capacity. Ten of those have a bus proxy. Five facilities with 12 machines and 982 MW agree both on capacity and on the register and model voltages. These are overlapping checks. The NVE plant identifiers are distinct from the ENTSO-E EICs. The [Mauranger evidence](mauranger-limit.md) supports a station connection, while the registered 256 MW differs from 250 MW in NVE. The model's 300 kV injection remains inferred.
 
+The [outage comparison](zone-outage-audit.md) checks reported available power against the reconciled subset and compares three ways of handling monthly notice revisions.
+
 ## Acquisition and reproduction
 
 ENTSO-E's Web API returned HTTP 599 on 15 December 2026 for IT-South with implementation date 1 January 2026 and IT-Calabria with implementation date 23 March 2026. Both identical requests succeeded in a separate retry. No neighboring zone or date was substituted. The report retains the failures. The new source records point to the receipts for the successful requests. No dates are missing from the requested set.
