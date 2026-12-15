@@ -35,10 +35,9 @@ def support(rows):
     return {k: dict(v) for k, v in sorted(by_field.items())}
 
 
-def collect(data, previous):
-    british = read(BENCHMARKS, "gb-settlement-2026")["windows"]
+def collect_windows(data, previous, studies, british):
     additional, windows, imported = [], {}, {}
-    for window, span in periods().items():
+    for window, span in studies.items():
         start, stop = span["calibration_start"], span["end_exclusive"]
         folder = market_folder(data, start, stop)
         audit = verify_replay_sources(data, start, stop, separate_prices=window != "march")
@@ -60,6 +59,12 @@ def collect(data, previous):
         }
         additional.extend(batch)
         print(window, len(batch), "records", trade["paired"], "paired reporters", flush=True)
+    return additional, windows, imported
+
+
+def collect(data, previous):
+    british = read(BENCHMARKS, "gb-settlement-2026")["windows"]
+    additional, windows, imported = collect_windows(data, previous, periods(), british)
     if digest(imported) != TRADE_BASELINE:
         raise ValueError("National importer differs from the original exchange panel")
     return additional, {
@@ -87,10 +92,16 @@ def build(data, original, output):
         raise FileExistsError("Use a fresh national inventory directory")
     previous, base = parent(original)
     additional, extension = collect(data, previous)
+    return append_inventory(original, output, previous, base, additional, extension, "national")
+
+
+def append_inventory(original, output, previous, base, additional, extension, field):
+    if field in base or not additional or output.exists():
+        raise ValueError("Require new inventory records, a new extension and a fresh directory")
     rows = previous + additional
     api_summary = api.inventory(list(documents(rows)))
     extension["preceding_records_sha256"] = digest(previous)
-    report = {**base, **summarize(rows), "national": extension,
+    report = {**base, **summarize(rows), field: extension,
               "entsoe": {k: api_summary[k] for k in base["entsoe"]}}
     output.mkdir(parents=True, exist_ok=False)
     for name, value in (("records", rows), ("inventory", report)):

@@ -55,6 +55,23 @@ The [five-period inventory](benchmarks/source-inventory-national-2026.json) veri
 
 Of the 3,045 series, 2,866 have complete native coverage and 177 have gaps. Both Latvian battery series in November contain only null values. The checks distinguish absent timestamps from nulls, preserve signed withdrawals and convert country imports from GW to MW. They exclude residual load and the two derived renewable shares. Ten British interconnector series per window remain separate from generation. The [Elexon check](data-sources.md#great-britain-settlement-and-publication-times) preserves the selected publication times. A local file timestamp establishes neither first publication nor permission to redistribute. The archive flags 26 March series for private and internal use.
 
+### June and September extension
+
+The [seven-period inventory](benchmarks/source-inventory-routing-2026.json) verifies **12,757 records** and preserves the first 11,556 in order. The extension covers 1–14 June and 7–20 September 2026 UTC, including calibration. Energy-Charts, NESO and Elexon supply another 1,193 series with 1,195,774 observed native values. Across these series, 1,114 are complete, 77 are partial and two are empty. The two empty series are Greek battery production and consumption in June. All 336 native hours in each are present with null values. Reuse requires review of provider terms.
+
+The British check independently reconstructed 26,880 quarter-hour input values. Eighty selected Elexon rows in June were published after their delivery interval ended. None were late in September under the same test. The captured files contain no additional versions for either window. Their revision histories remain unverified.
+
+Eight directional ENTSO-E documents cover DE-LU and SE4, bringing this inventory to 577 Web API documents in 553 delivery scopes. All four A09 schedules and four A11 meter series are complete. The [separate market and regional evidence](routing-independent.md) remains outside those counts. The table compares each country's national report of commercial exports from DE-LU to SE4 with the day-ahead schedule. The last column compares the schedule with metered physical flow.
+
+| Dates in 2026, UTC | Conflicting quarters out of 672 | German report MAE, MW | Swedish report MAE, MW | A09 vs A11 MAE, MW |
+| --- | ---: | ---: | ---: | ---: |
+| 1–7 June | 223 | 3.98 | 119.72 | 12.11 |
+| 8–14 June | 230 | 3.16 | 128.71 | 13.03 |
+| 7–13 September | 0 | 0.00 | 0.00 | 0.00 |
+| 14–20 September | 130 | 1.74 | 64.09 | 5.55 |
+
+In all 583 disagreements Sweden reported zero and Germany reported a nonzero exchange. All four net series were zero throughout 7–13 September. This week cannot distinguish the reporters. In the other three weeks Germany's values tracked A09 more closely. The importer already uses the German report and retains that priority. The 67 other reciprocal reporter pairs agreed after aligning units, signs and delivery clocks. No gap or disagreement was replaced with a metered value.
+
 ### Load and generation before substitutions
 
 Each row covers 34 reporting areas and 672 UTC quarters. Each acquisition also includes the previous seven days for calibration. The gap test applies the existing interpolation rule and counts remaining missing quarters before any independent replacement. It never writes interpolated values into source records.
@@ -62,8 +79,10 @@ Each row covers 34 reporting areas and 672 UTC quarters. Each acquisition also i
 | Evaluation in 2026 | Reported load quarters out of 22,848 | Short gaps | Unresolved | Generation without a matching offer category in GWh |
 | --- | ---: | ---: | ---: | ---: |
 | 23–29 March | 22,824 | 24 | 0 | 123.94 |
+| 8–14 June | 22,117 | 7 | 724 | 126.73 |
 | 6–12 July | 22,848 | 0 | 0 | 92.77 |
 | 24–30 August | 22,847 | 1 | 0 | 124.04 |
+| 14–20 September | 22,835 | 13 | 0 | 133.83 |
 | 19–25 October | 22,706 | 34 | 108 | 138.43 |
 | 9–15 November | 22,176 | 0 | 672 | 215.67 |
 
@@ -228,7 +247,7 @@ python -m euroenergy.jao_inventory --original "$base/nordic" --output "$base/jao
 python -m pytest -q tests/test_jao_inventory.py
 ```
 
-The **8,497 records** through the JAO extension have digest `041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a`. With the five archived national panels and the DE-LU and SE4 receipts, run the final comparison offline.
+The **8,497 records** through the JAO extension have digest `041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a`. With the five archived national panels and the DE-LU and SE4 receipts, run the five-period comparison offline.
 
 ```powershell
 python -m euroenergy.national_inventory --original "$base/jao" --output "$base/national"
@@ -236,3 +255,12 @@ python -m pytest -q tests/test_national_inventory.py
 ```
 
 Two builds reproduced all five files byte for byte. The combined records digest is `0a5cc77a2880b25a226a5a0b0b80e42d007a7142c99ee071f43f9fb8d9a3fcfc`. Compare `verified.json` with the [compact report](benchmarks/source-inventory-national-2026.json). The original receipts are pinned to `data/raw/entsoe/de-lu-se4-2026/capture-01`. For a separate new capture, set `ENTSOE_API_KEY` and run `python -m euroenergy.german_swedish_exchange --acquire data/raw/entsoe/de-lu-se4-2026/capture-02` with an unused directory. Fresh receipts require separate review. Historical commodity transactions and some physical network inputs still lack equivalent records. See the [readiness assessment](data-foundation-readiness.md).
+
+For the [two routing windows](routing-independent.md), the additional validation receipts are pinned to `data/raw/entsoe/de-lu-se4-2026/routing-01`. To collect new receipts for separate review, run `python -m euroenergy.german_swedish_exchange --routing --acquire data/raw/entsoe/de-lu-se4-2026/routing-02` with `ENTSOE_API_KEY` set and an unused directory. Reproduce the seven-period inventory with the original receipts and the verified five-period build.
+
+```powershell
+python -m euroenergy.routing_inventory --original "$base/national" --output "$base/routing"
+python -m pytest -q tests/test_national_inventory.py tests/test_routing_inventory.py
+```
+
+Two builds matched on all five files. The records digest is `a8cff6d8b4c3a189112a785e5958783caaad8becfdaf4f9a54006174b4acc6e6`. Rebuilding the five-period inventory separately also reproduced its original files.

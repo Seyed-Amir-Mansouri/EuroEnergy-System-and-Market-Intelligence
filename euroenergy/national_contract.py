@@ -29,9 +29,9 @@ EXCLUDED_DERIVED = {"Residual load", "Renewable share of generation", "Renewable
 GB_LINKS = {"INTELEC", "INTEW", "INTFR", "INTGRNL", "INTIFA2", "INTIRL", "INTNED", "INTNEM", "INTNSL", "INTVKL"}
 
 
-@lru_cache(maxsize=5)
+@lru_cache(maxsize=7)
 def _requests(window):
-    span = periods()[window]
+    span = periods(routing=True)[window]
     return {f"{x.path.parent.name}/{x.path.name}": x for x in replay_downloads(
         Path("data"), span["calibration_start"], span["end_exclusive"])
         if x.path.parent.name != "grid" and (window == "march" or x.path.parent.name != "price")}

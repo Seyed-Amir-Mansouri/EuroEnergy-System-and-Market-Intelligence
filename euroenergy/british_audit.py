@@ -20,9 +20,9 @@ from euroenergy.sources import market_folder
 BASELINE = "6fa38e852b24f39b76fbec3ceac67b61695729e09a1d350af769fcbd6855ff49"
 
 
-def audit(root):
+def panels(root, windows):
     reports, inputs = {}, {}
-    for window, span in periods(chronological=False).items():
+    for window, span in windows.items():
         start, stop = span["calibration_start"], span["end_exclusive"]
         clock = pd.date_range(start, stop, freq="15min", inclusive="left")
         folder = market_folder(root, start, stop)
@@ -64,6 +64,11 @@ def audit(root):
             "min_seconds_from_delivery_start": int(offsets.min()), "max_seconds_from_delivery_start": int(offsets.max()),
             "replay_quarters": len(frame), "replay_values": int(frame.size), "replay_mw_sha256": inputs[window]["mw"],
         }
+    return reports, inputs
+
+
+def audit(root):
+    reports, inputs = panels(root, periods(chronological=False))
     if digest(inputs) != BASELINE:
         raise ValueError("Current GB inputs differ from the original five archived panels")
     return {"schema_version": 1, "unit": "MW", "use": "Historical replay", "forecast_eligible": False,

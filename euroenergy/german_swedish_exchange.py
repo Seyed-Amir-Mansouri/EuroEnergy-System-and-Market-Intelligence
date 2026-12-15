@@ -37,12 +37,14 @@ def _header(window):
             "study": window, "unit": "MW", "areas": list(LINK)}
 
 
-def acquire(output):
+def acquire(output, *, routing=False):
+    from euroenergy.routing_plan import read_routing_plan
+
     key = os.environ.get("ENTSOE_API_KEY")
     if not key:
         raise ValueError("Set ENTSOE_API_KEY for the directional exchange archive")
     output.mkdir(parents=True, exist_ok=False)
-    for window in periods():
+    for window in (read_routing_plan()["windows"] if routing else periods()):
         queries = [(k, q) for k, q in requests_for(window).items()
                    if window not in EXISTING or q["documentType"] == "A11"]
         folder = output / window
@@ -54,6 +56,8 @@ def acquire(output):
 
 # New meter and schedule receipts. The three reused A09 pairs must match the preceding inventory.
 RECEIPTS = {
+    "june": "a4038eae2c58db5aa06c55945cafabc8028ec23fdce06cf869fa97591ec9e0e7",
+    "september": "7a3819a967c3408096e4b87aeffaa3ec00f3f3855024a527987e15cfedfa4ae9",
     "march": "a78b9439e171a9f98d69c12827360aa5bcba244f54bd4b78b5f62ed387e7a2e6",
     "july": "93cd64f25b79cf193673ca46618d4e881a0383522b01dbad9c658231f4dd6bdb",
     "august": "8bd713195378662c9b51b066ef4de42ddde4be07950f72a663e1d72cae6a5da6",
@@ -64,7 +68,8 @@ RECEIPTS = {
 
 def observations(data, window, previous):
     full = clock(window)
-    folder = data / ARCHIVE / "capture-01" / window
+    batch = "capture-01" if window in periods() else "routing-01"
+    folder = data / ARCHIVE / batch / window
     path = folder / "source-receipt.json"
     receipt = json.loads(path.read_bytes())
     queries = requests_for(window)
@@ -138,4 +143,6 @@ def compare(germany, sweden, official):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--acquire", type=Path, required=True, metavar="NEW_DIRECTORY")
-    acquire(parser.parse_args().acquire)
+    parser.add_argument("--routing", action="store_true", help="Only June and September 2026")
+    args = parser.parse_args()
+    acquire(args.acquire, routing=args.routing)
