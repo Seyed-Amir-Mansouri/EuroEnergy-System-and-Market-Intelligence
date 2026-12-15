@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "study": "G02 historical formation development v1",
+  "purpose": "development_and_regression_only",
+  "baseline_sha256": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+  "reference_tree": "5579cccffb6e8f4c72ed8ed3df99f548b3e1d73c",
+  "registration_date_utc": "2026-12-15",
+  "control_panel_sha256": "378d5a28d83151c93ab72d2042e3ee703a4d0714638e97c56b0b5f59f4d34d74",
+  "historical_input_audit_sha256": "1031e56d76bd94b56ad79c3bcd7c6539bb223127bf4a9cdff5f430a0cab5449d",
+  "weeks": [
+    "may",
+    "july",
+    "summer_trade",
+    "august",
+    "november"
+  ],
+  "separate_check": "march",
+  "prior": "Exactly the 672 UTC quarters before the replay. Use only inputs from the G01 archive. For gas and carbon take Monday through Saturday dates only. No target prices, dispatch outcomes or meter data in variants.",
+  "alternatives": {
+    "water_median": {
+      "module": "hydro",
+      "purpose": "selection",
+      "scope": "NO1 through NO5 B12 only",
+      "method": "Replace flat bid by the native preceding-week median price in each area. Preserve capacity.",
+      "reason": "Test a lagged local opportunity cost against the uniform fixed reservoir bid."
+    },
+    "water_blocks": {
+      "module": "hydro",
+      "purpose": "selection",
+      "scope": "NO1 through NO5 B12 only",
+      "method": "Preserve the prior Nordic reservoir curve. Start at zero, add pre-week B12 quantiles, finish at the G01 capacity. Pair widths with local price quantiles using linear interpolation. Cap only the first bid at the run-of-river value. Omit zero-width blocks.",
+      "mw_quantiles": [
+        0.1,
+        0.3,
+        0.5,
+        0.7,
+        0.9,
+        1
+      ],
+      "price_quantiles": [
+        0.1,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        0.95,
+        1
+      ],
+      "first_ceiling": 1,
+      "reason": "Test the previously studied Norwegian marginal water offers without changing transfers."
+    },
+    "baseload": {
+      "module": "inflexibility",
+      "purpose": "selection",
+      "fuels": [
+        "Geothermal",
+        "Nuclear",
+        "Waste"
+      ],
+      "quantile": 0.1,
+      "price": -5,
+      "method": "For each country and fuel with a complete nonnegative pre-week history, split the lower decile of output proportionally across available offers each quarter. Cap at their total availability. Retain the original remainder. Log incomplete pairs unchanged.",
+      "reason": "The earlier offer study tested this curtailment bid. It can affect the marginal volume in low residual load quarters with no extra installed power."
+    },
+    "renewable": {
+      "module": "availability",
+      "purpose": "diagnostic",
+      "fuels": [
+        "Solar",
+        "Wind offshore",
+        "Wind onshore"
+      ],
+      "factor": 1.15,
+      "method": "Scale the existing realized availability proxy while holding the bid fixed. Use the same joint capture profile as the controls.",
+      "reason": "Repeat the existing renewable headroom stress to bound sensitivity to unobserved curtailed power. The multiplier has no plant-level verification."
+    },
+    "belt": {
+      "module": "transfer",
+      "purpose": "diagnostic",
+      "link": "DK1--DK2",
+      "old_mw": 180,
+      "new_mw": 600,
+      "method": "Replace only the symmetric Great Belt 30 percent proxy with the underlying nominal rating in both directions. No assumption of publication or availability.",
+      "reason": "Isolate the Danish capacity proxy. Prior wider transfers worsened hourly meter errors."
+    },
+    "gas_single": {
+      "module": "gas",
+      "purpose": "diagnostic",
+      "scope": "Fossil gas in EU27 and Norway",
+      "method": "Use lagged six-day mean THE gross energy index divided by 0.9 plus the lagged auction-volume-weighted T3PA price times 0.0036 times kg CO2 per net GJ. Divide by the NCV efficiency and add reference variable operating cost at face value. Hold other countries and fuel types fixed.",
+      "ncv_to_gcv": 0.9,
+      "technologies": [
+        "CCGT present 1"
+      ],
+      "shares": [
+        1
+      ],
+      "reason": "Isolate a dated short-run marginal cost proxy for benchmark gas generation. Historical commercial terms and latest available vintages are unconfirmed.",
+      "countries": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "NO"
+      ]
+    },
+    "gas_blocks": {
+      "module": "gas",
+      "purpose": "diagnostic",
+      "scope": "As gas_single",
+      "method": "Inherit the gas_single cost formula, geography and inputs. Offer ten elevenths of capacity as the existing combined-cycle archetype and the final one eleventh as a less efficient open-cycle peaker. Keep total MW unchanged.",
+      "ncv_to_gcv": 0.9,
+      "technologies": [
+        "CCGT present 1",
+        "OCGT new"
+      ],
+      "shares": [
+        0.9090909090909091,
+        0.09090909090909091
+      ],
+      "reason": "The second tranche corresponds to the standard 10 percent headroom above prior peak. The fleet mix is assumed.",
+      "countries": [
+        "AT",
+        "BE",
+        "BG",
+        "HR",
+        "CY",
+        "CZ",
+        "DK",
+        "EE",
+        "FI",
+        "FR",
+        "DE",
+        "GR",
+        "HU",
+        "IE",
+        "IT",
+        "LV",
+        "LT",
+        "LU",
+        "MT",
+        "NL",
+        "PL",
+        "PT",
+        "RO",
+        "SK",
+        "SI",
+        "ES",
+        "SE",
+        "NO"
+      ],
+      "formula": "Use lagged six-day mean THE gross energy index divided by 0.9 plus the lagged auction-volume-weighted T3PA price times 0.0036 times kg CO2 per net GJ. Divide by the NCV efficiency and add reference variable operating cost at face value. Hold other countries and fuel types fixed."
+    }
+  },
+  "experiments": [
+    [],
+    [
+      "water_median"
+    ],
+    [
+      "water_blocks"
+    ],
+    [
+      "baseload"
+    ],
+    [
+      "renewable"
+    ],
+    [
+      "belt"
+    ],
+    [
+      "gas_single"
+    ],
+    [
+      "gas_blocks"
+    ],
+    [
+      "water_blocks",
+      "baseload"
+    ]
+  ],
+  "combination": "The only interaction test combines the pre-existing reservoir curve and the baseload tranche. The two address different price regimes and disjoint assets. No ex post combinations.",
+  "eligibility": "The unchanged joint control, the three selection variants and their one registered combination enter the development ranking. Diagnostic stress cases are excluded. Retain joint if no feasible improvement. A development ranking grants no rights, trial access or promotion.",
+  "feasibility": "Require all five weeks, finite native price and dispatch pairs on the original masks, all MW balances and bounds within 1e-5, preserved fixed schedules, no increase above 1e-5 MWh in each artificial term or unexplained shortage by week. Report shortage and absorption separately. Check paired non-proxy generation and free trade against the joint control. Preserve the formal G01 promotion criteria for independent evaluation.",
+  "ranking": "Equal weight for each of the five full-sample weekly price MAEs. Break ties by equal-week spread MAE, then total solve seconds, then SHA-256 of canonical configuration JSON. March excluded. Include every failed attempt. No tuning on this comparison.",
+  "reporting": "Use joint proxy capture weights for each technology. Report the full and common clean sample, zone regressions, tails, physical bounds and runtime. A diagnostic result cannot qualify a variant.",
+  "trial_status": "Disabled. All fresh, integrated and sealed outcomes excluded. External rights, a power assessment and the complete G01 lock remain separate prerequisites.",
+  "digests": "SHA-256 of compact JSON with sorted keys, ASCII escaping, no whitespace. The configuration is the ordered list of pairs [alternative name, complete alternative object]. An empty list denotes the joint control. The separate file digest pins all shared assumptions.",
+  "configuration_sha256": {
+    "joint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "water_median": "7bf6e3dc0fde9b0e1b41b38939efd4ae955ee20b60698e7e8ac00987d586b3f8",
+    "water_blocks": "7579cc1b2da68c6693743115644f366466eb3bc10ff1aded7187f8f44087ad9c",
+    "baseload": "3dba36e8c1a308aeb9e9b681b993a48cc973c4a9ef0009a8cbf3706e769ab89e",
+    "renewable": "5c5842e2bf5294f0e03eae8e7e37bfab64d4c3dfde731ae0daf20bfc694ac60b",
+    "belt": "6cfef5a3b9c222e38e4e80450f8199ab713dea42a1e4d38558e90e19089d8593",
+    "gas_single": "48ef2bb8a93553dc38558fc312a6c8f1d290f516ed1a36aa59f3e854f134a87a",
+    "gas_blocks": "e725dc5157eafbeee1aa3088e8dca94a0da375b4950fc8bf503f75879204e566",
+    "water_blocks+baseload": "160fcc321bf6aae640b15a730203603887847c8aa166c1bc1a83267bade7eb95"
+  }
+}
