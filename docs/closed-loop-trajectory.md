@@ -1,5 +1,21 @@
 # Regional effects of the 2026 storage split
 
+## Fifteen-year comparison
+
+The [first 5,479 days](benchmarks/closed-loop-first-5479-days.json) cover 525,984 committed quarters across 120 planning areas. The revised storage split raised simulated unserved energy by **221.491 GWh** over the reference, or 0.595%. The increase was 11.614 GWh at the midpoint of the full horizon. This longer comparison supports retaining the original storage allocation. The revised simulation and physical audit through 2050 are still outstanding.
+
+| Interval ending at 23:00 UTC | Control (GWh) | Split (GWh) | Change (GWh) | Quarters higher | Quarters lower | Mean absolute price change (€/MWh) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First twelve years to 3 December 2038 | 28,636.021 | 28,646.186 | +10.165 | 20,095 | 20,421 | 1.45 |
+| Year to 3 December 2039 | 2,209.430 | 2,319.229 | +109.799 | 1,515 | 1,159 | 1.90 |
+| Year to 3 December 2040 | 3,279.396 | 3,253.803 | −25.593 | 1,651 | 1,637 | 2.62 |
+| Year to 3 December 2041 | 3,084.222 | 3,211.342 | +127.120 | 1,615 | 1,490 | 1.54 |
+| **First fifteen years** | **37,209.069** | **37,430.560** | **+221.491** | **24,876** | **24,707** | **1.56** |
+
+Both cases retained zero artificial supply and absorption. Thirteen planning areas recorded 322.904 GWh more unserved energy and eleven recorded 101.413 GWh less. PT00 and NOS3 had the largest increases at 117.739 and 101.110 GWh. SE01 had the largest reduction at 28.093 GWh. The last three annual changes have opposite signs in successive years. Comparing simulated prices reveals sensitivity to the storage allocation. It cannot establish price accuracy.
+
+A separate reader summed the first 96 quarters of each daily solution in both archives, checked every area's shortage energy and hours, and reproduced the mean absolute price change. The recovered checkpoint contained 5,481 complete days, of which only 5,479 entered the comparison. Its archive SHA-256 was `f60cfa5e57bb8a6eed5331c7694b4062974a5624a126c77d29646876467f7ba2`.
+
 ## Half of the continuous horizon
 
 The [first 4,397 days](benchmarks/closed-loop-first-4397-days.json) cover exactly 422,112 of 844,224 committed quarters across 120 planning areas. The checkpoint ends at 17 December 2038, 23:00 UTC exclusive. Cumulative modeled unserved energy increased by 11.614 GWh, or 0.040%, with the revised storage allocation. The reference stays unchanged. A full comparison and physical audit through 2050 remain outstanding.
@@ -107,7 +123,7 @@ python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-205
 python -m pytest -q tests/test_closed_loop_trajectory.py
 ```
 
-The 180-day study used a recovered checkpoint of 189 complete days, the two-year study used a checkpoint of 828 days and the seven-year study used one of 2,601 days. The ten-year study used 3,653 committed days. The midpoint used exactly 4,397 committed days. All five came from the same ongoing experiment. Use the corresponding checkpoint in place of `$work/continuous` until the full revised archive passes the physical audit. Any later verified checkpoint of the same experiment covering the requested interval is sufficient. The comparison writes a new file each time. For the complete horizon use `--days 8794` without `--rerun-control`.
+The 180-day study used a recovered checkpoint of 189 complete days, the two-year study used a checkpoint of 828 days and the seven-year study used one of 2,601 days. The ten-year study used 3,653 committed days. The midpoint used exactly 4,397 committed days. The 15-year comparison uses the first 5,479 days of a 5,481-day checkpoint. All six came from the same ongoing experiment. Use the corresponding checkpoint in place of `$work/continuous` until the full revised archive passes the physical audit. Any later verified checkpoint of the same experiment covering the requested interval is sufficient. The comparison writes a new file each time. For the complete horizon use `--days 8794` without `--rerun-control`.
 
 ```powershell
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
@@ -118,9 +134,11 @@ python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-205
     --split "$work/continuous" --days 3653 --output "$work/first-3653-comparison.json"
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
     --split "$work/checkpoint-4397" --days 4397 --output "$work/first-4397-comparison.json"
+python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
+    --split "$work/checkpoint-5479" --days 5479 --output "$work/first-5479-comparison.json"
 ```
 
-For an independent check, run this Python snippet on the same pair of archives. It reads only prices and unserved power in the 96 committed quarters of each daily window. It checks five comparison periods area by area. The threshold for counting changed quarters is 0.00001 MWh.
+For an independent check, run this Python snippet on the same pair of archives. It reads only prices and unserved power in the 96 committed quarters of each daily window. It checks six comparison periods area by area. The threshold for counting changed quarters is 0.00001 MWh.
 
 ```python
 from datetime import datetime
@@ -132,10 +150,10 @@ from zipfile import ZipFile
 import numpy as np
 
 base = Path("outputs/data-foundation/commodities/other-non-res/continuous-2026-2050-resumed")
-split = Path("outputs/data-foundation/eraa-closed-loop/split-01/checkpoint-4397")
+split = Path("outputs/data-foundation/eraa-closed-loop/split-01/checkpoint-5479")
 areas = json.loads((base / "summary.json").read_bytes())["areas"]
 start = datetime(2026, 12, 3, 23)
-ends = [(datetime(y, 12, 3, 23) - start).days for y in range(2027, 2039)] + [4397]
+ends = [(datetime(y, 12, 3, 23) - start).days for y in range(2027, 2042)]
 supply = np.empty((2, ends[-1], len(areas)))
 hours = np.empty_like(supply)
 price_change = np.empty(ends[-1])
@@ -155,17 +173,17 @@ with ZipFile(base / "scenario_windows.zip") as a, ZipFile(split / "scenario_wind
         counts[day] = (delta > 1e-5).sum(), (delta < -1e-5).sum()
         price_change[day] = np.abs(pair[1][1] - pair[0][1]).mean()
 
-for n in (180, 731, 2557, 3653, 4397):
+for n in (180, 731, 2557, 3653, 4397, 5479):
     report = json.loads(Path(f"docs/benchmarks/closed-loop-first-{n}-days.json").read_bytes())
     assert abs(price_change[:n].mean() - report["mean_absolute_price_change_eur_per_mwh"]) < 1e-6
     for j, key in enumerate(("control", "split")):
         rows = report["areas_with_unserved_energy"]
         expected = [rows.get(a, {}).get(f"{key}_mwh", 0) for a in areas]
         np.testing.assert_allclose(supply[j, :n].sum(axis=0), expected, atol=0.0006, rtol=0)
-        if n == 4397:
+        if n in (4397, 5479):
             expected_hours = [rows.get(a, {}).get(f"{key}_hours", 0) for a in areas]
             np.testing.assert_array_equal(hours[j, :n].sum(axis=0), expected_hours)
-for left, right in zip([0] + ends[:-1], ends):
+for left, right in [(0, 4383), (4383, 4397), *zip([0] + ends[:-1], ends)]:
     control, revised = supply[:, left:right].sum(axis=(1, 2)) / 1000
     print(control, revised, revised - control, counts[left:right].sum(axis=0), price_change[left:right].mean())
 print(supply.sum(axis=(1, 2)) / 1000, counts.sum(axis=0), price_change.mean())
