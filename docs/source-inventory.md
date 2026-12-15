@@ -47,6 +47,8 @@ In 2026, 115 of 119 normalized ERAA storage rows match positive market generatio
 
 The four unpaired entries total 51,518.500 MWh. They remain outside the 2026 dispatch case. The audit preserves absent and zero values separately. A positive storage volume does not substantiate generation or a connection to another node. The 2026 demand source also includes 120,694,957 MWh at UA00 outside the modeled ERAA scope. The 2028 demand source contains no UA00 series.
 
+The [alternative DE00 and LUV1 assignment](eraa-closed-loop.md) tests the more detailed ERAA hydro table. It recovers one of these four rows and brings coverage to 116 of 119 storage rows. The inventory above retains the original assignment for comparison.
+
 ## Reproduction
 
 Use the archived inputs with the test, weather and metered dependencies from `pyproject.toml`. This offline command reads only the named archives. Use a new output directory for each run. The two sets of archived TYNDP hourly outputs differ. The run below uses the four hashes matched to the continuous case.

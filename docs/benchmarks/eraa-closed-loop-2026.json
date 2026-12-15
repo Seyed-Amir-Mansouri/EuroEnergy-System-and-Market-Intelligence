@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "source": {
+    "edition": "ERAA 2024",
+    "target_year": 2026,
+    "archive_sha256": "9e629788011c37c3393b642651918e7cb0cb0cd0bcab3dcffef8c74f52274a9f",
+    "technology": "Closed loop pumping",
+    "basis": "published_node_ratings_reconciled_to_aggregate",
+    "aggregate_generation_mw": 7623.0,
+    "split_generation_mw": 7622.84,
+    "rounding_difference_mw": -0.16,
+    "nodes": {
+      "DE00": {
+        "charge_mw": 6428.6,
+        "discharge_mw": 6322.84,
+        "energy_mwh": 336129.77719999995
+      },
+      "LUV1": {
+        "charge_mw": 1100.0,
+        "discharge_mw": 1300.0,
+        "energy_mwh": 5000.0
+      }
+    },
+    "directional_ntc_mw": 1300,
+    "source_hours": 8760
+  },
+  "original_scenario_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+  "start_utc": "2026-12-03T23:00Z",
+  "end_exclusive_utc": "2026-12-10T23:00Z",
+  "envelope_utc": {
+    "start": "2026-12-03T23:00:00+00:00",
+    "end_exclusive": "2050-12-31T23:00:00+00:00"
+  },
+  "quarters": 672,
+  "areas": 120,
+  "matched_lookahead_hours": 48,
+  "original_arrays_checked": 140,
+  "control": {
+    "input_sha256": "2fa2a24d0aebbec511de7989c1f47b38b990f50d3b5ba7945c30c94481717b9d",
+    "eight_day_runtime_seconds": 31.298,
+    "audit": {
+      "max_market_balance_residual_mw": 3.637978807091713e-11,
+      "max_market_bound_difference_mw": 2.2737367544323206e-12,
+      "max_storage_balance_residual_mwh": 3.913100954378024e-09,
+      "max_energy_bound_difference_mwh": 2.9103830456733704e-11,
+      "max_storage_power_bound_difference_mw": 3.694822225952521e-13,
+      "max_simultaneous_storage_mw": 0.0,
+      "max_interwindow_energy_difference_mwh": 0.0
+    },
+    "unserved_mwh": 0.0,
+    "generation_mwh": 64793177.417779,
+    "unmodelled_generation_mwh": 0.0,
+    "unmodelled_absorption_mwh": 0.0,
+    "DE00:HCL": {
+      "charge_mwh": 160920.488014,
+      "discharge_mwh": 244368.181445,
+      "spill_mwh": 0.0,
+      "ending_mwh": 32554.300744,
+      "opening_charge_limit_mw": 6433.677454,
+      "opening_discharge_limit_mw": 7031.245776,
+      "opening_maximum_energy_mwh": 296372.183555
+    },
+    "LUV1:HCL": {
+      "charge_mwh": 13504.322203,
+      "discharge_mwh": 12014.81788,
+      "spill_mwh": 0.0,
+      "ending_mwh": 1096.645019,
+      "opening_charge_limit_mw": 507.745434,
+      "opening_discharge_limit_mw": 600.062785,
+      "opening_maximum_energy_mwh": 4616.010274
+    },
+    "absolute_de00_luv1_exchange_mwh": 25519.140084,
+    "de00_mean_eur_per_mwh": 88.893657
+  },
+  "split": {
+    "input_sha256": "7b76d5455c6421eee1a87de742e5a929e7b6904db98c178bd0abf22e08fb99d7",
+    "eight_day_runtime_seconds": 29.554,
+    "audit": {
+      "max_market_balance_residual_mw": 4.3655745685100555e-11,
+      "max_market_bound_difference_mw": 0.0,
+      "max_storage_balance_residual_mwh": 3.913100954378024e-09,
+      "max_energy_bound_difference_mwh": 2.9103830456733704e-11,
+      "max_storage_power_bound_difference_mw": 0.0,
+      "max_simultaneous_storage_mw": 0.0,
+      "max_interwindow_energy_difference_mwh": 0.0
+    },
+    "unserved_mwh": 0.0,
+    "generation_mwh": 64784022.010189,
+    "unmodelled_generation_mwh": 0.0,
+    "unmodelled_absorption_mwh": 0.0,
+    "DE00:HCL": {
+      "charge_mwh": 156437.79643,
+      "discharge_mwh": 231689.97863,
+      "spill_mwh": 0.0,
+      "ending_mwh": 41646.350292,
+      "opening_charge_limit_mw": 6433.677454,
+      "opening_discharge_limit_mw": 6331.222416,
+      "opening_maximum_energy_mwh": 296372.183555
+    },
+    "LUV1:HCL": {
+      "charge_mwh": 24488.427511,
+      "discharge_mwh": 22156.952937,
+      "spill_mwh": 0.0,
+      "ending_mwh": 1087.79164,
+      "opening_charge_limit_mw": 1100.0,
+      "opening_discharge_limit_mw": 1300.0,
+      "opening_maximum_energy_mwh": 7308.005137
+    },
+    "absolute_de00_luv1_exchange_mwh": 46645.380449,
+    "de00_mean_eur_per_mwh": 89.256598
+  },
+  "mean_absolute_price_change_eur_per_mwh": 0.0311994,
+  "de00_mean_absolute_price_change_eur_per_mwh": 0.36294082,
+  "max_absolute_price_change_eur_per_mwh": 60.97405714
+}

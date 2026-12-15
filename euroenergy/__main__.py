@@ -271,6 +271,8 @@ def main():
     tyndp_case.add_argument("--weather", action="append", default=[],
                            help="Published weather ID for its planning year. Repeat to select other years.")
     tyndp_case.add_argument("--eraa-bridge", action="store_true", help="Prepend the normalized 2026 and 2028 ERAA anchors")
+    tyndp_case.add_argument("--eraa-hydro-archive",
+                            help="Use the reviewed ERAA dashboard ZIP to split 2026 DE00 and LUV1 pumped storage")
     tyndp_loads = tyndp_case.add_mutually_exclusive_group()
     tyndp_loads.add_argument("--condition-on-nt-plus", action="store_true",
                             help="Use published hourly NT+ fixed loads and nuclear dispatch limits")
@@ -1055,6 +1057,7 @@ def main():
     elif args.command == "tyndp-scenario":
         try:
             summary = build_tyndp_scenario(args.reference_root, args.output, args.years,
+                                           eraa_hydro_archive=args.eraa_hydro_archive,
                                            eraa_bridge=args.eraa_bridge, conditioned=args.condition_on_nt_plus,
                                            hourly_root=args.hourly_root, weekly_checkpoints=args.weekly_reservoir_checkpoints,
                                            daily_demand_response=args.daily_demand_response,

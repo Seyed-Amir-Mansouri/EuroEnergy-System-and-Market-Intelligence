@@ -385,7 +385,7 @@ def eraa_market_generation(generation):
     return market.assign(technology=market.technology.replace(dict.fromkeys(ERAA_BATTERIES, "Battery")))
 
 
-def _bridge_inputs(root, year):
+def _bridge_inputs(root, year, *, hydro_archive=None):
     folder = root / f"eraa-{year}"
     demand_path, ntc_path, factor_path = (folder / f"{name}.npz" for name in (
         "demand_hourly_mw", "ntc_hourly_mw", "renewable_capacity_factors"))
@@ -401,6 +401,13 @@ def _bridge_inputs(root, year):
     generation = eraa_market_generation(pd.read_csv(generation_path))
     reference_cost = pd.read_csv(cost_path).set_index(["node", "technology"]).offer_eur_per_mwh
     storage_capacity = pd.read_csv(capacity_path).set_index(["node", "technology"])
+    split = None
+    if hydro_archive is not None:
+        from euroenergy.eraa_hydro import resolve_closed_loop
+
+        if year != 2026:
+            raise ValueError("The reviewed hydro split applies only to the 2026 ERAA anchor")
+        generation, split = resolve_closed_loop(hydro_archive, folder, generation, storage_capacity, corridors)
     inflows = _by_technology(pd.read_csv(inflow_path))
     constraints = _by_technology(pd.read_csv(constraint_path)) if constraint_path.is_file() else {}
     areas = set(demand) | set(generation.node) | set(corridors.origin) | set(corridors.destination)
@@ -461,15 +468,19 @@ def _bridge_inputs(root, year):
                 "stores_without_inflow": missing_inflows, "conflicting_reservoir_bound_hours": conflicting_bounds,
                 "demand_mwh_outside_eraa_scope": outside_scope, "unrestricted_demand_response_bands": len(unrestricted),
                 "input_sha256": {str(path.relative_to(root)): _sha256(path) for path in inputs}}
+    if split is not None:
+        evidence["closed_loop_split"] = split
     return areas, demand, corridors, power, costs, technology, definitions, storage, evidence
 
 
 def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, conditioned=False, hourly_root=None,
                          weekly_checkpoints=False, daily_demand_response=False, weighted_daily_demand_response=False,
-                         weather_scenarios=(), source_demand=False):
+                         weather_scenarios=(), source_demand=False, eraa_hydro_archive=None):
     """Assemble a planning-year dispatch prototype and report unmatched official inputs."""
     root, output = Path(reference_root), Path(output)
     years = sorted(set(years))
+    if eraa_hydro_archive is not None and not eraa_bridge:
+        raise ValueError("The 2026 hydro split requires the ERAA bridge")
     if not years or set(years) - set(YEARS):
         raise ValueError("Select one or more TYNDP planning years")
     if conditioned and source_demand:
@@ -491,7 +502,8 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
                                 daily_demand_response=daily_demand_response, source_demand=source_demand)
                    for year, weather in weather_by_year.items()]
     if eraa_bridge:
-        year_inputs = [_bridge_inputs(root, year) for year in ANCHORS] + year_inputs
+        year_inputs = [_bridge_inputs(root, year, hydro_archive=eraa_hydro_archive if year == 2026 else None)
+                       for year in ANCHORS] + year_inputs
         years = [*ANCHORS, *years]
     areas, technologies, corridors, stores = set(), {}, {}, defaultdict(list)
     for nodes, _, links, _, _, taxonomy, definitions, _, _ in year_inputs:
@@ -590,6 +602,8 @@ def build_tyndp_scenario(reference_root, output, years, *, eraa_bridge=False, co
     if source_demand:
         config["name"] += "_with_source_prosumer_and_ev_demand"
         config["basis"] += " Planning-phase demand includes source-based prosumer load and passenger EV charging."
+    if eraa_hydro_archive is not None:
+        coverage["assumptions"].append("The 2026 DE00 closed-loop total is split using the DE00 and LUV1 hydro ratings. Market participation is inferred from the aggregate.")
     if weekly_checkpoints:
         coverage["assumptions"].append("The planning phases enforce weekly reservoir level ranges in the first source-model hour of each week. Installed energy bounds remain active between checkpoints.")
     output.mkdir(parents=True, exist_ok=True)
