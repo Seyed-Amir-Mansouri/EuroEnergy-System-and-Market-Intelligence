@@ -1,6 +1,7 @@
 """Assemble a TYNDP 2026 zonal dispatch case from the published reference inputs."""
 
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -188,6 +189,25 @@ def _weather_receipt(folder, year, weather, *, year_field="target_year"):
     return receipt
 
 
+def planning_profiles(path, *, renewable):
+    """Validate the native standard year before any weather or demand interpolation."""
+    profiles = {}
+    with np.load(path, allow_pickle=False) as archive:
+        if not archive.files or len(set(archive.files)) != len(archive.files):
+            raise ValueError(f"Empty or duplicate planning profiles in {path}")
+        for key in archive.files:
+            node, _, technology = key.partition(":")
+            if (not re.fullmatch(r"[A-Z0-9]{4}(?:_OFF)?", node) or (renewable and not technology)
+                    or (not renewable and key != node)):
+                raise ValueError(f"Unexpected planning profile identifier {key} in {path}")
+            profile = archive[key]
+            if (profile.shape != (len(HOURS),) or not np.isfinite(profile).all() or (profile < 0).any()
+                    or (renewable and (profile > 1).any())):
+                raise ValueError(f"Invalid hourly planning profile {key} in {path}")
+            profiles[key] = profile
+    return profiles
+
+
 def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=False, daily_demand_response=False,
                  source_demand=False):
     suffix = f"{year}-{weather.lower()}"
@@ -202,8 +222,7 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
     thermal = pd.read_csv(supply / "thermal_offers.csv")
     renewable = pd.read_csv(supply / "renewable_capacity.csv")
     stores = pd.read_csv(supply / "storage_capacity.csv")
-    with np.load(reference / "demand_hourly_mw.npz", allow_pickle=False) as inputs:
-        demand = dict(inputs.items())
+    demand = planning_profiles(reference / "demand_hourly_mw.npz", renewable=False)
     additional_demand_path = reference / "fixed_ev_hourly_mw.npz"
     if source_demand:
         additional_demand_path = reference / "source_prosumer_and_ev_hourly_mw.npz"
@@ -216,8 +235,7 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
             additional_demand = dict(inputs.items())
         for node, load in additional_demand.items():
             demand[node] = demand.get(node, 0.0) + load
-    with np.load(resource / "renewable_capacity_factors.npz", allow_pickle=False) as inputs:
-        factors = dict(inputs.items())
+    factors = planning_profiles(resource / "renewable_capacity_factors.npz", renewable=True)
     inflows = _by_technology(pd.read_csv(resource / "hydro_inflows.csv"))
     constraints = _by_technology(pd.read_csv(resource / "hydro_constraints.csv"))
 
@@ -366,14 +384,12 @@ def _bridge_inputs(root, year):
         "demand_hourly_mw", "ntc_hourly_mw", "renewable_capacity_factors"))
     generation_path, cost_path, capacity_path, inflow_path, constraint_path = (folder / f"{name}.csv" for name in (
         "generation_capacity", "thermal_costs", "storage_capacity", "hydro_inflows", "hydro_constraints"))
-    with np.load(demand_path, allow_pickle=False) as archive:
-        demand = dict(archive.items())
+    demand = planning_profiles(demand_path, renewable=False)
     # Both ERAA editions list Ukraine as outside the modeled system, although the demand archive includes it.
     outside_scope = {node: float(profile.sum()) for node, profile in demand.items() if node == "UA00"}
     for node in outside_scope:
         del demand[node]
-    with np.load(factor_path, allow_pickle=False) as archive:
-        factors = dict(archive.items())
+    factors = planning_profiles(factor_path, renewable=True)
     corridors = _eraa_corridors(ntc_path)
     generation = pd.read_csv(generation_path)
     generation = generation.loc[generation.market_status.isin({"Market", "Available on market"})

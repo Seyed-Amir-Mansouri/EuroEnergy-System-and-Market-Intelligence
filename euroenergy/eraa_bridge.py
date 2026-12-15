@@ -142,17 +142,37 @@ def _resources(path, year, weather):
     return factors, pd.concat(inflows, ignore_index=True), pd.concat(constraints, ignore_index=True) if constraints else pd.DataFrame()
 
 
+def _commodity_rows(rows, year):
+    """Keep the workbook's currency year, physical unit and regional fuel label."""
+    version, base = {2026: ("ERAA 2024", 2023), 2028: ("ERAA 2025 final", 2024)}[year]
+    prices = {}
+    for edition, target, label, unit, value in rows:
+        if edition != version or target != year:
+            continue
+        key = str(label).split(" (")[0]
+        denominator = "ton" if key == "CO2 price" else "GJ"
+        if (not label or key in prices or unit != f"{base} €/{denominator}"
+                or not isinstance(value, (int, float)) or not np.isfinite(value) or value < 0):
+            raise ValueError(f"Invalid or duplicate ERAA {year} commodity, unit or price for {label}")
+        prices[key] = {"label": label, "unit": unit, "currency_base_year": base, "value": float(value)}
+    required = {"CO2 price", "Gas", "Hard coal", "Heavy oil", "Hydrogen", "Light oil", "Nuclear", "Shale oil",
+                "Lignite G1", "Lignite G2", "Lignite G3", "Lignite G4"}
+    if not required.issubset(prices):
+        raise ValueError(f"Missing ERAA {year} prices for {sorted(required - prices.keys())}")
+    return prices
+
+
+def commodity_inputs(price_source, year):
+    with closing(_read_book(price_source, f"{TARGET_DASHBOARD}/Commodity Prices.xlsx")) as book:
+        sheet = book["Commodity Prices"]
+        return _commodity_rows(sheet.iter_rows(min_row=2, max_col=5, values_only=True), year)
+
+
 def _asset_assumptions(root, dashboard, year, generation):
     price_source = root / "ERAA_2025_Dashboard_RawData.zip"
     common_source = root / ("Common%20data.zip" if year == 2026 else "ERAA_2025_CommonData.zip")
-    with closing(_read_book(price_source, f"{TARGET_DASHBOARD}/Commodity Prices.xlsx")) as book:
-        sheet = book["Commodity Prices"]
-        version = "ERAA 2024" if year == 2026 else "ERAA 2025 final"
-        rows = [r for r in sheet.iter_rows(min_row=2, max_col=5, values_only=True) if r[0] == version and r[1] == year]
-        prices = {str(fuel).split(" (")[0]: float(value) for _, _, fuel, unit, value in rows
-                  if str(unit).endswith(("/GJ", "/ton")) and value is not None}
-        if "Shale oil" in prices:
-            prices["Oil shale"] = prices["Shale oil"]
+    prices = {name: item["value"] for name, item in commodity_inputs(price_source, year).items()}
+    prices["Oil shale"] = prices["Shale oil"]
     with closing(_read_book(common_source, "Common data/Common Data.xlsx")) as book:
         sheet = book["Common Data"]
         rows = [r for r in sheet.iter_rows(max_col=8, values_only=True)
