@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "scope": "internal_demonstration_only",
+  "zone": "ES",
+  "start_utc": "2026-03-23T00:00:00Z",
+  "end_exclusive_utc": "2026-03-30T00:00:00Z",
+  "quarters": 672,
+  "price_source": "market-geography/audited-march-2026/joint/price_comparison.csv",
+  "price_source_sha256": "4bc7675e0c91766e37f163a76137113f9088817beb2d3b88e6ebe79fdac20d64",
+  "terms": "Private internal use. Withhold interval data and all derived values from publication and commercial use.",
+  "existing_site_study": "outputs/site-comparison",
+  "cases": {
+    "base": {
+      "file": "illustrative-profiles.csv",
+      "sha256": "55fa4f15b1fabaa744adcbfe113b63a64565750bb7721a254e823daeee978b6a",
+      "prior_summary_sha256": "f8f79e0254d171a532d0fb99558d460a26797333d729b9269a4543040da4d1e3",
+      "site_b_export_mw": 5
+    },
+    "tight": {
+      "file": "illustrative-tight-export.csv",
+      "sha256": "a40ecb897ab9caef893a89e290173ec02384f022fb1b78470b76635ac6e3de01",
+      "prior_summary_sha256": "6a81c8a89f3ddba07096d6b4272f1a475a7b6c5a8c5394cf822324695be634b2",
+      "site_b_export_mw": 2.4
+    },
+    "export-1mw": {
+      "file": "illustrative-export-1mw.csv",
+      "sha256": "2378e5091e4a0684018792438a4190dc12cd892c98f610c9086a0e2c9b1808d4",
+      "prior_summary_sha256": "6331964b7fbd1242bca9f1dd1bcfc9d6093e4808049ee5f9749f1d157bd4041b",
+      "site_b_export_mw": 1
+    }
+  },
+  "designs": [
+    "solar",
+    "solar_plus_battery"
+  ],
+  "battery": {
+    "power_mw": 2,
+    "energy_mwh": 4,
+    "charge_efficiency": 0.95,
+    "discharge_efficiency": 0.95,
+    "discharge_cost_eur_per_mwh": 2
+  },
+  "dispatch": "Perfect foresight with empty initial and terminal charge. Common zonal settlement. No-build has zero operating cash flow. No site-specific network predictions.",
+  "sites": {
+    "Site A": {
+      "solar_peak_mw": 8,
+      "import_mw": 0,
+      "export_mw": 3.2,
+      "import_eur_per_mwh": 8,
+      "export_eur_per_mwh": 6
+    },
+    "Site B": {
+      "solar_peak_mw": 7.1,
+      "import_mw": 2.5,
+      "export_mw": 5,
+      "import_eur_per_mwh": 7,
+      "export_eur_per_mwh": 4
+    }
+  },
+  "prior_use": "Previously inspected illustrative March case and export sensitivities. The different solar profiles are inputs, not evidence about real locations or like-for-like nameplate ratings.",
+  "reconciliation": {
+    "eur": 0.01,
+    "power_or_energy": 0.00001
+  },
+  "investment_acceptance": {
+    "decision": "Same design at two connections, without and with a battery, against no build.",
+    "evidence": "At least one full withheld operating year with site meters, comparable design and controls. Compare observed-price and model-price runs separately. Use rolling information-limited dispatch. Require independent workbook replication and consistent ranking or document switching assumptions.",
+    "buyer_tolerances": null,
+    "buyer_incumbent": null,
+    "materiality_eur": null,
+    "near_zero_eur": null,
+    "provisional_maximum_errors": {
+      "annual_energy_fraction": 0.05,
+      "annual_gross_revenue_fraction": 0.1,
+      "capture_price_eur_per_mwh": 5,
+      "cashflow_reconciliation_fraction": 0.001
+    },
+    "required_infeasible_intervals": 0,
+    "annual_qualification": false,
+    "customer_site_data": false,
+    "commercial_use": false
+  }
+}
