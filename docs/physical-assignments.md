@@ -89,3 +89,41 @@ python -m pytest -q tests/test_physical_registry.py tests/test_assignment_eviden
 ```
 
 The two local builds used separate upstream exports. All five CSVs and the report were identical. The schema `euroenergy.assignment/1` uses the pair `cohort, asset_id` as its key and retains the study dates, original evidence status, candidate voltage, zone EIC and planning basis. Join the separate German point table by MaStR ID and the Swiss resource table by resource EIC. Use the Norwegian bus ID to link the municipal demand table.
+
+## Five-country registry and transformer groups
+
+The [five-country comparison](benchmarks/march-2026-transformer-groups.json) appends 138 reconciled Italian units to the March file. The first 2,687 records retain their original bytes. The combined set has 2,825 units or plants and 593 candidate assignments at 304 buses, including the 45 [Italian candidates](italian-locations.md). Each population keeps its own MW basis. None has an operator-confirmed injection bus. Demand coverage and operational dispatch are unchanged.
+
+The test asks whether the modeled grid could export all candidate capacity simultaneously with zero local consumption and no other injections. It first sums the ratings incident to each bus. It then groups buses connected by transformers and counts each outgoing branch once, retaining parallel lines and excluding every internal branch. For a group, take the larger of the sum of individual shortfalls and the shortfall across the shared boundary. Adding those two quantities would count some of the same MW twice.
+
+With the full network available, none of 296 groups violates either necessary condition. This check says nothing about internal electrical feasibility, downstream constraints or actual generation. For example, four French units totalling 3,660 MW at one candidate 225 kV bus exceed the 2,513.64 MW of direct non-transformer connections by 1,146.36 MW. Across both sides of that transformer group the model provides 13 outgoing branches totalling 16,813.448 MW. The discrepancy depends on how the transformer is treated.
+
+Two sensitivities remove the largest outgoing model branch or one AC circuit, separately for each group. The line file agrees with all 8,994 active line identifiers, endpoints and ratings. Of those lines, 2,499 represent multiple circuits. The second test divides each line's rating equally between its listed circuits, removes the largest resulting circuit and leaves other types of branch intact. Both tests retain the replay convention of using the grid's nominal ratings as MW proxies.
+
+| Population | Groups | One outgoing branch | Shortfall without largest branch | Shortfall without largest AC circuit | MW shortfall in circuit test |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Germany | 22 | 11 | 12 | 4 | 1,644.898 |
+| France | 88 | 17 | 17 | 16 | 2,718.870 |
+| Italy | 35 | 8 | 9 | 7 | 4,374.444 |
+| Norway | 148 | 19 | 19 | 17 | 2,921.950 |
+| Switzerland | 3 | 0 | 0 | 0 | 0 |
+| Group count | 296 | 55 | 57 | 44 | — |
+
+The multi-exit German group with 1,024.55 MW of candidates has a 41.438 MW shortfall under whole-branch removal. The largest single circuit is only 491.556 MW, so the shortfall disappears in that sensitivity. The multi-exit Italian group with 775 MW still exceeds the remaining 491.556 MW by 283.444 MW. These results identify priorities for checking grid simplification and facility locations. They cannot establish actual contingency performance, outages, connection limits or a need to change dispatch.
+
+Use two independent runs of the four-country commands above and the [Italian workflow](italian-locations.md#reproduction). Keep all asset records local. The two builds reproduced all three CSVs and the report byte for byte. The original German point, Swiss resource and Norwegian demand files remain linked through the four-country report.
+
+```powershell
+$base = 'outputs/data-foundation'
+foreach ($id in '01','02') {
+    python -m euroenergy.transformer_groups --original "$base/physical-registry-march-$id" `
+        --locations "$base/italian-assignments/march-$id" `
+        --stable "$base/input-lineage/verified-zone-configuration-checked-$id/stable.json" `
+        --output "$base/transformer-check-$id"
+    if ($LASTEXITCODE -ne 0) { throw $id }
+}
+foreach ($name in 'assets.csv','candidate-buses.csv','transformer-groups.csv','verified.json') {
+    if ((Get-FileHash "$base/transformer-check-01/$name").Hash -ne (Get-FileHash "$base/transformer-check-02/$name").Hash) { throw $name }
+}
+python -m pytest -q tests/test_transformer_groups.py tests/test_physical_registry.py tests/test_italian_locations.py
+```

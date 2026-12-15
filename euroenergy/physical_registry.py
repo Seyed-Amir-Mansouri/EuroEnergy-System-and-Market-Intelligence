@@ -135,7 +135,7 @@ def geography(rows, buses, plan, start, end):
         raise ValueError("Candidate disagrees with reported export voltage")
     return rows.assign(candidate_kv=voltage, study_start_utc=start.isoformat(), study_end_exclusive_utc=end.isoformat(),
                        schema=SCHEMA, dispatch_eligible=False, planning_basis=np.where(
-                           rows.cohort.eq("NO_HYDRO"), "inferred", "external_assumption"))
+                           rows.cohort.isin(["NO_HYDRO", "IT_A95"]), "inferred", "external_assumption"))
 
 
 def screen(rows, branches):
