@@ -411,3 +411,54 @@ python -m pytest -q tests/test_external_validation_inventory.py
 ```
 
 All five output files matched byte for byte across builds. The digest of the 13,681 records is `ac16367297d17bef0c8feb3203ade37c7480992ff982bb87d1acac6e4d3b0264`. The common Web API inventory now covers 1,079 documents and 1,055 distinct delivery scopes. All 24 repeated schedule captures agree.
+
+## Four additional national comparisons
+
+The [national extension](benchmarks/source-inventory-additional-national-2026.json) preserves the 13,681 previous records and adds **2,384 national series and 16 ENTSO-E documents**. All four windows include the preceding calibration week. Both builds matched across all five files, with 16,081 records and a digest of `ec2d6e8efbd1d6fb3093bbaad08cfe51502a362394712c17c7d99fafda7e87e3`. All 1,095 Web API documents reconcile across 1,071 distinct delivery scopes. Forecast eligibility remains zero.
+
+Of the national series, 2,286 were complete, 95 had partial coverage and three had no observations. The latter were Italian geothermal in January and Italian fossil oil and coal-derived gas in late November. Empty series cannot establish zero production. The 2,387,779 observed native values include 669,312 bilateral imports. German and Swedish trade reports have separate records and reporter signs.
+
+| Window in 2026 UTC, inclusive | Available files excluding grid | New records | DE and SE disagreements in calibration | Disagreements in replay | Unresolved demand quarters in the available replay files |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 12–25 January | 69 | 602 | 46 | 52 | 0 |
+| 11–24 May | 69 | 595 | 0 | 68 | 0 |
+| 13–26 July | 69 | 601 | 0 | 0 | 0 |
+| 16–29 November | 68 | 602 | 234 | 130 | 480 GB and 16 MD |
+
+The demand column applies the existing short-gap rule only to files that arrived. Energy-Charts returned HTTP 400 for Albanian public power and commercial imports and HTTP 404 for Ukrainian public power in all four windows. Danish public power also returned HTTP 404 in late November. The [Italian study](italian-independent.md) and [external trade study](external-independent.md) report separate zonal, generation and calibration gaps.
+
+### German and Swedish trade reports
+
+An [independent decimal calculation](benchmarks/de-lu-se4-additional-2026.json) read eight country files and 16 gross ENTSO-E XML documents. It checked the closing timestamp included by Energy-Charts and excluded that instant from each two-week comparison. It reconstructed each A03 change point in the official schedules and meters and compared all series with exports from DE-LU to SE4 positive.
+
+Across 5,376 quarters the Swedish report was zero in all 530 cases where the country reports disagreed. Germany reported nonzero transfers in those quarters. Germany's mean absolute differences were 1.76 MW against the A09 schedule and 2.18 MW against the A11 meter. Sweden's were 22.22 MW and 22.18 MW respectively. Both reports and both official series were zero throughout the July window. Retain the existing German reporting priority for this corridor. These are source comparisons and cannot establish grid model accuracy.
+
+### Great Britain in late November
+
+The [British demand check](benchmarks/gb-late-november-demand-2026.json) covers 16–29 November UTC. The [NESO 2026 national demand series](https://www.neso.energy/data-portal/historic-demand-data/historic_demand_data_2026) in resource `8a4a771c-3929-4e56-93ad-cdf13219dea5` supplied 432 of 672 half-hours. A separate query for 24–29 November returned HTTP 200 on 15 December, reproduced all 48 readings on 24 November and again returned no rows for 25–29 November. The original archive keeps 240 missing native timestamps. Elexon generation was complete.
+
+Elexon's [Initial National Demand Out-Turn](https://www.elexon.co.uk/bsc/glossary/initial-national-demand-out-turn/) provides a second half-hourly series. A request to `/datasets/INDO/stream` returned HTTP 404. The [Insights API](https://bmrs.elexon.co.uk/api-documentation/endpoint) route `/demand/outturn/stream` returned all 672 settlement periods. The reader selects `initialDemandOutturn` and checks UTC delivery against the local settlement date and period. The separate transmission-system demand measure is excluded.
+
+On 432 shared half-hours, Elexon averaged 92.60 MW below NESO. The mean absolute difference was 93.09 MW and the maximum was 198 MW. Only one value matched exactly. Elexon reported 4,050,451.5 MWh across the 240 absent half-hours. This comparison makes no substitution. The incomplete British panel has an explicit gap mask, component hashes for observed values and no complete replay digest. All seven earlier British panels reproduced unchanged.
+
+### Reproduce the four comparisons
+
+Use the original [trade](external-independent.md#reproduction) and [Italian](italian-independent.md) country archives. The first three commands below are for optional new captures. Set `ENTSOE_API_KEY` for the first command. Keep new captures separate from the pinned receipts. An updated receipt requires an independent review.
+
+```powershell
+python -m euroenergy.german_swedish_exchange --additional --acquire data/raw/entsoe/de-lu-se4-2026/additional-new
+python -m euroenergy.british_demand_check --acquire data/raw/neso/late-november-2026/new
+python -m euroenergy.british_demand_check --indo --acquire data/raw/elexon/late-november-2026/new
+```
+
+Offline builds use the original `additional-01`, NESO `capture-01` and Elexon `capture-02` directories. Point the two parent paths at [verified independent inventories](#january-and-july-trade-studies). Use fresh destinations.
+
+```powershell
+$base = 'outputs/data-foundation/input-lineage'
+python -m euroenergy.british_demand_check --audit "$base/gb-november-check.json"
+python -m euroenergy.additional_national_inventory --original "$base/verified-external-independent-01" --output "$base/national-a"
+python -m euroenergy.additional_national_inventory --original "$base/verified-external-independent-02" --output "$base/national-b"
+python scripts/check_national_reporters.py --inventory "$base/national-a" --output "$base/reporters-a.json"
+python scripts/check_national_reporters.py --inventory "$base/national-b" --output "$base/reporters-b.json"
+python -m pytest -q tests/test_additional_national_inventory.py tests/test_national_inventory.py
+```

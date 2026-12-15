@@ -96,8 +96,9 @@ def britain(window, manifest, file, raw):
     absent = pd.Series(False, index=native)
     if file["source_id"] == "gb/demand.json":
         values = demand_series(raw["result"]["records"]).reindex(native)
-        if values.isna().any():
-            raise ValueError("Incomplete NESO demand")
+        absent = values.isna()
+        if [t.isoformat() for t in native[absent]] != file.get("missing_native_starts", []):
+            raise ValueError("Different NESO demand coverage")
         rows = [observation(window, manifest, file, "ND", values, absent)]
         block = values.to_frame("Load")
     else:

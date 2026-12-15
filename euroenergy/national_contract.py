@@ -8,7 +8,7 @@ import pandas as pd
 
 from euroenergy.entsoe_evidence import STEP, _utc
 from euroenergy.history import COUNTRY_NAMES, GB_FUELS, OFFER_PRICES
-from euroenergy.national_periods import clock, periods
+from euroenergy.national_periods import clock, period
 from euroenergy.sources import replay_downloads
 
 
@@ -29,9 +29,9 @@ EXCLUDED_DERIVED = {"Residual load", "Renewable share of generation", "Renewable
 GB_LINKS = {"INTELEC", "INTEW", "INTFR", "INTGRNL", "INTIFA2", "INTIRL", "INTNED", "INTNEM", "INTNSL", "INTVKL"}
 
 
-@lru_cache(maxsize=7)
+@lru_cache(maxsize=11)
 def _requests(window):
-    span = periods(routing=True)[window]
+    span = period(window)
     return {f"{x.path.parent.name}/{x.path.name}": x for x in replay_downloads(
         Path("data"), span["calibration_start"], span["end_exclusive"])
         if x.path.parent.name != "grid" and (window == "march" or x.path.parent.name != "price")}

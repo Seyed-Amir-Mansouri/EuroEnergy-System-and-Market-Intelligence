@@ -1,0 +1,2316 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 16081,
+  "records_sha256": "ec2d6e8efbd1d6fb3093bbaad08cfe51502a362394712c17c7d99fafda7e87e3",
+  "records_by_field": {
+    "actual_generation_by_type": 56,
+    "actual_generation_by_unit": 132,
+    "actual_load": 80,
+    "carbon_price": 6,
+    "country_bilateral_import": 1650,
+    "country_generation": 3474,
+    "country_load": 373,
+    "country_reported_trade": 362,
+    "country_storage_withdrawal": 238,
+    "country_total_import": 374,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 112,
+    "day_ahead_price": 296,
+    "day_ahead_schedule": 340,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "external_net_import": 11,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 110,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 204,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "registered_generation_capacity": 56,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 13681,
+  "extension": {
+    "schema_version": 1,
+    "forecast_eligible": false,
+    "additional": {
+      "schema": "euroenergy.source/1",
+      "records": 2400,
+      "records_sha256": "f29f83e5c9334d910ae63ff6c5b7fe5a17765b93564df43c42668b2e14507f43",
+      "records_by_field": {
+        "country_bilateral_import": 600,
+        "country_generation": 1259,
+        "country_load": 135,
+        "country_reported_trade": 131,
+        "country_storage_withdrawal": 83,
+        "country_total_import": 136,
+        "day_ahead_schedule": 8,
+        "gb_interconnector": 40,
+        "metered_physical_flow": 8
+      },
+      "forecast_eligible_records": 0
+    },
+    "plans_sha256": {
+      "italian": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+      "external": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b"
+    },
+    "national_sha256": {
+      "late_november": "d57e3d53c1988414284e20791d5c4e256cc9893e05ff7ca35eedd4779b6964a1",
+      "may": "3e7703560e4396237287269e777fc736692c778601c1a4bb680cdce7d0fa58a6",
+      "winter_trade": "0a755c8be52bc16607df855446e635c19af741de5a7d5d348daf386d59077308",
+      "summer_trade": "f2bebfadca9b1005d22ad9426daf01d6d68d4edaa11345532de190f3de6a13eb"
+    },
+    "gb_check_sha256": "5cd3a0c289a65fd4feef4632ab8fefa8c24d6bcb284af7f496bfe74267e3f866",
+    "gb_inputs_sha256": "cd8d8b998dcd25466b53ec95416fe28625ac3e2a32f18b22e8539f48d20b4c51",
+    "trade_sha256": "62631b67f18bee72e5396632cdb3b43b497e5054fb342cc3c1d6622fe7ee4708",
+    "windows": {
+      "may": {
+        "calibration_start": "2026-05-11T00:00Z",
+        "start": "2026-05-18T00:00Z",
+        "end_exclusive": "2026-05-25T00:00Z",
+        "manifest_sha256": "8297cc2a4dcba9a8be842090a0eade5d0ac5d9a9eace7175d7614d12e8946177",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-05-11T00:00Z",
+              "end": "2026-05-25T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-05-11T00:00Z",
+              "end": "2026-05-25T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-05-11T00:00Z",
+              "end": "2026-05-25T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 595,
+          "records_sha256": "9710e34766c42a788ef8383506b9dfff73cf6a85346307911395426dcd1910c1",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 311,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 19,
+            "country_total_import": 34,
+            "day_ahead_schedule": 2,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 280,
+            "native_intervals": 304048,
+            "covered_quarters": 413965,
+            "absent_timestamp": 0,
+            "null_value": 2720,
+            "partial": 31
+          },
+          "country_load": {
+            "complete": 32,
+            "native_intervals": 30227,
+            "covered_quarters": 45680,
+            "absent_timestamp": 0,
+            "null_value": 13,
+            "partial": 2
+          },
+          "country_reported_trade": {
+            "complete": 33,
+            "native_intervals": 29568,
+            "covered_quarters": 44352,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_storage_withdrawal": {
+            "complete": 14,
+            "native_intervals": 19756,
+            "covered_quarters": 23452,
+            "absent_timestamp": 0,
+            "null_value": 2084,
+            "partial": 5
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 591
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 4,
+          "records_sha256": "1df12627b08f39026ef5e1e5409f39054e04f67d803aea88fcbd441e8f6b81ea",
+          "records_by_field": {
+            "day_ahead_schedule": 2,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 3.0,
+          "reciprocal_disagreements": {
+            "DE--SE": {
+              "quarters": 68,
+              "max_absolute_mw": 420.0,
+              "intervals": [
+                [
+                  "2026-05-23T06:45:00+00:00",
+                  "2026-05-23T15:15:00+00:00"
+                ],
+                [
+                  "2026-05-24T06:45:00+00:00",
+                  "2026-05-24T07:00:00+00:00"
+                ],
+                [
+                  "2026-05-24T07:15:00+00:00",
+                  "2026-05-24T15:30:00+00:00"
+                ]
+              ]
+            }
+          },
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "98a935f8174f773ee5feaae10d2eb2e53bccf3165b3d047a6249e0327598e24b",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 1,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.015745,
+                "mean_mw": 0.015745,
+                "max_absolute_mw": 10.580513
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.015745,
+                "mean_mw": 0.015745,
+                "max_absolute_mw": 10.580513
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.015745,
+                "mean_mw": 0.015745,
+                "max_absolute_mw": 10.580513
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 68,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 68
+              },
+              "nonzero_quarters": {
+                "A09": 227,
+                "A11": 229,
+                "DE": 227,
+                "SE": 159
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 40.422619,
+                "mean_mw": 40.422619,
+                "max_absolute_mw": 420.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.962798,
+                "mean_mw": -0.962798,
+                "max_absolute_mw": 10.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 41.385417,
+                "mean_mw": -41.385417,
+                "max_absolute_mw": 430.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 2.011061,
+                "mean_mw": 1.405806,
+                "max_absolute_mw": 63.235176
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 1.092518,
+                "mean_mw": 0.443009,
+                "max_absolute_mw": 63.235176
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 40.831288,
+                "mean_mw": -39.97961,
+                "max_absolute_mw": 419.105988
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22832,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "DK": {
+              "calibration_missing": 0,
+              "evaluation_missing": 12,
+              "interpolable_evaluation": 12,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-05-21T08:00:00+00:00",
+                  "2026-05-21T11:00:00+00:00"
+                ]
+              ]
+            },
+            "MD": {
+              "calibration_missing": 0,
+              "evaluation_missing": 4,
+              "interpolable_evaluation": 4,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-05-21T13:00:00+00:00",
+                  "2026-05-21T14:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 43999.475,
+            "EE/Fossil oil shale": 21470.25,
+            "EE/Other renewables": 0.0,
+            "ES/Other renewables": 10936.0,
+            "FI/Fossil peat": 4511.1,
+            "FI/Other renewables": 7360.325,
+            "HR/Other renewables": 5619.3,
+            "HU/Other renewables": 2522.975,
+            "IE/Fossil peat": 9259.0,
+            "NO/Other renewables": 9757.05,
+            "PL/Other renewables": 9815.65,
+            "SI/Other renewables": 1142.5,
+            "SK/Other renewables": 9047.7
+          },
+          "unmapped_generation_missing_quarters": {
+            "ES/Other renewables": 1,
+            "SI/Other renewables": 184
+          },
+          "observed_unmapped_mwh": 135441.325,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      },
+      "late_november": {
+        "calibration_start": "2026-11-16T00:00Z",
+        "start": "2026-11-23T00:00Z",
+        "end_exclusive": "2026-11-30T00:00Z",
+        "manifest_sha256": "8056a69a86b1ea327d0b9e08dde3107c5af64bec928d750d1eb8adcf155e6954",
+        "available_files_excluding_grid": 68,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-11-16T00:00Z",
+              "end": "2026-11-30T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-11-16T00:00Z",
+              "end": "2026-11-30T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/DK.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-11-16T00:00Z",
+              "end": "2026-11-30T00:00Z",
+              "country": "dk"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "DK",
+            "issue": "HTTP 404"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-11-16T00:00Z",
+              "end": "2026-11-30T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 31,
+          "Renewable share of load": 31,
+          "Residual load": 32
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 602,
+          "records_sha256": "60e180aadf29c09a0f2973700032edb45d8149622169d7f1c24c6edffc1b5370",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 315,
+            "country_load": 33,
+            "country_reported_trade": 32,
+            "country_storage_withdrawal": 24,
+            "country_total_import": 34,
+            "day_ahead_schedule": 2,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 284,
+            "native_intervals": 297953,
+            "covered_quarters": 415397,
+            "absent_timestamp": 0,
+            "null_value": 6463,
+            "partial": 29,
+            "empty": 2
+          },
+          "country_load": {
+            "partial": 3,
+            "native_intervals": 28650,
+            "covered_quarters": 43852,
+            "absent_timestamp": 240,
+            "null_value": 6,
+            "complete": 30
+          },
+          "country_reported_trade": {
+            "complete": 32,
+            "native_intervals": 28224,
+            "covered_quarters": 43008,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_storage_withdrawal": {
+            "complete": 21,
+            "native_intervals": 22641,
+            "covered_quarters": 29652,
+            "absent_timestamp": 0,
+            "null_value": 1887,
+            "partial": 3
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 598
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 4,
+          "records_sha256": "bcfa3ed790a244dd972e42663e58bef3f28f808f52246223d72be2301d50d93d",
+          "records_by_field": {
+            "day_ahead_schedule": 2,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 2.0,
+          "reciprocal_disagreements": {
+            "DE--SE": {
+              "quarters": 364,
+              "max_absolute_mw": 331.0,
+              "intervals": [
+                [
+                  "2026-11-16T08:30:00+00:00",
+                  "2026-11-16T09:00:00+00:00"
+                ],
+                [
+                  "2026-11-16T10:00:00+00:00",
+                  "2026-11-16T13:30:00+00:00"
+                ],
+                [
+                  "2026-11-16T14:00:00+00:00",
+                  "2026-11-16T14:45:00+00:00"
+                ],
+                [
+                  "2026-11-16T15:00:00+00:00",
+                  "2026-11-16T15:15:00+00:00"
+                ],
+                [
+                  "2026-11-17T06:00:00+00:00",
+                  "2026-11-17T06:45:00+00:00"
+                ],
+                [
+                  "2026-11-17T07:30:00+00:00",
+                  "2026-11-18T17:45:00+00:00"
+                ],
+                [
+                  "2026-11-18T18:00:00+00:00",
+                  "2026-11-18T18:45:00+00:00"
+                ],
+                [
+                  "2026-11-18T19:00:00+00:00",
+                  "2026-11-18T19:30:00+00:00"
+                ],
+                [
+                  "2026-11-18T20:15:00+00:00",
+                  "2026-11-18T20:30:00+00:00"
+                ],
+                [
+                  "2026-11-19T04:15:00+00:00",
+                  "2026-11-19T05:15:00+00:00"
+                ],
+                [
+                  "2026-11-19T05:30:00+00:00",
+                  "2026-11-19T06:30:00+00:00"
+                ],
+                [
+                  "2026-11-19T08:00:00+00:00",
+                  "2026-11-19T23:00:00+00:00"
+                ],
+                [
+                  "2026-11-24T10:00:00+00:00",
+                  "2026-11-24T13:00:00+00:00"
+                ],
+                [
+                  "2026-11-24T13:15:00+00:00",
+                  "2026-11-24T13:30:00+00:00"
+                ],
+                [
+                  "2026-11-24T14:15:00+00:00",
+                  "2026-11-24T14:30:00+00:00"
+                ],
+                [
+                  "2026-11-24T14:45:00+00:00",
+                  "2026-11-24T15:00:00+00:00"
+                ],
+                [
+                  "2026-11-25T02:45:00+00:00",
+                  "2026-11-25T03:00:00+00:00"
+                ],
+                [
+                  "2026-11-25T03:15:00+00:00",
+                  "2026-11-25T03:30:00+00:00"
+                ],
+                [
+                  "2026-11-25T04:45:00+00:00",
+                  "2026-11-25T07:00:00+00:00"
+                ],
+                [
+                  "2026-11-25T08:15:00+00:00",
+                  "2026-11-25T10:00:00+00:00"
+                ],
+                [
+                  "2026-11-25T15:00:00+00:00",
+                  "2026-11-25T17:00:00+00:00"
+                ],
+                [
+                  "2026-11-25T17:30:00+00:00",
+                  "2026-11-25T17:45:00+00:00"
+                ],
+                [
+                  "2026-11-25T18:00:00+00:00",
+                  "2026-11-25T18:45:00+00:00"
+                ],
+                [
+                  "2026-11-25T19:00:00+00:00",
+                  "2026-11-25T19:15:00+00:00"
+                ],
+                [
+                  "2026-11-25T19:45:00+00:00",
+                  "2026-11-25T20:00:00+00:00"
+                ],
+                [
+                  "2026-11-25T23:45:00+00:00",
+                  "2026-11-26T00:00:00+00:00"
+                ],
+                [
+                  "2026-11-26T03:00:00+00:00",
+                  "2026-11-26T03:15:00+00:00"
+                ],
+                [
+                  "2026-11-26T04:00:00+00:00",
+                  "2026-11-26T04:15:00+00:00"
+                ],
+                [
+                  "2026-11-26T05:00:00+00:00",
+                  "2026-11-26T14:00:00+00:00"
+                ],
+                [
+                  "2026-11-26T23:45:00+00:00",
+                  "2026-11-27T00:00:00+00:00"
+                ],
+                [
+                  "2026-11-27T07:30:00+00:00",
+                  "2026-11-27T17:45:00+00:00"
+                ],
+                [
+                  "2026-11-27T18:00:00+00:00",
+                  "2026-11-27T18:15:00+00:00"
+                ],
+                [
+                  "2026-11-27T19:15:00+00:00",
+                  "2026-11-27T19:30:00+00:00"
+                ]
+              ]
+            }
+          },
+          "total_checks_by_minutes": {
+            "15": 22848,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "767932db2731948a1352641e014ca42b48638a85a2d952b13a6705491afc9844",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 234,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 234
+              },
+              "nonzero_quarters": {
+                "A09": 471,
+                "A11": 506,
+                "DE": 462,
+                "SE": 228
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 59.502976,
+                "mean_mw": 59.502976,
+                "max_absolute_mw": 215.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 9.537202,
+                "mean_mw": -9.126488,
+                "max_absolute_mw": 102.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 68.864583,
+                "mean_mw": -68.629464,
+                "max_absolute_mw": 222.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 12.821628,
+                "mean_mw": 10.192584,
+                "max_absolute_mw": 113.415253
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 3.481192,
+                "mean_mw": 1.066096,
+                "max_absolute_mw": 52.899048
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 61.133599,
+                "mean_mw": -58.436881,
+                "max_absolute_mw": 213.939987
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 130,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 130
+              },
+              "nonzero_quarters": {
+                "A09": 379,
+                "A11": 409,
+                "DE": 339,
+                "SE": 209
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 37.032738,
+                "mean_mw": 37.032738,
+                "max_absolute_mw": 331.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 2.285714,
+                "mean_mw": -1.330357,
+                "max_absolute_mw": 24.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 38.744048,
+                "mean_mw": -38.363095,
+                "max_absolute_mw": 339.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 5.595345,
+                "mean_mw": 1.753389,
+                "max_absolute_mw": 48.209896
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 3.830438,
+                "mean_mw": 0.423032,
+                "max_absolute_mw": 48.209896
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 39.812192,
+                "mean_mw": -36.609706,
+                "max_absolute_mw": 330.909332
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 33,
+          "observed_evaluation_load_quarters": 21680,
+          "expected_evaluation_load_quarters": 22176,
+          "load_gaps_before_substitution": {
+            "GB": {
+              "calibration_missing": 0,
+              "evaluation_missing": 480,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 480,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-11-25T00:00:00+00:00",
+                  "2026-11-30T00:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-11-25T00:00:00+00:00",
+                  "2026-11-30T00:00:00+00:00"
+                ]
+              ]
+            },
+            "IE": {
+              "calibration_missing": 4,
+              "evaluation_missing": 0,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-11-17T10:00:00+00:00",
+                  "2026-11-17T11:00:00+00:00"
+                ]
+              ]
+            },
+            "MD": {
+              "calibration_missing": 0,
+              "evaluation_missing": 16,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 16,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-11-29T10:00:00+00:00",
+                  "2026-11-29T14:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-11-29T10:00:00+00:00",
+                  "2026-11-29T14:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 46823.3,
+            "EE/Fossil oil shale": 89910.325,
+            "EE/Other renewables": 7.8,
+            "ES/Other renewables": 9429.0,
+            "FI/Fossil peat": 42179.7,
+            "FI/Other renewables": 13881.0,
+            "HR/Other renewables": 5159.6,
+            "HU/Other renewables": 3899.025,
+            "IE/Fossil peat": 11667.6,
+            "NO/Other renewables": 9718.65,
+            "PL/Other renewables": 21524.45,
+            "SI/Other renewables": 1932.0,
+            "SK/Other renewables": 6766.7
+          },
+          "unmapped_generation_missing_quarters": {
+            "NO/Other renewables": 1
+          },
+          "observed_unmapped_mwh": 262899.15,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      },
+      "winter_trade": {
+        "calibration_start": "2026-01-12T00:00Z",
+        "start": "2026-01-19T00:00Z",
+        "end_exclusive": "2026-01-26T00:00Z",
+        "manifest_sha256": "4460503c681f361004d1452e859ed4f4829fed78b6c4c6c577c0bc31d612a0bb",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-01-12T00:00Z",
+              "end": "2026-01-26T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-01-12T00:00Z",
+              "end": "2026-01-26T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-01-12T00:00Z",
+              "end": "2026-01-26T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 602,
+          "records_sha256": "5ffe6b98e4bb989004ce32c583ccb6e84926ff35a985366603f1b8e809f24786",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 319,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 18,
+            "country_total_import": 34,
+            "day_ahead_schedule": 2,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 308,
+            "native_intervals": 312419,
+            "covered_quarters": 425636,
+            "absent_timestamp": 0,
+            "null_value": 3085,
+            "partial": 10,
+            "empty": 1
+          },
+          "country_load": {
+            "complete": 33,
+            "native_intervals": 30239,
+            "covered_quarters": 45692,
+            "absent_timestamp": 0,
+            "null_value": 1,
+            "partial": 1
+          },
+          "country_reported_trade": {
+            "complete": 33,
+            "native_intervals": 29568,
+            "covered_quarters": 44352,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_storage_withdrawal": {
+            "complete": 16,
+            "native_intervals": 18791,
+            "covered_quarters": 22487,
+            "absent_timestamp": 0,
+            "null_value": 1705,
+            "partial": 2
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 598
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 4,
+          "records_sha256": "f655dd811d93fd9a9c116d9356c9a431467971fe3fc185dfb1c5a5f5e887fd79",
+          "records_by_field": {
+            "day_ahead_schedule": 2,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 2.0,
+          "reciprocal_disagreements": {
+            "DE--SE": {
+              "quarters": 98,
+              "max_absolute_mw": 204.0,
+              "intervals": [
+                [
+                  "2026-01-12T05:15:00+00:00",
+                  "2026-01-12T16:00:00+00:00"
+                ],
+                [
+                  "2026-01-12T17:00:00+00:00",
+                  "2026-01-12T17:45:00+00:00"
+                ],
+                [
+                  "2026-01-20T07:45:00+00:00",
+                  "2026-01-20T15:00:00+00:00"
+                ],
+                [
+                  "2026-01-20T16:00:00+00:00",
+                  "2026-01-20T16:15:00+00:00"
+                ],
+                [
+                  "2026-01-20T17:00:00+00:00",
+                  "2026-01-20T18:00:00+00:00"
+                ],
+                [
+                  "2026-01-21T10:00:00+00:00",
+                  "2026-01-21T11:45:00+00:00"
+                ],
+                [
+                  "2026-01-22T09:15:00+00:00",
+                  "2026-01-22T09:30:00+00:00"
+                ],
+                [
+                  "2026-01-22T10:00:00+00:00",
+                  "2026-01-22T10:15:00+00:00"
+                ],
+                [
+                  "2026-01-22T10:45:00+00:00",
+                  "2026-01-22T13:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "a94c955f3d32ad843ef3de8481b44d72627cd6c5c6c7458034016297a1687674",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 46,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 46
+              },
+              "nonzero_quarters": {
+                "A09": 532,
+                "A11": 569,
+                "DE": 526,
+                "SE": 480
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 13.306548,
+                "mean_mw": 13.306548,
+                "max_absolute_mw": 204.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.622024,
+                "mean_mw": -0.395833,
+                "max_absolute_mw": 23.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 13.928571,
+                "mean_mw": -13.702381,
+                "max_absolute_mw": 209.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 4.56376,
+                "mean_mw": 2.041287,
+                "max_absolute_mw": 61.665485
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 4.175112,
+                "mean_mw": 1.645454,
+                "max_absolute_mw": 61.665485
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 17.307714,
+                "mean_mw": -11.661094,
+                "max_absolute_mw": 203.860657
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 52,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 52
+              },
+              "nonzero_quarters": {
+                "A09": 529,
+                "A11": 571,
+                "DE": 518,
+                "SE": 466
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 14.241071,
+                "mean_mw": 14.241071,
+                "max_absolute_mw": 204.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.63244,
+                "mean_mw": -0.346726,
+                "max_absolute_mw": 23.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 14.855655,
+                "mean_mw": -14.587798,
+                "max_absolute_mw": 209.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 5.135646,
+                "mean_mw": 1.788809,
+                "max_absolute_mw": 61.698528
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 4.872765,
+                "mean_mw": 1.442083,
+                "max_absolute_mw": 61.698528
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 18.338065,
+                "mean_mw": -12.798989,
+                "max_absolute_mw": 203.486084
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22844,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "MD": {
+              "calibration_missing": 0,
+              "evaluation_missing": 4,
+              "interpolable_evaluation": 4,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-01-23T11:00:00+00:00",
+                  "2026-01-23T12:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 45370.6,
+            "EE/Fossil oil shale": 64374.35,
+            "EE/Other renewables": 113.4,
+            "ES/Other renewables": 10691.0,
+            "FI/Fossil peat": 80735.6,
+            "FI/Other renewables": 13429.85,
+            "HR/Other renewables": 5869.2,
+            "HU/Other renewables": 2506.375,
+            "IE/Fossil peat": 7249.45,
+            "NO/Other renewables": 9441.875,
+            "PL/Other renewables": 11537.6,
+            "SK/Other renewables": 8998.2
+          },
+          "unmapped_generation_missing_quarters": {},
+          "observed_unmapped_mwh": 260317.5,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      },
+      "summer_trade": {
+        "calibration_start": "2026-07-13T00:00Z",
+        "start": "2026-07-20T00:00Z",
+        "end_exclusive": "2026-07-27T00:00Z",
+        "manifest_sha256": "1f1747cc1e42229bf3e3300b76de21270f41ccf822b9dbb4a674c75273001609",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-07-13T00:00Z",
+              "end": "2026-07-27T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-07-13T00:00Z",
+              "end": "2026-07-27T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-07-13T00:00Z",
+              "end": "2026-07-27T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 601,
+          "records_sha256": "b399f4be178396ab4f1d15b564592aa84742eb2adf3d49dd0be081df969fcc0d",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 314,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 22,
+            "country_total_import": 34,
+            "day_ahead_schedule": 2,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 308,
+            "native_intervals": 307461,
+            "covered_quarters": 419685,
+            "absent_timestamp": 0,
+            "null_value": 2331,
+            "partial": 6
+          },
+          "country_load": {
+            "complete": 34,
+            "native_intervals": 30240,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_reported_trade": {
+            "complete": 33,
+            "native_intervals": 29568,
+            "covered_quarters": 44352,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_storage_withdrawal": {
+            "complete": 19,
+            "native_intervals": 21706,
+            "covered_quarters": 27418,
+            "absent_timestamp": 0,
+            "null_value": 2150,
+            "partial": 3
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 597
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 4,
+          "records_sha256": "e39ceb6477c5dda5b44d78d061bb0c8792acef983fd23c0b9e1ff1aaae8610bf",
+          "records_by_field": {
+            "day_ahead_schedule": 2,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 3.0,
+          "reciprocal_disagreements": {},
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "ccd3483a65cf13d3568c5fb3f310b3c62dd35edb495b2110336fb6b0c2a029c8",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 0,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 0,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22848,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {},
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 44174.425,
+            "EE/Fossil oil shale": 2445.675,
+            "EE/Other renewables": 0.25,
+            "ES/Other renewables": 10789.0,
+            "FI/Fossil peat": 26.55,
+            "FI/Other renewables": 13.1,
+            "HR/Other renewables": 5103.8,
+            "HU/Other renewables": 2422.225,
+            "IE/Fossil peat": 493.9,
+            "NO/Other renewables": 9523.75,
+            "PL/Other renewables": 9724.375,
+            "SI/Other renewables": 1802.8,
+            "SK/Other renewables": 7327.1
+          },
+          "unmapped_generation_missing_quarters": {},
+          "observed_unmapped_mwh": 93846.95,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      }
+    },
+    "british": {
+      "may": {
+        "start_utc": "2026-05-11T00:00Z",
+        "end_exclusive_utc": "2026-05-25T00:00Z",
+        "manifest_sha256": "8297cc2a4dcba9a8be842090a0eade5d0ac5d9a9eace7175d7614d12e8946177",
+        "files_sha256": {
+          "gb/demand.json": "edec4afd5c147739933f3999976cf13b6d92f57b2808b97f2cd05327ee45d2a9",
+          "gb/generation.json": "16a70565afc913d5f5dded959b16669ca99bd6b0b608668c4f12fe6d55e54d54"
+        },
+        "native_half_hours": 672,
+        "repeated_local_half_hours": 0,
+        "mapped_fuel_codes": [
+          "BIOMASS",
+          "CCGT",
+          "COAL",
+          "NPSHYD",
+          "NUCLEAR",
+          "OCGT",
+          "OIL",
+          "OTHER",
+          "PS",
+          "WIND"
+        ],
+        "excluded_codes": [
+          "INTELEC",
+          "INTEW",
+          "INTFR",
+          "INTGRNL",
+          "INTIFA2",
+          "INTIRL",
+          "INTNED",
+          "INTNEM",
+          "INTNSL",
+          "INTVKL"
+        ],
+        "fuelhh_selected_rows": 13440,
+        "additional_versions": 0,
+        "published_after_interval_end": 0,
+        "late_publications": [],
+        "min_seconds_from_delivery_start": 1800,
+        "max_seconds_from_delivery_start": 1800,
+        "replay_quarters": 1344,
+        "replay_values": 13440,
+        "replay_mw_sha256": "35f83ebff45b7cdd7798d799ad8a9dc2fc20972358448f95f4d1b4c9305a3a25"
+      },
+      "late_november": {
+        "start_utc": "2026-11-16T00:00Z",
+        "end_exclusive_utc": "2026-11-30T00:00Z",
+        "manifest_sha256": "8056a69a86b1ea327d0b9e08dde3107c5af64bec928d750d1eb8adcf155e6954",
+        "files_sha256": {
+          "gb/demand.json": "765d0767bc9e9a7056c42b42a4743832a847ab19d9cbed6f3d92356710b79d91",
+          "gb/generation.json": "f4de66af8cb9aaaf6656dcde9e67ca52df07d2b6a43685373324c94436dc2876"
+        },
+        "native_half_hours": 672,
+        "repeated_local_half_hours": 0,
+        "mapped_fuel_codes": [
+          "BIOMASS",
+          "CCGT",
+          "COAL",
+          "NPSHYD",
+          "NUCLEAR",
+          "OCGT",
+          "OIL",
+          "OTHER",
+          "PS",
+          "WIND"
+        ],
+        "excluded_codes": [
+          "INTELEC",
+          "INTEW",
+          "INTFR",
+          "INTGRNL",
+          "INTIFA2",
+          "INTIRL",
+          "INTNED",
+          "INTNEM",
+          "INTNSL",
+          "INTVKL"
+        ],
+        "fuelhh_selected_rows": 13440,
+        "additional_versions": 0,
+        "published_after_interval_end": 0,
+        "late_publications": [],
+        "min_seconds_from_delivery_start": 1800,
+        "max_seconds_from_delivery_start": 1800,
+        "replay_quarters": null,
+        "replay_values": null,
+        "replay_mw_sha256": null,
+        "partial": {
+          "missing_demand_quarters": [
+            "2026-11-25T00:00:00+00:00",
+            "2026-11-25T00:15:00+00:00",
+            "2026-11-25T00:30:00+00:00",
+            "2026-11-25T00:45:00+00:00",
+            "2026-11-25T01:00:00+00:00",
+            "2026-11-25T01:15:00+00:00",
+            "2026-11-25T01:30:00+00:00",
+            "2026-11-25T01:45:00+00:00",
+            "2026-11-25T02:00:00+00:00",
+            "2026-11-25T02:15:00+00:00",
+            "2026-11-25T02:30:00+00:00",
+            "2026-11-25T02:45:00+00:00",
+            "2026-11-25T03:00:00+00:00",
+            "2026-11-25T03:15:00+00:00",
+            "2026-11-25T03:30:00+00:00",
+            "2026-11-25T03:45:00+00:00",
+            "2026-11-25T04:00:00+00:00",
+            "2026-11-25T04:15:00+00:00",
+            "2026-11-25T04:30:00+00:00",
+            "2026-11-25T04:45:00+00:00",
+            "2026-11-25T05:00:00+00:00",
+            "2026-11-25T05:15:00+00:00",
+            "2026-11-25T05:30:00+00:00",
+            "2026-11-25T05:45:00+00:00",
+            "2026-11-25T06:00:00+00:00",
+            "2026-11-25T06:15:00+00:00",
+            "2026-11-25T06:30:00+00:00",
+            "2026-11-25T06:45:00+00:00",
+            "2026-11-25T07:00:00+00:00",
+            "2026-11-25T07:15:00+00:00",
+            "2026-11-25T07:30:00+00:00",
+            "2026-11-25T07:45:00+00:00",
+            "2026-11-25T08:00:00+00:00",
+            "2026-11-25T08:15:00+00:00",
+            "2026-11-25T08:30:00+00:00",
+            "2026-11-25T08:45:00+00:00",
+            "2026-11-25T09:00:00+00:00",
+            "2026-11-25T09:15:00+00:00",
+            "2026-11-25T09:30:00+00:00",
+            "2026-11-25T09:45:00+00:00",
+            "2026-11-25T10:00:00+00:00",
+            "2026-11-25T10:15:00+00:00",
+            "2026-11-25T10:30:00+00:00",
+            "2026-11-25T10:45:00+00:00",
+            "2026-11-25T11:00:00+00:00",
+            "2026-11-25T11:15:00+00:00",
+            "2026-11-25T11:30:00+00:00",
+            "2026-11-25T11:45:00+00:00",
+            "2026-11-25T12:00:00+00:00",
+            "2026-11-25T12:15:00+00:00",
+            "2026-11-25T12:30:00+00:00",
+            "2026-11-25T12:45:00+00:00",
+            "2026-11-25T13:00:00+00:00",
+            "2026-11-25T13:15:00+00:00",
+            "2026-11-25T13:30:00+00:00",
+            "2026-11-25T13:45:00+00:00",
+            "2026-11-25T14:00:00+00:00",
+            "2026-11-25T14:15:00+00:00",
+            "2026-11-25T14:30:00+00:00",
+            "2026-11-25T14:45:00+00:00",
+            "2026-11-25T15:00:00+00:00",
+            "2026-11-25T15:15:00+00:00",
+            "2026-11-25T15:30:00+00:00",
+            "2026-11-25T15:45:00+00:00",
+            "2026-11-25T16:00:00+00:00",
+            "2026-11-25T16:15:00+00:00",
+            "2026-11-25T16:30:00+00:00",
+            "2026-11-25T16:45:00+00:00",
+            "2026-11-25T17:00:00+00:00",
+            "2026-11-25T17:15:00+00:00",
+            "2026-11-25T17:30:00+00:00",
+            "2026-11-25T17:45:00+00:00",
+            "2026-11-25T18:00:00+00:00",
+            "2026-11-25T18:15:00+00:00",
+            "2026-11-25T18:30:00+00:00",
+            "2026-11-25T18:45:00+00:00",
+            "2026-11-25T19:00:00+00:00",
+            "2026-11-25T19:15:00+00:00",
+            "2026-11-25T19:30:00+00:00",
+            "2026-11-25T19:45:00+00:00",
+            "2026-11-25T20:00:00+00:00",
+            "2026-11-25T20:15:00+00:00",
+            "2026-11-25T20:30:00+00:00",
+            "2026-11-25T20:45:00+00:00",
+            "2026-11-25T21:00:00+00:00",
+            "2026-11-25T21:15:00+00:00",
+            "2026-11-25T21:30:00+00:00",
+            "2026-11-25T21:45:00+00:00",
+            "2026-11-25T22:00:00+00:00",
+            "2026-11-25T22:15:00+00:00",
+            "2026-11-25T22:30:00+00:00",
+            "2026-11-25T22:45:00+00:00",
+            "2026-11-25T23:00:00+00:00",
+            "2026-11-25T23:15:00+00:00",
+            "2026-11-25T23:30:00+00:00",
+            "2026-11-25T23:45:00+00:00",
+            "2026-11-26T00:00:00+00:00",
+            "2026-11-26T00:15:00+00:00",
+            "2026-11-26T00:30:00+00:00",
+            "2026-11-26T00:45:00+00:00",
+            "2026-11-26T01:00:00+00:00",
+            "2026-11-26T01:15:00+00:00",
+            "2026-11-26T01:30:00+00:00",
+            "2026-11-26T01:45:00+00:00",
+            "2026-11-26T02:00:00+00:00",
+            "2026-11-26T02:15:00+00:00",
+            "2026-11-26T02:30:00+00:00",
+            "2026-11-26T02:45:00+00:00",
+            "2026-11-26T03:00:00+00:00",
+            "2026-11-26T03:15:00+00:00",
+            "2026-11-26T03:30:00+00:00",
+            "2026-11-26T03:45:00+00:00",
+            "2026-11-26T04:00:00+00:00",
+            "2026-11-26T04:15:00+00:00",
+            "2026-11-26T04:30:00+00:00",
+            "2026-11-26T04:45:00+00:00",
+            "2026-11-26T05:00:00+00:00",
+            "2026-11-26T05:15:00+00:00",
+            "2026-11-26T05:30:00+00:00",
+            "2026-11-26T05:45:00+00:00",
+            "2026-11-26T06:00:00+00:00",
+            "2026-11-26T06:15:00+00:00",
+            "2026-11-26T06:30:00+00:00",
+            "2026-11-26T06:45:00+00:00",
+            "2026-11-26T07:00:00+00:00",
+            "2026-11-26T07:15:00+00:00",
+            "2026-11-26T07:30:00+00:00",
+            "2026-11-26T07:45:00+00:00",
+            "2026-11-26T08:00:00+00:00",
+            "2026-11-26T08:15:00+00:00",
+            "2026-11-26T08:30:00+00:00",
+            "2026-11-26T08:45:00+00:00",
+            "2026-11-26T09:00:00+00:00",
+            "2026-11-26T09:15:00+00:00",
+            "2026-11-26T09:30:00+00:00",
+            "2026-11-26T09:45:00+00:00",
+            "2026-11-26T10:00:00+00:00",
+            "2026-11-26T10:15:00+00:00",
+            "2026-11-26T10:30:00+00:00",
+            "2026-11-26T10:45:00+00:00",
+            "2026-11-26T11:00:00+00:00",
+            "2026-11-26T11:15:00+00:00",
+            "2026-11-26T11:30:00+00:00",
+            "2026-11-26T11:45:00+00:00",
+            "2026-11-26T12:00:00+00:00",
+            "2026-11-26T12:15:00+00:00",
+            "2026-11-26T12:30:00+00:00",
+            "2026-11-26T12:45:00+00:00",
+            "2026-11-26T13:00:00+00:00",
+            "2026-11-26T13:15:00+00:00",
+            "2026-11-26T13:30:00+00:00",
+            "2026-11-26T13:45:00+00:00",
+            "2026-11-26T14:00:00+00:00",
+            "2026-11-26T14:15:00+00:00",
+            "2026-11-26T14:30:00+00:00",
+            "2026-11-26T14:45:00+00:00",
+            "2026-11-26T15:00:00+00:00",
+            "2026-11-26T15:15:00+00:00",
+            "2026-11-26T15:30:00+00:00",
+            "2026-11-26T15:45:00+00:00",
+            "2026-11-26T16:00:00+00:00",
+            "2026-11-26T16:15:00+00:00",
+            "2026-11-26T16:30:00+00:00",
+            "2026-11-26T16:45:00+00:00",
+            "2026-11-26T17:00:00+00:00",
+            "2026-11-26T17:15:00+00:00",
+            "2026-11-26T17:30:00+00:00",
+            "2026-11-26T17:45:00+00:00",
+            "2026-11-26T18:00:00+00:00",
+            "2026-11-26T18:15:00+00:00",
+            "2026-11-26T18:30:00+00:00",
+            "2026-11-26T18:45:00+00:00",
+            "2026-11-26T19:00:00+00:00",
+            "2026-11-26T19:15:00+00:00",
+            "2026-11-26T19:30:00+00:00",
+            "2026-11-26T19:45:00+00:00",
+            "2026-11-26T20:00:00+00:00",
+            "2026-11-26T20:15:00+00:00",
+            "2026-11-26T20:30:00+00:00",
+            "2026-11-26T20:45:00+00:00",
+            "2026-11-26T21:00:00+00:00",
+            "2026-11-26T21:15:00+00:00",
+            "2026-11-26T21:30:00+00:00",
+            "2026-11-26T21:45:00+00:00",
+            "2026-11-26T22:00:00+00:00",
+            "2026-11-26T22:15:00+00:00",
+            "2026-11-26T22:30:00+00:00",
+            "2026-11-26T22:45:00+00:00",
+            "2026-11-26T23:00:00+00:00",
+            "2026-11-26T23:15:00+00:00",
+            "2026-11-26T23:30:00+00:00",
+            "2026-11-26T23:45:00+00:00",
+            "2026-11-27T00:00:00+00:00",
+            "2026-11-27T00:15:00+00:00",
+            "2026-11-27T00:30:00+00:00",
+            "2026-11-27T00:45:00+00:00",
+            "2026-11-27T01:00:00+00:00",
+            "2026-11-27T01:15:00+00:00",
+            "2026-11-27T01:30:00+00:00",
+            "2026-11-27T01:45:00+00:00",
+            "2026-11-27T02:00:00+00:00",
+            "2026-11-27T02:15:00+00:00",
+            "2026-11-27T02:30:00+00:00",
+            "2026-11-27T02:45:00+00:00",
+            "2026-11-27T03:00:00+00:00",
+            "2026-11-27T03:15:00+00:00",
+            "2026-11-27T03:30:00+00:00",
+            "2026-11-27T03:45:00+00:00",
+            "2026-11-27T04:00:00+00:00",
+            "2026-11-27T04:15:00+00:00",
+            "2026-11-27T04:30:00+00:00",
+            "2026-11-27T04:45:00+00:00",
+            "2026-11-27T05:00:00+00:00",
+            "2026-11-27T05:15:00+00:00",
+            "2026-11-27T05:30:00+00:00",
+            "2026-11-27T05:45:00+00:00",
+            "2026-11-27T06:00:00+00:00",
+            "2026-11-27T06:15:00+00:00",
+            "2026-11-27T06:30:00+00:00",
+            "2026-11-27T06:45:00+00:00",
+            "2026-11-27T07:00:00+00:00",
+            "2026-11-27T07:15:00+00:00",
+            "2026-11-27T07:30:00+00:00",
+            "2026-11-27T07:45:00+00:00",
+            "2026-11-27T08:00:00+00:00",
+            "2026-11-27T08:15:00+00:00",
+            "2026-11-27T08:30:00+00:00",
+            "2026-11-27T08:45:00+00:00",
+            "2026-11-27T09:00:00+00:00",
+            "2026-11-27T09:15:00+00:00",
+            "2026-11-27T09:30:00+00:00",
+            "2026-11-27T09:45:00+00:00",
+            "2026-11-27T10:00:00+00:00",
+            "2026-11-27T10:15:00+00:00",
+            "2026-11-27T10:30:00+00:00",
+            "2026-11-27T10:45:00+00:00",
+            "2026-11-27T11:00:00+00:00",
+            "2026-11-27T11:15:00+00:00",
+            "2026-11-27T11:30:00+00:00",
+            "2026-11-27T11:45:00+00:00",
+            "2026-11-27T12:00:00+00:00",
+            "2026-11-27T12:15:00+00:00",
+            "2026-11-27T12:30:00+00:00",
+            "2026-11-27T12:45:00+00:00",
+            "2026-11-27T13:00:00+00:00",
+            "2026-11-27T13:15:00+00:00",
+            "2026-11-27T13:30:00+00:00",
+            "2026-11-27T13:45:00+00:00",
+            "2026-11-27T14:00:00+00:00",
+            "2026-11-27T14:15:00+00:00",
+            "2026-11-27T14:30:00+00:00",
+            "2026-11-27T14:45:00+00:00",
+            "2026-11-27T15:00:00+00:00",
+            "2026-11-27T15:15:00+00:00",
+            "2026-11-27T15:30:00+00:00",
+            "2026-11-27T15:45:00+00:00",
+            "2026-11-27T16:00:00+00:00",
+            "2026-11-27T16:15:00+00:00",
+            "2026-11-27T16:30:00+00:00",
+            "2026-11-27T16:45:00+00:00",
+            "2026-11-27T17:00:00+00:00",
+            "2026-11-27T17:15:00+00:00",
+            "2026-11-27T17:30:00+00:00",
+            "2026-11-27T17:45:00+00:00",
+            "2026-11-27T18:00:00+00:00",
+            "2026-11-27T18:15:00+00:00",
+            "2026-11-27T18:30:00+00:00",
+            "2026-11-27T18:45:00+00:00",
+            "2026-11-27T19:00:00+00:00",
+            "2026-11-27T19:15:00+00:00",
+            "2026-11-27T19:30:00+00:00",
+            "2026-11-27T19:45:00+00:00",
+            "2026-11-27T20:00:00+00:00",
+            "2026-11-27T20:15:00+00:00",
+            "2026-11-27T20:30:00+00:00",
+            "2026-11-27T20:45:00+00:00",
+            "2026-11-27T21:00:00+00:00",
+            "2026-11-27T21:15:00+00:00",
+            "2026-11-27T21:30:00+00:00",
+            "2026-11-27T21:45:00+00:00",
+            "2026-11-27T22:00:00+00:00",
+            "2026-11-27T22:15:00+00:00",
+            "2026-11-27T22:30:00+00:00",
+            "2026-11-27T22:45:00+00:00",
+            "2026-11-27T23:00:00+00:00",
+            "2026-11-27T23:15:00+00:00",
+            "2026-11-27T23:30:00+00:00",
+            "2026-11-27T23:45:00+00:00",
+            "2026-11-28T00:00:00+00:00",
+            "2026-11-28T00:15:00+00:00",
+            "2026-11-28T00:30:00+00:00",
+            "2026-11-28T00:45:00+00:00",
+            "2026-11-28T01:00:00+00:00",
+            "2026-11-28T01:15:00+00:00",
+            "2026-11-28T01:30:00+00:00",
+            "2026-11-28T01:45:00+00:00",
+            "2026-11-28T02:00:00+00:00",
+            "2026-11-28T02:15:00+00:00",
+            "2026-11-28T02:30:00+00:00",
+            "2026-11-28T02:45:00+00:00",
+            "2026-11-28T03:00:00+00:00",
+            "2026-11-28T03:15:00+00:00",
+            "2026-11-28T03:30:00+00:00",
+            "2026-11-28T03:45:00+00:00",
+            "2026-11-28T04:00:00+00:00",
+            "2026-11-28T04:15:00+00:00",
+            "2026-11-28T04:30:00+00:00",
+            "2026-11-28T04:45:00+00:00",
+            "2026-11-28T05:00:00+00:00",
+            "2026-11-28T05:15:00+00:00",
+            "2026-11-28T05:30:00+00:00",
+            "2026-11-28T05:45:00+00:00",
+            "2026-11-28T06:00:00+00:00",
+            "2026-11-28T06:15:00+00:00",
+            "2026-11-28T06:30:00+00:00",
+            "2026-11-28T06:45:00+00:00",
+            "2026-11-28T07:00:00+00:00",
+            "2026-11-28T07:15:00+00:00",
+            "2026-11-28T07:30:00+00:00",
+            "2026-11-28T07:45:00+00:00",
+            "2026-11-28T08:00:00+00:00",
+            "2026-11-28T08:15:00+00:00",
+            "2026-11-28T08:30:00+00:00",
+            "2026-11-28T08:45:00+00:00",
+            "2026-11-28T09:00:00+00:00",
+            "2026-11-28T09:15:00+00:00",
+            "2026-11-28T09:30:00+00:00",
+            "2026-11-28T09:45:00+00:00",
+            "2026-11-28T10:00:00+00:00",
+            "2026-11-28T10:15:00+00:00",
+            "2026-11-28T10:30:00+00:00",
+            "2026-11-28T10:45:00+00:00",
+            "2026-11-28T11:00:00+00:00",
+            "2026-11-28T11:15:00+00:00",
+            "2026-11-28T11:30:00+00:00",
+            "2026-11-28T11:45:00+00:00",
+            "2026-11-28T12:00:00+00:00",
+            "2026-11-28T12:15:00+00:00",
+            "2026-11-28T12:30:00+00:00",
+            "2026-11-28T12:45:00+00:00",
+            "2026-11-28T13:00:00+00:00",
+            "2026-11-28T13:15:00+00:00",
+            "2026-11-28T13:30:00+00:00",
+            "2026-11-28T13:45:00+00:00",
+            "2026-11-28T14:00:00+00:00",
+            "2026-11-28T14:15:00+00:00",
+            "2026-11-28T14:30:00+00:00",
+            "2026-11-28T14:45:00+00:00",
+            "2026-11-28T15:00:00+00:00",
+            "2026-11-28T15:15:00+00:00",
+            "2026-11-28T15:30:00+00:00",
+            "2026-11-28T15:45:00+00:00",
+            "2026-11-28T16:00:00+00:00",
+            "2026-11-28T16:15:00+00:00",
+            "2026-11-28T16:30:00+00:00",
+            "2026-11-28T16:45:00+00:00",
+            "2026-11-28T17:00:00+00:00",
+            "2026-11-28T17:15:00+00:00",
+            "2026-11-28T17:30:00+00:00",
+            "2026-11-28T17:45:00+00:00",
+            "2026-11-28T18:00:00+00:00",
+            "2026-11-28T18:15:00+00:00",
+            "2026-11-28T18:30:00+00:00",
+            "2026-11-28T18:45:00+00:00",
+            "2026-11-28T19:00:00+00:00",
+            "2026-11-28T19:15:00+00:00",
+            "2026-11-28T19:30:00+00:00",
+            "2026-11-28T19:45:00+00:00",
+            "2026-11-28T20:00:00+00:00",
+            "2026-11-28T20:15:00+00:00",
+            "2026-11-28T20:30:00+00:00",
+            "2026-11-28T20:45:00+00:00",
+            "2026-11-28T21:00:00+00:00",
+            "2026-11-28T21:15:00+00:00",
+            "2026-11-28T21:30:00+00:00",
+            "2026-11-28T21:45:00+00:00",
+            "2026-11-28T22:00:00+00:00",
+            "2026-11-28T22:15:00+00:00",
+            "2026-11-28T22:30:00+00:00",
+            "2026-11-28T22:45:00+00:00",
+            "2026-11-28T23:00:00+00:00",
+            "2026-11-28T23:15:00+00:00",
+            "2026-11-28T23:30:00+00:00",
+            "2026-11-28T23:45:00+00:00",
+            "2026-11-29T00:00:00+00:00",
+            "2026-11-29T00:15:00+00:00",
+            "2026-11-29T00:30:00+00:00",
+            "2026-11-29T00:45:00+00:00",
+            "2026-11-29T01:00:00+00:00",
+            "2026-11-29T01:15:00+00:00",
+            "2026-11-29T01:30:00+00:00",
+            "2026-11-29T01:45:00+00:00",
+            "2026-11-29T02:00:00+00:00",
+            "2026-11-29T02:15:00+00:00",
+            "2026-11-29T02:30:00+00:00",
+            "2026-11-29T02:45:00+00:00",
+            "2026-11-29T03:00:00+00:00",
+            "2026-11-29T03:15:00+00:00",
+            "2026-11-29T03:30:00+00:00",
+            "2026-11-29T03:45:00+00:00",
+            "2026-11-29T04:00:00+00:00",
+            "2026-11-29T04:15:00+00:00",
+            "2026-11-29T04:30:00+00:00",
+            "2026-11-29T04:45:00+00:00",
+            "2026-11-29T05:00:00+00:00",
+            "2026-11-29T05:15:00+00:00",
+            "2026-11-29T05:30:00+00:00",
+            "2026-11-29T05:45:00+00:00",
+            "2026-11-29T06:00:00+00:00",
+            "2026-11-29T06:15:00+00:00",
+            "2026-11-29T06:30:00+00:00",
+            "2026-11-29T06:45:00+00:00",
+            "2026-11-29T07:00:00+00:00",
+            "2026-11-29T07:15:00+00:00",
+            "2026-11-29T07:30:00+00:00",
+            "2026-11-29T07:45:00+00:00",
+            "2026-11-29T08:00:00+00:00",
+            "2026-11-29T08:15:00+00:00",
+            "2026-11-29T08:30:00+00:00",
+            "2026-11-29T08:45:00+00:00",
+            "2026-11-29T09:00:00+00:00",
+            "2026-11-29T09:15:00+00:00",
+            "2026-11-29T09:30:00+00:00",
+            "2026-11-29T09:45:00+00:00",
+            "2026-11-29T10:00:00+00:00",
+            "2026-11-29T10:15:00+00:00",
+            "2026-11-29T10:30:00+00:00",
+            "2026-11-29T10:45:00+00:00",
+            "2026-11-29T11:00:00+00:00",
+            "2026-11-29T11:15:00+00:00",
+            "2026-11-29T11:30:00+00:00",
+            "2026-11-29T11:45:00+00:00",
+            "2026-11-29T12:00:00+00:00",
+            "2026-11-29T12:15:00+00:00",
+            "2026-11-29T12:30:00+00:00",
+            "2026-11-29T12:45:00+00:00",
+            "2026-11-29T13:00:00+00:00",
+            "2026-11-29T13:15:00+00:00",
+            "2026-11-29T13:30:00+00:00",
+            "2026-11-29T13:45:00+00:00",
+            "2026-11-29T14:00:00+00:00",
+            "2026-11-29T14:15:00+00:00",
+            "2026-11-29T14:30:00+00:00",
+            "2026-11-29T14:45:00+00:00",
+            "2026-11-29T15:00:00+00:00",
+            "2026-11-29T15:15:00+00:00",
+            "2026-11-29T15:30:00+00:00",
+            "2026-11-29T15:45:00+00:00",
+            "2026-11-29T16:00:00+00:00",
+            "2026-11-29T16:15:00+00:00",
+            "2026-11-29T16:30:00+00:00",
+            "2026-11-29T16:45:00+00:00",
+            "2026-11-29T17:00:00+00:00",
+            "2026-11-29T17:15:00+00:00",
+            "2026-11-29T17:30:00+00:00",
+            "2026-11-29T17:45:00+00:00",
+            "2026-11-29T18:00:00+00:00",
+            "2026-11-29T18:15:00+00:00",
+            "2026-11-29T18:30:00+00:00",
+            "2026-11-29T18:45:00+00:00",
+            "2026-11-29T19:00:00+00:00",
+            "2026-11-29T19:15:00+00:00",
+            "2026-11-29T19:30:00+00:00",
+            "2026-11-29T19:45:00+00:00",
+            "2026-11-29T20:00:00+00:00",
+            "2026-11-29T20:15:00+00:00",
+            "2026-11-29T20:30:00+00:00",
+            "2026-11-29T20:45:00+00:00",
+            "2026-11-29T21:00:00+00:00",
+            "2026-11-29T21:15:00+00:00",
+            "2026-11-29T21:30:00+00:00",
+            "2026-11-29T21:45:00+00:00",
+            "2026-11-29T22:00:00+00:00",
+            "2026-11-29T22:15:00+00:00",
+            "2026-11-29T22:30:00+00:00",
+            "2026-11-29T22:45:00+00:00",
+            "2026-11-29T23:00:00+00:00",
+            "2026-11-29T23:15:00+00:00",
+            "2026-11-29T23:30:00+00:00",
+            "2026-11-29T23:45:00+00:00"
+          ],
+          "observed_mw_sha256": {
+            "Load": "583a308f51c49ae4d907c28ece5b3f16f72d6a23d9019b3689a36f59b20b53b8",
+            "Biomass": "7940e43082f28e1b74f3a862429a4a9b715e204c919fc1c877d99858ba5babce",
+            "Fossil gas": "bb02281a8991ebbea149068b642422df7d33d3332e2f991069a710464cd918b7",
+            "Fossil hard coal": "c760297cce3dfe54cec5889b1467022a8c9d45021b2e6fca9e4e9fa5f9f65a1d",
+            "Fossil oil": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+            "Hydro Run-of-River": "8a09b4850147a554bccf7419da03305e4289875339006c2368fb84b9267f38f4",
+            "Hydro pumped storage": "90ffc33ae9139dfa26d5a2b4bc8e189af55058e95a215e54052d4bb171da9d0a",
+            "Nuclear": "7caa0911f70b5f79e8913796a20674e17fe61c5f4ba8141ca1c09207241af88e",
+            "Others": "e2930011558a169331c82d0c423b26fcfc2af633acdef0d8626721750d2887e7",
+            "Wind onshore": "6d82024d916eb98e9ed56d9f6a3bdfe4a8c3ba2f9c5d6a27be6f54f271a65e17"
+          }
+        },
+        "observed_demand_half_hours": 432
+      },
+      "winter_trade": {
+        "start_utc": "2026-01-12T00:00Z",
+        "end_exclusive_utc": "2026-01-26T00:00Z",
+        "manifest_sha256": "4460503c681f361004d1452e859ed4f4829fed78b6c4c6c577c0bc31d612a0bb",
+        "files_sha256": {
+          "gb/demand.json": "6548720681c85ad0a11be8492d4e726060ec9ded5256cd1f9c0c12d41b6c2210",
+          "gb/generation.json": "1c52bc7ee2ef43ed95f8f0689a7ca10076b29a0efc73fe76a2add4d18980abab"
+        },
+        "native_half_hours": 672,
+        "repeated_local_half_hours": 0,
+        "mapped_fuel_codes": [
+          "BIOMASS",
+          "CCGT",
+          "COAL",
+          "NPSHYD",
+          "NUCLEAR",
+          "OCGT",
+          "OIL",
+          "OTHER",
+          "PS",
+          "WIND"
+        ],
+        "excluded_codes": [
+          "INTELEC",
+          "INTEW",
+          "INTFR",
+          "INTGRNL",
+          "INTIFA2",
+          "INTIRL",
+          "INTNED",
+          "INTNEM",
+          "INTNSL",
+          "INTVKL"
+        ],
+        "fuelhh_selected_rows": 13440,
+        "additional_versions": 0,
+        "published_after_interval_end": 80,
+        "late_publications": [
+          {
+            "delivery_start_utc": "2026-01-15T10:00:00+00:00",
+            "rows": 20,
+            "earliest_utc": "2026-01-15T12:25:00+00:00",
+            "latest_utc": "2026-01-15T12:25:00+00:00"
+          },
+          {
+            "delivery_start_utc": "2026-01-15T10:30:00+00:00",
+            "rows": 20,
+            "earliest_utc": "2026-01-15T12:26:00+00:00",
+            "latest_utc": "2026-01-15T12:26:00+00:00"
+          },
+          {
+            "delivery_start_utc": "2026-01-15T11:00:00+00:00",
+            "rows": 20,
+            "earliest_utc": "2026-01-15T12:26:00+00:00",
+            "latest_utc": "2026-01-15T12:26:00+00:00"
+          },
+          {
+            "delivery_start_utc": "2026-01-15T11:30:00+00:00",
+            "rows": 20,
+            "earliest_utc": "2026-01-15T12:26:00+00:00",
+            "latest_utc": "2026-01-15T12:26:00+00:00"
+          }
+        ],
+        "min_seconds_from_delivery_start": 1800,
+        "max_seconds_from_delivery_start": 8700,
+        "replay_quarters": 1344,
+        "replay_values": 13440,
+        "replay_mw_sha256": "38db5394857cd9c54bc8137eed29d13d53922a18a12f4bcde822366fe817e4e5"
+      },
+      "summer_trade": {
+        "start_utc": "2026-07-13T00:00Z",
+        "end_exclusive_utc": "2026-07-27T00:00Z",
+        "manifest_sha256": "1f1747cc1e42229bf3e3300b76de21270f41ccf822b9dbb4a674c75273001609",
+        "files_sha256": {
+          "gb/demand.json": "ea9a2f492fa5f057c6e7bcdafa3f8991779fd4cdc64bca9a9534b1d9949daa17",
+          "gb/generation.json": "9d0fc32e92709227aa0d04ca4bf846867b113535481d459426c00868fbfc2dc9"
+        },
+        "native_half_hours": 672,
+        "repeated_local_half_hours": 0,
+        "mapped_fuel_codes": [
+          "BIOMASS",
+          "CCGT",
+          "COAL",
+          "NPSHYD",
+          "NUCLEAR",
+          "OCGT",
+          "OIL",
+          "OTHER",
+          "PS",
+          "WIND"
+        ],
+        "excluded_codes": [
+          "INTELEC",
+          "INTEW",
+          "INTFR",
+          "INTGRNL",
+          "INTIFA2",
+          "INTIRL",
+          "INTNED",
+          "INTNEM",
+          "INTNSL",
+          "INTVKL"
+        ],
+        "fuelhh_selected_rows": 13440,
+        "additional_versions": 0,
+        "published_after_interval_end": 0,
+        "late_publications": [],
+        "min_seconds_from_delivery_start": 1800,
+        "max_seconds_from_delivery_start": 1800,
+        "replay_quarters": 1344,
+        "replay_values": 13440,
+        "replay_mw_sha256": "f94f3452ffa4c4ef529ff60f3585117fde9e7e582ce0dad9e24b4c33089d16c2"
+      }
+    },
+    "preceding_records_sha256": "ac16367297d17bef0c8feb3203ade37c7480992ff982bb87d1acac6e4d3b0264"
+  },
+  "entsoe": {
+    "documents": 1095,
+    "unique_delivery_scopes": 1071,
+    "canonical_records_sha256": "f99ccac1b23fceac14b181bc46103d7dc8340c04884b1b24fa7c4cec9bb8ebce"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

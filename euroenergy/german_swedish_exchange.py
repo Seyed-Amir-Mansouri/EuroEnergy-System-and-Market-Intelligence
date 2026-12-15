@@ -10,7 +10,7 @@ import pandas as pd
 
 from euroenergy import entsoe_evidence as api
 from euroenergy.entsoe_schedule import API_URL, STEP, _read_direction
-from euroenergy.national_periods import clock, periods
+from euroenergy.national_periods import additional_periods, clock, periods
 from euroenergy.nordic_meter_panel import _direction
 from euroenergy.source_contract import VERSION
 from euroenergy.sources import _sha256
@@ -37,14 +37,17 @@ def _header(window):
             "study": window, "unit": "MW", "areas": list(LINK)}
 
 
-def acquire(output, *, routing=False):
+def acquire(output, *, routing=False, additional=False):
     from euroenergy.routing_plan import read_routing_plan
 
+    if routing and additional:
+        raise ValueError("Select one group of national comparison periods")
+    windows = additional_periods() if additional else read_routing_plan()["windows"] if routing else periods()
     key = os.environ.get("ENTSOE_API_KEY")
     if not key:
         raise ValueError("Set ENTSOE_API_KEY for the directional exchange archive")
     output.mkdir(parents=True, exist_ok=False)
-    for window in (read_routing_plan()["windows"] if routing else periods()):
+    for window in windows:
         queries = [(k, q) for k, q in requests_for(window).items()
                    if window not in EXISTING or q["documentType"] == "A11"]
         folder = output / window
@@ -56,6 +59,10 @@ def acquire(output, *, routing=False):
 
 # New meter and schedule receipts. The three reused A09 pairs must match the preceding inventory.
 RECEIPTS = {
+    "may": "4168be769167a62ddace21b4ba17d8840ce4c1f0c65e1932730ccf9be326e060",
+    "late_november": "c9be40e0e5f7e2918ededf3a5a600f6e1ea62701d07a4334e5c778956bf4c2e0",
+    "winter_trade": "9ed5409edb9052bd2482ff384f0f845976f9daf1f82a1e59960b42b7b5fcd577",
+    "summer_trade": "1e6d826aaaca7586d39ca43d2b205256672d2689351d35142d1513336b723a41",
     "june": "a4038eae2c58db5aa06c55945cafabc8028ec23fdce06cf869fa97591ec9e0e7",
     "september": "7a3819a967c3408096e4b87aeffaa3ec00f3f3855024a527987e15cfedfa4ae9",
     "march": "a78b9439e171a9f98d69c12827360aa5bcba244f54bd4b78b5f62ed387e7a2e6",
@@ -68,7 +75,7 @@ RECEIPTS = {
 
 def observations(data, window, previous):
     full = clock(window)
-    batch = "capture-01" if window in periods() else "routing-01"
+    batch = "capture-01" if window in periods() else "routing-01" if window in periods(routing=True) else "additional-01"
     folder = data / ARCHIVE / batch / window
     path = folder / "source-receipt.json"
     receipt = json.loads(path.read_bytes())
@@ -143,6 +150,8 @@ def compare(germany, sweden, official):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--acquire", type=Path, required=True, metavar="NEW_DIRECTORY")
-    parser.add_argument("--routing", action="store_true", help="Only June and September 2026")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--routing", action="store_true", help="Only June and September 2026")
+    group.add_argument("--additional", action="store_true", help="Italian and external trade study windows")
     args = parser.parse_args()
-    acquire(args.acquire, routing=args.routing)
+    acquire(args.acquire, routing=args.routing, additional=args.additional)

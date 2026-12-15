@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "usage": "source_comparison_only",
+  "forecast_eligible": false,
+  "inventory_sha256": "a1410293c9d5ad259a4030c5e132e86a3d924aaf50e94701a9028ca2df241c34",
+  "quarters": 5376,
+  "disagreements": 530,
+  "swedish_zero": 530,
+  "german_zero": 0,
+  "mae_mw": {
+    "DE_minus_SE": 20.563244047619047,
+    "DE_minus_A09": 1.7550223214285714,
+    "SE_minus_A09": 22.222284226190474,
+    "A09_minus_A11": 3.7678980416666668,
+    "DE_minus_A11": 2.1834712258184523,
+    "SE_minus_A11": 22.1798252421875
+  }
+}

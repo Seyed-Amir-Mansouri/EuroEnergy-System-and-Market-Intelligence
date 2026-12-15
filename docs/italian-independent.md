@@ -23,7 +23,7 @@ The May test compares 31,584 measured dispatchable cells across 47 zone and tech
 
 Annual shares assign 68,755 MWh outside the reporting zones. Peak shares give these locations zero weight by construction. The denominators include only measured cells, so the difference also reflects reporting coverage. Neither method identifies individual plant connections. Late November has no eligible complete series. The two-week transfer criterion remains unverified.
 
-The [national November audit](benchmarks/italian-independent-late-november-country-2026.json) verifies 73 of 77 sources for 16–29 November. Energy-Charts returned HTTP 400 for Albanian public power and commercial imports, and HTTP 404 for Danish and Ukrainian public power. Irish load lacks 17 November 10:00–11:00 UTC. Moldovan load lacks 29 November 10:00–14:00 UTC, exceeding the permitted interpolation length. Even complete price and capacity files would leave unresolved inputs. No reduced replay was substituted.
+The [national November audit](benchmarks/italian-independent-late-november-country-2026.json) verifies 73 of 77 sources for 16–29 November. Energy-Charts returned HTTP 400 for Albanian public power and commercial imports, and HTTP 404 for Danish and Ukrainian public power. Irish load lacks 17 November 10:00–11:00 UTC. Moldovan load lacks 29 November 10:00–14:00 UTC, exceeding the permitted interpolation length. The [British demand comparison](source-inventory.md#great-britain-in-late-november) identified 240 absent NESO half-hours for 25–29 November. Elexon data remain separate. Even complete price and capacity files would leave unresolved inputs. No reduced replay was substituted.
 
 ## Reproducing the input checks
 

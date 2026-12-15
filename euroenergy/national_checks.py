@@ -94,7 +94,13 @@ def commercial(folder, window, values, inventory, official):
 def demand_and_supply(folder, window, values, gb):
     full = clock(window)
     replay, minutes = _gb_history(folder, full)
-    if minutes != 30 or _values_digest(replay) != gb["replay_mw_sha256"]:
+    if "partial" in gb:
+        from euroenergy.british_audit import partial_evidence
+
+        valid = gb["replay_mw_sha256"] is None and partial_evidence(replay) == gb["partial"]
+    else:
+        valid = _values_digest(replay) == gb["replay_mw_sha256"]
+    if minutes != 30 or not valid:
         raise ValueError("National loads or fuel selection differ from the GB panel")
     prices, rejected = {}, {}
     if window == "march":

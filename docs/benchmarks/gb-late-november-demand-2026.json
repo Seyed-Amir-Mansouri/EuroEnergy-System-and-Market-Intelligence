@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "usage": "coverage_check_only",
+  "forecast_eligible": false,
+  "substitutions": 0,
+  "original_neso_sha256": "765d0767bc9e9a7056c42b42a4743832a847ab19d9cbed6f3d92356710b79d91",
+  "neso": {
+    "provider": "https://api.neso.energy/api/3/action/datastore_search_sql",
+    "parameters": {
+      "sql": "SELECT \"SETTLEMENT_DATE\", \"SETTLEMENT_PERIOD\", \"ND\" FROM \"8a4a771c-3929-4e56-93ad-cdf13219dea5\" WHERE \"SETTLEMENT_DATE\" >= '2026-11-24' AND \"SETTLEMENT_DATE\" <= '2026-11-29' ORDER BY \"SETTLEMENT_DATE\", \"SETTLEMENT_PERIOD\""
+    },
+    "native_minutes": 30,
+    "unit": "MW",
+    "usage": "coverage_check_only",
+    "forecast_eligible": false,
+    "requested_utc": "2026-12-15T12:54:11.583013+00:00",
+    "retrieved_utc": "2026-12-15T12:54:12.357773+00:00",
+    "http_status": 200,
+    "sha256": "3a94b2a97dae2f6364fe1b654ab52cb7ba1956da7b2bf64a9b44249a94987011",
+    "receipt_sha256": "84e98b205fa810ca750f8a6cd80a47ad52df23ba78440ec0278a2ba6b0806a66"
+  },
+  "elexon": {
+    "provider": "https://data.elexon.co.uk/bmrs/api/v1/demand/outturn/stream",
+    "parameters": {
+      "settlementDateFrom": "2026-11-16",
+      "settlementDateTo": "2026-11-29"
+    },
+    "native_minutes": 30,
+    "unit": "MW",
+    "usage": "coverage_check_only",
+    "forecast_eligible": false,
+    "requested_utc": "2026-12-15T12:56:01.559665+00:00",
+    "retrieved_utc": "2026-12-15T12:56:02.446775+00:00",
+    "http_status": 200,
+    "sha256": "7b70782e62f0f6d5c5ff72bd3b0e004d2d10db8840c102becf4bc9ff24e9178c",
+    "receipt_sha256": "a49384bc247d7d5f6064eb543e27ede926b7f7bab3557381c33e15b69440a769"
+  },
+  "terms": "review_provider_terms",
+  "field": "initialDemandOutturn",
+  "delivery_start_utc": "2026-11-16T00:00:00+00:00",
+  "delivery_end_exclusive_utc": "2026-11-30T00:00:00+00:00",
+  "first_publication_field_utc": "2026-11-16T00:30:00+00:00",
+  "last_publication_field_utc": "2026-11-30T00:00:00+00:00",
+  "revision_history_verified": false,
+  "publication_times_sha256": "699ee9b54861fa6ccccb9537757279cc47a9123e81bde182d7483eaab5bf4483",
+  "observed_neso_half_hours": 432,
+  "repeated_neso_half_hours": 48,
+  "missing_neso_utc": [
+    [
+      "2026-11-25T00:00:00+00:00",
+      "2026-11-30T00:00:00+00:00"
+    ]
+  ],
+  "indo_half_hours": 672,
+  "indo_only_half_hours": 240,
+  "indo_only_mwh": 4050451.5,
+  "equal_half_hours": 1,
+  "mean_indo_minus_neso_mw": -92.59722222222223,
+  "mae_mw": 93.08796296296296,
+  "max_absolute_mw": 198.0,
+  "indo_mw_sha256": "cebc85241534dc1a20f87f631ea8ac561dd18f2630aac027a73eb3429d08fb5b",
+  "neso_mw_sha256": "71b4d24cede825e620512832e9cbb8a4772bd6492e61f135f296f6688416bb94"
+}

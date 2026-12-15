@@ -1,4 +1,4 @@
-"""National input clocks for the original five studies and the two separate routing windows."""
+"""National clocks for the frozen market, routing, Italian and external trade studies."""
 
 from functools import lru_cache
 
@@ -20,12 +20,25 @@ def periods(*, chronological=True, routing=False):
     return dict(sorted(spans.items(), key=lambda item: item[1]["start"])) if chronological else spans
 
 
-@lru_cache(maxsize=7)
-def clock(window):
+def additional_periods():
+    from euroenergy.external_validation_plan import read_external_plan
+    from euroenergy.italian_validation_plan import read_italian_plan
+
+    return {**read_italian_plan()["windows"], **read_external_plan()["windows"]}
+
+
+def period(window):
     frozen = periods(routing=True)
     if window not in frozen:
+        frozen.update(additional_periods())
+    if window not in frozen:
         raise ValueError("Unknown frozen national comparison")
-    span = frozen[window]
+    return frozen[window]
+
+
+@lru_cache(maxsize=11)
+def clock(window):
+    span = period(window)
     full = pd.date_range(span["calibration_start"], span["end_exclusive"], freq="15min", inclusive="left")
     if len(full) != 1344 or full[672] != pd.Timestamp(span["start"]):
         raise ValueError("Need contiguous calibration and evaluation weeks")

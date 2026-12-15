@@ -20,7 +20,14 @@ from euroenergy.sources import market_folder
 BASELINE = "6fa38e852b24f39b76fbec3ceac67b61695729e09a1d350af769fcbd6855ff49"
 
 
-def panels(root, windows):
+def partial_evidence(frame):
+    if frame.drop(columns="Load").isna().any().any() or frame.Load.isna().all():
+        raise ValueError("Invalid generation or entirely missing British demand")
+    return {"missing_demand_quarters": [t.isoformat() for t in frame.index[frame.Load.isna()]],
+            "observed_mw_sha256": {k: _values_digest(v.dropna()) for k, v in frame.items()}}
+
+
+def panels(root, windows, *, absent_demand=None):
     reports, inputs = {}, {}
     for window, span in windows.items():
         start, stop = span["calibration_start"], span["end_exclusive"]
@@ -28,8 +35,11 @@ def panels(root, windows):
         folder = market_folder(root, start, stop)
         archive = verify_replay_sources(root, start, stop, separate_prices=window != "march")
         records = {r["source_id"]: r for r in archive["sources"] if r["source_id"].startswith("gb/")}
+        absent = (absent_demand or {}).get(window, [])
         if (set(records) != {"gb/demand.json", "gb/generation.json"}
-                or any(r["status"] != "available" or r["missing_timestamp_quarters"] != 0
+                or records["gb/demand.json"]["missing_native_starts"] != absent
+                or any(r["status"] != "available" or r["missing_timestamp_quarters"] !=
+                       (len(absent)*2 if r["source_id"] == "gb/demand.json" else 0)
                        or r["unit"] != "MW" or r["native_minutes"] != 30 for r in records.values())):
             raise ValueError(f"Different or incomplete GB input for {window}")
         demand = json.loads((folder / "gb/demand.json").read_bytes())["result"]["records"]
@@ -38,7 +48,8 @@ def panels(root, windows):
         rows = rows.loc[rows.startTime.isin(clock[::2])]
         selected = rows.sort_values("publishTime").drop_duplicates(["startTime", "fuelType"], keep="last")
         panel = selected.pivot(index="startTime", columns="fuelType", values="generation")
-        if (not panel.index.equals(load.index) or panel.isna().any().any() or load.isna().any()
+        if (not panel.index.equals(load.index) or panel.isna().any().any()
+                or [t.isoformat() for t in load.index[load.isna()]] != absent
                 or len(panel.columns) != 20):
             raise ValueError("Missing or different half-hourly GB fuel or interconnector panel")
         local = load.index.tz_convert("Europe/London").tz_localize(None)
@@ -46,10 +57,11 @@ def panels(root, windows):
         late = selected.loc[offsets > 1800].groupby("startTime").publishTime
         frame, native = _gb_history(folder, clock)
         if (native != 30 or not frame.index.equals(clock)
-                or not np.array_equal(frame.iloc[::2].to_numpy(), frame.iloc[1::2].to_numpy())
-                or not np.array_equal(frame.Load.iloc[::2].values, load.values)):
+                or not np.array_equal(frame.iloc[::2].to_numpy(), frame.iloc[1::2].to_numpy(), equal_nan=True)
+                or not np.array_equal(frame.Load.iloc[::2].values, load.values, equal_nan=True)):
             raise ValueError("Different native support or changed national demand")
-        inputs[window] = {"columns": list(frame), "clock": [start, stop], "mw": _values_digest(frame)}
+        inputs[window] = {"columns": list(frame), "clock": [start, stop],
+                          "mw": None if absent else _values_digest(frame)}
         reports[window] = {
             "start_utc": start, "end_exclusive_utc": stop, "manifest_sha256": archive["manifest_sha256"],
             "files_sha256": {k: v["sha256"] for k, v in records.items()},
@@ -64,6 +76,11 @@ def panels(root, windows):
             "min_seconds_from_delivery_start": int(offsets.min()), "max_seconds_from_delivery_start": int(offsets.max()),
             "replay_quarters": len(frame), "replay_values": int(frame.size), "replay_mw_sha256": inputs[window]["mw"],
         }
+        if absent:
+            proof = partial_evidence(frame)
+            inputs[window]["partial"] = proof
+            reports[window].update(partial=proof, observed_demand_half_hours=int(load.count()),
+                                   replay_quarters=None, replay_values=None)
     return reports, inputs
 
 
