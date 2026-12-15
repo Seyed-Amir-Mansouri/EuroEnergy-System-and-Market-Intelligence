@@ -69,7 +69,7 @@ def record(entry, kind, areas, clock, observed, role, terms, receipt_sha256):
         raise ValueError("Split mixed or unknown source resolutions")
     minutes = NATIVE[resolutions[0]]
     if minutes == 60:
-        hourly_check = kind == "A65" and role == "validation_only"
+        hourly_check = kind in {"A11", "A65"} and role == "validation_only"
         if (clock[0] != clock[0].floor("h") or len(clock) % 4
                 or not (hourly_check or kind == "A09" and len(observed) == len(clock))
                 or not np.isin(clock.isin(observed).reshape(-1, 4).sum(axis=1), (0, 4)).all()):

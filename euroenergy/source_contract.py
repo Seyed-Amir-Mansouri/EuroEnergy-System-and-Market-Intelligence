@@ -16,6 +16,7 @@ VERSION = "euroenergy.source/1"
 PRODUCTS = {name: (unit, basis) for name, unit, basis in KINDS.values()}
 PRODUCTS.update(national_contract.FIELDS)
 PRODUCTS.update({
+    "external_net_import": ("MW", "reported"),
     "actual_generation_by_unit": ("MW", "observed"),
     "registered_generation_capacity": ("MW", "registered"),
     "gas_day_index": ("EUR/MWh", "reported"),
@@ -108,6 +109,13 @@ def _validate(row):
     start, stop = (_utc(row[key]) for key in ("delivery_start_utc", "delivery_end_exclusive_utc"))
     if start >= stop:
         raise ValueError("Empty delivery window")
+    if (field == "external_net_import" or row.get("purpose") == "external_trade_comparison"
+            or field in ENTSOE_FIELDS and "market_sha256" in row):
+        from euroenergy.external_trade_inventory import validate
+
+        validate(row)
+        if field == "external_net_import":
+            return
     if field == "actual_generation_by_unit":
         from euroenergy.swiss_unit_inventory import validate
 

@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 13368,
+  "records_sha256": "9f70baf653a0e8c8b25aac5487174e3959190f7857725e7fd7f859a6832d8c36",
+  "records_by_field": {
+    "actual_generation_by_type": 46,
+    "actual_generation_by_unit": 124,
+    "actual_load": 63,
+    "carbon_price": 6,
+    "country_bilateral_import": 1050,
+    "country_generation": 2215,
+    "country_load": 238,
+    "country_reported_trade": 231,
+    "country_storage_withdrawal": 155,
+    "country_total_import": 238,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 80,
+    "day_ahead_price": 220,
+    "day_ahead_schedule": 232,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "external_net_import": 11,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 70,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 128,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "registered_generation_capacity": 54,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 13315,
+  "extension": {
+    "schema_version": 1,
+    "market_sha256": "2fee38b0c3af890417c67ebce4338035f9957435a18e476b92b6c9b17fa0f94c",
+    "forecast_eligible": false,
+    "commercial": {
+      "schema": "euroenergy.source/1",
+      "records": 11,
+      "records_sha256": "b70c6fa1359e83c8061b92fe43b5cacf60aeba661811febd692bd513e1f22725",
+      "records_by_field": {
+        "external_net_import": 11
+      },
+      "forecast_eligible_records": 0
+    },
+    "commercial_native_intervals": 5880,
+    "delivery": {
+      "schema_version": 1,
+      "documents": 42,
+      "canonical_records_sha256": "c61d53f40acf862a07dfdc202e747a1a8410d63b8573278a7602b32cf312bad8",
+      "forecast_eligible_documents": 0,
+      "unique_delivery_scopes": 42,
+      "count_basis": "Distinct document delivery scopes per usage. Validation and reconstruction may overlap.",
+      "by_dataset": {
+        "A11": {
+          "field": "metered_physical_flow",
+          "unit": "MW",
+          "documents": 22,
+          "native_intervals": 5712,
+          "covered_quarters": 14784,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "60": 18,
+            "15": 4
+          },
+          "verified_repeat_captures": 0
+        },
+        "A09": {
+          "field": "day_ahead_schedule",
+          "unit": "MW",
+          "documents": 20,
+          "native_intervals": 4368,
+          "covered_quarters": 13440,
+          "missing_quarters": 0,
+          "source_cadences_minutes": {
+            "60": 18,
+            "15": 2
+          },
+          "verified_repeat_captures": 0
+        }
+      }
+    },
+    "excluded_directions": {
+      "A09-BG-to-TR": {
+        "missing_utc": [
+          [
+            "2026-03-26T23:00:00+00:00",
+            "2026-03-27T23:00:00+00:00"
+          ]
+        ],
+        "native_intervals": 576,
+        "source_sha256": "c2c9fbca27b6fb951c37f9ae6c431d50a75579710d72b16a5e353af88a257b1c",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a"
+      },
+      "A09-TR-to-BG": {
+        "missing_utc": [
+          [
+            "2026-03-26T23:00:00+00:00",
+            "2026-03-27T23:00:00+00:00"
+          ]
+        ],
+        "native_intervals": 576,
+        "source_sha256": "29905803f3d0fb5edae5616261aa33a4bb3a3dba8d761865f4fe1b21936b8c2d",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a"
+      }
+    },
+    "recovered_on_retry": {
+      "A11-MT-to-IT-Sicily": [
+        "HTTP 599"
+      ]
+    },
+    "preceding_records_sha256": "7ca0eb44a41f17237825ae4eaa6ca17736351ab3b9f46ce2519c49edcfa64c97"
+  },
+  "entsoe": {
+    "documents": 776,
+    "unique_delivery_scopes": 752,
+    "canonical_records_sha256": "79e11777c1c95d4ba629214a53d33609c3919b1c9f3934d74947065be2fc64d5"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

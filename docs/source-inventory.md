@@ -343,3 +343,26 @@ python -m pytest -q tests/test_italian_independent_inventory.py
 ```
 
 Both builds reproduced all five files byte for byte. The canonical records digest is `7ca0eb44a41f17237825ae4eaa6ca17736351ab3b9f46ce2519c49edcfa64c97`.
+
+## External trade and physical flows
+
+The [March trade study](external-trade.md) adds 53 records to the [versioned inventory](benchmarks/source-inventory-external-trade-2026.json). All 13,315 preceding records retain their contents and order. The 13,368 records include 776 ENTSO-E documents covering 752 distinct delivery scopes. All new records cover 23 March 00:00 through 30 March 00:00 UTC exclusive.
+
+| Series | Records | Native intervals | Use |
+| --- | ---: | ---: | --- |
+| Energy-Charts net imports | 11 | 5,880 | Historical reconstruction with signed imports into the first market. The original reporter and partner are retained separately from the market endpoints. |
+| A09/A01 schedules | 20 | 4,368 | Check of complete directions. Both Bulgaria–Türkiye directions are excluded due to the missing 24 hours beginning 26 March 23:00 UTC. |
+| A11 physical flows | 22 | 5,712 | Validation only. Eighteen hourly and four quarter-hourly directions. Malta to Sicily succeeded after an HTTP 599 response. |
+
+Commercial inputs use ten repeat captures matching the prior national file hashes. Their records retain the original GW units and MW conversion, signed quarter-hour hashes and the separate receipt. The national register keeps its original usage flags. Each gross ENTSO-E series has a native value hash, request, EIC direction, receipt, document revision and creation and retrieval timestamps. No timestamp here proves original publication or forecast availability.
+
+Run both builds offline with the [Italian parent inventory](#independent-italian-market-inputs) and the [pinned March captures](external-trade.md#reproduction). Set the parent path to a verified build. Use fresh destinations.
+
+```powershell
+$base = 'outputs/data-foundation/input-lineage'
+python -m euroenergy.external_trade_inventory --original "$base/verified-italian-independent-02" --output "$base/external-a"
+python -m euroenergy.external_trade_inventory --original "$base/verified-italian-independent-02" --output "$base/external-b"
+python -m pytest -q tests/test_external_trade_inventory.py tests/test_market_evidence.py
+```
+
+All five files matched byte for byte. The canonical records digest is `9f70baf653a0e8c8b25aac5487174e3959190f7857725e7fd7f859a6832d8c36`.
