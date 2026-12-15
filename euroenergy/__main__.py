@@ -189,6 +189,7 @@ def main():
     audit_prices.add_argument("--archive", required=True)
     audit_prices.add_argument("--from-date", required=True, help="First Berlin delivery date")
     audit_prices.add_argument("--through-date", required=True, help="Last Berlin delivery date, inclusive")
+    audit_prices.add_argument("--as-of-utc", help="Include only completed capture attempts by this UTC instant")
     audit_prices.add_argument("--output", required=True)
     smard_import = commands.add_parser("smard-prices", help="Import German day-ahead prices for holdout scoring")
     forecast_preflight = commands.add_parser("forecast-preflight", help="Check archive coverage before a forecast backtest")
@@ -879,7 +880,8 @@ def main():
             if online:
                 result = prospective_prices.capture_prices(args.archive, args.delivery_date)
             else:
-                result = prospective_prices.audit_prices(args.archive, args.from_date, args.through_date, args.output)
+                result = prospective_prices.audit_prices(args.archive, args.from_date, args.through_date, args.output,
+                                                          as_of_utc=args.as_of_utc)
         except (OSError, KeyError, TypeError, ValueError) as error:
             selected.exit(1, f"{error}\n")
         print(json.dumps(result, indent=2))

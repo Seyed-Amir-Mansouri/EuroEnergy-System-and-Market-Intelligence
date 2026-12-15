@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 from uuid import uuid4
+from xml.etree import ElementTree
 
 import numpy as np
 import pandas as pd
@@ -129,6 +130,45 @@ def _identity(day, times):
     }
 
 
+def _finished(name, entry, day):
+    """Only a completed request or a documented failure can enter a time-bounded audit."""
+    opened = _stamp(entry.get("requested_at_utc"))
+    issue = entry.get("issue")
+    if "received_at_utc" in entry:
+        finished = _stamp(entry["received_at_utc"])
+        status = entry.get("status")
+        if (type(status) is not int or not 100 <= status <= 599 or "finished_at_utc" in entry
+                or status != 200 and issue != f"HTTP {status}"
+                or status == 200 and "issue" in entry and issue != "empty or unsafe response"):
+            raise ValueError(f"Invalid {name} response status or issue")
+    elif "status" not in entry and issue == "missing ENTSOE_API_KEY" and name == "entsoe":
+        if "finished_at_utc" in entry:
+            raise ValueError("Unexpected network attempt without credentials")
+        finished = opened
+    elif ("status" not in entry and isinstance(issue, str) and issue.isidentifier()
+          and "finished_at_utc" in entry):
+        finished = _stamp(entry["finished_at_utc"])
+    else:
+        raise ValueError(f"Missing {name} response or failure time")
+    if (not opened <= finished <= _now() or opened.tz_convert(ZONE).date() < day - timedelta(days=1)):
+        raise ValueError(f"Invalid {name} capture time or fingerprint")
+    return finished
+
+
+def _acknowledgements(folder, entry):
+    """Report only numeric acknowledgement codes, never free text from an error response."""
+    if "file" not in entry:
+        return []
+    try:
+        root = ElementTree.fromstring((folder / FILES["entsoe"]).read_bytes())
+    except ElementTree.ParseError:
+        return []
+    if root.tag.split("}")[-1] != "Acknowledgement_MarketDocument" or root.findall("{*}TimeSeries"):
+        return []
+    codes = [item.findtext("{*}code", "") for item in root.findall("{*}Reason")]
+    return [code for code in codes if len(code) == 3 and code.isascii() and code.isdigit()]
+
+
 def _verify(folder, receipt, day):
     times = _window(day)
     if (any(receipt.get(k) != v for k, v in _identity(day, times).items())
@@ -139,17 +179,14 @@ def _verify(folder, receipt, day):
         entry = receipt["sources"][name]
         if entry["source"] != ENDPOINTS[name] or entry["parameters"] != params:
             raise ValueError(f"Unexpected {name} query")
-        opened = _stamp(entry["requested_at_utc"])
-        if opened > _now() or opened.tz_convert(ZONE).date() < day - timedelta(days=1):
-            raise ValueError("Invalid prospective request clock")
+        received = _finished(name, entry, day)
         if "issue" in entry:
-            if "file" in entry or (folder / FILES[name]).exists():
+            if {"file", "sha256", "bytes"}.intersection(entry) or (folder / FILES[name]).exists():
                 raise ValueError("Untracked capture bytes")
             issues[name] = entry["issue"]
             continue
-        received = _stamp(entry["received_at_utc"])
         path = folder / FILES[name]
-        if (not opened <= received <= _now() or entry["file"] != path.name or entry["status"] != 200
+        if (entry["file"] != path.name or entry["status"] != 200 or path.is_symlink()
                 or path.stat().st_size != entry["bytes"] or _sha256(path) != entry["sha256"]):
             raise ValueError(f"Invalid {name} capture time or fingerprint")
         try:
@@ -188,14 +225,20 @@ def capture_prices(archive, delivery_date):
     return {"receipt": str(path), "sha256": _sha256(path), **report}
 
 
-def _audit_day(folder, day):
+def _audit_day(folder, day, *, cutoff=None):
     times = _window(day)
     records, versions, trials, frames = {}, {}, [], []
     for path in sorted(folder.iterdir()) if folder.exists() else ():
         receipt_path = path / "receipt.json"
-        if path.is_symlink() or not path.is_dir() or not receipt_path.is_file():
+        if path.is_symlink() or not path.is_dir() or not receipt_path.is_file() or receipt_path.is_symlink():
             raise ValueError(f"Incomplete or unexpected capture in {folder.name}")
         receipt = json.loads(receipt_path.read_bytes())
+        if cutoff is not None:
+            if set(receipt["sources"]) != set(FILES):
+                raise ValueError("Incomplete prospective receipt")
+            end = max(_finished(name, entry, day) for name, entry in receipt["sources"].items())
+            if end > cutoff:
+                continue
         result, curves = _verify(path, receipt, day)
         if result != receipt["comparison"]:
             raise ValueError("The stored comparison differs from its source evidence")
@@ -206,6 +249,11 @@ def _audit_day(folder, day):
             "received_at_utc": {key: obj.get("received_at_utc") for key, obj in receipt["sources"].items()},
             "source_sha256": {key: obj.get("sha256") for key, obj in receipt["sources"].items()}, **result,
         }
+        if cutoff is not None:
+            records[digest]["completed_at_utc"] = end.isoformat()
+            records[digest]["http_status"] = {key: obj.get("status") for key, obj in receipt["sources"].items()}
+            if "entsoe" in result["issues"]:
+                records[digest]["entsoe_acknowledgements"] = _acknowledgements(path, receipt["sources"]["entsoe"])
         if "nordpool" in curves:
             meta = result["details"]["nordpool"]
             version = meta["version"]
@@ -241,16 +289,19 @@ def _audit_day(folder, day):
     return summary, frames
 
 
-def audit_prices(archive, first, last, output):
+def audit_prices(archive, first, last, output, *, as_of_utc=None):
     """Replay checks locally and retain the first observation of each distinct price curve."""
     first, last = _day(first), _day(last)
+    cutoff = _stamp(as_of_utc) if as_of_utc is not None else None
+    if cutoff is not None and cutoff > _now():
+        raise ValueError("An observation cutoff cannot be in the future")
     output = Path(output)
     if first > last or output.exists():
         raise ValueError("Choose an ordered inclusive date range and a new output directory")
     days, curves = {}, []
     for n in range((last-first).days + 1):
         day = first + timedelta(days=n)
-        summary, frames = _audit_day(Path(archive) / day.isoformat(), day)
+        summary, frames = _audit_day(Path(archive) / day.isoformat(), day, cutoff=cutoff)
         days[day.isoformat()] = summary
         curves.extend(frames)
     missing = [d for d, meta in days.items() if not meta["paired_captures"]]
@@ -264,6 +315,8 @@ def audit_prices(archive, first, last, output):
         "original_publication_verified": False, "actual_auction_closure_verified": False,
         "complete_revision_history": False, "usage": "prospective_observation_only", "days": days,
     }
+    if cutoff is not None:
+        result.update(schema_version=2, as_of_utc=cutoff.isoformat())
     output.mkdir(parents=True, exist_ok=False)
     if curves:
         path = output / "observed-captures.csv"

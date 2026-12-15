@@ -120,6 +120,14 @@ The comparison requires native 15-minute ENTSO-E A44 sequence 1 for DE-LU and No
 
 The [15 December capture audit](benchmarks/de-lu-prospective-2026-12-15.json) verified two final pairs on 14 December at 17:56 and 17:57 UTC, each with 96 exact matches. Both recorded version 2. They yielded one observed curve. A separate schema check matched sequence 1 on 96 quarters and sequence 2 on zero. The [historical sequence comparison](pilot-validation.md#de-lu-weather-and-price-sequence-experiments) predates the new archive.
 
+To reproduce the archive as it stood at a particular instant, use an explicit UTC cutoff. The version 2 report includes a pair only after both requests finish. It checks response status, failure times and source hashes. A timeout, an HTTP failure or an ENTSO-E acknowledgement cannot supply prices. Auditing without a cutoff retains the version 1 format and all attempts.
+
+```powershell
+python -m euroenergy de-lu-capture-audit --archive $archive --from-date 2026-12-15 --through-date 2026-12-16 --as-of-utc 2026-12-15T07:35:00Z --output outputs/data-foundation/forecast/de-lu/as-of-0735-check
+```
+
+The [07:35 UTC audit on 15 December](benchmarks/de-lu-prospective-as-of-2026-12-15T0735Z.json) reproduced the 96 matches for 15 December. For delivery on 16 December, ENTSO-E A44 returned HTTP 200 with acknowledgement 999 and no matching data at 07:34 UTC. Nord Pool DayAheadPrices for GER returned HTTP 204. No final pair was available in the archive for that day. This command therefore writes the report and exits with status 1. Later observations cannot fill a gap at the earlier cutoff. Two offline audits reproduced identical reports and exported curves.
+
 Sampling can miss intermediate changes. The observations cannot certify a first publication, all revisions or the actual order-book closure. The April–May holdout and its acceptance rules are unchanged. The archive has no access to the dates in that holdout.
 
 ### Evidence for the protected Germany–Luxembourg benchmark

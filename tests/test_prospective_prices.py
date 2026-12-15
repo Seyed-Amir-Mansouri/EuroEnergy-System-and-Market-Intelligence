@@ -147,3 +147,63 @@ def test_never_request_reserved_dates_or_echo_token_in_errors(tmp_path, feed):
     assert result["issues"] == {"entsoe": "Timeout", "nordpool": "HTTP 401"}
     assert TOKEN not in Path(result["receipt"]).read_text()
     assert not list(archive.rglob("*.xml"))
+
+
+def test_cutoff_keeps_negative_observation_after_prices_arrive(tmp_path, feed):
+    archive = tmp_path / "source"
+    ack = b"""<Acknowledgement_MarketDocument><Reason><code>999</code><text>no results</text>
+              </Reason></Acknowledgement_MarketDocument>"""
+    feed.update(data=(ack, {}), status=204)
+    live.capture_prices(archive, DAY)
+    cutoff = feed["now"].isoformat()
+    before = live.audit_prices(archive, DAY, DAY, tmp_path / "early", as_of_utc=cutoff)
+    assert before["schema_version"] == 2 and before["missing_final_paired_dates"] == [DAY]
+    attempt, = before["days"][DAY]["attempts"].values()
+    assert attempt["entsoe_acknowledgements"] == ["999"]
+    assert attempt["http_status"] == {"entsoe": 200, "nordpool": 204}
+    assert attempt["completed_at_utc"] == cutoff and not before["observed_revision_rows"]
+    feed.update(data=_feeds(DAY), status=200, now=feed["now"]+pd.Timedelta(minutes=2))
+    live.capture_prices(archive, DAY)
+    assert live.audit_prices(archive, DAY, DAY, tmp_path / "repeat", as_of_utc=cutoff) == before
+    after = live.audit_prices(archive, DAY, DAY, tmp_path / "latest")
+    assert after["schema_version"] == 1 and after["matched_quarters"] == 96
+    assert len(after["days"][DAY]["attempts"]) == 2 and "as_of_utc" not in after
+    assert not after["original_publication_verified"] and not after["complete_revision_history"]
+
+
+def test_pair_requires_both_observations_by_cutoff(tmp_path, feed):
+    archive = tmp_path / "source"
+    path = Path(live.capture_prices(archive, DAY)["receipt"])
+    cutoff = feed["now"].isoformat()
+    feed["now"] += pd.Timedelta(seconds=1)
+    receipt = json.loads(path.read_bytes())
+    receipt["sources"]["nordpool"]["received_at_utc"] = feed["now"].isoformat()
+    receipt["comparison"]["paired_available_at_utc"] = feed["now"].isoformat()
+    path.write_text(json.dumps(receipt))
+    early = live.audit_prices(archive, DAY, DAY, tmp_path / "early", as_of_utc=cutoff)
+    assert not early["days"][DAY]["attempts"] and not early["matched_quarters"]
+    final = live.audit_prices(archive, DAY, DAY, tmp_path / "later", as_of_utc=feed["now"].isoformat())
+    assert final["matched_quarters"] == 96
+    with pytest.raises(ValueError, match="future"):
+        live.audit_prices(archive, DAY, DAY, tmp_path / "bad", as_of_utc="2026-12-15T00:00Z")
+    with pytest.raises(ValueError, match="UTC"):
+        live.audit_prices(archive, DAY, DAY, tmp_path / "bad", as_of_utc="2026-12-14T10:00")
+
+
+@pytest.mark.parametrize("source,key,bad", [
+    ("entsoe", "finished_at_utc", "2026-12-14T14:00Z"),
+    ("nordpool", "received_at_utc", "2026-12-14T15:00:01Z"),
+    ("nordpool", "status", 200),
+    ("nordpool", "status", 404),
+])
+def test_failure_cannot_claim_a_different_time_or_http_status(tmp_path, feed, source, key, bad):
+    feed.update(error=True, status=204)
+    archive = tmp_path / "source"
+    path = Path(live.capture_prices(archive, DAY)["receipt"])
+    report = live.audit_prices(archive, DAY, DAY, tmp_path / "first", as_of_utc=feed["now"].isoformat())
+    assert report["missing_final_paired_dates"] == [DAY]
+    receipt = json.loads(path.read_bytes())
+    receipt["sources"][source][key] = bad
+    path.write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match="status|capture time"):
+        live.audit_prices(archive, DAY, DAY, tmp_path / "changed")

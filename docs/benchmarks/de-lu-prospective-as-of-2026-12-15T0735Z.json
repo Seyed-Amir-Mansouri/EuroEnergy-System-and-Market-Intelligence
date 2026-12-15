@@ -1,0 +1,138 @@
+{
+  "actual_auction_closure_verified": false,
+  "area": "DE-LU",
+  "as_of_utc": "2026-12-15T07:35:00+00:00",
+  "availability_basis": "documented_capture",
+  "bidding_zone_eic": "10Y1001A1001A82H",
+  "complete_revision_history": false,
+  "days": {
+    "2026-12-15": {
+      "attempts": {
+        "77e5c4ad9f5f42fd52e5dd80834f1c567c52d7150c0be7765b1f627e88349e6f": {
+          "completed_at_utc": "2026-12-14T17:56:09.705462+00:00",
+          "details": {
+            "entsoe": {
+              "sequence": 1,
+              "source_document_created_at_utc": "2026-12-14T17:56:07+00:00"
+            },
+            "nordpool": {
+              "source_updated_at_utc": "2026-12-14T12:03:39.614928500+00:00",
+              "state": "Final",
+              "version": 2
+            }
+          },
+          "http_status": {
+            "entsoe": 200,
+            "nordpool": 200
+          },
+          "issues": {},
+          "matching_quarters": 96,
+          "maximum_difference_eur_per_mwh": 0.0,
+          "paired_available_at_utc": "2026-12-14T17:56:09.705462+00:00",
+          "received_at_utc": {
+            "entsoe": "2026-12-14T17:56:09.132503+00:00",
+            "nordpool": "2026-12-14T17:56:09.705462+00:00"
+          },
+          "source_sha256": {
+            "entsoe": "2fe3faa31cef0b306ec0ab68ecdaef419da91cd6e7471641e7f71fcfda11d747",
+            "nordpool": "5032d721e261bb2cd50f664a63780ac6b45a08319dd3d67a1c105e1216584c05"
+          }
+        },
+        "7b07c34f6a41542a9a2e2a9b929e88a61c3ef69b575da57fc5e833300eb4d4b1": {
+          "completed_at_utc": "2026-12-14T17:57:12.191306+00:00",
+          "details": {
+            "entsoe": {
+              "sequence": 1,
+              "source_document_created_at_utc": "2026-12-14T17:57:10+00:00"
+            },
+            "nordpool": {
+              "source_updated_at_utc": "2026-12-14T12:03:39.614928500+00:00",
+              "state": "Final",
+              "version": 2
+            }
+          },
+          "http_status": {
+            "entsoe": 200,
+            "nordpool": 200
+          },
+          "issues": {},
+          "matching_quarters": 96,
+          "maximum_difference_eur_per_mwh": 0.0,
+          "paired_available_at_utc": "2026-12-14T17:57:12.191306+00:00",
+          "received_at_utc": {
+            "entsoe": "2026-12-14T17:57:11.746679+00:00",
+            "nordpool": "2026-12-14T17:57:12.191306+00:00"
+          },
+          "source_sha256": {
+            "entsoe": "7e60d3ca634db88cb229669cf470a5ea67b86059584e3d21a7437d7f385599cc",
+            "nordpool": "5032d721e261bb2cd50f664a63780ac6b45a08319dd3d67a1c105e1216584c05"
+          }
+        }
+      },
+      "changed_quarters_across_updates": 0,
+      "expected_quarters": 96,
+      "first_paired_at_utc": "2026-12-14T17:56:09.705462+00:00",
+      "observed_nord_pool_versions": [
+        2
+      ],
+      "observed_price_curves": 1,
+      "paired_captures": 2
+    },
+    "2026-12-16": {
+      "attempts": {
+        "1bcaf93c0da548ac5afc635c9aef5efb5c8823063f71c417f5940a6439cd35ef": {
+          "completed_at_utc": "2026-12-15T07:34:13.696214+00:00",
+          "details": {},
+          "entsoe_acknowledgements": [
+            "999"
+          ],
+          "http_status": {
+            "entsoe": 200,
+            "nordpool": 204
+          },
+          "issues": {
+            "entsoe": "Response does not contain a valid complete delivery day for the declared product",
+            "nordpool": "HTTP 204"
+          },
+          "matching_quarters": 0,
+          "maximum_difference_eur_per_mwh": null,
+          "paired_available_at_utc": null,
+          "received_at_utc": {
+            "entsoe": "2026-12-15T07:34:12.982493+00:00",
+            "nordpool": "2026-12-15T07:34:13.696214+00:00"
+          },
+          "source_sha256": {
+            "entsoe": "59bd81cc1877de7f50a05c7b1bb796d1a389fd8f8c493ba4b1f10a68250fc2a1",
+            "nordpool": null
+          }
+        }
+      },
+      "changed_quarters_across_updates": 0,
+      "expected_quarters": 96,
+      "first_paired_at_utc": null,
+      "observed_nord_pool_versions": [],
+      "observed_price_curves": 0,
+      "paired_captures": 0
+    }
+  },
+  "delivery_zone": "Europe/Berlin",
+  "entsoe_sequence": 1,
+  "expected_quarters": 192,
+  "first_delivery": "2026-12-15",
+  "last_delivery": "2026-12-16",
+  "matched_quarters": 96,
+  "missing_final_paired_dates": [
+    "2026-12-16"
+  ],
+  "native_minutes": 15,
+  "observed_captures_sha256": "00dcb2529bf514edff2ff897a133aa5e622f797cf45a38c0c13c364a5afa34b3",
+  "observed_revision_rows": 96,
+  "original_publication_verified": false,
+  "schema_version": 2,
+  "sources": {
+    "entsoe": "https://web-api.tp.entsoe.eu/api",
+    "nordpool": "https://dataportal-api.nordpoolgroup.com/api/DayAheadPrices"
+  },
+  "unit": "EUR/MWh",
+  "usage": "prospective_observation_only"
+}
