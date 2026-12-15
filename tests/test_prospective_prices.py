@@ -73,6 +73,31 @@ def test_berlin_delivery_windows_capture_and_recheck(day, quarters, tmp_path, fe
     assert all(TOKEN.encode() not in path.read_bytes() for path in tmp_path.rglob("*") if path.is_file())
 
 
+@pytest.mark.parametrize("valid", [True, False])
+def test_excluded_sequence_is_diagnostic_even_if_it_matches_final_portal_values(tmp_path, feed, valid):
+    archive = tmp_path / "source"
+    raw, portal = feed["data"]
+    raw = raw.replace(b"Component.position>1<", b"Component.position>2<")
+    if not valid:
+        raw = raw.replace(b"PT15M", b"PT60M")
+    feed["data"] = raw, portal
+    result = live.capture_prices(archive, DAY)
+    assert "entsoe" in result["issues"] and not result["paired_available_at_utc"]
+    audit = live.audit_prices(archive, DAY, DAY, tmp_path / "verified", as_of_utc=feed["now"].isoformat())
+    attempt = audit["days"][DAY]["attempts"][result["sha256"]]
+    assert not audit["matched_quarters"] and audit["missing_final_paired_dates"] == [DAY]
+    assert not (tmp_path / "verified/observed-captures.csv").exists()
+    if valid:
+        assert attempt["entsoe_excluded_curve"] == {
+            "sequence": 2, "quarters": 96, "source_document_created_at_utc": "2026-12-14T13:00:00+00:00",
+            "eligible_for_pairing": False,
+        }
+    else:
+        assert "entsoe_excluded_curve" not in attempt
+    legacy = live.audit_prices(archive, DAY, DAY, tmp_path / "legacy")
+    assert "entsoe_excluded_curve" not in legacy["days"][DAY]["attempts"][result["sha256"]]
+
+
 def test_changes_use_first_observation_of_each_curve_and_preserve_missing_days(tmp_path, feed):
     archive = tmp_path / "source"
     for price, version in [(74, 2), (74, 2), (-10, 4), (74, 5)]:

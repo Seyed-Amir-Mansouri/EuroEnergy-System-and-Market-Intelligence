@@ -169,6 +169,19 @@ def _acknowledgements(folder, entry):
     return [code for code in codes if len(code) == 3 and code.isascii() and code.isdigit()]
 
 
+def _excluded_sequence(folder, entry, times):
+    """Identify a complete alternate A44 curve without retaining any prices or treating it as sequence 1."""
+    if "file" not in entry:
+        return None
+    try:
+        values, created = _read_snapshot((folder / FILES["entsoe"]).read_bytes(), CODE, 2, times,
+                                         _stamp(entry["received_at_utc"]))
+    except (ValueError, KeyError, TypeError, IndexError, OverflowError):
+        return None
+    return {"sequence": 2, "quarters": len(values), "source_document_created_at_utc": created.isoformat(),
+            "eligible_for_pairing": False}
+
+
 def _verify(folder, receipt, day):
     times = _window(day)
     if (any(receipt.get(k) != v for k, v in _identity(day, times).items())
@@ -254,6 +267,9 @@ def _audit_day(folder, day, *, cutoff=None):
             records[digest]["http_status"] = {key: obj.get("status") for key, obj in receipt["sources"].items()}
             if "entsoe" in result["issues"]:
                 records[digest]["entsoe_acknowledgements"] = _acknowledgements(path, receipt["sources"]["entsoe"])
+                excluded = _excluded_sequence(path, receipt["sources"]["entsoe"], times)
+                if excluded:
+                    records[digest]["entsoe_excluded_curve"] = excluded
         if "nordpool" in curves:
             meta = result["details"]["nordpool"]
             version = meta["version"]

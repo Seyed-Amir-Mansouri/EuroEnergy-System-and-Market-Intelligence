@@ -128,6 +128,10 @@ python -m euroenergy de-lu-capture-audit --archive $archive --from-date 2026-12-
 
 The [07:35 UTC audit on 15 December](benchmarks/de-lu-prospective-as-of-2026-12-15T0735Z.json) reproduced the 96 matches for 15 December. For delivery on 16 December, ENTSO-E A44 returned HTTP 200 with acknowledgement 999 and no matching data at 07:34 UTC. Nord Pool DayAheadPrices for GER returned HTTP 204. No final pair was available in the archive for that day. This command therefore writes the report and exits with status 1. Later observations cannot fill a gap at the earlier cutoff. Two offline audits reproduced identical reports and exported curves.
 
+The [11:39 UTC audit](benchmarks/de-lu-prospective-as-of-2026-12-15T1139Z.json) includes a later attempt for 16 December delivery. On 15 December, ENTSO-E returned an A44 document created at 11:38:00 UTC. The response completed at 11:38:01.062271 UTC and contained a complete 96-quarter **sequence 2** curve. Sequence 1 was absent. Nord Pool returned HTTP 204 at 11:38:01.872756 UTC. The audit identifies the excluded sequence without exporting its prices. At a cutoff of 11:38:00 UTC neither response was available. Both observations are visible at 11:39:00 UTC, with no eligible pair for 16 December. This provides no evidence of when the auction actually closed or when prices were first published.
+
+Two offline audits at each cutoff reproduced the same results. The exported 15 December curve remains byte-identical to the earlier audit. Rerun the command above with `--as-of-utc 2026-12-15T11:38:00Z` and `--as-of-utc 2026-12-15T11:39:00Z` in separate fresh output directories. Both return status 1 for the missing final pair.
+
 Sampling can miss intermediate changes. The observations cannot certify a first publication, all revisions or the actual order-book closure. The April–May holdout and its acceptance rules are unchanged. The archive has no access to the dates in that holdout.
 
 ### Evidence for the protected Germany–Luxembourg benchmark
