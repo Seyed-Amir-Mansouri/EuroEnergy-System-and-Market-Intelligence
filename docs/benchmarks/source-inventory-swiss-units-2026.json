@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 13104,
+  "records_sha256": "d9efdfc43f7f28fe94f6e381d5a969dc7bffbb6aa1fd2f00f0306c7450d3150d",
+  "records_by_field": {
+    "actual_generation_by_type": 27,
+    "actual_generation_by_unit": 124,
+    "actual_load": 37,
+    "carbon_price": 6,
+    "country_bilateral_import": 1050,
+    "country_generation": 2215,
+    "country_load": 238,
+    "country_reported_trade": 231,
+    "country_storage_withdrawal": 155,
+    "country_total_import": 238,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 64,
+    "day_ahead_price": 152,
+    "day_ahead_schedule": 184,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 70,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 106,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 12980,
+  "extension": {
+    "scope": "Swiss March 2026 nuclear output, validation only. The reported basis is unspecified.",
+    "receipt_sha256": "c033db8ae4d3b6998980e8fdc80af422ae272df24f4d730dc51cc67305622cc7",
+    "retry_sha256": "a44da49278db9dff04dc56e577ae70cd014c8af50eb68697277896cf1e6ccd1e",
+    "failed_sample_sha256": "c5d906b58ba311f584db522946c58adfade93249bca20f12da6eeacf00a6d87d",
+    "retry": {
+      "request": {
+        "documentType": "A73",
+        "processType": "A16",
+        "in_Domain": "10YCH-SWISSGRIDZ",
+        "psrType": "B14",
+        "periodStart": "202603222300",
+        "periodEnd": "202603232300"
+      },
+      "first_status": 599,
+      "repeat_status": 200,
+      "matched_unit_hours": 96
+    },
+    "documents": 31,
+    "unit_hours": 2972,
+    "additional": {
+      "schema": "euroenergy.source/1",
+      "records": 124,
+      "records_sha256": "ef12ca2302063ea5eaff754bd10bf90ccd80256460121d971569d31566461489",
+      "records_by_field": {
+        "actual_generation_by_unit": 124
+      },
+      "forecast_eligible_records": 0
+    },
+    "sources": {
+      "restart.html": {
+        "url": "https://www.kkg.ch/de/uns/medienmitteilungen/kkg-stromproduktion-aufgenommen-755.html",
+        "requested_utc": "2026-12-15T08:07:40.908029+00:00",
+        "terms": "review_provider_terms",
+        "status": 200,
+        "received_utc": "2026-12-15T08:07:42.078105+00:00",
+        "sha256": "25d8d2fff6bf2cb1def0ade10fc0bb61abdad1146d304d5bf27e4e148b6a8312"
+      },
+      "march.html": {
+        "url": "https://www.kkg.ch/de/uns/medienmitteilungen/betriebsverlauf-maerz-756.html",
+        "requested_utc": "2026-12-15T08:07:42.078105+00:00",
+        "terms": "review_provider_terms",
+        "status": 200,
+        "received_utc": "2026-12-15T08:07:43.123507+00:00",
+        "sha256": "c5b2305e9ad6ddd8227168c5980f69fbf2ab777dc58bdf9f15fd6a9f41533177"
+      },
+      "rating.html": {
+        "url": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/2/extendedHtmlPopup?lang=en",
+        "requested_utc": "2026-12-15T08:07:43.123507+00:00",
+        "terms": "review_provider_terms",
+        "status": 200,
+        "received_utc": "2026-12-15T08:07:43.679209+00:00",
+        "sha256": "9b1497da9309222a11f799c95ddf3b4b333b069a4d933d4536d0f3e291e85bf2"
+      }
+    },
+    "generation_mwh": {
+      "12W-0000000431-4": 108079.5,
+      "12W-0000000433-Z": 268971.4,
+      "12W-0000000438-K": 914803.25,
+      "12W-0000000945-0": 178951.0
+    },
+    "units": {
+      "12W-0000000431-4": {
+        "resource": "12W-0000000017-E",
+        "name": "Beznau 1",
+        "injection_bus": null
+      },
+      "12W-0000000433-Z": {
+        "resource": "12W-0000000017-E",
+        "name": "Beznau 2",
+        "injection_bus": null
+      },
+      "12W-0000000438-K": {
+        "resource": "12W-0000000052-D",
+        "name": "Leibstadt",
+        "injection_bus": null
+      },
+      "12W-0000000945-0": {
+        "resource": "12W-0000000056-1",
+        "name": "Kernkraftwerk G\u00f6sgen",
+        "injection_bus": null
+      }
+    },
+    "gosgen": {
+      "restart_utc": "2026-03-23T12:00:00+00:00",
+      "notice_utc": "2026-03-23T15:10:00+00:00",
+      "monthly_report_utc": "2026-04-14T12:20:00+00:00",
+      "net_rating_mw": 1010.0,
+      "reported_net_mwh": 173520.0,
+      "a73_minus_reported_net_mwh": 5431.0,
+      "a73_pre_restart_mwh": 4.0,
+      "a73_peak_mw": 1018.0,
+      "above_net_rating_hours": 35
+    },
+    "preceding_records_sha256": "dd2a607602377edae74ddbf9e663474766373827beebad3f5b6f54e9d553a65a"
+  },
+  "entsoe": {
+    "documents": 577,
+    "unique_delivery_scopes": 553,
+    "canonical_records_sha256": "07ce352637edc725a94c6f706a26be3d83ee1c3d4be7890dee92653237ea9917"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

@@ -195,6 +195,20 @@ The four unpaired entries total 51,518.500 MWh. They remain outside the 2026 dis
 
 The [alternative DE00 and LUV1 assignment](eraa-closed-loop.md) tests the more detailed ERAA hydro table. It recovers one of these four rows and brings coverage to 116 of 119 storage rows. The inventory above retains the original assignment for comparison.
 
+## Swiss nuclear unit generation
+
+The [Swiss unit inventory](benchmarks/source-inventory-swiss-units-2026.json) adds 124 daily unit records to the 12,980 preceding records. The 31 ENTSO-E A73/A16 documents for Switzerland cover 1–31 March 2026 in Europe/Zurich. The clock runs from 28 February at 23:00 UTC to 31 March at 22:00 UTC, end exclusive. The shorter 29 March has 23 hours. Four units cover all 743 hours each, giving **2,972 unit-hours**. These documents have a separate unit-level audit and do not enter the preceding aggregate API document count.
+
+The [reader](../euroenergy/swiss_unit_inventory.py) preserves both the registered resource EIC and the generating unit EIC. Beznau 1 and 2 share a resource and have different unit codes. The remaining two units are Leibstadt and Gösgen. These identifiers establish neither the injection bus nor its voltage. The reader expands A03 constant blocks only within each native period. It rejects missing opening positions, overlapping or unordered blocks, changed unit names, mismatched dates, wrong directions and incorrect measurement units.
+
+The first request for 23 March, from 22 March 23:00 to 23 March 23:00 UTC, returned HTTP 599. The retry succeeded and reproduced all 96 unit-hours of the monthly collection. No day is missing. A73 actual generation is reserved for validation. The archive supplies document creation and capture times without original revision histories.
+
+### Gösgen comparison
+
+The [operator's 23 March announcement](https://www.kkg.ch/de/uns/medienmitteilungen/kkg-stromproduktion-aufgenommen-755.html) reports a 12:00 UTC restart. The announcement carries a 15:10 UTC timestamp. The [Swiss Federal Office of Energy](https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/2/extendedHtmlPopup?lang=en) lists 1,010 MW net and 1,060 MW gross. The [operator's March report](https://www.kkg.ch/de/uns/medienmitteilungen/betriebsverlauf-maerz-756.html), dated 14 April, gives 173,520 MWh net and 189,042 MWh gross.
+
+The ENTSO-E series sums to 178,951 MWh, **5,431 MWh above the operator's net total**. It reports 4 MWh before the stated restart and 35 hours above the net rating, reaching 1,018 MW. The document does not label the series as gross or net. Preserve the differences. No rescaling, truncation or inference of available capacity is applied.
+
 ## Reproduction
 
 Use the archived inputs with the test, weather and metered dependencies from `pyproject.toml`. This offline command reads only the named archives. Use a new output directory for each run. The two sets of archived TYNDP hourly outputs differ. The run below uses the four hashes matched to the continuous case.
@@ -285,3 +299,12 @@ python -m pytest -q tests/test_commodity_inventory.py
 ```
 
 Both builds reproduced all five files byte for byte and verified the preceding 12,757 records in order. The combined records digest is `dd2a607602377edae74ddbf9e663474766373827beebad3f5b6f54e9d553a65a`.
+
+For the Swiss extension, use the three pinned captures under `data/raw/entsoe/swiss-units-202603`. The two sample folders preserve the initial failed request and retry. The full month is under `capture-01`. With `ENTSOE_API_KEY` set, use `python -m euroenergy.swiss_unit_sources --output data/raw/entsoe/swiss-units-202603/capture-02` for a separate fresh capture. Add `--sample` with a different unused directory for 23 March alone. New receipt times and source hashes require separate review. Check [ENTSO-E's terms](https://www.entsoe.eu/data/transparency-platform/) and the source providers' terms before reuse.
+
+```powershell
+python -m euroenergy.swiss_unit_inventory --original "$base/commodities" --output "$base/swiss-units"
+python -m pytest -q tests/test_swiss_unit_inventory.py
+```
+
+Both Swiss builds matched on all five files, preserving the preceding records in order. The combined digest for 13,104 records is `d9efdfc43f7f28fe94f6e381d5a969dc7bffbb6aa1fd2f00f0306c7450d3150d`. None is forecast eligible.
