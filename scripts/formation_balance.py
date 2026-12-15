@@ -90,7 +90,7 @@ def shortage_cuts(areas, links, demand, available, lower, upper, prices, short):
     return reports
 
 
-def reconcile(replay):
+def reconcile(replay, *, check_control=True):
     r = replay
     v = r.values
     lower, upper = v["lower_mw"], v["upper_mw"]
@@ -126,10 +126,11 @@ def reconcile(replay):
         fields[name+"_discharge"] = r.aggregate("generation_mw", [fuel])
         fields[name+"_offer_capacity"] = r.aggregate("available_mw", [fuel])
     total = {k+"_mwh": float(data.sum()/4) for k, data in fields.items()}
-    row = r.comparison["results"][r.case]
-    checks = dict(row["energy_balance"], unserved_mwh=row["market_unserved_mwh"])
-    for k in ("generation_mwh", "demand_mwh", "unserved_mwh", "artificial_supply_mwh", "artificial_absorption_mwh"):
-        require(abs(total[k]-checks[k]) < TOL, f"Changed {k}")
+    if check_control:
+        row = r.comparison["results"][r.case]
+        checks = dict(row["energy_balance"], unserved_mwh=row["market_unserved_mwh"])
+        for k in ("generation_mwh", "demand_mwh", "unserved_mwh", "artificial_supply_mwh", "artificial_absorption_mwh"):
+            require(abs(total[k]-checks[k]) < TOL, f"Changed {k}")
     audit = {a: {k+"_mwh": float(data[:, i].sum()/4) for k, data in fields.items()}
              for i, a in enumerate(r.areas)}
     reconstruction = r.summary.get("zonal_reconstruction") or {}
