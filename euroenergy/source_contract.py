@@ -176,6 +176,10 @@ def _validate(row):
         return
     if field in ENTSOE_FIELDS:
         validate_delivery(row, start, stop)
+        if "study_period" in row:
+            from euroenergy.italian_independent_contract import validate
+
+            validate(row, start, stop)
         if "national_period" in row or row.get("purpose") == "cross_reporter_check":
             from euroenergy.german_swedish_exchange import EXISTING, LINK, RECEIPTS
             from euroenergy.national_periods import clock

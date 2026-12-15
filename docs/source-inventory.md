@@ -318,3 +318,28 @@ Both Swiss builds matched on all five files, preserving the preceding records in
 ## Italian zonal production and load
 
 The [dated register](zone-configuration.md) added 54 snapshots. The [Italian production and load audit](italian-generation.md) then added 14 documents, preserving 13,158 earlier records and reaching 13,172. The [combined report](benchmarks/source-inventory-italian-generation-2026.json) distinguishes 591 Web API documents from 567 delivery scopes. Repeat generation captures corroborate seven records. Coverage of the complete document clock does not imply continuous coverage of each production series. None is eligible for forecasting.
+
+## Independent Italian market inputs
+
+The [independent comparison](italian-independent.md) adds **143 verified ENTSO-E documents** with 180,096 native document intervals. A document can contain several technologies. The [expanded inventory](benchmarks/source-inventory-italian-independent-2026.json) contains 13,315 records, of which 734 are Web API documents covering 710 distinct delivery scopes. All 13,172 previous records retain their contents and order.
+
+| Web API product | 11–24 May 2026 | 16–29 November 2026 | Interpretation |
+| --- | ---: | ---: | --- |
+| A44 day-ahead price | 38 | 30 | The inventory locks the auction sequence and bidding zone. Historical prices are ineligible for forecast use. |
+| A31 offered capacity | 16 | 0 | All directed Italian legs are required for replay, including the two legs via SACODC. |
+| A65 actual demand | 12 | 7 | Five Norwegian and seven Italian areas in May. Only Italian coverage checks in November. |
+| A75 actual generation | 12 | 0 | Five Norwegian and seven Italian areas. The Italian observations keep separate hashes for published positions and values by direction. |
+| A09 day-ahead schedule | 28 | 0 | The twelve domestic Norwegian directions are hourly. Sixteen international directions have native quarter-hour data. |
+
+The November subset is restricted to validation. It cannot authorize a replay. The [24 incomplete price and capacity documents](benchmarks/italian-independent-panel-2026.json) and the [seven incomplete Italian production documents](benchmarks/italian-independent-allocation-2026.json) remain in the gap reports. The audit checks the original archived captures, period, endpoints, operator receipts, units, timing and native counts. The 12 hourly documents contribute 4,032 native readings and cover 16,128 quarter-hours. No source in this build establishes first publication or a complete revision history.
+
+Use the preserved March inventory as the parent. Run the independent panel audit and prepare the May registries first. Each output directory must be fresh.
+
+```powershell
+$base = 'outputs/data-foundation/input-lineage'
+python -m euroenergy.italian_independent_inventory --original "$base/verified-italian-generation-01" --output "$base/italian-independent-a"
+python -m euroenergy.italian_independent_inventory --original "$base/verified-italian-generation-01" --output "$base/italian-independent-b"
+python -m pytest -q tests/test_italian_independent_inventory.py
+```
+
+Both builds reproduced all five files byte for byte. The canonical records digest is `7ca0eb44a41f17237825ae4eaa6ca17736351ab3b9f46ce2519c49edcfa64c97`.

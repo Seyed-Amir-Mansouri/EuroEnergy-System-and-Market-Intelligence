@@ -14,6 +14,8 @@ STUDY = "italian-independent-2026"
 ARCHIVE = Path("raw/entsoe")/STUDY
 INVENTORY = Path("outputs/data-foundation/italian-independent-2026/panel-audit-01/may.json")
 INVENTORY_SHA = "4b0d3b6181ca88d37ffc5c4c5ea2c389b93bd997a9056e85bf81d1001d8de94c"
+COVERAGE = Path("docs/benchmarks/italian-independent-panel-2026.json")
+COVERAGE_SHA = "7a64c8cd9e044fefd0b99d07311a75d4d41f1f0afa84360c0a0bc83f62e0100e"
 
 
 def read_italian_plan(path=PLAN):
@@ -38,8 +40,7 @@ def may_inputs():
     """Only May has a complete native A44/A31 panel. The paired test remains incomplete."""
     from euroenergy.nordic_panel import _load
 
-    report = verified(Path("docs/benchmarks/italian-independent-panel-2026.json"),
-                      "7a64c8cd9e044fefd0b99d07311a75d4d41f1f0afa84360c0a0bc83f62e0100e")
+    report = verified(COVERAGE, COVERAGE_SHA)
     full = read_italian_plan()
     if (report["periods"] != full["windows"] or report["verified_windows"] != ["may"]
             or report["plan_sha256"] != PIN or report["forecast_eligible"] is not False):
