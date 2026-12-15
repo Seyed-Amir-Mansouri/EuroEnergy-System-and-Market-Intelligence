@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+  "quarters": 672,
+  "areas": 47,
+  "profile_sha256": "b2d5c53081a104e5631b6b3e208c10351cdc485632837e1372115ad6f95cc131",
+  "cases": {
+    "reference": {
+      "files": {
+        "balance": "be35338eef6fe2c984a56b7c336fdd4d6a5a3d77e41faeca26626460b9f23fb3",
+        "dispatch": "b1cdd5f36c497531e705ab961b71d38054f21716577fa08cdb75c494f0144454",
+        "transfers": "4f4b87d0f4bc2b13d2a46f1948294b41ae1ada35280396f8c844f33e6eee5631"
+      },
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.10482045191102,
+        "bias": -1.2127347695802,
+        "rmse": 52.67656160592578
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78216037219888,
+        "bias": 7.025258236694677,
+        "rmse": 34.932570545542106
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 334.2607787448659,
+        "bias_mw": -9.299235679860635
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1393.017184296129,
+        "bias_mw": -73.8503793101546
+      },
+      "swiss": {
+        "price_eur_per_mwh": {
+          "count": 168,
+          "mae": 376.41559523809525,
+          "bias": 300.52214285714285,
+          "rmse": 1117.0471023838018
+        },
+        "nuclear_mw": {
+          "count": 168,
+          "mae": 707.9812797619048,
+          "bias": -690.6179464285715,
+          "rmse": 768.6616928913534
+        },
+        "versus_public_power_nuclear_mw": {
+          "count": 168,
+          "mae": 702.439494047619,
+          "bias": -684.5952083333333,
+          "rmse": 763.0523982855408
+        },
+        "gosgen_profile_mw": {
+          "count": 168,
+          "mae": 789.4821428571429,
+          "bias": -789.4821428571429,
+          "rmse": 832.8871222040435
+        },
+        "nuclear_mwh": 284307.205,
+        "unserved_mwh": 8766.117499999982,
+        "unserved_quarters": 59,
+        "added_mwh": 0.0,
+        "hours_output_above_offer": 156
+      },
+      "isolation": {
+        "original_max_residual_mw": 2.9103830456733704e-11,
+        "paired_max_residual_mw": 2.9103830456733704e-11,
+        "max_abs_objective_difference_eur": 0.0,
+        "alternative_quarters": 0,
+        "changed_foreign_offer_quarters": 0,
+        "changed_corridor_quarters": 0,
+        "max_abs_foreign_dispatch_difference_mw": 0.0,
+        "max_abs_trade_difference_mw": 0.0,
+        "largest_trade_change": null,
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.2607787448659,
+          "bias_mw": -9.299235679860635
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.017184296129,
+          "bias_mw": -73.8503793101546
+        }
+      }
+    },
+    "notice": {
+      "files": {
+        "balance": "350df5af8938710a82beea3b535e605a34f052c45ed573eb37af87c7aec502df",
+        "dispatch": "f91b7362fba907b068204f010daf8b74130a5c742ee3ee787c31309eb614541a",
+        "transfers": "0a2619df02c0d0dcbafde1d1c9b57182ab4956e6363415cbf08dcc055aad9613"
+      },
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 35468.11999999998,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.10482045191102,
+        "bias": -1.2127347695802,
+        "rmse": 52.67656160592578
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78216037219888,
+        "bias": 7.025258236694677,
+        "rmse": 34.932570545542106
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 331.65800209032324,
+        "bias_mw": -9.238262673146568
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1395.1452907469748,
+        "bias_mw": -75.01105713994022
+      },
+      "swiss": {
+        "price_eur_per_mwh": {
+          "count": 168,
+          "mae": 272.86249999999995,
+          "bias": 184.83761904761906,
+          "rmse": 932.856955529497
+        },
+        "nuclear_mw": {
+          "count": 168,
+          "mae": 329.2231646825397,
+          "bias": -73.74360780423282,
+          "rmse": 479.67709072360253
+        },
+        "versus_public_power_nuclear_mw": {
+          "count": 168,
+          "mae": 331.21371362433865,
+          "bias": -67.72086970899471,
+          "rmse": 478.90543910768474
+        },
+        "gosgen_profile_mw": {
+          "count": 168,
+          "mae": 183.72809193121694,
+          "bias": -119.19651124338625,
+          "rmse": 304.49371956071576
+        },
+        "nuclear_mwh": 387942.09388888883,
+        "unserved_mwh": 5762.449999999986,
+        "unserved_quarters": 40,
+        "added_mwh": 112607.98611111111,
+        "hours_output_above_offer": 45
+      },
+      "isolation": {
+        "original_max_residual_mw": 2.9103830456733704e-11,
+        "paired_max_residual_mw": 2.9103830456733704e-11,
+        "max_abs_objective_difference_eur": 3.637978807091713e-10,
+        "alternative_quarters": 19,
+        "changed_foreign_offer_quarters": 339,
+        "changed_corridor_quarters": 634,
+        "max_abs_foreign_dispatch_difference_mw": 11243.320000000002,
+        "max_abs_trade_difference_mw": 7621.3499999999985,
+        "largest_trade_change": {
+          "utc_start": "2026-03-26T17:45:00+00:00",
+          "corridor": "DE-LU--FR"
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 331.5881150814003,
+          "bias_mw": -9.238262673146568
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.017184296129,
+          "bias_mw": -73.8503793101546
+        }
+      }
+    },
+    "fixed_ramp": {
+      "files": {
+        "balance": "ed2543147725875c963a403924652302868f393f8fca4aa2601dbe8e0ffa05ef",
+        "dispatch": "6dd9e4ecc372519dd9b751f0b4c501ba8dd7135822b85078997a200137469a78",
+        "transfers": "7efb28e2c088cf90e6153d4c8b00ddbae60e759baa362f28ee72790eea538ff4"
+      },
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 34842.578854166655,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.10482045191102,
+        "bias": -1.2127347695802,
+        "rmse": 52.67656160592578
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78216037219888,
+        "bias": 7.025258236694677,
+        "rmse": 34.932570545542106
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 331.44613341134846,
+        "bias_mw": -9.225564488515673
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1395.0254326218778,
+        "bias_mw": -76.0504968543492
+      },
+      "swiss": {
+        "price_eur_per_mwh": {
+          "count": 168,
+          "mae": 244.69458333333336,
+          "bias": 155.79744047619047,
+          "rmse": 862.57931778178
+        },
+        "nuclear_mw": {
+          "count": 168,
+          "mae": 287.89660383597885,
+          "bias": -32.41176256613758,
+          "rmse": 446.79843094092826
+        },
+        "versus_public_power_nuclear_mw": {
+          "count": 168,
+          "mae": 289.93953373015876,
+          "bias": -26.389024470899454,
+          "rmse": 446.5057481568505
+        },
+        "gosgen_profile_mw": {
+          "count": 168,
+          "mae": 132.5851521164021,
+          "bias": -68.05357142857143,
+          "rmse": 194.26960613184602
+        },
+        "nuclear_mwh": 394885.84388888883,
+        "unserved_mwh": 5136.908854166658,
+        "unserved_quarters": 35,
+        "added_mwh": 121200.0,
+        "hours_output_above_offer": 44
+      },
+      "isolation": {
+        "original_max_residual_mw": 2.9103830456733704e-11,
+        "paired_max_residual_mw": 2.9103830456733704e-11,
+        "max_abs_objective_difference_eur": 3.637978807091713e-10,
+        "alternative_quarters": 24,
+        "changed_foreign_offer_quarters": 431,
+        "changed_corridor_quarters": 772,
+        "max_abs_foreign_dispatch_difference_mw": 11243.320000000002,
+        "max_abs_trade_difference_mw": 7621.3499999999985,
+        "largest_trade_change": {
+          "utc_start": "2026-03-26T17:45:00+00:00",
+          "corridor": "DE-LU--FR"
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 331.3528891977933,
+          "bias_mw": -9.225564488515673
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.017184296129,
+          "bias_mw": -73.8503793101546
+        }
+      }
+    },
+    "monthly_energy": {
+      "files": {
+        "balance": "76e67b7b62187fc6c88e3e5c9594ced4b32b1f6b815a6a2418db4ab8a28a37bc",
+        "dispatch": "568198838226c9216f2f41a1901f7ed3d821a30abd95a41418c78f8e9b929f84",
+        "transfers": "7efb28e2c088cf90e6153d4c8b00ddbae60e759baa362f28ee72790eea538ff4"
+      },
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 34469.8869569672,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.10482045191102,
+        "bias": -1.2127347695802,
+        "rmse": 52.67656160592578
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78216037219888,
+        "bias": 7.025258236694677,
+        "rmse": 34.932570545542106
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 331.40721597195045,
+        "bias_mw": -9.217999022114942
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1395.0254326218778,
+        "bias_mw": -76.0504968543492
+      },
+      "swiss": {
+        "price_eur_per_mwh": {
+          "count": 168,
+          "mae": 244.76154761904763,
+          "bias": 155.7304761904762,
+          "rmse": 862.5820208157157
+        },
+        "nuclear_mw": {
+          "count": 168,
+          "mae": 294.7732455113192,
+          "bias": -2.4318540202966905,
+          "rmse": 451.0188638440713
+        },
+        "versus_public_power_nuclear_mw": {
+          "count": 168,
+          "mae": 297.3702693208431,
+          "bias": 3.5908840749414246,
+          "rmse": 451.1288794169762
+        },
+        "gosgen_profile_mw": {
+          "count": 168,
+          "mae": 121.46024590163931,
+          "bias": -33.17261904761905,
+          "rmse": 173.26735475740713
+        },
+        "nuclear_mwh": 399922.46852459013,
+        "unserved_mwh": 4764.216956967204,
+        "unserved_quarters": 35,
+        "added_mwh": 127060.0,
+        "hours_output_above_offer": 36
+      },
+      "isolation": {
+        "original_max_residual_mw": 2.9103830456733704e-11,
+        "paired_max_residual_mw": 2.9103830456733704e-11,
+        "max_abs_objective_difference_eur": 3.637978807091713e-10,
+        "alternative_quarters": 24,
+        "changed_foreign_offer_quarters": 431,
+        "changed_corridor_quarters": 772,
+        "max_abs_foreign_dispatch_difference_mw": 11243.320000000002,
+        "max_abs_trade_difference_mw": 7621.3499999999985,
+        "largest_trade_change": {
+          "utc_start": "2026-03-26T17:45:00+00:00",
+          "corridor": "DE-LU--FR"
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 331.3139717583952,
+          "bias_mw": -9.21799902211494
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.017184296129,
+          "bias_mw": -73.8503793101546
+        }
+      }
+    }
+  },
+  "control_differences": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.3642420526593924e-11,
+    "simulated_exchange_mw": 1.3869794202037156e-11
+  },
+  "unit_inventory": {
+    "schema": "euroenergy.source/1",
+    "records": 124,
+    "records_sha256": "ef12ca2302063ea5eaff754bd10bf90ccd80256460121d971569d31566461489",
+    "records_by_field": {
+      "actual_generation_by_unit": 124
+    },
+    "forecast_eligible_records": 0
+  },
+  "observed_nuclear_comparison_mw": {
+    "count": 168,
+    "mae": 6.022738095238122,
+    "bias": -6.022738095238122,
+    "rmse": 6.0600703280533565
+  },
+  "seconds": [
+    {
+      "reference": 10.022659599999315,
+      "notice": 9.833832500007702,
+      "fixed_ramp": 9.353226999999606,
+      "monthly_energy": 9.207155900003272
+    },
+    {
+      "reference": 9.610920899998746,
+      "notice": 9.531781700003194,
+      "fixed_ramp": 9.349900899993372,
+      "monthly_energy": 9.988700899994
+    }
+  ],
+  "unit_receipt_sha256": "c033db8ae4d3b6998980e8fdc80af422ae272df24f4d730dc51cc67305622cc7",
+  "identical_files_and_scores": true,
+  "fixed_swiss_schedules": 2688
+}
