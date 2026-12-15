@@ -61,9 +61,17 @@ def inputs(reference, runs, *, full_week=False):
     if _sha256(folder / "grid_branches.csv") != GRID_HASH:
         raise ValueError("Changed original grid export")
     grid = _network(json.loads((folder / "summary.json").read_bytes()), CLOCK, countries=COUNTRIES)
+    return samples_from_market(folder, runs, report, grid, CLOCK, CLOCK if full_week else TIMES, 47)
+
+
+def samples_from_market(folder, runs, report, grid, clock, times, area_count):
+    """Allocate verified market results to buses on an explicit clock, before changing topology."""
+    first = clock[48]
+    if not times.isin(clock).all() or times.empty or not times.is_unique:
+        raise ValueError("Invalid sample times for the verified dispatch")
     archived = pd.read_csv(folder / "grid_branches.csv", float_precision="round_trip", index_col="branch")
-    if not pd.to_datetime(archived.utc_start, utc=True).eq(TIMES[0]).all():
-        raise ValueError("Wrong March grid reference timestamp")
+    if not pd.to_datetime(archived.utc_start, utc=True).eq(first).all():
+        raise ValueError("Wrong grid reference timestamp")
     _crossings(grid, archived)
     cuts = boundaries(grid)
 
@@ -72,10 +80,9 @@ def inputs(reference, runs, *, full_week=False):
 
     base = read(folder / "generation_dispatch.csv")
     zonal = read(folder / "zonal_clearing.csv")
-    reference_areas = zonal.loc[zonal.utc_start.eq(TIMES[0])].set_index("area", verify_integrity=True)
-    reference_powers = _original(grid, base.loc[base.utc_start.eq(TIMES[0])], reference_areas)
+    reference_areas = zonal.loc[zonal.utc_start.eq(first)].set_index("area", verify_integrity=True)
+    reference_powers = _original(grid, base.loc[base.utc_start.eq(first)], reference_areas)
     samples = {}
-    times = CLOCK if full_week else TIMES
     by_time = base.groupby("utc_start", sort=False)
     weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
     for case in CASES:
@@ -85,7 +92,7 @@ def inputs(reference, runs, *, full_week=False):
                 raise ValueError(f"Different market output for {case}")
         gen = read(runs / case / "dispatch.csv").set_index("utc_start", verify_integrity=True)
         balance = read(runs / case / "balance.csv")
-        if not gen.index.equals(CLOCK) or len(balance) != 47*len(CLOCK):
+        if not gen.index.equals(clock) or len(balance) != area_count*len(clock):
             raise ValueError("Wrong market dispatch clock")
         area_groups = balance.groupby("utc_start", sort=False)
         for t in times:
@@ -97,7 +104,7 @@ def inputs(reference, runs, *, full_week=False):
             if set(areas.index) != set(reference_areas.index):
                 raise ValueError("Unmatched area labels")
             powers = _original(grid, offers, areas, weights=weights)
-            if case == "reference" and t == TIMES[0]:
+            if case == "reference" and t == first:
                 _match(powers, reference_powers, "Opening bus injections")
             samples[t, case] = powers
     return grid, cuts, samples, reference_powers, archived.constrained_flow_mw.to_numpy()

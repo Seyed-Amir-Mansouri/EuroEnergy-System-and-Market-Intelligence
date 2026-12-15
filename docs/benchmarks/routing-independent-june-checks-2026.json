@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "qualifies_for_replication": false,
+  "market_sha256": "a5431452d5816f93c8d7d9b29e67e9d0459163a78a7c9e59249d8c95af091960",
+  "verified_export_pairs": 8,
+  "source_plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "irish_generation": {
+    "Fossil gas": {
+      "calibration_peak_mw": 1311.7,
+      "replay_peak_mw": 1281.6,
+      "offer_count": 1,
+      "offer_peak_mw": 1442.87,
+      "reported_above_offer_mwh": 0.0
+    },
+    "Fossil oil": {
+      "calibration_peak_mw": 0.1,
+      "replay_peak_mw": 456.9,
+      "offer_count": 1,
+      "offer_peak_mw": 0.11,
+      "reported_above_offer_mwh": 13381.115
+    },
+    "Fossil peat": {
+      "calibration_peak_mw": 106.3,
+      "replay_peak_mw": 107.1,
+      "offer_count": 0,
+      "offer_peak_mw": 0.0,
+      "reported_above_offer_mwh": 10259.55
+    }
+  },
+  "cases": {
+    "reference": {
+      "runtimes": [
+        {
+          "clear_seconds": 9.02036739999312,
+          "minimum_gross_seconds": 8.687999600006151
+        },
+        {
+          "clear_seconds": 9.12386069999775,
+          "minimum_gross_seconds": 9.031962599998224
+        }
+      ],
+      "trade_changes": {
+        "max_net_position_change_mw": 5.115907697472721e-12,
+        "max_fixed_trade_change_mw": 0.0,
+        "quarters_with_reduced_gross_trade": 672,
+        "gross_reduction_mwh": 1717674.1381085652
+      },
+      "fixed_exchange_shortfalls": {
+        "CH": {
+          "fixed_corridors": [
+            "AT--CH",
+            "CH--DE-LU",
+            "CH--FR",
+            "CH--IT-North"
+          ],
+          "quarters": 7,
+          "max_mw": 213.39999999999964,
+          "bound_mwh": 279.77499999999964,
+          "unserved_mwh": 279.77499999999986
+        },
+        "IE": {
+          "fixed_corridors": [
+            "GB--IE"
+          ],
+          "quarters": 336,
+          "max_mw": 1240.8100000000002,
+          "bound_mwh": 28555.490000000005,
+          "unserved_mwh": 28555.49000000001
+        },
+        "ME": {
+          "fixed_corridors": [
+            "ME--RS",
+            "ME--XK",
+            "IT-Centre-South--ME"
+          ],
+          "quarters": 100,
+          "max_mw": 196.66999999999996,
+          "bound_mwh": 1615.1499999999987,
+          "unserved_mwh": 1615.1499999999987
+        },
+        "XK": {
+          "fixed_corridors": [
+            "ME--XK",
+            "MK--XK",
+            "RS--XK"
+          ],
+          "quarters": 176,
+          "max_mw": 89.93999999999994,
+          "bound_mwh": 1715.2599999999975,
+          "unserved_mwh": 1715.2599999999975
+        }
+      },
+      "all": {
+        "minimum_gross_minus_primary_mae": {
+          "price_eur_per_mwh": 0.0,
+          "spread_eur_per_mwh": 0.0,
+          "generation": 0.0,
+          "generation_excluding_realised_output_proxies": 0.0,
+          "free_commercial_exchange": -204.0858136283798
+        },
+        "joint_minus_national_mae": {
+          "price_eur_per_mwh": -1.3630081062030044,
+          "spread_eur_per_mwh": 0.11510679271708568,
+          "generation": 5.790297878146646,
+          "generation_excluding_realised_output_proxies": 8.633010647754531,
+          "free_commercial_exchange": 4.941823559142449
+        }
+      },
+      "common_without_diagnostics": {
+        "minimum_gross_minus_primary_mae": {
+          "price_eur_per_mwh": 0.0,
+          "spread_eur_per_mwh": 0.0,
+          "generation": 0.0,
+          "generation_excluding_realised_output_proxies": 0.0,
+          "free_commercial_exchange": -204.0858136283798
+        },
+        "joint_minus_national_mae": {
+          "price_eur_per_mwh": -1.3630081062030044,
+          "spread_eur_per_mwh": 0.11510679271708568,
+          "generation": 5.790297878146646,
+          "generation_excluding_realised_output_proxies": 8.633010647754531,
+          "free_commercial_exchange": 4.941823559142449
+        }
+      }
+    },
+    "both": {
+      "runtimes": [
+        {
+          "clear_seconds": 9.269833699989249,
+          "minimum_gross_seconds": 8.95365949999541
+        },
+        {
+          "clear_seconds": 9.588417599996319,
+          "minimum_gross_seconds": 9.40222590000485
+        }
+      ],
+      "trade_changes": {
+        "max_net_position_change_mw": 5.115907697472721e-12,
+        "max_fixed_trade_change_mw": 0.0,
+        "quarters_with_reduced_gross_trade": 672,
+        "gross_reduction_mwh": 1725027.6415636144
+      },
+      "fixed_exchange_shortfalls": {
+        "CH": {
+          "fixed_corridors": [
+            "AT--CH",
+            "CH--DE-LU",
+            "CH--FR",
+            "CH--IT-North"
+          ],
+          "quarters": 7,
+          "max_mw": 213.39999999999964,
+          "bound_mwh": 279.77499999999964,
+          "unserved_mwh": 279.77499999999986
+        },
+        "IE": {
+          "fixed_corridors": [
+            "GB--IE"
+          ],
+          "quarters": 336,
+          "max_mw": 1240.8100000000002,
+          "bound_mwh": 28555.490000000005,
+          "unserved_mwh": 28555.49000000001
+        },
+        "ME": {
+          "fixed_corridors": [
+            "ME--RS",
+            "ME--XK",
+            "IT-Centre-South--ME"
+          ],
+          "quarters": 100,
+          "max_mw": 196.66999999999996,
+          "bound_mwh": 1615.1499999999987,
+          "unserved_mwh": 1615.1499999999987
+        },
+        "XK": {
+          "fixed_corridors": [
+            "ME--XK",
+            "MK--XK",
+            "RS--XK"
+          ],
+          "quarters": 176,
+          "max_mw": 89.93999999999994,
+          "bound_mwh": 1715.2599999999975,
+          "unserved_mwh": 1715.2599999999975
+        }
+      },
+      "all": {
+        "minimum_gross_minus_primary_mae": {
+          "price_eur_per_mwh": 0.0,
+          "spread_eur_per_mwh": 0.0,
+          "generation": 0.0,
+          "generation_excluding_realised_output_proxies": 0.0,
+          "free_commercial_exchange": -204.98368870192883
+        },
+        "primary_limits_minus_reference_mae": {
+          "price_eur_per_mwh": 0.0164510886591529,
+          "spread_eur_per_mwh": -0.000801820728289826,
+          "generation": -0.2549983862677436,
+          "generation_excluding_realised_output_proxies": -0.3802041706437649,
+          "free_commercial_exchange": -10.16278951949721
+        },
+        "minimum_gross_limits_minus_reference_mae": {
+          "price_eur_per_mwh": 0.0164510886591529,
+          "spread_eur_per_mwh": -0.000801820728289826,
+          "generation": -0.2549983862677436,
+          "generation_excluding_realised_output_proxies": -0.3802041706437649,
+          "free_commercial_exchange": -11.060664593046226
+        }
+      },
+      "common_without_diagnostics": {
+        "minimum_gross_minus_primary_mae": {
+          "price_eur_per_mwh": 0.0,
+          "spread_eur_per_mwh": 0.0,
+          "generation": 0.0,
+          "generation_excluding_realised_output_proxies": 0.0,
+          "free_commercial_exchange": -204.98368870192883
+        },
+        "primary_limits_minus_reference_mae": {
+          "price_eur_per_mwh": 0.0164510886591529,
+          "spread_eur_per_mwh": -0.000801820728289826,
+          "generation": -0.2549983862677436,
+          "generation_excluding_realised_output_proxies": -0.3802041706437649,
+          "free_commercial_exchange": -10.16278951949721
+        },
+        "minimum_gross_limits_minus_reference_mae": {
+          "price_eur_per_mwh": 0.0164510886591529,
+          "spread_eur_per_mwh": -0.000801820728289826,
+          "generation": -0.2549983862677436,
+          "generation_excluding_realised_output_proxies": -0.3802041706437649,
+          "free_commercial_exchange": -11.060664593046226
+        }
+      }
+    }
+  }
+}

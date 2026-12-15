@@ -88,8 +88,9 @@ def test_dated_terna_join_uses_rome_calendar(monkeypatch):
     with pytest.raises(ValueError, match="uninterrupted"):
         terna._months(times.insert(0, times[0]))
     assert terna._months(times + pd.Timedelta(days=40)) == [8]
+    assert terna._months(times + pd.Timedelta(days=70)) == [9]
     with pytest.raises(ValueError, match="outside"):
-        terna._months(times + pd.Timedelta(days=70))
+        terna._months(pd.date_range("2026-12-01T00:00Z", periods=2, freq="15min"))
 
 
 def test_hourly_danish_load_requires_correct_area_and_complete_native_clock():

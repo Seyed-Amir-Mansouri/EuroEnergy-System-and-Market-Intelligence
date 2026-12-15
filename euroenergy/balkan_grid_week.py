@@ -47,9 +47,9 @@ def setup(reference, runs, add_crossing):
     return grid, cuts, samples, spec
 
 
-def tasks(samples, spec):
+def tasks(samples, spec, *, times=None):
     fingerprint = digest(spec)
-    for i, t in enumerate(study.CLOCK):
+    for i, t in enumerate(study.CLOCK if times is None else times):
         seen = {}
         for case in study.CASES:
             powers = samples[t, case]
@@ -91,6 +91,13 @@ def read(path, identity):
 
 def run(runs, output, add_crossing=False, reference=REFERENCE, verify_only=False):
     grid, cuts, samples, spec = setup(reference, runs, add_crossing)
+    return solve_samples(grid, cuts, samples, spec, study.CLOCK, output, verify_only)
+
+
+def solve_samples(grid, cuts, samples, spec, times, output, verify_only):
+    if (len(times) != spec["quarters"] or not times.is_unique or not times.is_monotonic_increasing
+            or set(samples) != {(t, case) for t in times for case in study.CASES}):
+        raise ValueError("Missing or repeated market cases on the requested grid clock")
     routing = GridRouting(grid)
     summary = output / "summary.json"
     if verify_only and not summary.is_file():
@@ -102,7 +109,7 @@ def run(runs, output, add_crossing=False, reference=REFERENCE, verify_only=False
     results = {}
     seconds = 0.
     print("Grid ready", spec["branches"], "branches", flush=True)
-    for name, powers, identity, case in tasks(samples, spec):
+    for name, powers, identity, case in tasks(samples, spec, times=times):
         path = output / name
         if name not in results:
             if not path.exists() and not verify_only:

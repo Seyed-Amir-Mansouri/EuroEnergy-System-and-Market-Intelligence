@@ -26,22 +26,36 @@ CASES = tuple(prefix + case for prefix in ("", "water_", "blocks_") for case in 
 FILES = ("balance", "dispatch", "transfers", "net_positions", "projected_flows")
 
 
+def _reference_study(window):
+    from euroenergy.nordic_plan import NORDIC_SHA256
+
+    if window in ("june", "september"):
+        from euroenergy.routing_plan import PLAN_DIGEST, read_routing_plan
+
+        w = read_routing_plan()["windows"][window]
+        return pd.date_range(w["start"], w["end_exclusive"], freq="15min", inclusive="left"), PLAN_DIGEST
+    return study_clock(window), NORDIC_SHA256
+
+
 def inputs(reference, *, window="march"):
-    clock = study_clock(window)
+    clock, plan_sha = _reference_study(window)
     root = Path(reference) / "joint"
     comparison = json.loads((root.parent / "comparison.json").read_bytes())
     summary = json.loads((root / "summary.json").read_bytes())
     if window != "march":
-        from euroenergy.nordic_plan import NORDIC_SHA256
-
-        if (comparison["frozen_plan"]["window"] != window or comparison["frozen_plan"]["sha256"] != NORDIC_SHA256
-                or summary["price_panel"]["plan_sha256"] != NORDIC_SHA256):
-            raise ValueError("Unexpected Nordic plan or reference")
+        if (comparison["frozen_plan"]["window"] != window or comparison["frozen_plan"]["sha256"] != plan_sha
+                or summary["price_panel"]["plan_sha256"] != plan_sha):
+            raise ValueError("Unexpected independent plan or reference")
     if (comparison["reference"] != "joint" or pd.Timestamp(summary["start"]) != clock[0]
             or pd.Timestamp(summary["end_exclusive"]) != clock[-1]+pd.Timedelta(minutes=15) or summary.get("flow_based_domain")
             or len(summary["market_areas"]) != 47 or summary["market_corridors"] != 92
             or comparison["schema_version"] != 2 or comparison["quarters"] != 672):
         raise ValueError("Expected the audited 47-area experiment")
+    return _market_tables(root, summary, comparison, clock)
+
+
+def _market_tables(root, summary, comparison, clock):
+    """Reconstruct market inputs after the caller has checked the required case and geography."""
     hashes = comparison["results"]["joint"]["sha256"]
     for file in ("generation_dispatch.csv", "border_exchanges.csv", "zonal_clearing.csv", "summary.json",
                  "price_comparison.csv", "base_sources.json", "coverage.csv", "native_prices.csv"):
@@ -71,7 +85,7 @@ def verified_archive(reference, data, *, window="march"):
     summary = json.loads((root / "summary.json").read_bytes())
     start, end = [pd.Timestamp(summary[key]).strftime("%Y-%m-%dT%H:%MZ")
                   for key in ("calibration_start", "input_archive_end_exclusive")]
-    clock = study_clock(window)
+    clock, _ = _reference_study(window)
     if pd.Timestamp(start) != clock[0]-pd.Timedelta(days=7) or pd.Timestamp(end) != clock[-1]+pd.Timedelta(minutes=15):
         raise ValueError("Expected exact study and calibration weeks")
     inventory = verify_replay_sources(data, start, end, separate_prices=window != "march")

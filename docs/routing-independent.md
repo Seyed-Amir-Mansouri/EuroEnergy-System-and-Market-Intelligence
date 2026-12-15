@@ -15,6 +15,25 @@ The [geographic audit](benchmarks/routing-independent-geography-2026.json) rebui
 
 The [regional delivery records](benchmarks/routing-independent-borders-2026.json) keep the six market inputs separate from 26 validation documents per week. Both directions of all seven A11 physical boundaries have 168 hourly measurements in each week. Six borders also have day-ahead schedules. Three use native quarter-hour schedules and three use hourly schedules. Greece–Albania enters only the physical comparison. Market inputs use A31 implicit offers and the daily A26/B08 nomination horizon on Bulgaria–Romania.
 
+## Eligibility of the two weeks
+
+Neither week qualifies for replication. The [national coverage audit](benchmarks/routing-independent-national-2026.json) verifies 74 of 77 archived requests in each period. For both 1–14 June and 7–20 September, Energy-Charts returned HTTP 400 for Albania's `public_power` and `cbet` and HTTP 404 for Ukraine's `public_power`. Both countries remain grid-only. The table gives all gaps in the 33 returned national load series. All dates are in 2026 UTC, with the end excluded.
+
+| Area | June | September |
+| --- | --- | --- |
+| Bosnia and Herzegovina | 7 June 08:00–22:00 and 12 June 09:00–22:00 | Complete |
+| Moldova | 2 June 20:00 through 15 June 00:00 | Complete |
+| Denmark | 13 June 11:00–12:00 | Complete |
+| Spain | 11 June 08:15–08:30 | Complete |
+| Lithuania | 8 June 11:30–12:00 | 9 September 18:30–18:45 and 15 September 18:00–18:30 |
+| Estonia | Complete | 18 September 12:45–13:45 |
+| Ireland | Complete | 14 September 18:00–19:00 |
+| Norway | Complete | 11, 18, 19 and 20 September 06:00–06:15 |
+
+ENTSO-E hourly A65 actual demand has exactly the same June gaps in Bosnia and Herzegovina, Moldova and the sum of DK1 and DK2. Moldova's seven reported A75 generation categories also stop at 20:00 UTC on 2 June. The national interpolation rule covers interior gaps up to three hours. It cannot cover the longer absences in Bosnia and Herzegovina or Moldova. The June controls consequently used 31 national areas and 45 areas after splitting Norway, Sweden, Denmark and Italy. The frozen comparison requires 33 and 47. See the [separate June diagnostic](routing-june-diagnostic.md) for measured effects.
+
+September's national control ran all 672 quarters over 33 areas and 69 corridors. It had 44.432 GWh of modeled unserved energy and 0.388 GWh of artificial balancing across 44 affected quarters. National interpolation cannot establish Norway's missing zonal demand. The country-level series also lacks the same four timestamps. No regional configuration was ranked or selected.
+
 ## Demand and production
 
 The [source audit](benchmarks/routing-independent-inputs-2026.json) checks both 1,344-quarter windows. For 1–14 June, ENTSO-E returned HTTP 599 on NO4 demand (A65) and NO2 generation (A75). Repeating just those requests restored both series. The other 36 documents and their original receipts remain unchanged. Both weeks have all five Norwegian generation records and all 28 directional schedules over the full calibration and replay periods.
@@ -82,12 +101,15 @@ foreach ($w in 'june','september') {
 python -m euroenergy.zonal_retry --registry "$geo/june/NO.json" --source "$raw/june/no" --output "$raw/june/no-retry-1" --acquire
 python -m euroenergy.routing_load --acquire --output "$out/load-acquired.json"
 python -m euroenergy.routing_inputs --acquire-italy --output "$out/inputs-acquired.json"
+python -m euroenergy.routing_national --acquire --output "$out/national-acquired.json"
 ```
 
-The following offline checks reproduced both linked reports byte for byte.
+The following offline checks reproduced the load, multi-zone and national coverage reports byte for byte. The September control can be run in a fresh output directory.
 
 ```powershell
 python -m euroenergy.routing_load --output "$out/load-check.json"
 python -m euroenergy.routing_inputs --output "$out/inputs-check.json"
+python -m euroenergy.routing_national --output "$out/national-check.json"
+python -m scripts.run_independent_replay --window september --case national-eur --output "$out/controls-check"
 python -m pytest -q tests/test_routing_inputs.py
 ```

@@ -34,22 +34,24 @@ def capacity(original, limits):
     return modified
 
 
-def clear(market_inputs, available):
+def clear(market_inputs, available, *, clock=CLOCK):
     demand, offers, _, borders, lower, upper = market_inputs
+    if not all(table.index.equals(clock) for table in (demand, available, lower, upper)):
+        raise ValueError("Unmatched market clearing clocks")
     market = Market(demand.columns, offers, borders)
     balances, outputs, trades = [], [], []
     start = perf_counter()
-    for i, t in enumerate(CLOCK):
+    for i, t in enumerate(clock):
         outcome = market.clear(demand.values[i], available.values[i], lower.values[i], upper.values[i])
         balances.append(outcome.areas.assign(utc_start=t).reset_index())
         outputs.append(outcome.dispatch.reindex(offers.index).values)
         trades.append(outcome.exchanges.reindex(borders.index).values)
     return {"balance": pd.concat(balances, ignore_index=True),
-            "dispatch": pd.DataFrame(outputs, index=CLOCK, columns=offers.index),
-            "transfers": pd.DataFrame(trades, index=CLOCK, columns=borders.index)}, perf_counter() - start
+            "dispatch": pd.DataFrame(outputs, index=clock, columns=offers.index),
+            "transfers": pd.DataFrame(trades, index=clock, columns=borders.index)}, perf_counter() - start
 
 
-def audit(solution, market_inputs, available):
+def audit(solution, market_inputs, available, *, clock=CLOCK):
     demand, offers, _, borders, lower, upper = market_inputs
     gen, trades = solution["dispatch"], solution["transfers"]
     for frame, expected in ((gen, available), (trades, lower)):
@@ -62,7 +64,7 @@ def audit(solution, market_inputs, available):
 
     def wide(key):
         frame = solution["balance"].pivot(index="utc_start", columns="area", values=key)
-        if not frame.index.equals(CLOCK) or set(frame) != set(demand) or not np.isfinite(frame.values).all():
+        if not frame.index.equals(clock) or set(frame) != set(demand) or not np.isfinite(frame.values).all():
             raise ValueError("Different market coverage")
         return frame[demand.columns]
 

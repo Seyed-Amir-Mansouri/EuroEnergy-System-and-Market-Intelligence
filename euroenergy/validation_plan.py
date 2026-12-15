@@ -65,6 +65,15 @@ def check_geography(plan, registries, country_assignments, *, plan_sha256=PLAN_S
 
 def check_cases(plan, folders, summaries):
     """Reject substituted dates, changed model choices or missing controls before comparing exports."""
+    window = check_settings(plan, folders, summaries)
+    for folder, run in zip(folders, summaries, strict=True):
+        if len(run["market_areas"]) != plan["cases"][folder.name]["areas"]:
+            raise ValueError(f"{folder.name} differs from the frozen historical configuration")
+    return window
+
+
+def check_settings(plan, folders, summaries):
+    """Check all settings except coverage. Only check_cases qualifies a frozen comparison."""
     names = [folder.name for folder in folders]
     if names[0] != plan["reference"] or set(names) != set(plan["cases"]) or len(set(names)) != len(names):
         raise ValueError("Supply all frozen configurations with the full geography reference first")
@@ -88,7 +97,7 @@ def check_cases(plan, folders, summaries):
                 raise ValueError("Electrical correction is outside its evidence window")
         if (any(pd.Timestamp(run[key]) != value for key, value in dates.items())
                 or pd.Timestamp(run["input_archive_end_exclusive"]) != dates["end_exclusive"]
-                or run["replay_intervals"] != 672 or len(run["market_areas"]) != case["areas"]
+                or run["replay_intervals"] != 672
                 or pd.Timestamp(run["grid_interval"]) != dates["start"] + pd.Timedelta(
                     hours=frozen["grid_snapshot_hours_after_start"])
                 or any(run[key] != frozen[key] for key in ("offer_case", "offer_assumptions", "transfer_case"))

@@ -21,7 +21,7 @@ from euroenergy.trade_ranges import TradeRanges
 CASES = {"reference": (), "greece": ("BG--GR",), "romania": ("BG--RO",), "both": ("BG--GR", "BG--RO")}
 
 
-def apply(original, limits, case):
+def apply(original, limits, case, *, clock=CLOCK):
     if case not in CASES or set(limits) != set(CASES["both"]):
         raise ValueError("Invalid Bulgarian capacity case")
     demand, offers, available, borders, lo, hi = original
@@ -30,7 +30,7 @@ def apply(original, limits, case):
         values = limits[name]
         border = borders.loc[name]
         if (border.fixed_trade or (border.origin+"--"+border.destination) != name
-                or not values.index.equals(CLOCK) or not lower.index.equals(CLOCK) or not upper.index.equals(CLOCK)
+                or not values.index.equals(clock) or not lower.index.equals(clock) or not upper.index.equals(clock)
                 or list(values) != ["lower", "upper"] or not np.isfinite(values.values).all()
                 or (values.lower > values.upper).any()):
             raise ValueError("Unexpected Bulgaria border, time or limit")
@@ -38,13 +38,16 @@ def apply(original, limits, case):
     return demand, offers, available, borders, lower, upper
 
 
-def minimum_gross(market, solution):
+def minimum_gross(market, solution, *, clock=CLOCK):
     """Solve using market quantities only. No schedule observations enter this second stage."""
     demand, offers, available, borders, lower, upper = market
+    for table in (demand, available, lower, upper, solution["dispatch"], solution["transfers"]):
+        if not table.index.equals(clock):
+            raise ValueError("Inconsistent rerouting clock")
     model = TradeRanges(demand.columns, offers, borders)
 
     def area(name):
-        return solution["balance"].pivot(index="utc_start", columns="area", values=name).loc[CLOCK, demand.columns]
+        return solution["balance"].pivot(index="utc_start", columns="area", values=name).loc[clock, demand.columns]
 
     needs = demand-area("unserved_mw")-area("unmodelled_generation_mw")+area("unmodelled_absorption_mw")
     columns = np.arange(len(borders))
@@ -58,7 +61,7 @@ def minimum_gross(market, solution):
         if np.abs(flow).sum() > np.abs(args[2]).sum()+1e-6:
             raise ValueError("Secondary solve increased gross trading")
         flows.append(flow)
-    return pd.DataFrame(flows, columns=borders.index, index=CLOCK)
+    return pd.DataFrame(flows, columns=borders.index, index=clock)
 
 
 def run(data, reference, output):

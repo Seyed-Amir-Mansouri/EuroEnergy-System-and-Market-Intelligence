@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "forecast_eligible": false,
+  "usage": "coverage_check_only",
+  "windows": {
+    "june": {
+      "window": {
+        "role": "independent",
+        "calibration_start": "2026-06-01T00:00Z",
+        "start": "2026-06-08T00:00Z",
+        "end_exclusive": "2026-06-15T00:00Z"
+      },
+      "manifest_sha256": "f182762f9211bb22672bece58f5caa1962bc2203a8fa92b2cb6e0245a99cb061",
+      "status": {
+        "unavailable": 3,
+        "available": 74
+      },
+      "unavailable": [
+        {
+          "source_id": "cbet/AL.json",
+          "dataset": "reported_net_commercial_import",
+          "url": "https://api.energy-charts.info/cbet",
+          "parameters": {
+            "start": "2026-06-01T00:00Z",
+            "end": "2026-06-15T00:00Z",
+            "country": "al"
+          },
+          "unit": "GW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/AL.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-06-01T00:00Z",
+            "end": "2026-06-15T00:00Z",
+            "country": "al"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/UA.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-06-01T00:00Z",
+            "end": "2026-06-15T00:00Z",
+            "country": "ua"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "UA",
+          "issue": "HTTP 404"
+        }
+      ],
+      "unit": "MW",
+      "public_power_load_gaps": {
+        "BA": {
+          "sha256": "95185d10b53981708a8b2ae461548c70924b2d48e7681debcf5c4acc26a04974",
+          "native_minutes": 60,
+          "missing_utc": [
+            [
+              "2026-06-07T08:00:00+00:00",
+              "2026-06-07T22:00:00+00:00"
+            ],
+            [
+              "2026-06-12T09:00:00+00:00",
+              "2026-06-12T22:00:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 56,
+          "missing_replay_quarters": 52,
+          "interpolable_quarters": 0,
+          "remaining_missing_utc": [
+            [
+              "2026-06-07T08:00:00+00:00",
+              "2026-06-07T22:00:00+00:00"
+            ],
+            [
+              "2026-06-12T09:00:00+00:00",
+              "2026-06-12T22:00:00+00:00"
+            ]
+          ]
+        },
+        "DK": {
+          "sha256": "28f54d9be4c1f4f7df353517afe84caf062f67419923a2d6e0225425d5f86eff",
+          "native_minutes": 15,
+          "missing_utc": [
+            [
+              "2026-06-13T11:00:00+00:00",
+              "2026-06-13T12:00:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 0,
+          "missing_replay_quarters": 4,
+          "interpolable_quarters": 4,
+          "remaining_missing_utc": []
+        },
+        "ES": {
+          "sha256": "74741fcc2c690cfa47283bc691c236d6c61073c882bc4cd82a8c4e4de88ba701",
+          "native_minutes": 15,
+          "missing_utc": [
+            [
+              "2026-06-11T08:15:00+00:00",
+              "2026-06-11T08:30:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 0,
+          "missing_replay_quarters": 1,
+          "interpolable_quarters": 1,
+          "remaining_missing_utc": []
+        },
+        "LT": {
+          "sha256": "82cead9978d4c3cd215aeddcae0afc21011ebd6f778d5786d59ba180b807f2bd",
+          "native_minutes": 15,
+          "missing_utc": [
+            [
+              "2026-06-08T11:30:00+00:00",
+              "2026-06-08T12:00:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 0,
+          "missing_replay_quarters": 2,
+          "interpolable_quarters": 2,
+          "remaining_missing_utc": []
+        },
+        "MD": {
+          "sha256": "286e8a44d80960022ff09b268a42de5dad03ff209c4e36b6f71a363bb234d647",
+          "native_minutes": 60,
+          "missing_utc": [
+            [
+              "2026-06-02T20:00:00+00:00",
+              "2026-06-15T00:00:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 496,
+          "missing_replay_quarters": 672,
+          "interpolable_quarters": 0,
+          "remaining_missing_utc": [
+            [
+              "2026-06-02T20:00:00+00:00",
+              "2026-06-15T00:00:00+00:00"
+            ]
+          ]
+        }
+      },
+      "power_files_with_load": 33,
+      "entsoe": {
+        "schema_version": 1,
+        "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "usage": "coverage_check_only",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source_publication_history_verified": false,
+        "start_utc": "2026-06-01T00:00Z",
+        "end_exclusive_utc": "2026-06-15T00:00Z",
+        "unit": "MW",
+        "receipt_sha256": "60a03a45422edfcd53e0167d2fc0f34735eeb7d4da069b7ddfdb601c06d03451",
+        "documents": {
+          "A65-BA": {
+            "request": {
+              "documentType": "A65",
+              "processType": "A16",
+              "outBiddingZone_Domain": "10YBA-JPCC-----D",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T07:13:38.539807+00:00",
+            "retrieved_utc": "2026-12-15T07:13:59.313462+00:00",
+            "http_status": 200,
+            "sha256": "cdfcf7fb3cde160873f663e8f3c803f1db7af468f093f57dfa46c738eddfd9da",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "36143a948c054b7e92fc498bc6c52b79",
+            "revision": "1",
+            "created_utc": "2026-12-15T07:13:59Z",
+            "coverage": {
+              "load": {
+                "hours": 309,
+                "missing_utc": [
+                  [
+                    "2026-06-07T08:00:00+00:00",
+                    "2026-06-07T22:00:00+00:00"
+                  ],
+                  [
+                    "2026-06-12T09:00:00+00:00",
+                    "2026-06-12T22:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "ebc548ffaf391bca4ea328bc8f2e17130b8ff975eaef215cefd96c09fd81da40"
+              }
+            }
+          },
+          "A65-MD": {
+            "request": {
+              "documentType": "A65",
+              "processType": "A16",
+              "outBiddingZone_Domain": "10Y1001A1001A990",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T07:13:38.539807+00:00",
+            "retrieved_utc": "2026-12-15T07:13:49.230220+00:00",
+            "http_status": 200,
+            "sha256": "7035a0d07da092a0af66e335585af8cb415832052baf06d7b1b1e191f7bfca8e",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "ab16f7263a634ddb8be76f0690407773",
+            "revision": "1",
+            "created_utc": "2026-12-15T07:13:48Z",
+            "coverage": {
+              "load": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "040758dbf14db05208ae40ab50329a0b538a91c174b10845d246dd82ac9cdf07"
+              }
+            }
+          },
+          "A75-MD": {
+            "request": {
+              "documentType": "A75",
+              "processType": "A16",
+              "in_Domain": "10Y1001A1001A990",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T07:13:38.539807+00:00",
+            "retrieved_utc": "2026-12-15T07:14:05.624037+00:00",
+            "http_status": 200,
+            "sha256": "76492baba6a96c802afb11ad4d719ad1d06f3564e0974064aeafa2c1427af191",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "7bda0719d20a4794b57e9415c040f1cd",
+            "revision": "1",
+            "created_utc": "2026-12-15T07:13:59Z",
+            "coverage": {
+              "B01": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "8c86a98fbd1c90c493a938d4c1a50165d3633ae6ddd2675122e0f9da0d218580"
+              },
+              "B04": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "dc65671d92ac94717117860015d8b1285491221b14ca88265a491bf2f977fbcd"
+              },
+              "B05": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0"
+              },
+              "B06": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "627f6149015f853f26db2f3dffba1b7c30b3b74b87c5cfb9f346c1616e3636d0"
+              },
+              "B11": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "6778a67f142b052cb5da3b1734f223ced61225917efcf07d71cab4db4a56a8a1"
+              },
+              "B16": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "aa11385658c3014efe8ff671f3872749840827b4d888a36bd28cf7583220498f"
+              },
+              "B19": {
+                "hours": 44,
+                "missing_utc": [
+                  [
+                    "2026-06-02T20:00:00+00:00",
+                    "2026-06-15T00:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "18dbd7b6c4b8bbb45b32abb5c21012a556fec7df7111e5b7296b2eb4dc2e8356"
+              }
+            }
+          },
+          "A65-DK1": {
+            "request": {
+              "documentType": "A65",
+              "processType": "A16",
+              "outBiddingZone_Domain": "10YDK-1--------W",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T07:13:38.555698+00:00",
+            "retrieved_utc": "2026-12-15T07:13:59.345463+00:00",
+            "http_status": 200,
+            "sha256": "545437ef3fc0a7bf62c964e88263db87ce5574ebfda0cce419271c381bfb1cf3",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "3a5d407017474d968526193b4e6a9575",
+            "revision": "1",
+            "created_utc": "2026-12-15T07:13:59Z",
+            "coverage": {
+              "load": {
+                "hours": 335,
+                "missing_utc": [
+                  [
+                    "2026-06-13T11:00:00+00:00",
+                    "2026-06-13T12:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "a2bbfb8b7ee0a9b5f1c2480541826c0ca056f0ebcedcfb01db80cfeaa93afd5a"
+              }
+            }
+          },
+          "A65-DK2": {
+            "request": {
+              "documentType": "A65",
+              "processType": "A16",
+              "outBiddingZone_Domain": "10YDK-2--------M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T07:13:49.230220+00:00",
+            "retrieved_utc": "2026-12-15T07:14:10.507447+00:00",
+            "http_status": 200,
+            "sha256": "ddebaf64fee8af424a39f757a932fb3b784d1123516040ffa72b09ba10e030f0",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "bda04b18eac44c778f20ad715304a336",
+            "revision": "1",
+            "created_utc": "2026-12-15T07:14:10Z",
+            "coverage": {
+              "load": {
+                "hours": 335,
+                "missing_utc": [
+                  [
+                    "2026-06-13T11:00:00+00:00",
+                    "2026-06-13T12:00:00+00:00"
+                  ]
+                ],
+                "mw_sha256": "5b4f2ed1a127219ae4def3c2d949481633d8c0ab3c0ee8ae102e27693d3255e2"
+              }
+            }
+          }
+        },
+        "comparison": {
+          "BA": {
+            "common_native_hours": 309,
+            "mae_mw": 0.02320388349514527,
+            "same_gaps": true,
+            "official_only_quarters": 0
+          },
+          "MD": {
+            "common_native_hours": 44,
+            "mae_mw": 0.0,
+            "same_gaps": true,
+            "official_only_quarters": 0
+          },
+          "DK": {
+            "common_native_hours": 335,
+            "mae_mw": 0.025283582089550283,
+            "same_gaps": true,
+            "official_only_quarters": 0
+          }
+        }
+      }
+    },
+    "september": {
+      "window": {
+        "role": "independent",
+        "calibration_start": "2026-09-07T00:00Z",
+        "start": "2026-09-14T00:00Z",
+        "end_exclusive": "2026-09-21T00:00Z"
+      },
+      "manifest_sha256": "c6dd0ceff9b8bb65abb9574fb07a318a622277517c4da9f0f814d94d49091f33",
+      "status": {
+        "unavailable": 3,
+        "available": 74
+      },
+      "unavailable": [
+        {
+          "source_id": "cbet/AL.json",
+          "dataset": "reported_net_commercial_import",
+          "url": "https://api.energy-charts.info/cbet",
+          "parameters": {
+            "start": "2026-09-07T00:00Z",
+            "end": "2026-09-21T00:00Z",
+            "country": "al"
+          },
+          "unit": "GW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/AL.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-09-07T00:00Z",
+            "end": "2026-09-21T00:00Z",
+            "country": "al"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "AL",
+          "issue": "HTTP 400"
+        },
+        {
+          "source_id": "public_power/UA.json",
+          "dataset": "country_demand_and_generation",
+          "url": "https://api.energy-charts.info/public_power",
+          "parameters": {
+            "start": "2026-09-07T00:00Z",
+            "end": "2026-09-21T00:00Z",
+            "country": "ua"
+          },
+          "unit": "MW",
+          "status": "unavailable",
+          "geography": "UA",
+          "issue": "HTTP 404"
+        }
+      ],
+      "unit": "MW",
+      "public_power_load_gaps": {
+        "EE": {
+          "sha256": "e8cc492ad9abc0ad43cbca5bb513be2aa216846227ee6a9a1778b50e432d1ac8",
+          "native_minutes": 15,
+          "missing_utc": [
+            [
+              "2026-09-18T12:45:00+00:00",
+              "2026-09-18T13:45:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 0,
+          "missing_replay_quarters": 4,
+          "interpolable_quarters": 4,
+          "remaining_missing_utc": []
+        },
+        "IE": {
+          "sha256": "71fea02c69b606a2c2199ebd6df49f7e50be2f43602e9e6b8fd32deebcfc3c43",
+          "native_minutes": 30,
+          "missing_utc": [
+            [
+              "2026-09-14T18:00:00+00:00",
+              "2026-09-14T19:00:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 0,
+          "missing_replay_quarters": 4,
+          "interpolable_quarters": 4,
+          "remaining_missing_utc": []
+        },
+        "LT": {
+          "sha256": "3c348b94b11decc855b5b29657240395b3f2d59910473389df205f652b706b5b",
+          "native_minutes": 15,
+          "missing_utc": [
+            [
+              "2026-09-09T18:30:00+00:00",
+              "2026-09-09T18:45:00+00:00"
+            ],
+            [
+              "2026-09-15T18:00:00+00:00",
+              "2026-09-15T18:30:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 1,
+          "missing_replay_quarters": 2,
+          "interpolable_quarters": 3,
+          "remaining_missing_utc": []
+        },
+        "NO": {
+          "sha256": "7b56fa088323da6d61784e828dbc2cd40de5140a7392db59347552ba306616b9",
+          "native_minutes": 15,
+          "missing_utc": [
+            [
+              "2026-09-11T06:00:00+00:00",
+              "2026-09-11T06:15:00+00:00"
+            ],
+            [
+              "2026-09-18T06:00:00+00:00",
+              "2026-09-18T06:15:00+00:00"
+            ],
+            [
+              "2026-09-19T06:00:00+00:00",
+              "2026-09-19T06:15:00+00:00"
+            ],
+            [
+              "2026-09-20T06:00:00+00:00",
+              "2026-09-20T06:15:00+00:00"
+            ]
+          ],
+          "missing_calibration_quarters": 1,
+          "missing_replay_quarters": 3,
+          "interpolable_quarters": 4,
+          "remaining_missing_utc": []
+        }
+      },
+      "power_files_with_load": 33
+    }
+  }
+}

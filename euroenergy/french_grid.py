@@ -27,11 +27,11 @@ def _match(a, b, label):
     return float(np.abs(np.asarray(a) - np.asarray(b)).max())
 
 
-def _network(summary, clock, *, countries=COUNTRIES):
+def _network(summary, clock, *, countries=COUNTRIES, area_count=47):
     grid, assignments = load_grid_with_country_assignments(
         GRID, countries, pd.Timestamp(summary["calibration_start"]), pd.Timestamp(summary["end_exclusive"]),
     )
-    if (assignments != summary["bus_country_assignments"] or len(set(summary["market_areas"])) != 47
+    if (assignments != summary["bus_country_assignments"] or len(set(summary["market_areas"])) != area_count
             or pd.Timestamp(summary["grid_interval"]) != clock[48] or pd.Timestamp(summary["start"]) != clock[0]
             or pd.Timestamp(summary["end_exclusive"]) != clock[-1] + pd.Timedelta(minutes=15)):
         raise ValueError("Unexpected joint market, grid dates or country assignments")

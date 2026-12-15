@@ -24,11 +24,11 @@ HOURS = study.TIMES[::4]
 BORDERS = [a+"--"+b for a, b in study.PAIRS]
 
 
-def observed(net, *, hours=HOURS):
+def observed(net, *, hours=HOURS, clock=study.CLOCK):
     columns = {}
     for pair, name in zip(study.PAIRS, BORDERS, strict=True):
         series = net["A11", *pair]
-        if not series.index.equals(study.CLOCK[::4]) or not np.isfinite(series.loc[hours]).all():
+        if not series.index.equals(clock[::4]) or not np.isfinite(series.loc[hours]).all():
             raise ValueError(f"Unmatched hourly A11 measurements for {name}")
         columns[name] = series.loc[hours]
     return pd.DataFrame(columns)

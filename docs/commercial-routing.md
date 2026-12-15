@@ -2,7 +2,7 @@
 
 In the [March 2026 replay](european-price-evidence.md), the solver could change 23,397 of 44,352 freely cleared corridor-quarters while keeping every generator's output and each zone's net position unchanged. An observation-free second optimization reduced mean absolute error against the common 27-border commercial panel by **12.00%**, from 1,393.02 to 1,225.82 MW. Keep this as a development alternative. It still needs an independent test and does not determine physical power flows.
 
-The [independent comparison](routing-independent.md) fixes two new evaluation weeks and the required improvement before inspecting their outcomes.
+The [independent comparison](routing-independent.md) specified two evaluation weeks before acquisition. Incomplete inputs prevent a replication verdict. The [June diagnostic](routing-june-diagnostic.md) measures the changes on a smaller network and keeps that result separate.
 
 ## What routing can explain
 

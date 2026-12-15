@@ -20,12 +20,13 @@ NOON = Path("docs/benchmarks/march-2026-balkan-grid.json")
 HOURS = study.CLOCK[::4]
 
 
-def panel(report, case):
+def panel(report, case, *, times=None):
+    times = study.CLOCK if times is None else times
     rows = [r for r in report["solutions"] if r["market_case"] == case]
-    if (case not in study.CASES or [r["utc_start"] for r in rows] != [t.isoformat() for t in study.CLOCK]
+    if (case not in study.CASES or [r["utc_start"] for r in rows] != [t.isoformat() for t in times]
             or any(r["case"] not in (case, "reference") for r in rows)):
         raise ValueError("Incomplete, unordered or inconsistent market panel")
-    frame = pd.DataFrame([r["exports_mw"] for r in rows], index=study.CLOCK)
+    frame = pd.DataFrame([r["exports_mw"] for r in rows], index=times)
     metrics = {k[:-3]+"_mwh": float(sum(r[k] for r in rows)/4)
                for k in ("redispatch_mw", "unserved_mw", "artificial_mw")}
     gaps = pd.DataFrame([r["residuals"] for r in rows])
@@ -34,12 +35,12 @@ def panel(report, case):
         raise ValueError("Failed grid constraints")
     metrics["max_residuals"] = gaps.max().to_dict()
     metrics["used_including_shared"] = dict(Counter(r["used"] for r in rows))
-    return audit.hourly(frame, times=study.CLOCK), metrics
+    return audit.hourly(frame, times=times), metrics
 
 
-def effect(before, after, actual):
+def effect(before, after, actual, *, hours=HOURS):
     difference = (after-actual).abs() - (before-actual).abs()
-    if (not difference.index.equals(HOURS) or list(difference) != audit.BORDERS
+    if (not difference.index.equals(hours) or list(difference) != audit.BORDERS
             or not np.isfinite(difference.values).all()):
         raise ValueError("Comparison requires matched hourly meters")
     tol = study.EQUATION_TOLERANCE_MW
