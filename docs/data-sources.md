@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [Italian generation location audit](italian-locations.md) uses Istat's 1 January 2026 generalized and detailed municipal boundaries, the 21 February municipality list and the 377-entry Sardinian correspondence. The [source receipt and coverage](benchmarks/italian-locations-2026.json) bind all four inputs to the March A95 snapshot and grid. The archive is retrospective. The location encoding and physical connection remain unverified.
+
 The [dated market and planning checks](planning-bridge.md#dated-planning-links-for-independent-replays) verify the 18 priority bidding zones in nine independent windows. The [four additional national panels](source-inventory.md#four-additional-national-comparisons) trace reporting-country trade to schedules and metered flows and compare late-November British demand from NESO and Elexon. All are retrospective.
 
 The [French unit check](french-unit-check.md) verifies two A95 configuration registers and eight A73 nuclear production and withdrawal documents. The [evidence report](benchmarks/march-2026-french-unit-check.json) identifies the 23-hour local day, source clocks, effective dates, coverage and notification discrepancies. The [consolidated inventory](source-inventory.md#french-unit-generation-and-registers) retains all ten documents for validation only.

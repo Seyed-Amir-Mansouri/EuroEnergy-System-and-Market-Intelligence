@@ -59,6 +59,8 @@ The [source notes](data-sources.md) and [Norwegian study](norwegian-spatial.md) 
 
 ## Four-country registry
 
+The [Italian audit](italian-locations.md) supplies a separate fifth population with 45 geographic candidates at 36 model buses. The four-country files below preserve their original scope.
+
 The [March registry](benchmarks/march-2026-physical-registry.json) links the French municipal screen, German connection points, Norwegian hydropower and Swiss generating units to the same 47-area network and planning registry. It retains **2,687 records**, including 548 candidate assignments at 268 buses. Of those assignments, 547 are geographic candidates and one uses an operator-confirmed station with inferred voltage. None establishes a historical injection bus.
 
 | Population used for the week | Units with candidate / population | Distinct buses | Candidate MW / sample MW | MW coverage |

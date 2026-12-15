@@ -20,7 +20,7 @@ test = ["pytest>=8"]
 metered = ["openpyxl>=3.1"]
 benchmark = ["scikit-learn>=1.4,<2"]
 weather = ["rasterio>=1.4,<2"]
-spatial = ["shapely>=2.0,<3"]
+spatial = ["shapely>=2.0,<3", "pyproj>=3.6,<4", "pyshp>=2.3,<3", "openpyxl>=3.1"]
 sequence = ["highspy>=1.10,<2", "pypdf>=5,<8", "openpyxl>=3.1"]
 
 [tool.setuptools.packages.find]

@@ -1,0 +1,524 @@
+{
+  "benchmark_sha256": "943d7777646ddc7f6c8a6755be5df6150342453238dff300c1329b13ddebb30e",
+  "boundary_date": "2026-01-01",
+  "changes_grid": false,
+  "codebook_date": "2026-02-21",
+  "coverage": {
+    "assignments_sha256": "1d39ab4a9584632032a57d2d0604e6faaa9919eabef8ed6771f21b24dc797179",
+    "boundary_differences": {
+      "facilities": 10,
+      "known_mw": 6357.0,
+      "reconciled_facilities": 8,
+      "reconciled_mw": 5159.0,
+      "reconciled_units": 8,
+      "units": 8
+    },
+    "buses_with_multiple_facilities": 7,
+    "by_technology": {
+      "B03": {
+        "facilities": 5,
+        "known_mw": 2016.0,
+        "reconciled_facilities": 1,
+        "reconciled_mw": 590.0,
+        "reconciled_units": 1,
+        "units": 1
+      },
+      "B04": {
+        "facilities": 103,
+        "known_mw": 47562.0,
+        "reconciled_facilities": 79,
+        "reconciled_mw": 40464.0,
+        "reconciled_units": 79,
+        "units": 81
+      },
+      "B05": {
+        "facilities": 10,
+        "known_mw": 4653.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 1122.0,
+        "reconciled_units": 3,
+        "units": 3
+      },
+      "B06": {
+        "facilities": 4,
+        "known_mw": 993.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 705.0,
+        "reconciled_units": 3,
+        "units": 3
+      },
+      "B09": {
+        "facilities": 1,
+        "known_mw": 114.0,
+        "reconciled_facilities": 0,
+        "reconciled_mw": 0,
+        "reconciled_units": 0,
+        "units": 0
+      },
+      "B10": {
+        "facilities": 17,
+        "known_mw": 8346.0,
+        "reconciled_facilities": 15,
+        "reconciled_mw": 8221.0,
+        "reconciled_units": 15,
+        "units": 16
+      },
+      "B11": {
+        "facilities": 14,
+        "known_mw": 3602.0,
+        "reconciled_facilities": 8,
+        "reconciled_mw": 1714.0,
+        "reconciled_units": 8,
+        "units": 8
+      },
+      "B12": {
+        "facilities": 7,
+        "known_mw": 1299.0,
+        "reconciled_facilities": 6,
+        "reconciled_mw": 1173.0,
+        "reconciled_units": 6,
+        "units": 6
+      },
+      "B16": {
+        "facilities": 5,
+        "known_mw": 742.0,
+        "reconciled_facilities": 5,
+        "reconciled_mw": 742.0,
+        "reconciled_units": 5,
+        "units": 5
+      },
+      "B19": {
+        "facilities": 2,
+        "known_mw": 264.0,
+        "reconciled_facilities": 0,
+        "reconciled_mw": 0,
+        "reconciled_units": 0,
+        "units": 0
+      },
+      "B20": {
+        "facilities": 13,
+        "known_mw": 2740.0,
+        "reconciled_facilities": 12,
+        "reconciled_mw": 2510.0,
+        "reconciled_units": 12,
+        "units": 12
+      },
+      "B25": {
+        "facilities": 6,
+        "known_mw": 961.0,
+        "reconciled_facilities": 6,
+        "reconciled_mw": 961.0,
+        "reconciled_units": 6,
+        "units": 6
+      }
+    },
+    "by_zone": {
+      "IT-Calabria": {
+        "facilities": 11,
+        "known_mw": 4160.0,
+        "reconciled_facilities": 7,
+        "reconciled_mw": 3132.0,
+        "reconciled_units": 7,
+        "units": 7
+      },
+      "IT-Centre-North": {
+        "facilities": 8,
+        "known_mw": 2264.0,
+        "reconciled_facilities": 4,
+        "reconciled_mw": 1668.0,
+        "reconciled_units": 4,
+        "units": 4
+      },
+      "IT-Centre-South": {
+        "facilities": 33,
+        "known_mw": 12233.0,
+        "reconciled_facilities": 23,
+        "reconciled_mw": 8202.0,
+        "reconciled_units": 23,
+        "units": 24
+      },
+      "IT-North": {
+        "facilities": 83,
+        "known_mw": 38539.0,
+        "reconciled_facilities": 65,
+        "reconciled_mw": 33551.0,
+        "reconciled_units": 65,
+        "units": 66
+      },
+      "IT-Sardinia": {
+        "facilities": 15,
+        "known_mw": 2907.0,
+        "reconciled_facilities": 10,
+        "reconciled_mw": 2194.0,
+        "reconciled_units": 10,
+        "units": 11
+      },
+      "IT-Sicily": {
+        "facilities": 21,
+        "known_mw": 6402.0,
+        "reconciled_facilities": 18,
+        "reconciled_mw": 5538.0,
+        "reconciled_units": 18,
+        "units": 18
+      },
+      "IT-South": {
+        "facilities": 16,
+        "known_mw": 6787.0,
+        "reconciled_facilities": 11,
+        "reconciled_mw": 3917.0,
+        "reconciled_units": 11,
+        "units": 11
+      }
+    },
+    "candidates": {
+      "facilities": 45,
+      "known_mw": 21252.0,
+      "reconciled_facilities": 45,
+      "reconciled_mw": 21252.0,
+      "reconciled_units": 45,
+      "units": 45
+    },
+    "candidates_by_technology": {
+      "B03": {
+        "facilities": 1,
+        "known_mw": 590.0,
+        "reconciled_facilities": 1,
+        "reconciled_mw": 590.0,
+        "reconciled_units": 1,
+        "units": 1
+      },
+      "B04": {
+        "facilities": 30,
+        "known_mw": 17865.0,
+        "reconciled_facilities": 30,
+        "reconciled_mw": 17865.0,
+        "reconciled_units": 30,
+        "units": 30
+      },
+      "B05": {
+        "facilities": 2,
+        "known_mw": 517.0,
+        "reconciled_facilities": 2,
+        "reconciled_mw": 517.0,
+        "reconciled_units": 2,
+        "units": 2
+      },
+      "B10": {
+        "facilities": 3,
+        "known_mw": 644.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 644.0,
+        "reconciled_units": 3,
+        "units": 3
+      },
+      "B12": {
+        "facilities": 5,
+        "known_mw": 979.0,
+        "reconciled_facilities": 5,
+        "reconciled_mw": 979.0,
+        "reconciled_units": 5,
+        "units": 5
+      },
+      "B25": {
+        "facilities": 4,
+        "known_mw": 657.0,
+        "reconciled_facilities": 4,
+        "reconciled_mw": 657.0,
+        "reconciled_units": 4,
+        "units": 4
+      }
+    },
+    "candidates_by_zone": {
+      "IT-Calabria": {
+        "facilities": 4,
+        "known_mw": 2055.0,
+        "reconciled_facilities": 4,
+        "reconciled_mw": 2055.0,
+        "reconciled_units": 4,
+        "units": 4
+      },
+      "IT-Centre-North": {
+        "facilities": 2,
+        "known_mw": 786.0,
+        "reconciled_facilities": 2,
+        "reconciled_mw": 786.0,
+        "reconciled_units": 2,
+        "units": 2
+      },
+      "IT-Centre-South": {
+        "facilities": 7,
+        "known_mw": 3524.0,
+        "reconciled_facilities": 7,
+        "reconciled_mw": 3524.0,
+        "reconciled_units": 7,
+        "units": 7
+      },
+      "IT-North": {
+        "facilities": 24,
+        "known_mw": 11554.0,
+        "reconciled_facilities": 24,
+        "reconciled_mw": 11554.0,
+        "reconciled_units": 24,
+        "units": 24
+      },
+      "IT-Sardinia": {
+        "facilities": 5,
+        "known_mw": 1370.0,
+        "reconciled_facilities": 5,
+        "reconciled_mw": 1370.0,
+        "reconciled_units": 5,
+        "units": 5
+      },
+      "IT-Sicily": {
+        "facilities": 1,
+        "known_mw": 794.0,
+        "reconciled_facilities": 1,
+        "reconciled_mw": 794.0,
+        "reconciled_units": 1,
+        "units": 1
+      },
+      "IT-South": {
+        "facilities": 2,
+        "known_mw": 1169.0,
+        "reconciled_facilities": 2,
+        "reconciled_mw": 1169.0,
+        "reconciled_units": 2,
+        "units": 2
+      }
+    },
+    "codes": {
+      "current": {
+        "facilities": 171,
+        "known_mw": 69361.0,
+        "reconciled_facilities": 126,
+        "reconciled_mw": 55015.0,
+        "reconciled_units": 126,
+        "units": 129
+      },
+      "missing_or_malformed": {
+        "facilities": 6,
+        "known_mw": 850.0,
+        "reconciled_facilities": 6,
+        "reconciled_mw": 850.0,
+        "reconciled_units": 6,
+        "units": 6
+      },
+      "padded": {
+        "facilities": 7,
+        "known_mw": 2561.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 1817.0,
+        "reconciled_units": 3,
+        "units": 3
+      },
+      "superseded": {
+        "facilities": 3,
+        "known_mw": 520.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 520.0,
+        "reconciled_units": 3,
+        "units": 3
+      }
+    },
+    "dispatch_eligible": 0,
+    "distinct_candidate_buses": 36,
+    "operator_confirmed": 0,
+    "registered": {
+      "facilities": 187,
+      "known_mw": 73292.0,
+      "reconciled_facilities": 138,
+      "reconciled_mw": 58202.0,
+      "reconciled_units": 138,
+      "units": 141
+    },
+    "resolved_by_voltage": {
+      "facilities": 18,
+      "known_mw": 10304.0,
+      "reconciled_facilities": 18,
+      "reconciled_mw": 10304.0,
+      "reconciled_units": 18,
+      "units": 18
+    },
+    "results": {
+      "boundary_disagreement": {
+        "facilities": 7,
+        "known_mw": 4319.0,
+        "reconciled_facilities": 7,
+        "reconciled_mw": 4319.0,
+        "reconciled_units": 7,
+        "units": 7
+      },
+      "candidate": {
+        "facilities": 45,
+        "known_mw": 21252.0,
+        "reconciled_facilities": 45,
+        "reconciled_mw": 21252.0,
+        "reconciled_units": 45,
+        "units": 45
+      },
+      "capacity_or_technology": {
+        "facilities": 44,
+        "known_mw": 14346.0,
+        "reconciled_facilities": 0,
+        "reconciled_mw": 0,
+        "reconciled_units": 0,
+        "units": 2
+      },
+      "missing_or_malformed": {
+        "facilities": 6,
+        "known_mw": 850.0,
+        "reconciled_facilities": 6,
+        "reconciled_mw": 850.0,
+        "reconciled_units": 6,
+        "units": 6
+      },
+      "multiple_buses": {
+        "facilities": 31,
+        "known_mw": 13118.0,
+        "reconciled_facilities": 31,
+        "reconciled_mw": 13118.0,
+        "reconciled_units": 31,
+        "units": 31
+      },
+      "no_ac_substation": {
+        "facilities": 20,
+        "known_mw": 6410.0,
+        "reconciled_facilities": 20,
+        "reconciled_mw": 6410.0,
+        "reconciled_units": 20,
+        "units": 20
+      },
+      "no_matching_voltage": {
+        "facilities": 19,
+        "known_mw": 8383.0,
+        "reconciled_facilities": 19,
+        "reconciled_mw": 8383.0,
+        "reconciled_units": 19,
+        "units": 19
+      },
+      "padded": {
+        "facilities": 7,
+        "known_mw": 2561.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 1817.0,
+        "reconciled_units": 3,
+        "units": 3
+      },
+      "superseded": {
+        "facilities": 3,
+        "known_mw": 520.0,
+        "reconciled_facilities": 3,
+        "reconciled_mw": 520.0,
+        "reconciled_units": 3,
+        "units": 3
+      },
+      "unit_location_disagreement": {
+        "facilities": 5,
+        "known_mw": 1533.0,
+        "reconciled_facilities": 4,
+        "reconciled_mw": 1533.0,
+        "reconciled_units": 4,
+        "units": 5
+      }
+    },
+    "unique_with_normalization": {
+      "facilities": 46,
+      "known_mw": 22190.0,
+      "reconciled_facilities": 46,
+      "reconciled_mw": 22190.0,
+      "reconciled_units": 46,
+      "units": 46
+    },
+    "unique_without_voltage": {
+      "facilities": 38,
+      "known_mw": 14546.0,
+      "reconciled_facilities": 38,
+      "reconciled_mw": 14546.0,
+      "reconciled_units": 38,
+      "units": 38
+    },
+    "unresolved": {
+      "facilities": 142,
+      "known_mw": 52040.0,
+      "reconciled_facilities": 93,
+      "reconciled_mw": 36950.0,
+      "reconciled_units": 93,
+      "units": 96
+    },
+    "wrong_voltage_if_ignored": {
+      "facilities": 11,
+      "known_mw": 3598.0,
+      "reconciled_facilities": 11,
+      "reconciled_mw": 3598.0,
+      "reconciled_units": 11,
+      "units": 11
+    }
+  },
+  "current_codes": 7894,
+  "dated_planning_sha256": "d3b7d12e46a27941730da10cacf22454d8b142476a304209e4810f53f6d2e8d5",
+  "detailed_sha256": "96b12dc8b97eacdb5220fd92c13e2cc8e81c973f2db45fe3cd7e629cc78bf4f1",
+  "end_exclusive": "2026-03-30",
+  "forecast_eligible": false,
+  "generalized_sha256": "e01f885c7168ce3d963d0fa7efa0e6a2fde303de7db857464006af9755b047ac",
+  "grid_sha256": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+  "invalid_detailed": [],
+  "invalid_generalized": [],
+  "istat_receipt_sha256": "45d76b217bebf4dc681903adbb9b3c666e67c5d6952dd5dcb769c0760df05995",
+  "italian_ac_substations": 585,
+  "joint_sha256": "996d83c5d29e5fddce8408a62e0a687ff9dd21ff934df93da5792bb5c842dd8d",
+  "municipalities": 112,
+  "operator_confirmed": false,
+  "projection": "EPSG:32632",
+  "purpose": "geographic_candidates",
+  "redispatch_sha256": "2cca0d91ec789fc9cabeae57fa27d1f94bb27e84a45e3e1d35837c6384b47434",
+  "sardinian_replacements": 377,
+  "schema_version": 1,
+  "sources": {
+    "files": {
+      "detailed.zip": {
+        "bytes": 98536297,
+        "last_modified": "Fri, 06 Mar 2026 09:47:36 GMT",
+        "received_utc": "2026-12-15T13:23:40.283161+00:00",
+        "requested_utc": "2026-12-15T13:21:58.474234+00:00",
+        "sha256": "a9075f8d839dcb2b409099703da7bdd37cc214f8967fa7372b32305875ad046f",
+        "status": 200,
+        "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+      },
+      "generalized.zip": {
+        "bytes": 10450609,
+        "last_modified": "Fri, 06 Mar 2026 09:47:09 GMT",
+        "received_utc": "2026-12-15T13:21:58.453208+00:00",
+        "requested_utc": "2026-12-15T13:21:46.731075+00:00",
+        "sha256": "b011a590656c3a3ebc297fba80726a376aa843b6f164641cf6a4a990021a81d6",
+        "status": 200,
+        "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip"
+      },
+      "municipalities.xlsx": {
+        "bytes": 1229843,
+        "last_modified": "Thu, 26 Feb 2026 16:17:49 GMT",
+        "received_utc": "2026-12-15T13:21:45.925561+00:00",
+        "requested_utc": "2026-12-15T13:21:44.615791+00:00",
+        "sha256": "83842076860450f7e482daecea6b7a769f5f93d0bf5b0d48802b44896d7a26d5",
+        "status": 200,
+        "url": "https://www.istat.it/storage/codici-unita-amministrative/Elenco-comuni-italiani.xlsx"
+      },
+      "sardinia.zip": {
+        "bytes": 31795,
+        "last_modified": "Mon, 04 Aug 2025 12:47:40 GMT",
+        "received_utc": "2026-12-15T13:21:46.718539+00:00",
+        "requested_utc": "2026-12-15T13:21:45.948561+00:00",
+        "sha256": "6fb4b421a165c26ebc855d2793ef95ae1e65eceb9ea067aa51a4c3f613e503ca",
+        "status": 200,
+        "url": "https://www.istat.it/wp-content/uploads/2024/09/Codici-statistici-e-denominazioni-delle-unita-amministrative-della-Sardegna.zip"
+      }
+    },
+    "forecast_eligible": false,
+    "licence": "CC-BY-4.0",
+    "publisher": "Istat",
+    "purpose": "geographic_candidates",
+    "schema_version": 1,
+    "terms": "https://www.istat.it/note-legali/"
+  },
+  "stable_sha256": "058ce3edacefd12489c9c18766e8a0ca2b1f09fc460d8fbc09b11aa73ceb314f",
+  "start": "2026-03-23"
+}
