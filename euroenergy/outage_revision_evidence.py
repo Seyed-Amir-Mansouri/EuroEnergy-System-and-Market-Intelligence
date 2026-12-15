@@ -54,8 +54,8 @@ def _profile(series, interval):
     return points
 
 
-def parse_document(raw, query):
-    """Parse only the A80 planned outage product represented in these 17 histories."""
+def parse_document(raw, query, *, forced=False):
+    """Keep A53 planned and A54 forced histories separate."""
     root = ET.fromstring(raw)
     series = root.findall("{*}TimeSeries")
     status = root.findtext("{*}docStatus/{*}value")
@@ -70,9 +70,10 @@ def parse_document(raw, query):
     lower, upper = [pd.to_datetime(query[k], format="%Y%m%d%H%M", utc=True) for k in ("periodStart", "periodEnd")]
     if (not asset or len(asset) != 16 or revision < 1 or start >= upper or stop <= lower
             or row.findtext("{*}biddingZone_Domain.mRID") != query["BiddingZone_Domain"]
-            or row.findtext("{*}businessType") != "A53"):
+            or row.findtext("{*}businessType") != ("A54" if forced else "A53")):
         raise ValueError("Unexpected A80 geography, interval, asset or business type")
     return {"instance_code": query["mRID"], "version": revision, "asset_code": asset,
+            **({"outage_type": "Forced"} if forced else {}),
             "created_utc": _utc(root.findtext("{*}createdDateTime")), "outage_start_utc": start,
             "outage_end_utc": stop, "status": "Cancelled" if status == "A09" else "Active",
             "points": _profile(row, (start, stop)), "xml_sha256": sha256(raw).hexdigest()}
@@ -132,7 +133,7 @@ def check_profile(segments, document):
     """Verify every archived segment against the complete API profile, including month cuts."""
     count = 0
     for r in segments.itertuples(index=False):
-        if (r.asset_code != document["asset_code"] or r.outage_type != "Planned"
+        if (r.asset_code != document["asset_code"] or r.outage_type != document.get("outage_type", "Planned")
                 or r.status != document["status"] or r.outage_start_utc != document["outage_start_utc"]
                 or r.outage_end_utc != document["outage_end_utc"]
                 or r.published_at_utc.floor("s") != document["created_utc"]

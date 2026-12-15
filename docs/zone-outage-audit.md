@@ -24,6 +24,24 @@ For each period with constant capacity, take the lowest reported available MW on
 
 In the first case 22 asset keys have boundaries within a quarter. The [event calculation](../euroenergy/zone_outage_audit.py) splits each quarter at every reported boundary. A [separate reader](../euroenergy/zone_outage_minutes.py) uses the source CSV to rebuild one-minute arrays of available capacity and averages them over each quarter. It verifies exact minute timestamps and checks all 36,288 zone-quarter values across the three cases. The maximum absolute difference was below 2e-12 MW.
 
+## Revisions that move an outage out of March
+
+Use the [six-month comparison](benchmarks/march-2026-zone-outage-revisions.json) for historical diagnostics. A notice can stop appearing in the March file when the operator moves the outage to a different month. Keeping its earlier version can overstate the unavailable capacity. The effect is material even with unchanged asset mappings.
+
+| Version evidence at the preceding UTC midnight | Matched asset keys | Integrated restriction (MWh) | Change from preceding row (MWh) | Zone-quarters changed |
+| --- | ---: | ---: | ---: | ---: |
+| March publication records | 74 | 3,643,665.25 | — | — |
+| Six months of publication records | 71 | 3,543,725.25 | −99,940.00 | 1,588 |
+| Additional API creation-time sensitivity | 70 | 3,503,319.55 | −40,405.70 | 672 |
+
+The first reduction splits into 52,080 MWh in NO2, 13,420 MWh in NO5 and 34,440 MWh in IT-Sicily. It also removes the overlap between facility and machine restrictions in the single-month comparison. The additional sensitivity affects IT-Centre-South only. Two builds reproduced the files byte for byte. An independent one-minute calculation reproduced all 36,288 values within 2e-12 MW.
+
+**Monthly evidence.** For the 1,329 March notice identifiers, the six monthly files from December 2025 through May 2026 contain 8,834 segments representing 4,343 versions. The 336 additional versions reduce the number of histories with only superseded versions from 59 to five. All 54 newly located current versions fall outside the study week. The calculation uses the reported version publication times. It applies the latest version visible at each cutoff before testing delivery overlap.
+
+**API evidence.** The five remaining histories cover IT-North, IT-Centre-South and IT-Sicily. Requests to the [ENTSO-E Web API](https://web-api.tp.entsoe.eu/api) on 15 December 2026 covered calendar year 2026 using A80, the original notice identifier and bidding-zone EIC. The IT-North request for `HvTzYjRz-EP1anUnyl6Ydw` returned HTTP 400 because 209 documents exceeded the limit of 200. Offsets 0 and 200 returned all 209. The four planned histories and one forced history total 224 distinct revisions. Among these, 127 revisions match 408 monthly segments on asset, outage type, interval, status, MW and publication time to the second. The other 97 revisions cover delivery outside the week. They have creation timestamps only. The sensitivity waits until the creation second has elapsed before allowing one to displace an obsolete restriction. It cannot introduce a new restriction.
+
+**Remaining gaps.** All five targeted histories have consecutive numbers through the highest observed API version. Fourteen other monthly histories lack earlier versions, including nine used in the six-month comparison. The [report](benchmarks/march-2026-zone-outage-revisions.json) lists those identifiers and missing numbers. Every gap precedes the first observed version of the corresponding notice. Additional archives or earlier API histories would be needed to check those prefixes. The study does not establish a complete population of notices, an original publication timestamp for the extra API versions, or forecast eligibility.
+
 ## Reproduction
 
 Use the [paired register outputs](zone-configuration.md#acquisition-and-reproduction) and `2026_03_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip` in `data/raw/entsoe/generation-outages`. Both runs produced identical three-profile sets and reports. The report binds the source and capacity hashes and the quarter-hour profile checksums.
@@ -38,4 +56,25 @@ if ((Get-FileHash "$one/verified.json").Hash -ne (Get-FileHash "$two/verified.js
 }
 python -m euroenergy.zone_outage_minutes --folder $second --outputs $one
 python -m pytest -q tests/test_zone_outage_audit.py
+```
+
+For the cross-month comparison, use the same six monthly archives as the [outage revision study](outage-revisions.md). The [reader](../euroenergy/zone_outage_revisions.py) pins each ZIP checksum and selects only the 18-zone March notice identifiers from adjacent months. Place the original targeted API receipts and payloads under `data/raw/entsoe/priority-outage-2026/batch-01` and `pages-01`. Use a new destination for every build.
+
+```powershell
+python -m euroenergy.zone_outage_revisions --folder $first --output "$lineage/revisions-first"
+python -m euroenergy.zone_outage_revisions --folder $second --output "$lineage/revisions-second"
+if ((Get-FileHash "$lineage/revisions-first/verified.json").Hash -ne (Get-FileHash "$lineage/revisions-second/verified.json").Hash) {
+    throw 'Revised outage comparisons differ'
+}
+python -m euroenergy.zone_outage_minutes --folder $second --outputs "$lineage/revisions-first" `
+    --revisions data/raw/entsoe/priority-outage-2026
+python -m pytest -q tests/test_zone_outage_revisions.py
+```
+
+For a new API capture, set `ENTSOE_API_KEY` and keep the results separate from the checked receipts. These requests retrieve the same five Italian histories. The offset queries reproduce the recovery of the IT-North history. Review changed publication evidence, archive contents, terms and receipt hashes before updating any reference.
+
+```powershell
+$history = 'data/raw/entsoe/priority-outage-2026'
+python -m euroenergy.zone_outage_revisions --capture initial --output "$history/batch-02"
+python -m euroenergy.zone_outage_revisions --capture pages --output "$history/pages-02"
 ```
