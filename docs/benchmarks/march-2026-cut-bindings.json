@@ -1,0 +1,508 @@
+{
+  "bindings": [
+    {
+      "at_limit_quarters": 54,
+      "branch": "merged_way/29578387-420+1",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.010234504104533205,
+      "positive_marginal_quarters": 29,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 12,
+      "branch": "way/164831994-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.006097298023134513,
+      "positive_marginal_quarters": 12,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 35,
+      "branch": "way/164961083-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.06571123308150258,
+      "positive_marginal_quarters": 35,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 17,
+      "branch": "way/188965946-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.002505151373453906,
+      "positive_marginal_quarters": 17,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 4,
+      "branch": "way/285711702-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 67,
+      "branch": "way/285712577-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.12579007475602144,
+      "positive_marginal_quarters": 67,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 181,
+      "branch": "way/290360702-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.08039201610384261,
+      "positive_marginal_quarters": 181,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 22,
+      "branch": "way/38436110-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 3.959191192104477e-08,
+      "positive_marginal_quarters": 22,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 287,
+      "branch": "way/392336059-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.04673108423802193,
+      "positive_marginal_quarters": 270,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 229,
+      "branch": "way/43078156-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.2965484323852744,
+      "positive_marginal_quarters": 219,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 45,
+      "branch": "way/546502353-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.06696428571428571,
+      "positive_marginal_quarters": 45,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 30,
+      "branch": "way/549012388-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.01403440764505354,
+      "positive_marginal_quarters": 30,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 30,
+      "branch": "way/549066656-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.012468709574775668,
+      "positive_marginal_quarters": 30,
+      "rating_mw": 1005.455,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 35,
+      "branch": "way/587693417-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.0064636237336072495,
+      "positive_marginal_quarters": 35,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 28,
+      "branch": "way/610475293-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 1.1693296369793575e-08,
+      "positive_marginal_quarters": 7,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 633,
+      "branch": "conv-relation/11981383",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 700.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 642,
+      "branch": "conv-relation/12832053",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1400.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 495,
+      "branch": "conv-relation/7928148",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1640.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 512,
+      "branch": "conv-relation/8890887",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1400.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 377,
+      "branch": "merged_way/150243327-400+3",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.006464389304998056,
+      "positive_marginal_quarters": 333,
+      "rating_mw": 1787.476,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 559,
+      "branch": "merged_way/150486182-220+3",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.00646401347090041,
+      "positive_marginal_quarters": 194,
+      "rating_mw": 491.556,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 241,
+      "branch": "merged_way/232662155-420+2",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 249,
+      "branch": "way/292593505-400",
+      "kind": "boundary",
+      "mean_reach_per_mw": 3.780101976457441e-07,
+      "positive_marginal_quarters": 152,
+      "rating_mw": 1787.476,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 435,
+      "branch": "way/585198893-420",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.002505151373453906,
+      "positive_marginal_quarters": 17,
+      "rating_mw": 1876.85,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 642,
+      "branch": "relation/13295785-515-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.04869773095158322,
+      "positive_marginal_quarters": 525,
+      "rating_mw": 1400.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 512,
+      "branch": "relation/16213216-525-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.04164443097825844,
+      "positive_marginal_quarters": 383,
+      "rating_mw": 1400.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 529,
+      "branch": "relation/3391931-350-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.037340083138626794,
+      "positive_marginal_quarters": 401,
+      "rating_mw": 940.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 638,
+      "branch": "relation/8184632-500-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.037340083138626794,
+      "positive_marginal_quarters": 401,
+      "rating_mw": 700.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 633,
+      "branch": "relation/9965201-450-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.040553804491525555,
+      "positive_marginal_quarters": 504,
+      "rating_mw": 700.0,
+      "side": "lower"
+    },
+    {
+      "at_limit_quarters": 3,
+      "branch": "merged_way/158612375-300+1",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.0015243234316341776,
+      "positive_marginal_quarters": 3,
+      "rating_mw": 1005.455,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 45,
+      "branch": "merged_way/29578387-420+1",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.01552810130156327,
+      "positive_marginal_quarters": 44,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 175,
+      "branch": "merged_way/549398370-300+5",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.09958821302770887,
+      "positive_marginal_quarters": 175,
+      "rating_mw": 1005.455,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 260,
+      "branch": "relation/5647289-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.014198731569077245,
+      "positive_marginal_quarters": 246,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 40,
+      "branch": "way/285711702-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.057757449704925724,
+      "positive_marginal_quarters": 40,
+      "rating_mw": 1005.455,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 229,
+      "branch": "way/289304152-300",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.34077380952380953,
+      "positive_marginal_quarters": 229,
+      "rating_mw": 1005.455,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 55,
+      "branch": "way/290396036-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.027324052034160422,
+      "positive_marginal_quarters": 55,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 205,
+      "branch": "way/292009323-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.014949534424121044,
+      "positive_marginal_quarters": 53,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 22,
+      "branch": "way/587693417-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 2.068727947963569e-09,
+      "positive_marginal_quarters": 2,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 49,
+      "branch": "way/610475293-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 5.9834883714751574e-05,
+      "positive_marginal_quarters": 47,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 20,
+      "branch": "way/616937496-420",
+      "kind": "lines",
+      "mean_reach_per_mw": 0.006231170067285089,
+      "positive_marginal_quarters": 20,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 561,
+      "branch": "conv-relation/11981383",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 700.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 600,
+      "branch": "conv-relation/12832053",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1400.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 531,
+      "branch": "conv-relation/7928148",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1640.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 458,
+      "branch": "conv-relation/8890887",
+      "kind": "converters",
+      "mean_reach_per_mw": 0.0,
+      "positive_marginal_quarters": 0,
+      "rating_mw": 1400.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 188,
+      "branch": "merged_way/150243327-400+3",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.028855358696863138,
+      "positive_marginal_quarters": 117,
+      "rating_mw": 1787.476,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 518,
+      "branch": "merged_way/150486182-220+3",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.04313476928522854,
+      "positive_marginal_quarters": 226,
+      "rating_mw": 491.556,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 512,
+      "branch": "merged_way/232662155-420+2",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.03207301702832256,
+      "positive_marginal_quarters": 204,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 255,
+      "branch": "way/292593505-400",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.043074925167645696,
+      "positive_marginal_quarters": 177,
+      "rating_mw": 1787.476,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 365,
+      "branch": "way/585198893-420",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.03207301702832256,
+      "positive_marginal_quarters": 204,
+      "rating_mw": 1876.85,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 600,
+      "branch": "relation/13295785-515-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.03625563286702508,
+      "positive_marginal_quarters": 403,
+      "rating_mw": 1400.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 458,
+      "branch": "relation/16213216-525-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.031520158770636096,
+      "positive_marginal_quarters": 293,
+      "rating_mw": 1400.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 612,
+      "branch": "relation/3391931-350-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.031372598755354884,
+      "positive_marginal_quarters": 403,
+      "rating_mw": 940.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 591,
+      "branch": "relation/8184632-500-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.031372598755354884,
+      "positive_marginal_quarters": 403,
+      "rating_mw": 700.0,
+      "side": "upper"
+    },
+    {
+      "at_limit_quarters": 561,
+      "branch": "relation/9965201-450-DC",
+      "kind": "boundary",
+      "mean_reach_per_mw": 0.0310007150068445,
+      "positive_marginal_quarters": 376,
+      "rating_mw": 700.0,
+      "side": "upper"
+    }
+  ],
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "grid_sha256": {
+    "buses.csv": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+    "converters.csv": "bac72748cdd69cefd2f8e2a6aa1f6aee2fcdbaced6dba2975e3bd9118ca3be03",
+    "lines.csv": "034cabeafc3f06b075409d4a61a39c83d758e6bff882c2194b3779ab72754ed5",
+    "links.csv": "1b46f989ca26627aed198d64f134a0d4d8aa184839491347e7a5997d5f5b8a17",
+    "transformers.csv": "527c6ce8f98cf1a197f35a979a6a247ab2451d4f06ad2ab7e7cd5c71b89e8afd"
+  },
+  "limits_sha256": "65e7aa396c3aabfdfd92a6d577f650847b6bb2ab7ebc028ab4e4fe4dcd45ed26",
+  "max_endpoint_change_mw": 7.434200357181453e-05,
+  "max_net_change_mw": 1.1324686965963338e-08,
+  "max_violation_mw": 5.141555448062718e-08,
+  "quarters": 672,
+  "schema_version": 1,
+  "scope": "NO5 to NO2, combined allocation, fixed injections, free boundary paths",
+  "solve_seconds": 23.55964399999357,
+  "solver": "highs-ds",
+  "start": "2026-03-23T00:00:00+00:00"
+}

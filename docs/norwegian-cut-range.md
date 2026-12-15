@@ -25,6 +25,8 @@ The archived default flows reproduced to within 0.000001 MW. The interior-point 
 
 All 8,064 solves used their requested method without a fallback. The secondary objective greatly reduced solver dependence. Even a choice informed by the meter could only reduce the combined MAE to 388.17 MW under these constraints. Taking the two cases' permissible outcomes independently gives a weekly benefit from **−9.36 to +85.30 MW**. This range describes what is possible under the solver constraints. The meter never enters the optimization.
 
+The [next comparison](norwegian-cut-limits.md) separates how much the path objective, AC line ratings and transformer ratings constrain those intervals.
+
 ## Method and limits
 
 Both cases use the [March Norwegian spatial replay](norwegian-spatial.md), the same 672 UTC quarters, market schedules, branches, thermal limits and ENTSO-E A11 observations. The signed cut has three lines. The equal-site control and combined hydro and municipal allocation both hold the country's simulated net exchange fixed. External trading partners are represented by a balance equation. This regional study makes no assertion about feasibility elsewhere in Europe.

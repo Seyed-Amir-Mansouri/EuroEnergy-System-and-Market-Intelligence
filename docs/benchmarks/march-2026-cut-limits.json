@@ -1,0 +1,280 @@
+{
+  "cases": {
+    "both": {
+      "branch_counts": {
+        "boundary": 11,
+        "converters": 4,
+        "lines": 411,
+        "transformers": 34
+      },
+      "code_sha256": "3ec67b5ce5f24c9d6e1302e3cd6007b47e37723847594ec968455cee2c25612c",
+      "default_mae_mw": 410.8030156693164,
+      "fallback_solves": 0,
+      "intervals": {
+        "scheduled": {
+          "daily_floor_mw": {
+            "2026-03-23": 451.55825984295103,
+            "2026-03-24": 597.2101593477796,
+            "2026-03-25": 282.41980826338107,
+            "2026-03-26": 365.03987877686,
+            "2026-03-27": 303.8314498088329,
+            "2026-03-28": 304.01316736980067,
+            "2026-03-29": 413.1179085242368
+          },
+          "diagnostic_mae_floor_mw": 388.1700902762631,
+          "max_distance_mw": 1475.261668331732,
+          "mean_width_mw": 51.969693698030156,
+          "meter_above_by_over_1_mw": 307,
+          "meter_below_by_over_1_mw": 320,
+          "outside_by_over_1_mw": 627
+        },
+        "thermal": {
+          "daily_floor_mw": {
+            "2026-03-23": 88.74347257515939,
+            "2026-03-24": 197.03584877070762,
+            "2026-03-25": 34.75053548139838,
+            "2026-03-26": 74.43987144293664,
+            "2026-03-27": 41.47675356122384,
+            "2026-03-28": 135.70454902742262,
+            "2026-03-29": 65.09893960149837
+          },
+          "diagnostic_mae_floor_mw": 91.03571006576382,
+          "max_distance_mw": 1260.5169735912614,
+          "mean_width_mw": 902.9750864781741,
+          "meter_above_by_over_1_mw": 95,
+          "meter_below_by_over_1_mw": 76,
+          "outside_by_over_1_mw": 171
+        },
+        "without_ac_limits": {
+          "daily_floor_mw": {
+            "2026-03-23": 63.32556009454719,
+            "2026-03-24": 180.5511867723791,
+            "2026-03-25": 17.96949817382534,
+            "2026-03-26": 53.54646403876197,
+            "2026-03-27": 30.154759360057025,
+            "2026-03-28": 51.94685087816932,
+            "2026-03-29": 16.926661240003693
+          },
+          "diagnostic_mae_floor_mw": 59.20299722253482,
+          "max_distance_mw": 1152.2309277582376,
+          "mean_width_mw": 1687.6406163550437,
+          "meter_above_by_over_1_mw": 76,
+          "meter_below_by_over_1_mw": 6,
+          "outside_by_over_1_mw": 82
+        },
+        "without_line_limits": {
+          "daily_floor_mw": {
+            "2026-03-23": 63.32556009454719,
+            "2026-03-24": 180.5511867723791,
+            "2026-03-25": 17.96949817382534,
+            "2026-03-26": 53.54646403876197,
+            "2026-03-27": 30.154759360057025,
+            "2026-03-28": 55.47891029453488,
+            "2026-03-29": 16.926661240003693
+          },
+          "diagnostic_mae_floor_mw": 59.70757713915847,
+          "max_distance_mw": 1152.2309277582376,
+          "mean_width_mw": 1628.0516488941391,
+          "meter_above_by_over_1_mw": 76,
+          "meter_below_by_over_1_mw": 17,
+          "outside_by_over_1_mw": 93
+        },
+        "without_transformer_limits": {
+          "daily_floor_mw": {
+            "2026-03-23": 88.7434725688485,
+            "2026-03-24": 197.03584876803998,
+            "2026-03-25": 34.75053548139838,
+            "2026-03-26": 74.43987144293664,
+            "2026-03-27": 41.47675356122384,
+            "2026-03-28": 135.70454902742262,
+            "2026-03-29": 65.09893959336917
+          },
+          "diagnostic_mae_floor_mw": 91.03571006331987,
+          "max_distance_mw": 1260.5169735912614,
+          "mean_width_mw": 902.9750864903181,
+          "meter_above_by_over_1_mw": 95,
+          "meter_below_by_over_1_mw": 76,
+          "outside_by_over_1_mw": 171
+        }
+      },
+      "limits_sha256": "65e7aa396c3aabfdfd92a6d577f650847b6bb2ab7ebc028ab4e4fe4dcd45ed26",
+      "maximum_net_deviation_mw": 8.864390110829845e-09,
+      "maximum_violation_mw": 1.33717549033463e-07,
+      "pairwise_changes": {
+        "scheduled_to_thermal": {
+          "floor_reduction_mw": 297.1343802104993,
+          "quarters_back_within_1_mw": 456,
+          "quarters_reducing_distance_over_1_mw": 627,
+          "quarters_widening_over_1_mw": 672
+        },
+        "thermal_to_without_line_limits": {
+          "floor_reduction_mw": 31.328132926605377,
+          "quarters_back_within_1_mw": 78,
+          "quarters_reducing_distance_over_1_mw": 147,
+          "quarters_widening_over_1_mw": 672
+        },
+        "thermal_to_without_transformer_limits": {
+          "floor_reduction_mw": 2.4439606529012637e-09,
+          "quarters_back_within_1_mw": 0,
+          "quarters_reducing_distance_over_1_mw": 0,
+          "quarters_widening_over_1_mw": 0
+        },
+        "without_line_limits_to_without_ac_limits": {
+          "floor_reduction_mw": 0.5045799166236523,
+          "quarters_back_within_1_mw": 11,
+          "quarters_reducing_distance_over_1_mw": 11,
+          "quarters_widening_over_1_mw": 217
+        },
+        "without_transformer_limits_to_without_ac_limits": {
+          "floor_reduction_mw": 31.832712840785067,
+          "quarters_back_within_1_mw": 89,
+          "quarters_reducing_distance_over_1_mw": 147,
+          "quarters_widening_over_1_mw": 672
+        }
+      },
+      "solve_seconds": 234.32009300001664,
+      "source_sha256": "fce3af04efe439c632d8818ed0cb505d8323dc11160e115e7166b7758c85194c"
+    },
+    "control": {
+      "branch_counts": {
+        "boundary": 11,
+        "converters": 4,
+        "lines": 411,
+        "transformers": 34
+      },
+      "code_sha256": "3ec67b5ce5f24c9d6e1302e3cd6007b47e37723847594ec968455cee2c25612c",
+      "default_mae_mw": 453.8690309266238,
+      "fallback_solves": 0,
+      "intervals": {
+        "scheduled": {
+          "daily_floor_mw": {
+            "2026-03-23": 455.61284176413693,
+            "2026-03-24": 656.8236858461397,
+            "2026-03-25": 323.65300520375695,
+            "2026-03-26": 376.63659299598885,
+            "2026-03-27": 357.6408283109258,
+            "2026-03-28": 373.2358383426872,
+            "2026-03-29": 458.8555797823778
+          },
+          "diagnostic_mae_floor_mw": 428.9226246065733,
+          "max_distance_mw": 1530.5385309298113,
+          "mean_width_mw": 45.646807526700556,
+          "meter_above_by_over_1_mw": 256,
+          "meter_below_by_over_1_mw": 381,
+          "outside_by_over_1_mw": 637
+        },
+        "thermal": {
+          "daily_floor_mw": {
+            "2026-03-23": 104.0109001367411,
+            "2026-03-24": 225.46170546938234,
+            "2026-03-25": 81.27331594359931,
+            "2026-03-26": 78.70417864274636,
+            "2026-03-27": 42.16829185811829,
+            "2026-03-28": 202.00854072527338,
+            "2026-03-29": 75.64930365438191
+          },
+          "diagnostic_mae_floor_mw": 115.61089091860612,
+          "max_distance_mw": 1213.7732560792508,
+          "mean_width_mw": 843.8797226044228,
+          "meter_above_by_over_1_mw": 127,
+          "meter_below_by_over_1_mw": 118,
+          "outside_by_over_1_mw": 245
+        },
+        "without_ac_limits": {
+          "daily_floor_mw": {
+            "2026-03-23": 68.54131720510465,
+            "2026-03-24": 175.7266805821874,
+            "2026-03-25": 18.306591942488215,
+            "2026-03-26": 56.079878899027506,
+            "2026-03-27": 31.40843838160329,
+            "2026-03-28": 64.25525793954284,
+            "2026-03-29": 19.285066725561716
+          },
+          "diagnostic_mae_floor_mw": 61.94331881078795,
+          "max_distance_mw": 1213.7732560792508,
+          "mean_width_mw": 1685.7012866231353,
+          "meter_above_by_over_1_mw": 72,
+          "meter_below_by_over_1_mw": 27,
+          "outside_by_over_1_mw": 99
+        },
+        "without_line_limits": {
+          "daily_floor_mw": {
+            "2026-03-23": 69.23817066342369,
+            "2026-03-24": 176.14784923781963,
+            "2026-03-25": 20.52079820909744,
+            "2026-03-26": 56.079878899027506,
+            "2026-03-27": 31.40843838160329,
+            "2026-03-28": 102.20504142124372,
+            "2026-03-29": 22.0530098153009
+          },
+          "diagnostic_mae_floor_mw": 68.2361695182166,
+          "max_distance_mw": 1213.7732560792508,
+          "mean_width_mw": 1617.1058804481243,
+          "meter_above_by_over_1_mw": 72,
+          "meter_below_by_over_1_mw": 51,
+          "outside_by_over_1_mw": 123
+        },
+        "without_transformer_limits": {
+          "daily_floor_mw": {
+            "2026-03-23": 104.01090012972747,
+            "2026-03-24": 225.46170546272617,
+            "2026-03-25": 81.27331594278324,
+            "2026-03-26": 78.7041786424189,
+            "2026-03-27": 42.16829185716849,
+            "2026-03-28": 202.0085407217296,
+            "2026-03-29": 75.6493036417125
+          },
+          "diagnostic_mae_floor_mw": 115.61089091403805,
+          "max_distance_mw": 1213.7732560792508,
+          "mean_width_mw": 843.8797226255228,
+          "meter_above_by_over_1_mw": 127,
+          "meter_below_by_over_1_mw": 118,
+          "outside_by_over_1_mw": 245
+        }
+      },
+      "limits_sha256": "9f9dd153f194cff5b93d2967d3f6faa87865b84775603be52f28ca6a5440a8ea",
+      "maximum_net_deviation_mw": 2.696424417081289e-09,
+      "maximum_violation_mw": 1.8934952095150948e-07,
+      "pairwise_changes": {
+        "scheduled_to_thermal": {
+          "floor_reduction_mw": 313.3117336879672,
+          "quarters_back_within_1_mw": 392,
+          "quarters_reducing_distance_over_1_mw": 622,
+          "quarters_widening_over_1_mw": 672
+        },
+        "thermal_to_without_line_limits": {
+          "floor_reduction_mw": 47.374721400389504,
+          "quarters_back_within_1_mw": 122,
+          "quarters_reducing_distance_over_1_mw": 229,
+          "quarters_widening_over_1_mw": 672
+        },
+        "thermal_to_without_transformer_limits": {
+          "floor_reduction_mw": 4.568044249742527e-09,
+          "quarters_back_within_1_mw": 0,
+          "quarters_reducing_distance_over_1_mw": 0,
+          "quarters_widening_over_1_mw": 0
+        },
+        "without_line_limits_to_without_ac_limits": {
+          "floor_reduction_mw": 6.2928507074286495,
+          "quarters_back_within_1_mw": 24,
+          "quarters_reducing_distance_over_1_mw": 35,
+          "quarters_widening_over_1_mw": 251
+        },
+        "without_transformer_limits_to_without_ac_limits": {
+          "floor_reduction_mw": 53.6675721032501,
+          "quarters_back_within_1_mw": 146,
+          "quarters_reducing_distance_over_1_mw": 229,
+          "quarters_widening_over_1_mw": 672
+        }
+      },
+      "solve_seconds": 167.80666539998492,
+      "source_sha256": "4f08ff3a60d1282a981caca51a42c7f3df48ab227da3d87bcaaa21124d3db16a"
+    }
+  },
+  "end_exclusive": "2026-03-30T00:00:00+00:00",
+  "observation_receipt_sha256": "94c07d61d68e4421679da2aaf55f4c2a31d6c730fd972d4d8062b95fc5354fb1",
+  "quarters": 672,
+  "schema_version": 1,
+  "scope": "NO5 to NO2 feasibility diagnostics only",
+  "start": "2026-03-23T00:00:00+00:00"
+}
