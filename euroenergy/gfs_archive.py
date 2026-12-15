@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from io import BytesIO
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -28,12 +29,48 @@ FIELDS = {
     ("DSWRF", "surface"): "solar",
 }
 UNITS = {"temperature": "[K]", "wind_u": "[m/s]", "wind_v": "[m/s]", "solar": "[W/(m^2)]"}
+LEVELS = {"temperature": "2-HTGL", "wind_u": "100-HTGL", "wind_v": "100-HTGL", "solar": "0-SFC"}
+ELEMENTS = {name: key[0] for key, name in FIELDS.items()}
 
 
-def _slice_archive(session, url, directory):
+def _validate_receipt(receipt, url, run, hours):
+    """Bind all four slices to the requested forecast object, including cached downloads."""
+    fields = receipt["fields"]
+    if (receipt["url"] != url or not re.fullmatch("[0-9a-f]{64}", receipt["index_sha256"])
+            or set(fields) != set(UNITS)):
+        raise ValueError(f"Inconsistent GFS source, index or fields for {url}")
+    revisions, ranges = set(), []
+    for name, field in fields.items():
+        digest = field["sha256"]
+        if not re.fullmatch("[0-9a-f]{64}", digest) or field["file"] != f"{name}-{digest}.grib2":
+            raise ValueError(f"Unexpected GFS archive filename or digest for {name}")
+        start, stop = field["byte_range"]
+        if type(start) is not int or type(stop) is not int or not 0 <= start <= stop:
+            raise ValueError(f"Invalid GFS byte range for {name}")
+        ranges.append((start, stop))
+        modified = pd.Timestamp(field["available_at_utc"])
+        if (pd.isna(modified) or modified.tzinfo is None or modified.utcoffset() != pd.Timedelta(0)
+                or modified < run or not isinstance(field["etag"], str) or not field["etag"].strip()):
+            raise ValueError(f"Invalid GFS object time or revision for {name}")
+        revisions.add((modified, field["etag"]))
+        if name != "solar" and field["forecast_step"] != f"{hours} hour fcst":
+            raise ValueError(f"Unexpected GFS lead time for {name}")
+    ranges.sort()
+    if len(revisions) != 1 or any(b[0] <= a[1] for a, b in zip(ranges, ranges[1:])):
+        raise ValueError(f"Mixed GFS revisions or overlapping slices for {url}")
+    solar_step = re.fullmatch(r"(\d+)-(\d+) hour ave fcst", fields["solar"]["forecast_step"])
+    if solar_step is None or int(solar_step[2]) != hours or hours - int(solar_step[1]) not in (3, 6):
+        raise ValueError(f"Unexpected GFS solar averaging period for {url}")
+    return int(solar_step[1])
+
+
+def _slice_archive(session, url, directory, run, hours):
     receipt = directory / "receipt.json"
     if receipt.is_file():
-        return json.loads(receipt.read_bytes())
+        cached = json.loads(receipt.read_bytes())
+        return cached, _validate_receipt(cached, url, run, hours)
+    if session is None:
+        raise FileNotFoundError(f"Missing archived GFS receipt for {url}")
     directory.mkdir(parents=True, exist_ok=True)
     index = session.get(f"{url}.idx", timeout=(10, 30))
     index.raise_for_status()
@@ -58,24 +95,24 @@ def _slice_archive(session, url, directory):
             source.write_bytes(response.content)
         fields[field] = {"file": source.name, "sha256": digest, "available_at_utc": updated,
                          "byte_range": [start, stop], "forecast_step": row[5], "etag": response.headers.get("ETag")}
-    if set(fields) != set(FIELDS.values()) or len({field["etag"] for field in fields.values()}) != 1:
-        raise ValueError("Missing field or inconsistent GFS object revisions")
     result = {"url": url, "index_sha256": hashlib.sha256(index.content).hexdigest(), "fields": fields}
+    solar_start = _validate_receipt(result, url, run, hours)
     with NamedTemporaryFile(dir=directory, suffix=".json.part", delete=False) as temporary:
         temporary.write(json.dumps(result, indent=2).encode())
     Path(temporary.name).replace(receipt)
-    return result
+    return result, solar_start
 
 
-def _weather_step(session, directory, run, hours, rasterio):
+def _weather_step(session, directory, run, hours, rasterio, receipts=None):
     stem = f"gfs.t00z.pgrb2.1p00.f{hours:03d}"
     url = f"{GFS}/gfs.{run:%Y%m%d}/00/atmos/{stem}"
     directory = directory / f"{run:%Y%m%d}" / f"f{hours:03d}"
-    receipt = _slice_archive(session, url, directory)
+    receipt, solar_start = _slice_archive(session, url, directory, run, hours)
     values, available = {}, []
     for name, field in receipt["fields"].items():
         raw = (directory / field["file"]).read_bytes()
-        if hashlib.sha256(raw).hexdigest() != field["sha256"]:
+        start, stop = field["byte_range"]
+        if len(raw) != stop - start + 1 or hashlib.sha256(raw).hexdigest() != field["sha256"]:
             raise ValueError(f"Archived GRIB field fails its hash: {field['file']}")
         with rasterio.io.MemoryFile(BytesIO(raw)) as file, file.open() as dataset:
             tags = dataset.tags(1)
@@ -84,15 +121,21 @@ def _weather_step(session, directory, run, hours, rasterio):
                 raise ValueError(f"GFS GRIB run or valid time does not match {stem}")
             if tags["GRIB_UNIT"] != UNITS[name]:
                 raise ValueError(f"Unexpected GFS unit for {name} in {stem}: {tags['GRIB_UNIT']}")
+            lead = solar_start if name == "solar" else hours
+            if (tags["GRIB_ELEMENT"] != ELEMENTS[name] or tags["GRIB_SHORT_NAME"] != LEVELS[name]
+                    or int(tags["GRIB_FORECAST_SECONDS"]) != lead * 3600 or dataset.count != 1
+                    or dataset.shape != (181, 360) or dataset.res != (1.0, 1.0)):
+                raise ValueError(f"Wrong GRIB field, level, step or grid for {name} in {stem}")
             values[name] = np.asarray(list(dataset.sample(POINTS)))[:, 0]
         available.append(pd.Timestamp(field["available_at_utc"]))
-    solar_step = re.fullmatch(r"(\d+)-(\d+) hour ave fcst", receipt["fields"]["solar"]["forecast_step"])
-    if solar_step is None or int(solar_step[2]) != hours or not np.isfinite(list(values.values())).all():
-        raise ValueError(f"Unexpected GFS solar averaging period or missing values: {stem}")
-    return values, max(available), int(solar_step[1])
+    if not np.isfinite(list(values.values())).all():
+        raise ValueError(f"Missing GFS values: {stem}")
+    if receipts is not None:
+        receipts.append(receipt)
+    return values, max(available), solar_start
 
 
-def _weather_day(day, root, rasterio):
+def _weather_day(day, root, rasterio, *, offline=False, receipts=None):
     local = day.tz_convert(BERLIN)
     previous = local.tz_localize(None) - pd.Timedelta(days=1)
     run = previous.tz_localize("UTC")
@@ -102,9 +145,9 @@ def _weather_day(day, root, rasterio):
     delivery_hours = (timeline - run) / pd.Timedelta(hours=1)
     offsets = range(int(delivery_hours.min() // 3) * 3, int(np.ceil(delivery_hours.max() / 3)) * 3 + 1, 3)
     temperatures, winds, solar, times = [], [], [], []
-    with _session() as session, rasterio.Env(GRIB_NORMALIZE_UNITS="NO"):
+    with nullcontext(None) if offline else _session() as session, rasterio.Env(GRIB_NORMALIZE_UNITS="NO"):
         for hours in offsets:
-            values, updated, solar_start = _weather_step(session, root, run, hours, rasterio)
+            values, updated, solar_start = _weather_step(session, root, run, hours, rasterio, receipts)
             times.append(updated)
             temperatures.append(values["temperature"].mean() - 273.15)
             wind = np.hypot(values["wind_u"], values["wind_v"])
