@@ -74,8 +74,11 @@ def _crossings(grid, archived):
     return cuts
 
 
-def _original(grid, offers, clearing):
-    weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
+def _original(grid, offers, clearing, *, weights=None):
+    if weights is None:
+        weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
+    elif not weights.index.equals(grid.buses.index):
+        raise ValueError("Mismatched bus weights")
     areas = grid.buses.area
     dispatch = offers.groupby("area").generation_mw.sum()
     headroom = (offers.groupby("area").available_mw.sum() - dispatch).clip(lower=0)

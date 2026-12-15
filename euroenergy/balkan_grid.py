@@ -12,7 +12,7 @@ import pandas as pd
 from euroenergy.balkan_exchanges import FREE, FIXED
 from euroenergy.french_grid import _crossings, _match, _network, _original
 from euroenergy.french_solvers import FIELDS, METHODS, adjustment, check_actions, scheduled
-from euroenergy.grid import EQUATION_TOLERANCE_MW, physical_dispatch
+from euroenergy.grid import EQUATION_TOLERANCE_MW, bus_weights, physical_dispatch
 from euroenergy.grid_routing import GridRouting
 from euroenergy.nordic_archive import CLOCK
 from euroenergy.nordic_replay import REFERENCE
@@ -48,7 +48,7 @@ def boundaries(grid):
     return cuts
 
 
-def inputs(reference, runs):
+def inputs(reference, runs, *, full_week=False):
     report = json.loads(BENCHMARK.read_bytes())
     proof = reference / "comparison.json"
     if _sha256(proof) != report["march_comparison_sha256"] or report["verified_export_pairs"] != 16:
@@ -75,6 +75,9 @@ def inputs(reference, runs):
     reference_areas = zonal.loc[zonal.utc_start.eq(TIMES[0])].set_index("area", verify_integrity=True)
     reference_powers = _original(grid, base.loc[base.utc_start.eq(TIMES[0])], reference_areas)
     samples = {}
+    times = CLOCK if full_week else TIMES
+    by_time = base.groupby("utc_start", sort=False)
+    weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0)
     for case in CASES:
         files = report["cases"][case]["files"]
         for key in ("balance", "dispatch"):
@@ -84,13 +87,16 @@ def inputs(reference, runs):
         balance = read(runs / case / "balance.csv")
         if not gen.index.equals(CLOCK) or len(balance) != 47*len(CLOCK):
             raise ValueError("Wrong market dispatch clock")
-        for t in TIMES:
-            offers = base.loc[base.utc_start.eq(t)].copy()
-            if set(offers.offer) != set(gen):
+        area_groups = balance.groupby("utc_start", sort=False)
+        for t in times:
+            offers = by_time.get_group(t).copy()
+            if not offers.offer.is_unique or set(offers.offer) != set(gen):
                 raise ValueError("Unmatched offer labels")
             offers["generation_mw"] = gen.loc[t, offers.offer].to_numpy()
-            areas = balance.loc[balance.utc_start.eq(t)].set_index("area", verify_integrity=True)
-            powers = _original(grid, offers, areas)
+            areas = area_groups.get_group(t).set_index("area", verify_integrity=True)
+            if set(areas.index) != set(reference_areas.index):
+                raise ValueError("Unmatched area labels")
+            powers = _original(grid, offers, areas, weights=weights)
             if case == "reference" and t == TIMES[0]:
                 _match(powers, reference_powers, "Opening bus injections")
             samples[t, case] = powers

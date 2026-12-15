@@ -47,6 +47,25 @@ The largest solver difference on the seven measured boundaries was 0.000017 MW o
 
 The [converter path check](../euroenergy/converter_path.py) changes only the link and its two dedicated converters, solves the AC response and intersects every branch's thermal limits. On both grids the monitored line responds by −1 MW per MW of link flow. With reference dispatch, both endpoints passed the network equations for every solver, grid and quarter, giving 224 verified endpoints. The full range left the seven measured crossings unchanged. Choosing the feasible link flow closest to zero reduced the monitored line difference below 0.000001 MW. Differences up to 2,400 MW persisted elsewhere. This is a demonstration of non-unique routing. Determining the actual British link flow would require separate evidence.
 
+## Full-week comparison in progress
+
+The [weekly replay](../euroenergy/balkan_grid_week.py) extends both market configurations and both networks to all 672 quarters of 23–29 March 2026 UTC. This is a separate development check. The meter results above still refer to the noon hours only.
+
+Each grid requires 1,011 distinct dispatches. For 333 quarters all five bus arrays are identical across the two markets. The replay shares a solution only within the same quarter and network when the arrays match exactly, including headroom and market balancing. It records solver fallbacks and can resume after interruption. The full-week comparison uses interior point first because it took less time on the noon study and reproduced the regional results of dual simplex.
+
+After [reproducing the two market runs](bulgarian-capacity.md#reproduction), use a fresh directory for each topology. Rerunning the first two commands resumes the respective jobs. The last two commands require both completed summaries and verify the same saved solutions against separate market builds.
+
+```powershell
+$week = "$work/grid-week-01"
+python -m euroenergy.balkan_grid_week --runs "$work/first" --output "$week/original"
+python -m euroenergy.balkan_grid_week --runs "$work/first" --output "$week/extended" --add-crossing
+python -m euroenergy.balkan_grid_week_audit --runs "$work/first" --grid-root $week --output "$week/verified-a.json"
+python -m euroenergy.balkan_grid_week_audit --runs "$work/second" --grid-root $week --output "$week/verified-b.json"
+Get-FileHash -LiteralPath "$week/verified-a.json", "$week/verified-b.json"
+```
+
+The [weekly audit](../euroenergy/balkan_grid_week_audit.py) recomputes dispatch feasibility and all 1,176 hourly border comparisons per case, checks the noon results against the previous study and reports the effects of topology and market limits separately. Incomplete weeks are ineligible.
+
 ## Reproduction
 
 First recreate the [two market runs](bulgarian-capacity.md#reproduction). Use the same `$work`, original March grid, dated country assignments and local network capture under `data/raw/balkan-network-2026/osm-v0.7-01`. The four commands can resume from verified per-quarter receipts.

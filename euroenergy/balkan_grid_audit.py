@@ -24,25 +24,29 @@ HOURS = study.TIMES[::4]
 BORDERS = [a+"--"+b for a, b in study.PAIRS]
 
 
-def observed(net):
+def observed(net, *, hours=HOURS):
     columns = {}
     for pair, name in zip(study.PAIRS, BORDERS, strict=True):
         series = net["A11", *pair]
-        if not series.index.equals(study.CLOCK[::4]) or not np.isfinite(series.loc[HOURS]).all():
+        if not series.index.equals(study.CLOCK[::4]) or not np.isfinite(series.loc[hours]).all():
             raise ValueError(f"Unmatched hourly A11 measurements for {name}")
-        columns[name] = series.loc[HOURS]
+        columns[name] = series.loc[hours]
     return pd.DataFrame(columns)
 
 
-def hourly(frame):
-    if (not frame.index.equals(study.TIMES) or list(frame) != BORDERS
+def hourly(frame, *, times=study.TIMES):
+    hours = times[::4]
+    if (not frame.index.equals(times) or list(frame) != BORDERS
+            or not times.is_unique or not times.is_monotonic_increasing
+            or not times.floor("h").equals(hours.repeat(4))
+            or not np.array_equal(times.minute, np.tile([0, 15, 30, 45], len(hours)))
             or not np.isfinite(frame.values).all()):
         raise ValueError("Expected complete ordered quarters and physical boundaries")
-    return frame.groupby(frame.index.floor("h")).mean().loc[HOURS]
+    return frame.groupby(frame.index.floor("h")).mean().loc[hours]
 
 
-def errors(model, measured):
-    if any(not x.index.equals(HOURS) or list(x) != BORDERS or not np.isfinite(x.values).all()
+def errors(model, measured, *, hours=HOURS):
+    if any(not x.index.equals(hours) or list(x) != BORDERS or not np.isfinite(x.values).all()
            for x in (model, measured)):
         raise ValueError("Different hourly samples, missing values or border order")
     gap = model - measured
