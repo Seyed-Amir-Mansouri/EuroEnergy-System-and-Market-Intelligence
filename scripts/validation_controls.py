@@ -5,9 +5,11 @@ from datetime import timedelta
 from math import isfinite
 import re
 
+import numpy as np
+
 from euroenergy.validation_archive import plan
 from scripts.rebuild_validation_baseline import overlaps
-from scripts.register_validation import design, registered, stamp
+from scripts.register_validation import SEASONS, design, registered, stamp
 from scripts.verify_foundation import require
 
 
@@ -166,3 +168,38 @@ def verify_outcomes(expected, actual, *, authorized_hashes, outcome_deadline_utc
         rows[s] = row.value
     require(set(rows) == set(expected), "Outcome coverage mismatch")
     return [rows[s] for s in expected]
+
+
+def paired_uncertainty(weekly_losses, *, independent_blocks):
+    """Rehearse the locked paired method. Each row is one matched whole-week loss pair.
+
+    Real trial data must remain outside G01. This numerical routine accepts no paths and
+    has no release authority. It is exercised with synthetic losses only.
+    """
+    rule = design()["inference"]
+    require(set(weekly_losses) == set(SEASONS), "Require all four seasonal strata")
+    combined = []
+    for season in SEASONS:
+        losses = np.asarray(weekly_losses[season], dtype=float)
+        if len(losses) < rule["minimum_blocks_per_season_per_panel"] or independent_blocks is not True:
+            return {"status": "inconclusive", "reason": "insufficient independent blocks"}
+        require(losses.shape == (len(losses), 2) and np.isfinite(losses).all()
+                and (losses >= 0).all(), "Expected finite paired nonnegative weekly losses")
+        combined.append(losses)
+    control, candidate = np.mean([v.mean(axis=0) for v in combined], axis=0)
+    absolute = float(control-candidate)
+    if control <= rule["near_zero"]:
+        return dict(status="inconclusive", reason="near-zero control", absolute_improvement=absolute)
+    rng = np.random.default_rng(rule["seed"])
+    # One index selects both competitors, preserving all cross-zone dependence inside a week.
+    draw = np.zeros((rule["replicates"], 2))
+    for block in combined:
+        indexes = rng.integers(len(block), size=(len(draw), len(block)))
+        draw += block[indexes].mean(axis=1)/len(SEASONS)
+    if (draw[:, 0] <= rule["near_zero"]).any():
+        return dict(status="inconclusive", reason="near-zero resampled control", absolute_improvement=absolute)
+    reductions = (draw[:, 0]-draw[:, 1])/draw[:, 0]
+    alpha = (1-rule["confidence"])/2
+    bounds = np.quantile(reductions, [alpha, 1-alpha], method="linear")
+    return dict(status="estimated", absolute_improvement=absolute, relative_improvement=float(absolute/control),
+                interval=bounds.tolist(), positive_lower_bound=bool(bounds[0] > 0))

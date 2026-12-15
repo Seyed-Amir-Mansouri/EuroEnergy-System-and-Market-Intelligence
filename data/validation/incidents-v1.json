@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-15",
+  "inherited_scope": "Prior study-specific acquisition failures and dates are retained in docs/data-foundation-readiness.md and its linked studies. This log covers the G01 checks and dependent pilot gates.",
+  "records": [
+    {
+      "dataset": "SDAC actual order-book closure events",
+      "scope": "DE-LU",
+      "dates": "2026-01-01 through 2026-05-10 local delivery, 130 dates",
+      "access": "Existing audit found no verified complete daily event records or certified exception list. An announced delay for 28 April delivery cannot establish the remaining closures.",
+      "impact": "Holdout stays sealed. Do not substitute nominal noon.",
+      "alternative": "Obtain operator logs or a signed complete exception list including actual closures and confirmation for ordinary sessions.",
+      "evidence": "docs/pilot-validation.md#de-lu-official-auction-timing-evidence-14-december-2026"
+    },
+    {
+      "dataset": "First auction result release and full price revision history",
+      "scope": "DE-LU",
+      "dates": "2025-12-25 through 2026-05-10 local delivery, 137 dates",
+      "access": "The earlier audit found selected notices and latest snapshots. Original histories remain unverified. Contracted feeds were not acquired.",
+      "impact": "Persistence and as-of inputs remain ineligible.",
+      "alternative": "Seek an authorized, timestamped operator history. Preserve future vintages separately.",
+      "evidence": "docs/pilot-validation.md#de-lu-official-auction-timing-evidence-14-december-2026"
+    },
+    {
+      "dataset": "ENTSO-E ProductionAndGenerationUnits_r3.1",
+      "scope": "DE-LU",
+      "dates": "2026-01-01 through 2026-05-10 local delivery",
+      "access": "Dated unit-level identities and original revision evidence remain outstanding in pilot documentation.",
+      "impact": "Generation-constrained forecast comparison not qualified.",
+      "alternative": "Retain unverified registry joins outside scoring until matched to dated operator snapshots.",
+      "evidence": "docs/pilot-validation.md#active-milestone"
+    },
+    {
+      "dataset": "ENTSO-E A44 day-ahead price and A65/A01 load forecast",
+      "scope": "ES and DE-LU",
+      "dates": "2026-12-15 and 2026-12-16 local delivery",
+      "access": "16 HTTP 200 responses. API creation and revision fields do not verify original publication, revision time, load forecast issue or gate closure.",
+      "impact": "Use local receipt and change audit only. No predictive eligibility or redistributable rights inferred.",
+      "alternative": "Require operator release and issue evidence. Preserve both observation rounds with native timestamps.",
+      "evidence": "docs/benchmarks/validation-captures-v1.json"
+    },
+    {
+      "dataset": "Generation by country and fuel plus free trade beyond the common panel",
+      "scope": "Europe",
+      "dates": "UTC weeks starting 2026-03-23, 05-18, 07-06, 07-20, 08-24, 11-09",
+      "access": "2,535 generation cells absent within the March panel and 8,975 across the other weeks. Separate series exclusions and unmatched trade counts are recorded by week.",
+      "impact": "Keep historical denominators visible. No invented outcomes.",
+      "alternative": "Obtain native records for gaps. Retain the frozen comparison and re-register any wider sample.",
+      "evidence": "docs/benchmarks/validation-baseline-v1.json"
+    },
+    {
+      "dataset": "Swiss historical hourly price extension",
+      "scope": "CH",
+      "dates": "2026-03-30 through 2026-04-05 UTC",
+      "access": "Earlier archive lacked 167 of 168 hours and the public extension failed.",
+      "impact": "Prior partial access. Exclude from fresh trials.",
+      "alternative": "Use new registered dates with full native coverage.",
+      "evidence": "docs/swiss-price-forecast.md"
+    },
+    {
+      "dataset": "Historical ES settlement and illustrative interconnection profiles",
+      "scope": "ES",
+      "dates": "2026-03-23 through 2026-03-29 UTC",
+      "access": "Source price notice restricts external and commercial use. Existing profiles are illustrative. No signed project records, finance inputs or buyer threshold.",
+      "impact": "No customer validation, commercial use, workbook or recommendation.",
+      "alternative": "Obtain licensed settlement data, signed site assumptions and a complete withheld operating year with a comparable asset.",
+      "evidence": "data/validation/site-v1.json"
+    },
+    {
+      "dataset": "Future panel and rolling annual validation",
+      "scope": "Europe and ES",
+      "dates": "2027-01-04 through 2027-12-26 reserved UTC weeks, annual windows 2028-01-01 through 2029-12-31",
+      "access": "Prospective dates. No authorized trial candidates or outcome releases in G01.",
+      "impact": "Framework verification only. No accuracy, annual or integrated promotion.",
+      "alternative": "Freeze and audit all entrants before the deadline. If missed, use a new prospective registration.",
+      "evidence": "data/validation/design-v1.json"
+    }
+  ]
+}

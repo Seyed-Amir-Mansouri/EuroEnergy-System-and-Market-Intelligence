@@ -1,0 +1,121 @@
+field,unit,source,status,geography,time_basis,permitted_use
+utc_start,UTC,archived zonal_clearing.csv,recorded,33 and 47 areas,15 min UTC historical panel,local_regression_only
+diagnostic_interval,boolean,archived zonal_clearing.csv,recorded,33 and 47 areas,15 min UTC historical panel,local_regression_only
+demand_interpolated,boolean,archived zonal_clearing.csv,recorded,33 and 47 areas,15 min UTC historical panel,local_regression_only
+demand_mw,MW,base_sources.json and zonal_clearing.csv,observed_or_flagged_interpolation,33 and 47 areas,15 min UTC historical panel,local_regression_only
+offer_price,EUR/MWh,generation_dispatch.csv and replay assumptions,calibrated_or_proxy,33 and 47 areas,15 min UTC historical panel,local_regression_only
+available_mw,MW,generation_dispatch.csv and replay assumptions,calibrated_or_proxy,33 and 47 areas,15 min UTC historical panel,local_regression_only
+capacity_basis,method,generation_dispatch.csv and replay assumptions,calibrated_or_proxy,33 and 47 areas,15 min UTC historical panel,local_regression_only
+simulated_price_eur_per_mwh,EUR/MWh,zonal_clearing.csv,simulated,33 and 47 areas,15 min UTC historical panel,local_regression_only
+unserved_mw,MW,zonal_clearing.csv,simulated,33 and 47 areas,15 min UTC historical panel,local_regression_only
+unmodelled_generation_mw,MW,zonal_clearing.csv,simulated,33 and 47 areas,15 min UTC historical panel,local_regression_only
+unmodelled_absorption_mw,MW,zonal_clearing.csv,simulated,33 and 47 areas,15 min UTC historical panel,local_regression_only
+balance_residual_mw,MW,zonal_clearing.csv,simulated,33 and 47 areas,15 min UTC historical panel,local_regression_only
+generation_mw,MW,generation_dispatch.csv,simulated,country and fuel,15 min UTC historical panel,local_regression_only
+reported_generation_mw,MW,historical replay manifests and generation observations,partial,country and fuel,15 min UTC historical panel,local_regression_only
+generation_excluding_realised_output_proxies,MW,dispatch_panel excluded_realised_proxy_fuels,derived,country and fuel,15 min UTC historical panel,local_regression_only
+fixed_trade,boolean,border_exchanges.csv,simulated_or_assumed,69 or 92 corridors,15 min UTC historical panel,local_regression_only
+simulated_exchange_mw,MW,border_exchanges.csv,simulated_or_assumed,69 or 92 corridors,15 min UTC historical panel,local_regression_only
+forward_limit_mw,MW,border_exchanges.csv,simulated_or_assumed,69 or 92 corridors,15 min UTC historical panel,local_regression_only
+reverse_limit_mw,MW,border_exchanges.csv,simulated_or_assumed,69 or 92 corridors,15 min UTC historical panel,local_regression_only
+observed_exchange_mw,MW,base_sources.json and replay market exchanges,observed,27 signed free corridors,15 min UTC historical panel,local_regression_only
+observed_price_eur_per_mwh,EUR/MWh,price_comparison.csv and archived price manifest,observed,38 price zones,15 min UTC historical panel,local_regression_only
+native_minutes,min,price_comparison.csv and archived price manifest,observed,38 price zones,15 min UTC historical panel,local_regression_only
+geography_match,class,price_comparison.csv and archived price manifest,observed,38 price zones,15 min UTC historical panel,local_regression_only
+source_license,terms,price_comparison.csv and archived price manifest,observed,38 price zones,15 min UTC historical panel,local_regression_only
+spread_eur_per_mwh,EUR/MWh,oriented pairs in comparison.json,derived,17 domestic spreads,15 min UTC historical panel,local_regression_only
+model_flow_mw,MW,regional replay traces.csv,simulated,11 cuts and Great Belt,15 min UTC aggregated to native meter intervals,local_regression_only
+no_meter,MW,ENTSO-E A11,observed,NO5 to NO2,15 min UTC July and November meter weeks,local_regression_only
+se_meter,MW,Svenska kraftnat,observed,3 Swedish cuts,15 min UTC July and November meter weeks,local_regression_only
+it_meter,MW,Terna PhysInternalFlow,observed,7 Italian cuts,15 min UTC July and November meter weeks,local_regression_only
+dk_west,MW,Energinet Great Belt west,observed,DK1 to DK2,60 min UTC July and November meter weeks,local_regression_only
+dk_east,MW,Energinet Great Belt east,observed,DK1 to DK2,60 min UTC July and November meter weeks,local_regression_only
+generation_mwh,MWh,historical dispatch checks and comparison.json,derived,33 and 47 areas,sum over full UTC panels,local_regression_only
+demand_mwh,MWh,historical dispatch checks and comparison.json,derived,33 and 47 areas,sum over full UTC panels,local_regression_only
+unserved_mwh,MWh,historical dispatch checks and comparison.json,derived,33 and 47 areas,sum over full UTC panels,local_regression_only
+artificial_absorption_mwh,MWh,historical dispatch checks and comparison.json,derived,33 and 47 areas,sum over full UTC panels,local_regression_only
+artificial_supply_mwh,MWh,historical dispatch checks and comparison.json,derived,33 and 47 areas,sum over full UTC panels,local_regression_only
+runtime_seconds,s,archived comparison.json elapsed_seconds,measured,33 and 47 areas,per archived run,local_regression_only
+market_price,EUR/MWh,ENTSO-E A44 contract A01 per capture-v1,observed,ES and DE-LU,native 15 min local delivery day mapped to UTC,local_capture_audit_only
+day_ahead_load_forecast,MW,ENTSO-E A65 process A01,forecast,ES and DE-LU,native 15 or 60 min local delivery day mapped to UTC,local_capture_audit_only
+area,EIC,bidding zone registry and timezones in capture-v1,registered,ES and DE-LU,per delivery day in market time,local_capture_audit_only
+delivery_start_utc,UTC,bidding zone registry and timezones in capture-v1,registered,ES and DE-LU,per delivery day in market time,local_capture_audit_only
+delivery_end_exclusive_utc,UTC,bidding zone registry and timezones in capture-v1,registered,ES and DE-LU,per delivery day in market time,local_capture_audit_only
+document_id,identifier,ENTSO-E XML header,observed,ES and DE-LU,per API document,local_capture_audit_only
+document_revision,number,ENTSO-E XML header,observed,ES and DE-LU,per API document,local_capture_audit_only
+created_utc,UTC,ENTSO-E XML header,observed,ES and DE-LU,per API document,local_capture_audit_only
+request_utc,UTC,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+receipt_utc,UTC,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+available_from_local_capture_utc,UTC,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+http_status,code,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+receipt_sha256,SHA256,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+response_sha256,SHA256,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+curve_sha256,SHA256,immutable local request receipts and native value audit,recorded,ES and DE-LU,per retrieval in UTC,local_capture_audit_only
+operator_publication_utc,UTC,original operator publication archive,unverified,ES and DE-LU,per source vintage,blocked
+operator_revision_utc,UTC,original operator publication archive,unverified,ES and DE-LU,per source vintage,blocked
+forecast_issue_utc,UTC,original TSO forecast issue history,unverified,ES and DE-LU,per forecast run,blocked
+auction_close_utc,UTC,operator event logs or certified daily exceptions,unverified,ES and DE-LU,per delivery day in market time,blocked
+decision_utc,UTC,buyer decision log and verified auction calendar,unavailable,ES and DE-LU,per delivery day in market time,blocked
+measurement_cutoff,UTC,registered design-v1 closure and outcome rules,proposed,ES and DE-LU,per decision and week,design_only
+site,identifier,site-v1 hashed illustrative profiles,assumed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+available_solar_mw,MW,site-v1 hashed illustrative profiles,assumed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+import_limit_mw,MW,site-v1 hashed illustrative profiles,assumed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+export_limit_mw,MW,site-v1 hashed illustrative profiles,assumed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+import_tariff_eur_per_mwh,EUR/MWh,site-v1 hashed illustrative profiles,assumed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+export_tariff_eur_per_mwh,EUR/MWh,site-v1 hashed illustrative profiles,assumed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+site_price,EUR/MWh,private joint price_comparison.csv ES,observed,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+power_mw,MW,site-v1 common battery,assumed,ES Site A and Site B,constant over March illustration,local_illustration_only
+energy_mwh,MWh,site-v1 common battery,assumed,ES Site A and Site B,constant over March illustration,local_illustration_only
+charge_efficiency,fraction,site-v1 common battery,assumed,ES Site A and Site B,constant over March illustration,local_illustration_only
+discharge_efficiency,fraction,site-v1 common battery,assumed,ES Site A and Site B,constant over March illustration,local_illustration_only
+discharge_cost_eur_per_mwh,EUR/MWh,site-v1 common battery,assumed,ES Site A and Site B,constant over March illustration,local_illustration_only
+solar_export_mw,MW,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+solar_charge_mw,MW,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+grid_import_mw,MW,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+battery_discharge_mw,MW,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+end_soc_mwh,MWh,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+export_mw,MW,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+unused_solar_mw,MW,site_dispatch.csv,simulated_perfect_foresight,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+market_sales_eur,EUR,interval cash flow reconciliation,derived,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+market_purchases_eur,EUR,interval cash flow reconciliation,derived,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+grid_tariff_eur,EUR,interval cash flow reconciliation,derived,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+battery_discharge_cost_eur,EUR,interval cash flow reconciliation,derived,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+operating_margin_eur,EUR,interval cash flow reconciliation,derived,ES Site A and Site B,15 min UTC 23-29 March 2026,local_illustration_only
+direct_solar_capture_price_eur_per_mwh,EUR/MWh,private site-check and site_comparison.json,derived,ES Site A and Site B,full March illustration,local_illustration_only
+grid_export_mwh,MWh,private site-check and site_comparison.json,derived,ES Site A and Site B,full March illustration,local_illustration_only
+incremental_weekly_margin_eur,EUR,private site-check and site_comparison.json,derived,ES Site A and Site B,full March illustration,local_illustration_only
+connection_node,identifier,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+location,coordinates,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+contractual_import_mw,MW,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+contractual_export_mw,MW,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+charging_rights,boolean,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+curtailment_rules,terms,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+compensation,EUR/MWh,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+network_charges,EUR/MWh,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+fixed_charges,EUR,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+contract_terms,terms,signed connection tariff and offtake agreements,not_provided,ES Site A and Site B,by dated contract,blocked
+actual_generation_mwh,MWh,approved site meter and settlement files,not_provided,ES Site A and Site B,full withheld local operating year,blocked
+delivered_energy_mwh,MWh,approved site meter and settlement files,not_provided,ES Site A and Site B,full withheld local operating year,blocked
+curtailment_mwh,MWh,approved site meter and settlement files,not_provided,ES Site A and Site B,full withheld local operating year,blocked
+site_revenue_eur,EUR,approved site meter and settlement files,not_provided,ES Site A and Site B,full withheld local operating year,blocked
+settlement_price_eur_per_mwh,EUR/MWh,approved site meter and settlement files,not_provided,ES Site A and Site B,full withheld local operating year,blocked
+realised_capture_price,EUR/MWh,approved site meter and settlement files,not_provided,ES Site A and Site B,full withheld local operating year,blocked
+investment_cost_eur,EUR,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+fixed_opex,EUR/year,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+degradation,fraction/year,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+replacement_cost_eur,EUR,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+replacement_dates,date,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+lifetime,years,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+discount_rate,fraction/year,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+inflation,fraction/year,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+financing,terms,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+taxes,terms,project owner and signed buyer mandate,not_provided,ES Site A and Site B,dated project cash flows,blocked
+decision_materiality,EUR,project owner and signed buyer mandate,not_agreed,ES Site A and Site B,before outcome access,blocked
+cashflow_floor,EUR,project owner and signed buyer mandate,not_agreed,ES Site A and Site B,before outcome access,blocked
+incumbent_method,method,project owner and signed buyer mandate,not_agreed,ES Site A and Site B,before outcome access,blocked
+delivery_deadline,UTC,project owner and signed buyer mandate,not_agreed,ES Site A and Site B,before outcome access,blocked
+tolerances,limits,project owner and signed buyer mandate,not_agreed,ES Site A and Site B,before outcome access,blocked
+npv,EUR,independently reconciled investment workbook,not_evaluated,ES Site A and Site B,project lifetime,blocked
+payback,years,independently reconciled investment workbook,not_evaluated,ES Site A and Site B,project lifetime,blocked
+irr,fraction,independently reconciled investment workbook,not_evaluated,ES Site A and Site B,project lifetime,blocked
+break_even_cost,EUR,independently reconciled investment workbook,not_evaluated,ES Site A and Site B,project lifetime,blocked

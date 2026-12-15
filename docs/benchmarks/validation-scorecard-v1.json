@@ -1,0 +1,552 @@
+{
+  "commercial_qualification": false,
+  "commissioning": {
+    "cycles": 2,
+    "http_200": 16,
+    "observed_curve_changes": 0,
+    "original_vintages_verified": false,
+    "unique_intervals": {
+      "A44": 384,
+      "A65": 384
+    }
+  },
+  "control_commit": "d2b07bccdc4fa1fcd9316fa977572dcc4e544413",
+  "field_coverage": {
+    "blocked_fields": [
+      "actual_generation_mwh",
+      "auction_close_utc",
+      "break_even_cost",
+      "cashflow_floor",
+      "charging_rights",
+      "compensation",
+      "connection_node",
+      "contract_terms",
+      "contractual_export_mw",
+      "contractual_import_mw",
+      "curtailment_mwh",
+      "curtailment_rules",
+      "decision_materiality",
+      "decision_utc",
+      "degradation",
+      "delivered_energy_mwh",
+      "delivery_deadline",
+      "discount_rate",
+      "financing",
+      "fixed_charges",
+      "fixed_opex",
+      "forecast_issue_utc",
+      "incumbent_method",
+      "inflation",
+      "investment_cost_eur",
+      "irr",
+      "lifetime",
+      "location",
+      "network_charges",
+      "npv",
+      "operator_publication_utc",
+      "operator_revision_utc",
+      "payback",
+      "realised_capture_price",
+      "replacement_cost_eur",
+      "replacement_dates",
+      "settlement_price_eur_per_mwh",
+      "site_revenue_eur",
+      "taxes",
+      "tolerances"
+    ],
+    "by_use": {
+      "blocked": 40,
+      "design_only": 1,
+      "local_capture_audit_only": 15,
+      "local_illustration_only": 27,
+      "local_regression_only": 37
+    },
+    "count": 120
+  },
+  "historical": {
+    "comparators": [
+      "national-eur",
+      "joint"
+    ],
+    "development": {
+      "all": {
+        "free_commercial_exchange": {
+          "count": 18144,
+          "joint": 1393.0171842961292,
+          "joint_minus_national": 12.138791990132631,
+          "national": 1380.8783923059966
+        },
+        "generation": {
+          "count": 197049,
+          "joint": 334.2607787448659,
+          "joint_minus_national": -10.395359064737022,
+          "national": 344.6561378096029
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132904,
+          "joint": 495.50873169767664,
+          "joint_minus_national": -15.438154938291234,
+          "national": 510.94688663596787
+        },
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "joint": 44.10482045191102,
+          "joint_minus_national": -4.813327262687984,
+          "national": 48.918147714599
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "joint": 18.78216037219888,
+          "joint_minus_national": 0.6899404674369727,
+          "national": 18.092219904761908
+        }
+      },
+      "archived_runtime_seconds": {
+        "joint": 61.5583653,
+        "national-eur": 56.4400761
+      },
+      "balance_residual_mwh": {
+        "joint": 0.0,
+        "national-eur": 0.0
+      },
+      "common_without_diagnostics": {
+        "free_commercial_exchange": {
+          "count": 17874,
+          "joint": 1390.9670759726841,
+          "joint_minus_national": 12.09753939441407,
+          "national": 1378.86953657827
+        },
+        "generation": {
+          "count": 194126,
+          "joint": 334.1902274648664,
+          "joint_minus_national": -10.512600727361644,
+          "national": 344.702828192228
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 130933,
+          "joint": 495.4475093703008,
+          "joint_minus_national": -15.612304793177259,
+          "national": 511.05981416347805
+        },
+        "price_eur_per_mwh": {
+          "count": 25156,
+          "joint": 44.092319727301636,
+          "joint_minus_national": -4.850247057560814,
+          "national": 48.94256678486245
+        },
+        "spread_eur_per_mwh": {
+          "count": 11254,
+          "joint": 18.725972995557132,
+          "joint_minus_national": 0.6943157899413492,
+          "national": 18.031657205615783
+        }
+      },
+      "energy": {
+        "artificial_absorption_mwh": {
+          "joint": 951.6773504273505,
+          "national-eur": 951.6773504273505
+        },
+        "artificial_supply_mwh": {
+          "joint": 0.0,
+          "national-eur": 0.0
+        },
+        "demand_mwh": {
+          "joint": 60296559.94046125,
+          "national-eur": 60280426.7
+        },
+        "generation_mwh": {
+          "joint": 60259039.83031167,
+          "national-eur": 60242906.589850426
+        },
+        "unserved_mwh": {
+          "joint": 38471.787499999984,
+          "national-eur": 38471.787499999984
+        }
+      }
+    },
+    "native_meters": {
+      "all": {
+        "DK": {
+          "native_minutes": 60,
+          "scores": {
+            "DK1--DK2-east": {
+              "count": 336,
+              "joint": {
+                "bias_mw": -178.11594686625108,
+                "mae_mw": 275.4466591707889
+              },
+              "mae_change_mw": -253.82512031781783,
+              "national": {
+                "bias_mw": -225.9105191897557,
+                "mae_mw": 529.2717794886067
+              }
+            },
+            "DK1--DK2-west": {
+              "count": 336,
+              "joint": {
+                "bias_mw": -181.64660162815585,
+                "mae_mw": 276.5814805993603
+              },
+              "mae_change_mw": -253.9695353077514,
+              "national": {
+                "bias_mw": -229.44117395166043,
+                "mae_mw": 530.5510159071117
+              }
+            }
+          }
+        },
+        "IT": {
+          "native_minutes": 15,
+          "scores": {
+            "count": 9408,
+            "joint": {
+              "bias_mw": 215.94492493018146,
+              "mae_mw": 1211.1323093326187
+            },
+            "mae_change_mw": -219.57550768270562,
+            "national": {
+              "bias_mw": -1255.4590131856867,
+              "mae_mw": 1430.7078170153243
+            }
+          }
+        },
+        "NO": {
+          "native_minutes": 15,
+          "scores": {
+            "count": 1344,
+            "joint": {
+              "bias_mw": -294.66584973895044,
+              "mae_mw": 452.65308246815005
+            },
+            "mae_change_mw": 161.20874328948315,
+            "national": {
+              "bias_mw": -77.24202074115539,
+              "mae_mw": 291.4443391786669
+            }
+          }
+        },
+        "SE": {
+          "native_minutes": 15,
+          "scores": {
+            "count": 4032,
+            "joint": {
+              "bias_mw": 1764.521912588293,
+              "mae_mw": 2362.0272552660363
+            },
+            "mae_change_mw": -835.4354252458334,
+            "national": {
+              "bias_mw": -2932.1650760065763,
+              "mae_mw": 3197.4626805118696
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "DK": {
+          "native_minutes": 60,
+          "scores": {
+            "DK1--DK2-east": {
+              "count": 327,
+              "joint": {
+                "bias_mw": -168.21393928764635,
+                "mae_mw": 268.22347853634574
+              },
+              "mae_change_mw": -249.25149977610636,
+              "national": {
+                "bias_mw": -205.76432552831167,
+                "mae_mw": 517.4749783124521
+              }
+            },
+            "DK1--DK2-west": {
+              "count": 327,
+              "joint": {
+                "bias_mw": -171.67968852312035,
+                "mae_mw": 269.22745407151393
+              },
+              "mae_change_mw": -249.39988949053355,
+              "national": {
+                "bias_mw": -209.23007476378567,
+                "mae_mw": 518.6273435620475
+              }
+            }
+          }
+        },
+        "IT": {
+          "native_minutes": 15,
+          "scores": {
+            "count": 9156,
+            "joint": {
+              "bias_mw": 216.89171226881408,
+              "mae_mw": 1220.2048530152497
+            },
+            "mae_change_mw": -214.14331150339558,
+            "national": {
+              "bias_mw": -1256.7758774974018,
+              "mae_mw": 1434.3481645186453
+            }
+          }
+        },
+        "NO": {
+          "native_minutes": 15,
+          "scores": {
+            "count": 1308,
+            "joint": {
+              "bias_mw": -290.43296135444405,
+              "mae_mw": 452.76846654408024
+            },
+            "mae_change_mw": 164.69027943589845,
+            "national": {
+              "bias_mw": -89.5670288791912,
+              "mae_mw": 288.0781871081818
+            }
+          }
+        },
+        "SE": {
+          "native_minutes": 15,
+          "scores": {
+            "count": 3924,
+            "joint": {
+              "bias_mw": 1743.8641462919225,
+              "mae_mw": 2347.91984475104
+            },
+            "mae_change_mw": -846.5360259317063,
+            "national": {
+              "bias_mw": -2942.706098701447,
+              "mae_mw": 3194.455870682746
+            }
+          }
+        }
+      }
+    },
+    "purpose": "regression_only",
+    "regression": {
+      "all": {
+        "free_commercial_exchange": {
+          "count": 90720,
+          "joint": 1138.800012457266,
+          "joint_minus_national": 1.6040830920321696,
+          "national": 1137.1959293652337
+        },
+        "generation": {
+          "count": 976849,
+          "joint": 288.8992927990742,
+          "joint_minus_national": 1.7709234972255672,
+          "national": 287.12836930184864
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 653979,
+          "joint": 431.50949042887737,
+          "joint_minus_national": 2.6449078900778886,
+          "national": 428.8645825387995
+        },
+        "price_eur_per_mwh": {
+          "count": 127680,
+          "joint": 71.55778692825814,
+          "joint_minus_national": -1.7330102208646707,
+          "national": 73.29079714912281
+        },
+        "spread_eur_per_mwh": {
+          "count": 57120,
+          "joint": 19.516036151960787,
+          "joint_minus_national": 0.445034051120448,
+          "national": 19.07100210084034
+        }
+      },
+      "archived_runtime_seconds": {
+        "joint": 321.036513,
+        "national-eur": 231.56764900000002
+      },
+      "balance_residual_mwh": {
+        "joint": 0.0,
+        "national-eur": 0.0
+      },
+      "common_without_diagnostics": {
+        "free_commercial_exchange": {
+          "count": 89424,
+          "joint": 1134.2656446335657,
+          "joint_minus_national": -0.5582170821817272,
+          "national": 1134.8238617157474
+        },
+        "generation": {
+          "count": 962888,
+          "joint": 288.23474508292185,
+          "joint_minus_national": 1.705862764189476,
+          "national": 286.52888231873237
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 644562,
+          "joint": 430.56923643057365,
+          "joint_minus_national": 2.5480039686544274,
+          "national": 428.0212324619192
+        },
+        "price_eur_per_mwh": {
+          "count": 125856,
+          "joint": 71.10650922482837,
+          "joint_minus_national": -1.716519236270031,
+          "national": 72.8230284610984
+        },
+        "spread_eur_per_mwh": {
+          "count": 56304,
+          "joint": 19.500811931656724,
+          "joint_minus_national": 0.46383907004831215,
+          "national": 19.03697286160841
+        }
+      },
+      "energy": {
+        "artificial_absorption_mwh": {
+          "joint": 994.6000000000001,
+          "national-eur": 994.6000000000001
+        },
+        "artificial_supply_mwh": {
+          "joint": 0.0,
+          "national-eur": 0.0
+        },
+        "demand_mwh": {
+          "joint": 278235619.39691925,
+          "national-eur": 278179458.94
+        },
+        "generation_mwh": {
+          "joint": 277737582.68941927,
+          "national-eur": 277681422.2325
+        },
+        "unserved_mwh": {
+          "joint": 499031.3075,
+          "national-eur": 499031.30749999994
+        }
+      }
+    }
+  },
+  "incident_records": 8,
+  "investment": {
+    "decision": {
+      "annual_qualification": false,
+      "buyer_incumbent": null,
+      "buyer_tolerances": null,
+      "commercial_use": false,
+      "customer_site_data": false,
+      "decision": "Same design at two connections, without and with a battery, against no build.",
+      "evidence": "At least one full withheld operating year with site meters, comparable design and controls. Compare observed-price and model-price runs separately. Use rolling information-limited dispatch. Require independent workbook replication and consistent ranking or document switching assumptions.",
+      "materiality_eur": null,
+      "near_zero_eur": null,
+      "provisional_maximum_errors": {
+        "annual_energy_fraction": 0.05,
+        "annual_gross_revenue_fraction": 0.1,
+        "capture_price_eur_per_mwh": 5,
+        "cashflow_reconciliation_fraction": 0.001
+      },
+      "required_infeasible_intervals": 0
+    },
+    "designs": [
+      "solar",
+      "solar_plus_battery"
+    ],
+    "illustrative_cases": [
+      "base",
+      "export-1mw",
+      "tight"
+    ],
+    "recommendation": null,
+    "scope": "internal_demonstration_only",
+    "zone": "ES"
+  },
+  "manifest_sha256": {
+    "baseline": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+    "capture_plan": "923c8744a1fb72f74f35866c44777eae2a6ad082ea1ec7220064648a5a99cfd3",
+    "captures": "e14a2b5c574df04b33fea18821317f0f1a9512fe64b90ed517bae35c15aab703",
+    "exposure": "66e4a92405f8c017c64a53376bd54dd3cb17f29ab42892709078e4b7c97268b4",
+    "fields": "d90c03fc4bfa7713751d43e01c8bcd4dd525b538158620cabb272c725277050e",
+    "incidents": "821f33b7c16056b7278147ea1550231b8222742abe6c1097b1ea7f00bd0513fc",
+    "registration": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+    "sites": "338e11b988ca23a2a7b14c6445563ff0197889f4ba95743d9d35ea08c52d963b",
+    "source_windows": "98d0c671f35048703fb7f8afb09fd46fc0699ad0541db7b08f124a42346f2919"
+  },
+  "pilot_release": false,
+  "protected_forecast": {
+    "end_exclusive_utc": "2026-05-10T22:00:00+00:00",
+    "holdout": "sealed",
+    "holdout_quarters": 2688,
+    "holdout_start_utc": "2026-04-12T22:00:00+00:00",
+    "missing_closure_delivery_range_inclusive": [
+      "2026-01-01",
+      "2026-05-10"
+    ],
+    "missing_price_history_delivery_range_inclusive": [
+      "2025-12-25",
+      "2026-05-10"
+    ],
+    "preflight_passed": false,
+    "prospective_as_of": "2026-12-15T12:12:30+00:00",
+    "prospective_matched_quarters": 192,
+    "require_strict_wins_over_persistence_hours": [
+      24,
+      168
+    ],
+    "required_mae_at_most_eur_per_mwh": 25,
+    "scored_quarters": 0
+  },
+  "reader_sha256": {
+    "euroenergy/european_evidence.py": "f533c222cd8c514f14e2001e15373a70b2959bb2cfe020f697735a81110807cf",
+    "euroenergy/independent_panel.py": "37ad449f75df04a7542ecdf547427eefbabfa0ae0b0c838132ad9e06a87eadd5",
+    "euroenergy/prospective_prices.py": "44d15740ae1d65b5754575c6c5390738ab656badff316888340b682f234ffd1e",
+    "euroenergy/site_comparison.py": "de4afaff5687c620763b88b4f03dea78b735f69cf348cc34f2626625583c983e",
+    "euroenergy/validation_archive.py": "a5b073e576fd9cc0de9c7dbc88f3aa288bf37bb0cad22efeb843d91265048fdd",
+    "scripts/audit_validation_archive.py": "1a2c1eeec6b0e2a31dfc7d13171f2d73334f93acc828086edee71a6a6359b6b1",
+    "scripts/rebuild_validation_baseline.py": "6ce6d3995ac4b7ef66e5e98b22e8e8cba470eb2479aa9f634a650d70e7020dd4",
+    "scripts/register_validation.py": "998e79fb6f8d5b7262b55fe38afbab2a8f21296c079a4864463f17f1575f4324",
+    "scripts/validation_controls.py": "49db322541953e5a5b34e41b52d1dd411563714aebf51c8d23622fd2654193ef",
+    "scripts/validation_scorecard.py": "10be6242dfa11aaa5e3326701251975a5c4cbe5f97ee58acb7f22bde21b904f8",
+    "scripts/validation_site.py": "c91abfe436f9108b0547d17d54f16a3ee3815771d05a98d2e0dc5f22aa09d2b6",
+    "scripts/verify_european_dispatch.py": "f8c14e0ff439ec01cd2925403acc273985be7ac9f11744cbd12e82f96496cb0a",
+    "scripts/verify_foundation.py": "dc2ecd3f8b320388528961b3fb0a4ecc655b76e3d7f0309f701d73d00a52c16f"
+  },
+  "schema_version": 1,
+  "source_windows": [
+    "price",
+    "load_forecast",
+    "market_inputs",
+    "trade",
+    "capacity",
+    "meters",
+    "site",
+    "annual"
+  ],
+  "study": {
+    "accuracy": "unevaluated",
+    "inference": {
+      "confidence": 0.95,
+      "method": "Paired seasonal block bootstrap with replacement. Resample whole matched weekly vectors within each season, recompute relative change. Equal seasonal means. Percentile interval. Require lower bound above zero plus the engineering threshold. If dependence persists across separated weeks or there are too few blocks, report inconclusive and pre-register a new larger panel before another trial.",
+      "minimum_blocks_per_season_per_panel": 3,
+      "near_zero": 1e-08,
+      "near_zero_policy": "Report absolute differences in native units. Require no deterioration within 1e-8, withhold relative improvement claims.",
+      "replicates": 20000,
+      "seed": 20261215,
+      "strata": "season",
+      "unit": "whole UTC week across all geographies and all competing models"
+    },
+    "model_lock": "pending_before_any_fresh_access",
+    "promotion": false,
+    "quarters_per_panel": 8064,
+    "records": 57,
+    "scoring_enabled": false,
+    "thresholds": {
+      "beat_national": true,
+      "flag_regional_deterioration_above": 0.05,
+      "flow_mae_reduction_vs_better_baseline": 0.1,
+      "max_artificial_energy_increase_mwh": 0,
+      "max_nonproxy_generation_and_free_trade_mae_deterioration": 0.02,
+      "max_priority_boundary_deterioration": 0.05,
+      "no_new_unexplained_shortfalls": true,
+      "price_mae_reduction_vs_joint": 0.15,
+      "require_site_zone_gain": true,
+      "spread_no_worse_than_better_control": true,
+      "status": "proposed_engineering_thresholds_pending_approval"
+    },
+    "weeks": 24
+  },
+  "verified_local_checks": [
+    "historical_rebuilds",
+    "capture_integrity",
+    "exposure_inventory",
+    "site_energy_and_cashflows"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "authority": "Study cutoffs for future data collection. These are engineering rules, not operator publication times. No scheduler or access authorization.",
+  "calendar": "UTC. D is local delivery date. W is the end-exclusive Monday 00:00 UTC. W+30 at 12:00 UTC is the final evidence deadline.",
+  "coverage_failure": "Any missing mandatory market or native input comparison, unverifiable cutoff, duplicate, imputation, unknown rights or unsupported mapping makes the relevant gate inconclusive. Keep every failure in a denominator report.",
+  "vintage_rule": "Use the earliest eligible complete snapshot recorded by the stated deadline with permitted use and matching schema. Keep subsequent corrections in a distinct ledger. For decision inputs retain only the last verified revision known by the actual decision cutoff. Never replace a failed source silently.",
+  "scopes": [
+    {
+      "key": "price",
+      "source": "ENTSO-E 12.1.D A44 day-ahead A01 and historical same-zone price manifest",
+      "geography": "38 zones and 17 signed differences",
+      "frequency": "native PT15M",
+      "checkpoints_utc": "D-1 12:30 and 17:45, then D+1 12:00",
+      "coverage": "all paired cells",
+      "eligibility": "Labels only. Freeze EIC, auction sequence and source agreement before admission. Missing or ambiguous series fail."
+    },
+    {
+      "key": "load_forecast",
+      "source": "ENTSO-E A65 process A01",
+      "geography": "ES and DE-LU",
+      "frequency": "native PT15M or PT60M",
+      "checkpoints_utc": "D-1 09:00, 12:30 and 17:45",
+      "coverage": "complete native day per zone",
+      "eligibility": "Archive only unless issue, revision, receipt and availability precede decision and verified closure minus one hour. Retain hourly frequency."
+    },
+    {
+      "key": "market_inputs",
+      "source": "Energy-Charts public_power, NESO, Elexon, ENTSO-E, eSett and Terna per base_sources.json",
+      "geography": "47 areas with national control",
+      "frequency": "native source clock and UTC conversion",
+      "checkpoints_utc": "D+1 and D+7 12:00",
+      "coverage": "all mandatory fields in each locked case",
+      "eligibility": "Realized inputs only for historical simulation. Keep common mask. Disclose all proxy fuels."
+    },
+    {
+      "key": "trade",
+      "source": "Energy-Charts commercial exchanges and ENTSO-E A09",
+      "geography": "27 common signed corridors",
+      "frequency": "native PT15M",
+      "checkpoints_utc": "D+1 and D+7 12:00",
+      "coverage": "all paired cells",
+      "eligibility": "Keep fixed schedules out of free exchange scores."
+    },
+    {
+      "key": "capacity",
+      "source": "ENTSO-E A31 and prespecified corridor limits",
+      "geography": "directional corridors in registered market panel",
+      "frequency": "native offer and limit cadence",
+      "checkpoints_utc": "D-1 09:00 and D+1 12:00",
+      "coverage": "all limits with basis",
+      "eligibility": "Separate measured offers and assumptions. No realized future peak as forecast."
+    },
+    {
+      "key": "meters",
+      "source": "A11 NO5 to NO2, Svenska kraftnat, Terna and Energinet",
+      "geography": "NO 1, SE 3, IT 7 cuts, DK 2 terminals",
+      "frequency": "PT15M except Great Belt PT60M",
+      "checkpoints_utc": "D+1 and D+7 at 12:00, W+30 before 12:00",
+      "coverage": "at least 98% for each cut in each test month",
+      "eligibility": "Aggregate model quarters to each native hour. Flag uncovered intervals. Apply the same timestamps to both controls and the candidate."
+    },
+    {
+      "key": "site",
+      "source": "signed customer, grid and settlement extracts",
+      "geography": "two same-design connections in ES",
+      "frequency": "native meter and contract periods",
+      "checkpoints_utc": "dated terms before decision, meter reconciliation by month end plus 30 days",
+      "coverage": "full withheld operating year",
+      "eligibility": "Exclude any undocumented constraint, tariff, compensation or dispatch right. No real inputs approved."
+    },
+    {
+      "key": "annual",
+      "source": "approved national and site meter archives",
+      "geography": "approved regions only",
+      "frequency": "native calendar",
+      "checkpoints_utc": "full year plus 30 days",
+      "coverage": "12 complete months per window",
+      "eligibility": "Roll monthly from January 2028 through December 2029. Treat overlap as sensitivity. No annual inference from sampled weeks."
+    }
+  ]
+}
