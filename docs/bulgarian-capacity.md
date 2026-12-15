@@ -36,6 +36,8 @@ All configurations had spread MAE of €18.78216/MWh, 38,471.79 MWh unserved ene
 
 The two changed limits improve the magnitude of the Bulgarian discrepancies. They do not explain the [opposite direction on Bulgaria–Greece](commercial-routing.md#bulgaria-and-greece). On represented commercial boundaries, hourly modeled net exports versus A11 meter totals improved from 487.99 to 474.23 MW MAE for Bulgaria and from 1,081.67 to 1,018.24 MW for Greece. These are aggregate commercial comparisons. The nodal grid and its physical flows require separate verification.
 
+The [separate physical comparison](balkan-grid.md) checks two grid topologies and both market cases against hourly A11 measurements on seven borders. The selected noon hours have identical bus injections under both market cases.
+
 ## Acquisition and gaps
 
 The [archived report](benchmarks/march-2026-bulgarian-capacity.json) contains request parameters, source identities and revisions, UTC timestamps, licensing links, coverage and hashes. The study spans 23 March 00:00 to 30 March 00:00 UTC exclusive, including the clock change. It reuses the four [Bulgaria–Greece meter and schedule documents](greek-demand.md#border-diagnosis). The first new batch contributed 36 series with 8,880 native observations. A second batch added 5,376 observations across products and overlapping nomination horizons. Repeated captures corroborate earlier quantities and do not add new coverage.

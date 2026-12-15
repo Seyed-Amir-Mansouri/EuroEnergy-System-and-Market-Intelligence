@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [Bulgaria–Greece grid comparison](balkan-grid.md#grid-evidence) checks a second 400 kV circuit against the February 2026 PyPSA-Eur network and IPTO project and commissioning records. The [source receipts and meter comparison](benchmarks/march-2026-balkan-grid.json) distinguish the confirmed interconnection from candidate bus assignments and a modeled rating.
+
 The [Bulgarian capacity study](bulgarian-capacity.md) distinguishes implicit offers from explicit daily nominations, commercial schedules and physical meter readings. The [evidence report](benchmarks/march-2026-bulgarian-capacity.json) records the missing Greece–IT-South offers and the 24-hour Bulgaria–Türkiye schedule gap.
 
 The [load gap check](source-inventory.md#independent-checks-of-national-load-gaps) compares ENTSO-E A65 actuals and the Irish operator's quarter-hour system workbook with national demand. The [supplementary report](benchmarks/national-load-checks-2026.json) keeps missing periods, reporting intervals, control area identifiers and file revisions separate.

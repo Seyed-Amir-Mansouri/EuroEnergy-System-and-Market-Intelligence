@@ -27,9 +27,9 @@ def _match(a, b, label):
     return float(np.abs(np.asarray(a) - np.asarray(b)).max())
 
 
-def _network(summary, clock):
+def _network(summary, clock, *, countries=COUNTRIES):
     grid, assignments = load_grid_with_country_assignments(
-        GRID, COUNTRIES, pd.Timestamp(summary["calibration_start"]), pd.Timestamp(summary["end_exclusive"]),
+        GRID, countries, pd.Timestamp(summary["calibration_start"]), pd.Timestamp(summary["end_exclusive"]),
     )
     if (assignments != summary["bus_country_assignments"] or len(set(summary["market_areas"])) != 47
             or pd.Timestamp(summary["grid_interval"]) != clock[48] or pd.Timestamp(summary["start"]) != clock[0]
