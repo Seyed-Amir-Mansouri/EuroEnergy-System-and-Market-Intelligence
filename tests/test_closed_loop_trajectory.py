@@ -1,4 +1,6 @@
+import json
 from io import BytesIO
+from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
@@ -36,6 +38,27 @@ def test_trajectory_counts_only_committed_quarters_and_checks_continuity(tmp_pat
     _write_window(path, unserved=np.ones((95, 3)))
     with ZipFile(path) as archive, pytest.raises(ValueError, match="Invalid daily"):
         _batch(archive, 1, None, 3)
+
+
+def test_ten_year_report_balances_signed_changes_and_keeps_original_scenario():
+    root = Path(__file__).resolve().parents[1] / "docs" / "benchmarks"
+    prior = json.loads((root / "closed-loop-first-2557-days.json").read_bytes())
+    report = json.loads((root / "closed-loop-first-3653-days.json").read_bytes())
+    for key in ("control_sha256", "split_sha256", "start", "areas"):
+        assert report[key] == prior[key]
+    assert report["areas"] == 120 and not report["complete_horizon"]
+    assert report["end_exclusive"] == "2036-12-03T23:00:00+00:00" and report["quarters"] == 3653*96
+    rows = report["areas_with_unserved_energy"]
+    delta = np.array([v["change_mwh"] for v in rows.values()])
+    assert (delta > 0).sum() == report["areas_with_higher_unserved"] == 13
+    assert (delta < 0).sum() == report["areas_with_lower_unserved"] == 10
+    assert report["increases_mwh"] == pytest.approx(delta[delta > 0].sum(), abs=.01)
+    assert report["reductions_mwh"] == pytest.approx(-delta[delta < 0].sum(), abs=.01)
+    assert report["unserved_change_mwh"] == pytest.approx(delta.sum(), abs=.01)
+    assert report["unserved_change_mwh"] == 16784.491
+    for case in ("control", "split"):
+        assert report[case]["artificial_supply_mwh"] == report[case]["artificial_absorption_mwh"] == 0
+        assert report[case]["unserved_mwh"] == pytest.approx(sum(v[case+"_mwh"] for v in rows.values()), abs=.02)
 
 
 @pytest.mark.parametrize("field", ["lower", "upper", "available", "demand", "inflow_mw"])
