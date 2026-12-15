@@ -153,6 +153,8 @@ def _capture_zonal_documents(queries, output, report, key):
                     file.write(raw)
         except (requests.RequestException, ElementTree.ParseError) as error:
             entry["issue"] = type(error).__name__
+            if isinstance(error, requests.Timeout):
+                entry["failed_utc"] = datetime.now(timezone.utc).isoformat()
         return name, entry
 
     # Keep one writer for a deterministic receipt even if the responses arrive out of order.

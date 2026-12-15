@@ -71,6 +71,29 @@ def test_retry_preserves_original_documents_and_only_repeats_transient_failures(
               "retry": zonal_retry.lineage(info, checksum, requests)}
     save(recovered, second)
     assert zonal_retry.verify(None, original, recovered)["repeated_requests"] == ["NO2"]
+    intermediate = tmp_path/"middle"
+    intermediate.mkdir()
+    (intermediate/"NO1.xml").write_bytes(raw)
+    timeout = {"request": queries["NO2"], "requested_utc": "2026-07-12T01:00Z", "issue": "ReadTimeout"}
+    save(intermediate, {**second, "files": {"NO1": row, "NO2": timeout}})
+    with pytest.raises(ValueError, match="still incomplete"):
+        zonal_retry.verify(None, original, intermediate)
+    previous, mid_sha, retry = zonal_retry.inspect(None, intermediate)
+    save(recovered, {**second, "retry": zonal_retry.lineage(previous, mid_sha, retry)})
+    history = zonal_retry.verify_chain(None, original, (intermediate, recovered))
+    assert history[1]["parent_receipt_sha256"] == history[0]["receipt_sha256"] == mid_sha
+    assert "retrieved_utc" not in history[1]["original_failures"]["NO2"]
+    timeout["failed_utc"] = "2026-07-12T00:00Z"
+    save(intermediate, {**second, "files": {"NO1": row, "NO2": timeout}})
+    with pytest.raises(ValueError, match="clock"):
+        zonal_retry.inspect(None, intermediate)
+    timeout["failed_utc"] = "2026-07-12T01:01Z"
+    save(intermediate, {**second, "files": {"NO1": row, "NO2": timeout}})
+    with pytest.raises(ValueError, match="history"):
+        zonal_retry.verify_chain(None, original, (intermediate, recovered))
+    (intermediate/"NO2.xml").write_bytes(raw)
+    with pytest.raises(ValueError, match="permanent"):
+        zonal_retry.inspect(None, intermediate)
     save(recovered, {**second, "retry": {}})
     with pytest.raises(ValueError, match="history"):
         zonal_retry.verify(None, original, recovered)

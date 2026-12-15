@@ -14,6 +14,13 @@ from euroenergy.zonal_inputs import _capture_zonal_documents, _queries, read_reg
 RECORD = "source-receipt.json"
 
 
+def _failure_bound(row):
+    # Legacy timeouts recorded only the start. Do not invent a response time.
+    if row.get("issue") in {"ReadTimeout", "ConnectTimeout"} and "http_status" not in row:
+        return _utc(row.get("failed_utc", row["requested_utc"]))
+    return _utc(row["retrieved_utc"])
+
+
 def inspect(registry, folder):
     spec, fingerprint = read_registry(registry)
     path = folder / RECORD
@@ -29,13 +36,15 @@ def inspect(registry, folder):
     retry = {}
     for key, q in queries.items():
         row = original["files"][key]
-        if (row["request"] != q or _utc(row["requested_utc"]) > _utc(row["retrieved_utc"])):
+        if row["request"] != q or _utc(row["requested_utc"]) > _failure_bound(row):
             raise ValueError("Unmatched original query or invalid receipt clock")
         if "issue" in row:
             status = row.get("http_status")
-            if ("sha256" in row or type(status) is not int
-                    or not (status in (408, 429) or 500 <= status < 600)
-                    or row["issue"] != f"HTTP {status}"):
+            transient = (type(status) is int and (status in (408, 429) or 500 <= status < 600)
+                         and row["issue"] == f"HTTP {status}")
+            timeout = (row["issue"] in {"ReadTimeout", "ConnectTimeout"}
+                       and set(row) <= {"request", "requested_utc", "failed_utc", "issue"})
+            if "sha256" in row or (folder/(key+".xml")).exists() or not (transient or timeout):
                 raise ValueError("Source returned a document or a permanent failure. Review it separately.")
             retry[key] = q
         else:
@@ -50,22 +59,34 @@ def lineage(original, fingerprint, retry):
             "original_failures": {k: original["files"][k] for k in retry}}
 
 
-def verify(registry, source, output):
+def verify(registry, source, output, *, require_complete=True):
     original, fingerprint, retry = inspect(registry, source)
     current, result_sha, missing = inspect(registry, output)
     if (not retry or current.get("retry") != lineage(original, fingerprint, retry)
             or {k: v for k, v in current.items() if k not in ("retry", "files")}
-            != {k: v for k, v in original.items() if k != "files"}):
+            != {k: v for k, v in original.items() if k not in ("retry", "files")}):
         raise ValueError("Missing or incorrect retry history")
     for key, row in original["files"].items():
         new = current["files"][key]
         if key not in retry and row != new:
             raise ValueError(f"Unchanged source was replaced for {key}")
-        if key in retry and _utc(new["requested_utc"]) < _utc(row["retrieved_utc"]):
+        if key in retry and _utc(new["requested_utc"]) <= _failure_bound(row):
             raise ValueError("Retry predates original failure")
-    if missing:
+    if require_complete and missing:
         raise ValueError(f"Zonal retry still incomplete for {sorted(missing)}")
     return {"receipt_sha256": result_sha, **current["retry"]}
+
+
+def verify_chain(registry, source, retries):
+    """Check all ancestors, including any intermediate captures with transient failures."""
+    retries = list(retries)
+    if not retries:
+        raise ValueError("An explicit retry sequence is required")
+    history = []
+    for i, folder in enumerate(retries):
+        history.append(verify(registry, source, folder, require_complete=i == len(retries)-1))
+        source = folder
+    return history
 
 
 def acquire(registry, source, output):
