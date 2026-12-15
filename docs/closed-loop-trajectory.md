@@ -1,5 +1,51 @@
 # Regional effects of the 2026 storage split
 
+## Full comparison through 2050
+
+Keep the original storage allocation as the reference. In the [complete paired simulation](benchmarks/closed-loop-all-8794-days.json), the [revised DE00 and LUV1 split](eraa-closed-loop.md) increased simulated unserved energy by **217.537 GWh** or 0.313%. The effect changed over time. Shortfalls fell by 9.50 GWh in the first 180 days, rose by 511.063 GWh over the first twenty years and fell by 293.526 GWh in the remaining 1,489 days relative to the same control.
+
+The [physical audit](benchmarks/closed-loop-audit-2050.json) covered all 844,224 committed quarters from 3 December 2026 at 23:00 UTC to 31 December 2050 at 23:00 UTC, end exclusive. The revised solve took 48,826.69 seconds for 8,794 daily windows. It used the original 48-hour lookahead, no cached windows and the same planning references at all six phases. Maximum market imbalance was below 0.000000001 MW. The largest storage carryover difference between days was below 0.000000004 MWh across 141 stores. All 173,852 weighted demand-response limits passed. Neither case used artificial balancing.
+
+| Simulated shortage | Original allocation | Revised split | Change |
+| --- | ---: | ---: | ---: |
+| All planning areas (GWh) | 69,563.933 | 69,781.469 | +217.537 |
+| Northern Sweden, SE01 (GWh) | 44,350.163 | 44,574.817 | +224.654 |
+| Northern Norway, NON1 (GWh) | 2,066.625 | 1,823.372 | −243.253 |
+| SE01 duration (hours) | 20,625.25 | 20,747.25 | +122.00 |
+| NON1 duration (hours) | 3,451.75 | 2,799.00 | −652.75 |
+
+Changes use unrounded inputs. Sixteen areas accumulated 505.332 GWh more unserved energy and ten accumulated 287.795 GWh less. On the 21,245 quarters when SE01 worsened, net storage supply fell by 10,883.158 GWh and imports fell by 293.792 GWh. Local generation rose by 66.612 GWh. Other quarters offset most of this shortfall. In NON1, extra storage supply during improving quarters more than offset lower imports. The model reallocates water and power across regions and dates. These changes do not identify a real equipment outage.
+
+The mean absolute difference between scenario prices was €2.169362/MWh across 120 areas, reaching €60.850540/MWh in SE01. These figures measure sensitivity to the storage assumptions. The shortfalls in both scenarios leave long-term adequacy and price calibration open.
+
+### Shortage duration and annual results
+
+The [independent archive reader](benchmarks/closed-loop-hours-8794.json) recovered the same regional shortage durations at all eight comparison dates. At the final date the largest discrepancy in unserved energy was below 0.0005 MWh. The report covers the opening 28 days of 2026 and all 24 full years from 2027 to 2050, with each year ending at 23:00 UTC on 31 December.
+
+| System measure | Original allocation | Revised split |
+| --- | ---: | ---: |
+| Shortage duration (hours) | 42,322.25 | 41,820.75 |
+| Hours with shortages for only part of the hour | 9,138 | 9,034 |
+| Maximum quarter-hour shortage (MW) | 48,281.434 | 48,281.434 |
+| Duration summed across planning areas (hours) | 50,093.00 | 49,581.50 |
+
+System shortages lasted **501.50 fewer hours** with the revised allocation, yet the total energy left unserved increased. Shortfall rose in 41,776 quarters and fell in 43,361. The calculation counts each system quarter once, regardless of how many areas had a shortage. Summing regional duration answers a different question. Averaging the prices within each hour before comparing the two simulations reduced the mean absolute price difference to €2.168820/MWh.
+
+### Reproduce the full comparison
+
+First prepare the [reviewed split and physical audit](eraa-closed-loop.md#reproduction). Use the same `$case` and `$work` paths as in that guide. The comparison checks the original control digest, the audited split digest and all 96 committed quarters in every daily window. It requires identical demand, generation availability, corridor bounds and inflows across both runs. The second command reads the raw prices and unserved power independently.
+
+```powershell
+python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
+    --split "$work/continuous" --days 8794 --output "$work/all-8794-comparison.json"
+python -m euroenergy.closed_loop_hours --control "$case/continuous-2026-2050-resumed" `
+    --split "$work/continuous" --complete-report "$work/all-8794-comparison.json" `
+    --output "$work/annual-8794.json"
+python -m pytest -q tests/test_closed_loop_trajectory.py tests/test_closed_loop_hours.py
+```
+
+The sections below preserve the earlier comparisons at each checkpoint.
+
 ## Twenty-year comparison
 
 The [first 7,305 days](benchmarks/closed-loop-first-7305-days.json) span 701,280 quarters from 3 December 2026 at 23:00 UTC to 3 December 2046 at 23:00 UTC, end exclusive. The revised storage split raised simulated unserved energy from **54,042.414 to 54,553.478 GWh**, an increase of **511.063 GWh** or 0.946%. Unserved energy rose in 14 planning areas and fell in 10. Artificial supply and absorption stayed at zero. The original allocation remains the reference.
@@ -14,7 +60,7 @@ The [first 7,305 days](benchmarks/closed-loop-first-7305-days.json) span 701,280
 
 SE01 changed from the largest cumulative reduction at year 15 to the largest increase at year 20, **407.461 GWh**. In the 15,423 quarters with higher SE01 shortages, the split reduced net storage supply by 7,724.218 GWh and imports by 235.191 GWh. Local generation rose 48.264 GWh. Improvements in other quarters offset most of this shortfall. NON1 had the largest cumulative reduction at 188.431 GWh. These shifts make a system-wide average insufficient for selecting a storage allocation.
 
-An independent reader reproduced shortage hours exactly in all 120 areas and matched each reported shortage total within 0.0005 MWh. System shortages increased in 33,722 quarters and decreased in 34,249. The mean absolute price change was €1.971217/MWh across all area-quarters. The 7,310-day checkpoint had archive SHA-256 `9da22a6d0bc8d08d07268745694cfd89b768e518dce28fe4bc83bbc2177dc2fd`. This comparison excludes its final five days. The revised simulation and physical audit through 2050 are pending.
+An independent reader reproduced shortage hours exactly in all 120 areas and matched each reported shortage total within 0.0005 MWh. System shortages increased in 33,722 quarters and decreased in 34,249. The mean absolute price change was €1.971217/MWh across all area-quarters. The 7,310-day checkpoint had archive SHA-256 `9da22a6d0bc8d08d07268745694cfd89b768e518dce28fe4bc83bbc2177dc2fd`. This comparison excludes its final five days.
 
 ## Quarter-hour and hourly comparisons
 
@@ -42,7 +88,7 @@ The checkpoint command requires the reviewed archive with 7,310 days. For a comp
 
 ## Fifteen-year comparison
 
-The [first 5,479 days](benchmarks/closed-loop-first-5479-days.json) cover 525,984 committed quarters across 120 planning areas. The revised storage split raised simulated unserved energy by **221.491 GWh** over the reference, or 0.595%. The increase was 11.614 GWh at the midpoint of the full horizon. This longer comparison supports retaining the original storage allocation. The revised simulation and physical audit through 2050 are still outstanding.
+The [first 5,479 days](benchmarks/closed-loop-first-5479-days.json) cover 525,984 committed quarters across 120 planning areas. The revised storage split raised simulated unserved energy by **221.491 GWh** over the reference, or 0.595%. The increase was 11.614 GWh at the midpoint of the full horizon. This longer comparison supports retaining the original storage allocation.
 
 | Interval ending at 23:00 UTC | Control (GWh) | Split (GWh) | Change (GWh) | Quarters higher | Quarters lower | Mean absolute price change (€/MWh) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -58,7 +104,7 @@ A separate reader summed the first 96 quarters of each daily solution in both ar
 
 ## Half of the continuous horizon
 
-The [first 4,397 days](benchmarks/closed-loop-first-4397-days.json) cover exactly 422,112 of 844,224 committed quarters across 120 planning areas. The checkpoint ends at 17 December 2038, 23:00 UTC exclusive. Cumulative modeled unserved energy increased by 11.614 GWh, or 0.040%, with the revised storage allocation. The reference stays unchanged. A full comparison and physical audit through 2050 remain outstanding.
+The [first 4,397 days](benchmarks/closed-loop-first-4397-days.json) cover exactly 422,112 of 844,224 committed quarters across 120 planning areas. The checkpoint ends at 17 December 2038, 23:00 UTC exclusive. Cumulative modeled unserved energy increased by 11.614 GWh, or 0.040%, with the revised storage allocation. The reference stays unchanged.
 
 | Interval ending at 23:00 UTC | Control (GWh) | Split (GWh) | Change (GWh) | Quarters higher | Quarters lower | Mean absolute price change (€/MWh) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -86,7 +132,7 @@ The net increase combines 142.266 GWh of increases across 13 areas with 125.481 
 | 2036 | 2,867.438 | 2,916.074 | +48.637 | 1,952 | 1,858 | 1.54 |
 | **All ten years** | **23,616.687** | **23,633.471** | **+16.784** | **17,194** | **17,418** | **1.51** |
 
-The counts compare system unserved energy in the same quarter. The price column measures the difference between two simulations. A separate reader checked cumulative unserved energy by area and the mean absolute price change for each of the four reported durations. The complete revised trajectory through 2050 and its physical audit are outstanding.
+The counts compare system unserved energy in the same quarter. The price column measures the difference between two simulations. A separate reader checked cumulative unserved energy by area and the mean absolute price change for each of the four reported durations.
 
 ## Seven-year comparison
 
@@ -105,11 +151,11 @@ Each simulation year ends at 23:00 UTC on 3 December of the year shown. Positive
 | 2033 | 1,619.664 | 1,643.334 | +23.670 | 1,967 | 1,829 | 1.07 |
 | **All seven years** | **16,910.180** | **16,914.596** | **+4.416** | **11,187** | **11,566** | **1.41** |
 
-The largest increase was in the year ending in 2029, with 68.170 GWh of that year's 89.361 GWh increase in NOM1. By the end of 2032, cumulative unserved energy was lower than the control again. The direction reversed once more in the year ending in 2033. Annual comparisons above use the continuous storage state. They never restart the model on the anniversary. The revised 2050 run and its physical audit are still outstanding.
+The largest increase was in the year ending in 2029, with 68.170 GWh of that year's 89.361 GWh increase in NOM1. By the end of 2032, cumulative unserved energy was lower than the control again. The direction reversed once more in the year ending in 2033. Annual comparisons above use the continuous storage state. They never restart the model on the anniversary.
 
 ## First two years
 
-The [two-year comparison](benchmarks/closed-loop-first-731-days.json) covers 70,176 quarters across 120 areas from 3 December 2026 at 23:00 UTC to 3 December 2028 at 23:00 UTC exclusive. The revised case increased unserved energy by **1.115 GWh** over that period. The original case stays the control while the full revised trajectory and its physical audit are outstanding.
+The [two-year comparison](benchmarks/closed-loop-first-731-days.json) covers 70,176 quarters across 120 areas from 3 December 2026 at 23:00 UTC to 3 December 2028 at 23:00 UTC exclusive. The revised case increased unserved energy by **1.115 GWh** over that period. The original case remains the control.
 
 | Simulation interval | Change in unserved energy, split minus control (GWh) | Quarters higher | Quarters lower |
 | --- | ---: | ---: | ---: |
@@ -125,7 +171,7 @@ The largest net increases were NON1 (+15.785 GWh), NOS1 (+12.757 GWh) and FI00 (
 
 The [first 180 days](benchmarks/closed-loop-first-180-days.json) of the DE00 and LUV1 experiment cover 17,280 matched quarters from 3 December 2026 at 23:00 UTC to 1 June 2027 at 23:00 UTC exclusive. Across 120 areas, unserved energy fell from **2,557.27 to 2,547.77 GWh**. Nine areas improved by 14.93 GWh in total. Four worsened by 5.43 GWh. The net reduction was 9.50 GWh, or 0.37%. Neither case used artificial balancing.
 
-This is an interim diagnostic selected during a running simulation. The cases use modeled weather and demand. The comparison cannot establish historical price accuracy or full-horizon adequacy. No parameter, transfer rating or reserve rule was selected using these results. The [opening week](eraa-closed-loop.md) and this longer comparison use the same split and unchanged planning assumptions.
+This was an interim comparison made during the simulation. The cases use modeled weather and demand. The comparison cannot establish historical price accuracy or full-horizon adequacy. No parameter, transfer rating or reserve rule was selected using these results. The [opening week](eraa-closed-loop.md) and this longer comparison use the same split and unchanged planning assumptions.
 
 ## Where the shortfall increased
 
@@ -163,7 +209,7 @@ python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-205
 python -m pytest -q tests/test_closed_loop_trajectory.py
 ```
 
-The 180-day study used a recovered checkpoint of 189 complete days, the two-year study used a checkpoint of 828 days and the seven-year study used one of 2,601 days. The ten-year study used 3,653 committed days. The midpoint used exactly 4,397 committed days. The 15-year comparison uses the first 5,479 days of a 5,481-day checkpoint. The 20-year comparison uses the first 7,305 days of a 7,310-day checkpoint. All seven came from the same ongoing experiment. Use the corresponding checkpoint in place of `$work/continuous` until the full revised archive passes the physical audit. Any later verified checkpoint of the same experiment covering the requested interval is sufficient. The comparison writes a new file each time. For the complete horizon use `--days 8794` without `--rerun-control`.
+The 180-day study used a recovered checkpoint of 189 complete days, the two-year study used a checkpoint of 828 days and the seven-year study used one of 2,601 days. The ten-year study used 3,653 committed days. The midpoint used exactly 4,397 committed days. The 15-year comparison uses the first 5,479 days of a 5,481-day checkpoint. The 20-year comparison uses the first 7,305 days of a 7,310-day checkpoint. All seven came from the same simulation. The audited full archive now supplies all seven prefixes. The comparison writes a new file each time. For the complete horizon use `--days 8794` without `--rerun-control`.
 
 ```powershell
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
@@ -173,11 +219,11 @@ python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-205
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
     --split "$work/continuous" --days 3653 --output "$work/first-3653-comparison.json"
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
-    --split "$work/checkpoint-4397" --days 4397 --output "$work/first-4397-comparison.json"
+    --split "$work/continuous" --days 4397 --output "$work/first-4397-comparison.json"
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
-    --split "$work/checkpoint-5479" --days 5479 --output "$work/first-5479-comparison.json"
+    --split "$work/continuous" --days 5479 --output "$work/first-5479-comparison.json"
 python -m euroenergy.closed_loop_trajectory --control "$case/continuous-2026-2050-resumed" `
-    --split "$work/checkpoint-7305" --days 7305 --output "$work/first-7305-comparison.json"
+    --split "$work/continuous" --days 7305 --output "$work/first-7305-comparison.json"
 ```
 
 For an independent check, run this Python snippet on the same pair of archives. It reads only prices and unserved power in the 96 committed quarters of each daily window. It checks seven comparison periods area by area. The threshold for counting changed quarters is 0.00001 MWh.
@@ -192,7 +238,7 @@ from zipfile import ZipFile
 import numpy as np
 
 base = Path("outputs/data-foundation/commodities/other-non-res/continuous-2026-2050-resumed")
-split = Path("outputs/data-foundation/eraa-closed-loop/split-01/checkpoint-7305")
+split = Path("outputs/data-foundation/eraa-closed-loop/split-01/continuous")
 areas = json.loads((base / "summary.json").read_bytes())["areas"]
 start = datetime(2026, 12, 3, 23)
 ends = [(datetime(y, 12, 3, 23) - start).days for y in range(2027, 2047)]

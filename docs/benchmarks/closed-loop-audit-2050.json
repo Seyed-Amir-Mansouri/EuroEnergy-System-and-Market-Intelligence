@@ -1,0 +1,169 @@
+{
+  "study": "committed_scenario_physical_audit",
+  "start": "2026-12-03T23:00:00+00:00",
+  "end_exclusive": "2050-12-31T23:00:00+00:00",
+  "quarters": 844224,
+  "areas": 120,
+  "committed_windows": 8794,
+  "storage_units": 141,
+  "configuration_sha256": "7b76d5455c6421eee1a87de742e5a929e7b6904db98c178bd0abf22e08fb99d7",
+  "archive_sha256": "58a957208271a0290fe8967b2641aa51f46d49cb6856a5ca5951378025d639e1",
+  "index_sha256": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+  "max_market_balance_residual_mw": 7.321432349272072e-10,
+  "max_market_bound_difference_mw": 9.955704172170954e-08,
+  "max_storage_balance_residual_mwh": 1.3008502719458193e-08,
+  "max_energy_bound_difference_mwh": 9.988434612751007e-08,
+  "max_storage_power_bound_difference_mw": 9.984751159208827e-08,
+  "max_simultaneous_storage_mw": 0.0,
+  "max_interwindow_energy_difference_mwh": 3.955392458010465e-09,
+  "market_unserved_mwh": 69781469.36219624,
+  "market_artificial_mwh": {
+    "unmodelled_generation_mwh": 0.0,
+    "unmodelled_absorption_mwh": 0.0
+  },
+  "demand_response_budgets": {
+    "partial_utc_days": [
+      "2026-12-03",
+      "2050-12-31"
+    ],
+    "duration": {
+      "checked_offer_days": 0,
+      "maximum_budget_excess_hours": 0.0,
+      "used_hours_by_offer": {}
+    },
+    "weighted": {
+      "checked_offer_days": 173852,
+      "maximum_budget_excess_hours": 1.7222303583253051e-09,
+      "used_hours_by_offer": {
+        "BE00:dsr:Price Band 2": 0.0,
+        "BE00:dsr:Price Band 5": 223.83005118201245,
+        "BE00:dsr:Price Band 1": 24.863510459854854,
+        "BE00:dsr:Price Band 3": 0.0,
+        "BE00:dsr:Price Band 4": 0.0,
+        "BE00:dsr:Price Band 7": 0.0,
+        "CZ00:dsr:Price Band 1": 219.1326821166281,
+        "DE00:dsr:Price Band 1": 344.0,
+        "DE00:dsr:Price Band 3": 379.2280840875842,
+        "DE00:dsr:Price Band 4": 8.0,
+        "DE00:dsr:Price Band 7": 7263.752578625649,
+        "DE00:dsr:Price Band 8": 192.00000000172224,
+        "EE00:dsr:Price Band 1": 262.54822369316105,
+        "FI00:dsr:Price Band 3": 3836.945189599934,
+        "FR00:dsr:Price Band 1": 536.9588859009826,
+        "GR00:dsr:Price Band 1": 9.538964401958363,
+        "GR00:dsr:Price Band 2": 7.0,
+        "GR00:dsr:Price Band 3": 0.0,
+        "IE00:dsr:Price Band 1": 7852.579785598571,
+        "LT00:dsr:Price Band 1": 0.0,
+        "NL00:dsr:Price Band 1": 0.0,
+        "NL00:dsr:Price Band 2": 0.0,
+        "NL00:dsr:Price Band 3": 0.0,
+        "UK00:dsr:Price Band 1": 539.2525166335909,
+        "UK00:dsr:Price Band 2": 8884.997386172814,
+        "UKNI:dsr:Price Band 1": 0.0,
+        "NL00:dsr:Price Band 4": 125.0
+      }
+    }
+  },
+  "planning_assignment": {
+    "schema_version": 1,
+    "canonical_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+    "basis": "inferred_planning_correspondence",
+    "bidding_zone_to_node": {
+      "DK1": "DKW1",
+      "DK2": "DKE1",
+      "IT-Calabria": "ITCA",
+      "IT-Centre-North": "ITCN",
+      "IT-Centre-South": "ITCS",
+      "IT-North": "ITN1",
+      "IT-Sardinia": "ITSA",
+      "IT-Sicily": "ITSI",
+      "IT-South": "ITS1",
+      "NO1": "NOS1",
+      "NO2": "NOS2",
+      "NO3": "NOM1",
+      "NO4": "NON1",
+      "NO5": "NOS3",
+      "SE1": "SE01",
+      "SE2": "SE02",
+      "SE3": "SE03",
+      "SE4": "SE04"
+    },
+    "historical_reference": {
+      "NO": {
+        "control_area": "Statnett",
+        "capacity_calculation_region": "Nordic",
+        "coupling": "SDAC",
+        "market_time_unit_minutes": 15,
+        "valid_from_utc": "2026-03-16T00:00Z",
+        "valid_to_utc": "2026-03-30T00:00Z",
+        "file": "norway-market-march-2026.json",
+        "sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+        "bidding_zone_eic": {
+          "NO1": "10YNO-1--------2",
+          "NO2": "10YNO-2--------T",
+          "NO3": "10YNO-3--------J",
+          "NO4": "10YNO-4--------9",
+          "NO5": "10Y1001A1001A48H"
+        }
+      },
+      "SE": {
+        "control_area": "Svenska kraftn\u00e4t",
+        "capacity_calculation_region": "Nordic",
+        "coupling": "SDAC",
+        "market_time_unit_minutes": 15,
+        "valid_from_utc": "2026-03-16T00:00Z",
+        "valid_to_utc": "2026-03-30T00:00Z",
+        "file": "sweden-market-march-2026.json",
+        "sha256": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+        "bidding_zone_eic": {
+          "SE1": "10Y1001A1001A44P",
+          "SE2": "10Y1001A1001A45N",
+          "SE3": "10Y1001A1001A46L",
+          "SE4": "10Y1001A1001A47J"
+        }
+      },
+      "DK": {
+        "control_area": "Energinet",
+        "capacity_calculation_region": "Nordic",
+        "coupling": "SDAC",
+        "market_time_unit_minutes": 15,
+        "valid_from_utc": "2026-03-16T00:00Z",
+        "valid_to_utc": "2026-03-30T00:00Z",
+        "file": "denmark-market-march-2026.json",
+        "sha256": "1353041b06e3d496c20ac799ae9da34e966301607df840f1b8c271b3331b1c41",
+        "bidding_zone_eic": {
+          "DK1": "10YDK-1--------W",
+          "DK2": "10YDK-2--------M"
+        }
+      },
+      "IT": {
+        "control_area": "Terna",
+        "capacity_calculation_region": "Italy North and Greece-Italy (external interfaces)",
+        "coupling": "SDAC",
+        "market_time_unit_minutes": 15,
+        "valid_from_utc": "2026-03-16T00:00Z",
+        "valid_to_utc": "2026-03-30T00:00Z",
+        "file": "italy-market-march-2026.json",
+        "sha256": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a",
+        "bidding_zone_eic": {
+          "IT-North": "10Y1001A1001A73I",
+          "IT-Centre-North": "10Y1001A1001A70O",
+          "IT-Centre-South": "10Y1001A1001A71M",
+          "IT-South": "10Y1001A1001A788",
+          "IT-Calabria": "10Y1001C--00096J",
+          "IT-Sicily": "10Y1001A1001A75E",
+          "IT-Sardinia": "10Y1001A1001A74G"
+        }
+      }
+    },
+    "planning_phase_starts": [
+      "2026-01-01T00:00Z",
+      "2028-01-01T00:00Z",
+      "2030-01-01T00:00Z",
+      "2035-01-01T00:00Z",
+      "2040-01-01T00:00Z",
+      "2050-01-01T00:00Z"
+    ]
+  }
+}

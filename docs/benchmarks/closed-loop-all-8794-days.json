@@ -1,0 +1,845 @@
+{
+  "schema_version": 1,
+  "control_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+  "split_sha256": "7b76d5455c6421eee1a87de742e5a929e7b6904db98c178bd0abf22e08fb99d7",
+  "start": "2026-12-03T23:00:00+00:00",
+  "end_exclusive": "2050-12-31T23:00:00+00:00",
+  "quarters": 844224,
+  "complete_horizon": true,
+  "areas": 120,
+  "control": {
+    "committed_data_sha256": "a5b87a2973b33346d5cc55b88343eceacee8297380c3bb6f677c9c09ee797ed2",
+    "unserved_mwh": 69563932.711,
+    "charge_mwh": 7481908251.042,
+    "discharge_mwh": 15359105342.538,
+    "artificial_supply_mwh": 0.0,
+    "artificial_absorption_mwh": 0.0
+  },
+  "split": {
+    "committed_data_sha256": "4e85ccabe25a1be38452b55df56cd92e775cae8ef8fd297baba1de4251181160",
+    "unserved_mwh": 69781469.362,
+    "charge_mwh": 7481048741.87,
+    "discharge_mwh": 15359180765.575,
+    "artificial_supply_mwh": 0.0,
+    "artificial_absorption_mwh": 0.0
+  },
+  "unserved_change_mwh": 217536.651,
+  "areas_with_higher_unserved": 16,
+  "areas_with_lower_unserved": 10,
+  "increases_mwh": 505331.898,
+  "reductions_mwh": 287795.247,
+  "mean_absolute_price_change_eur_per_mwh": 2.169362,
+  "sum_absolute_corridor_change_mwh": 5464743377.352,
+  "areas_with_unserved_energy": {
+    "AT00": {
+      "control_mwh": 162521.354,
+      "split_mwh": 162904.361,
+      "change_mwh": 383.007,
+      "control_hours": 25.0,
+      "split_hours": 25.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.858486,
+      "increase_detail": {
+        "at_import_limit_after_change/AT00--CH00": 0,
+        "at_import_limit_after_change/AT00--CZ00": 0,
+        "changed_flow_quarters/AT00--CH00": 4,
+        "changed_flow_quarters/AT00--CZ00": 4,
+        "local_increase_mwh": 1188.013,
+        "net_import_change_mwh/AT00--CH00": -82.429,
+        "net_import_change_mwh/AT00--CZ00": -1105.584,
+        "quarters": 4,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 4,
+        "system_change_mwh": 1699.116
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -1188.013,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 805.006,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "BE00": {
+      "control_mwh": 1938.282,
+      "split_mwh": 2017.301,
+      "change_mwh": 79.019,
+      "control_hours": 2.0,
+      "split_hours": 2.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.703234,
+      "increase_detail": {
+        "discharge_change_mwh/BE00:HCL": -79.019,
+        "local_increase_mwh": 79.019,
+        "quarters": 4,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 4,
+        "system_change_mwh": 79.019
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": -79.019,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "CH00": {
+      "control_mwh": 435598.392,
+      "split_mwh": 501493.152,
+      "change_mwh": 65894.761,
+      "control_hours": 316.75,
+      "split_hours": 343.75,
+      "mean_absolute_price_change_eur_per_mwh": 1.737829,
+      "increase_detail": {
+        "at_import_limit_after_change/CH00--FR00": 4,
+        "changed_flow_quarters/CH00--FR00": 53,
+        "charge_change_mwh/CH00:HCL": 48273.145,
+        "charge_change_mwh/CH00:HOL": 80677.687,
+        "discharge_change_mwh/CH00:HCL": -22628.289,
+        "discharge_change_mwh/CH00:HRI": -54662.959,
+        "local_increase_mwh": 248983.787,
+        "net_import_change_mwh/CH00--FR00": -42741.707,
+        "quarters": 511,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 492,
+        "system_change_mwh": 232104.914
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -42741.707,
+        "net_storage_mwh": -206242.08,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 18924.021,
+        "net_storage_mwh": 164165.005,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "CY00": {
+      "control_mwh": 1087.216,
+      "split_mwh": 1087.216,
+      "change_mwh": 0.0,
+      "control_hours": 20.25,
+      "split_hours": 20.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.69994,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": -162.789,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": 162.789,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "CZ00": {
+      "control_mwh": 56445.674,
+      "split_mwh": 54174.415,
+      "change_mwh": -2271.259,
+      "control_hours": 25.0,
+      "split_hours": 25.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.750382,
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 1929.712,
+        "net_storage_mwh": 341.547,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "DE00": {
+      "control_mwh": 333702.804,
+      "split_mwh": 333146.642,
+      "change_mwh": -556.162,
+      "control_hours": 28.0,
+      "split_hours": 28.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.736843,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -31.933,
+        "net_storage_mwh": -34.285,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 2.035,
+        "net_storage_mwh": 620.346,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "DKE1": {
+      "control_mwh": 101220.953,
+      "split_mwh": 100077.034,
+      "change_mwh": -1143.919,
+      "control_hours": 82.0,
+      "split_hours": 80.75,
+      "mean_absolute_price_change_eur_per_mwh": 0.733893,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -4647.532,
+        "net_storage_mwh": -92.597,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 5789.421,
+        "net_storage_mwh": 94.626,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "DKW1": {
+      "control_mwh": 82876.011,
+      "split_mwh": 83574.845,
+      "change_mwh": 698.834,
+      "control_hours": 22.0,
+      "split_hours": 22.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.692398,
+      "increase_detail": {
+        "at_import_limit_after_change/DE00--DKW1": 0,
+        "at_import_limit_after_change/DKW1--SE03": 0,
+        "changed_flow_quarters/DE00--DKW1": 4,
+        "changed_flow_quarters/DKW1--SE03": 4,
+        "local_increase_mwh": 698.834,
+        "net_import_change_mwh/DE00--DKW1": -412.69,
+        "net_import_change_mwh/DKW1--SE03": -286.145,
+        "quarters": 4,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 4,
+        "system_change_mwh": 694.931
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -698.834,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "EE00": {
+      "control_mwh": 130046.345,
+      "split_mwh": 130562.202,
+      "change_mwh": 515.857,
+      "control_hours": 217.75,
+      "split_hours": 202.25,
+      "mean_absolute_price_change_eur_per_mwh": 1.872059,
+      "increase_detail": {
+        "at_import_limit_after_change/EE00--FI00": 0,
+        "at_import_limit_after_change/EE00--LV00": 1,
+        "changed_flow_quarters/EE00--FI00": 262,
+        "changed_flow_quarters/EE00--LV00": 29,
+        "discharge_change_mwh/EE00:Battery": -4226.283,
+        "local_increase_mwh": 37628.387,
+        "net_import_change_mwh/EE00--FI00": -28507.783,
+        "net_import_change_mwh/EE00--LV00": -3982.795,
+        "quarters": 310,
+        "same_system_shortfall_quarters": 7,
+        "same_zonal_price_quarters": 307,
+        "system_change_mwh": -2423.051
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": -911.526,
+        "net_imports_mwh": -32490.578,
+        "net_storage_mwh": -4226.283,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 918.001,
+        "net_imports_mwh": 32924.683,
+        "net_storage_mwh": 3269.847,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "FI00": {
+      "control_mwh": 1354585.522,
+      "split_mwh": 1332973.432,
+      "change_mwh": -21612.09,
+      "control_hours": 410.0,
+      "split_hours": 394.25,
+      "mean_absolute_price_change_eur_per_mwh": 3.974195,
+      "higher_shortfall_quarters": {
+        "generation_mwh": -2968.706,
+        "net_imports_mwh": -227998.979,
+        "net_storage_mwh": -300400.954,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 2003.352,
+        "net_imports_mwh": 214104.082,
+        "net_storage_mwh": 336873.295,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "FR00": {
+      "control_mwh": 206875.848,
+      "split_mwh": 222414.136,
+      "change_mwh": 15538.288,
+      "control_hours": 23.25,
+      "split_hours": 29.5,
+      "mean_absolute_price_change_eur_per_mwh": 1.242055,
+      "increase_detail": {
+        "at_import_limit_after_change/BE00--FR00": 8,
+        "at_import_limit_after_change/CH00--FR00": 1,
+        "changed_flow_quarters/BE00--FR00": 8,
+        "changed_flow_quarters/CH00--FR00": 41,
+        "discharge_change_mwh/FR00:Battery": -8539.503,
+        "discharge_change_mwh/FR00:HCL": -14426.613,
+        "discharge_change_mwh/FR00:HOL": -10163.603,
+        "discharge_change_mwh/FR00:HRI": -60795.468,
+        "local_increase_mwh": 147864.203,
+        "net_import_change_mwh/BE00--FR00": 3630.604,
+        "net_import_change_mwh/CH00--FR00": -53684.161,
+        "quarters": 90,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 73,
+        "system_change_mwh": 147763.996
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": -3885.459,
+        "net_imports_mwh": -50053.557,
+        "net_storage_mwh": -93925.186,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 7968.9,
+        "net_imports_mwh": 34092.824,
+        "net_storage_mwh": 90264.19,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "ITCN": {
+      "control_mwh": 4151.907,
+      "split_mwh": 1521.962,
+      "change_mwh": -2629.946,
+      "control_hours": 3.25,
+      "split_hours": 0.75,
+      "mean_absolute_price_change_eur_per_mwh": 0.536599,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -507.321,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 3137.266,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "ITN1": {
+      "control_mwh": 30390.667,
+      "split_mwh": 33020.613,
+      "change_mwh": 2629.946,
+      "control_hours": 12.75,
+      "split_hours": 15.25,
+      "mean_absolute_price_change_eur_per_mwh": 0.559658,
+      "increase_detail": {
+        "at_import_limit_after_change/ITCN--ITN1": 0,
+        "changed_flow_quarters/ITCN--ITN1": 11,
+        "local_increase_mwh": 3137.266,
+        "net_import_change_mwh/ITCN--ITN1": -3137.266,
+        "quarters": 11,
+        "same_system_shortfall_quarters": 11,
+        "same_zonal_price_quarters": 11,
+        "system_change_mwh": 0.0
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -3137.266,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 507.321,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "LT00": {
+      "control_mwh": 131030.55,
+      "split_mwh": 133025.713,
+      "change_mwh": 1995.163,
+      "control_hours": 101.0,
+      "split_hours": 102.25,
+      "mean_absolute_price_change_eur_per_mwh": 1.318407,
+      "increase_detail": {
+        "at_import_limit_after_change/LT00--LV00": 2,
+        "at_import_limit_after_change/LT00--SE04": 0,
+        "changed_flow_quarters/LT00--LV00": 24,
+        "changed_flow_quarters/LT00--SE04": 25,
+        "discharge_change_mwh/LT00:Battery": -170.503,
+        "discharge_change_mwh/LT00:HCL": -183.679,
+        "local_increase_mwh": 9382.403,
+        "net_import_change_mwh/LT00--LV00": -4618.496,
+        "net_import_change_mwh/LT00--SE04": -4409.725,
+        "quarters": 32,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 32,
+        "system_change_mwh": -3304.397
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -9028.221,
+        "net_storage_mwh": -354.182,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 7280.512,
+        "net_storage_mwh": 106.727,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "LUG1": {
+      "control_mwh": 22680.488,
+      "split_mwh": 22714.783,
+      "change_mwh": 34.294,
+      "control_hours": 29.0,
+      "split_hours": 29.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.735479,
+      "increase_detail": {
+        "at_import_limit_after_change/DE00--LUG1": 0,
+        "changed_flow_quarters/DE00--LUG1": 4,
+        "local_increase_mwh": 34.294,
+        "net_import_change_mwh/DE00--LUG1": -34.294,
+        "quarters": 4,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 4,
+        "system_change_mwh": 34.294
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -34.294,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "LV00": {
+      "control_mwh": 47294.059,
+      "split_mwh": 48221.389,
+      "change_mwh": 927.331,
+      "control_hours": 54.75,
+      "split_hours": 55.0,
+      "mean_absolute_price_change_eur_per_mwh": 1.341507,
+      "increase_detail": {
+        "at_import_limit_after_change/EE00--LV00": 0,
+        "at_import_limit_after_change/LT00--LV00": 0,
+        "changed_flow_quarters/EE00--LV00": 13,
+        "changed_flow_quarters/LT00--LV00": 9,
+        "discharge_change_mwh/LV00:HPI": -741.933,
+        "local_increase_mwh": 3283.394,
+        "net_import_change_mwh/EE00--LV00": -1738.221,
+        "net_import_change_mwh/LT00--LV00": -803.239,
+        "quarters": 17,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 17,
+        "system_change_mwh": -4153.427
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -2541.46,
+        "net_storage_mwh": -741.933,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 724.968,
+        "net_storage_mwh": 1631.095,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "MT00": {
+      "control_mwh": 3900.855,
+      "split_mwh": 3900.855,
+      "change_mwh": -0.0,
+      "control_hours": 276.5,
+      "split_hours": 288.75,
+      "mean_absolute_price_change_eur_per_mwh": 0.199143,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": -341.327,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": 341.327,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "NL0E_OFF": {
+      "control_mwh": 237.007,
+      "split_mwh": 237.007,
+      "change_mwh": 0.0,
+      "control_hours": 459.0,
+      "split_hours": 459.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.156728
+    },
+    "NL0G_OFF": {
+      "control_mwh": 242.18,
+      "split_mwh": 242.18,
+      "change_mwh": 0.0,
+      "control_hours": 465.0,
+      "split_hours": 465.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.218692
+    },
+    "NL0K_OFF": {
+      "control_mwh": 3474.687,
+      "split_mwh": 3474.687,
+      "change_mwh": 0.0,
+      "control_hours": 5931.0,
+      "split_hours": 5931.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.217943
+    },
+    "NL0M_OFF": {
+      "control_mwh": 192.987,
+      "split_mwh": 192.987,
+      "change_mwh": 0.0,
+      "control_hours": 401.0,
+      "split_hours": 401.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.024487
+    },
+    "NOM1": {
+      "control_mwh": 2452959.15,
+      "split_mwh": 2510942.471,
+      "change_mwh": 57983.321,
+      "control_hours": 1763.5,
+      "split_hours": 1810.75,
+      "mean_absolute_price_change_eur_per_mwh": 10.013196,
+      "increase_detail": {
+        "at_import_limit_after_change/NOM1--NON1": 21,
+        "at_import_limit_after_change/NOM1--NOS1": 154,
+        "at_import_limit_after_change/NOM1--NOS3": 97,
+        "at_import_limit_after_change/NOM1--SE02": 187,
+        "changed_flow_quarters/NOM1--NON1": 230,
+        "changed_flow_quarters/NOM1--NOS1": 189,
+        "changed_flow_quarters/NOM1--NOS3": 1084,
+        "changed_flow_quarters/NOM1--SE02": 211,
+        "charge_change_mwh/NOM1:HOL": -323.0,
+        "discharge_change_mwh/NOM1:HOL": -9626.745,
+        "discharge_change_mwh/NOM1:HRI": -345353.925,
+        "local_increase_mwh": 560509.758,
+        "net_import_change_mwh/NOM1--NON1": -54551.59,
+        "net_import_change_mwh/NOM1--NOS1": 22640.037,
+        "net_import_change_mwh/NOM1--NOS3": -210057.122,
+        "net_import_change_mwh/NOM1--SE02": 36116.587,
+        "quarters": 2068,
+        "same_system_shortfall_quarters": 253,
+        "same_zonal_price_quarters": 1839,
+        "system_change_mwh": 339707.902
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -205852.088,
+        "net_storage_mwh": -354657.67,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 279436.353,
+        "net_storage_mwh": 223090.083,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "NON1": {
+      "control_mwh": 2066624.968,
+      "split_mwh": 1823372.391,
+      "change_mwh": -243252.577,
+      "control_hours": 3451.75,
+      "split_hours": 2799.0,
+      "mean_absolute_price_change_eur_per_mwh": 26.614114,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -4640.267,
+        "net_storage_mwh": -318866.652,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -882304.533,
+        "net_storage_mwh": 1449064.03,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "NOS1": {
+      "control_mwh": 392694.281,
+      "split_mwh": 405456.191,
+      "change_mwh": 12761.91,
+      "control_hours": 115.5,
+      "split_hours": 121.0,
+      "mean_absolute_price_change_eur_per_mwh": 1.618735,
+      "increase_detail": {
+        "at_import_limit_after_change/NOM1--NOS1": 0,
+        "at_import_limit_after_change/NOS1--NOS2": 0,
+        "at_import_limit_after_change/NOS1--NOS3": 0,
+        "at_import_limit_after_change/NOS1--SE03": 0,
+        "changed_flow_quarters/NOM1--NOS1": 7,
+        "changed_flow_quarters/NOS1--NOS2": 26,
+        "changed_flow_quarters/NOS1--NOS3": 1,
+        "changed_flow_quarters/NOS1--SE03": 27,
+        "local_increase_mwh": 25357.218,
+        "net_import_change_mwh/NOM1--NOS1": -989.152,
+        "net_import_change_mwh/NOS1--NOS2": -10278.751,
+        "net_import_change_mwh/NOS1--NOS3": -43.958,
+        "net_import_change_mwh/NOS1--SE03": -14045.358,
+        "quarters": 41,
+        "same_system_shortfall_quarters": 1,
+        "same_zonal_price_quarters": 33,
+        "system_change_mwh": -5148.942
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -25357.218,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 12595.308,
+        "net_storage_mwh": 0.0,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "NOS2": {
+      "control_mwh": 419058.361,
+      "split_mwh": 418577.091,
+      "change_mwh": -481.27,
+      "control_hours": 119.0,
+      "split_hours": 120.75,
+      "mean_absolute_price_change_eur_per_mwh": 1.671267,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -12990.355,
+        "net_storage_mwh": -7957.797,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 12792.778,
+        "net_storage_mwh": 8636.644,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "NOS3": {
+      "control_mwh": 9529552.55,
+      "split_mwh": 9630821.683,
+      "change_mwh": 101269.133,
+      "control_hours": 12657.5,
+      "split_hours": 12657.25,
+      "mean_absolute_price_change_eur_per_mwh": 61.471343,
+      "increase_detail": {
+        "at_import_limit_after_change/NOM1--NOS3": 501,
+        "at_import_limit_after_change/NOS1--NOS3": 103,
+        "at_import_limit_after_change/NOS2--NOS3": 231,
+        "changed_flow_quarters/NOM1--NOS3": 2119,
+        "changed_flow_quarters/NOS1--NOS3": 115,
+        "changed_flow_quarters/NOS2--NOS3": 259,
+        "discharge_change_mwh/NOS3:HOL": -604487.166,
+        "discharge_change_mwh/NOS3:HRI": -2193955.335,
+        "local_increase_mwh": 2997278.628,
+        "net_import_change_mwh/NOM1--NOS3": -284932.716,
+        "net_import_change_mwh/NOS1--NOS3": 38267.196,
+        "net_import_change_mwh/NOS2--NOS3": 45051.522,
+        "quarters": 17625,
+        "same_system_shortfall_quarters": 227,
+        "same_zonal_price_quarters": 15910,
+        "system_change_mwh": 2820323.266
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 2777.871,
+        "net_imports_mwh": -201613.998,
+        "net_storage_mwh": -2798442.501,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": -2538.804,
+        "net_imports_mwh": 25710.244,
+        "net_storage_mwh": 2872838.056,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "PT00": {
+      "control_mwh": 5595308.986,
+      "split_mwh": 5612793.405,
+      "change_mwh": 17484.418,
+      "control_hours": 2065.25,
+      "split_hours": 2020.5,
+      "mean_absolute_price_change_eur_per_mwh": 12.240066,
+      "increase_detail": {
+        "at_import_limit_after_change/ES00--PT00": 13,
+        "changed_flow_quarters/ES00--PT00": 13,
+        "charge_change_mwh/PT00:HOL": 1444956.73,
+        "discharge_change_mwh/PT00:Battery": -296905.298,
+        "discharge_change_mwh/PT00:HOL": -11755.594,
+        "discharge_change_mwh/PT00:HPI": -67261.692,
+        "discharge_change_mwh/PT00:HRI": -189996.324,
+        "local_increase_mwh": 1991489.218,
+        "net_import_change_mwh/ES00--PT00": 5843.729,
+        "quarters": 3192,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 2989,
+        "system_change_mwh": 1947592.37
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 13542.691,
+        "net_imports_mwh": 5843.729,
+        "net_storage_mwh": -2010875.638,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": -1059.117,
+        "net_imports_mwh": -4369.494,
+        "net_storage_mwh": 1979433.41,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "SE01": {
+      "control_mwh": 44350162.647,
+      "split_mwh": 44574816.554,
+      "change_mwh": 224653.906,
+      "control_hours": 20625.25,
+      "split_hours": 20747.25,
+      "mean_absolute_price_change_eur_per_mwh": 60.85054,
+      "increase_detail": {
+        "at_import_limit_after_change/FI00--SE01": 210,
+        "at_import_limit_after_change/NON1--SE01": 111,
+        "at_import_limit_after_change/SE01--SE02": 2,
+        "changed_flow_quarters/FI00--SE01": 793,
+        "changed_flow_quarters/NON1--SE01": 581,
+        "changed_flow_quarters/SE01--SE02": 26,
+        "charge_change_mwh/SE01:Battery": -23.49,
+        "discharge_change_mwh/SE01:Battery": -5301.583,
+        "discharge_change_mwh/SE01:HRI": -10877879.907,
+        "local_increase_mwh": 11110337.468,
+        "net_import_change_mwh/FI00--SE01": -201343.072,
+        "net_import_change_mwh/NON1--SE01": -82998.275,
+        "net_import_change_mwh/SE01--SE02": -9450.191,
+        "quarters": 21245,
+        "same_system_shortfall_quarters": 206,
+        "same_zonal_price_quarters": 19848,
+        "system_change_mwh": 10982871.176
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 66612.07,
+        "net_imports_mwh": -293791.538,
+        "net_storage_mwh": -10883158.0,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": -98482.069,
+        "net_imports_mwh": 296944.825,
+        "net_storage_mwh": 10687220.806,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "SE02": {
+      "control_mwh": 206007.945,
+      "split_mwh": 208490.655,
+      "change_mwh": 2482.709,
+      "control_hours": 98.5,
+      "split_hours": 99.25,
+      "mean_absolute_price_change_eur_per_mwh": 0.885894,
+      "increase_detail": {
+        "at_import_limit_after_change/NOM1--SE02": 1,
+        "at_import_limit_after_change/NON1--SE02": 2,
+        "at_import_limit_after_change/SE01--SE02": 0,
+        "at_import_limit_after_change/SE02--SE03": 0,
+        "changed_flow_quarters/NOM1--SE02": 6,
+        "changed_flow_quarters/NON1--SE02": 4,
+        "changed_flow_quarters/SE01--SE02": 23,
+        "changed_flow_quarters/SE02--SE03": 29,
+        "discharge_change_mwh/SE02:HRI": -39.783,
+        "local_increase_mwh": 14098.256,
+        "net_import_change_mwh/NOM1--SE02": 636.289,
+        "net_import_change_mwh/NON1--SE02": 373.333,
+        "net_import_change_mwh/SE01--SE02": -2958.416,
+        "net_import_change_mwh/SE02--SE03": -12109.679,
+        "quarters": 30,
+        "same_system_shortfall_quarters": 0,
+        "same_zonal_price_quarters": 30,
+        "system_change_mwh": -4814.316
+      },
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -14058.473,
+        "net_storage_mwh": -39.783,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 10981.677,
+        "net_storage_mwh": 633.87,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "SE03": {
+      "control_mwh": 1038149.423,
+      "split_mwh": 1027993.687,
+      "change_mwh": -10155.736,
+      "control_hours": 112.0,
+      "split_hours": 109.75,
+      "mean_absolute_price_change_eur_per_mwh": 0.860219,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -48985.098,
+        "net_storage_mwh": -8302.661,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 58292.402,
+        "net_storage_mwh": 9151.092,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "SE04": {
+      "control_mwh": 330797.168,
+      "split_mwh": 326420.562,
+      "change_mwh": -4376.606,
+      "control_hours": 113.25,
+      "split_hours": 111.5,
+      "mean_absolute_price_change_eur_per_mwh": 0.840216,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": -13269.371,
+        "net_storage_mwh": -274.903,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 17325.929,
+        "net_storage_mwh": 594.952,
+        "net_artificial_mwh": 0.0
+      }
+    },
+    "TR00": {
+      "control_mwh": 72123.441,
+      "split_mwh": 70807.759,
+      "change_mwh": -1315.682,
+      "control_hours": 66.25,
+      "split_hours": 65.0,
+      "mean_absolute_price_change_eur_per_mwh": 0.590614,
+      "higher_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": -6570.333,
+        "net_artificial_mwh": 0.0
+      },
+      "lower_shortfall_quarters": {
+        "generation_mwh": 0.0,
+        "net_imports_mwh": 0.0,
+        "net_storage_mwh": 7886.016,
+        "net_artificial_mwh": 0.0
+      }
+    }
+  },
+  "opening_regression_events": null
+}

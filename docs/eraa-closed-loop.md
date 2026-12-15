@@ -32,7 +32,7 @@ Both cases use the full reserve horizon from 3 December 2026 at 23:00 UTC to 31 
 
 The model interpolates storage limits between 1 January 2026 and 1 January 2028. The control already has part of the 2028 capacity in December 2026. The absolute price change averaged €0.363/MWh for DE00 and €0.031/MWh across all areas. The largest single change was €60.97/MWh. These are sensitivities between simulations. Neither case has an observed future price benchmark.
 
-The eight-day solves took 31.30 and 29.55 seconds respectively, excluding input preparation and the audit. Both passed balance, stock continuity and capacity checks. Maximum market residuals were below 5e-11 MW and storage residuals below 4e-9 MWh. The comparison covers the opening week only. The original continuous case remains the reference until the revised chronology and its audit are complete.
+The eight-day solves took 31.30 and 29.55 seconds respectively, excluding input preparation and the audit. Both passed balance, stock continuity and capacity checks. Maximum market residuals were below 5e-11 MW and storage residuals below 4e-9 MWh. The comparison covers the opening week only. The [full comparison through 2050](closed-loop-trajectory.md#full-comparison-through-2050) supports keeping the original storage allocation as the reference.
 
 The [180-day comparison](closed-loop-trajectory.md) extends the same experiment through 1 June 2027 at 23:00 UTC. It traces regional increases in unserved energy to changes in net imports and reservoir output.
 
@@ -55,7 +55,7 @@ foreach ($step in 'prepare','control','split','compare') {
 python -m pytest -q tests/test_eraa_hydro.py
 ```
 
-The optional full chronology uses the same reviewed split and starts from the original opening time. It does not reuse any earlier dispatch states.
+The full chronology uses the same reviewed split and starts from the original opening time. It does not reuse any earlier dispatch states.
 
 ```powershell
 python -m euroenergy scenario --inputs "$work/split.json" --start 2026-12-03T23:00Z `
