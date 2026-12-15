@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "study": "french_independent_spatial_allocation",
+  "frozen_on": "2026-12-15",
+  "development_commit": "5bc99f242f336da4940930afc14c771af8fb9502",
+  "bus_areas_sha256": "8227066b209bbb407ca7e0d7f4b05f96b7c88f17fb42ac311d0bec20da7ca1fc",
+  "selection": "The second full Monday of February and June provides fresh winter and summer tests. July, August and November reuse previously assessed 47-area market outputs for a separate transfer check. No regional outcomes were inspected in choosing the windows.",
+  "windows": {
+    "february": {
+      "role": "fresh",
+      "calibration_start": "2026-02-02T00:00Z",
+      "start": "2026-02-09T00:00Z",
+      "end_exclusive": "2026-02-16T00:00Z"
+    },
+    "june": {
+      "role": "fresh",
+      "calibration_start": "2026-06-01T00:00Z",
+      "start": "2026-06-08T00:00Z",
+      "end_exclusive": "2026-06-15T00:00Z"
+    },
+    "july": {
+      "role": "transfer",
+      "calibration_start": "2026-06-29T00:00Z",
+      "start": "2026-07-06T00:00Z",
+      "end_exclusive": "2026-07-13T00:00Z",
+      "comparison_sha256": "c05771e071f3216e00354c8afcfeb545d95b2a2edff8018c207b1f23a9d1f336"
+    },
+    "august": {
+      "role": "transfer",
+      "calibration_start": "2026-08-17T00:00Z",
+      "start": "2026-08-24T00:00Z",
+      "end_exclusive": "2026-08-31T00:00Z",
+      "comparison_sha256": "c25388d4f4a1e6d9189e55077d70bbe0b52bc41f7d37172897422112e6242998"
+    },
+    "november": {
+      "role": "transfer",
+      "calibration_start": "2026-11-02T00:00Z",
+      "start": "2026-11-09T00:00Z",
+      "end_exclusive": "2026-11-16T00:00Z",
+      "comparison_sha256": "04410a35c6eb06bbbe41c2753ea321414ab03e6e5efd8c8d736f02e0783a305a"
+    }
+  },
+  "control": "equal_sites",
+  "candidate": "profile_and_generation",
+  "sensitivity": "prior_load_and_generation",
+  "calibration": "Seven preceding UTC days of regional demand and generation only. Use March's weekday and weekend profiles by UTC half-hour, weekly fuel shares and the unchanged site weights inside each region. Hold the four unknown buses on the original control weight. No register-based nuclear reallocation.",
+  "fresh": "RTE consolidated national demand and generation are exogenous, not simulated. Gas, oil and coal form thermal generation. Compare at the native half-hour step. Consumption excludes separately reported pumping. No price data. No claim of independent suppliers or forecast accuracy.",
+  "transfer": "Use frozen joint simulated French served load and generation grouped as in March. Retain all intervals and check the national balance with explicit market slack. Average pairs of quarters to the RTE half-hours. No claim of an unseen national market run.",
+  "scoring": "MAE in MW over 4032 complete paired region half-hours per week for consumption, generation and net imports, defined as demand minus generation. Regional physical exchange is validation only. Report errors per region and day. Also score demand with pumping added to observations and the subset with absolute published energy residual at most 5 MW. Primary success requires strict improvement over equal sites on all three metrics in each fresh week. Report all regressions. No refitting or replacement windows.",
+  "quality": "Reject conflicting clocks, gaps, duplicated timestamps, nonfinite values and wrong signs. Use consolidated or final historical observations only. Preserve both the entire raw response and exact failure for missing products. Incomplete panels stay unscored. No imputed regions, missing instruments or time substitution.",
+  "grid": {
+    "cases": [
+      "equal_sites",
+      "profile_and_generation"
+    ],
+    "scope": "Secondary comparison on each usable archived joint transfer week. Test the original European constrained power flow at 12:00 UTC every day using identical dispatch outside France. Require the first control snapshot to reproduce the archived flows. Keep all outages, ratings, area totals and flexibility unchanged. Report unserved and artificial energy, redispatch and solve times.",
+    "meter": "ENTSO-E A11 physical exchanges. Positive exports from France. Compare BE, CH, DE-LU, ES, GB and IT-NORD separately. Require matched complete directional evidence and represented endpoints for a border. Use native quarters only for instantaneous comparisons. Report gaps and do not claim a full-week flow score from snapshots.",
+    "use": "Validation only. No changes to the reference solver or area calibration. No ranking by eliminating individual time intervals or boundaries."
+  },
+  "forecast_eligible": false
+}
