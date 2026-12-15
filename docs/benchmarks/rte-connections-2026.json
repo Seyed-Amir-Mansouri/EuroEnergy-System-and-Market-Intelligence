@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "scope": "in_service_individual_mainland_direct_rte",
+  "evidence": "retrospective",
+  "start_utc": "2026-03-23T00:00Z",
+  "end_exclusive_utc": "2026-03-30T00:00Z",
+  "forecast_eligible": false,
+  "available_at_utc": "2026-12-15T01:20:49.372609+00:00",
+  "availability_basis": "latest_capture",
+  "bidding_zone_eic": "10YFR-RTE------C",
+  "external_graph_assumption": "FR00",
+  "planning_identity_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+  "sources": {
+    "aeriennes_metadata": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/lignes-aeriennes-rte-nv",
+      "snapshot_date": "2026-06-16",
+      "available_at_utc": "2026-12-15T01:20:48.315789+00:00",
+      "sha256": "6396073b464ae284fba822a9b24f0192689ad9411b2f4a050372fc6b325c344a"
+    },
+    "aeriennes_records": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/lignes-aeriennes-rte-nv/exports/csv",
+      "snapshot_date": "2026-06-16",
+      "available_at_utc": "2026-12-15T01:20:48.749428+00:00",
+      "sha256": "8c8e88e10f631561fc2e59ca1446531ff89f99b0942936069db2ff3696e0a4a4",
+      "license": "Licence Ouverte v2.0 (Etalab)",
+      "data_processed": "2026-06-16T14:04:57+00:00"
+    },
+    "souterraines_metadata": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/lignes-souterraines-rte-nv",
+      "snapshot_date": "2026-06-16",
+      "available_at_utc": "2026-12-15T01:20:48.923752+00:00",
+      "sha256": "76268bc6f01a623dec3ff55f1807babcd3feb9ea0b117cf122552da12101756d"
+    },
+    "souterraines_records": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/lignes-souterraines-rte-nv/exports/csv",
+      "snapshot_date": "2026-06-16",
+      "available_at_utc": "2026-12-15T01:20:49.372609+00:00",
+      "sha256": "cfd4f16eedd20df7af8cf606c942a7435e3c93e9d9c8773e5b6abca9b7612cea",
+      "license": "Licence Ouverte v2.0 (Etalab)",
+      "data_processed": "2026-06-16T13:02:59+00:00"
+    },
+    "sites-2026-06-16.csv": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/postes-electriques-rte/exports/csv",
+      "sha256": "557a592791cc7a527aa5ccf3e97cc6a1190fdffbbba26541508bface67b6a0ae",
+      "snapshot_date": "2026-06-16",
+      "available_at_utc": "2026-12-14T02:15:02.938241+00:00",
+      "license": "Licence Ouverte v2.0 (Etalab)",
+      "metadata_sha256": "63eb2dc5bf67e95ade3fca4418a3204a909d4185f003fd1e627e2e3d13aa5dcc"
+    },
+    "rte-eic-renumbering.csv": {
+      "source_ref": "https://odre.opendatasoft.com/api/v2/catalog/datasets/registre-national-installation-production-stockage-electricite-agrege-311225/attachments/note_d_information_concernant_les_modifications_de_79_codes_eic_v2_pdf",
+      "sha256": "dc693723808b3bc1a93c304d061e6c8ea1f6ac4344bdb6569fd3344b29495813",
+      "snapshot_date": "2026-01-30",
+      "available_at_utc": "2026-12-14T02:15:02.938241+00:00"
+    },
+    "register-2025-12-31.csv": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/registre-national-installation-production-stockage-electricite-agrege-311225/exports/csv",
+      "sha256": "8e0447a052a3b61565f76d6fb6e3c53a615bb390c15c7a465d6b8375cf679b4b",
+      "snapshot_date": "2025-12-31",
+      "available_at_utc": "2026-12-14T02:15:02.938241+00:00",
+      "license": "Licence Ouverte v2.0 (Etalab)",
+      "metadata_sha256": "a1a1c70f06dc70098f841a8bb681619e30103efabd05f70d9fac944a52eb6ebe"
+    },
+    "register-2026-09-30.csv": {
+      "source_ref": "https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/registre-national-installation-production-stockage-electricite-agrege/exports/csv",
+      "sha256": "af9e8749e0237da85e073ea60b5b8770ffc556b255e386d5465636d1940a181b",
+      "snapshot_date": "2026-09-30",
+      "available_at_utc": "2026-12-14T02:15:02.938241+00:00",
+      "license": "Licence Ouverte v2.0 (Etalab)",
+      "metadata_sha256": "58a57606c97b0b8e9a0a1f218a8762ae06312b20cce066e59035138429dc5d0a"
+    }
+  },
+  "line_evidence": {
+    "source_rows": {
+      "aeriennes": 9221,
+      "souterraines": 3825
+    },
+    "operating_rows": 12787,
+    "single_circuit_numeric_operating_rows": 9360,
+    "conflicting_numeric_ids": 0,
+    "eligible_segments": 9209,
+    "distinct_lit_codes": 7396,
+    "distinct_candidate_site_voltages": 5381,
+    "distinct_name_checked_site_voltages": 4490
+  },
+  "operator_notice_pairs": {
+    "current_code_in_both_snapshots": 78,
+    "same_code_listed_in_notice": 1
+  },
+  "direct_eic_union": 862,
+  "coverage": {
+    "2025-12-31": {
+      "direct": {
+        "assets": 829,
+        "reported_installed_mw": 104244.488,
+        "missing_mw": 0
+      },
+      "exact_site_code": {
+        "assets": 820,
+        "reported_installed_mw": 103368.588,
+        "missing_mw": 0
+      },
+      "operating_site": {
+        "assets": 816,
+        "reported_installed_mw": 102392.588,
+        "missing_mw": 0
+      },
+      "operating_at_maximum_or_name_checked": {
+        "assets": 788,
+        "reported_installed_mw": 101000.060739,
+        "missing_mw": 0
+      },
+      "voltage_evidence": {
+        "above_site_maximum": {
+          "assets": 2,
+          "reported_installed_mw": 203.4,
+          "missing_mw": 0
+        },
+        "at_site_maximum": {
+          "assets": 735,
+          "reported_installed_mw": 92906.077122,
+          "missing_mw": 0
+        },
+        "below_maximum_code_and_name": {
+          "assets": 53,
+          "reported_installed_mw": 8093.983617,
+          "missing_mw": 0
+        },
+        "below_maximum_code_only": {
+          "assets": 1,
+          "reported_installed_mw": 52.0,
+          "missing_mw": 0
+        },
+        "below_maximum_unconfirmed": {
+          "assets": 3,
+          "reported_installed_mw": 812.357261,
+          "missing_mw": 0
+        },
+        "not_comparable": {
+          "assets": 22,
+          "reported_installed_mw": 324.77,
+          "missing_mw": 0
+        },
+        "site_not_operating_transformer": {
+          "assets": 4,
+          "reported_installed_mw": 976.0,
+          "missing_mw": 0
+        },
+        "site_unresolved": {
+          "assets": 9,
+          "reported_installed_mw": 875.9,
+          "missing_mw": 0
+        }
+      },
+      "same_declared_site_and_voltage": {
+        "assets": 815,
+        "reported_installed_mw": 103973.058,
+        "missing_mw": 0
+      },
+      "march_status": {
+        "changed_registry_fields": {
+          "assets": 25,
+          "reported_installed_mw": 1124.85,
+          "missing_mw": 0
+        },
+        "earlier_only": {
+          "assets": 14,
+          "reported_installed_mw": 271.43,
+          "missing_mw": 0
+        },
+        "incomplete_identity_or_dates": {
+          "assets": 7,
+          "reported_installed_mw": 144.04,
+          "missing_mw": 0
+        },
+        "inferred_between_snapshots": {
+          "assets": 742,
+          "reported_installed_mw": 99459.740739,
+          "missing_mw": 0
+        },
+        "insufficient_voltage_evidence": {
+          "assets": 28,
+          "reported_installed_mw": 1392.527261,
+          "missing_mw": 0
+        },
+        "unresolved_site": {
+          "assets": 13,
+          "reported_installed_mw": 1851.9,
+          "missing_mw": 0
+        }
+      },
+      "march_candidates_by_voltage": {
+        "at_site_maximum": {
+          "assets": 692,
+          "reported_installed_mw": 91415.107122,
+          "missing_mw": 0
+        },
+        "below_maximum_code_and_name": {
+          "assets": 50,
+          "reported_installed_mw": 8044.633617,
+          "missing_mw": 0
+        }
+      },
+      "march_candidate_sites": 472
+    },
+    "2026-09-30": {
+      "direct": {
+        "assets": 848,
+        "reported_installed_mw": 105157.501,
+        "missing_mw": 0
+      },
+      "exact_site_code": {
+        "assets": 838,
+        "reported_installed_mw": 104127.951,
+        "missing_mw": 0
+      },
+      "operating_site": {
+        "assets": 834,
+        "reported_installed_mw": 103151.951,
+        "missing_mw": 0
+      },
+      "operating_at_maximum_or_name_checked": {
+        "assets": 805,
+        "reported_installed_mw": 101694.423739,
+        "missing_mw": 0
+      },
+      "voltage_evidence": {
+        "above_site_maximum": {
+          "assets": 2,
+          "reported_installed_mw": 203.4,
+          "missing_mw": 0
+        },
+        "at_site_maximum": {
+          "assets": 754,
+          "reported_installed_mw": 93612.365122,
+          "missing_mw": 0
+        },
+        "below_maximum_code_and_name": {
+          "assets": 51,
+          "reported_installed_mw": 8082.058617,
+          "missing_mw": 0
+        },
+        "below_maximum_code_only": {
+          "assets": 1,
+          "reported_installed_mw": 52.0,
+          "missing_mw": 0
+        },
+        "below_maximum_unconfirmed": {
+          "assets": 4,
+          "reported_installed_mw": 877.357261,
+          "missing_mw": 0
+        },
+        "not_comparable": {
+          "assets": 22,
+          "reported_installed_mw": 324.77,
+          "missing_mw": 0
+        },
+        "site_not_operating_transformer": {
+          "assets": 4,
+          "reported_installed_mw": 976.0,
+          "missing_mw": 0
+        },
+        "site_unresolved": {
+          "assets": 10,
+          "reported_installed_mw": 1029.55,
+          "missing_mw": 0
+        }
+      },
+      "same_declared_site_and_voltage": {
+        "assets": 815,
+        "reported_installed_mw": 104017.901,
+        "missing_mw": 0
+      },
+      "march_status": {
+        "changed_registry_fields": {
+          "assets": 25,
+          "reported_installed_mw": 1169.693,
+          "missing_mw": 0
+        },
+        "incomplete_identity_or_dates": {
+          "assets": 7,
+          "reported_installed_mw": 144.04,
+          "missing_mw": 0
+        },
+        "inferred_between_snapshots": {
+          "assets": 742,
+          "reported_installed_mw": 99459.740739,
+          "missing_mw": 0
+        },
+        "insufficient_voltage_evidence": {
+          "assets": 28,
+          "reported_installed_mw": 1392.527261,
+          "missing_mw": 0
+        },
+        "later_only": {
+          "assets": 33,
+          "reported_installed_mw": 1139.6,
+          "missing_mw": 0
+        },
+        "unresolved_site": {
+          "assets": 13,
+          "reported_installed_mw": 1851.9,
+          "missing_mw": 0
+        }
+      },
+      "march_candidates_by_voltage": {
+        "at_site_maximum": {
+          "assets": 692,
+          "reported_installed_mw": 91415.107122,
+          "missing_mw": 0
+        },
+        "below_maximum_code_and_name": {
+          "assets": 50,
+          "reported_installed_mw": 8044.633617,
+          "missing_mw": 0
+        }
+      },
+      "march_candidate_sites": 472
+    }
+  },
+  "confirmed_connection_points": 0,
+  "confirmed_model_buses": 0,
+  "output_sha256": {
+    "observations.csv": "952779c5ef5dfefa77665f810724bae24479e5458c114c15f05cc1c771c395fd",
+    "march-candidates.csv": "8f65549e0e64f5053a2130097d04a6b425698a1b51c10042e1ed5fb07d6fcd42"
+  }
+}
