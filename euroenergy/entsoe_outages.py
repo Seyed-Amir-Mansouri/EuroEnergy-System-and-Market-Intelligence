@@ -37,7 +37,7 @@ def _read_month(path, raw, area, *, include_flags=False):
     fields = [*FIELDS, "OldVersion"] if include_flags else list(FIELDS)
     source = pd.read_csv(BytesIO(_archive_csv(path, raw)), sep="\t", encoding="utf-8-sig", dtype="string",
                          usecols=[*selector, *fields])
-    area_types = ("BZN", "BZN/CTA") if area == "FR" else ("BZN",)
+    area_types = ("BZN", "BZN/CTA") if area in ("FR", "CH") else ("BZN",)
     selected = source.AreaCode.eq(EIC[area]) & source.AreaTypeCode.isin(area_types) & source.AssetType.eq("GENERATION")
     if source.loc[selected, "AreaTypeCode"].nunique() > 1:
         raise ValueError(f"Mixed generation outage area types for {area} in {path.name}")

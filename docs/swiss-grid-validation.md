@@ -1,5 +1,7 @@
 # Swiss regional grid replay
 
+The [European quarter-hour comparison](swiss-grid-sequence.md) tests generator placement and cantonal consumption on 672 quarters of the 47-area market replay. The hourly regional studies below use separate schedules and network assumptions.
+
 The regional replay takes the European market results for each delivery period and solves nodal power flow and redispatch over Switzerland, Austria, France, Germany/Luxembourg, and Italy. Its four Swiss border flows are determined inside the regional network. At the outer cut it uses the market's commercial schedules and allocates them to the retained boundary terminals by branch rating.
 
 The replay retains the largest connected component of the regional cut and reallocates any detached substation's zonal share. It preserves the served load and generation passed from the market stage and the scheduled power across each outer border. The existing voltage-angle model uses linear AC flow equations, controllable DC links, proxy ratings, and substation allocation weights.

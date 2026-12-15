@@ -1,0 +1,926 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "swissgrid_sha256": "318631e66852431a7d1ddd662375e55b69b7d79d6cd7cc68a70502d15ce801b7",
+  "meter_evidence_digest": "95ce25df950a8644be2cd458b1e9b9c40ccdfe6bb66b0e670b987835bee75ab5",
+  "cases": {
+    "reference": {
+      "case": "reference",
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "cold_grid_summary_sha256": "5e7453f81cabc0435ea2d6a4dbfaaf9890b028d0ae157693537b91153942c02e",
+      "quarters": 672,
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "market_sha256": "cc6d6e2d1e12ef58165d710937da7cd7188c59d09574988f7f3b82c69205f62e",
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "swiss": {
+        "count": 2688,
+        "mae_mw": 899.9981618884425,
+        "bias_mw": -25.781179361405695,
+        "by_border_mae_mw": {
+          "CH--AT": 564.7153266081425,
+          "CH--DE-LU": 1048.108662751584,
+          "CH--FR": 1250.6159039137206,
+          "CH--IT-North": 736.5527542803228
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 181.99226576490219,
+          "CH--DE-LU": 989.1483060932005,
+          "CH--FR": -1194.7869241955887,
+          "CH--IT-North": -79.4783651081368
+        },
+        "opposite": {
+          "CH--AT": 175,
+          "CH--DE-LU": 162,
+          "CH--FR": 1,
+          "CH--IT-North": 27
+        },
+        "daily_mae_mw": [
+          1139.6836623430436,
+          751.8674950256615,
+          789.9019671289897,
+          825.000409495759,
+          1108.896428952653,
+          907.8726283285426,
+          776.7645419444488
+        ]
+      },
+      "swiss_net_export_mae_mw": 143.25730848644045,
+      "balkan": {
+        "count": 1176,
+        "mae_mw": 349.19608346727176,
+        "bias_mw": -33.41643377435541,
+        "by_border_mae_mw": {
+          "BG--GR": 452.6468693137791,
+          "BG--RO": 442.17045257896797,
+          "GR--IT-South": 237.76509768225208,
+          "BG--RS": 156.39315010938205,
+          "BG--MK": 185.4625427374652,
+          "GR--MK": 682.3378605889151,
+          "GR--AL": 287.59661126014066
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 425.22542700719123,
+          "BG--RO": -224.39257397766977,
+          "GR--IT-South": 198.7921259025042,
+          "BG--RS": -93.63986373775043,
+          "BG--MK": 150.91115327527777,
+          "GR--MK": -590.4665571068425,
+          "GR--AL": -100.34474778319834
+        },
+        "opposite": {
+          "BG--GR": 84,
+          "BG--RO": 43,
+          "GR--IT-South": 40,
+          "BG--RS": 22,
+          "BG--MK": 54,
+          "GR--MK": 75,
+          "GR--AL": 33
+        },
+        "daily_mae_mw": [
+          339.193833598792,
+          376.7140082288515,
+          380.2498321989346,
+          352.3447949159781,
+          301.59272557039145,
+          389.1655725956394,
+          305.1118171623151
+        ]
+      },
+      "redispatch_mwh": 224886.53230966747,
+      "additional_unserved_mwh": 0.0,
+      "additional_artificial_mwh": 0.0,
+      "solver_seconds": 81.47312969992345,
+      "version": "1.16.1",
+      "points_digest": "6d6a3a78f85dc78b25b834cc484105f34ed3dbc0091e11112a97afba3bd3091f",
+      "identical_points": true,
+      "construction_seconds": [
+        0.14532860000326764,
+        0.12752460000046995
+      ],
+      "wall_seconds": [
+        116.99703379999846,
+        117.84043719999318
+      ],
+      "repeated_solver_seconds": 82.36507240003266,
+      "cold_retries": 0,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 3.689285949803889e-05,
+          "bounds_mw": 9.961615887732478e-08,
+          "dual_error": 3.884806837328725e-09,
+          "complementarity_error": 0.00012694335281282498,
+          "objective_difference": 0.0001423867197445361
+        },
+        "residuals": {
+          "balance_mw": 9.724085323625786e-06,
+          "angle_mw": 3.580102202249691e-06,
+          "overload_mw": 9.961615887732478e-08
+        }
+      },
+      "cold_start": {
+        "swiss": {
+          "count": 2688,
+          "mae_mw": 901.677473869941,
+          "bias_mw": -25.764549996232486,
+          "by_border_mae_mw": {
+            "CH--AT": 566.4992762757797,
+            "CH--DE-LU": 1050.1201361657409,
+            "CH--FR": 1250.4648433945902,
+            "CH--IT-North": 739.6256396436532
+          },
+          "by_border_bias_mw": {
+            "CH--AT": 190.10990467644305,
+            "CH--DE-LU": 999.5439091116234,
+            "CH--FR": -1210.4190471261604,
+            "CH--IT-North": -82.29296664683595
+          },
+          "opposite": {
+            "CH--AT": 179,
+            "CH--DE-LU": 163,
+            "CH--FR": 1,
+            "CH--IT-North": 28
+          },
+          "daily_mae_mw": [
+            1140.0590733385982,
+            743.4426865167405,
+            789.9234233729801,
+            829.6612867995007,
+            1132.8404447000812,
+            899.376206191305,
+            776.4391961703813
+          ]
+        },
+        "swiss_net_export_mae_mw": 143.32382581510598,
+        "balkan": {
+          "count": 1176,
+          "mae_mw": 350.29465803086725,
+          "bias_mw": -33.705936611631685,
+          "by_border_mae_mw": {
+            "BG--GR": 451.52158635456493,
+            "BG--RO": 441.8498398627659,
+            "GR--IT-South": 245.99170342281693,
+            "BG--RS": 155.86285196122995,
+            "BG--MK": 184.5741900711011,
+            "GR--MK": 682.9805533772085,
+            "GR--AL": 289.2818811663835
+          },
+          "by_border_bias_mw": {
+            "BG--GR": 423.19890715283594,
+            "BG--RO": -222.4784666836521,
+            "GR--IT-South": 186.74637254640692,
+            "BG--RS": -92.80815382247239,
+            "BG--MK": 150.19185592033978,
+            "GR--MK": -584.7222443647331,
+            "GR--AL": -96.06982703014678
+          },
+          "opposite": {
+            "BG--GR": 84,
+            "BG--RO": 43,
+            "GR--IT-South": 40,
+            "BG--RS": 21,
+            "BG--MK": 55,
+            "GR--MK": 75,
+            "GR--AL": 33
+          },
+          "daily_mae_mw": [
+            340.7656240455977,
+            376.20845276368937,
+            380.249577655923,
+            353.7056984154539,
+            311.57384827741896,
+            384.44893223250796,
+            305.11047282547986
+          ]
+        },
+        "redispatch_mwh": 224886.53217848323,
+        "additional_unserved_mwh": 0.0,
+        "additional_artificial_mwh": 0.0,
+        "solver_seconds": 3159.276550999726
+      },
+      "solver_comparison": {
+        "max_abs_objective_difference": 6.338348248391412e-05,
+        "max_abs_branch_difference_mw": 4500.0,
+        "max_abs_border_difference_mw": {
+          "BG--GR": 209.35660081285604,
+          "BG--RO": 369.95257886637455,
+          "GR--IT-South": 1000.0,
+          "BG--RS": 121.40137424715292,
+          "BG--MK": 130.0504797828881,
+          "GR--MK": 489.46527684726607,
+          "GR--AL": 430.95466431962285,
+          "CH--AT": 501.14622404204965,
+          "CH--DE-LU": 544.4343288117527,
+          "CH--FR": 708.8246660846969,
+          "CH--IT-North": 916.3893246692664
+        },
+        "solver_time_ratio": 38.776914089783574
+      }
+    },
+    "documented": {
+      "case": "documented",
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "cold_grid_summary_sha256": "5e7453f81cabc0435ea2d6a4dbfaaf9890b028d0ae157693537b91153942c02e",
+      "quarters": 672,
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "market_sha256": "cc6d6e2d1e12ef58165d710937da7cd7188c59d09574988f7f3b82c69205f62e",
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "allocation": {
+        "case": "documented",
+        "market_changed": false,
+        "quarters": 672,
+        "availability": {
+          "outage_sha256": "c390323b25b306f2e5b4edef73b2f110d37df6e5992288b2d5f379942c1bd892",
+          "cutoff": "previous_utc_midnight",
+          "versions_applied": {
+            "12W-0000000431-4": [
+              3
+            ],
+            "12W-0000000945-0": [
+              3
+            ]
+          },
+          "units_at_zero_quarters": {
+            "12W-0000000431-4": 672,
+            "12W-0000000433-Z": 0,
+            "12W-0000000438-K": 0,
+            "12W-0000000945-0": 48
+          },
+          "cap_sha256": "67c233958f3b905375bc025405eb3d62aa787186886beb7c749745758a9a5159"
+        },
+        "nuclear": {
+          "config_sha256": "fe1b6aa7f03ffe06aa75cfda7bd601ceb6cad6098d2620bbbd99e38818c90ba8",
+          "bus_choice": "candidate_bus",
+          "generation_mwh": 284307.205,
+          "fallback_mwh": 1674.4990948435614,
+          "allocated_mwh": 282632.70590515656,
+          "weights_sha256": "dea744e6de25d5bde8323935c04c56a4b642701596bff02a426d66a58e6a8f31"
+        }
+      },
+      "swiss": {
+        "count": 2688,
+        "mae_mw": 958.3134682145953,
+        "bias_mw": -26.289976167183426,
+        "by_border_mae_mw": {
+          "CH--AT": 548.0018862961588,
+          "CH--DE-LU": 1227.2661327621993,
+          "CH--FR": 1325.5466788738179,
+          "CH--IT-North": 732.439174926205
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 106.74087209852135,
+          "CH--DE-LU": 1196.8077035665106,
+          "CH--FR": -1288.7357708023212,
+          "CH--IT-North": -119.97270953144441
+        },
+        "opposite": {
+          "CH--AT": 151,
+          "CH--DE-LU": 200,
+          "CH--FR": 1,
+          "CH--IT-North": 31
+        },
+        "daily_mae_mw": [
+          1197.6904920661368,
+          799.9749213507819,
+          854.4790553310604,
+          891.5895776330336,
+          1172.2493777427449,
+          959.9177666566684,
+          832.2930867217407
+        ]
+      },
+      "swiss_net_export_mae_mw": 144.7674096297064,
+      "balkan": {
+        "count": 1176,
+        "mae_mw": 349.3051893500549,
+        "bias_mw": -33.29656812878937,
+        "by_border_mae_mw": {
+          "BG--GR": 453.37886040266017,
+          "BG--RO": 442.3692958348651,
+          "GR--IT-South": 238.17809995557903,
+          "BG--RS": 156.1503898510206,
+          "BG--MK": 185.75441236460094,
+          "GR--MK": 682.1974171553683,
+          "GR--AL": 287.1078498862902
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 426.06448652616183,
+          "BG--RO": -226.39742343515627,
+          "GR--IT-South": 200.15940789383595,
+          "BG--RS": -93.15657095369819,
+          "BG--MK": 151.59365042971862,
+          "GR--MK": -591.2847837530323,
+          "GR--AL": -100.0547436093553
+        },
+        "opposite": {
+          "BG--GR": 85,
+          "BG--RO": 43,
+          "GR--IT-South": 39,
+          "BG--RS": 22,
+          "BG--MK": 54,
+          "GR--MK": 75,
+          "GR--AL": 33
+        },
+        "daily_mae_mw": [
+          339.70549921040964,
+          376.7225172096223,
+          380.3554832885796,
+          352.1955994860599,
+          301.4354934145972,
+          389.36047760372884,
+          305.36125523738673
+        ]
+      },
+      "redispatch_mwh": 229178.20280631838,
+      "additional_unserved_mwh": 0.0,
+      "additional_artificial_mwh": 0.0,
+      "solver_seconds": 103.44945830003417,
+      "version": "1.16.1",
+      "points_digest": "f4428b47dc1350bc1465280d7565cea09c8a07d61e796442370ac442b44f5e2e",
+      "identical_points": true,
+      "construction_seconds": [
+        0.19471450000128243,
+        0.1720573000056902
+      ],
+      "wall_seconds": [
+        139.31430269998964,
+        138.76667060000182
+      ],
+      "repeated_solver_seconds": 103.18361630002619,
+      "cold_retries": 1,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 5.2592597512557404e-05,
+          "bounds_mw": 2.657511686265934e-07,
+          "dual_error": 9.658816218699532e-10,
+          "complementarity_error": 0.00011681905042193463,
+          "objective_difference": 0.00014161458966555074
+        },
+        "residuals": {
+          "balance_mw": 5.2592597512557404e-05,
+          "angle_mw": 2.135645172529621e-05,
+          "overload_mw": 2.657511686265934e-07
+        }
+      },
+      "held_reference_actions": {
+        "feasible_quarters": 1,
+        "same_cost_quarters": 0,
+        "max_overload_mw": 34.48231277730292,
+        "max_action_excess_mw": 9.086683937823835,
+        "feasible": {
+          "reference_mae_mw": 2332.2589999927077,
+          "held_actions_mae_mw": 2396.235922660817,
+          "reoptimized_mae_mw": 2397.381813303589,
+          "max_routing_difference_mw": 1.8357711955979994
+        }
+      }
+    },
+    "canton": {
+      "case": "canton",
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "cold_grid_summary_sha256": "5e7453f81cabc0435ea2d6a4dbfaaf9890b028d0ae157693537b91153942c02e",
+      "quarters": 672,
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "market_sha256": "cc6d6e2d1e12ef58165d710937da7cd7188c59d09574988f7f3b82c69205f62e",
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "allocation": {
+        "case": "canton",
+        "market_changed": false,
+        "quarters": 672,
+        "demand": {
+          "workbook_sha256": "318631e66852431a7d1ddd662375e55b69b7d79d6cd7cc68a70502d15ce801b7",
+          "boundary_sha256": "d63e9f8e1798b8878c5f6e9e8fb143e7f1e85dbce4db0261ac65c3b63852ceb1",
+          "groups": 20,
+          "matched_groups": [
+            "AG",
+            "FR",
+            "GL",
+            "GR",
+            "LU",
+            "SO",
+            "SG",
+            "TI",
+            "TG",
+            "VS",
+            "BL, BS",
+            "BE, JU",
+            "SZ, ZG",
+            "OW, NW, UR",
+            "GE, VD",
+            "SH, ZH"
+          ],
+          "unmatched_groups": [
+            "NE",
+            "AI, AR",
+            "across cantons",
+            "foreign territories"
+          ],
+          "matched_buses": 185,
+          "buses": 193,
+          "served_mwh": 1393839.5825,
+          "allocated_mwh": 1298544.2863557655,
+          "fallback_mwh": 95295.29614423448
+        }
+      },
+      "swiss": {
+        "count": 2688,
+        "mae_mw": 906.7267313225229,
+        "bias_mw": -24.966696856184303,
+        "by_border_mae_mw": {
+          "CH--AT": 589.4668502316163,
+          "CH--DE-LU": 954.6396988901777,
+          "CH--FR": 1326.593434356438,
+          "CH--IT-North": 756.2069418118601
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 255.80156229333548,
+          "CH--DE-LU": 860.2234934262794,
+          "CH--FR": -1276.8353251880212,
+          "CH--IT-North": 60.943482043669
+        },
+        "opposite": {
+          "CH--AT": 202,
+          "CH--DE-LU": 141,
+          "CH--FR": 1,
+          "CH--IT-North": 24
+        },
+        "daily_mae_mw": [
+          1131.0502022397839,
+          780.1878180656788,
+          802.1695044700742,
+          824.6271945459306,
+          1088.1774636952387,
+          911.2795483326747,
+          809.5953879082803
+        ]
+      },
+      "swiss_net_export_mae_mw": 140.68917446397393,
+      "balkan": {
+        "count": 1176,
+        "mae_mw": 349.059039839159,
+        "bias_mw": -33.606190250739544,
+        "by_border_mae_mw": {
+          "BG--GR": 451.5359757095551,
+          "BG--RO": 442.09565512276146,
+          "GR--IT-South": 237.66790796658054,
+          "BG--RS": 157.03790833563593,
+          "BG--MK": 184.83673807614917,
+          "GR--MK": 682.0719755022246,
+          "GR--AL": 288.1671181612064
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 423.89713167121494,
+          "BG--RO": -220.81103845070896,
+          "GR--IT-South": 197.948931283612,
+          "BG--RS": -94.68271324590965,
+          "BG--MK": 149.70076259244811,
+          "GR--MK": -589.7246367410888,
+          "GR--AL": -101.57176886474446
+        },
+        "opposite": {
+          "BG--GR": 84,
+          "BG--RO": 43,
+          "GR--IT-South": 39,
+          "BG--RS": 22,
+          "BG--MK": 54,
+          "GR--MK": 75,
+          "GR--AL": 33
+        },
+        "daily_mae_mw": [
+          338.53463352261355,
+          376.4409199101636,
+          380.14043977432965,
+          352.5744671608225,
+          301.75333787845767,
+          389.1349275281858,
+          304.83455309954036
+        ]
+      },
+      "redispatch_mwh": 211427.84634638324,
+      "additional_unserved_mwh": 0.0,
+      "additional_artificial_mwh": 0.0,
+      "solver_seconds": 100.87749930017162,
+      "version": "1.16.1",
+      "points_digest": "76175c0be9ede5269fd277feb090d8a5c4fb38be947f6524aebe0238806e0690",
+      "identical_points": true,
+      "construction_seconds": [
+        0.13885849999496713,
+        0.13475199999811593
+      ],
+      "wall_seconds": [
+        136.41156259999843,
+        135.1009650000051
+      ],
+      "repeated_solver_seconds": 99.64062009997724,
+      "cold_retries": 1,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 5.318349212757312e-05,
+          "bounds_mw": 9.998018413170939e-08,
+          "dual_error": 1.990823450537249e-09,
+          "complementarity_error": 0.00012719686185436174,
+          "objective_difference": 0.00012724534826702438
+        },
+        "residuals": {
+          "balance_mw": 1.588251878814617e-05,
+          "angle_mw": 2.6743728085421026e-06,
+          "overload_mw": 9.998018413170939e-08
+        }
+      },
+      "held_reference_actions": {
+        "feasible_quarters": 576,
+        "same_cost_quarters": 34,
+        "max_overload_mw": 8.977276693334716,
+        "max_action_excess_mw": 0.0,
+        "feasible": {
+          "reference_mae_mw": 865.3645138137846,
+          "held_actions_mae_mw": 867.5392694537506,
+          "reoptimized_mae_mw": 871.0913769747759,
+          "max_routing_difference_mw": 338.8937388745253
+        },
+        "same_cost": {
+          "reference_mae_mw": 1208.4996492055245,
+          "held_actions_mae_mw": 1204.4975203527347,
+          "reoptimized_mae_mw": 1219.9905474166894,
+          "max_routing_difference_mw": 338.8937388745253
+        }
+      }
+    },
+    "high_voltage": {
+      "case": "high_voltage",
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "cold_grid_summary_sha256": "5e7453f81cabc0435ea2d6a4dbfaaf9890b028d0ae157693537b91153942c02e",
+      "quarters": 672,
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "market_sha256": "cc6d6e2d1e12ef58165d710937da7cd7188c59d09574988f7f3b82c69205f62e",
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "allocation": {
+        "case": "high_voltage",
+        "market_changed": false,
+        "quarters": 672,
+        "availability": {
+          "outage_sha256": "c390323b25b306f2e5b4edef73b2f110d37df6e5992288b2d5f379942c1bd892",
+          "cutoff": "previous_utc_midnight",
+          "versions_applied": {
+            "12W-0000000431-4": [
+              3
+            ],
+            "12W-0000000945-0": [
+              3
+            ]
+          },
+          "units_at_zero_quarters": {
+            "12W-0000000431-4": 672,
+            "12W-0000000433-Z": 0,
+            "12W-0000000438-K": 0,
+            "12W-0000000945-0": 48
+          },
+          "cap_sha256": "67c233958f3b905375bc025405eb3d62aa787186886beb7c749745758a9a5159"
+        },
+        "nuclear": {
+          "config_sha256": "fe1b6aa7f03ffe06aa75cfda7bd601ceb6cad6098d2620bbbd99e38818c90ba8",
+          "bus_choice": "high_voltage_bus",
+          "generation_mwh": 284307.205,
+          "fallback_mwh": 1674.4990948435614,
+          "allocated_mwh": 282632.70590515656,
+          "weights_sha256": "eeb015dd6965b0dc82f787d9f7828020e76ca5643ba21d356aa650459e1d9810"
+        }
+      },
+      "swiss": {
+        "count": 2688,
+        "mae_mw": 958.1000914397782,
+        "bias_mw": -26.287150057997636,
+        "by_border_mae_mw": {
+          "CH--AT": 547.921774641453,
+          "CH--DE-LU": 1227.5427225386275,
+          "CH--FR": 1324.3231583145746,
+          "CH--IT-North": 732.6127102644574
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 106.2273790698931,
+          "CH--DE-LU": 1197.2510483863746,
+          "CH--FR": -1288.2424641803418,
+          "CH--IT-North": -120.38456350791645
+        },
+        "opposite": {
+          "CH--AT": 151,
+          "CH--DE-LU": 200,
+          "CH--FR": 1,
+          "CH--IT-North": 31
+        },
+        "daily_mae_mw": [
+          1197.648872794331,
+          799.4491864699153,
+          854.3260332396113,
+          890.2812869230104,
+          1172.9594252036588,
+          959.8257857501436,
+          832.2100496977761
+        ]
+      },
+      "swiss_net_export_mae_mw": 144.75689968177326,
+      "balkan": {
+        "count": 1176,
+        "mae_mw": 349.32190628360723,
+        "bias_mw": -33.3017873889635,
+        "by_border_mae_mw": {
+          "BG--GR": 453.33391298144454,
+          "BG--RO": 442.3895438253714,
+          "GR--IT-South": 238.3097011201566,
+          "BG--RS": 156.15014147287175,
+          "BG--MK": 185.73004357943725,
+          "GR--MK": 682.1885295808854,
+          "GR--AL": 287.15147142508386
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 426.0279517048746,
+          "BG--RO": -226.3410085068785,
+          "GR--IT-South": 200.029061991007,
+          "BG--RS": -93.15515533482733,
+          "BG--MK": 151.57235470395892,
+          "GR--MK": -591.216574634453,
+          "GR--AL": -100.02914164642618
+        },
+        "opposite": {
+          "BG--GR": 85,
+          "BG--RO": 43,
+          "GR--IT-South": 39,
+          "BG--RS": 22,
+          "BG--MK": 54,
+          "GR--MK": 75,
+          "GR--AL": 33
+        },
+        "daily_mae_mw": [
+          339.8670041830116,
+          376.70105035801413,
+          380.35568877659176,
+          352.13064913941287,
+          301.4765950390047,
+          389.36048764105857,
+          305.3618688481571
+        ]
+      },
+      "redispatch_mwh": 229197.8916953742,
+      "additional_unserved_mwh": 0.0,
+      "additional_artificial_mwh": 0.0,
+      "solver_seconds": 83.01043040004151,
+      "version": "1.16.1",
+      "points_digest": "2a724bf0ebaa1586ae125a4b6a9cda0c9091e2782d729ee66ad2307f523a7be6",
+      "identical_points": true,
+      "construction_seconds": [
+        0.16742599999997765,
+        0.18573329999344423
+      ],
+      "wall_seconds": [
+        119.05838669999503,
+        122.72246799999266
+      ],
+      "repeated_solver_seconds": 86.34398200004944,
+      "cold_retries": 0,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 3.5704768379218876e-05,
+          "bounds_mw": 9.984171356336446e-08,
+          "dual_error": 1.2917043454061668e-09,
+          "complementarity_error": 0.00011681901426752184,
+          "objective_difference": 0.00014159909005684312
+        },
+        "residuals": {
+          "balance_mw": 1.0584939715840846e-05,
+          "angle_mw": 1.2030110383420833e-06,
+          "overload_mw": 9.984171356336446e-08
+        }
+      },
+      "held_reference_actions": {
+        "feasible_quarters": 1,
+        "same_cost_quarters": 0,
+        "max_overload_mw": 34.360847221943004,
+        "max_action_excess_mw": 9.086683937823835,
+        "feasible": {
+          "reference_mae_mw": 2332.2589999927077,
+          "held_actions_mae_mw": 2395.9330818864687,
+          "reoptimized_mae_mw": 2397.1151908949723,
+          "max_routing_difference_mw": 1.8306003130473982
+        }
+      }
+    },
+    "combined": {
+      "case": "combined",
+      "schema_version": 1,
+      "forecast_eligible": false,
+      "purpose": "historical_development_only",
+      "cold_grid_summary_sha256": "5e7453f81cabc0435ea2d6a4dbfaaf9890b028d0ae157693537b91153942c02e",
+      "quarters": 672,
+      "grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+      "market_sha256": "cc6d6e2d1e12ef58165d710937da7cd7188c59d09574988f7f3b82c69205f62e",
+      "clock_start": "2026-03-23T00:00:00+00:00",
+      "solver": "highspy-simplex",
+      "threads": 1,
+      "allocation": {
+        "case": "combined",
+        "market_changed": false,
+        "quarters": 672,
+        "demand": {
+          "workbook_sha256": "318631e66852431a7d1ddd662375e55b69b7d79d6cd7cc68a70502d15ce801b7",
+          "boundary_sha256": "d63e9f8e1798b8878c5f6e9e8fb143e7f1e85dbce4db0261ac65c3b63852ceb1",
+          "groups": 20,
+          "matched_groups": [
+            "AG",
+            "FR",
+            "GL",
+            "GR",
+            "LU",
+            "SO",
+            "SG",
+            "TI",
+            "TG",
+            "VS",
+            "BL, BS",
+            "BE, JU",
+            "SZ, ZG",
+            "OW, NW, UR",
+            "GE, VD",
+            "SH, ZH"
+          ],
+          "unmatched_groups": [
+            "NE",
+            "AI, AR",
+            "across cantons",
+            "foreign territories"
+          ],
+          "matched_buses": 185,
+          "buses": 193,
+          "served_mwh": 1393839.5825,
+          "allocated_mwh": 1298544.2863557655,
+          "fallback_mwh": 95295.29614423448
+        },
+        "availability": {
+          "outage_sha256": "c390323b25b306f2e5b4edef73b2f110d37df6e5992288b2d5f379942c1bd892",
+          "cutoff": "previous_utc_midnight",
+          "versions_applied": {
+            "12W-0000000431-4": [
+              3
+            ],
+            "12W-0000000945-0": [
+              3
+            ]
+          },
+          "units_at_zero_quarters": {
+            "12W-0000000431-4": 672,
+            "12W-0000000433-Z": 0,
+            "12W-0000000438-K": 0,
+            "12W-0000000945-0": 48
+          },
+          "cap_sha256": "67c233958f3b905375bc025405eb3d62aa787186886beb7c749745758a9a5159"
+        },
+        "nuclear": {
+          "config_sha256": "fe1b6aa7f03ffe06aa75cfda7bd601ceb6cad6098d2620bbbd99e38818c90ba8",
+          "bus_choice": "candidate_bus",
+          "generation_mwh": 284307.205,
+          "fallback_mwh": 1674.4990948435614,
+          "allocated_mwh": 282632.70590515656,
+          "weights_sha256": "dea744e6de25d5bde8323935c04c56a4b642701596bff02a426d66a58e6a8f31"
+        }
+      },
+      "swiss": {
+        "count": 2688,
+        "mae_mw": 957.5072927839285,
+        "bias_mw": -25.542914777012292,
+        "by_border_mae_mw": {
+          "CH--AT": 565.1241179010274,
+          "CH--DE-LU": 1117.1429667097905,
+          "CH--FR": 1402.08478078009,
+          "CH--IT-North": 745.677305744806
+        },
+        "by_border_bias_mw": {
+          "CH--AT": 179.39013254831147,
+          "CH--DE-LU": 1066.8953490705633,
+          "CH--FR": -1368.9742866583117,
+          "CH--IT-North": 20.517145931387923
+        },
+        "opposite": {
+          "CH--AT": 174,
+          "CH--DE-LU": 175,
+          "CH--FR": 1,
+          "CH--IT-North": 25
+        },
+        "daily_mae_mw": [
+          1186.4449118813304,
+          811.5305877645634,
+          854.9291982489938,
+          887.1735655440158,
+          1147.2082369983848,
+          959.8222664076885,
+          855.4422826425223
+        ]
+      },
+      "swiss_net_export_mae_mw": 142.324310583832,
+      "balkan": {
+        "count": 1176,
+        "mae_mw": 349.16172535062145,
+        "bias_mw": -33.475840753456346,
+        "by_border_mae_mw": {
+          "BG--GR": 452.30936238947106,
+          "BG--RO": 442.36094721128273,
+          "GR--IT-South": 237.57185449291669,
+          "BG--RS": 156.64959253253926,
+          "BG--MK": 185.2324233690932,
+          "GR--MK": 682.2108773554097,
+          "GR--AL": 287.79702010363775
+        },
+        "by_border_bias_mw": {
+          "BG--GR": 424.8095781535395,
+          "BG--RO": -223.1857801647661,
+          "GR--IT-South": 198.83593244007193,
+          "BG--RS": -94.0231157404506,
+          "BG--MK": 150.50346031867727,
+          "GR--MK": -590.3602520515965,
+          "GR--AL": -100.91070822966986
+        },
+        "opposite": {
+          "BG--GR": 84,
+          "BG--RO": 43,
+          "GR--IT-South": 39,
+          "BG--RS": 22,
+          "BG--MK": 54,
+          "GR--MK": 75,
+          "GR--AL": 33
+        },
+        "daily_mae_mw": [
+          338.81170132589256,
+          376.5092377036758,
+          380.2302316461795,
+          352.43324630309763,
+          301.6284150212047,
+          389.42466851420824,
+          305.09457694009217
+        ]
+      },
+      "redispatch_mwh": 215308.37902614818,
+      "additional_unserved_mwh": 0.0,
+      "additional_artificial_mwh": 0.0,
+      "solver_seconds": 99.90599360015767,
+      "version": "1.16.1",
+      "points_digest": "1e41b8005cdeb2db14e19f4f99d6d32f4c83040d023f45d1afbd4637c6f61e1c",
+      "identical_points": true,
+      "construction_seconds": [
+        0.12928379999357276,
+        0.14861340000061318
+      ],
+      "wall_seconds": [
+        135.26890169999388,
+        138.65084619999107
+      ],
+      "repeated_solver_seconds": 102.6663811999606,
+      "cold_retries": 1,
+      "maxima": {
+        "certificate": {
+          "equations_mw": 9.790463809622452e-05,
+          "bounds_mw": 9.973962278309045e-08,
+          "dual_error": 3.5730202185835225e-08,
+          "complementarity_error": 0.00012724974522426713,
+          "objective_difference": 0.00024146281020875904
+        },
+        "residuals": {
+          "balance_mw": 2.9023309963349675e-05,
+          "angle_mw": 3.2999029144775704e-06,
+          "overload_mw": 9.973962278309045e-08
+        }
+      },
+      "held_reference_actions": {
+        "feasible_quarters": 251,
+        "same_cost_quarters": 26,
+        "max_overload_mw": 3.547555606640799,
+        "max_action_excess_mw": 9.086683937823835,
+        "feasible": {
+          "reference_mae_mw": 842.395504051387,
+          "held_actions_mae_mw": 890.4476019585065,
+          "reoptimized_mae_mw": 891.6170685702895,
+          "max_routing_difference_mw": 123.68399443255544
+        },
+        "same_cost": {
+          "reference_mae_mw": 1402.007741175526,
+          "held_actions_mae_mw": 1403.2640939663675,
+          "reoptimized_mae_mw": 1404.5956597962834,
+          "max_routing_difference_mw": 123.68399443255544
+        }
+      }
+    }
+  }
+}

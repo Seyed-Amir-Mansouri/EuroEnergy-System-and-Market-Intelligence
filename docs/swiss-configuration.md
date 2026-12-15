@@ -32,6 +32,8 @@ For the 23–29 March 2026 UTC study the rule requires exactly one connected Swi
 
 Two attempts to archive the [Leibstadt technical description](https://www.kkl.ch/fileadmin/seiteninhalt/Dateien/01_Unternehmen/E_Publikationen/technische_beschreibung_kkl.pdf) failed TLS verification on 15 December 2026. The alternate [ENSI network review](https://ensi.admin.ch/de/wp-content/uploads/sites/2/2011/08/ensi_gutachten_ekkbpdf.pdf#page=89) returned HTTP 403 to the local download. The study keeps the registry-based candidate and does not count the 1,233 MW as operator confirmed.
 
+The [quarter-hour grid comparison](swiss-grid-sequence.md) tests both voltage choices on the same commercial schedules. Both increased Swiss border flow errors. The evidence supports retaining these links as geographic candidates.
+
 ## Reproduction
 
 Use the original grid, planning registry and four pinned directories under `data/raw/entsoe/swiss-configuration-2026`. The [capture script](../euroenergy/swiss_configuration_sources.py) uses `ENTSOE_API_KEY` for the register. To capture new evidence separately, run it with `--output` and an unused folder. Omit additional flags for the register and federal layer. Use `--connections`, `--retry-leibstadt` and `--review` with distinct folders for the other three receipts. New captures require independent review. The [ENTSO-E terms](https://www.entsoe.eu/data/transparency-platform/), [federal attribution terms](https://opendata.swiss/en/terms-of-use/#terms_by) and individual provider conditions apply. The original source documents stay local.
