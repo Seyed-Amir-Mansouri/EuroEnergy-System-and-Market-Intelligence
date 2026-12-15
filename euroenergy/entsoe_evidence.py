@@ -16,6 +16,7 @@ from euroenergy.zonal_inputs import _queries, _validation_queries, read_registry
 
 KINDS = {
     "A65": ("actual_load", "MW", "observed"),
+    "A65/A01": ("day_ahead_load_forecast", "MW", "forecast"),
     "A75": ("actual_generation_by_type", "MW", "observed"),
     "A09": ("day_ahead_schedule", "MW", "scheduled"),
     "A11": ("metered_physical_flow", "MW", "observed"),
@@ -67,16 +68,25 @@ def record(entry, kind, areas, clock, observed, role, terms, receipt_sha256):
     if len(resolutions) != 1 or resolutions[0] not in NATIVE:
         raise ValueError("Split mixed or unknown source resolutions")
     minutes = NATIVE[resolutions[0]]
-    if minutes == 60 and (kind != "A09" or clock[0] != clock[0].floor("h") or len(observed) != len(clock)
-                          or len(clock) % 4):
-        raise ValueError("Hourly source values must cover whole schedule hours")
+    if minutes == 60:
+        hourly_check = kind == "A65" and role == "validation_only"
+        if (clock[0] != clock[0].floor("h") or len(clock) % 4
+                or not (hourly_check or kind == "A09" and len(observed) == len(clock))
+                or not np.isin(clock.isin(observed).reshape(-1, 4).sum(axis=1), (0, 4)).all()):
+            raise ValueError("Hourly source values must cover whole hours")
     missing = clock.difference(observed)
-    if len(missing) and (kind != "A11" or role != "validation_only"):
+    if len(missing) and (kind not in {"A11", "A65"} or role != "validation_only"):
         raise ValueError("Incomplete market input")
-    if role != "validation_only" and kind in {"A11", "A44", "A31"}:
+    if role != "validation_only" and kind in {"A11", "A44", "A31", "A65/A01"}:
         raise ValueError("Meter and independent observations are restricted to validation")
+    request = entry.get("request", {})
+    if kind == "A65/A01" and (request.get("documentType"), request.get("processType")) != ("A65", "A01"):
+        raise ValueError("A65 forecast requires a verified day-ahead process")
+    if kind == "A65" and request.get("processType", "A16") != "A16":
+        raise ValueError("Actual load must use the realized process")
     field, unit, basis = KINDS[kind]
     return {"schema_version": 1, "provider": API_URL, "dataset": kind, "field": field, "unit": unit,
+            **({"process_type": "A01", "document_type": "A65"} if kind == "A65/A01" else {}),
             "basis": basis, "usage": role, "terms": terms, "areas": list(areas), "eic": codes,
             "delivery_start_utc": clock[0].isoformat(), "delivery_end_exclusive_utc": (clock[-1] + STEP).isoformat(),
             "native_minutes": minutes, "native_intervals": len(observed) * 15 // minutes,
@@ -87,6 +97,45 @@ def record(entry, kind, areas, clock, observed, role, terms, receipt_sha256):
             "retrieved_utc": retrieved.isoformat(), "availability_basis": "retrospective_capture",
             "original_publication_utc": None, "revision_history_verified": False, "forecast_eligible": False,
             "source_sha256": entry["sha256"], "receipt_sha256": receipt_sha256}
+
+
+def validate_delivery(row, start, stop):
+    """Recheck native counts and disjoint missing intervals when a saved record is reopened."""
+    kind, role, minutes = row["dataset"], row["usage"], row["native_minutes"]
+    if (kind not in KINDS or minutes not in (15, 60) or start.floor(STEP) != start or stop.floor(STEP) != stop
+            or not row["document_id"] or row["provider"] != API_URL or type(row["native_intervals"]) is not int
+            or row["native_intervals"] <= 0 or len(row["eic"]) != (2 if kind in {"A09", "A11", "A31"} else 1)
+            or kind == "A65/A01" and (row.get("document_type"), row.get("process_type")) != ("A65", "A01")
+            or kind == "A65" and row.get("process_type", "A16") != "A16"):
+        raise ValueError("Invalid source document, process, cadence or endpoint count")
+    if ("missing_utc" in row) == ("gaps_utc" in row):
+        raise ValueError("Missing or conflicting gap evidence")
+    for code in row["eic"]:
+        check_zone_delivery_window(code, start, stop)
+    cadence = pd.Timedelta(minutes=minutes)
+    if (minutes == 60 and kind != "A09" and not (kind in {"A11", "A65"} and role == "validation_only")
+            or start.floor(cadence) != start or stop.floor(cadence) != stop):
+        raise ValueError("Invalid native hour coverage")
+    if "missing_utc" in row:
+        # The French A11 importer retains individual native timestamps.
+        gaps = [(_utc(t), _utc(t) + cadence) for t in row["missing_utc"]]
+    else:
+        gaps = [(_utc(a), _utc(b)) for a, b in row["gaps_utc"]]
+    last, missing = start, 0
+    for a, b in gaps:
+        if (role != "validation_only" or kind not in {"A11", "A65"} or not last <= a < b <= stop
+                or a.floor(cadence) != a or b.floor(cadence) != b):
+            raise ValueError("Invalid, overlapping or ineligible delivery gap")
+        missing += (b-a) // STEP
+        last = b
+    covered = row["native_intervals"] * (minutes // 15)
+    if (covered + missing != (stop-start) // STEP or row.get("covered_quarters", covered) != covered
+            or row.get("missing_quarters", missing) != missing):
+        raise ValueError("Native measurements and missing quarters do not reconcile")
+    received = _utc(row.get("retrieved_utc", row.get("available_at_utc")))
+    if (_utc(row["document_created_utc"]) > received
+            or row.get("requested_utc") is not None and _utc(row["requested_utc"]) > received):
+        raise ValueError("Capture precedes document creation or request")
 
 
 def _checked_xml(folder, name, request, entry):
@@ -177,8 +226,26 @@ def validation_pair(registry, folder, pair, clock):
     return net, evidence
 
 
+def panel_documents(panel, clock):
+    """Keep commercial endpoint identities and evidence restrictions on either frozen panel."""
+    from euroenergy.independent_panel import RIGHTS
+
+    if not panel.prices.index.equals(clock) or not panel.capacities.index.equals(clock):
+        raise ValueError("Unmatched price or capacity clock")
+    selected = []
+    for dataset, kind in (("prices", "A44"), ("italian-capacity", "A31")):
+        for name, entry in panel.documents[dataset].items():
+            areas = name.split("-to-")
+            if (entry["out_domain"] != BIDDING_ZONE_EIC[areas[0]]
+                    or entry["in_domain"] != BIDDING_ZONE_EIC[areas[-1]]):
+                raise ValueError(f"{name} delivery identity disagrees with the verified request")
+            item = {**entry, "native_resolutions": [entry["resolution"]]}
+            selected.append(record(item, kind, areas, clock, clock, "validation_only", RIGHTS, entry["receipt_sha256"]))
+    return selected
+
+
 def independent(data):
-    from euroenergy.independent_panel import PLAN, RIGHTS, load_panel
+    from euroenergy.independent_panel import PLAN, load_panel
     from euroenergy.validation_plan import read_plan
 
     selected = []
@@ -187,15 +254,7 @@ def independent(data):
             continue
         clock = pd.date_range(window["calibration_start"], window["end_exclusive"], freq=STEP, inclusive="left")
         panel = load_panel(data, clock, pd.Timestamp(window["start"]))
-        for dataset, kind in (("prices", "A44"), ("italian-capacity", "A31")):
-            for name, entry in panel.documents[dataset].items():
-                areas = name.split("-to-")
-                if (entry["out_domain"] != BIDDING_ZONE_EIC[areas[0]]
-                        or entry["in_domain"] != BIDDING_ZONE_EIC[areas[-1]]):
-                    raise ValueError(f"{name} delivery identity disagrees with the verified request")
-                item = {**entry, "native_resolutions": [entry["resolution"]]}
-                selected.append(record(item, kind, areas, clock, clock, "validation_only",
-                                       RIGHTS, entry["receipt_sha256"]))
+        selected.extend(panel_documents(panel, clock))
     return selected
 
 

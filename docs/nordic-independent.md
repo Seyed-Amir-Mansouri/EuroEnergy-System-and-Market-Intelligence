@@ -30,6 +30,18 @@ The first two columns of errors are in €/MWh. Other errors are in MW. The pric
 
 ## Native observations and grid assignments
 
+The [cross-source check](source-inventory.md#nordic-observations-and-national-controls) rebuilds the two evaluation weeks without filling any missing load. The table shows mean absolute differences in MW against Energy-Charts national demand. These differences measure agreement between sources that can share upstream observations. They do not measure forecast accuracy.
+
+| Zonal sum compared with national demand | 24–30 August | 19–25 October | Common intervals, August / October |
+| --- | ---: | ---: | --- |
+| Norway, ENTSO-E A65 | 0.024 | 0.025 | 672 / 672 quarters |
+| Sweden, ENTSO-E A65 | 0 | 0 | 672 / 672 quarters |
+| Sweden, eSett EXP15 | 265.75 | 382.14 | 672 / 672 quarters |
+| Denmark, eSett EXP15 | 202.24 | 315.35 | 672 / 656 quarters |
+| Denmark, Energinet gross consumption | 365.05 | 299.21 | 168 / 164 hours |
+
+Swedish A65 preserves the national total in every quarter. Using A65 in place of eSett shares moves **43.91 GWh** between Swedish areas in August and **50.30 GWh** in October. Each movement counts once, as half the sum of absolute zonal differences in MWh. The August result reproduces the published allocation. October measures input disagreement only. The Danish alternatives differ enough from national load that substituting either series would change the comparison.
+
 The [ENTSO-E inventory](benchmarks/nordic-independent-entsoe-2026.json) verifies 76 A44 day-ahead price documents and 32 A31 Italian capacity documents, with 1,344 native quarter hours each. These include the calibration weeks. The importer checks the document and receipt hashes, zone identifiers, units, auction sequence, revisions and every delivery interval. It uses only the preceding week for price calibration.
 
 The [bus audit](benchmarks/nordic-independent-geography-2026.json) checks both periods against the operating replay network. The counts below are identical in both windows. The electrical corrections put Utsjoki in Finland and preserve the two Norwegian terminal assignments. The Messina cut is a zero-injection reporting choice. The separate French SACOI transit bus is outside these country counts. A complete computational mapping leaves the polygon and inferred assignments unconfirmed.

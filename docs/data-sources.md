@@ -6,6 +6,8 @@ The [ENTSO-E delivery evidence inventory](swedish-demand.md#interface-and-scope)
 
 The [independent replay source register](independent-replay.md#source-evidence-and-exceptions) covers 29 June–12 July and 2–15 November 2026 UTC. It documents the frozen ENTSO-E Web API archive, settlement and meter clocks, and the Danish generation gap. Source observations and detailed exports remain local.
 
+The [Nordic source extension](source-inventory.md#nordic-observations-and-national-controls) covers 17–30 August and 12–25 October 2026 UTC. The [verification report](benchmarks/source-inventory-nordic-2026.json) separates historical market inputs, settlement volumes, physical measurements and load forecasts used to check the October clock change. It preserves the [failed requests and retries](nordic-independent.md#meter-evidence-and-data-access) and excludes unavailable intervals from source comparisons.
+
 ## Sources used in the reference replay
 
 | Source | Inputs and geography | Resolution, delivery time and revisions | Attribution and reuse |

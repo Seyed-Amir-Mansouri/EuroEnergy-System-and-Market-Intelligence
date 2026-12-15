@@ -21,6 +21,21 @@ The expanded build covers 234 ENTSO-E documents and 226 distinct delivery scopes
 
 The [nuclear extension](benchmarks/source-inventory-france-nuclear-2026.json) verifies 141 further historical outage segments across seven UTC days. It rebuilds 57 French unit histories using the six generation outage files and the registered W-EICs. Their applied records match the [March replay](france-nuclear.md). The resulting **7,748 records** preserve all 7,607 earlier rows, including the original five-file DE-LU development experiment. Matching an earlier experiment verifies reproducibility. The [revision audit](outage-revisions.md) found 316 stale segments in the five-file DE-LU reconstruction when it followed notices into the May archive.
 
+## Nordic observations and national controls
+
+The [August and October inventory](benchmarks/source-inventory-nordic-2026.json) verifies **8,119 records**. The first 7,748 rows match the nuclear extension in order and content. The new archive covers 17–30 August and 12–25 October 2026 UTC. Each period contains a calibration week followed by a separate evaluation week. The [frozen study](nordic-independent.md) retains its original configurations and scoring rules.
+
+| Additional evidence | Records | How the inventory counts them |
+| --- | ---: | --- |
+| A44 prices and A31 offered capacity | 108 | 38 price zones and 16 directed Italian legs per period. The two SACOI legs share a transit point outside the price panel. Only the preceding week supplies price calibration. |
+| Norwegian and Swedish A65 load, A75 generation and A09 schedules | 148 | 18 actuals and 56 directional captures per period. The two archives share eight directions. Their values agree on all 1,344 quarters. Each period contributes 36 distinct quarter-hour schedules and 12 hourly schedules. |
+| A11 physical flows | 48 | 24 directions per evaluation week. Six directions cross-check Svenska kraftnät’s three signed internal flows. |
+| October clock and gap checks | 17 | Seven Italian actual loads and seven day-ahead load forecasts retain separate process codes. Three hourly actual-load documents cover Bulgaria and both Danish zones. The additional 48-hour queries repeat the same values and gaps and count only as corroboration. |
+| eSett | 24 | Six market balance areas per period, with withdrawals and generation measured in MWh per quarter. The conversion to MW reverses the withdrawal sign. The Danish generation product reports only the category “other”. |
+| Energinet and Svenska kraftnät | 26 | Eight Danish generation records group four technologies each. Those records, eight gross consumption series and four Great Belt terminal series retain native hours. Six Swedish flow series retain native quarters. |
+
+Across all extensions the ENTSO-E inventory now counts **555 documents and 531 distinct delivery scopes**. Repeated schedule captures contribute one set of intervals. Distinct scopes can cover the same time for different uses. The [national comparison](nordic-independent.md#native-observations-and-grid-assignments) checks each underlying manifest and reconstructs the bus assignments for 18 market areas. It records missing intervals, failed requests and the hashes of the files that were available. None of the 8,119 records establishes eligibility for day-ahead prediction.
+
 ## Development boundary
 
 Weather and outage delivery starts at 00:00 Berlin time on 1 January 2026 and stops before 00:00 on 13 April. The 29 March transition contains 92 quarters. The prior day's 11:00 Berlin cutoff is a development convention. The archive's legacy GFS publication column repeats HTTP Last-Modified. The common schema retains that timestamp only as an availability proxy. Original publication remains unknown.
@@ -109,4 +124,13 @@ python -m euroenergy.source_inventory @common --france-independent "$rte/snapsho
 python -m euroenergy.french_inventory --original "$base/expanded" --expanded "$base/nuclear" --nuclear --output "$base/nuclear-verification.json"
 ```
 
-The inventory covers the named workflows. It does not yet include every national import, the August and October Nordic market archives, historical commodity transactions or all physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits and the remaining physical validation work.
+After [building the Nordic crosswalks](nordic-independent.md#native-observations-and-grid-assignments), extend the same inputs and verify the result independently. The verification reads the national archives, rechecks each assignment and rebuilds all 371 additional records. It compares both auxiliary files byte for byte and validates their contents against the previous benchmark.
+
+```powershell
+$geo = 'data/local/nordic-independent-2026'
+python -m euroenergy.source_inventory @common --france-independent "$rte/snapshot-01" "$rte/checks-01" "$a11/snapshot-01" "$a11/retry-01" --france-nuclear $links --nordic $geo --output "$base/nordic"
+python -m euroenergy.nordic_inventory --original "$base/nuclear" --expanded "$base/nordic" --geo $geo --output "$base/nordic-verification.json"
+python -m pytest -q tests/test_market_evidence.py tests/test_nordic_inventory.py
+```
+
+The combined records digest is `06783a1f8c1b376e750faab9fb892b22b107a639ea71e4c116116e067406230f`. The national file checks and grid crosswalks are supporting evidence. The common schema still lacks individual records for many national imports, JAO flow-based inputs, historical commodity transactions and some physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits.

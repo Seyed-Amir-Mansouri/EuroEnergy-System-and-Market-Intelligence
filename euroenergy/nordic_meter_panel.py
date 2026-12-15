@@ -76,7 +76,7 @@ def _direction(folder, key, entry, query, clock):
     return result
 
 
-def measurements(root, window):
+def measurements(root, window, *, with_directions=False):
     base = root / "raw/nordic-independent" / window
     folder = base / "a11"
     queries = requests_for(window)
@@ -114,7 +114,8 @@ def measurements(root, window):
             "source": "Svenska kraftnät" if link in svk else "ENTSO-E A11",
             "observed": int(series.count()), "missing_utc": [t.isoformat() for t in clock[series.isna()]],
         }
-    return pd.DataFrame(meters), hourly, evidence
+    result = pd.DataFrame(meters), hourly, evidence
+    return (*result, directions) if with_directions else result
 
 
 if __name__ == "__main__":

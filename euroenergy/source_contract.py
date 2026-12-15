@@ -7,13 +7,19 @@ import re
 
 import pandas as pd
 
-from euroenergy.entsoe_evidence import KINDS, _utc
+from euroenergy.entsoe_evidence import KINDS, _utc, validate_delivery
 from euroenergy.bidding_zones import BIDDING_ZONE_EIC
 
 
 VERSION = "euroenergy.source/1"
 PRODUCTS = {name: (unit, basis) for name, unit, basis in KINDS.values()}
 PRODUCTS.update({
+    "esett_load": ("MW", "settlement"),
+    "esett_generation": ("MW", "settlement"),
+    "energinet_generation": ("MW", "settlement"),
+    "energinet_gross_consumption": ("MW", "settlement"),
+    "energinet_end_flow": ("MW", "observed"),
+    "svk_physical_flow": ("MW", "observed"),
     "gfs_temperature_c": ("degC", "forecast"),
     "gfs_wind_speed_cubed": ("m3/s3", "forecast"),
     "gfs_shortwave_w_per_m2": ("W/m2", "forecast"),
@@ -82,6 +88,13 @@ def _validate(row):
     start, stop = (_utc(row[key]) for key in ("delivery_start_utc", "delivery_end_exclusive_utc"))
     if start >= stop:
         raise ValueError("Empty delivery window")
+    if (field.startswith(("esett_", "energinet_", "svk_"))
+            or field in ENTSOE_FIELDS and ("window" in row or "overlap_check" in row)):
+        from euroenergy.nordic_contract import validate
+
+        validate(row, start, stop)
+        if field not in ENTSOE_FIELDS:
+            return
     if field.startswith("rte_"):
         from euroenergy.french_archive import SERIES
         from euroenergy.french_geography import REGIONS
@@ -129,10 +142,12 @@ def _validate(row):
             raise ValueError("Invalid French nuclear notice, version cutoff, units or historical use")
         return
     if field in ENTSOE_FIELDS:
+        validate_delivery(row, start, stop)
         if (row["usage"] not in {"historical_reconstruction", "validation_only"}
                 or row["availability_basis"] != "retrospective_capture" or not row["document_revision"]
                 or KINDS[row["dataset"]][0] != field or [BIDDING_ZONE_EIC[a] for a in row["areas"]] != row["eic"]
-                or (row["dataset"] in {"A11", "A31", "A44"} and row["usage"] != "validation_only")):
+                or row["dataset"] in {"A11", "A31", "A44", "A65/A01"} and row["usage"] != "validation_only"
+                or not re.fullmatch("[0-9a-f]{64}", row["receipt_sha256"])):
             raise ValueError("Historical observations cannot enter forecast features")
         return
     cutoff = _utc(row["cutoff_utc"])
