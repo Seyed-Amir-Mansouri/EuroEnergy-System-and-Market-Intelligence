@@ -1,0 +1,592 @@
+{
+  "by_week": {
+    "august": {
+      "joint": {
+        "candidate_weekly_excess_mwh": -4.802132025361061e-10,
+        "changed_quarters": 276,
+        "comparison_sha256": "dd3c1ac554d44b769b0917c02b31885b6d07f2539513a75e23b30f4e2a79ac12",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 6940.844999999986,
+        "identical_capacity_demand_and_bounds": true,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 3536.994999999987,
+            "minimum_mwh": 3536.994999999987,
+            "net_export_relief_mwh": 3536.994999999987
+          },
+          "IE": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 60361.950000000084,
+            "net_export_relief_mwh": 0.0
+          },
+          "IT-Calabria|IT-Centre-North|IT-Centre-South|IT-North|IT-Sardinia|IT-Sicily|IT-South": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 2116.2250000000113,
+            "net_export_relief_mwh": 0.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 2555.0,
+            "minimum_mwh": 38422.59999999953,
+            "net_export_relief_mwh": 2555.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 569.5199999999996,
+            "minimum_mwh": 569.5199999999996,
+            "net_export_relief_mwh": 88.4799999999999
+          },
+          "XK": {
+            "gross_export_relief_mwh": 279.32999999999913,
+            "minimum_mwh": 281.75999999999897,
+            "net_export_relief_mwh": 0.0
+          }
+        },
+        "maximum_positive_gap_mw": 2.7284841053187847e-12,
+        "maximum_relief_mwh": 6835.184999999954,
+        "minimum_mwh": 105289.05000000042,
+        "net_export_relief_mwh": 6180.474999999988,
+        "optional_minimum_mwh": 98453.86500000047,
+        "positive_quarters": 670,
+        "previous_local_reduction_mwh": 6180.474999999988,
+        "quarters": 672,
+        "recorded_mwh": 105289.04999999997,
+        "unavailable_jointly_mwh": 105.66000000003169,
+        "unexplained_quarters": []
+      },
+      "national-eur": {
+        "changed_quarters": 276,
+        "comparison_sha256": "dd3c1ac554d44b769b0917c02b31885b6d07f2539513a75e23b30f4e2a79ac12",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 6940.844999999986,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 3536.994999999987,
+            "minimum_mwh": 3536.994999999987,
+            "net_export_relief_mwh": 3536.994999999987
+          },
+          "IE": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 60361.950000000084,
+            "net_export_relief_mwh": 0.0
+          },
+          "IT": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 2116.2249999999813,
+            "net_export_relief_mwh": 0.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 2555.0,
+            "minimum_mwh": 38422.59999999953,
+            "net_export_relief_mwh": 2555.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 569.5199999999996,
+            "minimum_mwh": 569.5199999999996,
+            "net_export_relief_mwh": 88.4799999999999
+          },
+          "XK": {
+            "gross_export_relief_mwh": 279.32999999999913,
+            "minimum_mwh": 281.75999999999897,
+            "net_export_relief_mwh": 0.0
+          }
+        },
+        "maximum_positive_gap_mw": 1.3642420526593924e-12,
+        "maximum_relief_mwh": 6835.1849999999395,
+        "minimum_mwh": 105289.0500000004,
+        "net_export_relief_mwh": 6180.474999999988,
+        "optional_minimum_mwh": 98453.86500000046,
+        "positive_quarters": 670,
+        "previous_local_reduction_mwh": 6180.474999999988,
+        "quarters": 672,
+        "recorded_mwh": 105289.04999999996,
+        "unavailable_jointly_mwh": 105.66000000004624,
+        "unexplained_quarters": []
+      }
+    },
+    "july": {
+      "joint": {
+        "candidate_weekly_excess_mwh": 3.4924596548080444e-10,
+        "changed_quarters": 99,
+        "comparison_sha256": "89bcca0ebef74916ceead0f57111d2bc51b4178345d13f979f945f9ad46f4d70",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 11169.245000000008,
+        "identical_capacity_demand_and_bounds": true,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 10750.625000000007,
+            "minimum_mwh": 10750.625000000007,
+            "net_export_relief_mwh": 10750.625000000007
+          },
+          "IE": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 119396.87500000023,
+            "net_export_relief_mwh": 0.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 29.0,
+            "minimum_mwh": 15622.499999999844,
+            "net_export_relief_mwh": 29.0
+          },
+          "XK": {
+            "gross_export_relief_mwh": 389.62000000000035,
+            "minimum_mwh": 525.6000000000005,
+            "net_export_relief_mwh": 0.0
+          }
+        },
+        "maximum_positive_gap_mw": 2.2737367544323206e-12,
+        "maximum_relief_mwh": 11169.244999999995,
+        "minimum_mwh": 146295.59999999966,
+        "net_export_relief_mwh": 10779.625000000007,
+        "optional_minimum_mwh": 135126.35499999966,
+        "positive_quarters": 660,
+        "previous_local_reduction_mwh": 10779.625000000007,
+        "quarters": 672,
+        "recorded_mwh": 146295.6,
+        "unavailable_jointly_mwh": 1.2732925824820995e-11,
+        "unexplained_quarters": []
+      },
+      "national-eur": {
+        "changed_quarters": 99,
+        "comparison_sha256": "89bcca0ebef74916ceead0f57111d2bc51b4178345d13f979f945f9ad46f4d70",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 11169.245000000008,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 10750.625000000007,
+            "minimum_mwh": 10750.625000000007,
+            "net_export_relief_mwh": 10750.625000000007
+          },
+          "IE": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 119396.87500000023,
+            "net_export_relief_mwh": 0.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 29.0,
+            "minimum_mwh": 15622.499999999844,
+            "net_export_relief_mwh": 29.0
+          },
+          "XK": {
+            "gross_export_relief_mwh": 389.62000000000035,
+            "minimum_mwh": 525.6000000000005,
+            "net_export_relief_mwh": 0.0
+          }
+        },
+        "maximum_positive_gap_mw": 9.094947017729282e-13,
+        "maximum_relief_mwh": 11169.244999999995,
+        "minimum_mwh": 146295.59999999966,
+        "net_export_relief_mwh": 10779.625000000007,
+        "optional_minimum_mwh": 135126.35499999966,
+        "positive_quarters": 660,
+        "previous_local_reduction_mwh": 10779.625000000007,
+        "quarters": 672,
+        "recorded_mwh": 146295.6,
+        "unavailable_jointly_mwh": 1.2732925824820995e-11,
+        "unexplained_quarters": []
+      }
+    },
+    "march": {
+      "joint": {
+        "candidate_weekly_excess_mwh": 7.275957614183426e-12,
+        "changed_quarters": 183,
+        "comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+        "fully_relieved_quarters": 30,
+        "gross_export_relief_mwh": 10174.797499999979,
+        "identical_capacity_demand_and_bounds": true,
+        "local_by_cut": {
+          "BA": {
+            "gross_export_relief_mwh": 113.69999999999982,
+            "minimum_mwh": 113.69999999999982,
+            "net_export_relief_mwh": 113.69999999999982
+          },
+          "CH": {
+            "gross_export_relief_mwh": 8766.11749999998,
+            "minimum_mwh": 8766.11749999998,
+            "net_export_relief_mwh": 8640.93749999998
+          },
+          "IE": {
+            "gross_export_relief_mwh": 77.82000000000016,
+            "minimum_mwh": 4513.609999999997,
+            "net_export_relief_mwh": 77.82000000000016
+          },
+          "MD": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 10658.50000000005,
+            "net_export_relief_mwh": 0.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 134.15999999999974,
+            "minimum_mwh": 134.15999999999974,
+            "net_export_relief_mwh": 134.15999999999974
+          },
+          "XK": {
+            "gross_export_relief_mwh": 1083.0,
+            "minimum_mwh": 14285.699999999992,
+            "net_export_relief_mwh": 1083.0
+          }
+        },
+        "maximum_positive_gap_mw": 1.4779288903810084e-12,
+        "maximum_relief_mwh": 10174.797499999851,
+        "minimum_mwh": 38471.78749999998,
+        "net_export_relief_mwh": 10049.617499999978,
+        "optional_minimum_mwh": 28296.990000000125,
+        "positive_quarters": 602,
+        "previous_local_reduction_mwh": 10049.617499999982,
+        "quarters": 672,
+        "recorded_mwh": 38471.787499999984,
+        "unavailable_jointly_mwh": 1.2732925824820995e-10,
+        "unexplained_quarters": []
+      },
+      "national-eur": {
+        "changed_quarters": 183,
+        "comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+        "fully_relieved_quarters": 30,
+        "gross_export_relief_mwh": 10174.797499999979,
+        "local_by_cut": {
+          "BA": {
+            "gross_export_relief_mwh": 113.69999999999982,
+            "minimum_mwh": 113.69999999999982,
+            "net_export_relief_mwh": 113.69999999999982
+          },
+          "CH": {
+            "gross_export_relief_mwh": 8766.11749999998,
+            "minimum_mwh": 8766.11749999998,
+            "net_export_relief_mwh": 8640.93749999998
+          },
+          "IE": {
+            "gross_export_relief_mwh": 77.82000000000016,
+            "minimum_mwh": 4513.609999999997,
+            "net_export_relief_mwh": 77.82000000000016
+          },
+          "MD": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 10658.50000000005,
+            "net_export_relief_mwh": 0.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 134.15999999999974,
+            "minimum_mwh": 134.15999999999974,
+            "net_export_relief_mwh": 134.15999999999974
+          },
+          "XK": {
+            "gross_export_relief_mwh": 1083.0,
+            "minimum_mwh": 14285.699999999992,
+            "net_export_relief_mwh": 1083.0
+          }
+        },
+        "maximum_positive_gap_mw": 1.1368683772161603e-13,
+        "maximum_relief_mwh": 10174.797499999851,
+        "minimum_mwh": 38471.78749999998,
+        "net_export_relief_mwh": 10049.617499999978,
+        "optional_minimum_mwh": 28296.990000000125,
+        "positive_quarters": 602,
+        "previous_local_reduction_mwh": 10049.617499999982,
+        "quarters": 672,
+        "recorded_mwh": 38471.787499999984,
+        "unavailable_jointly_mwh": 1.2732925824820995e-10,
+        "unexplained_quarters": []
+      }
+    },
+    "may": {
+      "joint": {
+        "candidate_weekly_excess_mwh": 2.9103830456733704e-11,
+        "changed_quarters": 623,
+        "comparison_sha256": "2e2e0bd3eade5ef7fc7c50a633211a08e3318b88f14c50b5b39648cdfd169873",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 41468.08249999999,
+        "identical_capacity_demand_and_bounds": true,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 22525.182499999988,
+            "minimum_mwh": 22525.182499999988,
+            "net_export_relief_mwh": 22525.182499999988
+          },
+          "IE": {
+            "gross_export_relief_mwh": 325.0,
+            "minimum_mwh": 30588.250000000033,
+            "net_export_relief_mwh": 325.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 2060.8000000000093,
+            "net_export_relief_mwh": 0.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 823.8999999999996,
+            "minimum_mwh": 823.8999999999996,
+            "net_export_relief_mwh": 823.8999999999996
+          },
+          "XK": {
+            "gross_export_relief_mwh": 17794.0,
+            "minimum_mwh": 53561.83999999987,
+            "net_export_relief_mwh": 8114.0
+          }
+        },
+        "maximum_positive_gap_mw": 2.0463630789890885e-12,
+        "maximum_relief_mwh": 41468.082499999946,
+        "minimum_mwh": 109559.97249999996,
+        "net_export_relief_mwh": 31788.08249999999,
+        "optional_minimum_mwh": 68091.89000000001,
+        "positive_quarters": 672,
+        "previous_local_reduction_mwh": 31788.08250000001,
+        "quarters": 672,
+        "recorded_mwh": 109559.9725,
+        "unavailable_jointly_mwh": 4.3655745685100555e-11,
+        "unexplained_quarters": []
+      },
+      "national-eur": {
+        "changed_quarters": 623,
+        "comparison_sha256": "2e2e0bd3eade5ef7fc7c50a633211a08e3318b88f14c50b5b39648cdfd169873",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 41468.08249999999,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 22525.182499999988,
+            "minimum_mwh": 22525.182499999988,
+            "net_export_relief_mwh": 22525.182499999988
+          },
+          "IE": {
+            "gross_export_relief_mwh": 325.0,
+            "minimum_mwh": 30588.250000000033,
+            "net_export_relief_mwh": 325.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 0.0,
+            "minimum_mwh": 2060.8000000000093,
+            "net_export_relief_mwh": 0.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 823.8999999999996,
+            "minimum_mwh": 823.8999999999996,
+            "net_export_relief_mwh": 823.8999999999996
+          },
+          "XK": {
+            "gross_export_relief_mwh": 17794.0,
+            "minimum_mwh": 53561.83999999987,
+            "net_export_relief_mwh": 8114.0
+          }
+        },
+        "maximum_positive_gap_mw": 1.5916157281026244e-12,
+        "maximum_relief_mwh": 41468.082499999946,
+        "minimum_mwh": 109559.97249999996,
+        "net_export_relief_mwh": 31788.08249999999,
+        "optional_minimum_mwh": 68091.89000000001,
+        "positive_quarters": 672,
+        "previous_local_reduction_mwh": 31788.08250000001,
+        "quarters": 672,
+        "recorded_mwh": 109559.9725,
+        "unavailable_jointly_mwh": 4.3655745685100555e-11,
+        "unexplained_quarters": []
+      }
+    },
+    "november": {
+      "joint": {
+        "candidate_weekly_excess_mwh": 8.003553375601768e-11,
+        "changed_quarters": 231,
+        "comparison_sha256": "6cc7e02c5e9ea86112760b2938875114ff2cb2162c590532f35c9dccdd5cda2d",
+        "fully_relieved_quarters": 8,
+        "gross_export_relief_mwh": 7759.280000000001,
+        "identical_capacity_demand_and_bounds": true,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 1290.1599999999999,
+            "minimum_mwh": 1290.1599999999999,
+            "net_export_relief_mwh": 1242.4549999999995
+          },
+          "IE": {
+            "gross_export_relief_mwh": 79.98000000000002,
+            "minimum_mwh": 13435.069999999992,
+            "net_export_relief_mwh": 79.98000000000002
+          },
+          "MD": {
+            "gross_export_relief_mwh": 52.0,
+            "minimum_mwh": 11530.599999999915,
+            "net_export_relief_mwh": 52.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 4680.440000000003,
+            "minimum_mwh": 4680.440000000003,
+            "net_export_relief_mwh": 4664.800000000003
+          },
+          "XK": {
+            "gross_export_relief_mwh": 1656.6999999999982,
+            "minimum_mwh": 3828.539999999991,
+            "net_export_relief_mwh": 24.0
+          }
+        },
+        "maximum_positive_gap_mw": 2.2737367544323206e-12,
+        "maximum_relief_mwh": 7759.280000000021,
+        "minimum_mwh": 34764.80999999992,
+        "net_export_relief_mwh": 6063.235000000002,
+        "optional_minimum_mwh": 27005.529999999897,
+        "positive_quarters": 644,
+        "previous_local_reduction_mwh": 6063.235000000001,
+        "quarters": 672,
+        "recorded_mwh": 34764.80999999998,
+        "unavailable_jointly_mwh": -2.000888343900442e-11,
+        "unexplained_quarters": []
+      },
+      "national-eur": {
+        "changed_quarters": 231,
+        "comparison_sha256": "6cc7e02c5e9ea86112760b2938875114ff2cb2162c590532f35c9dccdd5cda2d",
+        "fully_relieved_quarters": 8,
+        "gross_export_relief_mwh": 7759.280000000001,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 1290.1599999999999,
+            "minimum_mwh": 1290.1599999999999,
+            "net_export_relief_mwh": 1242.4549999999995
+          },
+          "IE": {
+            "gross_export_relief_mwh": 79.98000000000002,
+            "minimum_mwh": 13435.069999999992,
+            "net_export_relief_mwh": 79.98000000000002
+          },
+          "MD": {
+            "gross_export_relief_mwh": 52.0,
+            "minimum_mwh": 11530.599999999915,
+            "net_export_relief_mwh": 52.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 4680.440000000003,
+            "minimum_mwh": 4680.440000000003,
+            "net_export_relief_mwh": 4664.800000000003
+          },
+          "XK": {
+            "gross_export_relief_mwh": 1656.6999999999982,
+            "minimum_mwh": 3828.539999999991,
+            "net_export_relief_mwh": 24.0
+          }
+        },
+        "maximum_positive_gap_mw": 1.8189894035458565e-12,
+        "maximum_relief_mwh": 7759.280000000021,
+        "minimum_mwh": 34764.80999999992,
+        "net_export_relief_mwh": 6063.235000000002,
+        "optional_minimum_mwh": 27005.529999999897,
+        "positive_quarters": 644,
+        "previous_local_reduction_mwh": 6063.235000000001,
+        "quarters": 672,
+        "recorded_mwh": 34764.80999999998,
+        "unavailable_jointly_mwh": -2.000888343900442e-11,
+        "unexplained_quarters": []
+      }
+    },
+    "summer_trade": {
+      "joint": {
+        "candidate_weekly_excess_mwh": -7.275957614183426e-11,
+        "changed_quarters": 62,
+        "comparison_sha256": "ea1619e10756f684b575ea45509eb3c84d4db5ddb65667da1102f08179be9864",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 26138.815000000006,
+        "identical_capacity_demand_and_bounds": true,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 26092.235000000008,
+            "minimum_mwh": 27590.245000000003,
+            "net_export_relief_mwh": 20568.165
+          },
+          "IE": {
+            "gross_export_relief_mwh": 9.0,
+            "minimum_mwh": 65627.54999999999,
+            "net_export_relief_mwh": 9.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 4.0,
+            "minimum_mwh": 9870.5,
+            "net_export_relief_mwh": 4.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 33.579999999999814,
+            "minimum_mwh": 33.579999999999814,
+            "net_export_relief_mwh": 33.579999999999814
+          }
+        },
+        "maximum_positive_gap_mw": 2.2737367544323206e-12,
+        "maximum_relief_mwh": 26138.81500000006,
+        "minimum_mwh": 103121.87500000006,
+        "net_export_relief_mwh": 20614.745,
+        "optional_minimum_mwh": 76983.06,
+        "positive_quarters": 620,
+        "previous_local_reduction_mwh": 20614.745000000006,
+        "quarters": 672,
+        "recorded_mwh": 103121.87499999997,
+        "unavailable_jointly_mwh": -5.4569682106375694e-11,
+        "unexplained_quarters": []
+      },
+      "national-eur": {
+        "changed_quarters": 62,
+        "comparison_sha256": "ea1619e10756f684b575ea45509eb3c84d4db5ddb65667da1102f08179be9864",
+        "fully_relieved_quarters": 0,
+        "gross_export_relief_mwh": 26138.815000000006,
+        "local_by_cut": {
+          "CH": {
+            "gross_export_relief_mwh": 26092.235000000008,
+            "minimum_mwh": 27590.245000000003,
+            "net_export_relief_mwh": 20568.165
+          },
+          "IE": {
+            "gross_export_relief_mwh": 9.0,
+            "minimum_mwh": 65627.54999999999,
+            "net_export_relief_mwh": 9.0
+          },
+          "MD": {
+            "gross_export_relief_mwh": 4.0,
+            "minimum_mwh": 9870.5,
+            "net_export_relief_mwh": 4.0
+          },
+          "ME": {
+            "gross_export_relief_mwh": 33.579999999999814,
+            "minimum_mwh": 33.579999999999814,
+            "net_export_relief_mwh": 33.579999999999814
+          }
+        },
+        "maximum_positive_gap_mw": 2.2737367544323206e-13,
+        "maximum_relief_mwh": 26138.81500000006,
+        "minimum_mwh": 103121.87500000006,
+        "net_export_relief_mwh": 20614.745,
+        "optional_minimum_mwh": 76983.06,
+        "positive_quarters": 620,
+        "previous_local_reduction_mwh": 20614.745000000006,
+        "quarters": 672,
+        "recorded_mwh": 103121.87499999997,
+        "unavailable_jointly_mwh": -5.4569682106375694e-11,
+        "unexplained_quarters": []
+      }
+    }
+  },
+  "events_sha256": "552aeff629528f3ce1de51954adef36bdfb553fb9317b088d46041eab8103f95",
+  "production": "retain_incumbent",
+  "registration_sha256": "f7e3612239d78db67259042d7ab787813bfecffdcefc87928481fafd2b29e2fa",
+  "regression": {
+    "joint": {
+      "changed_quarters": 1291,
+      "fully_relieved_quarters": 8,
+      "gross_export_relief_mwh": 93476.26749999999,
+      "maximum_relief_mwh": 93370.60749999998,
+      "minimum_mwh": 499031.3075,
+      "net_export_relief_mwh": 75426.16249999999,
+      "optional_minimum_mwh": 405660.70000000007,
+      "positive_quarters": 3266,
+      "previous_local_reduction_mwh": 75426.16250000002,
+      "quarters": 3360,
+      "recorded_mwh": 499031.3075,
+      "unavailable_jointly_mwh": 105.6600000000135
+    },
+    "national-eur": {
+      "changed_quarters": 1291,
+      "fully_relieved_quarters": 8,
+      "gross_export_relief_mwh": 93476.26749999999,
+      "maximum_relief_mwh": 93370.60749999995,
+      "minimum_mwh": 499031.3075,
+      "net_export_relief_mwh": 75426.16249999999,
+      "optional_minimum_mwh": 405660.70000000007,
+      "positive_quarters": 3266,
+      "previous_local_reduction_mwh": 75426.16250000002,
+      "quarters": 3360,
+      "recorded_mwh": 499031.30749999994,
+      "unavailable_jointly_mwh": 105.66000000002805
+    }
+  },
+  "schema_version": 1,
+  "trial_eligible": false,
+  "use": "historical_shortage_certificate_only"
+}
