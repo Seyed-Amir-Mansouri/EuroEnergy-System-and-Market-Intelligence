@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 7607,
+  "records_sha256": "c4743f564441e7cc758b92e299b3c75bb6496293641042a41d377f9ed5145dd3",
+  "forecast_eligible_records": 0,
+  "unchanged_records": 6797,
+  "entsoe": {
+    "documents": 234,
+    "unique_delivery_scopes": 226,
+    "canonical_records_sha256": "73f4a8b4f241346c7da972fb8b89880ee4dbfbaf4a8584a4b73aa9be00a9a79e"
+  },
+  "extension": {
+    "benchmark_sha256": "c3c09003eb5f8f26d2688216f9115d9fa5800ba12ce8da7e4222c07d0ebe0101",
+    "plan_sha256": "c1e202889906760182000e50843ad210cddde070b27da251d089805baf126f06",
+    "unavailable": {
+      "august-calibration": {
+        "dataset": "eco2mix-regional-cons-def",
+        "window": "august",
+        "purpose": "calibration",
+        "delivery_start_utc": "2026-08-17T00:00:00+00:00",
+        "delivery_end_exclusive_utc": "2026-08-24T00:00:00+00:00",
+        "http_status": 200,
+        "raw_rows": 4032,
+        "source_sha256": "b07bdfd5b0c8d545c34d34065e4f7d96202e79cc8a0882b6aad496fa33f732b1",
+        "retrieved_utc": "2026-12-15T03:09:26.989785+00:00",
+        "issue": "Nonpositive regional consumption",
+        "failures": [
+          {
+            "utc": "2026-08-23T16:00:00+00:00",
+            "region": "11",
+            "load_mw": 0.0,
+            "balance_mw": -5270.0
+          }
+        ]
+      },
+      "november-calibration": {
+        "dataset": "eco2mix-regional-cons-def",
+        "window": "november",
+        "purpose": "calibration",
+        "delivery_start_utc": "2026-11-02T00:00:00+00:00",
+        "delivery_end_exclusive_utc": "2026-11-09T00:00:00+00:00",
+        "http_status": 200,
+        "raw_rows": 0,
+        "source_sha256": "19110671b078924256105b181d5dec95319ad70f8c7cd4850bd1c9c1f50f4e18",
+        "retrieved_utc": "2026-12-15T03:09:27.897367+00:00",
+        "issue": "HTTP 200, CSV header only"
+      },
+      "november-evaluation": {
+        "dataset": "eco2mix-regional-cons-def",
+        "window": "november",
+        "purpose": "evaluation",
+        "delivery_start_utc": "2026-11-09T00:00:00+00:00",
+        "delivery_end_exclusive_utc": "2026-11-16T00:00:00+00:00",
+        "http_status": 200,
+        "raw_rows": 0,
+        "source_sha256": "19110671b078924256105b181d5dec95319ad70f8c7cd4850bd1c9c1f50f4e18",
+        "retrieved_utc": "2026-12-15T03:09:28.130253+00:00",
+        "issue": "HTTP 200, CSV header only"
+      }
+    },
+    "rte": {
+      "schema": "euroenergy.source/1",
+      "records": 774,
+      "records_sha256": "23aee6b2461d3dc65bc34ef84391519e1e4ba410c6f772d32b5f9bccf95583e0",
+      "records_by_field": {
+        "rte_bioenergies": 86,
+        "rte_consommation": 86,
+        "rte_ech_physiques": 86,
+        "rte_eolien": 86,
+        "rte_hydraulique": 86,
+        "rte_nucleaire": 86,
+        "rte_pompage": 86,
+        "rte_solaire": 86,
+        "rte_thermique": 86
+      },
+      "forecast_eligible_records": 0
+    },
+    "a11": {
+      "schema": "euroenergy.source/1",
+      "records": 36,
+      "records_sha256": "ec0d25297789fd574f03964b1f969db4b16271f286a3311e5568e4c01f3abb69",
+      "records_by_field": {
+        "metered_physical_flow": 36
+      },
+      "forecast_eligible_records": 0
+    },
+    "preceding_records_sha256": "93de2b4ed695ab32ff473202fa20c5e111381db9249e94630e10d8644871e211"
+  },
+  "additional_a11": {
+    "field": "metered_physical_flow",
+    "unit": "MW",
+    "documents": 36,
+    "native_intervals": 18144,
+    "covered_quarters": 24192,
+    "missing_quarters": 0,
+    "source_cadences_minutes": {
+      "15": 24,
+      "60": 12
+    },
+    "verified_repeat_captures": 0
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

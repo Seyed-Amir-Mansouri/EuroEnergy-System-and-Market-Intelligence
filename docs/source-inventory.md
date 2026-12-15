@@ -15,7 +15,9 @@ The [regional audit](french-spatial.md) adds 216 RTE series records to the base 
 
 The preceding week permits historical reconstruction only. Regional physical exchange is validation-only in both weeks. For 23–29 March 2026 UTC all fields are validation-only. The source contract rejects any attempt to mark them eligible for the day-ahead forecast.
 
-The separate [French validation archive](france-independent.md) uses the same `euroenergy.source/1` contract for 774 RTE field records and 36 directional A11 documents. These counts are separate from the March extension. Regional observations in evaluation weeks and all physical exchanges are restricted to validation. Only the two fresh weeks may use national observations for conditional allocation. Neither the observation times nor the API document versions establish original availability.
+The [independent French comparison](france-independent.md) adds 774 RTE field records and 36 directional A11 documents. The [expanded inventory](benchmarks/source-inventory-france-2026.json) checks 7,607 records against the previous 6,797 and both evidence batches from the replicated study. It preserves all preceding rows in order. The three rejected regional products remain in the exclusions, outside the count. The weather and planning manifests are unchanged.
+
+The expanded build covers 234 ENTSO-E documents and 226 distinct delivery scopes. The 36 new A11 documents contain **18,144 native observations**. Twenty-four documents contain 672 quarter-hours each and 12 contain 168 hours each. An observed hour covers four quarters of elapsed time but contributes just one observation. The common schema keeps regional evaluation fields and physical exchanges restricted to validation. Only the two fresh weeks use national observations for conditional allocation. Neither timestamps nor API document versions establish original availability.
 
 ## Development boundary
 
@@ -78,4 +80,23 @@ Compare `inventory.json` with the checked-in report. The local `records.json` pr
 
 For the extended build, add `--france data/raw/pilot-unit-registry/rte/regional-2026-03` to the inventory command and select a fresh output directory. With the original capture the expanded records digest is `93de2b4ed695ab32ff473202fa20c5e111381db9249e94630e10d8644871e211`. The unextended command continues to reproduce the original report.
 
-The inventory covers the named workflows. It does not yet include every national import, the August and October Nordic archives, historical commodity transactions or all physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits and the remaining physical validation work.
+For the [independent French archives](france-independent.md#reproduce), retain the same inputs and output the two builds separately. The following PowerShell commands reuse `$case` and `$pilot` above. The verification checks the preceding rows and both manifests, then matches the additional batches to the replicated study. The combined records digest is `c4743f564441e7cc758b92e299b3c75bb6496293641042a41d377f9ed5145dd3`.
+
+```powershell
+$base = 'outputs/data-foundation/input-lineage/compare-france'
+$rte = 'data/raw/pilot-unit-registry/rte/france-independent-2026'
+$a11 = 'data/raw/entsoe/france-independent-2026'
+$common = @(
+    '--swedish', 'data/raw/entsoe/sweden-20260316-recheck-20261215',
+    '--meters', 'data/raw/entsoe/sweden-20260323-recheck-20261215',
+    '--development', 'outputs/pilot/de-lu-walk-forward',
+    '--weather-archive', "$pilot/de-lu-gfs-development",
+    '--case', $case, '--hourly', "$pilot/nt-plus-hourly",
+    '--france', 'data/raw/pilot-unit-registry/rte/regional-2026-03'
+)
+python -m euroenergy.source_inventory @common --output "$base/march"
+python -m euroenergy.source_inventory @common --france-independent "$rte/snapshot-01" "$rte/checks-01" "$a11/snapshot-01" "$a11/retry-01" --output "$base/expanded"
+python -m euroenergy.french_inventory --original "$base/march" --expanded "$base/expanded" --output "$base/verification.json"
+```
+
+The inventory covers the named workflows. It does not yet include every national import, the August and October Nordic market archives, historical commodity transactions or all physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits and the remaining physical validation work.

@@ -8,6 +8,7 @@ import pytest
 from euroenergy.french_audit import _check
 from euroenergy.french_grid import _match, replace_fr
 from euroenergy.french_independent import CASES, PRIMARY, improvements
+from euroenergy.french_inventory import coverage, verify_extension
 from euroenergy.french_meters import API_URL, TERMS, _receipt, compare, paired_exports
 from euroenergy.french_windows import BORDERS, FINGERPRINT, _meter_queries, period, windows
 
@@ -37,6 +38,45 @@ def test_native_meter_directions_must_be_whole_and_signed_from_france():
     for x, y in [(a[::4], b[::4]), (a.shift(1), b), (a, b[:-1]), (a, -b), (a.shift(1, freq="15min"), b)]:
         with pytest.raises(ValueError, match="native"):
             paired_exports(x, y)
+
+
+def test_hourly_meter_evidence_covers_time_without_incrementing_observations():
+    row = {"native_minutes": 60, "native_intervals": 168, "dataset": "A11",
+           "usage": "validation_only", "missing_utc": []}
+    result = coverage(row)
+    assert result["covered_quarters"] == 672 and result["native_intervals"] == 168
+    assert result["missing_quarters"] == 0 and "covered_quarters" not in row
+    partial = coverage(dict(row, native_intervals=167, missing_utc=["2026-07-07T12:00:00+00:00"]))
+    assert partial["covered_quarters"] == 668 and partial["missing_quarters"] == 4
+    for changed in ({"usage": "development"}, {"native_intervals": 672}, {"native_minutes": 15}, {"dataset": "A09"}):
+        with pytest.raises(ValueError):
+            coverage({**row, **changed})
+
+
+def test_extension_rejects_replaced_original_evidence_before_comparing_new_sources(tmp_path):
+    a, b = tmp_path / "march", tmp_path / "combined"
+    for folder in (a, b):
+        folder.mkdir()
+        (folder / "inventory.json").write_text(json.dumps({"french_independent": {}}))
+        (folder / "records.json").write_text(json.dumps([{"original": folder == a}]))
+    with pytest.raises(ValueError, match="preceding"):
+        verify_extension(a, b)
+
+
+def test_french_inventory_preserves_unusable_weeks_and_native_measurement_counts():
+    root = Path("docs/benchmarks")
+    verified = json.loads((root / "source-inventory-france-2026.json").read_bytes())
+    study = json.loads((root / "france-independent-2026.json").read_bytes())
+    extra = verified["extension"]
+    assert extra["rte"] == study["regional"]["evidence"]
+    assert extra["a11"] == study["meter"]["evidence"]
+    assert verified["records"] == verified["unchanged_records"] + extra["rte"]["records"] + extra["a11"]["records"]
+    assert verified["forecast_eligible_records"] == 0
+    assert set(extra["unavailable"]) == {"august-calibration", "november-calibration", "november-evaluation"}
+    meters = verified["additional_a11"]
+    assert meters["source_cadences_minutes"] == {"15": 24, "60": 12}
+    assert meters["native_intervals"] == 24 * 672 + 12 * 168
+    assert meters["covered_quarters"] == 36 * 672 and meters["missing_quarters"] == 0
 
 
 def test_retry_receipt_must_include_both_directions_and_original_dates(tmp_path):
