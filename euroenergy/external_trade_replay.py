@@ -37,10 +37,10 @@ def allocate(trade, demand, partners):
     return areas
 
 
-def assess(solution, model, obs, imports):
+def assess(solution, model, obs, imports, *, clock=CLOCK):
     demand, offers, available, borders, lower, upper = model
-    checks = audit(solution, model, available, external_imports=imports)
-    metrics = score(solution, offers, obs, available)
+    checks = audit(solution, model, available, clock=clock, external_imports=imports)
+    metrics = score(solution, offers, obs, available, clock=clock)
     report = {k: checks[k] for k in ("max_balance_difference_mw", "unserved_mwh", "artificial_supply_mwh",
                                      "artificial_absorption_mwh")}
     report.update({k: metrics[k] for k in ("price_eur_per_mwh", "spread_eur_per_mwh", "generation", "free_exchanges")})
@@ -48,7 +48,7 @@ def assess(solution, model, obs, imports):
     areas = {}
     for area, frame in data.groupby("area"):
         frame = frame.set_index("utc_start")
-        if not frame.index.equals(CLOCK):
+        if not frame.index.equals(clock):
             raise ValueError("Unexpected ordering in area balance")
         external = None if imports is None else imports[area]
         unserved = frame.unserved_mw

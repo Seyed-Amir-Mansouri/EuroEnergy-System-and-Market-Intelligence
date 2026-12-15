@@ -1,6 +1,7 @@
 """Evaluate exterior injections on the unchanged March network. No physical flows are read for allocation."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -25,6 +26,13 @@ from euroenergy.swiss_restart_replay import read_tables
 PAIRS = tuple(p for p in BORDERS if p[1] in CASES["network"])
 OUTSIDE = {national(p)[1] for p in PAIRS}
 PLACEMENTS = ("reference", "sites", "terminals")
+# Ordered branch identities and fixed fields from the authenticated March control.
+STRUCTURE = "470e18b8b78c102d4e190ce6791721ff71753fc71ab8927406665aa8ffc2a0f7"
+
+
+def structure(archived):
+    fields = ["bus0", "bus1", "rating_mw", "kind", "susceptance_mw", "area0", "area1"]
+    return hashlib.sha256(archived[fields].to_csv(lineterminator="\n").encode()).hexdigest()
 
 
 def label(pair):
@@ -64,8 +72,8 @@ def placement(grid, weights, mode):
     return cuts, np.stack(rows)
 
 
-def injections(grid, trade, allocation):
-    if (list(trade.columns) != list(PAIRS) or not trade.index.equals(CLOCK)
+def injections(grid, trade, allocation, *, clock=CLOCK):
+    if (list(trade.columns) != list(PAIRS) or not trade.index.equals(clock)
             or not np.isfinite(trade.values).all() or allocation.shape != (len(PAIRS), len(grid.buses))):
         raise ValueError("Misaligned boundary schedule")
     exterior = trade.to_numpy() @ allocation
@@ -95,20 +103,30 @@ def setup(market, mode, reference=REFERENCE, data=Path("data")):
     if (report["march_comparison_sha256"] != proof or report["boundary_trade"] != evidence
             or report["forecast_eligible"] or set(report["cases"]) != set(CASES)):
         raise ValueError("Different market replay")
+    return schedules_for_market(market, mode, reference, model, trade, report, CLOCK, COUNTRIES,
+                                {"purpose": "historical_development_only", "march_comparison_sha256": proof})
+
+
+def schedules_for_market(market, mode, reference, model, trade, report, clock, countries, identity):
     case = "reference" if mode == "reference" else "network"
     files = report["cases"][case]["files"]
     solution = read_tables(market/case, files)
     imports = allocate(trade, model[0], CASES[case])
-    checks = audit(solution, model, model[2], external_imports=imports)
+    checks = audit(solution, model, model[2], clock=clock, external_imports=imports)
     folder = reference/"joint"
-    if _sha256(folder/"grid_branches.csv") != GRID_HASH:
+    branch_hash = _sha256(folder/"grid_branches.csv")
+    if clock.equals(CLOCK) and branch_hash != GRID_HASH:
         raise ValueError("Different archived grid")
-    grid = _network(json.loads((folder/"summary.json").read_bytes()), CLOCK, countries=COUNTRIES)
+    grid = _network(json.loads((folder/"summary.json").read_bytes()), clock, countries=countries)
     archived = pd.read_csv(folder/"grid_branches.csv", float_precision="round_trip", index_col="branch")
+    if structure(archived) != STRUCTURE or not pd.to_datetime(archived.utc_start, utc=True).eq(clock[48]).all():
+        raise ValueError("Changed grid topology, geography, ratings or sample time")
+    if not clock.equals(CLOCK):
+        identity = {**identity, "march_grid_sha256": GRID_HASH, "grid_structure_sha256": STRUCTURE}
     _crossings(grid, archived)
     weights = bus_weights(grid).reindex(grid.buses.index, fill_value=0.)
     cuts, allocation = placement(grid, weights, mode)
-    exterior = injections(grid, trade[list(PAIRS)] * (case != "reference"), allocation)
+    exterior = injections(grid, trade[list(PAIRS)] * (case != "reference"), allocation, clock=clock)
     if imports is not None and not np.allclose(exterior.sum(axis=1), imports.sum(axis=1), atol=1e-6, rtol=0):
         raise ValueError("Unmatched market and network boundary")
     # Keep the offer order and round-trip precision of the prior constrained dispatch.
@@ -117,17 +135,17 @@ def setup(market, mode, reference=REFERENCE, data=Path("data")):
     balances = solution["balance"].groupby("utc_start", sort=False)
     outside = grid.buses.area.isin(OUTSIDE).to_numpy()
     schedules = []
-    for t, change in zip(CLOCK, exterior, strict=True):
+    for t, change in zip(clock, exterior, strict=True):
         offers = records.get_group(t).copy()
         offers["generation_mw"] = solution["dispatch"].loc[t, offers.offer].to_numpy()
         balance = balances.get_group(t).set_index("area", verify_integrity=True)
         original = _original(grid, offers, balance, weights=weights)
         schedules.append(combine(original, change, outside))
-    spec = {"schema_version": 1, "forecast_eligible": False, "purpose": "historical_development_only",
-            "case": mode, "market_case": case, "quarters": len(CLOCK), "market_files": files,
-            "grid_sha256": GRID_HASH, "march_comparison_sha256": proof, "market_checks": checks,
+    spec = {"schema_version": 1, "forecast_eligible": False, **identity,
+            "case": mode, "market_case": case, "quarters": len(clock), "market_files": files,
+            "grid_sha256": branch_hash, "market_checks": checks,
             "buses": len(grid.buses), "branches": len(grid.branches), "exterior_sha256": array_digest(exterior),
-            "solver": "highspy-simplex", "threads": 1, "clock_start": CLOCK[0].isoformat(),
+            "solver": "highspy-simplex", "threads": 1, "clock_start": clock[0].isoformat(),
             "crossings": {k: int(abs(v).sum()) for k, v in cuts.items()},
             "active_exterior_buses": {z: int((exterior[:, grid.buses.area.eq(z)] != 0.).any(axis=0).sum())
                                       for z in sorted(OUTSIDE)}}

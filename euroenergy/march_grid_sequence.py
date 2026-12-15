@@ -70,17 +70,19 @@ def generate(output, case="reference", runs=RUNS, archive=ARCHIVE, reference=REF
     write_sequence(output, grid, cuts, schedules, report)
 
 
-def write_sequence(output, grid, cuts, schedules, report):
-    """Solve and retain both optimizer vectors for each quarter of the March study."""
-    if report["quarters"] != len(study.CLOCK) or len(schedules) != len(study.CLOCK):
-        raise ValueError("Incomplete March sequence")
+def write_sequence(output, grid, cuts, schedules, report, *, clock=study.CLOCK):
+    """Solve and retain both optimizer vectors for each quarter of a frozen week."""
+    if (len(clock) != 672 or report["quarters"] != len(clock) or len(schedules) != len(clock)
+            or report["clock_start"] != clock[0].isoformat() or not clock.is_unique
+            or not (clock[1:]-clock[:-1] == study.CLOCK[1]-study.CLOCK[0]).all()):
+        raise ValueError("Incomplete or misaligned grid sequence")
     output.mkdir(parents=True, exist_ok=False)
     routing = GridRouting(grid)
     started = perf_counter()
     seq = DispatchSequence(grid, schedules[0])
     report.update(version=seq.version, construction_seconds=perf_counter()-started)
     solutions = []
-    for i, (stamp, powers) in enumerate(zip(study.CLOCK, schedules, strict=True)):
+    for i, (stamp, powers) in enumerate(zip(clock, schedules, strict=True)):
         x, dual, metrics = seq.solve(powers)
         flow, actions = seq.split(x)
         review = verify(flow, actions, powers, routing, cuts)

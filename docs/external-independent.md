@@ -61,3 +61,50 @@ python -m euroenergy.external_validation_load --audit "$work/winter-italian-load
 python -m euroenergy.external_validation_sources --audit-inputs winter_trade --output "$work/winter-inputs-01.json"
 python -m scripts.run_independent_replay --window winter_trade --case national-eur --output "$work/controls-01"
 ```
+
+## Boundary measurements
+
+The [January source comparison](benchmarks/external-independent-winter-bilateral-2026.json) checks 11 commercial imports on all 672 replay quarters, independent of the unavailable Italian calibration loads. It uses reporting-country signs and checks reciprocal series where available. Pooled differences weight each matched interval equally at the coarser native resolution on its link. The observed mean absolute difference was **1.24 MW** against 2,856 A09 day-ahead schedules and **205.65 MW** against 2,855 A11 meter intervals. Only Kosovo–Albania and Montenegro–Albania exceeded 1 MW against schedules. These figures compare sources and cannot establish grid model performance.
+
+Both weeks have observations on all eight primary and six neighboring physical borders. For the other three commercial borders, the January A11 Malta-to-Sicily series lacks 23 January 20:45–21:00 UTC. That missing direction excludes the net quarter. An HTTP 599 error affected the January Albania-to-Kosovo schedule and the July Sicily-to-Malta meter. Their second attempts succeeded. The scripts keep these validation observations separate from the position inputs.
+
+```powershell
+python -m euroenergy.external_validation_sources --borders both --attempt 1
+python -m euroenergy.external_validation_sources --borders both --attempt 2
+foreach ($season in 'winter', 'summer') {
+    python -m euroenergy.external_validation_sources --audit-borders "${season}_trade" --attempt 2 --output "$work/$season-borders-01.json"
+}
+python -m euroenergy.external_validation_market --window winter_trade --reference "$work/controls-01/winter_trade" --sources --output "$work/winter-bilateral-01.json"
+```
+
+## Summer market comparison
+
+**Keep the joint reference for this experiment.** On 20–26 July, adding the eight Albanian and Ukrainian commercial positions lowered simulated shortages by 9.561 GWh. Price MAE increased by €0.0766/MWh, which fails a prespecified guard. The missing January inputs independently preclude accepting the change. These retrospective prices use observed inputs and do not estimate the error of the DE–LU forecast.
+
+The [July load audit](benchmarks/external-independent-summer-inputs-2026.json) verified the seven Italian zones and all Nordic loads over 1,344 quarters. The July Norwegian capture had 12 HTTP 599 errors. The next attempt recovered 11 documents and the third recovered NO1 load. Energinet delivered both settlement weeks after HTTP 429 responses. From 13 July 00:00 to 27 July 00:00 UTC, Energy-Charts returned HTTP 400 for Albania's `public_power` and `cbet` and HTTP 404 for Ukraine's `public_power`. The control used the same internal countries as in January. The [July boundary audit](benchmarks/external-independent-summer-bilateral-2026.json) measured mean absolute differences of 1.93 MW against A09 and 137.20 MW against A11, each over 2,856 complete intervals.
+
+The [control comparison](benchmarks/external-independent-summer-controls-2026.json) and [two market runs](benchmarks/external-independent-summer-market-2026.json) cover 25,536 prices across 38 zones, 11,424 spreads across 17 pairs, 196,744 country and fuel observations and 18,144 free exchanges on 27 links. All errors are mean absolute errors. Prices and spreads are in €/MWh. The final column measures artificial supply and absorption separately.
+
+| Market case | Price | Spread | Generation (MW) | Exchange (MW) | Unserved (MWh) | Supply / absorption (MWh) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 33-area national | 58.276 | 15.299 | 278.784 | 1,089.221 | 103,121.875 | 0 / 96.7 |
+| 47-area joint reference | 55.620 | 15.889 | 281.633 | 1,102.590 | 103,121.875 | 0 / 96.7 |
+| Eight network positions | 55.697 | 15.888 | 281.480 | 1,105.662 | 93,561.035 | 0 / 96.7 |
+| All eleven positions | 55.713 | 15.891 | 281.723 | 1,105.676 | 93,561.035 | 0 / 96.7 |
+
+The network case reduced Moldova's shortfall from 9,870.50 to 338.00 MWh, removed 33.58 MWh in Montenegro and introduced 5.24 MWh in Kosovo. Ireland and Switzerland still accounted for 65,627.55 and 27,590.245 MWh respectively. A separate calculation reproduced the deficits for the three markets with fixed exchanges from their demand, available capacity and trade bounds.
+
+The two original control workflows took 48.10 and 62.53 seconds. Re-clearing each of the three fixed-input markets took 9.42–10.64 seconds per case. The latter timings exclude input preparation and scorecards. All nine pairs of market exports matched. Maximum absolute market-balance error stayed below 0.000001 MW.
+
+```powershell
+$ref = "$work/controls-01/summer_trade"
+python -m euroenergy.external_validation_sources --audit-inputs summer_trade --output "$work/summer-inputs-01.json"
+foreach ($case in 'national-eur', 'joint', 'compare') {
+    python -m scripts.run_independent_replay --window summer_trade --case $case --output "$work/controls-01"
+}
+python -m euroenergy.external_validation_market --window summer_trade --reference $ref --sources --output "$work/summer-bilateral-01.json"
+foreach ($run in '01', '02') {
+    python -m euroenergy.external_validation_market --window summer_trade --reference $ref --output "$work/summer-run-$run"
+}
+python -m euroenergy.external_validation_market --window summer_trade --reference $ref --runs "$work/summer-run-01" "$work/summer-run-02" --output "$work/summer-verification.json"
+```

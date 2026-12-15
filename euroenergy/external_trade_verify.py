@@ -17,7 +17,7 @@ from euroenergy.sources import _sha256
 from euroenergy.swiss_restart_replay import read_tables
 
 
-def native_values(raw, partner, minutes):
+def native_values(raw, partner, minutes, *, clock=CLOCK):
     """Expand a reporter directly from the hourly or quarter-hourly Unix clock, without interpolation."""
     blocks = [r["data"] for r in raw["countries"] if TRADE_NAMES.get(r["name"]) == partner]
     seconds = np.asarray(raw["unix_seconds"])
@@ -25,7 +25,7 @@ def native_values(raw, partner, minutes):
             or seconds.dtype.kind not in "iu" or not np.all(np.diff(seconds) == 60*minutes)):
         raise ValueError("Invalid native commercial file")
     index = pd.to_datetime(seconds, unit="s", utc=True)
-    values = pd.Series(blocks[0], index=index, dtype=float).reindex(CLOCK[::minutes//15])
+    values = pd.Series(blocks[0], index=index, dtype=float).reindex(clock[::minutes//15])
     if not np.isfinite(values).all():
         raise ValueError("Missing native import")
     return np.repeat(values.to_numpy()*1000., minutes//15)
@@ -106,9 +106,23 @@ def verify(first, second, output, data=Path("data"), reference=REFERENCE, attemp
     for report in reports:
         if (set(report["cases"]) != set(CASES) or any(report[k] != v for k, v in header.items())):
             raise ValueError("Unmatched market evidence or scope")
+    verified = verify_cases(first, second, reports, reference, model, obs, direct, CASES, CLOCK)
+    counts = {kind: sum(v[kind]["count"] for v in comparison.values()) for kind in ("A09", "A11")}
+    results = {"schema_version": 1, "purpose": header["purpose"], "forecast_eligible": False,
+               "replay_sha256": [_sha256(f/"replay.json") for f in (first, second)],
+               "matching_market_exports": 3*len(CASES), "native_reporters": len(evidence["matching_reporters"]),
+               "native_comparisons": counts, "cases": verified}
+    with output.open("x", encoding="utf-8", newline="\n") as out:
+        json.dump(results, out, indent=2, allow_nan=False)
+        out.write("\n")
+
+
+def verify_cases(first, second, reports, reference, model, obs, direct, cases, clock):
+    if first.samefile(second) or len(reports) != 2 or any(set(r["cases"]) != set(cases) for r in reports):
+        raise ValueError("Require two separate market runs with the intended cases")
     verified = {}
-    for case, partners in CASES.items():
-        imports = pd.DataFrame(0., index=CLOCK, columns=model[0].columns)
+    for case, partners in cases.items():
+        imports = pd.DataFrame(0., index=clock, columns=model[0].columns)
         for (area, partner), values in direct.items():
             if partner in partners:
                 imports[area] += values
@@ -123,21 +137,14 @@ def verify(first, second, output, data=Path("data"), reference=REFERENCE, attemp
             solution = read_tables(folder/case, row["files"])
             if case == "reference" and _control(reference/"joint", solution) != report["control_differences"]:
                 raise ValueError("Changed original market")
-            result = assess(solution, model, obs, imports if partners else None)
+            result = assess(solution, model, obs, imports if partners else None, clock=clock)
             if any(row[k] != v for k, v in result.items()):
                 raise ValueError("Unreproduced market replay metrics")
             tables.append(solution)
             runtimes.append(row["solve_seconds"])
         validate_metrics(tables[0], obs, model[1], row)
         verified[case] = {"solve_seconds": runtimes, "input_deficits": shortages(model, tables[0]["balance"], imports)}
-    counts = {kind: sum(v[kind]["count"] for v in comparison.values()) for kind in ("A09", "A11")}
-    results = {"schema_version": 1, "purpose": header["purpose"], "forecast_eligible": False,
-               "replay_sha256": [_sha256(f/"replay.json") for f in (first, second)],
-               "matching_market_exports": 3*len(CASES), "native_reporters": len(evidence["matching_reporters"]),
-               "native_comparisons": counts, "cases": verified}
-    with output.open("x", encoding="utf-8", newline="\n") as out:
-        json.dump(results, out, indent=2, allow_nan=False)
-        out.write("\n")
+    return verified
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1005 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+  "window": {
+    "role": "independent",
+    "calibration_start": "2026-01-12T00:00Z",
+    "start": "2026-01-19T00:00Z",
+    "end_exclusive": "2026-01-26T00:00Z"
+  },
+  "forecast_eligible": false,
+  "usage": "source_comparison_only",
+  "national_control_sha256": "8a1ed0fdcb4afbefd8038615720de0225cfce2a5e289af27addac711ee4119c4",
+  "commercial": {
+    "schema_version": 1,
+    "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+    "usage": "historical_reconstruction",
+    "source_unit": "GW",
+    "unit": "MW",
+    "positive": "import_into_model",
+    "forecast_eligible": false,
+    "publication_history_verified": false,
+    "original_publication_utc": null,
+    "manifest_sha256": "4460503c681f361004d1452e859ed4f4829fed78b6c4c6c577c0bc31d612a0bb",
+    "matching_reporters": {
+      "cbet/BG.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "BG",
+        "local_file_time_utc": "2026-12-15T11:48:11.724986+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "bg",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Greece",
+          "North Macedonia",
+          "Romania",
+          "Serbia",
+          "Turkey",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "d159102564ce519e856590bfeda53144114ea5e85e6bc146dddc353aacd29596",
+        "source_id": "cbet/BG.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/GR.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "GR",
+        "local_file_time_utc": "2026-12-15T11:52:50.728354+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "gr",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Albania",
+          "Bulgaria",
+          "Italy",
+          "North Macedonia",
+          "Turkey",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "9a4411d7c370b4b5f5e8c39a934cebb5df45dda85921ecaec9573258be3c8e0d",
+        "source_id": "cbet/GR.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/HU.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "HU",
+        "local_file_time_utc": "2026-12-15T11:53:59.525856+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "hu",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Austria",
+          "Croatia",
+          "Romania",
+          "Serbia",
+          "Slovakia",
+          "Slovenia",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "c4604e5524bd7fa31b7d8ac6d355cc5498934d97351f35a6355fff54def8024b",
+        "source_id": "cbet/HU.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/IT.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "IT",
+        "local_file_time_utc": "2026-12-15T11:54:54.879764+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "it",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Austria",
+          "France",
+          "Greece",
+          "Malta",
+          "Montenegro",
+          "Slovenia",
+          "Switzerland",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "aa55337f1e78abd6cbea1870ab42acfe3350c168e1e447bb658568a74ccc5a5f",
+        "source_id": "cbet/IT.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/MD.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "MD",
+        "local_file_time_utc": "2026-12-15T11:56:58.847448+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 60,
+        "notice_sha256": null,
+        "observed_points": 336,
+        "parameters": {
+          "country": "md",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Romania",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "eec4ec747e90735a98c0c14bda1abd35d703d3886fe30101d8b872fcca26a6a3",
+        "source_id": "cbet/MD.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/ME.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "ME",
+        "local_file_time_utc": "2026-12-15T11:57:29.754773+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 60,
+        "notice_sha256": null,
+        "observed_points": 336,
+        "parameters": {
+          "country": "me",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Albania",
+          "Bosnia-Herzegovina",
+          "Italy",
+          "Kosovo",
+          "Serbia",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "d380e11d478ddbe27f070e406709dd395a92788f7686fb43b5f4cf11fa630422",
+        "source_id": "cbet/ME.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/PL.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "PL",
+        "local_file_time_utc": "2026-12-15T11:59:33.960521+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "pl",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Czech Republic",
+          "Germany",
+          "Lithuania",
+          "Slovakia",
+          "Sweden",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "144c268035f21055a1f64947a2ee239979e52b09be201bda6a14155ea304c33d",
+        "source_id": "cbet/PL.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/RO.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "RO",
+        "local_file_time_utc": "2026-12-15T12:00:36.776956+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "ro",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Bulgaria",
+          "Hungary",
+          "Moldova",
+          "Serbia",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "696d2460eb9ea26dad1bb0c5aae1182e2dec32407751a21167681e828ff2a7f0",
+        "source_id": "cbet/RO.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/SK.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "SK",
+        "local_file_time_utc": "2026-12-15T12:02:39.735551+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "sk",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Czech Republic",
+          "Hungary",
+          "Poland",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "c81387c1d2ad9006a7353d79c8606c64511cdc218525f1648c6a0e88879cd53c",
+        "source_id": "cbet/SK.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/XK.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "XK",
+        "local_file_time_utc": "2026-12-15T12:03:41.791283+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 60,
+        "notice_sha256": null,
+        "observed_points": 336,
+        "parameters": {
+          "country": "xk",
+          "end": "2026-01-26T00:00Z",
+          "start": "2026-01-12T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Albania",
+          "Montenegro",
+          "North Macedonia",
+          "Serbia",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "94e0b6e1e01781294242a6d83f2d246f748223fc8cb6f1dba46e6e3adf6a7c77",
+        "source_id": "cbet/XK.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      }
+    },
+    "largest_country_rounding_mw": 2.0,
+    "links": {
+      "BG--TR": {
+        "reporter": "BG",
+        "partner": "TR",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "8485904a48e0648362ec3a8b96ace0b6699bc81df180e5d05a7cd1e89d62046e",
+        "net_import_mwh": 19812.0,
+        "gross_absolute_mwh": 19812.0,
+        "import_mwh": 19812.0,
+        "export_mwh": -0.0
+      },
+      "GR--TR": {
+        "reporter": "GR",
+        "partner": "TR",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "a8c5c72d211f5af740467894524a87f43e45c7694753f263d4fd1d2c7816750f",
+        "net_import_mwh": 9834.0,
+        "gross_absolute_mwh": 9834.0,
+        "import_mwh": 9834.0,
+        "export_mwh": -0.0
+      },
+      "GR--AL": {
+        "reporter": "GR",
+        "partner": "AL",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "f7ddf6776b229209404340c8ea88f410d4c0c3e1802374c081b18ba27ed41233",
+        "net_import_mwh": 24435.0,
+        "gross_absolute_mwh": 27011.0,
+        "import_mwh": 25723.0,
+        "export_mwh": 1288.0
+      },
+      "XK--AL": {
+        "reporter": "XK",
+        "partner": "AL",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "4c7905bb4a94427170bd8f29c88b526b158ae633b93252a9a022b9e16cb1d488",
+        "net_import_mwh": 52264.0,
+        "gross_absolute_mwh": 52264.0,
+        "import_mwh": 52264.0,
+        "export_mwh": -0.0
+      },
+      "ME--AL": {
+        "reporter": "ME",
+        "partner": "AL",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "b912c93b785a0e2ccf1c9b5c6dee24c03d77624872e33b7130cdb41e1f8954fb",
+        "net_import_mwh": 21385.0,
+        "gross_absolute_mwh": 22563.0,
+        "import_mwh": 21974.0,
+        "export_mwh": 589.0
+      },
+      "IT-Sicily--MT": {
+        "reporter": "IT",
+        "partner": "MT",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "6b0a3bb77b2cb36a2eebf90f8ace12b4b0d86c0fbca19f57c063e3cd3c8303b4",
+        "net_import_mwh": -25212.75,
+        "gross_absolute_mwh": 25212.75,
+        "import_mwh": 0.0,
+        "export_mwh": 25212.75
+      },
+      "MD--UA-IPS": {
+        "reporter": "MD",
+        "partner": "UA",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "f01fcf90cc87a26801367d5ce55178087145fca51588c4d13d68c2dc27d170fd",
+        "net_import_mwh": -3802.0,
+        "gross_absolute_mwh": 3802.0,
+        "import_mwh": 0.0,
+        "export_mwh": 3802.0,
+        "reciprocal_reporter": "UA"
+      },
+      "PL--UA-IPS": {
+        "reporter": "PL",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "4d76522a6b3fa228ef052a86ea52c585bac0dc79f080850bc315ca4a914be41e",
+        "net_import_mwh": -32084.0,
+        "gross_absolute_mwh": 32084.0,
+        "import_mwh": 0.0,
+        "export_mwh": 32084.0,
+        "reciprocal_reporter": "UA"
+      },
+      "RO--UA-IPS": {
+        "reporter": "RO",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "ee43146f1a564c9d2155b8351a5fe3981680d54a27c17de67901b62bee728393",
+        "net_import_mwh": -50470.0,
+        "gross_absolute_mwh": 50470.0,
+        "import_mwh": 0.0,
+        "export_mwh": 50470.0,
+        "reciprocal_reporter": "UA"
+      },
+      "SK--UA-IPS": {
+        "reporter": "SK",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "eb738eb1a7267d074daa15a6ebfa9b2b513d2cc5c50839579a9afe37fc34105b",
+        "net_import_mwh": -40957.0,
+        "gross_absolute_mwh": 40957.0,
+        "import_mwh": 0.0,
+        "export_mwh": 40957.0,
+        "reciprocal_reporter": "UA"
+      },
+      "HU--UA-IPS": {
+        "reporter": "HU",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "902f4744f950b38c57749e0b65051cfa610ca488c2c4b8b79847e8ba856a7d26",
+        "net_import_mwh": -102884.0,
+        "gross_absolute_mwh": 102884.0,
+        "import_mwh": 0.0,
+        "export_mwh": 102884.0,
+        "reciprocal_reporter": "UA"
+      }
+    }
+  },
+  "net_missing_utc": {
+    "A11-IT-Sicily--MT": [
+      [
+        "2026-01-23T20:45:00+00:00",
+        "2026-01-23T21:00:00+00:00"
+      ]
+    ]
+  },
+  "receipts": {
+    "1": "e6291a924684b21254341e1a7a0e454049e8d658ffe07690f6794c106bea0bfe",
+    "2": "9e645d31ae3915365397190c50227aa19d9d45e5e225662e16d593c1c7f20925"
+  },
+  "failures": {
+    "A09-AL-to-XK": [
+      "HTTP 599"
+    ]
+  },
+  "directions": {
+    "A11-BG-to-TR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d24bcb4f9032407354dc54371a86fcd624e07ae5419a0629046fc664c512ff15",
+      "missing_utc": []
+    },
+    "A11-TR-to-BG": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "4a75a581412ae1e1e88b1064d34a30388d0c06aa05c61832ce125688016c8847",
+      "missing_utc": []
+    },
+    "A09-BG-to-TR": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "de5940e07ba279fc610a285a4f7f7a2e4d9bbacd4fe1a041a11fbeebccf1b92b",
+      "missing_utc": []
+    },
+    "A09-TR-to-BG": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "7fb4156451ed35dfe5e7705532aaac953885b56d8fffb4d44084404826b02a2d",
+      "missing_utc": []
+    },
+    "A11-GR-to-TR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d775eadb7867af0e7e66da2dc712949788ea004d1e4516c1d502b01d6f5efd9f",
+      "missing_utc": []
+    },
+    "A11-TR-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "cf8a3e729aaf4cdd4a0addf45dd39e69bce6def7e2634ddfc88557dcbc39bfa2",
+      "missing_utc": []
+    },
+    "A09-GR-to-TR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "a0147d594fa3798fdebe5fef349e1475bcf6ab69496a42eb872277e327a2aa86",
+      "missing_utc": []
+    },
+    "A09-TR-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "71c633dff2b3ba676de5ffcbe95ab19afb2fc9dad795d4adefae6df78d794dfc",
+      "missing_utc": []
+    },
+    "A11-GR-to-AL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "c4b4a3fea141b7e2bfe8324851ae9727856136bb5190c9616293246946709b5a",
+      "missing_utc": []
+    },
+    "A11-AL-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "afeed2e659b328eb01f32dcd7e9e2612e76fe3e8c9dc87f92626b275fe7c061c",
+      "missing_utc": []
+    },
+    "A09-GR-to-AL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "4fbddb42b540d518edbbb5279bdca118e806723944bff947de9d56610083f1d2",
+      "missing_utc": []
+    },
+    "A09-AL-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "96fb1dafeb541f7c44251185b5fd3357498aa8ea3417855db4a2147ae2754120",
+      "missing_utc": []
+    },
+    "A11-XK-to-AL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-AL-to-XK": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "3ec2d33d33d727968c9b0e9040af29d535d78058674780fec2eba8bb648b522c",
+      "missing_utc": []
+    },
+    "A09-XK-to-AL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "9f04f77c1d5b8e3fbae2d7b4fc8e24bbb31ac3267d5ddd9e1071545aaa117df9",
+      "missing_utc": []
+    },
+    "A09-AL-to-XK": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "0efe368829d2be3cb3a09a38a6a846bbbe40cb44ab691dbe935d7f46ddf4ec29",
+      "missing_utc": []
+    },
+    "A11-ME-to-AL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-AL-to-ME": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "a22b69d9bb9f5b784d91cc9b35fcdbd534d8429df56ca0406ca2fd36ad0fb666",
+      "missing_utc": []
+    },
+    "A09-ME-to-AL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "09c6b7edd2d5aa189f55c08f7c3309d5c294abac1978505e8518829a4b22bb49",
+      "missing_utc": []
+    },
+    "A09-AL-to-ME": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "dcd9db39c1bb096feda6624c5639bc7536f317528da899887668774e82286866",
+      "missing_utc": []
+    },
+    "A11-IT-Sicily-to-MT": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "5e82cac08fec9b61c49124acadc7ea203d92f82e77940985f269be87692df4af",
+      "missing_utc": []
+    },
+    "A11-MT-to-IT-Sicily": {
+      "native_minutes": 15,
+      "native_intervals": 671,
+      "normalized_mw_sha256": "5edbf25fc63ee17a3838922aacb049c7272cf94d71e01858dd490079a50e95db",
+      "missing_utc": [
+        [
+          "2026-01-23T20:45:00+00:00",
+          "2026-01-23T21:00:00+00:00"
+        ]
+      ]
+    },
+    "A09-IT-Sicily-to-MT": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "6819008a8bcc45318654b26bb3838107bf0679541483f8c949d177f597c8a883",
+      "missing_utc": []
+    },
+    "A09-MT-to-IT-Sicily": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+      "missing_utc": []
+    },
+    "A11-MD-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "20f773f9537bd96bbca79421cdc0dc6be540e10e3d5adb557bb51fba2a49f2c5",
+      "missing_utc": []
+    },
+    "A11-UA-IPS-to-MD": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A09-MD-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "52185a997f36d6b770e446b98c91919ae0ef090a83547aa38fca70774d751e4e",
+      "missing_utc": []
+    },
+    "A09-UA-IPS-to-MD": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-PL-to-UA-IPS": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "d7fe8ea078f09c3db7381ea7ee47a98d72bc5b38dd696fabcacca7923671e37f",
+      "missing_utc": []
+    },
+    "A11-UA-IPS-to-PL": {
+      "native_minutes": 15,
+      "native_intervals": 672,
+      "normalized_mw_sha256": "745b1bb2a36252ce35f480937172f06b8a24f4293b895191590df1fcb11f465a",
+      "missing_utc": []
+    },
+    "A09-PL-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "8ec3ee40cda602098e6cb089469e99bee5f49df55f9e52e821c7fa6bc32b1b3a",
+      "missing_utc": []
+    },
+    "A09-UA-IPS-to-PL": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-RO-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "655c527da072f330e255f58f810dc12da2309bde15a852bc2d9e80c1393d30e3",
+      "missing_utc": []
+    },
+    "A11-UA-IPS-to-RO": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "cd523f8a1a2104c01ba75b70460238dcc2799b5de641d3e5188d2c1fc23f9bf6",
+      "missing_utc": []
+    },
+    "A09-RO-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "5ba1cc1cfa81ebbac4bac236f3c6eb01ed2fa76151de259b4c8b42095e09e827",
+      "missing_utc": []
+    },
+    "A09-UA-IPS-to-RO": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-SK-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "c67e87b7346c8fbbe3e5b291b8eadb82f08383edb60ab557c776c62ae39fbde7",
+      "missing_utc": []
+    },
+    "A11-UA-IPS-to-SK": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A09-SK-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "16fc349defdf14506b1fbcd0fae4f4e4e804454f6b7cfb023f6638212c4cc9bd",
+      "missing_utc": []
+    },
+    "A09-UA-IPS-to-SK": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-HU-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "5c02f8ae14556e66d374430efc07512c6ae99f622a06e4eb250a2bd63952b767",
+      "missing_utc": []
+    },
+    "A11-UA-IPS-to-HU": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d27f6479837c6ff5276c75ff6b60858401ad321dafd62bf4e75df5191b3bffcb",
+      "missing_utc": []
+    },
+    "A09-HU-to-UA-IPS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "644091e7fcd1e7f4297cfeacbd04bc019de2128172044068fa7337b33d082069",
+      "missing_utc": []
+    },
+    "A09-UA-IPS-to-HU": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-BG-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    },
+    "A11-GR-to-BG": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "85a113ccbfbcf1537fa827ff33fba7f0befdb3ba41e6ae590b665f34df95b64c",
+      "missing_utc": []
+    },
+    "A11-BG-to-RO": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "81134a7cb272186cd4de61e6bf0c3b8e9d2a81f986e0d306fefb7a64088e60fe",
+      "missing_utc": []
+    },
+    "A11-RO-to-BG": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "a062f6c3cc09a3a6c0811225b781fd4404c448da3a2908a8d9b87e3bb13b8645",
+      "missing_utc": []
+    },
+    "A11-GR-to-IT-South": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d6ce2fa31aa72d41479abf89ce49c818eb299d3d77833a7f72cdc64b223f985f",
+      "missing_utc": []
+    },
+    "A11-IT-South-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "28dd2d4223a11e8098e4ebc77d95c838175f884226a2e7d3d0df1bc20097e6d9",
+      "missing_utc": []
+    },
+    "A11-BG-to-RS": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "01d99f856ee894db7bbc7af90eb78c1356ad615eada14ff5fe09c92ef4a4d9f3",
+      "missing_utc": []
+    },
+    "A11-RS-to-BG": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "47df02e7e6eb72ee61bbdb25723af142d6f711f5bb6e2a6c155c67bb8fe80d14",
+      "missing_utc": []
+    },
+    "A11-BG-to-MK": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "a82e7fb07f26965e25c36df0fe8477bc2b9009012e855f8302aae59c7780bbb0",
+      "missing_utc": []
+    },
+    "A11-MK-to-BG": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "c2f5bd0f8408f7130fece4d218f88a3dadff4643775bf3ccc342f67714d1ca2f",
+      "missing_utc": []
+    },
+    "A11-GR-to-MK": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "8daf749a46faae042dea11975bbfdf47fa0e924f39614d581e7f5beebe7fa8cc",
+      "missing_utc": []
+    },
+    "A11-MK-to-GR": {
+      "native_minutes": 60,
+      "native_intervals": 168,
+      "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+      "missing_utc": []
+    }
+  },
+  "commercial_vs_observations": {
+    "BG--TR": {
+      "A09": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 174.07142857142858,
+        "bias_mw": -174.07142857142858,
+        "maximum_mw": 351.6,
+        "above_one_mw": 168
+      }
+    },
+    "GR--TR": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 122.6547619047619,
+        "bias_mw": 122.6547619047619,
+        "maximum_mw": 314.0,
+        "above_one_mw": 168
+      }
+    },
+    "GR--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 178.57377976190477,
+        "bias_mw": 167.9105416666667,
+        "maximum_mw": 528.202,
+        "above_one_mw": 168
+      }
+    },
+    "XK--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 10.057261904761905,
+        "bias_mw": 7.106666666666667,
+        "maximum_mw": 101.63,
+        "above_one_mw": 52
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 159.04749999999999,
+        "bias_mw": -155.24169047619048,
+        "maximum_mw": 332.08799999999997,
+        "above_one_mw": 168
+      }
+    },
+    "ME--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 11.071428571428571,
+        "bias_mw": -3.988095238095238,
+        "maximum_mw": 127.0,
+        "above_one_mw": 74
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 92.55689285714286,
+        "bias_mw": -58.09784523809524,
+        "maximum_mw": 330.49,
+        "above_one_mw": 168
+      }
+    },
+    "IT-Sicily--MT": {
+      "A09": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 15,
+        "count": 671,
+        "mae_mw": 14.625931445603577,
+        "bias_mw": 9.89865871833085,
+        "maximum_mw": 225.0,
+        "above_one_mw": 536
+      }
+    },
+    "MD--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 344.9642857142857,
+        "bias_mw": 344.9642857142857,
+        "maximum_mw": 752.0,
+        "above_one_mw": 168
+      }
+    },
+    "PL--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 212.83169642857143,
+        "bias_mw": 197.96770833333332,
+        "maximum_mw": 593.1,
+        "above_one_mw": 672
+      }
+    },
+    "RO--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 583.3675595238095,
+        "bias_mw": -583.3675595238095,
+        "maximum_mw": 940.25,
+        "above_one_mw": 168
+      }
+    },
+    "SK--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 498.13154761904764,
+        "bias_mw": 498.13154761904764,
+        "maximum_mw": 866.45,
+        "above_one_mw": 168
+      }
+    },
+    "HU--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 6.767073673905716e-16,
+        "bias_mw": 6.767073673905716e-16,
+        "maximum_mw": 1.1368683772161603e-13,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 431.7406919642857,
+        "bias_mw": -431.6963854166667,
+        "maximum_mw": 1029.09,
+        "above_one_mw": 168
+      }
+    }
+  }
+}

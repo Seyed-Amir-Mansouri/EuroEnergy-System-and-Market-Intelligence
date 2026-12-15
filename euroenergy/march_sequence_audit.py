@@ -65,20 +65,20 @@ def score(table, meters):
             "solver_seconds": float(sum(r["seconds"] for r in table))}
 
 
-def pair(first, second, spec):
+def pair(first, second, spec, *, clock=CLOCK):
     if first.samefile(second):
         raise ValueError("Require two separate solver runs")
     data = [json.loads((p/"summary.json").read_bytes()) for p in (first, second)]
     for p, report in zip((first, second), data, strict=True):
-        if (any(report[k] != v for k, v in spec.items()) or len(report["solutions"]) != len(CLOCK)
-                or {f.name for f in p.glob("*.npz")} != {f"{i:03}.npz" for i in range(len(CLOCK))}
+        if (any(report[k] != v for k, v in spec.items()) or len(report["solutions"]) != len(clock)
+                or {f.name for f in p.glob("*.npz")} != {f"{i:03}.npz" for i in range(len(clock))}
                 or report["points_digest"] != digest([r["point_sha256"] for r in report["solutions"]])
                 or not report["version"] or not np.isfinite(report["wall_seconds"])
                 or not 0 < report["construction_seconds"] <= report["wall_seconds"]):
             raise ValueError("Different week, case or solver scope")
         for i, row in enumerate(report["solutions"]):
             if (not np.isfinite(row["seconds"]) or row["seconds"] <= 0 or row["iterations"] < 0
-                    or row["utc_start"] != CLOCK[i].isoformat() or _sha256(p/f"{i:03}.npz") != row["file_sha256"]):
+                    or row["utc_start"] != clock[i].isoformat() or _sha256(p/f"{i:03}.npz") != row["file_sha256"]):
                 raise ValueError("Invalid runtime, chronology or grid checkpoint")
     a, b = data
     if (a["version"] != b["version"] or a["points_digest"] != b["points_digest"]

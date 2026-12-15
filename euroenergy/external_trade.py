@@ -149,16 +149,22 @@ def validation(data, attempts):
                  "failures": failures, "documents": rows}
 
 
-def compare(trade, evidence, actual, sources):
+def compare(trade, evidence, actual, sources, *, partial=False):
     comparisons = {}
     for pair in BORDERS:
         label = "--".join(pair)
         rows = {}
         for kind in ("A09", "A11"):
             d = sources["documents"]
+            if partial and actual[kind, pair].isna().all():
+                rows[kind] = {"comparison_minutes": None, "count": 0, "mae_mw": None}
+                continue
             minutes = max(evidence["links"][label]["native_minutes"],
                           *(d[f"{kind}-{a}-to-{b}"]["native_minutes"] for a, b in (pair, pair[::-1])))
             diff = common_intervals(trade[pair], actual[kind, pair], minutes)
+            if partial and diff.empty:
+                rows[kind] = {"comparison_minutes": minutes, "count": 0, "mae_mw": None}
+                continue
             if diff.empty:
                 raise ValueError("No matching native observations")
             rows[kind] = {"comparison_minutes": minutes, "count": len(diff),

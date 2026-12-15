@@ -39,10 +39,24 @@ def read_external_plan(path=PLAN):
 COVERAGE = BENCHMARKS/"external-independent-panel-2026.json"
 COVERAGE_SHA = "707f98a2167e38f0f295235e675c0048453998daa1e6b94b2920dc987c784c54"
 INVENTORIES = Path("outputs/data-foundation")/STUDY/"panel-audit-01"
+LOAD_DIGESTS = {
+    "winter_trade": "0a755c8be52bc16607df855446e635c19af741de5a7d5d348daf386d59077308",
+    "summer_trade": "f2bebfadca9b1005d22ad9426daf01d6d68d4edaa11345532de190f3de6a13eb",
+}
 NORWAY = {
     "winter_trade": (2, "417e97cb2afea5a3f7dc72f8052efa2462de4df0d7b24e92d274c9e276ef5bcc"),
     "summer_trade": (2, "48403b4cd91e4792e83cb87ae5b2fa71c6d38918871f096204d606360f49898d"),
 }
+
+
+def load_evidence(window):
+    season = window.split("_")[0]
+    evidence = verified(BENCHMARKS/f"external-independent-{season}-inputs-2026.json", LOAD_DIGESTS[window])
+    span = read_external_plan()["windows"][window]
+    if (evidence["plan_sha256"] != PIN or evidence["forecast_eligible"] or evidence["national"]["window"] != span
+            or evidence["zonal"]["window"] != span or evidence["zonal"]["quarters"] != 1344):
+        raise ValueError("Unexpected external study inputs")
+    return evidence
 
 
 def norwegian_archive(geo, base, window):

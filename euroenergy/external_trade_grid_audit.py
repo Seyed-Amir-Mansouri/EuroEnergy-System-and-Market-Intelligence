@@ -40,9 +40,9 @@ def observations(data, attempts, sources):
     return pd.DataFrame(observed)
 
 
-def panel(table):
+def panel(table, *, clock=CLOCK):
     frame = pd.DataFrame([r["exports_mw"] for r in table], index=pd.DatetimeIndex([r["utc_start"] for r in table]))
-    if (not frame.index.equals(CLOCK) or not np.isfinite(frame.values).all()
+    if (not frame.index.equals(clock) or not np.isfinite(frame.values).all()
             or not np.array_equal(frame["GR--AL"], -frame["AL-to-GR"])):
         raise ValueError("External flow orientation or time mismatch")
     return frame

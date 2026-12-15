@@ -1,0 +1,1154 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+  "forecast_eligible": false,
+  "window": {
+    "role": "independent",
+    "calibration_start": "2026-07-13T00:00Z",
+    "start": "2026-07-20T00:00Z",
+    "end_exclusive": "2026-07-27T00:00Z"
+  },
+  "usage": "independent_historical_replay",
+  "quarters": 672,
+  "comparison_sha256": "7990bc9049b21858283a73c2dda5d525dca1ad4d7c4291a3cc28cfad1fe66adb",
+  "boundary_trade": {
+    "schema_version": 1,
+    "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+    "usage": "historical_reconstruction",
+    "source_unit": "GW",
+    "unit": "MW",
+    "positive": "import_into_model",
+    "forecast_eligible": false,
+    "publication_history_verified": false,
+    "original_publication_utc": null,
+    "manifest_sha256": "1f1747cc1e42229bf3e3300b76de21270f41ccf822b9dbb4a674c75273001609",
+    "matching_reporters": {
+      "cbet/BG.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "BG",
+        "local_file_time_utc": "2026-12-15T12:05:49.581417+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "bg",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Greece",
+          "North Macedonia",
+          "Romania",
+          "Serbia",
+          "Turkey",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "ee9d717f957ac0ce3aa6bbdec4f608d60f58c7d4032ab774c8d08f7a89c864a5",
+        "source_id": "cbet/BG.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/GR.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "GR",
+        "local_file_time_utc": "2026-12-15T12:10:26.917797+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "gr",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Albania",
+          "Bulgaria",
+          "Italy",
+          "North Macedonia",
+          "Turkey",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "712b45d86ec6439768d25065c913e93aa94381f04ed4c2f842538a35b235e119",
+        "source_id": "cbet/GR.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/HU.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "HU",
+        "local_file_time_utc": "2026-12-15T12:11:29.022341+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "hu",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Austria",
+          "Croatia",
+          "Romania",
+          "Serbia",
+          "Slovakia",
+          "Slovenia",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "6de4e4568c4b052374462f464c826fa2d9ac59fc63c094b6d62e58329999004b",
+        "source_id": "cbet/HU.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/IT.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "IT",
+        "local_file_time_utc": "2026-12-15T12:12:31.008875+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "it",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Austria",
+          "France",
+          "Greece",
+          "Malta",
+          "Montenegro",
+          "Slovenia",
+          "Switzerland",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "702a100f27da2f5d49a9b68b667f283976ece4858c41437ca1739c5e07557cf1",
+        "source_id": "cbet/IT.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/MD.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "MD",
+        "local_file_time_utc": "2026-12-15T12:14:34.861865+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 60,
+        "notice_sha256": null,
+        "observed_points": 336,
+        "parameters": {
+          "country": "md",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Romania",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "a4f4e5b2ee782f3554dd111f2cc65ed013509f692aa6210e12afa9afbc94ae13",
+        "source_id": "cbet/MD.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/ME.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "ME",
+        "local_file_time_utc": "2026-12-15T12:15:06.139722+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 60,
+        "notice_sha256": null,
+        "observed_points": 336,
+        "parameters": {
+          "country": "me",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Albania",
+          "Bosnia-Herzegovina",
+          "Italy",
+          "Kosovo",
+          "Serbia",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "b4cc88659513dfdc5c774f3710bf5a098c46e53835892d31c9c965579d59b1ee",
+        "source_id": "cbet/ME.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/PL.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "PL",
+        "local_file_time_utc": "2026-12-15T12:17:10.929914+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "pl",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Czech Republic",
+          "Germany",
+          "Lithuania",
+          "Slovakia",
+          "Sweden",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "c521842de225c74d2df510e92df955220394f5f954ac1214d1595012bfe9a4d6",
+        "source_id": "cbet/PL.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/RO.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "RO",
+        "local_file_time_utc": "2026-12-15T12:18:12.014975+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "ro",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Bulgaria",
+          "Hungary",
+          "Moldova",
+          "Serbia",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "29065ead116bc9e75aab6d2fbf368d79b6ff91c0275d433197496a4f68408e20",
+        "source_id": "cbet/RO.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/SK.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "SK",
+        "local_file_time_utc": "2026-12-15T12:20:23.940831+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 15,
+        "notice_sha256": null,
+        "observed_points": 1344,
+        "parameters": {
+          "country": "sk",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Czech Republic",
+          "Hungary",
+          "Poland",
+          "Ukraine",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "43817d055d95d3589c2f11d100a97d5ef20c50bab5da1bbcd41411dceb7f32fa",
+        "source_id": "cbet/SK.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      },
+      "cbet/XK.json": {
+        "dataset": "reported_net_commercial_import",
+        "geography": "XK",
+        "local_file_time_utc": "2026-12-15T12:21:17.970822+00:00",
+        "missing_native_starts": [],
+        "missing_timestamp_quarters": 0.0,
+        "native_minutes": 60,
+        "notice_sha256": null,
+        "observed_points": 336,
+        "parameters": {
+          "country": "xk",
+          "end": "2026-07-27T00:00Z",
+          "start": "2026-07-13T00:00Z"
+        },
+        "reuse": "review_provider_terms",
+        "series": [
+          "Albania",
+          "Montenegro",
+          "North Macedonia",
+          "Serbia",
+          "sum"
+        ],
+        "series_with_null_values": {},
+        "sha256": "69d8c7e93f03becc76df39558f87ebc2e80b7680212fc3a9fa7520d1701b3563",
+        "source_id": "cbet/XK.json",
+        "status": "available",
+        "unit": "GW",
+        "url": "https://api.energy-charts.info/cbet"
+      }
+    },
+    "largest_country_rounding_mw": 3.0,
+    "links": {
+      "BG--TR": {
+        "reporter": "BG",
+        "partner": "TR",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "1bfa7df60b8df681113d71182e1d34fe6f8efecd992073bb0df0dcf0611a5eeb",
+        "net_import_mwh": 9977.0,
+        "gross_absolute_mwh": 24145.0,
+        "import_mwh": 17061.0,
+        "export_mwh": 7084.0
+      },
+      "GR--TR": {
+        "reporter": "GR",
+        "partner": "TR",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "9caccd0e8dd19d999a106bb1b6b981f59c5cc47372bdedb62c63aa67fc2d1476",
+        "net_import_mwh": 5006.0,
+        "gross_absolute_mwh": 12344.0,
+        "import_mwh": 8675.0,
+        "export_mwh": 3669.0
+      },
+      "GR--AL": {
+        "reporter": "GR",
+        "partner": "AL",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "ee84b53fb1191be1a0b9e2ac5c70148e77ce3669c1d172da06d8ac28cd082114",
+        "net_import_mwh": -17630.0,
+        "gross_absolute_mwh": 18834.0,
+        "import_mwh": 602.0,
+        "export_mwh": 18232.0
+      },
+      "XK--AL": {
+        "reporter": "XK",
+        "partner": "AL",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "beba8969644cfd8099c659f82fe0e7d87c124aed0da2f511d0bb6e57678bf355",
+        "net_import_mwh": -19083.0,
+        "gross_absolute_mwh": 21293.0,
+        "import_mwh": 1105.0,
+        "export_mwh": 20188.0
+      },
+      "ME--AL": {
+        "reporter": "ME",
+        "partner": "AL",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "d5bdba317820b003c19b901d6a65b4f4e770839c7f676ca0f4619786549378d0",
+        "net_import_mwh": 21853.0,
+        "gross_absolute_mwh": 22117.0,
+        "import_mwh": 21985.0,
+        "export_mwh": 132.0
+      },
+      "IT-Sicily--MT": {
+        "reporter": "IT",
+        "partner": "MT",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "fef3257388fb39117ebe18cc8b6944492483bf47052ab3b72a90cd909dce2529",
+        "net_import_mwh": -31775.0,
+        "gross_absolute_mwh": 31775.0,
+        "import_mwh": 0.0,
+        "export_mwh": 31775.0
+      },
+      "MD--UA-IPS": {
+        "reporter": "MD",
+        "partner": "UA",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "3934ce50523d192980a59cea8762f9004dcd316e606684885573618e3b8f9474",
+        "net_import_mwh": 19793.0,
+        "gross_absolute_mwh": 19793.0,
+        "import_mwh": 19793.0,
+        "export_mwh": -0.0,
+        "reciprocal_reporter": "UA"
+      },
+      "PL--UA-IPS": {
+        "reporter": "PL",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "951bb5aa9d725c75e2ef035fd07d4adf5d94896ac4929cede67f3e90d06b99c9",
+        "net_import_mwh": -4178.0,
+        "gross_absolute_mwh": 4346.0,
+        "import_mwh": 84.0,
+        "export_mwh": 4262.0,
+        "reciprocal_reporter": "UA"
+      },
+      "RO--UA-IPS": {
+        "reporter": "RO",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "50deec25e65590b1e3d6a47d334feeb3ea945478a65e86a5f5aa7156cba03b4b",
+        "net_import_mwh": 1466.0,
+        "gross_absolute_mwh": 11244.0,
+        "import_mwh": 6355.0,
+        "export_mwh": 4889.0,
+        "reciprocal_reporter": "UA"
+      },
+      "SK--UA-IPS": {
+        "reporter": "SK",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "f900d225793da305467b09bfdd24332ccd87f3835938eb46fc75a5658f5b7ff8",
+        "net_import_mwh": -6001.0,
+        "gross_absolute_mwh": 10481.0,
+        "import_mwh": 2240.0,
+        "export_mwh": 8241.0,
+        "reciprocal_reporter": "UA"
+      },
+      "HU--UA-IPS": {
+        "reporter": "HU",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "0fbd493ab8e4af7f2bd223b04efdee9d5d7a0b384d5706190c5040893c9d3c53",
+        "net_import_mwh": 12903.0,
+        "gross_absolute_mwh": 20385.0,
+        "import_mwh": 16644.0,
+        "export_mwh": 3741.0,
+        "reciprocal_reporter": "UA"
+      }
+    }
+  },
+  "areas": 47,
+  "corridors": 92,
+  "replay_sha256": [
+    "55f8912849273ea95bd81f6480b1e49667cad06897b0ad94d265cd4fc77dd213",
+    "7fd8df35b8c11375d346fc7d2725b3f7ff340642ba32586fabbcfdb062cacef6"
+  ],
+  "matching_market_exports": 9,
+  "native_reporters": 10,
+  "native_comparisons": {
+    "A09": 2856,
+    "A11": 2856
+  },
+  "commercial_vs_observations": {
+    "BG--TR": {
+      "A09": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 71.1202380952381,
+        "bias_mw": -17.075000000000003,
+        "maximum_mw": 224.4,
+        "above_one_mw": 167
+      }
+    },
+    "GR--TR": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 75.00595238095238,
+        "bias_mw": -4.982142857142857,
+        "maximum_mw": 265.0,
+        "above_one_mw": 166
+      }
+    },
+    "GR--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 148.70833333333334,
+        "bias_mw": -146.88690476190476,
+        "maximum_mw": 430.0,
+        "above_one_mw": 168
+      }
+    },
+    "XK--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 20.89369047619048,
+        "bias_mw": -20.602738095238095,
+        "maximum_mw": 124.06,
+        "above_one_mw": 78
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 79.48385714285715,
+        "bias_mw": -8.532238095238096,
+        "maximum_mw": 219.14,
+        "above_one_mw": 166
+      }
+    },
+    "ME--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 11.875,
+        "bias_mw": 9.720238095238095,
+        "maximum_mw": 85.0,
+        "above_one_mw": 93
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 123.82080952380953,
+        "bias_mw": -50.87090476190476,
+        "maximum_mw": 433.41999999999996,
+        "above_one_mw": 168
+      }
+    },
+    "IT-Sicily--MT": {
+      "A09": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 5.925595238095238,
+        "bias_mw": -1.7857142857142858,
+        "maximum_mw": 83.0,
+        "above_one_mw": 445
+      }
+    },
+    "MD--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 365.48214285714283,
+        "bias_mw": 321.5416666666667,
+        "maximum_mw": 951.0,
+        "above_one_mw": 168
+      }
+    },
+    "PL--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 154.76770833333333,
+        "bias_mw": 6.376339285714277,
+        "maximum_mw": 484.8,
+        "above_one_mw": 670
+      }
+    },
+    "RO--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 284.0863095238095,
+        "bias_mw": -179.36011904761904,
+        "maximum_mw": 687.0,
+        "above_one_mw": 168
+      }
+    },
+    "SK--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 243.67663690476192,
+        "bias_mw": 103.27574404761906,
+        "maximum_mw": 802.6,
+        "above_one_mw": 167
+      }
+    },
+    "HU--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 298.17623214285715,
+        "bias_mw": -255.53314583333335,
+        "maximum_mw": 791.9695,
+        "above_one_mw": 168
+      }
+    }
+  },
+  "cases": {
+    "reference": {
+      "files": {
+        "balance": "b3e90d223bae8225d03a6495d514522ca941b0325a714b0f0f711391bb02b541",
+        "dispatch": "765b31f162e326dfda3f149466aa5d0087622117fb8015b9556cac89f7ca015c",
+        "transfers": "f2c5ca38af40f72e211575ae6ff5d0b5e1a5325c4f74b64edc9327392f6df0c2"
+      },
+      "solve_seconds": [
+        9.579142400005367,
+        9.416726799987373
+      ],
+      "partners": [],
+      "max_balance_difference_mw": 3.092281986027956e-11,
+      "unserved_mwh": 103121.87499999999,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 96.69999999999999,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 55.6199062108396,
+        "bias": -20.700519462719296,
+        "rmse": 62.41469999794229
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 15.888537289915966,
+        "bias": 0.5042559523809523,
+        "rmse": 30.4158065185496
+      },
+      "generation": {
+        "count": 196744,
+        "mae_mw": 281.6326534657575,
+        "bias_mw": -10.206044757985007
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1102.589733847968,
+        "bias_mw": -97.89483489145564
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 96.69999999999999,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 48.73105654761905
+        },
+        "CH": {
+          "unserved_mwh": 27590.245,
+          "unserved_quarters": 44,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 49.12297619047619
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 54.10527529761905
+        },
+        "IE": {
+          "unserved_mwh": 65627.54999999999,
+          "unserved_quarters": 464,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 93.5477232142857
+        },
+        "MD": {
+          "unserved_mwh": 9870.5,
+          "unserved_quarters": 476,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "ME": {
+          "unserved_mwh": 33.579999999999814,
+          "unserved_quarters": 8,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 48.419226190476195
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 54.9841369047619
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 53.32479910714286
+        },
+        "XK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        }
+      },
+      "external_net_import_mwh": 0.0,
+      "all_area_balance_mwh": -7.450580596923828e-09,
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 0.0,
+          "quarters": 0,
+          "peak_mw": 0.0,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 33.579999999999814,
+          "quarters": 8,
+          "peak_mw": 18.339999999999918,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 9870.5,
+          "quarters": 476,
+          "peak_mw": 273.5,
+          "excess_mwh": 0.0
+        }
+      }
+    },
+    "network": {
+      "files": {
+        "balance": "4655b0d933153080bf063e4bb4cf0d672db698702850992db7f7f204330d7425",
+        "dispatch": "aeeb48f2e3bc4226918e5060523e501bda6ab9eaa1e1dc185e932bfb49b71ae5",
+        "transfers": "a009c970b1e10133fab99b0b68e0ea1d989af094c4fac76054d40c88b8096a7d"
+      },
+      "solve_seconds": [
+        10.071923099996638,
+        10.122328500001458
+      ],
+      "partners": [
+        "AL",
+        "UA-IPS"
+      ],
+      "max_balance_difference_mw": 2.3646862246096134e-11,
+      "unserved_mwh": 93561.03499999997,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 96.69999999999999,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 55.696462836779446,
+        "bias": -20.612919603696742,
+        "rmse": 62.46954984453013
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 15.887726278011206,
+        "bias": 0.5035202205882352,
+        "rmse": 30.415166791194604
+      },
+      "generation": {
+        "count": 196744,
+        "mae_mw": 281.48034049352106,
+        "bias_mw": -10.197143037983379
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1105.6615768053148,
+        "bias_mw": -102.56180590970921
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 96.69999999999999,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 48.88284226190477
+        },
+        "CH": {
+          "unserved_mwh": 27590.245,
+          "unserved_quarters": 44,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -17630.0,
+          "price_mae_eur_per_mwh": 49.36404761904762
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 12903.0,
+          "price_mae_eur_per_mwh": 54.250505952380955
+        },
+        "IE": {
+          "unserved_mwh": 65627.54999999999,
+          "unserved_quarters": 464,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 93.5134970238095
+        },
+        "MD": {
+          "unserved_mwh": 338.0,
+          "unserved_quarters": 40,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 19793.0
+        },
+        "ME": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 21853.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -4178.0,
+          "price_mae_eur_per_mwh": 48.544226190476195
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 1466.0,
+          "price_mae_eur_per_mwh": 55.13592261904761
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -6001.0,
+          "price_mae_eur_per_mwh": 53.42538690476191
+        },
+        "XK": {
+          "unserved_mwh": 5.239999999999895,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -19083.0
+        }
+      },
+      "external_net_import_mwh": 9123.0,
+      "all_area_balance_mwh": 0.0,
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 5.239999999999895,
+          "quarters": 4,
+          "peak_mw": 5.239999999999895,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 0.0,
+          "quarters": 0,
+          "peak_mw": 0.0,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 338.0,
+          "quarters": 40,
+          "peak_mw": 73.5,
+          "excess_mwh": 0.0
+        }
+      }
+    },
+    "all": {
+      "files": {
+        "balance": "1feff387df785e1f284359c6056e83f4818166fb9e3e380a573911e8cc202029",
+        "dispatch": "cfd1a6ec4f6aee7bb746b5cadb1f0182dac418863ed6910bec8cf5220bdf0f66",
+        "transfers": "c3fd4e97008c91404c68dbd9fb058130a3121101076e10db105b0bfa48d9fc70"
+      },
+      "solve_seconds": [
+        10.01677170000039,
+        10.643117200001143
+      ],
+      "partners": [
+        "AL",
+        "UA-IPS",
+        "TR",
+        "MT"
+      ],
+      "max_balance_difference_mw": 2.3646862246096134e-11,
+      "unserved_mwh": 93561.03499999997,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 96.69999999999999,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 55.71327498433584,
+        "bias": -20.512225877192982,
+        "rmse": 62.51245249538512
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 15.890790003501401,
+        "bias": 0.5065839460784313,
+        "rmse": 30.415983774002587
+      },
+      "generation": {
+        "count": 196744,
+        "mae_mw": 281.7226831679173,
+        "bias_mw": -9.855745079214627
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1105.6761096605512,
+        "bias_mw": -101.21622389292084
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 96.69999999999999,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 9977.0,
+          "price_mae_eur_per_mwh": 49.277790178571436
+        },
+        "CH": {
+          "unserved_mwh": 27590.245,
+          "unserved_quarters": 44,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -12624.0,
+          "price_mae_eur_per_mwh": 49.73667410714285
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 12903.0,
+          "price_mae_eur_per_mwh": 54.3418824404762
+        },
+        "IE": {
+          "unserved_mwh": 65627.54999999999,
+          "unserved_quarters": 464,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -31775.0,
+          "price_mae_eur_per_mwh": 93.27837797619047
+        },
+        "MD": {
+          "unserved_mwh": 338.0,
+          "unserved_quarters": 40,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 19793.0
+        },
+        "ME": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 21853.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -4178.0,
+          "price_mae_eur_per_mwh": 48.62816220238095
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 1466.0,
+          "price_mae_eur_per_mwh": 55.53087053571428
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -6001.0,
+          "price_mae_eur_per_mwh": 53.50932291666667
+        },
+        "XK": {
+          "unserved_mwh": 5.239999999999895,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -19083.0
+        }
+      },
+      "external_net_import_mwh": -7669.0,
+      "all_area_balance_mwh": 0.0,
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 5.239999999999895,
+          "quarters": 4,
+          "peak_mw": 5.239999999999895,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 0.0,
+          "quarters": 0,
+          "peak_mw": 0.0,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 338.0,
+          "quarters": 40,
+          "peak_mw": 73.5,
+          "excess_mwh": 0.0
+        }
+      }
+    }
+  },
+  "decisions": {
+    "less_unserved_energy": true,
+    "price_guard": false,
+    "spread_guard": true,
+    "assistance_guard": true
+  }
+}
