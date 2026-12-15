@@ -11,7 +11,7 @@ from euroenergy.source_contract import VERSION, digest, summarize
 
 
 def build(data, swedish, meters, development, weather_archive, case, hourly, output, *,
-          france=None, france_independent=None):
+          france=None, france_independent=None, france_nuclear=None):
     if output.exists():
         raise FileExistsError(f"Use a new inventory output directory: {output}")
     raw = data / "raw"
@@ -42,6 +42,12 @@ def build(data, swedish, meters, development, weather_archive, case, hourly, out
         records.extend(regions)
         records.extend(flows)
         inventory = entsoe_evidence.inventory(entsoe + [coverage(row) for row in flows])
+    if france_nuclear is not None:
+        from euroenergy.french_inventory import nuclear_notices
+
+        notices, info = nuclear_notices(raw / "entsoe", france_nuclear)
+        extra["french_nuclear"] = dict(info, preceding_records_sha256=digest(records))
+        records.extend(notices)
     report = {
         **summarize(records),
         **extra,
@@ -63,6 +69,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--france", type=Path, help="Include the archived 2026 French regional evidence")
+    parser.add_argument("--france-nuclear", type=Path, metavar="LINKS",
+                        help="Verify March nuclear segments against the French W-EIC assignment directory")
     parser.add_argument("--france-independent", type=Path, nargs=4, metavar=("RTE", "CHECKS", "A11", "RETRY"),
                         help="Verify and include the independent French regional and border archives")
     for name in ("swedish", "meters", "development", "weather-archive", "case", "hourly", "output"):

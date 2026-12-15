@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 7748,
+  "records_sha256": "da8fed4506f530b4393ca7f138cb4002228118fc7979f4316a7e565df06431d7",
+  "records_by_field": {
+    "actual_generation_by_type": 9,
+    "actual_load": 9,
+    "carbon_price": 6,
+    "day_ahead_offered_capacity": 32,
+    "day_ahead_price": 76,
+    "day_ahead_schedule": 64,
+    "fuel_price": 82,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "metered_physical_flow": 44,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 7607,
+  "extension": {
+    "benchmark_sha256": "a4f2667b62a1774d99c8e4c15e58c7efa105969e3b6f92fde4f4a1a6cf00797a",
+    "source_digest": "d1f5d6fabf849a5f8a7d6aba28e8a811ec853a3b122294bdee1c09f0ff27413c",
+    "assignment_sha256": "4cfee5aa0195ab24024ce044380f8fd7ab31e72bc52e5894c15c007a31283b16",
+    "notices": {
+      "schema": "euroenergy.source/1",
+      "records": 141,
+      "records_sha256": "be7e32a9378db1464a7cd2258648ff5f0d86cefce70f19d703bfcbf9d8e3c33e",
+      "records_by_field": {
+        "outage_available_capacity": 141
+      },
+      "forecast_eligible_records": 0
+    },
+    "preceding_records_sha256": "c4743f564441e7cc758b92e299b3c75bb6496293641042a41d377f9ed5145dd3"
+  },
+  "entsoe": {
+    "documents": 234,
+    "unique_delivery_scopes": 226,
+    "canonical_records_sha256": "73f4a8b4f241346c7da972fb8b89880ee4dbfbaf4a8584a4b73aa9be00a9a79e"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

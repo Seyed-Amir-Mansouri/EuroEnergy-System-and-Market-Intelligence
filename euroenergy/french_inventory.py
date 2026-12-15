@@ -49,6 +49,29 @@ def collect(rte, checks, archive, retry):
     }
 
 
+def nuclear_notices(raw, links):
+    """Match the full six-file reconstruction to the repeated development experiment."""
+    from euroenergy.french_nuclear import _archive, _assets, _cutoffs, _versions
+    from euroenergy.french_nuclear_audit import notice_record, reconstruct
+
+    path = REFERENCE.with_name("march-2026-french-nuclear.json")
+    proof = json.loads(path.read_bytes())
+    inputs = proof["inputs"]
+    units, assignment = _assets(links)
+    march, combined, files = _archive(raw)
+    if (files != inputs["sources"] or digest(files) != inputs["source_digest"]
+            or assignment != inputs["assignment_sha256"] or _versions(march, combined) != inputs["versions"]
+            or proof["forecast_eligible"] is not False or proof["identical_files_and_scores"] is not True):
+        raise ValueError("Different nuclear notice, assignment or replay evidence")
+    _, _, active, _ = reconstruct(_cutoffs(), combined, units.installed_mw)
+    records = [notice_record(event, inputs) for event in active]
+    checked = summarize(records)
+    if checked != proof["historical_notice_inventory"]:
+        raise ValueError("Changed March nuclear evidence")
+    return records, {"benchmark_sha256": _sha256(path), "source_digest": digest(files),
+                     "assignment_sha256": assignment, "notices": checked}
+
+
 def coverage(row):
     """Count delivery time covered by a native A11 interval without resampling the observation."""
     step = row["native_minutes"]
@@ -61,16 +84,18 @@ def coverage(row):
     return dict(row, covered_quarters=covered, missing_quarters=missing)
 
 
-def verify_extension(original, expanded):
+def verify_extension(original, expanded, *, nuclear=False):
     """Compare every previous record, the supplementary batches and the two large auxiliary manifests."""
     baseline = json.loads((original / "records.json").read_bytes())
     combined = json.loads((expanded / "records.json").read_bytes())
     report = json.loads((expanded / "inventory.json").read_bytes())
     parent = json.loads((original / "inventory.json").read_bytes())
-    extension = report["french_independent"]
-    approved = json.loads(REFERENCE.read_bytes())
+    extension = report["french_nuclear" if nuclear else "french_independent"]
+    reference = REFERENCE.with_name("march-2026-french-nuclear.json") if nuclear else REFERENCE
+    approved = json.loads(reference.read_bytes())
     if (combined[:len(baseline)] != baseline or extension["preceding_records_sha256"] != digest(baseline)
-            or extension["benchmark_sha256"] != _sha256(REFERENCE) or extension["plan_sha256"] != FINGERPRINT):
+            or extension["benchmark_sha256"] != _sha256(reference)
+            or (not nuclear and extension["plan_sha256"] != FINGERPRINT)):
         raise ValueError("Different preceding inventory, French benchmark or plan")
     for data, rows in [(parent, baseline), (report, combined)]:
         if any(data[k] != v for k, v in summarize(rows).items()):
@@ -82,6 +107,19 @@ def verify_extension(original, expanded):
                 or report[key] != parent[key]):
             raise ValueError("Changed weather or planning manifest")
     start = len(baseline)
+    if nuclear:
+        expected = approved["historical_notice_inventory"]
+        counts = {"records", "records_sha256", "records_by_field"}
+        if (extension["notices"] != expected or summarize(combined[start:]) != expected
+                or extension["source_digest"] != approved["inputs"]["source_digest"]
+                or extension["assignment_sha256"] != approved["inputs"]["assignment_sha256"]
+                or set(report) != set(parent) | {"french_nuclear"}
+                or any(report[k] != v for k, v in parent.items() if k not in counts)):
+            raise ValueError("Nuclear source extension differs from the market evidence or preceding inventory")
+        return {
+            "schema_version": 1, **summarize(combined), "unchanged_records": start, "extension": extension,
+            **{k: report[k] for k in ("entsoe", "gfs_receipts_sha256", "planning_files_sha256")},
+        }
     split = start + approved["regional"]["evidence"]["records"]
     for kind, field, batch in [("regional", "rte", combined[start:split]), ("meter", "a11", combined[split:])]:
         if extension[field] != approved[kind]["evidence"] or summarize(batch) != extension[field]:
@@ -104,10 +142,11 @@ def verify_extension(original, expanded):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--nuclear", action="store_true", help="Compare the March nuclear addition to its parent")
     for key in ("original", "expanded", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
     args = parser.parse_args()
-    result = verify_extension(args.original, args.expanded)
+    result = verify_extension(args.original, args.expanded, nuclear=args.nuclear)
     with args.output.open("x", encoding="utf-8") as file:
         json.dump(result, file, indent=2, allow_nan=False)
         file.write("\n")

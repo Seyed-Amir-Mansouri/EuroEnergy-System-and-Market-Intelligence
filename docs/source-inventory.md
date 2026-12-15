@@ -19,6 +19,8 @@ The [independent French comparison](france-independent.md) adds 774 RTE field re
 
 The expanded build covers 234 ENTSO-E documents and 226 distinct delivery scopes. The 36 new A11 documents contain **18,144 native observations**. Twenty-four documents contain 672 quarter-hours each and 12 contain 168 hours each. An observed hour covers four quarters of elapsed time but contributes just one observation. The common schema keeps regional evaluation fields and physical exchanges restricted to validation. Only the two fresh weeks use national observations for conditional allocation. Neither timestamps nor API document versions establish original availability.
 
+The [nuclear extension](benchmarks/source-inventory-france-nuclear-2026.json) verifies 141 further historical outage segments across seven UTC days. It rebuilds 57 French unit histories using the six generation outage files and the registered W-EICs. Their applied records match the [March replay](france-nuclear.md). The resulting **7,748 records** preserve all 7,607 earlier rows, including the original five-file DE-LU development experiment. Matching an earlier experiment verifies reproducibility. A later archive can still reveal moved or superseded outages.
+
 ## Development boundary
 
 Weather and outage delivery starts at 00:00 Berlin time on 1 January 2026 and stops before 00:00 on 13 April. The 29 March transition contains 92 quarters. The prior day's 11:00 Berlin cutoff is a development convention. The archive's legacy GFS publication column repeats HTTP Last-Modified. The common schema retains that timestamp only as an availability proxy. Original publication remains unknown.
@@ -97,6 +99,14 @@ $common = @(
 python -m euroenergy.source_inventory @common --output "$base/march"
 python -m euroenergy.source_inventory @common --france-independent "$rte/snapshot-01" "$rte/checks-01" "$a11/snapshot-01" "$a11/retry-01" --output "$base/expanded"
 python -m euroenergy.french_inventory --original "$base/march" --expanded "$base/expanded" --output "$base/verification.json"
+```
+
+With the [March W-EIC links](french-spatial.md#reproduce) and the additional May 2026 generation outage archive, append the French nuclear evidence and verify every earlier row.
+
+```powershell
+$links = 'outputs/data-foundation/generation-assets/fr-regional-reproduction/links'
+python -m euroenergy.source_inventory @common --france-independent "$rte/snapshot-01" "$rte/checks-01" "$a11/snapshot-01" "$a11/retry-01" --france-nuclear $links --output "$base/nuclear"
+python -m euroenergy.french_inventory --original "$base/expanded" --expanded "$base/nuclear" --nuclear --output "$base/nuclear-verification.json"
 ```
 
 The inventory covers the named workflows. It does not yet include every national import, the August and October Nordic market archives, historical commodity transactions or all physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits and the remaining physical validation work.

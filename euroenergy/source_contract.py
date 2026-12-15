@@ -121,8 +121,10 @@ def _validate(row):
                 or cutoff != start.floor("D") - pd.Timedelta(days=1) or stop > start.floor("D") + pd.Timedelta(days=1)
                 or start < pd.Timestamp("2026-03-23T00:00Z") or stop > pd.Timestamp("2026-03-30T00:00Z")
                 or _utc(row["segment_start_utc"]) > start or stop > _utc(row["segment_end_utc"])
-                or not row["instance_code"] or not row["asset_code"] or row["revision"] < 1
+                or not row["instance_code"] or not row["asset_code"]
+                or type(row["revision"]) is not int or row["revision"] < 1
                 or not isfinite(row["available_capacity_mw"]) or row["available_capacity_mw"] < 0
+                or not re.fullmatch("[0-9a-f]{64}", row.get("assignment_sha256", ""))
                 or not re.fullmatch("[0-9a-f]{64}", row["revision_archive_sha256"])):
             raise ValueError("Invalid French nuclear notice, version cutoff, units or historical use")
         return

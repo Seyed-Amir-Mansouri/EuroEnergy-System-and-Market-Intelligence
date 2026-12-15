@@ -98,10 +98,11 @@ def test_cross_month_inventory_excludes_unavailable_versions_and_forecast_use():
                  segment_start_utc="2026-03-23T00:00Z", segment_end_utc="2026-03-23T03:00Z",
                  version_published_utc="2026-03-21T23:59Z", availability_basis="version_publication", native_minutes=None,
                  cutoff_utc="2026-03-22T00:00Z", available_at_utc=None, asset_code="a", instance_code="event",
-                 revision=2, available_capacity_mw=50., revision_archive_sha256="b"*64)
+                 revision=2, available_capacity_mw=50., revision_archive_sha256="b"*64, assignment_sha256="c"*64)
     assert summarize([row])["forecast_eligible_records"] == 0
     for invalid in ({"version_published_utc": "2026-03-22T00:01Z"}, {"usage": "development"},
                     {"asset_type": "PRODUCTION"}, {"area_type": "CTA"}, {"revision_archive_sha256": ""},
+                    {"assignment_sha256": "bad"}, {"revision": 1.5}, {"revision": True},
                     {"forecast_eligible": True}, {"cutoff_utc": "2026-03-22T01:00Z"}, {"available_capacity_mw": -1}):
         with pytest.raises(ValueError):
             summarize([{**row, **invalid}])
@@ -129,3 +130,19 @@ def test_frozen_french_nuclear_benchmark_preserves_price_regression_and_missing_
     assert cases["final_retrospective"]["quarters_reported_above_offer"] == 1
     assert cases["cross_month"]["price_eur_per_mwh"]["mae"] > cases["reference"]["price_eur_per_mwh"]["mae"]
     assert cases["cross_month"]["france_nuclear"]["mae"] < cases["reference"]["france_nuclear"]["mae"]
+
+
+def test_french_nuclear_inventory_preserves_prior_evidence():
+    base = Path("docs/benchmarks")
+    previous = json.loads((base / "source-inventory-france-2026.json").read_bytes())
+    report = json.loads((base / "source-inventory-france-nuclear-2026.json").read_bytes())
+    replay = json.loads((base / "march-2026-french-nuclear.json").read_bytes())
+    batch = report["extension"]
+    assert previous["records"] == report["unchanged_records"] == 7607
+    assert previous["records_sha256"] == batch["preceding_records_sha256"]
+    assert report["records"] == report["unchanged_records"] + batch["notices"]["records"] == 7748
+    assert batch["notices"] == replay["historical_notice_inventory"]
+    assert batch["assignment_sha256"] == replay["inputs"]["assignment_sha256"]
+    assert batch["source_digest"] == replay["inputs"]["source_digest"]
+    for field in ("entsoe", "gfs_receipts_sha256", "planning_files_sha256", "forecast_eligible_records"):
+        assert report[field] == previous[field]
