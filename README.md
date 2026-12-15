@@ -52,7 +52,7 @@ These figures measure historical reconstruction. [Independent day-ahead forecast
 
 - **Grid flows.** In the [Norwegian replay](docs/norwegian-routes.md), Nordic flow-based market clearing reduced flow MAE from 610 to 309 MW across eight cross-border connections. The [Italian comparison](docs/italian-replay.md#meter-and-exchange-results) tested seven boundaries against 4,704 metered observations. The [Belgian study](docs/pilot-validation.md#belgian-border-meter-validation) compares modelled flows with commercial schedules and physical measurements.
 - **Regional demand and generation.** The [French comparison](docs/france-independent.md) reduced regional demand error by 79% in February and 83% in June using national observations. The same allocation increased July cross-border flow error in seven grid snapshots, so the grid model retains its original weights.
-- **Price drivers.** [Fourteen controlled cases](docs/pilot-validation.md#controlled-price-driver-results) measure how demand, renewable output, fuel costs and generation availability affect prices.
+- **Price drivers.** [Fourteen controlled cases across 47 market areas](docs/joint-price-drivers.md) show how demand, renewable output, generation availability, fuel costs and cross-border transfer limits affect modeled prices.
 - **Long-term scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. [Additional scenarios](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
 
 ## Data sources
