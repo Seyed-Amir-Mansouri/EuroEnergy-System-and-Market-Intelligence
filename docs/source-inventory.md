@@ -73,6 +73,37 @@ The last column integrates reported output for other renewables, fossil peat and
 
 All five archives lack Albanian Energy-Charts `public_power` and `cbet` files (HTTP 400) and Ukrainian `public_power` (HTTP 404). For 16–29 March the price endpoint returned HTTP 400 for AL, BA, GB, MD, MK and XK and HTTP 429 for GR and IT-Sicily. The inventory stores 40 euro price series and keeps UA-IPS in UAH/MWh outside euro comparisons. The [European price study](european-price-evidence.md) documents the separate price archive. The report retains the original failed requests and dates.
 
+### Independent checks of national load gaps
+
+The [load comparison](benchmarks/national-load-checks-2026.json) checks every reporting country with a gap in either week against actual load from the [ENTSO-E Transparency Platform](https://transparency.entsoe.eu/). The 13 country and period combinations use 15 A65/A16 documents with 9,229 native observations. Five documents for Bulgaria and Denmark had already been captured. This supplementary comparison keeps its own versioned receipts, including a separate entry for the EirGrid control area. It does not increase the count of 11,556 inventory records.
+
+Ten fresh requests returned observations. A further request for Ireland's all-island bidding zone returned HTTP 200 with acknowledgement 999 and no series for 12 October 00:00 through 26 October 00:00 UTC exclusive. The [ENTSO-E area codes](https://m-transparency.entsoe.eu/content/static_content/download?path=%2FStatic+content%2FImportant_Changes_for_SFTP_Extracts.pdf#page=8) identify EirGrid's control area separately. The comparison queries `10YIE-1001A00010` for that area and retains the failed response for `10Y1001A1001A59C`.
+
+| National archive with gaps, including the previous week | What the actual load comparison established |
+| --- | --- |
+| Greece, 16–29 March | In all 335 complete hours the national value equals the **first quarter** of the ENTSO-E hour. The mean absolute difference from the four-quarter average is 105.69 MW. ENTSO-E adds three measurements on 29 March from 01:15 to 02:00 UTC. The first quarter is missing from both sources. |
+| Moldova, Serbia and Slovakia in March, Bosnia and Herzegovina and Moldova in July, Estonia in August | The same 449 quarters are absent. All complete common intervals agree within 0.05 MW. |
+| Bulgaria, Denmark, Ireland, Montenegro and Spain, 12–25 October | The same 150 quarters are absent, including eight in the preceding Irish calibration week. Every comparable interval agrees within 0.05 MW. The two Danish zones must both report for a national total. |
+| Denmark, 2–15 November | The sum of the two A65 zones covers 448 additional calibration quarters and all 672 evaluation quarters. All 56 overlapping hours agree within 0.05 MW. This confirms the [existing replacement](independent-replay.md#november-danish-substitution). |
+
+EirGrid's [quarter-hour system workbook](https://www.eirgrid.ie/grid/system-and-renewable-data-reports), 2026 version 11, supplied 1,344 observations for `IE Demand`. The two downloads had identical SHA-256 hashes. The reader subtracts each row's GMT offset and checks the result against Dublin local time, preserving both occurrences of the repeated hour on 25 October. All 64 missing quarters have values in this workbook. On 640 complete common half-hours, the average of each pair of EirGrid observations differs from ENTSO-E by 46.15 MW MAE and up to 236.71 MW. Sampling just the first or second quarter gives 27.96 or 66.16 MW MAE respectively. No tested convention reconciles the series. A definition and timing reconciliation is needed before substitution.
+
+The comparison leaves all prior scores and configurations unchanged. Treat repeated Greek load as a sampled profile in this window. A full hourly mean would require all four observations. October remains unscored.
+
+With the original local files, including the optional `metered` dependency, run the following from the repository root. The output path must be new.
+
+```powershell
+python -m euroenergy.national_load_checks --output outputs/data-foundation/input-lineage/load-comparison.json
+python -m pytest -q tests/test_national_load_checks.py
+```
+
+The check pins the first ENTSO-E archive under `data/raw/entsoe/national-load-checks-2026/capture-01` and the workbook under `data/raw/eirgrid/system-load-2026/v11`. Use the following commands for new copies only. The Web API command uses `ENTSOE_API_KEY`. New receipts have different acquisition times and need separate review.
+
+```powershell
+python -m euroenergy.national_load_checks --acquire data/raw/entsoe/national-load-checks-2026/capture-02
+python -m euroenergy.national_load_checks --acquire-eirgrid data/raw/eirgrid/system-load-2026/v11-repeat-02
+```
+
 ### Bilateral reporting and metered flows
 
 The trade archive contains 68 pairs with reports from both sides in each period. Both sides report every quarter for 47 pairs, hourly for eight, and at different resolutions for 13. Another 14 pairs have a single reporter. These include country pairs that the market model combines or excludes. After aligning signs, 455,210 of 456,960 paired quarter-hours agree. In all 1,750 disagreements the Swedish series reported zero while Germany reported nonzero exchange. The comparison preserves both values. It cannot establish why either series reported zero.

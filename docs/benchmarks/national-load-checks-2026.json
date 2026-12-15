@@ -1,0 +1,1080 @@
+{
+  "schema_version": 1,
+  "national_inventory_sha256": "0a5cc77a2880b25a226a5a0b0b80e42d007a7142c99ee071f43f9fb8d9a3fcfc",
+  "source": "https://web-api.tp.entsoe.eu/api",
+  "usage": "validation_only",
+  "source_publication_history_verified": false,
+  "terms": "https://www.entsoe.eu/data/transparency-platform/",
+  "product": "A65/A16",
+  "unit": "MW",
+  "study": "national_load_gaps_2026",
+  "forecast_eligible": false,
+  "applied_substitutions": 0,
+  "windows": {
+    "march": {
+      "calibration_start": "2026-03-16T00:00Z",
+      "start": "2026-03-23T00:00Z",
+      "end_exclusive": "2026-03-30T00:00Z"
+    },
+    "july": {
+      "role": "independent",
+      "calibration_start": "2026-06-29T00:00Z",
+      "start": "2026-07-06T00:00Z",
+      "end_exclusive": "2026-07-13T00:00Z"
+    },
+    "august": {
+      "role": "independent",
+      "calibration_start": "2026-08-17T00:00Z",
+      "start": "2026-08-24T00:00Z",
+      "end_exclusive": "2026-08-31T00:00Z"
+    },
+    "october": {
+      "role": "independent",
+      "calibration_start": "2026-10-12T00:00Z",
+      "start": "2026-10-19T00:00Z",
+      "end_exclusive": "2026-10-26T00:00Z"
+    },
+    "november": {
+      "role": "independent",
+      "calibration_start": "2026-11-02T00:00Z",
+      "start": "2026-11-09T00:00Z",
+      "end_exclusive": "2026-11-16T00:00Z"
+    }
+  },
+  "documents": {
+    "march/GR": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202603160000",
+        "periodEnd": "202603300000"
+      },
+      "requested_utc": "2026-12-15T05:37:51.759975+00:00",
+      "retrieved_utc": "2026-12-15T05:38:06.696096+00:00",
+      "http_status": 200,
+      "sha256": "54c780a32b2a6ea803adc7066617c4f20fffb558bf60672f7f563cef559389e5",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "1ff5da212bf74d9daa2a0464a4a8091c",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:06Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 15,
+      "native_intervals": 1343,
+      "missing_utc": [
+        [
+          "2026-03-29T01:00:00+00:00",
+          "2026-03-29T01:15:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "a68db9061519aae2f14db223d290cee4bcd7d254ff8131f5e756309bfe4db038"
+    },
+    "march/MD": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A990",
+        "periodStart": "202603160000",
+        "periodEnd": "202603300000"
+      },
+      "requested_utc": "2026-12-15T05:37:51.759975+00:00",
+      "retrieved_utc": "2026-12-15T05:38:06.473825+00:00",
+      "http_status": 200,
+      "sha256": "5f7254a5bb5e6c56f6d9040202f19986db8c6f112e3f5f55780e3d860e65b915",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "67ec3f144a2d4bb398384cec55fcfb21",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:06Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 333,
+      "missing_utc": [
+        [
+          "2026-03-25T11:00:00+00:00",
+          "2026-03-25T14:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "f9c4b6b8d6833afd86b4ff687e2dcd730391b724dea0571cc4977b231d6d7da5"
+    },
+    "march/RS": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YCS-SERBIATSOV",
+        "periodStart": "202603160000",
+        "periodEnd": "202603300000"
+      },
+      "requested_utc": "2026-12-15T05:37:51.759975+00:00",
+      "retrieved_utc": "2026-12-15T05:38:06.457913+00:00",
+      "http_status": 200,
+      "sha256": "a20a9c8b03a03c2701562d991b245761259ee363be39d20c6fa07cbda5a1a2e9",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "cd7364c220914e3b85d5bbb8920964e9",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:06Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 334,
+      "missing_utc": [
+        [
+          "2026-03-29T00:00:00+00:00",
+          "2026-03-29T02:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "b46da5b29d99aae0d95c20185a9a6601fd815a0ca8c9cb01b5bad961209a1a90"
+    },
+    "march/SK": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YSK-SEPS-----K",
+        "periodStart": "202603160000",
+        "periodEnd": "202603300000"
+      },
+      "requested_utc": "2026-12-15T05:37:51.775745+00:00",
+      "retrieved_utc": "2026-12-15T05:38:06.569095+00:00",
+      "http_status": 200,
+      "sha256": "c8eb0964045b715ba89100e5363c4db1b77a06b31bee6b7a994cc5c1fa45d56a",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "30a9570fa4e0482382be38eb23fd199a",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:06Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 15,
+      "native_intervals": 1336,
+      "missing_utc": [
+        [
+          "2026-03-17T15:00:00+00:00",
+          "2026-03-17T17:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "ec845ded17abed4192d056d8a66211fc742ef251fea5105e9145242be24efcff"
+    },
+    "july/BA": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YBA-JPCC-----D",
+        "periodStart": "202606290000",
+        "periodEnd": "202607130000"
+      },
+      "requested_utc": "2026-12-15T05:38:06.457913+00:00",
+      "retrieved_utc": "2026-12-15T05:38:28.408090+00:00",
+      "http_status": 200,
+      "sha256": "dcd24256fb7efe84287d9458ee36daaf086d362be6a96a7e3468b7fb3892bdea",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "613208c046404f7698b08ad738ea59d2",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:21Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 310,
+      "missing_utc": [
+        [
+          "2026-07-03T09:00:00+00:00",
+          "2026-07-03T22:00:00+00:00"
+        ],
+        [
+          "2026-07-04T09:00:00+00:00",
+          "2026-07-04T22:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "1e91fd23ac808bb93dd47514b72e312dd8350c6f73db0102b3b255b47406f2c2"
+    },
+    "july/MD": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A990",
+        "periodStart": "202606290000",
+        "periodEnd": "202607130000"
+      },
+      "requested_utc": "2026-12-15T05:38:06.473825+00:00",
+      "retrieved_utc": "2026-12-15T05:38:21.282235+00:00",
+      "http_status": 200,
+      "sha256": "c64ff22feacc8ffbb9944aa23ba4629c5869e6d60b9a12f1aeec1498b4f8e331",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "44929b4e4bf84df2ad9e13431ee0cc83",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:21Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 257,
+      "missing_utc": [
+        [
+          "2026-06-29T00:00:00+00:00",
+          "2026-07-02T07:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "23180ff657e72dbaa8eeecf3183bb978d92202cb45d15bb452f9c4be77c11303"
+    },
+    "august/EE": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A39I",
+        "periodStart": "202608170000",
+        "periodEnd": "202608310000"
+      },
+      "requested_utc": "2026-12-15T05:38:06.569095+00:00",
+      "retrieved_utc": "2026-12-15T05:38:20.839212+00:00",
+      "http_status": 200,
+      "sha256": "ead24463b5125b7b621f0a3b9e109d00b123c083b205e609503cec0ef9033197",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "a53e011d5c0f4b76a832643f4184ebc0",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:20Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 15,
+      "native_intervals": 1343,
+      "missing_utc": [
+        [
+          "2026-08-28T16:00:00+00:00",
+          "2026-08-28T16:15:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "59c2c30fa2cf887f1419cb85cecca82d70f28d21aa6f3acb9624f389f499e446"
+    },
+    "october/ES": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YES-REE------0",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T05:38:06.696096+00:00",
+      "retrieved_utc": "2026-12-15T05:38:21.677817+00:00",
+      "http_status": 200,
+      "sha256": "6ae333d98c850c7a0c4be7887ee3b6fbfbcea29450845a422e7bef1fe1026aaa",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "a25a81f66e15487b8ef97d9cce4acff6",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:21Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 15,
+      "native_intervals": 1342,
+      "missing_utc": [
+        [
+          "2026-10-25T00:00:00+00:00",
+          "2026-10-25T00:30:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "690811946c210e46404eca8e708f0581a82304f072b9c85e29fdbcb96041c017"
+    },
+    "october/IE": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YIE-1001A00010",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T05:38:20.903304+00:00",
+      "retrieved_utc": "2026-12-15T05:38:33.839518+00:00",
+      "http_status": 200,
+      "sha256": "e9cf69fba66991bf98e034ec9b138eece9eb196a75dd47005a7817a75704e813",
+      "native_resolutions": [
+        "PT30M"
+      ],
+      "document_id": "4bf15bba547a47cabaea75ce93401001",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:33Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "EirGrid control area",
+      "native_minutes": 30,
+      "native_intervals": 640,
+      "missing_utc": [
+        [
+          "2026-10-12T04:00:00+00:00",
+          "2026-10-12T05:00:00+00:00"
+        ],
+        [
+          "2026-10-13T10:00:00+00:00",
+          "2026-10-13T11:00:00+00:00"
+        ],
+        [
+          "2026-10-19T02:00:00+00:00",
+          "2026-10-19T03:00:00+00:00"
+        ],
+        [
+          "2026-10-21T06:00:00+00:00",
+          "2026-10-21T07:00:00+00:00"
+        ],
+        [
+          "2026-10-21T19:00:00+00:00",
+          "2026-10-21T20:00:00+00:00"
+        ],
+        [
+          "2026-10-22T12:00:00+00:00",
+          "2026-10-22T14:00:00+00:00"
+        ],
+        [
+          "2026-10-23T12:00:00+00:00",
+          "2026-10-23T18:00:00+00:00"
+        ],
+        [
+          "2026-10-24T23:00:00+00:00",
+          "2026-10-25T01:00:00+00:00"
+        ],
+        [
+          "2026-10-25T04:00:00+00:00",
+          "2026-10-25T05:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "d752e7ed7c2d55aeea03001ad721626eaa0e959d15b35367f754a67cbca88667"
+    },
+    "october/ME": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YCS-CG-TSO---S",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T05:38:21.677817+00:00",
+      "retrieved_utc": "2026-12-15T05:38:35.344590+00:00",
+      "http_status": 200,
+      "sha256": "5fc5c88c1b8570da31e07748e460ca80f8be586081ba7a179c9cf5ded78b6c60",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "f85169443e2d4c3ab6522a40d4353b2e",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:38:35Z",
+      "receipt_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 325,
+      "missing_utc": [
+        [
+          "2026-10-25T12:00:00+00:00",
+          "2026-10-25T23:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "55ac752a6fba2e0088d77d15543c7b68ff651d8e88b4c7700944933548cfdd13"
+    },
+    "october/BG": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YCA-BULGARIA-R",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T00:11:45.981853+00:00",
+      "retrieved_utc": "2026-12-15T00:12:07.047600+00:00",
+      "http_status": 200,
+      "sha256": "3e16f69cae5a1ebdaa4637a52022d52fcb5d04bcc56e855853a7fc43c24bd324",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "08e3527e32d74a389bbfca57b1cdd5fb",
+      "revision": "1",
+      "created_utc": "2026-12-15T00:12:04Z",
+      "receipt_sha256": "65af987bec1552fe70acbbd4794bcaa875c444032020ee4eefde2982782417ac",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 330,
+      "missing_utc": [
+        [
+          "2026-10-24T21:00:00+00:00",
+          "2026-10-25T03:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "c9de874b47fd1cdbcf7c4b4e1611dfe7e07dbdd9769bb3cf83c3bb88665404ab"
+    },
+    "october/DK1": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YDK-1--------W",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T00:11:45.982862+00:00",
+      "retrieved_utc": "2026-12-15T00:12:06.139795+00:00",
+      "http_status": 200,
+      "sha256": "1b51fbdcc0e61b4d079c68a1f542abe18d45f24bf9d4b3f830c16caf7ff1e808",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "19ebe745c1314c4cb2e5bfdd34aaa679",
+      "revision": "1",
+      "created_utc": "2026-12-15T00:12:04Z",
+      "receipt_sha256": "65af987bec1552fe70acbbd4794bcaa875c444032020ee4eefde2982782417ac",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 332,
+      "missing_utc": [
+        [
+          "2026-10-24T23:00:00+00:00",
+          "2026-10-25T03:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "0c74d15658f252085e0e6e53466cc1372d0d9a5b17e65a09c1a70a0c5d4aed73"
+    },
+    "october/DK2": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YDK-2--------M",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T00:11:45.984017+00:00",
+      "retrieved_utc": "2026-12-15T00:12:06.936169+00:00",
+      "http_status": 200,
+      "sha256": "e68a816d4f54f700cc2fd0c0a36743811d46d801b551ec22761da3a120130df6",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "59a2b7f146b042ffa25f3e3f95f2bdf0",
+      "revision": "1",
+      "created_utc": "2026-12-15T00:12:04Z",
+      "receipt_sha256": "65af987bec1552fe70acbbd4794bcaa875c444032020ee4eefde2982782417ac",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 332,
+      "missing_utc": [
+        [
+          "2026-10-24T23:00:00+00:00",
+          "2026-10-25T03:00:00+00:00"
+        ]
+      ],
+      "quarter_values_sha256": "9c0066290054900f0c24996843bfea633e44fbd1e07c075e61731d2c44b72ce4"
+    },
+    "november/DK1": {
+      "request": {
+        "periodStart": "202611020000",
+        "periodEnd": "202611160000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YDK-1--------W"
+      },
+      "retrieved_utc": "2026-12-14T19:22:34.690992+00:00",
+      "http_status": 200,
+      "sha256": "87d8907c1a69dde981f90dfeb4c91e7f3e03e182ba70ba50b9c7b7c968add548",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "7fecf363bd6f4129bc9a95effbfda56d",
+      "revision": "1",
+      "created_utc": "2026-12-14T19:22:32Z",
+      "receipt_sha256": "5c91ded7adcc4b976061189c8956b0a01146ce7133d4c9a8afe8964358b604de",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 336,
+      "missing_utc": [],
+      "quarter_values_sha256": "04a017b084cadd699c8f8a6d8ee1f424e4e00277c88f648692f100e84095f461"
+    },
+    "november/DK2": {
+      "request": {
+        "periodStart": "202611020000",
+        "periodEnd": "202611160000",
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10YDK-2--------M"
+      },
+      "retrieved_utc": "2026-12-14T19:22:34.210661+00:00",
+      "http_status": 200,
+      "sha256": "10d5de8f20602acfaab1f00d2ed4b8b5fb257eb3042eb09e2b0fdd02f287db31",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "3719dcd683704c03b4b64a51031452c0",
+      "revision": "1",
+      "created_utc": "2026-12-14T19:22:32Z",
+      "receipt_sha256": "5c91ded7adcc4b976061189c8956b0a01146ce7133d4c9a8afe8964358b604de",
+      "usage": "validation_only",
+      "geography": "bidding zone",
+      "native_minutes": 60,
+      "native_intervals": 336,
+      "missing_utc": [],
+      "quarter_values_sha256": "b3210b2e91740d9540c1fa8f0c961373f6b16137f5359b29136310cd92922fac"
+    }
+  },
+  "unavailable": {
+    "october-A65-IE(SEM)": {
+      "request": {
+        "documentType": "A65",
+        "processType": "A16",
+        "outBiddingZone_Domain": "10Y1001A1001A59C",
+        "periodStart": "202610120000",
+        "periodEnd": "202610260000"
+      },
+      "requested_utc": "2026-12-15T05:38:21.298123+00:00",
+      "retrieved_utc": "2026-12-15T05:38:34.283001+00:00",
+      "http_status": 200,
+      "sha256": "c70802a44ff432d811b1b379abc1f50eb3fe8f4b3b92fdb9de94e44819ab7143",
+      "native_resolutions": [],
+      "document_id": "6f3b711f-ab6a-4",
+      "revision": null,
+      "created_utc": "2026-12-15T05:38:34Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        "999"
+      ],
+      "reason_text": "No matching data found for Data item ACTUAL_TOTAL_LOAD_R3 [6.1.A] (10Y1001A1001A59C) and interval 2026-10-12T00:00:00Z/2026-10-26T00:00:00Z."
+    }
+  },
+  "eirgrid": {
+    "schema_version": 1,
+    "source": "https://www.eirgrid.ie/grid/system-and-renewable-data-reports",
+    "url": "https://cms.eirgrid.ie/sites/default/files/publications/System-Data-Qtr-Hourly-2026-V11.xlsx",
+    "requested_utc": "2026-12-15T05:38:45.570060+00:00",
+    "retrieved_utc": "2026-12-15T05:38:50.668874+00:00",
+    "http_status": 200,
+    "resolved_url": "https://www.eirgrid.ie/sites/default/files/publications/System-Data-Qtr-Hourly-2026-V11.xlsx",
+    "last_modified": "Thu, 10 Dec 2026 09:23:28 GMT",
+    "bytes": 12301618,
+    "sha256": "6941b5382ffec4ec9e61aa9768a3df3e3d103301b35d333f663f37ca469c2949",
+    "terms": "review_provider_terms",
+    "usage": "validation_only",
+    "receipt_sha256": "fddf7fb375fb387ad3be60a996346758f2e849a5a8cfefdff5130ca41183316b",
+    "column": "IE Demand",
+    "native_minutes": 15,
+    "normalized_values_sha256": "393a9dff429ffec670b9022ee1c7a95d107c635a81699379b60ee20b0f4ee8f6",
+    "native_intervals": 1344
+  },
+  "comparisons": {
+    "march/GR": {
+      "national_source_sha256": "2300ad406840efb45f7a7c195962964adefb6ef645d14f67c6ce9c9700e36d70",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "march/GR"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 335,
+        "mae_mw": 105.69403,
+        "max_abs_mw": 378.25,
+        "original_minus_alternative_mw": -11.0,
+        "shared_gap_quarters": 1,
+        "shared_gaps_utc": [
+          [
+            "2026-03-29T01:00:00+00:00",
+            "2026-03-29T01:15:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 3,
+        "additional_utc": [
+          [
+            "2026-03-29T01:15:00+00:00",
+            "2026-03-29T02:00:00+00:00"
+          ]
+        ]
+      }
+    },
+    "march/MD": {
+      "national_source_sha256": "5139bd58a7f175f567035840ed2800e5d5cf35bee05c13943dae11173de18297",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "march/MD"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 333,
+        "mae_mw": 0.0,
+        "max_abs_mw": 0.0,
+        "original_minus_alternative_mw": 0.0,
+        "shared_gap_quarters": 12,
+        "shared_gaps_utc": [
+          [
+            "2026-03-25T11:00:00+00:00",
+            "2026-03-25T14:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "march/RS": {
+      "national_source_sha256": "93d2eb3c3b4ab82a0a2ed9d0162b0f5efbe653b23433fe654bd145d5ab7a0f7c",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "march/RS"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 334,
+        "mae_mw": 0.0,
+        "max_abs_mw": 0.0,
+        "original_minus_alternative_mw": 0.0,
+        "shared_gap_quarters": 8,
+        "shared_gaps_utc": [
+          [
+            "2026-03-29T00:00:00+00:00",
+            "2026-03-29T02:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "march/SK": {
+      "national_source_sha256": "4b79927c0b3d433ff6b9d2473bdea96233fec2d62dd19ae81dc74b59d7581957",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "march/SK"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 334,
+        "mae_mw": 0.0,
+        "max_abs_mw": 0.0,
+        "original_minus_alternative_mw": 0.0,
+        "shared_gap_quarters": 8,
+        "shared_gaps_utc": [
+          [
+            "2026-03-17T15:00:00+00:00",
+            "2026-03-17T17:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "july/BA": {
+      "national_source_sha256": "d9414908f164ba98ee671544f032cf865839e48a51076d34eeab03b6470d08eb",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "july/BA"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 310,
+        "mae_mw": 0.026226,
+        "max_abs_mw": 0.05,
+        "original_minus_alternative_mw": -0.001323,
+        "shared_gap_quarters": 104,
+        "shared_gaps_utc": [
+          [
+            "2026-07-03T09:00:00+00:00",
+            "2026-07-03T22:00:00+00:00"
+          ],
+          [
+            "2026-07-04T09:00:00+00:00",
+            "2026-07-04T22:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "july/MD": {
+      "national_source_sha256": "42ef78cc913a580df8ac989bc658c9d63bc7253026367eaa229e141b2e32271b",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "july/MD"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 257,
+        "mae_mw": 0.0,
+        "max_abs_mw": 0.0,
+        "original_minus_alternative_mw": 0.0,
+        "shared_gap_quarters": 316,
+        "shared_gaps_utc": [
+          [
+            "2026-06-29T00:00:00+00:00",
+            "2026-07-02T07:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "august/EE": {
+      "national_source_sha256": "38c3b0d63756049cfc5b7d5b8f350c0f08fcf208007f8542ddc85a1bdf84cdba",
+      "national_native_minutes": 15,
+      "load_documents": [
+        "august/EE"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 15,
+        "common_intervals": 1343,
+        "mae_mw": 0.0,
+        "max_abs_mw": 0.0,
+        "original_minus_alternative_mw": 0.0,
+        "shared_gap_quarters": 1,
+        "shared_gaps_utc": [
+          [
+            "2026-08-28T16:00:00+00:00",
+            "2026-08-28T16:15:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "october/BG": {
+      "national_source_sha256": "e2ead9c0967b069ecfcc88f0d11cf03a5d31ee9def405540010e5c4c14050c91",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "october/BG"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 330,
+        "mae_mw": 0.025506,
+        "max_abs_mw": 0.04967,
+        "original_minus_alternative_mw": 3.7e-05,
+        "shared_gap_quarters": 24,
+        "shared_gaps_utc": [
+          [
+            "2026-10-24T21:00:00+00:00",
+            "2026-10-25T03:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "october/DK": {
+      "national_source_sha256": "2e86ed16a97bc6c9ddc5dc39d24e53b402cd03a9d6e797c2727dd9f3875c3733",
+      "national_native_minutes": 15,
+      "load_documents": [
+        "october/DK1",
+        "october/DK2"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 332,
+        "mae_mw": 0.026167,
+        "max_abs_mw": 0.05,
+        "original_minus_alternative_mw": -3.8e-05,
+        "shared_gap_quarters": 16,
+        "shared_gaps_utc": [
+          [
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T03:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "october/ES": {
+      "national_source_sha256": "7844a90159520491971086931b4497a1c60457b08b5abf904d1fb8b2d6c984d8",
+      "national_native_minutes": 15,
+      "load_documents": [
+        "october/ES"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 15,
+        "common_intervals": 1342,
+        "mae_mw": 0.0,
+        "max_abs_mw": 0.0,
+        "original_minus_alternative_mw": 0.0,
+        "shared_gap_quarters": 2,
+        "shared_gaps_utc": [
+          [
+            "2026-10-25T00:00:00+00:00",
+            "2026-10-25T00:30:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "october/IE": {
+      "national_source_sha256": "7cf915dcca4852e76774d7243f52fc4d56f423dd8ad6e5420e9fc4c83e98285f",
+      "national_native_minutes": 30,
+      "load_documents": [
+        "october/IE"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 30,
+        "common_intervals": 640,
+        "mae_mw": 0.024609,
+        "max_abs_mw": 0.05,
+        "original_minus_alternative_mw": 0.000844,
+        "shared_gap_quarters": 64,
+        "shared_gaps_utc": [
+          [
+            "2026-10-12T04:00:00+00:00",
+            "2026-10-12T05:00:00+00:00"
+          ],
+          [
+            "2026-10-13T10:00:00+00:00",
+            "2026-10-13T11:00:00+00:00"
+          ],
+          [
+            "2026-10-19T02:00:00+00:00",
+            "2026-10-19T03:00:00+00:00"
+          ],
+          [
+            "2026-10-21T06:00:00+00:00",
+            "2026-10-21T07:00:00+00:00"
+          ],
+          [
+            "2026-10-21T19:00:00+00:00",
+            "2026-10-21T20:00:00+00:00"
+          ],
+          [
+            "2026-10-22T12:00:00+00:00",
+            "2026-10-22T14:00:00+00:00"
+          ],
+          [
+            "2026-10-23T12:00:00+00:00",
+            "2026-10-23T18:00:00+00:00"
+          ],
+          [
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T01:00:00+00:00"
+          ],
+          [
+            "2026-10-25T04:00:00+00:00",
+            "2026-10-25T05:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      },
+      "national_vs_eirgrid": {
+        "common_minutes": 30,
+        "common_intervals": 640,
+        "mae_mw": 46.150727,
+        "max_abs_mw": 236.67,
+        "original_minus_alternative_mw": -6.899836,
+        "shared_gap_quarters": 0,
+        "shared_gaps_utc": [],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 8,
+        "additional_evaluation_quarters": 56,
+        "additional_utc": [
+          [
+            "2026-10-12T04:00:00+00:00",
+            "2026-10-12T05:00:00+00:00"
+          ],
+          [
+            "2026-10-13T10:00:00+00:00",
+            "2026-10-13T11:00:00+00:00"
+          ],
+          [
+            "2026-10-19T02:00:00+00:00",
+            "2026-10-19T03:00:00+00:00"
+          ],
+          [
+            "2026-10-21T06:00:00+00:00",
+            "2026-10-21T07:00:00+00:00"
+          ],
+          [
+            "2026-10-21T19:00:00+00:00",
+            "2026-10-21T20:00:00+00:00"
+          ],
+          [
+            "2026-10-22T12:00:00+00:00",
+            "2026-10-22T14:00:00+00:00"
+          ],
+          [
+            "2026-10-23T12:00:00+00:00",
+            "2026-10-23T18:00:00+00:00"
+          ],
+          [
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T01:00:00+00:00"
+          ],
+          [
+            "2026-10-25T04:00:00+00:00",
+            "2026-10-25T05:00:00+00:00"
+          ]
+        ]
+      },
+      "A65_vs_eirgrid": {
+        "common_minutes": 30,
+        "common_intervals": 640,
+        "mae_mw": 46.151267,
+        "max_abs_mw": 236.705,
+        "original_minus_alternative_mw": -6.90068,
+        "shared_gap_quarters": 0,
+        "shared_gaps_utc": [],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 8,
+        "additional_evaluation_quarters": 56,
+        "additional_utc": [
+          [
+            "2026-10-12T04:00:00+00:00",
+            "2026-10-12T05:00:00+00:00"
+          ],
+          [
+            "2026-10-13T10:00:00+00:00",
+            "2026-10-13T11:00:00+00:00"
+          ],
+          [
+            "2026-10-19T02:00:00+00:00",
+            "2026-10-19T03:00:00+00:00"
+          ],
+          [
+            "2026-10-21T06:00:00+00:00",
+            "2026-10-21T07:00:00+00:00"
+          ],
+          [
+            "2026-10-21T19:00:00+00:00",
+            "2026-10-21T20:00:00+00:00"
+          ],
+          [
+            "2026-10-22T12:00:00+00:00",
+            "2026-10-22T14:00:00+00:00"
+          ],
+          [
+            "2026-10-23T12:00:00+00:00",
+            "2026-10-23T18:00:00+00:00"
+          ],
+          [
+            "2026-10-24T23:00:00+00:00",
+            "2026-10-25T01:00:00+00:00"
+          ],
+          [
+            "2026-10-25T04:00:00+00:00",
+            "2026-10-25T05:00:00+00:00"
+          ]
+        ]
+      }
+    },
+    "october/ME": {
+      "national_source_sha256": "4ac4992367a8257d3fac18d714005a49cab3ae187f4706d70c9003e713f03fe6",
+      "national_native_minutes": 60,
+      "load_documents": [
+        "october/ME"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 325,
+        "mae_mw": 0.026112,
+        "max_abs_mw": 0.04996,
+        "original_minus_alternative_mw": -0.000571,
+        "shared_gap_quarters": 44,
+        "shared_gaps_utc": [
+          [
+            "2026-10-25T12:00:00+00:00",
+            "2026-10-25T23:00:00+00:00"
+          ]
+        ],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 0,
+        "additional_evaluation_quarters": 0,
+        "additional_utc": []
+      }
+    },
+    "november/DK": {
+      "national_source_sha256": "05c59265ba92344353781c657c0b512e78892b4837fd3cb4ea8917981fa9ab61",
+      "national_native_minutes": 15,
+      "load_documents": [
+        "november/DK1",
+        "november/DK2"
+      ],
+      "national_vs_A65": {
+        "common_minutes": 60,
+        "common_intervals": 56,
+        "mae_mw": 0.026875,
+        "max_abs_mw": 0.05,
+        "original_minus_alternative_mw": -0.004464,
+        "shared_gap_quarters": 0,
+        "shared_gaps_utc": [],
+        "missing_from_alternative_only": 0,
+        "additional_calibration_quarters": 448,
+        "additional_evaluation_quarters": 672,
+        "additional_utc": [
+          [
+            "2026-11-04T08:00:00+00:00",
+            "2026-11-16T00:00:00+00:00"
+          ]
+        ]
+      }
+    }
+  },
+  "within_interval_checks": {
+    "national_GR_vs_A65": {
+      "common_intervals": 335,
+      "coarse_minutes": 60,
+      "mean_mae_mw": 105.69403,
+      "quarter_mae_mw_in_order": [
+        0.0,
+        83.910448,
+        143.644776,
+        204.062687
+      ],
+      "max_abs_mw_in_order": [
+        0.0,
+        294.0,
+        541.0,
+        737.0
+      ]
+    },
+    "A65_vs_eirgrid": {
+      "common_intervals": 640,
+      "coarse_minutes": 30,
+      "mean_mae_mw": 46.151267,
+      "quarter_mae_mw_in_order": [
+        27.955853,
+        66.159359
+      ],
+      "max_abs_mw_in_order": [
+        163.861,
+        324.095
+      ]
+    }
+  }
+}

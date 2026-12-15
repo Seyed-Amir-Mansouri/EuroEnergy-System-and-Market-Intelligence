@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [load gap check](source-inventory.md#independent-checks-of-national-load-gaps) compares ENTSO-E A65 actuals and the Irish operator's quarter-hour system workbook with national demand. The [supplementary report](benchmarks/national-load-checks-2026.json) keeps missing periods, reporting intervals, control area identifiers and file revisions separate.
+
 The [national inventory](source-inventory.md#national-observations-and-trade) compares five archives of Energy-Charts, NESO and Elexon data with the replay inputs. The [machine-readable report](benchmarks/source-inventory-national-2026.json) preserves missing files and dates, coverage by series type, restrictions on reuse and differences between bilateral reports, schedules and meters.
 
 The [cross-source inventory](source-inventory.md) connects the historical ENTSO-E records to development weather and outage evidence and six planning years of demand, renewable availability, storage and commodity inputs. Its [machine-readable report](benchmarks/source-inventory-2026.json) lists unresolved resource profiles and energy stocks without eligible generating capacity.

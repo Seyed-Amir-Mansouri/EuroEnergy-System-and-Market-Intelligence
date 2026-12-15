@@ -46,7 +46,7 @@ def _select_window(plan, timeline, start):
 def _block(period, curve, field, *, minutes=15):
     start, end = [pd.Timestamp(period.findtext(f"{{*}}timeInterval/{{*}}{k}")) for k in ("start", "end")]
     step = pd.Timedelta(minutes=minutes)
-    if (minutes not in (15, 60) or curve not in ("A01", "A03")
+    if (minutes not in (15, 30, 60) or curve not in ("A01", "A03")
             or period.findtext("{*}resolution") != f"PT{minutes}M"
             or start.tzinfo is None or end.tzinfo is None or start >= end or end-start > pd.Timedelta(days=16)
             or start.floor(step) != start or end.floor(step) != end):
