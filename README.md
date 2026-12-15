@@ -10,7 +10,7 @@ The reference transmission network covers **36 countries and territories**, with
 
 Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Kosovo, Latvia, Lithuania, Luxembourg, Moldova, Montenegro, the Netherlands, North Macedonia, Norway, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom.
 
-Market coverage varies by study. The [reference replay](docs/replay.md#bidding-zone-benchmark) uses one price per country for Denmark, Italy, Norway and Sweden. The [expanded replay](docs/italian-replay.md) clears 47 areas on 92 corridors. Of 50 area codes in the March 2026 ENTSO-E archive, the [coverage report](docs/benchmarks/march-2026-coverage.json) identifies 37 with direct quarter-hour price comparisons, four with approximations and nine without comparable prices. Albania and Ukraine appear only in the grid model.
+The [expanded market replay](docs/european-price-evidence.md) clears **47 market areas on 92 corridors**. It models Norway’s five bidding zones, Sweden’s four, Denmark’s two and Italy’s seven separately. Of the 50 area codes in the March 2026 ENTSO-E price catalogue, the [coverage report](docs/benchmarks/march-2026-verified-coverage.json) identifies 38 with direct quarter-hour comparisons, six with approximations and six without comparable prices. Albania and Ukraine appear only in the grid model.
 
 ## What the engine produces
 
@@ -38,7 +38,7 @@ The [site comparison tool](docs/site-comparison.md) evaluates solar and solar-pl
 
 *(EuroEnergy is under active development.)*
 
-The [23–29 March 2026 European replay](docs/italian-replay.md#matched-european-results) compared nine configurations over the same 672 quarter-hours. The table shows mean absolute error across 37 price zones and 17 internal price spreads.
+The [original 23–29 March 2026 replay](docs/italian-replay.md#matched-european-results) compared nine configurations over the same 672 quarter-hours. The table shows mean absolute error (MAE) across the original 37 price zones and 17 domestic price spreads. The [archive audit](docs/european-price-evidence.md) later expanded the comparison to 38 zones.
 
 | Market configuration | Market areas | Price MAE (€/MWh) | Spread MAE (€/MWh) |
 | --- | ---: | ---: | ---: |
@@ -46,11 +46,11 @@ The [23–29 March 2026 European replay](docs/italian-replay.md#matched-european
 | Separate bidding zones in Sweden and Italy | 42 | 43.17 | 17.71 |
 | Separate bidding zones in Norway, Sweden, Denmark and Italy | 47 | 44.16 | 18.78 |
 
-The [July and November 2026 replays](docs/independent-replay.md) compare three configurations across 38 price zones and 12 metered grid boundaries. In both weeks, the 47-area model reduced price error and increased domestic spread error relative to the national reference. Flow accuracy varied by boundary.
+In the [July and November 2026 replays](docs/independent-replay.md), the 47-area model reduced price error and increased domestic spread error relative to the national reference. The [August Nordic comparison](docs/nordic-independent.md) tested separate configurations for price and flow accuracy across 38 price zones and 12 metered grid boundaries.
 
 These figures measure historical reconstruction. [Independent day-ahead forecast validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) for Germany–Luxembourg awaits verified auction and price publication records.
 
-- **Grid flows.** The [Italian grid comparison](docs/italian-replay.md#meter-and-exchange-results) tested seven boundaries against 4,704 metered observations. Using 2024 generation shares and simulated DC schedules reduced flow MAE from 1,740 to 863 MW. The [Belgian](docs/pilot-validation.md#belgian-border-meter-validation) and [Norwegian](docs/zonal-replay.md) studies examine how schedules and substation assignments affect modelled flows.
+- **Grid flows.** In the [Norwegian replay](docs/norwegian-routes.md), Nordic flow-based market clearing reduced flow MAE from 610 to 309 MW across eight cross-border connections. The [Italian comparison](docs/italian-replay.md#meter-and-exchange-results) tested seven boundaries against 4,704 metered observations. The [Belgian study](docs/pilot-validation.md#belgian-border-meter-validation) compares modelled flows with commercial schedules and physical measurements.
 - **Price drivers.** [Fourteen controlled cases](docs/pilot-validation.md#controlled-price-driver-results) measure how demand, renewable output, fuel costs and generation availability affect prices.
 - **Long-term scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. [Additional scenarios](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
 
@@ -70,7 +70,7 @@ These figures measure historical reconstruction. [Independent day-ahead forecast
 | **Gösgen plant operator, Swiss Federal Office of Energy, Swiss Federal Nuclear Safety Inspectorate, and EPEX SPOT** | Swiss nuclear availability and auction conventions used in benchmark studies. |
 | **Greenlink Interconnector, EirGrid, and the Irish Government** | Interconnector capacity, grid connection points, and commissioning information. |
 
-The [source register](docs/data-sources.md) documents provenance, reuse terms and integration status, including OMIE, Red Eléctrica eSIOS, PVGIS and Copernicus.
+The [source register](docs/data-sources.md) documents provenance, reuse terms and integration status. The [data coverage and validation guide](docs/data-foundation-readiness.md) summarises which studies each dataset supports and where assumptions remain.
 
 ## Quick start
 
