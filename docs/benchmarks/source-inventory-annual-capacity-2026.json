@@ -1,0 +1,1212 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 16369,
+  "records_sha256": "eae6dcc693c3ebf0808f3074b9ee1caf4bacc9513639b4d268e1944e8eb04e3d",
+  "records_by_field": {
+    "actual_generation_by_type": 56,
+    "actual_generation_by_unit": 132,
+    "actual_load": 80,
+    "annual_capacity_by_type": 14,
+    "annual_production_unit_capacity": 22,
+    "carbon_price": 6,
+    "country_bilateral_import": 1650,
+    "country_generation": 3474,
+    "country_load": 373,
+    "country_reported_trade": 362,
+    "country_storage_withdrawal": 238,
+    "country_total_import": 374,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 112,
+    "day_ahead_price": 296,
+    "day_ahead_schedule": 340,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "external_net_import": 11,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 110,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 204,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "registered_generation_capacity": 308,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 16333,
+  "extension": {
+    "schema_version": 1,
+    "forecast_eligible": false,
+    "dispatch_eligible": false,
+    "documents": {
+      "schema": "euroenergy.source/1",
+      "records": 36,
+      "records_sha256": "d3906bcbfe8fe139530e23de68748df2c3b7c17217602ec6b0ada4a2701fcc36",
+      "records_by_field": {
+        "annual_capacity_by_type": 14,
+        "annual_production_unit_capacity": 22
+      },
+      "forecast_eligible_records": 0
+    },
+    "annual_index_sha256": "06fdb6cae0a9c1b6edb4fa29026e18a2dfe47a3d0bb842beaff785661d830dba",
+    "registry_parent_sha256": "50f67ea5ca448fdc9578a27a658b83bb65619727bb40f156dcf52d0cadfdfd87",
+    "receipts": {
+      "controls": [
+        "9f36956d4550c44ed3f740de5b6fbeb8e113af6140f61247a921eb42ed3ae1ed"
+      ],
+      "zones": [
+        "5c9d5376e837f81cdc3ed6798b869ae33b70a35f124801646d1e68541630773f",
+        "49ce2937eb7f1d4e829d937b06c79c8db4ecfffd1cda5273e9aa7d0496f3f297"
+      ]
+    },
+    "failed_attempts": {
+      "SE-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10YSE-1--------K",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:04:22.113292+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:04:38.733295+00:00",
+          "sha256": "65aef9228a564967021352c9eff9d6a1f1378487b1af57d53bdac136964cb9b9",
+          "bytes": 975,
+          "document": "bf58c23d-318b-4",
+          "created_utc": "2026-12-15T14:04:38Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "NO1-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10YNO-1--------2",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:05:20.077834+00:00",
+          "status": 599,
+          "received_utc": "2026-12-15T14:05:25.919645+00:00",
+          "issue": "HTTP 599"
+        }
+      ],
+      "SE1-A71-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A71",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A44P",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:07:00.673239+00:00",
+          "status": 599,
+          "received_utc": "2026-12-15T14:07:06.820960+00:00",
+          "issue": "HTTP 599"
+        }
+      ],
+      "IT-North-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A73I",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:09:19.755010+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:09:38.711038+00:00",
+          "sha256": "795b23953e526b188451b013cd010331171fcc0e0325b8e0d8573059c9aaa0a7",
+          "bytes": 975,
+          "document": "8b1c25d7-b1c9-4",
+          "created_utc": "2026-12-15T14:09:38Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "IT-Centre-North-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A70O",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:09:39.229961+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:09:57.241708+00:00",
+          "sha256": "80de9d57d3ef6c066a7d358be90d2b1c5ab75e2fe3ce2b46b3ed1c16c48178da",
+          "bytes": 975,
+          "document": "3b33c5d1-0ff1-4",
+          "created_utc": "2026-12-15T14:09:56Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "IT-Centre-South-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A71M",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:09:57.761696+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:10:18.371123+00:00",
+          "sha256": "aabda871474e4a9db266f5944eae5e1b7b1b773aba5335d20217b55b9717ea99",
+          "bytes": 975,
+          "document": "3e735f88-39c7-4",
+          "created_utc": "2026-12-15T14:10:17Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "IT-South-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A788",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:10:18.895975+00:00",
+          "status": 599,
+          "received_utc": "2026-12-15T14:10:24.791392+00:00",
+          "issue": "HTTP 599"
+        },
+        {
+          "attempt": 2,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A788",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:12:09.032700+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:12:28.152834+00:00",
+          "sha256": "479c1023842b622cc4505220c7354b39d43b689ba4d932a72a7676fd46a1075b",
+          "bytes": 975,
+          "document": "40200843-fa77-4",
+          "created_utc": "2026-12-15T14:12:27Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "IT-Calabria-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001C--00096J",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:10:42.244703+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:11:01.499747+00:00",
+          "sha256": "9b6b02023afa57886a0d905938b4e1d12f6369b97581fc35ac622f89d4fafcd3",
+          "bytes": 975,
+          "document": "8b12db3d-d56f-4",
+          "created_utc": "2026-12-15T14:11:00Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "IT-Sicily-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A75E",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:11:02.017157+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:11:22.379792+00:00",
+          "sha256": "2ae74fff9f8d8cf1cd4a28a8924cbdb39f7365680e3d0156658d35265aaa5dee",
+          "bytes": 975,
+          "document": "705bfc18-bd0e-4",
+          "created_utc": "2026-12-15T14:11:21Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ],
+      "IT-Sardinia-A68-2026.xml": [
+        {
+          "attempt": 1,
+          "source": "https://web-api.tp.entsoe.eu/api",
+          "request": {
+            "documentType": "A68",
+            "processType": "A33",
+            "in_Domain": "10Y1001A1001A74G",
+            "periodStart": "202512312300",
+            "periodEnd": "202612312300"
+          },
+          "terms": "https://www.entsoe.eu/data/transparency-platform/",
+          "requested_utc": "2026-12-15T14:11:22.913440+00:00",
+          "status": 200,
+          "received_utc": "2026-12-15T14:11:41.800604+00:00",
+          "sha256": "d42953293673eeb6758270991a8178314a4ede6b7a69bcf86ca0b8095b58afdb",
+          "bytes": 975,
+          "document": "8b340869-7f9c-4",
+          "created_utc": "2026-12-15T14:11:41Z",
+          "series": 0,
+          "issue": "No matching annual capacity document",
+          "reasons": [
+            "999"
+          ]
+        }
+      ]
+    },
+    "countries": {
+      "IT": {
+        "zones": [
+          "IT-North",
+          "IT-Centre-North",
+          "IT-Centre-South",
+          "IT-South",
+          "IT-Calabria",
+          "IT-Sicily",
+          "IT-Sardinia"
+        ],
+        "missing": {
+          "A68": [
+            "IT-North",
+            "IT-Centre-North",
+            "IT-Centre-South",
+            "IT-South",
+            "IT-Calabria",
+            "IT-Sicily",
+            "IT-Sardinia"
+          ],
+          "A71": []
+        },
+        "aggregate_control_mw": 107858.0,
+        "sum_zonal_aggregate_mw": null,
+        "retained_production_units": 187,
+        "listed_mw": 72618.0,
+        "listed_under_100_mw": 2,
+        "repeated_rows": 1,
+        "excluded_prior_year": 46,
+        "ambiguous_production_units": 0,
+        "covered_production_units": 187,
+        "individual_disagreements": 0,
+        "conflict_lists_agree": true,
+        "aggregate_by_type_differences_mw": null
+      },
+      "NO": {
+        "zones": [
+          "NO1",
+          "NO2",
+          "NO3",
+          "NO4",
+          "NO5"
+        ],
+        "missing": {
+          "A68": [],
+          "A71": []
+        },
+        "aggregate_control_mw": 41056.3,
+        "sum_zonal_aggregate_mw": 41056.3,
+        "retained_production_units": 146,
+        "listed_mw": 28358.4,
+        "listed_under_100_mw": 33,
+        "repeated_rows": 0,
+        "excluded_prior_year": 0,
+        "ambiguous_production_units": 0,
+        "covered_production_units": 146,
+        "individual_disagreements": 0,
+        "conflict_lists_agree": true,
+        "aggregate_by_type_differences_mw": {
+          "B01": 0.0,
+          "B04": 0.0,
+          "B10": 0.0,
+          "B11": 0.0,
+          "B12": 0.0,
+          "B15": 0.0,
+          "B16": 0.0,
+          "B17": 0.0,
+          "B18": 0.0,
+          "B19": 0.0,
+          "B20": 0.0
+        },
+        "zonal_aggregate_by_type_mw": {
+          "B01": 14.8,
+          "B04": 531.1,
+          "B10": 1076.1,
+          "B11": 7348.9,
+          "B12": 26680.4,
+          "B15": 99.5,
+          "B16": 42.8,
+          "B17": 92.5,
+          "B18": 5.9,
+          "B19": 5133.1,
+          "B20": 31.2
+        },
+        "types_only_in_control": [],
+        "types_only_in_zones": []
+      },
+      "SE": {
+        "zones": [
+          "SE1",
+          "SE2",
+          "SE3",
+          "SE4"
+        ],
+        "missing": {
+          "A68": [],
+          "A71": []
+        },
+        "aggregate_control_mw": null,
+        "sum_zonal_aggregate_mw": 44028.0,
+        "retained_production_units": 117,
+        "listed_mw": 28325.2,
+        "listed_under_100_mw": 12,
+        "repeated_rows": 0,
+        "excluded_prior_year": 105,
+        "ambiguous_production_units": 1,
+        "covered_production_units": 117,
+        "individual_disagreements": 0,
+        "conflict_lists_agree": true,
+        "aggregate_by_type_differences_mw": null,
+        "zonal_aggregate_by_type_mw": {
+          "B12": 16416.0,
+          "B14": 6800.0,
+          "B19": 14274.0,
+          "B20": 6538.0
+        }
+      },
+      "DK": {
+        "zones": [
+          "DK1",
+          "DK2"
+        ],
+        "missing": {
+          "A68": [],
+          "A71": []
+        },
+        "aggregate_control_mw": 14868.53,
+        "sum_zonal_aggregate_mw": 14872.73,
+        "retained_production_units": 24,
+        "listed_mw": 8368.4,
+        "listed_under_100_mw": 1,
+        "repeated_rows": 0,
+        "excluded_prior_year": 21,
+        "ambiguous_production_units": 0,
+        "covered_production_units": 24,
+        "individual_disagreements": 0,
+        "conflict_lists_agree": true,
+        "aggregate_by_type_differences_mw": {
+          "B01": 0.0,
+          "B04": 0.0,
+          "B05": 0.0,
+          "B06": 0.0,
+          "B16": 0.0,
+          "B18": 0.0,
+          "B19": 0.0
+        },
+        "zonal_aggregate_by_type_mw": {
+          "B01": 2215.44,
+          "B04": 1632.52,
+          "B05": 1596.5,
+          "B06": 664.98,
+          "B11": 4.2,
+          "B16": 3120.16,
+          "B18": 2638.5,
+          "B19": 3000.43
+        },
+        "types_only_in_control": [],
+        "types_only_in_zones": [
+          "B11"
+        ]
+      }
+    },
+    "aggregate_is_separate_from_unit_listing": true,
+    "prior_year_series_in_unit_controls": 172,
+    "distinct_unambiguous_production_units": 474,
+    "listed_unit_mw": 137670.0,
+    "dated_matches": {
+      "2026-01-01": {
+        "resources": 476,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 6,
+          "facility_and_units_reconciled": 302,
+          "facility_only": 164,
+          "no_annual_record": 1,
+          "zero_rating": 2
+        },
+        "exact_positive": 466,
+        "exact_positive_mw": 136484.0,
+        "without_reconciled_units": 164,
+        "without_reconciled_units_mw": 44702.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "net_mw": 6
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-03-23": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 14,
+          "facility_and_units_reconciled": 300,
+          "facility_only": 158,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 458,
+        "exact_positive_mw": 133566.6,
+        "without_reconciled_units": 158,
+        "without_reconciled_units_mw": 41847.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "net_mw": 14,
+          "voltage_kv": 1
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-03-30": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 16,
+          "facility_and_units_reconciled": 298,
+          "facility_only": 158,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 456,
+        "exact_positive_mw": 132938.6,
+        "without_reconciled_units": 158,
+        "without_reconciled_units_mw": 41847.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "net_mw": 16,
+          "voltage_kv": 1
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-05-11": {
+        "resources": 477,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 10,
+          "facility_and_units_reconciled": 298,
+          "facility_only": 164,
+          "no_annual_record": 2,
+          "zero_rating": 2
+        },
+        "exact_positive": 462,
+        "exact_positive_mw": 134124.6,
+        "without_reconciled_units": 164,
+        "without_reconciled_units_mw": 43033.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "net_mw": 10,
+          "voltage_kv": 1
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-05-18": {
+        "resources": 477,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 10,
+          "facility_and_units_reconciled": 298,
+          "facility_only": 164,
+          "no_annual_record": 2,
+          "zero_rating": 2
+        },
+        "exact_positive": 462,
+        "exact_positive_mw": 134124.6,
+        "without_reconciled_units": 164,
+        "without_reconciled_units_mw": 43033.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "net_mw": 10,
+          "voltage_kv": 1
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-05-25": {
+        "resources": 477,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 98,
+          "facility_and_units_reconciled": 243,
+          "facility_only": 131,
+          "no_annual_record": 2,
+          "zero_rating": 2
+        },
+        "exact_positive": 374,
+        "exact_positive_mw": 103419.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 98,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-06-29": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 98,
+          "facility_and_units_reconciled": 243,
+          "facility_only": 131,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 374,
+        "exact_positive_mw": 103419.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 98,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-07-06": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 98,
+          "facility_and_units_reconciled": 243,
+          "facility_only": 131,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 374,
+        "exact_positive_mw": 103419.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 98,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-07-13": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 98,
+          "facility_and_units_reconciled": 243,
+          "facility_only": 131,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 374,
+        "exact_positive_mw": 103419.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 98,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-07-20": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 98,
+          "facility_and_units_reconciled": 243,
+          "facility_only": 131,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 374,
+        "exact_positive_mw": 103419.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 98,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-07-27": {
+        "resources": 478,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 98,
+          "facility_and_units_reconciled": 243,
+          "facility_only": 131,
+          "no_annual_record": 3,
+          "zero_rating": 2
+        },
+        "exact_positive": 374,
+        "exact_positive_mw": 103419.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 0,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 98,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": false,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-08-17": {
+        "resources": 578,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 101,
+          "facility_and_units_reconciled": 240,
+          "facility_only": 131,
+          "no_annual_record": 103,
+          "zero_rating": 2
+        },
+        "exact_positive": 371,
+        "exact_positive_mw": 102335.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 2,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 101,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": true,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-08-24": {
+        "resources": 578,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 101,
+          "facility_and_units_reconciled": 240,
+          "facility_only": 131,
+          "no_annual_record": 103,
+          "zero_rating": 2
+        },
+        "exact_positive": 371,
+        "exact_positive_mw": 102335.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 2,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 101,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": true,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-08-31": {
+        "resources": 577,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 101,
+          "facility_and_units_reconciled": 240,
+          "facility_only": 131,
+          "no_annual_record": 102,
+          "zero_rating": 2
+        },
+        "exact_positive": 371,
+        "exact_positive_mw": 102335.6,
+        "without_reconciled_units": 131,
+        "without_reconciled_units_mw": 31527.3,
+        "exactly_thousandfold": 2,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 101,
+          "technology": 2,
+          "voltage_kv": 2
+        },
+        "italian_capacity_quarantined": true,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-11-02": {
+        "resources": 586,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 129,
+          "facility_and_units_reconciled": 217,
+          "facility_only": 122,
+          "no_annual_record": 115,
+          "zero_rating": 2
+        },
+        "exact_positive": 339,
+        "exact_positive_mw": 91625.2,
+        "without_reconciled_units": 122,
+        "without_reconciled_units_mw": 28547.3,
+        "exactly_thousandfold": 65,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 128,
+          "technology": 85,
+          "voltage_kv": 7
+        },
+        "italian_capacity_quarantined": true,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-11-09": {
+        "resources": 589,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 141,
+          "facility_and_units_reconciled": 206,
+          "facility_only": 121,
+          "no_annual_record": 118,
+          "zero_rating": 2
+        },
+        "exact_positive": 327,
+        "exact_positive_mw": 88482.2,
+        "without_reconciled_units": 121,
+        "without_reconciled_units_mw": 28433.3,
+        "exactly_thousandfold": 3,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 141,
+          "technology": 11,
+          "voltage_kv": 13
+        },
+        "italian_capacity_quarantined": true,
+        "annual_match_basis": "identity_diagnostic_only"
+      },
+      "2026-11-16": {
+        "resources": 589,
+        "by_status": {
+          "conflicting_annual_records": 1,
+          "different_attributes": 141,
+          "facility_and_units_reconciled": 206,
+          "facility_only": 121,
+          "no_annual_record": 118,
+          "zero_rating": 2
+        },
+        "exact_positive": 327,
+        "exact_positive_mw": 88482.2,
+        "without_reconciled_units": 121,
+        "without_reconciled_units_mw": 28433.3,
+        "exactly_thousandfold": 3,
+        "discrepancies": {
+          "name": 2,
+          "net_mw": 141,
+          "technology": 11,
+          "voltage_kv": 13
+        },
+        "italian_capacity_quarantined": true,
+        "annual_match_basis": "identity_diagnostic_only"
+      }
+    },
+    "stable_march": {
+      "resources": 475,
+      "by_status": {
+        "conflicting_annual_records": 1,
+        "different_attributes": 14,
+        "facility_and_units_reconciled": 297,
+        "facility_only": 158,
+        "no_annual_record": 3,
+        "zero_rating": 2
+      },
+      "exact_positive": 455,
+      "exact_positive_mw": 132788.6,
+      "without_reconciled_units": 158,
+      "without_reconciled_units_mw": 41847.3,
+      "exactly_thousandfold": 0,
+      "discrepancies": {
+        "net_mw": 14,
+        "voltage_kv": 1
+      },
+      "links_sha256": "4868ea8d54cf5c334ceb532625a103fe41e08788189eae832a89c3f10de67293",
+      "by_zone": {
+        "NO1": {
+          "resources": 19,
+          "by_status": {
+            "facility_and_units_reconciled": 19
+          },
+          "exact_positive": 19,
+          "exact_positive_mw": 2652.3,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "NO2": {
+          "resources": 43,
+          "by_status": {
+            "facility_and_units_reconciled": 43
+          },
+          "exact_positive": 43,
+          "exact_positive_mw": 10065.6,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "NO3": {
+          "resources": 31,
+          "by_status": {
+            "facility_and_units_reconciled": 31
+          },
+          "exact_positive": 31,
+          "exact_positive_mw": 4023.5,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "NO4": {
+          "resources": 23,
+          "by_status": {
+            "different_attributes": 3,
+            "facility_and_units_reconciled": 19,
+            "facility_only": 1
+          },
+          "exact_positive": 20,
+          "exact_positive_mw": 3862.3,
+          "without_reconciled_units": 1,
+          "without_reconciled_units_mw": 400.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 3
+          }
+        },
+        "NO5": {
+          "resources": 28,
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 27
+          },
+          "exact_positive": 27,
+          "exact_positive_mw": 6547.3,
+          "without_reconciled_units": 0,
+          "without_reconciled_units_mw": 0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 1
+          }
+        },
+        "SE1": {
+          "resources": 26,
+          "by_status": {
+            "different_attributes": 3,
+            "facility_and_units_reconciled": 2,
+            "facility_only": 21
+          },
+          "exact_positive": 23,
+          "exact_positive_mw": 6369.0,
+          "without_reconciled_units": 21,
+          "without_reconciled_units_mw": 6068.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 3
+          }
+        },
+        "SE2": {
+          "resources": 54,
+          "by_status": {
+            "different_attributes": 1,
+            "facility_only": 52,
+            "no_annual_record": 1
+          },
+          "exact_positive": 52,
+          "exact_positive_mw": 9046.0,
+          "without_reconciled_units": 52,
+          "without_reconciled_units_mw": 9046.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 1
+          }
+        },
+        "SE3": {
+          "resources": 27,
+          "by_status": {
+            "conflicting_annual_records": 1,
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 3,
+            "facility_only": 22
+          },
+          "exact_positive": 25,
+          "exact_positive_mw": 9236.2,
+          "without_reconciled_units": 22,
+          "without_reconciled_units_mw": 6372.2,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 1
+          }
+        },
+        "SE4": {
+          "resources": 12,
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 1,
+            "facility_only": 10
+          },
+          "exact_positive": 11,
+          "exact_positive_mw": 2488.0,
+          "without_reconciled_units": 10,
+          "without_reconciled_units_mw": 2038.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 1
+          }
+        },
+        "DK1": {
+          "resources": 16,
+          "by_status": {
+            "facility_and_units_reconciled": 12,
+            "facility_only": 3,
+            "no_annual_record": 1
+          },
+          "exact_positive": 15,
+          "exact_positive_mw": 4412.2,
+          "without_reconciled_units": 3,
+          "without_reconciled_units_mw": 1529.1,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "DK2": {
+          "resources": 9,
+          "by_status": {
+            "facility_and_units_reconciled": 6,
+            "facility_only": 3
+          },
+          "exact_positive": 9,
+          "exact_positive_mw": 3956.2,
+          "without_reconciled_units": 3,
+          "without_reconciled_units_mw": 1304.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "IT-North": {
+          "resources": 83,
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 64,
+            "facility_only": 16,
+            "zero_rating": 2
+          },
+          "exact_positive": 80,
+          "exact_positive_mw": 37162.0,
+          "without_reconciled_units": 16,
+          "without_reconciled_units_mw": 4988.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 1
+          }
+        },
+        "IT-Centre-North": {
+          "resources": 8,
+          "by_status": {
+            "facility_and_units_reconciled": 4,
+            "facility_only": 4
+          },
+          "exact_positive": 8,
+          "exact_positive_mw": 2264.0,
+          "without_reconciled_units": 4,
+          "without_reconciled_units_mw": 596.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "IT-Centre-South": {
+          "resources": 33,
+          "by_status": {
+            "different_attributes": 1,
+            "facility_and_units_reconciled": 21,
+            "facility_only": 10,
+            "no_annual_record": 1
+          },
+          "exact_positive": 31,
+          "exact_positive_mw": 11038.0,
+          "without_reconciled_units": 10,
+          "without_reconciled_units_mw": 4031.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 1
+          }
+        },
+        "IT-South": {
+          "resources": 16,
+          "by_status": {
+            "facility_and_units_reconciled": 11,
+            "facility_only": 5
+          },
+          "exact_positive": 16,
+          "exact_positive_mw": 6787.0,
+          "without_reconciled_units": 5,
+          "without_reconciled_units_mw": 2870.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "IT-Calabria": {
+          "resources": 11,
+          "by_status": {
+            "facility_and_units_reconciled": 7,
+            "facility_only": 4
+          },
+          "exact_positive": 11,
+          "exact_positive_mw": 4160.0,
+          "without_reconciled_units": 4,
+          "without_reconciled_units_mw": 1028.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "IT-Sicily": {
+          "resources": 21,
+          "by_status": {
+            "facility_and_units_reconciled": 18,
+            "facility_only": 3
+          },
+          "exact_positive": 21,
+          "exact_positive_mw": 6402.0,
+          "without_reconciled_units": 3,
+          "without_reconciled_units_mw": 864.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {}
+        },
+        "IT-Sardinia": {
+          "resources": 15,
+          "by_status": {
+            "different_attributes": 2,
+            "facility_and_units_reconciled": 9,
+            "facility_only": 4
+          },
+          "exact_positive": 13,
+          "exact_positive_mw": 2317.0,
+          "without_reconciled_units": 4,
+          "without_reconciled_units_mw": 713.0,
+          "exactly_thousandfold": 0,
+          "discrepancies": {
+            "net_mw": 2,
+            "voltage_kv": 1
+          }
+        }
+      }
+    },
+    "dated_links_sha256": "a86e2cdb90c134ba89b1abd2eb8b31adb8c7d18c60cc6c2847163cf1c3b5a1f9",
+    "annual_tables_sha256": "d67320af77d23ef686466971320bf60425c71681315fc19083cfd0d89923efe8",
+    "preceding_records_sha256": "1bc9e8d527c1d0fa7f97ca7fc4b17883f294d122bfe165840617d4ce4f1db795"
+  },
+  "entsoe": {
+    "documents": 1095,
+    "unique_delivery_scopes": 1071,
+    "canonical_records_sha256": "f99ccac1b23fceac14b181bc46103d7dc8340c04884b1b24fa7c4cec9bb8ebce"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

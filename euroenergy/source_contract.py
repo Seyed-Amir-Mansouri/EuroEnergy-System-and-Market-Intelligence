@@ -19,6 +19,8 @@ PRODUCTS.update({
     "external_net_import": ("MW", "reported"),
     "actual_generation_by_unit": ("MW", "observed"),
     "registered_generation_capacity": ("MW", "registered"),
+    "annual_capacity_by_type": ("MW", "registered"),
+    "annual_production_unit_capacity": ("MW", "registered"),
     "gas_day_index": ("EUR/MWh", "reported"),
     "eua_primary_auction_price": ("EUR/tCO2", "reported"),
     "jao_remaining_margin": ("MW", "published_constraint"),
@@ -73,6 +75,11 @@ def _validate(row):
     if (row["forecast_eligible"] is not False or row["original_publication_utc"] is not None
             or row["revision_history_verified"] is not False):
         raise ValueError("This inventory cannot certify forecast eligibility or original publication")
+    if field in {"annual_capacity_by_type", "annual_production_unit_capacity"}:
+        from euroenergy.annual_capacity_inventory import validate
+
+        validate(row)
+        return
     if field in {"registered_generation_capacity", "actual_generation_by_unit"} and row["areas"] == ["FR"]:
         from euroenergy.french_unit_inventory import validate
 
