@@ -1,6 +1,6 @@
 # Bulgaria–Greece grid comparison
 
-Adding a second 400 kV circuit reduced regional flow MAE by 3.31 MW across 49 border-hours. The error on the Bulgaria–Greece border itself rose by 98.88 MW. Neither country's net export error improved. Keep the candidate separate from the reference pending evidence on the terminals, availability and line ratings, and a broader test of regional dispatch. The [machine-readable comparison](benchmarks/march-2026-balkan-grid.json) includes the seven hourly observations and modeled flows for each border.
+The [full-week comparison](#full-week-comparison) finds that revised Bulgarian transfer limits reduced flow MAE by 12.16 MW across 1,176 border-hours on the original grid. Adding a second 400 kV circuit had a smaller regional effect and increased error on Bulgaria–Greece itself. Keep the candidate separate from the reference pending better evidence on terminals, availability and ratings. The [initial comparison](benchmarks/march-2026-balkan-grid.json) covers the seven noon hours on each border.
 
 ## Grid evidence
 
@@ -47,11 +47,30 @@ The largest solver difference on the seven measured boundaries was 0.000017 MW o
 
 The [converter path check](../euroenergy/converter_path.py) changes only the link and its two dedicated converters, solves the AC response and intersects every branch's thermal limits. On both grids the monitored line responds by −1 MW per MW of link flow. With reference dispatch, both endpoints passed the network equations for every solver, grid and quarter, giving 224 verified endpoints. The full range left the seven measured crossings unchanged. Choosing the feasible link flow closest to zero reduced the monitored line difference below 0.000001 MW. Differences up to 2,400 MW persisted elsewhere. This is a demonstration of non-unique routing. Determining the actual British link flow would require separate evidence.
 
-## Full-week comparison in progress
+## Full-week comparison
 
-The [weekly replay](../euroenergy/balkan_grid_week.py) extends both market configurations and both networks to all 672 quarters of 23–29 March 2026 UTC. This is a separate development check. The meter results above still refer to the noon hours only.
+The [weekly replay](../euroenergy/balkan_grid_week.py) extends both markets and networks to all 672 quarters of 23–29 March 2026 UTC. The [verified report](benchmarks/march-2026-balkan-grid-week.json) compares four predictions per hour on the same seven ENTSO-E A11 boundaries. The 49 noon comparisons above are a subset of the 1,176 border-hours in each case. All noon estimates reproduced exactly.
 
-Each grid requires 1,011 distinct dispatches. For 333 quarters all five bus arrays are identical across the two markets. The replay shares a solution only within the same quarter and network when the arrays match exactly, including headroom and market balancing. It records solver fallbacks and can resume after interruption. The full-week comparison uses interior point first because it took less time on the noon study and reproduced the regional results of dual simplex.
+The table gives MAE in MW. Revised limits apply the [hourly Bulgarian transfer offers and nominations](bulgarian-capacity.md) to both affected commercial corridors. The second circuit changes only the physical grid.
+
+| Boundary | Original grid | Original grid, revised limits | Second circuit | Second circuit, revised limits |
+| --- | ---: | ---: | ---: | ---: |
+| Bulgaria–Greece | 451.52 | 440.27 | 585.47 | 561.42 |
+| Bulgaria–Romania | 441.85 | 422.63 | 475.02 | 452.76 |
+| Greece–southern Italy | 245.99 | 243.09 | 245.18 | 244.83 |
+| Bulgaria–Serbia | 155.86 | 158.93 | 164.07 | 167.07 |
+| Bulgaria–North Macedonia | 184.57 | 175.49 | 137.92 | 131.60 |
+| Greece–North Macedonia | 682.98 | 651.90 | 573.28 | 548.64 |
+| Greece–Albania | 289.28 | 274.61 | 269.84 | 255.50 |
+| **All 1,176 border-hours** | **350.29** | **338.13** | **350.11** | **337.40** |
+
+Revising the market limits reduced regional MAE on every day with both networks. On the original grid 394 border-hours improved, 196 worsened and 586 changed by at most 0.0001 MW. Bulgaria–Serbia error increased. For Greece, the matched net export MAE fell from 1,152.01 to 1,089.03 MW. Mean modeled net exports still reached only 96.97 MW against 1,020.05 MW metered.
+
+Adding the line with revised market limits reduced regional error by 0.73 MW. The improvement on Greece–North Macedonia masked a 121.15 MW increase on Bulgaria–Greece, where 87 hours had the opposite sign to the meter. The [partial June study](routing-june-diagnostic.md) also cautions against selecting a topology from the March mean alone.
+
+Each grid required 1,011 dispatches. For 333 quarters all five bus arrays matched exactly across the two markets, allowing reuse within that quarter and grid. The original grid used interior point for all solves and took 4,777.0 solver seconds. The extended grid took 4,857.9 seconds, with dual simplex fallback on 28 March at 18:00 and 29 March at 09:30 and 09:45 UTC. Both runs overlapped on one machine.
+
+Redispatch across the four columns was 224.89, 224.04, 224.79 and 223.96 GWh respectively. No grid solution added unmet demand or artificial balancing. The market shortfalls remain. The largest nodal residual was 0.0000981 MW, within the 0.0001 MW tolerance. No branch exceeded its rating. Both audits reproduced the same report byte for byte from the saved solutions and separately generated market files.
 
 After [reproducing the two market runs](bulgarian-capacity.md#reproduction), use a fresh directory for each topology. Rerunning the first two commands resumes the respective jobs. The last two commands require both completed summaries and verify the same saved solutions against separate market builds.
 

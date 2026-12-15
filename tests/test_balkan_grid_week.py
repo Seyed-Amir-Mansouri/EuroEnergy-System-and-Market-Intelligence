@@ -1,6 +1,7 @@
 """Resume a matched week and preserve independent market inputs at each timestamp."""
 
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -126,3 +127,39 @@ def test_full_panel_checks_every_quarter_noon_replication_and_paired_changes():
     control[1]["utc_start"] = control[0]["utc_start"]
     with pytest.raises(ValueError, match="unordered"):
         score.compare(reports, meters, noon)
+
+
+def test_archived_week_has_same_native_meter_values_and_reconciles_every_paired_change():
+    week_report = json.loads(Path("docs/benchmarks/march-2026-balkan-grid-week.json").read_bytes())
+    noon = json.loads(score.NOON.read_bytes())
+    assert week_report["noon_digest"] == score.digest(noon) and not week_report["forecast_eligible"]
+    hours = pd.DatetimeIndex(week_report["hours_utc"])
+    assert hours.equals(score.HOURS)
+    meters = pd.DataFrame(week_report["net_meters_mw"], index=hours)
+    assert meters.shape == (168, 7) and np.isfinite(meters.values).all()
+    assert meters.loc[score.audit.HOURS].to_dict("list") == noon["meter"]["net_mw"]
+    gaps = {}
+    for grid, data in week_report["grids"].items():
+        assert data["distinct_solves"] == sum(data["solver_counts"].values()) == 1011
+        assert data["shared"] == 333
+        for case in week.study.CASES:
+            row = data[case]
+            assert row["unserved_mwh"] == row["artificial_mwh"] == row["noon_max_difference_mw"] == 0.
+            assert max(row["max_residuals"].values()) <= week.study.EQUATION_TOLERANCE_MW
+            model = pd.DataFrame({k: v["model_mw"] for k, v in row["by_border"].items()}, index=hours)
+            assert list(model) == list(meters) and np.isfinite(model.values).all()
+            error = (model-meters).abs()
+            assert error.size == row["border_hours"] == 1176
+            assert row["mae_mw"] == pytest.approx(error.values.mean())
+            for name in meters:
+                assert row["by_border"][name]["mae_mw"] == pytest.approx(error[name].mean())
+            gaps[grid, case] = error
+        change = gaps[grid, "both"]-gaps[grid, "reference"]
+        assert week_report["market_changes"][grid]["mae_change_mw"] == pytest.approx(change.values.mean())
+        assert change.resample("D").mean().mean(axis=1).lt(0).all()
+    for case in week.study.CASES:
+        effect = gaps["extended", case]-gaps["original", case]
+        assert week_report["topology_changes"][case]["mae_change_mw"] == pytest.approx(effect.values.mean())
+        assert effect["BG--GR"].mean() > 120.
+    combined = gaps["extended", "both"]-gaps["original", "reference"]
+    assert week_report["combined_change"]["mae_change_mw"] == pytest.approx(combined.values.mean())
