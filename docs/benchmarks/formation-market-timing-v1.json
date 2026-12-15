@@ -1,0 +1,223 @@
+{
+  "british_controls": {
+    "component_demand_half_hours": 4032,
+    "indo_vs_nd_mae_mw": 93.08796296296296,
+    "lag_days": 21,
+    "legacy_gb_downloads_2027": 0,
+    "november_evidence_sha256": "5cd3a0c289a65fd4feef4632ab8fefa8c24d6bcb284af7f496bfe74267e3f866",
+    "observed_overlap": 432,
+    "registered_checkpoints_utc": "D+1 and D+7 12:00",
+    "resource_2026": "8a4a771c-3929-4e56-93ad-cdf13219dea5",
+    "source": "https://www.neso.energy/data-portal/historic-demand-data"
+  },
+  "d22_checkpoint_registered": false,
+  "design_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "development": {
+    "august": {
+      "registry_valid_utc": [
+        "2026-08-17T00:00:00Z",
+        "2026-08-31T00:00:00Z"
+      ],
+      "shared_gb_sources_sha256": "1bd48947036b85ea46ac581f742515b79c1f4e15a49e9fe9efea3e9a60334eee",
+      "terna_total_load_months": [
+        "2026-08"
+      ]
+    },
+    "july": {
+      "registry_valid_utc": [
+        "2026-06-29T00:00:00Z",
+        "2026-07-13T00:00:00Z"
+      ],
+      "shared_gb_sources_sha256": "dfe73dcd044e0fb0b747da02cc89c865a8f931cfc3e0f36ddaace6d126166ecc",
+      "terna_total_load_months": [
+        "2026-06",
+        "2026-07"
+      ]
+    },
+    "may": {
+      "registry_valid_utc": [
+        "2026-05-11T00:00:00Z",
+        "2026-05-25T00:00:00Z"
+      ],
+      "shared_gb_sources_sha256": "fd219fa1eb734241148ae51cfd1038f5c646ccbeb21f8cb099669c8f7eb97f1c",
+      "terna_total_load_months": [
+        "2026-05"
+      ]
+    },
+    "november": {
+      "registry_valid_utc": [
+        "2026-11-02T00:00:00Z",
+        "2026-11-16T00:00:00Z"
+      ],
+      "shared_gb_sources_sha256": "63842b1fbad01a27a2fa4d4cd4b9830aa6424b97b368b1d94e9911db87791e9d",
+      "terna_total_load_months": [
+        "2026-11"
+      ]
+    },
+    "summer_trade": {
+      "registry_valid_utc": [
+        "2026-07-13T00:00:00Z",
+        "2026-07-27T00:00:00Z"
+      ],
+      "shared_gb_sources_sha256": "c99bea92b387e4c8b248a75a84a01da73fcdf49f248c49fb804af7ce34dc7d4a",
+      "terna_total_load_months": [
+        "2026-07"
+      ]
+    }
+  },
+  "italian_joint": {
+    "full_month_integrated_quarters_per_zone": 8064,
+    "legacy_months_2027": 0
+  },
+  "mode": "historical_metadata_and_calendar_only",
+  "replacement_approved": false,
+  "schema_version": 1,
+  "source_windows_sha256": "98d0c671f35048703fb7f8afb09fd46fc0699ad0541db7b08f124a42346f2919",
+  "trial_access": false,
+  "weeks": {
+    "2027-01-04": {
+      "days_from_example_to_evidence_deadline": 9,
+      "gb_first_settlement_date": "2027-01-04",
+      "gb_last_settlement_date": "2027-01-10",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-02-01T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-01-31",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-01-18": 672
+      },
+      "terna_month": "2027-01"
+    },
+    "2027-02-15": {
+      "days_from_example_to_evidence_deadline": 9,
+      "gb_first_settlement_date": "2027-02-15",
+      "gb_last_settlement_date": "2027-02-21",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-03-15T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-03-14",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-02-01": 672
+      },
+      "terna_month": "2027-02"
+    },
+    "2027-03-01": {
+      "days_from_example_to_evidence_deadline": 9,
+      "gb_first_settlement_date": "2027-03-01",
+      "gb_last_settlement_date": "2027-03-07",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-03-29T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-03-28",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-03-15": 672
+      },
+      "terna_month": "2027-03"
+    },
+    "2027-04-19": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-04-19",
+      "gb_last_settlement_date": "2027-04-26",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-05-18T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-05-17",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-04-05": 672
+      },
+      "terna_month": "2027-04"
+    },
+    "2027-05-03": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-05-03",
+      "gb_last_settlement_date": "2027-05-10",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-06-01T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-05-31",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-05-17": 672
+      },
+      "terna_month": "2027-05"
+    },
+    "2027-06-21": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-06-21",
+      "gb_last_settlement_date": "2027-06-28",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-07-20T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-07-19",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-06-07": 672
+      },
+      "terna_month": "2027-06"
+    },
+    "2027-07-05": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-07-05",
+      "gb_last_settlement_date": "2027-07-12",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-08-03T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-08-02",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-07-19": 672
+      },
+      "terna_month": "2027-07"
+    },
+    "2027-08-16": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-08-16",
+      "gb_last_settlement_date": "2027-08-23",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-09-14T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-09-13",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-08-02": 672
+      },
+      "terna_month": "2027-08"
+    },
+    "2027-09-06": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-09-06",
+      "gb_last_settlement_date": "2027-09-13",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-10-05T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-10-04",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-09-20": 672
+      },
+      "terna_month": "2027-09"
+    },
+    "2027-10-18": {
+      "days_from_example_to_evidence_deadline": 8,
+      "gb_first_settlement_date": "2027-10-18",
+      "gb_last_settlement_date": "2027-10-25",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-11-16T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-11-15",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-10-04": 672
+      },
+      "terna_month": "2027-10"
+    },
+    "2027-11-01": {
+      "days_from_example_to_evidence_deadline": 9,
+      "gb_first_settlement_date": "2027-11-01",
+      "gb_last_settlement_date": "2027-11-07",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2027-11-29T12:00:00Z",
+      "last_settlement_date_plus_21": "2027-11-28",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-11-15": 672
+      },
+      "terna_month": "2027-11"
+    },
+    "2027-12-20": {
+      "days_from_example_to_evidence_deadline": 9,
+      "gb_first_settlement_date": "2027-12-20",
+      "gb_last_settlement_date": "2027-12-26",
+      "gb_native_half_hours": 336,
+      "illustrative_d22_noon_utc": "2028-01-17T12:00:00Z",
+      "last_settlement_date_plus_21": "2028-01-16",
+      "reserved_integrated_quarters_in_full_month": {
+        "2027-12-06": 672
+      },
+      "terna_month": "2027-12"
+    }
+  }
+}
