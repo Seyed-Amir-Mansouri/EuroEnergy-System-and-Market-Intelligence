@@ -4,6 +4,8 @@ The combined allocation reduced NO5 to NO2 flow MAE from **453.87 to 410.80 MW**
 
 The [solver comparison](norwegian-cut-range.md) repeated both allocations over all 672 quarters. The improvement was 37.19 MW with an interior-point schedule solve and 38.35 MW using the midpoint of the feasible interval. In 627 quarters the meter was still outside the combined case's interval by more than 1 MW.
 
+The [dated European register comparison](zone-configuration.md#norwegian-site-candidates) checks the NVE evidence against 115 stable Norwegian hydro facilities. It finds 73 same-zone name candidates. Five have matching capacity and voltage at a candidate bus. This comparison leaves the allocation experiment unchanged.
+
 ## Development results
 
 | Allocation | Cut MAE (MW) | Mean signed error (MW) | External energy rerouted (GWh) | Days with lower MAE than control | Solve time (s) |

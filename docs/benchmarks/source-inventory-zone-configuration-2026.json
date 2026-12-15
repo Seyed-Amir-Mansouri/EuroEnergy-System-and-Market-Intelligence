@@ -1,0 +1,1233 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 13158,
+  "records_sha256": "22847710914bae45b571a9b518d1928e1b413e00698b3d5f08bcef241c036aa4",
+  "records_by_field": {
+    "actual_generation_by_type": 27,
+    "actual_generation_by_unit": 124,
+    "actual_load": 37,
+    "carbon_price": 6,
+    "country_bilateral_import": 1050,
+    "country_generation": 2215,
+    "country_load": 238,
+    "country_reported_trade": 231,
+    "country_storage_withdrawal": 155,
+    "country_total_import": 238,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 64,
+    "day_ahead_price": 152,
+    "day_ahead_schedule": 184,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "eua_primary_auction_price": 86,
+    "fuel_price": 82,
+    "gas_day_index": 137,
+    "gb_interconnector": 70,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 106,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "registered_generation_capacity": 54,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 13104,
+  "extension": {
+    "schema_version": 1,
+    "forecast_eligible": false,
+    "purpose": "historical_mapping",
+    "planning_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+    "receipt_sha256": "c5f36f2a1c129da263dc8c468a54a9ca8aebfd7220692f08bc12f6471cb9e6c0",
+    "source": "https://web-api.tp.entsoe.eu/api",
+    "terms": "https://www.entsoe.eu/data/transparency-platform/",
+    "initial_failures": {
+      "IT-South-A95-2026-01-01.xml": {
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "request": {
+          "documentType": "A95",
+          "businessType": "B11",
+          "biddingZone_Domain": "10Y1001A1001A788",
+          "implementation_DateAndOrTime": "2026-01-01"
+        },
+        "requested_utc": "2026-12-15T09:01:11.410796+00:00",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "status": 599,
+        "received_utc": "2026-12-15T09:01:17.035740+00:00",
+        "issue": "HTTP 599"
+      },
+      "IT-Calabria-A95-2026-03-23.xml": {
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "request": {
+          "documentType": "A95",
+          "businessType": "B11",
+          "biddingZone_Domain": "10Y1001C--00096J",
+          "implementation_DateAndOrTime": "2026-03-23"
+        },
+        "requested_utc": "2026-12-15T09:02:17.293117+00:00",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "status": 599,
+        "received_utc": "2026-12-15T09:02:22.906961+00:00",
+        "issue": "HTTP 599"
+      }
+    },
+    "retry_sha256": "9b69274fef19ddc811e429a9ca5721d65d2117a229f9742b6273b5a90dfbb3a6",
+    "snapshots": {
+      "2026-01-01": {
+        "facilities": 476,
+        "known_facility_mw": 139065.0,
+        "duplicate_unit_rows": 0,
+        "units": 646,
+        "raw_unit_mw_unchecked": 13174111.4,
+        "reconciled_facilities": 304,
+        "reconciled_units": 582,
+        "reconciled_mw": 92410.7,
+        "excluded_facilities": 172,
+        "exclusion_reasons": {
+          "different_technology": 4,
+          "missing_or_zero_parent": 2,
+          "no_listed_units": 144,
+          "parent_unit_mismatch": 27
+        },
+        "without_units": 144,
+        "without_units_mw": 33157.2,
+        "parent_capacity_differences": 27,
+        "missing_facility_mw": 0,
+        "missing_unit_mw": 0,
+        "missing_or_zero_voltage": 0
+      },
+      "2026-03-23": {
+        "facilities": 478,
+        "known_facility_mw": 140694.8,
+        "duplicate_unit_rows": 1,
+        "units": 652,
+        "raw_unit_mw_unchecked": 13177801.2,
+        "reconciled_facilities": 309,
+        "reconciled_units": 587,
+        "reconciled_mw": 95815.5,
+        "excluded_facilities": 169,
+        "exclusion_reasons": {
+          "different_technology": 4,
+          "missing_or_zero_parent": 3,
+          "no_listed_units": 140,
+          "parent_unit_mismatch": 28
+        },
+        "without_units": 140,
+        "without_units_mw": 31382.2,
+        "parent_capacity_differences": 28,
+        "missing_facility_mw": 0,
+        "missing_unit_mw": 0,
+        "missing_or_zero_voltage": 0
+      },
+      "2026-03-30": {
+        "facilities": 478,
+        "known_facility_mw": 140713.7,
+        "duplicate_unit_rows": 1,
+        "units": 652,
+        "raw_unit_mw_unchecked": 13177820.1,
+        "reconciled_facilities": 309,
+        "reconciled_units": 587,
+        "reconciled_mw": 95834.4,
+        "excluded_facilities": 169,
+        "exclusion_reasons": {
+          "different_technology": 4,
+          "missing_or_zero_parent": 3,
+          "no_listed_units": 140,
+          "parent_unit_mismatch": 28
+        },
+        "without_units": 140,
+        "without_units_mw": 31382.2,
+        "parent_capacity_differences": 28,
+        "missing_facility_mw": 0,
+        "missing_unit_mw": 0,
+        "missing_or_zero_voltage": 0
+      }
+    },
+    "excluded_versions": {
+      "2026-01-01": 529,
+      "2026-03-23": 463,
+      "2026-03-30": 461
+    },
+    "stable": {
+      "facilities": 475,
+      "known_facility_mw": 139916.8,
+      "duplicate_unit_rows": 0,
+      "units": 645,
+      "raw_unit_mw_unchecked": 13177023.2,
+      "reconciled_facilities": 306,
+      "reconciled_units": 580,
+      "reconciled_mw": 95037.5,
+      "excluded_facilities": 169,
+      "exclusion_reasons": {
+        "different_technology": 4,
+        "missing_or_zero_parent": 3,
+        "no_listed_units": 140,
+        "parent_unit_mismatch": 28
+      },
+      "without_units": 140,
+      "without_units_mw": 31382.2,
+      "parent_capacity_differences": 28,
+      "missing_facility_mw": 0,
+      "missing_unit_mw": 0,
+      "missing_or_zero_voltage": 0
+    },
+    "stable_sha256": "058ce3edacefd12489c9c18766e8a0ca2b1f09fc460d8fbc09b11aa73ceb314f",
+    "by_zone": {
+      "NO1": {
+        "zone_eic": "10YNO-1--------2",
+        "planning_area": "NOS1",
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "opening": {
+          "facilities": 19,
+          "known_facility_mw": 2652.3,
+          "duplicate_unit_rows": 0,
+          "units": 67,
+          "raw_unit_mw_unchecked": 2652.3,
+          "reconciled_facilities": 19,
+          "reconciled_units": 67,
+          "reconciled_mw": 2652.3,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 19,
+          "known_facility_mw": 2652.3,
+          "duplicate_unit_rows": 0,
+          "units": 67,
+          "raw_unit_mw_unchecked": 2652.3,
+          "reconciled_facilities": 19,
+          "reconciled_units": 67,
+          "reconciled_mw": 2652.3,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "NO2": {
+        "zone_eic": "10YNO-2--------T",
+        "planning_area": "NOS2",
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "opening": {
+          "facilities": 44,
+          "known_facility_mw": 10186.6,
+          "duplicate_unit_rows": 0,
+          "units": 113,
+          "raw_unit_mw_unchecked": 10186.6,
+          "reconciled_facilities": 44,
+          "reconciled_units": 113,
+          "reconciled_mw": 10186.6,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 43,
+          "known_facility_mw": 10065.6,
+          "duplicate_unit_rows": 0,
+          "units": 111,
+          "raw_unit_mw_unchecked": 10065.6,
+          "reconciled_facilities": 43,
+          "reconciled_units": 111,
+          "reconciled_mw": 10065.6,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [
+          "50WP00000000743Q"
+        ],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "NO3": {
+        "zone_eic": "10YNO-3--------J",
+        "planning_area": "NOM1",
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "opening": {
+          "facilities": 31,
+          "known_facility_mw": 4023.5,
+          "duplicate_unit_rows": 0,
+          "units": 111,
+          "raw_unit_mw_unchecked": 4023.5,
+          "reconciled_facilities": 31,
+          "reconciled_units": 111,
+          "reconciled_mw": 4023.5,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 31,
+          "known_facility_mw": 4023.5,
+          "duplicate_unit_rows": 0,
+          "units": 111,
+          "raw_unit_mw_unchecked": 4023.5,
+          "reconciled_facilities": 31,
+          "reconciled_units": 111,
+          "reconciled_mw": 4023.5,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "NO4": {
+        "zone_eic": "10YNO-4--------9",
+        "planning_area": "NON1",
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "opening": {
+          "facilities": 24,
+          "known_facility_mw": 4814.7,
+          "duplicate_unit_rows": 0,
+          "units": 72,
+          "raw_unit_mw_unchecked": 4814.8,
+          "reconciled_facilities": 23,
+          "reconciled_units": 57,
+          "reconciled_mw": 4414.7,
+          "excluded_facilities": 1,
+          "exclusion_reasons": {
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 23,
+          "known_facility_mw": 4307.7,
+          "duplicate_unit_rows": 0,
+          "units": 68,
+          "raw_unit_mw_unchecked": 4307.8,
+          "reconciled_facilities": 22,
+          "reconciled_units": 53,
+          "reconciled_mw": 3907.7,
+          "excluded_facilities": 1,
+          "exclusion_reasons": {
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [
+          "50WP00000000552X"
+        ],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "NO5": {
+        "zone_eic": "10Y1001A1001A48H",
+        "planning_area": "NOS3",
+        "control_area_eics": [
+          "10YNO-0--------C"
+        ],
+        "opening": {
+          "facilities": 28,
+          "known_facility_mw": 6702.1,
+          "duplicate_unit_rows": 0,
+          "units": 69,
+          "raw_unit_mw_unchecked": 6702.1,
+          "reconciled_facilities": 28,
+          "reconciled_units": 69,
+          "reconciled_mw": 6702.1,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 28,
+          "known_facility_mw": 6702.1,
+          "duplicate_unit_rows": 0,
+          "units": 69,
+          "raw_unit_mw_unchecked": 6702.1,
+          "reconciled_facilities": 28,
+          "reconciled_units": 69,
+          "reconciled_mw": 6702.1,
+          "excluded_facilities": 0,
+          "exclusion_reasons": {},
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "SE1": {
+        "zone_eic": "10Y1001A1001A44P",
+        "planning_area": "SE01",
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "opening": {
+          "facilities": 26,
+          "known_facility_mw": 7142.0,
+          "duplicate_unit_rows": 0,
+          "units": 21,
+          "raw_unit_mw_unchecked": 3588.0,
+          "reconciled_facilities": 3,
+          "reconciled_units": 3,
+          "reconciled_mw": 635.0,
+          "excluded_facilities": 23,
+          "exclusion_reasons": {
+            "no_listed_units": 15,
+            "parent_unit_mismatch": 8
+          },
+          "without_units": 15,
+          "without_units_mw": 3265.0,
+          "parent_capacity_differences": 8,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 26,
+          "known_facility_mw": 7142.0,
+          "duplicate_unit_rows": 0,
+          "units": 21,
+          "raw_unit_mw_unchecked": 3588.0,
+          "reconciled_facilities": 3,
+          "reconciled_units": 3,
+          "reconciled_mw": 635.0,
+          "excluded_facilities": 23,
+          "exclusion_reasons": {
+            "no_listed_units": 15,
+            "parent_unit_mismatch": 8
+          },
+          "without_units": 15,
+          "without_units_mw": 3265.0,
+          "parent_capacity_differences": 8,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "SE2": {
+        "zone_eic": "10Y1001A1001A45N",
+        "planning_area": "SE02",
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "opening": {
+          "facilities": 54,
+          "known_facility_mw": 9291.0,
+          "duplicate_unit_rows": 0,
+          "units": 5,
+          "raw_unit_mw_unchecked": 699.0,
+          "reconciled_facilities": 0,
+          "reconciled_units": 0,
+          "reconciled_mw": 0,
+          "excluded_facilities": 54,
+          "exclusion_reasons": {
+            "no_listed_units": 52,
+            "parent_unit_mismatch": 2
+          },
+          "without_units": 52,
+          "without_units_mw": 8557.0,
+          "parent_capacity_differences": 2,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 54,
+          "known_facility_mw": 9291.0,
+          "duplicate_unit_rows": 0,
+          "units": 5,
+          "raw_unit_mw_unchecked": 699.0,
+          "reconciled_facilities": 0,
+          "reconciled_units": 0,
+          "reconciled_mw": 0,
+          "excluded_facilities": 54,
+          "exclusion_reasons": {
+            "no_listed_units": 52,
+            "parent_unit_mismatch": 2
+          },
+          "without_units": 52,
+          "without_units_mw": 8557.0,
+          "parent_capacity_differences": 2,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "SE3": {
+        "zone_eic": "10Y1001A1001A46L",
+        "planning_area": "SE03",
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "opening": {
+          "facilities": 27,
+          "known_facility_mw": 10474.2,
+          "duplicate_unit_rows": 0,
+          "units": 17,
+          "raw_unit_mw_unchecked": 7883.0,
+          "reconciled_facilities": 3,
+          "reconciled_units": 6,
+          "reconciled_mw": 2864.0,
+          "excluded_facilities": 24,
+          "exclusion_reasons": {
+            "different_technology": 1,
+            "no_listed_units": 17,
+            "parent_unit_mismatch": 7
+          },
+          "without_units": 17,
+          "without_units_mw": 2392.2,
+          "parent_capacity_differences": 7,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 27,
+          "known_facility_mw": 10474.2,
+          "duplicate_unit_rows": 0,
+          "units": 17,
+          "raw_unit_mw_unchecked": 7883.0,
+          "reconciled_facilities": 3,
+          "reconciled_units": 6,
+          "reconciled_mw": 2864.0,
+          "excluded_facilities": 24,
+          "exclusion_reasons": {
+            "different_technology": 1,
+            "no_listed_units": 17,
+            "parent_unit_mismatch": 7
+          },
+          "without_units": 17,
+          "without_units_mw": 2392.2,
+          "parent_capacity_differences": 7,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "SE4": {
+        "zone_eic": "10Y1001A1001A47J",
+        "planning_area": "SE04",
+        "control_area_eics": [
+          "10YSE-1--------K"
+        ],
+        "opening": {
+          "facilities": 12,
+          "known_facility_mw": 2598.0,
+          "duplicate_unit_rows": 0,
+          "units": 6,
+          "raw_unit_mw_unchecked": 1655.0,
+          "reconciled_facilities": 1,
+          "reconciled_units": 2,
+          "reconciled_mw": 450.0,
+          "excluded_facilities": 11,
+          "exclusion_reasons": {
+            "no_listed_units": 9,
+            "parent_unit_mismatch": 2
+          },
+          "without_units": 9,
+          "without_units_mw": 1200.0,
+          "parent_capacity_differences": 2,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 12,
+          "known_facility_mw": 2598.0,
+          "duplicate_unit_rows": 0,
+          "units": 6,
+          "raw_unit_mw_unchecked": 1655.0,
+          "reconciled_facilities": 1,
+          "reconciled_units": 2,
+          "reconciled_mw": 450.0,
+          "excluded_facilities": 11,
+          "exclusion_reasons": {
+            "no_listed_units": 9,
+            "parent_unit_mismatch": 2
+          },
+          "without_units": 9,
+          "without_units_mw": 1200.0,
+          "parent_capacity_differences": 2,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "DK1": {
+        "zone_eic": "10YDK-1--------W",
+        "planning_area": "DKW1",
+        "control_area_eics": [
+          "10Y1001A1001A796"
+        ],
+        "opening": {
+          "facilities": 16,
+          "known_facility_mw": 5412.2,
+          "duplicate_unit_rows": 0,
+          "units": 16,
+          "raw_unit_mw_unchecked": 4363.1,
+          "reconciled_facilities": 12,
+          "reconciled_units": 12,
+          "reconciled_mw": 2883.1,
+          "excluded_facilities": 4,
+          "exclusion_reasons": {
+            "different_technology": 2,
+            "no_listed_units": 1,
+            "parent_unit_mismatch": 2
+          },
+          "without_units": 1,
+          "without_units_mw": 1000.0,
+          "parent_capacity_differences": 2,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 16,
+          "known_facility_mw": 5412.2,
+          "duplicate_unit_rows": 0,
+          "units": 16,
+          "raw_unit_mw_unchecked": 4363.1,
+          "reconciled_facilities": 12,
+          "reconciled_units": 12,
+          "reconciled_mw": 2883.1,
+          "excluded_facilities": 4,
+          "exclusion_reasons": {
+            "different_technology": 2,
+            "no_listed_units": 1,
+            "parent_unit_mismatch": 2
+          },
+          "without_units": 1,
+          "without_units_mw": 1000.0,
+          "parent_capacity_differences": 2,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "DK2": {
+        "zone_eic": "10YDK-2--------M",
+        "planning_area": "DKE1",
+        "control_area_eics": [
+          "10Y1001A1001A796"
+        ],
+        "opening": {
+          "facilities": 9,
+          "known_facility_mw": 3956.2,
+          "duplicate_unit_rows": 0,
+          "units": 13,
+          "raw_unit_mw_unchecked": 3736.8,
+          "reconciled_facilities": 6,
+          "reconciled_units": 8,
+          "reconciled_mw": 2652.2,
+          "excluded_facilities": 3,
+          "exclusion_reasons": {
+            "different_technology": 1,
+            "parent_unit_mismatch": 3
+          },
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 3,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 9,
+          "known_facility_mw": 3956.2,
+          "duplicate_unit_rows": 0,
+          "units": 13,
+          "raw_unit_mw_unchecked": 3736.8,
+          "reconciled_facilities": 6,
+          "reconciled_units": 8,
+          "reconciled_mw": 2652.2,
+          "excluded_facilities": 3,
+          "exclusion_reasons": {
+            "different_technology": 1,
+            "parent_unit_mismatch": 3
+          },
+          "without_units": 0,
+          "without_units_mw": 0,
+          "parent_capacity_differences": 3,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-North": {
+        "zone_eic": "10Y1001A1001A73I",
+        "planning_area": "ITN1",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 84,
+          "known_facility_mw": 38689.0,
+          "duplicate_unit_rows": 1,
+          "units": 67,
+          "raw_unit_mw_unchecked": 34556.0,
+          "reconciled_facilities": 66,
+          "reconciled_units": 66,
+          "reconciled_mw": 33701.0,
+          "excluded_facilities": 18,
+          "exclusion_reasons": {
+            "missing_or_zero_parent": 2,
+            "no_listed_units": 17,
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 17,
+          "without_units_mw": 4988.0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 83,
+          "known_facility_mw": 38539.0,
+          "duplicate_unit_rows": 0,
+          "units": 66,
+          "raw_unit_mw_unchecked": 34406.0,
+          "reconciled_facilities": 65,
+          "reconciled_units": 65,
+          "reconciled_mw": 33551.0,
+          "excluded_facilities": 18,
+          "exclusion_reasons": {
+            "missing_or_zero_parent": 2,
+            "no_listed_units": 17,
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 17,
+          "without_units_mw": 4988.0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [
+          "26WAI-PONTVENTOG"
+        ],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-Centre-North": {
+        "zone_eic": "10Y1001A1001A70O",
+        "planning_area": "ITCN",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 8,
+          "known_facility_mw": 2264.0,
+          "duplicate_unit_rows": 0,
+          "units": 4,
+          "raw_unit_mw_unchecked": 1668.0,
+          "reconciled_facilities": 4,
+          "reconciled_units": 4,
+          "reconciled_mw": 1668.0,
+          "excluded_facilities": 4,
+          "exclusion_reasons": {
+            "no_listed_units": 4
+          },
+          "without_units": 4,
+          "without_units_mw": 596.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 8,
+          "known_facility_mw": 2264.0,
+          "duplicate_unit_rows": 0,
+          "units": 4,
+          "raw_unit_mw_unchecked": 1668.0,
+          "reconciled_facilities": 4,
+          "reconciled_units": 4,
+          "reconciled_mw": 1668.0,
+          "excluded_facilities": 4,
+          "exclusion_reasons": {
+            "no_listed_units": 4
+          },
+          "without_units": 4,
+          "without_units_mw": 596.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-Centre-South": {
+        "zone_eic": "10Y1001A1001A71M",
+        "planning_area": "ITCS",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 33,
+          "known_facility_mw": 12233.0,
+          "duplicate_unit_rows": 0,
+          "units": 24,
+          "raw_unit_mw_unchecked": 13076207.0,
+          "reconciled_facilities": 23,
+          "reconciled_units": 23,
+          "reconciled_mw": 8202.0,
+          "excluded_facilities": 10,
+          "exclusion_reasons": {
+            "no_listed_units": 9,
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 9,
+          "without_units_mw": 3909.0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 33,
+          "known_facility_mw": 12233.0,
+          "duplicate_unit_rows": 0,
+          "units": 24,
+          "raw_unit_mw_unchecked": 13076207.0,
+          "reconciled_facilities": 23,
+          "reconciled_units": 23,
+          "reconciled_mw": 8202.0,
+          "excluded_facilities": 10,
+          "exclusion_reasons": {
+            "no_listed_units": 9,
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 9,
+          "without_units_mw": 3909.0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-South": {
+        "zone_eic": "10Y1001A1001A788",
+        "planning_area": "ITS1",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 16,
+          "known_facility_mw": 6787.0,
+          "duplicate_unit_rows": 0,
+          "units": 11,
+          "raw_unit_mw_unchecked": 3917.0,
+          "reconciled_facilities": 11,
+          "reconciled_units": 11,
+          "reconciled_mw": 3917.0,
+          "excluded_facilities": 5,
+          "exclusion_reasons": {
+            "no_listed_units": 5
+          },
+          "without_units": 5,
+          "without_units_mw": 2870.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 16,
+          "known_facility_mw": 6787.0,
+          "duplicate_unit_rows": 0,
+          "units": 11,
+          "raw_unit_mw_unchecked": 3917.0,
+          "reconciled_facilities": 11,
+          "reconciled_units": 11,
+          "reconciled_mw": 3917.0,
+          "excluded_facilities": 5,
+          "exclusion_reasons": {
+            "no_listed_units": 5
+          },
+          "without_units": 5,
+          "without_units_mw": 2870.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-Calabria": {
+        "zone_eic": "10Y1001C--00096J",
+        "planning_area": "ITCA",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 11,
+          "known_facility_mw": 4160.0,
+          "duplicate_unit_rows": 0,
+          "units": 7,
+          "raw_unit_mw_unchecked": 3132.0,
+          "reconciled_facilities": 7,
+          "reconciled_units": 7,
+          "reconciled_mw": 3132.0,
+          "excluded_facilities": 4,
+          "exclusion_reasons": {
+            "no_listed_units": 4
+          },
+          "without_units": 4,
+          "without_units_mw": 1028.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 11,
+          "known_facility_mw": 4160.0,
+          "duplicate_unit_rows": 0,
+          "units": 7,
+          "raw_unit_mw_unchecked": 3132.0,
+          "reconciled_facilities": 7,
+          "reconciled_units": 7,
+          "reconciled_mw": 3132.0,
+          "excluded_facilities": 4,
+          "exclusion_reasons": {
+            "no_listed_units": 4
+          },
+          "without_units": 4,
+          "without_units_mw": 1028.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-Sicily": {
+        "zone_eic": "10Y1001A1001A75E",
+        "planning_area": "ITSI",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 21,
+          "known_facility_mw": 6402.0,
+          "duplicate_unit_rows": 0,
+          "units": 18,
+          "raw_unit_mw_unchecked": 5538.0,
+          "reconciled_facilities": 18,
+          "reconciled_units": 18,
+          "reconciled_mw": 5538.0,
+          "excluded_facilities": 3,
+          "exclusion_reasons": {
+            "no_listed_units": 3
+          },
+          "without_units": 3,
+          "without_units_mw": 864.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 21,
+          "known_facility_mw": 6402.0,
+          "duplicate_unit_rows": 0,
+          "units": 18,
+          "raw_unit_mw_unchecked": 5538.0,
+          "reconciled_facilities": 18,
+          "reconciled_units": 18,
+          "reconciled_mw": 5538.0,
+          "excluded_facilities": 3,
+          "exclusion_reasons": {
+            "no_listed_units": 3
+          },
+          "without_units": 3,
+          "without_units_mw": 864.0,
+          "parent_capacity_differences": 0,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      },
+      "IT-Sardinia": {
+        "zone_eic": "10Y1001A1001A74G",
+        "planning_area": "ITSA",
+        "control_area_eics": [
+          "10YIT-GRTN-----B"
+        ],
+        "opening": {
+          "facilities": 15,
+          "known_facility_mw": 2907.0,
+          "duplicate_unit_rows": 0,
+          "units": 11,
+          "raw_unit_mw_unchecked": 2479.0,
+          "reconciled_facilities": 10,
+          "reconciled_units": 10,
+          "reconciled_mw": 2194.0,
+          "excluded_facilities": 5,
+          "exclusion_reasons": {
+            "missing_or_zero_parent": 1,
+            "no_listed_units": 4,
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 4,
+          "without_units_mw": 713.0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "stable": {
+          "facilities": 15,
+          "known_facility_mw": 2907.0,
+          "duplicate_unit_rows": 0,
+          "units": 11,
+          "raw_unit_mw_unchecked": 2479.0,
+          "reconciled_facilities": 10,
+          "reconciled_units": 10,
+          "reconciled_mw": 2194.0,
+          "excluded_facilities": 5,
+          "exclusion_reasons": {
+            "missing_or_zero_parent": 1,
+            "no_listed_units": 4,
+            "parent_unit_mismatch": 1
+          },
+          "without_units": 4,
+          "without_units_mw": 713.0,
+          "parent_capacity_differences": 1,
+          "missing_facility_mw": 0,
+          "missing_unit_mw": 0,
+          "missing_or_zero_voltage": 0
+        },
+        "changed_in_interval": [],
+        "end_projection_disagreements": [],
+        "absent_at_start": [],
+        "absent_at_end": [],
+        "opening_projection_disagreements": []
+      }
+    },
+    "norwegian_hydro": {
+      "nve_plants_sha256": "8472d85eb08d0ad5a247accf3e7660f6c6684a5518b56063d4078276028e9d9d",
+      "candidates_sha256": "fe0f5842017d4cfb4eb4250e9b2f2ca31aa525e85bd2dcbcb295a3639a1c52a5",
+      "hydro": {
+        "facilities": 115,
+        "units": 296,
+        "known_facility_mw": 23481.6
+      },
+      "operator_confirmed_injection_buses": 0,
+      "identity": {
+        "ambiguous_name": {
+          "facilities": 3,
+          "units": 6,
+          "known_facility_mw": 347.8
+        },
+        "name_and_zone_candidate": {
+          "facilities": 73,
+          "units": 176,
+          "known_facility_mw": 14619.2
+        },
+        "unmatched_name": {
+          "facilities": 38,
+          "units": 111,
+          "known_facility_mw": 8099.6
+        },
+        "zone_conflict": {
+          "facilities": 1,
+          "units": 3,
+          "known_facility_mw": 415.0
+        }
+      },
+      "bus_basis": {
+        "geographic_candidate": {
+          "facilities": 36,
+          "units": 91,
+          "known_facility_mw": 9483.0
+        },
+        "inferred_station_voltage": {
+          "facilities": 1,
+          "units": 2,
+          "known_facility_mw": 256.0
+        },
+        "unresolved": {
+          "facilities": 78,
+          "units": 203,
+          "known_facility_mw": 13742.6
+        }
+      },
+      "same_capacity": {
+        "facilities": 17,
+        "units": 34,
+        "known_facility_mw": 3571.0
+      },
+      "matching_voltage": {
+        "facilities": 21,
+        "units": 48,
+        "known_facility_mw": 5153.7
+      },
+      "same_capacity_and_voltage": {
+        "facilities": 5,
+        "units": 12,
+        "known_facility_mw": 982.0
+      },
+      "bus_with_same_capacity": {
+        "facilities": 10,
+        "units": 22,
+        "known_facility_mw": 2907.0
+      }
+    },
+    "reconciled_sha256": "a7d0cc98228ca2112a8d9146e947ea4e96e608028609ed6020d6d66710c7e4db",
+    "exclusions_sha256": "96c1ade8beb88773338be5a21f6900726fdca31eac708a7d3a8ac9068e377d22",
+    "preceding_records_sha256": "d9efdfc43f7f28fe94f6e381d5a969dc7bffbb6aa1fd2f00f0306c7450d3150d"
+  },
+  "entsoe": {
+    "documents": 577,
+    "unique_delivery_scopes": 553,
+    "canonical_records_sha256": "07ce352637edc725a94c6f706a26be3d83ee1c3d4be7890dee92653237ea9917"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

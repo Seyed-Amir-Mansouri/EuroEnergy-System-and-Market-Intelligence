@@ -209,6 +209,12 @@ The [operator's 23 March announcement](https://www.kkg.ch/de/uns/medienmitteilun
 
 The ENTSO-E series sums to 178,951 MWh, **5,431 MWh above the operator's net total**. It reports 4 MWh before the stated restart and 35 hours above the net rating, reaching 1,018 MW. The document does not label the series as gross or net. Preserve the differences. No rescaling, truncation or inference of available capacity is applied.
 
+## Dated production and generation resources
+
+The [18-zone register audit](zone-configuration.md) adds 54 date-level ENTSO-E A95/B11 records for 1 January, 23 March and 30 March 2026. All 13,104 previous records retain their order. The [combined inventory](benchmarks/source-inventory-zone-configuration-2026.json) contains 13,158 records with digest `22847710914bae45b571a9b518d1928e1b413e00698b3d5f08bcef241c036aa4`. None is forecast eligible. Configuration snapshots have a separate count from the time-series API documents.
+
+The [reproduction commands](zone-configuration.md#acquisition-and-reproduction) verify document identity, chronology, units, bidding zones, control areas and planning correspondence. They preserve facility and machine identifiers separately. The weekly capacity table excludes incomplete or inconsistent breakdowns. Original publication times and complete revisions remain unknown.
+
 ## Reproduction
 
 Use the archived inputs with the test, weather and metered dependencies from `pyproject.toml`. This offline command reads only the named archives. Use a new output directory for each run. The two sets of archived TYNDP hourly outputs differ. The run below uses the four hashes matched to the continuous case.
