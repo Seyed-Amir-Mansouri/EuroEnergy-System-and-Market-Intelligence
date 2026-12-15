@@ -1,0 +1,498 @@
+{
+  "all_entrant_lock": false,
+  "code_commit": "43413c226b9c6c508fcdb42a32f54cf440da82ec",
+  "code_git_tree": "2ab250ffb31eaaba5e7ed6747c43b3738b56e81d",
+  "control_panel_sha256": "378d5a28d83151c93ab72d2042e3ee703a4d0714638e97c56b0b5f59f4d34d74",
+  "design_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "development_gains_eur_per_mwh": {
+    "august": 3.5829942042606575,
+    "july": 2.802007753759405,
+    "may": 1.986762218045115,
+    "november": 8.83501899279446,
+    "summer_trade": 4.092949953007519
+  },
+  "eligible_to_score": false,
+  "fresh_component_blocks": 0,
+  "fresh_decision": "inconclusive",
+  "integrated_blocks_opened": 0,
+  "private_sha256": {
+    "development-02/completed.json": "a2721447f17886f38d386bbb4c92f1eb0861d8ecbfcdb16935e241cac88d4af5",
+    "power-01.json": "66735fdfff8e3bef5088694ae3a22c3ed0bb15649607bb558ec7fce1558c9ba7",
+    "selection-01.json": "0b8557854e3e2884922bf3fdeb6003e937bfe97240ce6fe4df28b44b753148f1"
+  },
+  "production": "retain_incumbent",
+  "purpose": "historical_development_choice_only",
+  "qualified_regions": [],
+  "ranking": {
+    "configuration_sha256": "7bf6e3dc0fde9b0e1b41b38939efd4ae955ee20b60698e7e8ac00987d586b3f8",
+    "development_choice": "water_median",
+    "excluded": {
+      "belt": {
+        "diagnostic": true,
+        "failed_weeks": {}
+      },
+      "gas_blocks": {
+        "diagnostic": true,
+        "failed_weeks": {}
+      },
+      "gas_single": {
+        "diagnostic": true,
+        "failed_weeks": {}
+      },
+      "renewable": {
+        "diagnostic": true,
+        "failed_weeks": {}
+      }
+    },
+    "order": [
+      "water_median",
+      "water_blocks+baseload",
+      "water_blocks",
+      "baseload",
+      "joint"
+    ]
+  },
+  "registration_sha256": "89aa59595e014d520147bbf1d07152dcbd7a612a99e5662a0d899ba9809ee096",
+  "schema_version": 1,
+  "selection_script_sha256": "eb11dcd98eab36089c408451cd06333d6691849a5900ccd79ba58e5776ecd867",
+  "source": {
+    "inputs_sha256": "1031e56d76bd94b56ad79c3bcd7c6539bb223127bf4a9cdff5f430a0cab5449d",
+    "manifest_sha256": "4f04ba78b7870eba185d661ea0693d3378ab006eb0eb29aa05cd52a75f46659f",
+    "weeks": {
+      "august": "aa534a38589b5a0be06cfce539ca01a05abd8b75beaf76877713366fa8bdd61c",
+      "july": "de5e5f34c6950d5739417cc26eea3c94b447ebf3b10e84ea2c646936bd894972",
+      "march": "c40f1fe7025c3250e3acc3361b7aa10d7ccd0e1914c3b80f35746c7053d72e9d",
+      "may": "3fbd6c3fe588240a328a31ffc316f71bf3043532afd288c8aeb3b6cedc5b58a4",
+      "november": "96cdbd5ad7ed922b278b12ff8608dbbcfbc1b54aed3ec15dcd01e9afd648eacf",
+      "summer_trade": "4d8a4683843762bcd7792a5808ff70bb27bba77934c5801a9d0986bad0c3c90c"
+    }
+  },
+  "summary": {
+    "baseload": {
+      "clean_price_mae": 71.6598515875581,
+      "es_mae": 50.11991369047619,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1134.8136770091755,
+      "nonproxy_generation_mae": 424.2815762161589,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 4.501998773775995e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.3074999999
+      },
+      "price_bias": -38.97669623276943,
+      "price_mae": 71.39319560620301,
+      "solve_seconds": 37.08486899998388,
+      "spread_mae": 19.551357580532212,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 77,
+          "hits_below_penalty": 0,
+          "misses": 39416,
+          "observed": 39493,
+          "predicted": 77
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 76,
+          "misses": 3162,
+          "observed": 3238,
+          "predicted": 76
+        }
+      }
+    },
+    "belt": {
+      "clean_price_mae": 71.83827284104376,
+      "es_mae": 50.782247023809525,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1140.87956596544,
+      "nonproxy_generation_mae": 431.8996231430131,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 4.001776687800884e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.30749999994
+      },
+      "price_bias": -38.44966690162907,
+      "price_mae": 71.63058286340852,
+      "solve_seconds": 35.039537000033306,
+      "spread_mae": 19.417771708683475,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 77,
+          "hits_below_penalty": 0,
+          "misses": 39416,
+          "observed": 39493,
+          "predicted": 77
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    },
+    "gas_blocks": {
+      "clean_price_mae": 54.579204129383825,
+      "es_mae": 38.73239066435181,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1151.8193886767833,
+      "nonproxy_generation_mae": 480.68535774554726,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 3.001332515850663e-11,
+        "unexplained_shortage_mwh": 1.1823431123048067e-11,
+        "unserved_mwh": 499031.3075
+      },
+      "price_bias": -20.358755171218608,
+      "price_mae": 54.47032582803895,
+      "solve_seconds": 36.967673900013324,
+      "spread_mae": 20.394632779541272,
+      "tails": {
+        "above_160": {
+          "false_alarms": 232,
+          "hits": 8337,
+          "hits_below_penalty": 8260,
+          "misses": 31156,
+          "observed": 39493,
+          "predicted": 8569
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    },
+    "gas_single": {
+      "clean_price_mae": 54.63444650826718,
+      "es_mae": 38.73239066435181,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1159.0219072612183,
+      "nonproxy_generation_mae": 481.913867264489,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 2.9103830456733704e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.30749999994
+      },
+      "price_bias": -20.413929785710497,
+      "price_mae": 54.52550044253084,
+      "solve_seconds": 34.35943850004696,
+      "spread_mae": 20.394349800749783,
+      "tails": {
+        "above_160": {
+          "false_alarms": 232,
+          "hits": 8195,
+          "hits_below_penalty": 8118,
+          "misses": 31298,
+          "observed": 39493,
+          "predicted": 8427
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    },
+    "joint": {
+      "clean_price_mae": 71.7643239686123,
+      "es_mae": 50.77851488095238,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1138.800012457266,
+      "nonproxy_generation_mae": 431.41531858696294,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 4.4565240386873484e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.30749999994
+      },
+      "price_bias": -38.662998472744356,
+      "price_mae": 71.55778692825815,
+      "solve_seconds": 35.20166419996531,
+      "spread_mae": 19.516036151960787,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 77,
+          "hits_below_penalty": 0,
+          "misses": 39416,
+          "observed": 39493,
+          "predicted": 77
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    },
+    "national-eur": {
+      "clean_price_mae": 73.48186068626337,
+      "es_mae": 50.84328869047619,
+      "flagged_above_five_percent": [
+        "EE",
+        "FI",
+        "LT",
+        "LV",
+        "NO4",
+        "SE1",
+        "SE2",
+        "SE3"
+      ],
+      "free_exchange_mae": 1137.1959293652337,
+      "nonproxy_generation_mae": 428.70857016334327,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 4.18367562815547e-11,
+        "unexplained_shortage_mwh": 4.661160346586257e-12,
+        "unserved_mwh": 499031.30749999994
+      },
+      "price_bias": -36.00619674185464,
+      "price_mae": 73.29079714912281,
+      "solve_seconds": 29.753919499984477,
+      "spread_mae": 19.07100210084034,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 77,
+          "hits_below_penalty": 0,
+          "misses": 39416,
+          "observed": 39493,
+          "predicted": 77
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    },
+    "renewable": {
+      "clean_price_mae": 70.19127110457245,
+      "es_mae": 51.3364255952381,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1141.5077781638142,
+      "nonproxy_generation_mae": 444.36766269261057,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 2.3646862246096134e-11,
+        "unexplained_shortage_mwh": 4.320099833421409e-12,
+        "unserved_mwh": 455172.44
+      },
+      "price_bias": -45.15817735745614,
+      "price_mae": 69.91007569705513,
+      "solve_seconds": 35.182152800029144,
+      "spread_mae": 19.618936712184873,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 70,
+          "hits_below_penalty": 0,
+          "misses": 39423,
+          "observed": 39493,
+          "predicted": 70
+        },
+        "negative": {
+          "false_alarms": 163,
+          "hits": 8,
+          "misses": 3230,
+          "observed": 3238,
+          "predicted": 171
+        }
+      }
+    },
+    "water_blocks": {
+      "clean_price_mae": 69.90223378440402,
+      "es_mae": 50.56332976190476,
+      "flagged_above_five_percent": [
+        "DK2",
+        "NO1",
+        "NO5"
+      ],
+      "free_exchange_mae": 1137.2745731584928,
+      "nonproxy_generation_mae": 419.83461672015056,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 3.2741809263825417e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.30749999994
+      },
+      "price_bias": -43.54532413847117,
+      "price_mae": 69.63154768170426,
+      "solve_seconds": 37.66349499998614,
+      "spread_mae": 19.453372899159664,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 77,
+          "hits_below_penalty": 0,
+          "misses": 39416,
+          "observed": 39493,
+          "predicted": 77
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    },
+    "water_blocks+baseload": {
+      "clean_price_mae": 69.81011337850649,
+      "es_mae": 50.01169047619047,
+      "flagged_above_five_percent": [
+        "DK2",
+        "NO1",
+        "NO5"
+      ],
+      "free_exchange_mae": 1138.6949887671637,
+      "nonproxy_generation_mae": 416.02758794393856,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 4.3655745685100555e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.3074999999
+      },
+      "price_bias": -43.979611278195485,
+      "price_mae": 69.52235139411027,
+      "solve_seconds": 38.1190109999734,
+      "spread_mae": 19.54053963585434,
+      "tails": {
+        "above_160": {
+          "false_alarms": 0,
+          "hits": 77,
+          "hits_below_penalty": 0,
+          "misses": 39416,
+          "observed": 39493,
+          "predicted": 77
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 76,
+          "misses": 3162,
+          "observed": 3238,
+          "predicted": 76
+        }
+      }
+    },
+    "water_median": {
+      "clean_price_mae": 67.56743201127459,
+      "es_mae": 50.5235,
+      "flagged_above_five_percent": [],
+      "free_exchange_mae": 1166.110995656002,
+      "nonproxy_generation_mae": 431.09984879286765,
+      "physical": {
+        "artificial_absorption_mwh": 994.6000000000001,
+        "artificial_supply_mwh": 0,
+        "max_abs_balance_mw": 4.001776687800884e-11,
+        "unexplained_shortage_mwh": 1.2278178473934531e-11,
+        "unserved_mwh": 499031.30749999994
+      },
+      "price_bias": -39.695860040726814,
+      "price_mae": 67.29784030388471,
+      "solve_seconds": 35.610875799990026,
+      "spread_mae": 17.067512342436974,
+      "tails": {
+        "above_160": {
+          "false_alarms": 407,
+          "hits": 1686,
+          "hits_below_penalty": 1609,
+          "misses": 37807,
+          "observed": 39493,
+          "predicted": 2093
+        },
+        "negative": {
+          "false_alarms": 0,
+          "hits": 0,
+          "misses": 3238,
+          "observed": 3238,
+          "predicted": 0
+        }
+      }
+    }
+  },
+  "targets_approval": false,
+  "uncertainty": {
+    "development_weeks": {
+      "autumn": 1,
+      "spring": 1,
+      "summer": 3,
+      "winter": 0
+    },
+    "independent_trial_blocks": 0,
+    "reason": "No development winter weeks. Dependent weeks and trial power unverified.",
+    "relative_interval_95": null,
+    "status": "inconclusive"
+  },
+  "units": "price and spread EUR/MWh, generation and exchange MW",
+  "weights": "No fitted weights. Lagged parameters are recomputed by the registered rule.",
+  "windows": {
+    "august": {
+      "comparison_sha256": "dd3c1ac554d44b769b0917c02b31885b6d07f2539513a75e23b30f4e2a79ac12",
+      "excluded_quarters": 0,
+      "quarters": 672,
+      "role": "development",
+      "selected_input_sha256": "e96f280d3b4a83bc4a3b2ec15d3e5a0cd7655993faaefad6c9cd80a502defaa7"
+    },
+    "july": {
+      "comparison_sha256": "89bcca0ebef74916ceead0f57111d2bc51b4178345d13f979f945f9ad46f4d70",
+      "excluded_quarters": 0,
+      "quarters": 672,
+      "role": "development",
+      "selected_input_sha256": "d982b22a69fb9a8a194572cd3015dc85db0129e314120f194d3cf7d761d9e824"
+    },
+    "march": {
+      "comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "excluded_quarters": 10,
+      "quarters": 672,
+      "role": "excluded_from_ranking",
+      "selected_input_sha256": "5fb09571ce025ddb5cd0cc06d8ec4eb989bda806577a5be2e3ab9f2ad13ef956"
+    },
+    "may": {
+      "comparison_sha256": "2e2e0bd3eade5ef7fc7c50a633211a08e3318b88f14c50b5b39648cdfd169873",
+      "excluded_quarters": 4,
+      "quarters": 672,
+      "role": "development",
+      "selected_input_sha256": "79a823552d69a71a1be2617f53e10a1899394af8c55a4b3c0aafb2552fc083f6"
+    },
+    "november": {
+      "comparison_sha256": "6cc7e02c5e9ea86112760b2938875114ff2cb2162c590532f35c9dccdd5cda2d",
+      "excluded_quarters": 36,
+      "quarters": 672,
+      "role": "development",
+      "selected_input_sha256": "cf85397a9f6ec7164d57fbe6470574a1820946134696d599da183a69930fa6f3"
+    },
+    "summer_trade": {
+      "comparison_sha256": "ea1619e10756f684b575ea45509eb3c84d4db5ddb65667da1102f08179be9864",
+      "excluded_quarters": 8,
+      "quarters": 672,
+      "role": "development",
+      "selected_input_sha256": "1e58c1e4f0f30a4283cc78aeaeb089e28e533b3a0084c46aca4f5da2e7e437dc"
+    }
+  }
+}
