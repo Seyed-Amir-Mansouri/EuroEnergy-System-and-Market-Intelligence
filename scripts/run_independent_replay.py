@@ -74,7 +74,9 @@ def settings(root, window, case):
     return options
 
 
-def run(root, output, window, case, *, score_only=False):
+def run(root, output, window, case, *, score_only=False, planning_registry=None):
+    if planning_registry is not None and (score_only or case != "joint"):
+        raise ValueError("Planning labels require a new joint replay")
     plan, plan_path, catalog, _ = _study(window)
     w = plan["windows"][window]
     if w["role"] != "independent":
@@ -85,6 +87,8 @@ def run(root, output, window, case, *, score_only=False):
         return compare_europe(directory / control, [directory / c for c in plan["cases"] if c != control],
                               catalog, directory / "comparison.json", data=root, plan_path=plan_path)
     options = settings(root, window, case)
+    if planning_registry is not None:
+        options["planning_registry"] = planning_registry
     first, start, end = w["calibration_start"], w["start"], w["end_exclusive"]
     folder = directory / case
     if not score_only:
@@ -107,6 +111,8 @@ if __name__ == "__main__":
                         required=True)
     parser.add_argument("--case", choices=("national-eur", "joint", "sweden-italy", "compare"), required=True)
     parser.add_argument("--score-only", action="store_true", help="Resume at scoring after a completed solve")
+    parser.add_argument("--planning-registry", type=Path, help="Bind a full joint replay to dated planning evidence")
     args = parser.parse_args()
-    run(args.root, args.output, args.window, args.case, score_only=args.score_only)
+    run(args.root, args.output, args.window, args.case, score_only=args.score_only,
+        planning_registry=args.planning_registry)
     print(f"{args.window} {args.case} verified")

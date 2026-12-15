@@ -1,6 +1,8 @@
 # Replay data sources
 
-The [French unit check](french-unit-check.md) verifies two A95 configuration registers and eight A73 nuclear production and withdrawal documents. The [evidence report](benchmarks/march-2026-french-unit-check.json) identifies the 23-hour local day, source clocks, effective dates, coverage and notification discrepancies. These captures remain separate from the consolidated source inventory.
+The [dated market and planning checks](planning-bridge.md#dated-planning-links-for-independent-replays) verify the 18 priority bidding zones in nine independent windows. The [four additional national panels](source-inventory.md#four-additional-national-comparisons) trace reporting-country trade to schedules and metered flows and compare late-November British demand from NESO and Elexon. All are retrospective.
+
+The [French unit check](french-unit-check.md) verifies two A95 configuration registers and eight A73 nuclear production and withdrawal documents. The [evidence report](benchmarks/march-2026-french-unit-check.json) identifies the 23-hour local day, source clocks, effective dates, coverage and notification discrepancies. The [consolidated inventory](source-inventory.md#french-unit-generation-and-registers) retains all ten documents for validation only.
 
 The [external trade study](external-trade.md) reconciles ten Energy-Charts net import files with the original March archive. The [evidence report](benchmarks/march-2026-external-trade.json) separates commercial inputs from 44 ENTSO-E schedule and meter documents, including a failed Malta meter request recovered on retry and the unresolved Bulgaria–Türkiye schedule gap.
 

@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "planning_identity_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+  "basis": "Retrospective market and grid identities. Replay eligibility is assessed separately.",
+  "planning_phases": [
+    "2026",
+    "2028",
+    "2030",
+    "2035",
+    "2040",
+    "2050"
+  ],
+  "reference_paths_sha256": "9a7a387baeae0e57dcf4dd6451a92ecfd1c8a532acbb1f897ba977082998cb29",
+  "windows": {
+    "winter_trade": {
+      "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+      "inventory_sha256": "561a4f2167fe638511052298b9d9eadd1c5a560deceb58b686e5e27d57c0c353",
+      "documents_sha256": "0b84eb29fa457f76d1546ee5213169edebb4516a7ce24cc14221010019eeed29",
+      "calibration_start": "2026-01-12T00:00:00+00:00",
+      "start": "2026-01-19T00:00:00+00:00",
+      "end_exclusive": "2026-01-26T00:00:00+00:00",
+      "italian_limits_sha256": "2c8953230989be14cbb89e8651bc04c11591799050cb03c3dcba815b9f07fa60",
+      "country_corrections_sha256": "4c235489e70b5c36df28d0698ef0029acdf72898613895de2610576603f5b5ef",
+      "countries": {
+        "NO": {
+          "registry_sha256": "bfdf81825bd9cbc74510aed91cd3eecb5a66f9d08215720a824d2ad7027fa60a",
+          "registry_content_sha256": "075f69b547eb5040119da1df257bf8a0daec9a78b1c94fedf813b75956481d75",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "3dc61e8a520ba19d0cedb05a1d18bcf9c704c38ae43928635260a082ed3ba663",
+          "registry_content_sha256": "f277deb153f8cb70768dba11488f9fa6ed5b8032da9cbcc8dcdca4ecadb7f9d0",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "b6dde17e2d434ea6da42e15a0602aba9a42e534d3df90c9aef1a453d99ae6e8e",
+          "registry_content_sha256": "6b8230cc801600b54474240f9b1169e32af6b7f8306a979c6bde9c89a060f2ff",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "9cfeb11e01c3992eb68f8df2c678da1d6f0095306c1dfeb5fa10073ecbeaa82c",
+          "registry_content_sha256": "8fc33f55cb8ddc5d3ad6ba608010ee227141660f9a61c86f1101c4c7f722d605",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "55553d20d5de44f4ad743d23f6c4b69ca5b21acab0620599e07f84c4d934a755"
+    },
+    "may": {
+      "plan_sha256": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+      "inventory_sha256": "4b0d3b6181ca88d37ffc5c4c5ea2c389b93bd997a9056e85bf81d1001d8de94c",
+      "documents_sha256": "11b65b74e75e7e1a2129f91b5443da1b87e42f1fc2a4a9ff2952b959502e9bea",
+      "calibration_start": "2026-05-11T00:00:00+00:00",
+      "start": "2026-05-18T00:00:00+00:00",
+      "end_exclusive": "2026-05-25T00:00:00+00:00",
+      "italian_limits_sha256": "5d4e00c9b19122c0274537fddd6fb9502568045281db8c2e20c43d264ef61fae",
+      "country_corrections_sha256": "d7bdbc8d1ffee811d987bd9e3469e99179d92cdcc448b5a60a9cc4ba63f29fc0",
+      "countries": {
+        "NO": {
+          "registry_sha256": "26b3532d775798b5d5ec070092dd6dc8ea131b157b3fb6fed48464dd254094ee",
+          "registry_content_sha256": "cc6bfa27916132f346571fd8f03e8a26ca24f1f41df3f13bd7edbe31659463a6",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "bb3573784d028667edb9f07ed365f30d767a83863e03c20f1f87e448e2fbb16b",
+          "registry_content_sha256": "d3c66e2ba8cbc6860a0b1b401fdca1c225a08ef1d1450840b59ff3badc8019e4",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "d7984a3f04435ed7cf9af79f1f07bded615d500e76c5188f6caddc22d72b9966",
+          "registry_content_sha256": "562da0f7c6e26ce9b75e5438cbcda5fd4a6193e3d89f85c02e74dcaee3c6faaf",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "c07e721c16df9c87ec48c52526a42aaccb538a1f4b6b1d18a52a73997a00707c",
+          "registry_content_sha256": "96f3bbf704176ee9eb7244b2633bf9073426b9d197359b52c0a6692f09092426",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "445c6590e3ba0593212ae6d8b7d31a6c20ba7262ab466b78954b43c83ebbc800"
+    },
+    "june": {
+      "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+      "inventory_sha256": "aab61cff0a8db1d159090686276e3e6bbc8dbe47463bce0e1a9c951981f75053",
+      "documents_sha256": "6be236d086d3b9ef9620c3d6db87bc64f9181d8490d54cef1c8d6bc6d6324027",
+      "calibration_start": "2026-06-01T00:00:00+00:00",
+      "start": "2026-06-08T00:00:00+00:00",
+      "end_exclusive": "2026-06-15T00:00:00+00:00",
+      "italian_limits_sha256": "1f1994a4f92e002bd96430100f427364c2a0f02bf36a6a6982e99471f7c561ff",
+      "country_corrections_sha256": "b7c819bfdd5bead31b6f6eeadb67233650d4cc72c6e6279cc8566cfc6d264fca",
+      "countries": {
+        "NO": {
+          "registry_sha256": "be5f8bd56c37678d1ac41ac99769c9d13a77b016c7ecc484480e9cbbd5de1166",
+          "registry_content_sha256": "46032cf19d41df2558b4cd9b9c9868baf3babbe6cfe75230fae13dfcb3680e3c",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "8d7b94de486d3977ca588dcb4e7544c49d6081317902d4e0ee0da6cd3a2c946a",
+          "registry_content_sha256": "c6b10eea87b85d32172c0a870d3ef16b47ac3a302b1f1cc22b5ba19be0877890",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "8bf0b9afeac9b4c683d813a4764b9a618384b4d5f92ad92059bbbc54b33cf760",
+          "registry_content_sha256": "54910b0e2720e5b31d3f5717f3f39fc1c5f1ce7e13bab03909fbd98959035e78",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "e08554baf301f9cacd0c5b56f5318692d2ce33bc5cee3f1493130d15d1939ba0",
+          "registry_content_sha256": "6f6b3f47288318c0c05069539367063437879ff588eb0c55d9f87a07e0af0206",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "124cc5dbe4a8d295ac5ee3e51dbb7cbd6041af52e18cb7e68cdb798bc4254271"
+    },
+    "july": {
+      "plan_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+      "inventory_sha256": "f6fa8ba86ea9644021c5a6fa4a01abc24b59d51a227a7f81417530c64cae756b",
+      "documents_sha256": "f7c9f6f6ea5504f434ecb582f063ae3c852983d1506b8b7d63524551484c0d73",
+      "calibration_start": "2026-06-29T00:00:00+00:00",
+      "start": "2026-07-06T00:00:00+00:00",
+      "end_exclusive": "2026-07-13T00:00:00+00:00",
+      "italian_limits_sha256": "c2fed6274531165384dd8ea06122fbbc57738273309d693847511f0f237a7053",
+      "country_corrections_sha256": "63b7f18cecfbfaf60ea850153ebfaa438ec10f98c7d8671b69e4a7d4066b7729",
+      "countries": {
+        "NO": {
+          "registry_sha256": "f6590b0828ac0bfd0fbc7715245a6642e94d3ddae1326873de52b55eacc986d6",
+          "registry_content_sha256": "62e1b1f440f064af86050b38095256a77211ac50ab16091dbc976409cb80c880",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "a57ad52c604dc79da07fa9c0a817228b1bbe746316afe04c2007c8dff373aa05",
+          "registry_content_sha256": "5c45e8d51972ab8414a759403790cfff50f516afae36661462a30aabebaff5b7",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "f368d8bf224e4ba6ed40204c9bcbcfb6b9b51151a3e8d8bd50599f1db8b7c9b7",
+          "registry_content_sha256": "0ee865b00c27820771ad0fc04efc2f58cff993c4e313fc89c0a2f2c0ef2876c8",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "376089e2cf485ebaed1705625a7c46cd8fb056ebfb9b8c04a58c1c5872c384d1",
+          "registry_content_sha256": "a3dc73e01a07127112211c8555ec5002ff8e482082e5fc6c4c5e95a4af67dad1",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "8f3468138d462d7087700491ecadfcefecb85e0f23dbf1eb98038d563732b7c6"
+    },
+    "summer_trade": {
+      "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+      "inventory_sha256": "2230c54c51efd0a9e7330205737748be8e361b923a654ded1f228dcd4f40b6c7",
+      "documents_sha256": "95e0e507b0d265248ce1582eb1d39de6e6ba312b7d83349d7dece7ed349f7403",
+      "calibration_start": "2026-07-13T00:00:00+00:00",
+      "start": "2026-07-20T00:00:00+00:00",
+      "end_exclusive": "2026-07-27T00:00:00+00:00",
+      "italian_limits_sha256": "fcb4dd48e08e0c66d1176a14241dbba3a9613d209911ae551afffdb8c16745a3",
+      "country_corrections_sha256": "0079ea0288ebe10232c8bfeb20061c9bfd69d0809a62d58db7981ad18254b3f9",
+      "countries": {
+        "NO": {
+          "registry_sha256": "6cf3e50b4a3ba090e87826acd494c1c98d6a7366dea1971576a298adedc0b39c",
+          "registry_content_sha256": "b35f4b95ff24cd28b836d0aa9578996468b98a0a1658d72fcdb185af837f4994",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "0dbebba0abf34c170649c10a1cb761357e2672523a5dc8b3716b88d0250b69bd",
+          "registry_content_sha256": "afd5070da86e44f1ea9cc8c764273abffcbf887987a9c6f78b71a0f3b701d780",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "9450b5e51760174a3306b1fe89acbd5189d526f251ae4f3a0a9a578066382a6d",
+          "registry_content_sha256": "eda60aa9c370d43577ea64b7823cf389d35fc93dd488db020371a5805576e672",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "68c4b9240c00c7ff45306c37b9ff815edd23355ae38083e38c5660a2dab8d833",
+          "registry_content_sha256": "b20560d7f658d46677971127efa7950b199cb6d409dac502d6befb5ff4261521",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "55553d20d5de44f4ad743d23f6c4b69ca5b21acab0620599e07f84c4d934a755"
+    },
+    "august": {
+      "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+      "inventory_sha256": "08c4b48979e92b16cb35dcb68dc4d9bc5ce4d8487c2b4b9eab3767e99963844b",
+      "documents_sha256": "2682a6439f483c73506da21835d8b7147a7da915848ac2ff78e481d6ee7290ea",
+      "calibration_start": "2026-08-17T00:00:00+00:00",
+      "start": "2026-08-24T00:00:00+00:00",
+      "end_exclusive": "2026-08-31T00:00:00+00:00",
+      "italian_limits_sha256": "10d78acc513651fd3f55ab240dc50d28308c8a934e24b305220e89462506d8a5",
+      "country_corrections_sha256": "565d4057e951597406becdabaced73bb90981e98729752af0e364384c77d3c49",
+      "countries": {
+        "NO": {
+          "registry_sha256": "07005df794d4f179d8bb1f5657d8ab7ab85e3216871eae77f442a5b5643cdce4",
+          "registry_content_sha256": "c28d7f32e99aa95b344b6de1d3e1ec67f569d06d067e77c9fb35b3be3641259b",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "86b2f96c573e659960b2c2186fd83dc0d8e1e7b9afb63e4ac239ffc6c14935b0",
+          "registry_content_sha256": "4e3c7c09e59ed85b05098c2e35c5d1defbf54bf3c6f0051952178ee1a5945192",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "4efebd8439186755b25a2cb76312f541a6fb214569ab798943ec7b19fab4aa18",
+          "registry_content_sha256": "10bebff0218c1f6c6cc833f6d2164860a9d820f7d8f5ead5af09dffb89e717d3",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "af8924f22f2936c6a94d7d443c94d09b7936b3a2bea6fd47a009aad420e13424",
+          "registry_content_sha256": "e45309fb5fb8d62709fe0d2a3131efa066471cdbc9792f3dbda4a6a7637cbd6b",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "7d8a1f267b85e01b59361f5502ef77abdcd15774808085db87ba5c8c28cf5dd5"
+    },
+    "september": {
+      "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+      "inventory_sha256": "aab61cff0a8db1d159090686276e3e6bbc8dbe47463bce0e1a9c951981f75053",
+      "documents_sha256": "64aeb6e27b93af513294fa6f71d441d146927e5644171d9fabe60872296bf459",
+      "calibration_start": "2026-09-07T00:00:00+00:00",
+      "start": "2026-09-14T00:00:00+00:00",
+      "end_exclusive": "2026-09-21T00:00:00+00:00",
+      "italian_limits_sha256": "e13d10e945a025d4565e7f98ef64ad931adcf4a2c26e7f1006ea621157fb2731",
+      "country_corrections_sha256": "b4843b894f87a1d3e368dd1c1f7903d7084c5a091f6a7e595c3acc72e67854f0",
+      "countries": {
+        "NO": {
+          "registry_sha256": "83e104689837c6eb31a55cbc37b0291bf84fa5ad1b7ad6cd94077981b457bb14",
+          "registry_content_sha256": "fc8334da3a8f49bb02101a9031c4fb9890bdfae052f39d240e629ad7ae15d13e",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "d9151676c950bc78589ea499c506457de611357333391f12c73fa3ecea637397",
+          "registry_content_sha256": "fbdc80416789074b7d6480ee28ab23d911223bf46da9416c52836abd7709e93c",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "d529cfb0cadf8b8cb7fec054d6edf6dd514ead32a69bac0029985e5a2573a98e",
+          "registry_content_sha256": "4478700f9a62634b8d78319da336e733d38946fdc7b96fd63da858432a137be6",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "fdf46b8d860842db11f4c7ed0477eec289e7298ed3c32696f18961ea82f7c5d1",
+          "registry_content_sha256": "13561c7229b3bfd03a7203c1d26df5d459979fcbfa3057540dde0073233ceec3",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "124cc5dbe4a8d295ac5ee3e51dbb7cbd6041af52e18cb7e68cdb798bc4254271"
+    },
+    "october": {
+      "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+      "inventory_sha256": "08c4b48979e92b16cb35dcb68dc4d9bc5ce4d8487c2b4b9eab3767e99963844b",
+      "documents_sha256": "e7940207e22ded57f85e7fd1455cecbd0bf970b4f45bbdfe491d53577458d7c1",
+      "calibration_start": "2026-10-12T00:00:00+00:00",
+      "start": "2026-10-19T00:00:00+00:00",
+      "end_exclusive": "2026-10-26T00:00:00+00:00",
+      "italian_limits_sha256": "a5d835351beaa455600e5a75d6c2b673d0ce9e8b22a1a6fa53b5a4c8b2644a10",
+      "country_corrections_sha256": "80ad969aa9200babfdf8e6f9a802988522c46f737e25bfe7c447dd6e45d68897",
+      "countries": {
+        "NO": {
+          "registry_sha256": "57224860f0520c4f9c4ec840ca9bc1f11bcb7a011a853fd5f046f33f4fabe0a3",
+          "registry_content_sha256": "5522309ebbd7dbf1e7b85b4669fa9a9bd019d5c67a174c43c029b0f38826fd08",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "718cc3c46caf7a135c217b47eb0c223ae7c1497f69adb619e4d89c96bd71ae28",
+          "registry_content_sha256": "96147a9e4077a9312b4a382aab7f52598c24733cfa0d3f6026732ccbcddd2ee1",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "55232955dc01cfe36f1e9d4110fa1bc7a180506ee7e137ff65062bb9289e30cc",
+          "registry_content_sha256": "184f66d38e0194dc62987a3dca5ee1130477ca6653a8ec4998c30e56a24b65f6",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "c76e935c83b227e23a841a69bbd5ab67d8837359f0de46f528e412a44fcc9343",
+          "registry_content_sha256": "48ea17d9517a364b4d971d905345593538ebc1a45a944744486f4c24280dfd14",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "7d8a1f267b85e01b59361f5502ef77abdcd15774808085db87ba5c8c28cf5dd5"
+    },
+    "november": {
+      "plan_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+      "inventory_sha256": "f6fa8ba86ea9644021c5a6fa4a01abc24b59d51a227a7f81417530c64cae756b",
+      "documents_sha256": "601b02f0969cd6a58ece1ba8f7d4da0a7cfb4d7e1724cde84e873fdd83d530ea",
+      "calibration_start": "2026-11-02T00:00:00+00:00",
+      "start": "2026-11-09T00:00:00+00:00",
+      "end_exclusive": "2026-11-16T00:00:00+00:00",
+      "italian_limits_sha256": "c3fc76002c5724c0474e780e42f0aa485e2729004ccdc2a0d00927b1a0e1b8f2",
+      "country_corrections_sha256": "5ee62af7fc951694acbe37d598ce86c4ddc668044750dfd6e3c3e62194ce60a6",
+      "countries": {
+        "NO": {
+          "registry_sha256": "efcda6147255b6f6f4853a38b7072f9bfe2e48177791bdbf69b11be6bbdc8cf9",
+          "registry_content_sha256": "def8c97d8c31b0597501a158af89056d0ba7e203a2166648ba419e646aab88e3",
+          "crosswalk_sha256": "039da1c6d959f1b8b278ee80d2d8f6ea86bac0c11cb5625448e63b88e5c35ae5",
+          "bus_assignments_sha256": "6156e6122add30b56ca656e5c6b69f502c0540508c7f621cc110d0665809d961",
+          "grid_evidence_sha256": "2f0636c1310e6906e2ecd9f8fe92976894635353abeb07f0134db9e28da890a9",
+          "network_buses": 294,
+          "buses_per_zone": {
+            "NO2": 96,
+            "NO5": 65,
+            "NO3": 48,
+            "NO4": 45,
+            "NO1": 40
+          }
+        },
+        "SE": {
+          "registry_sha256": "63f3c07f17457da5db4c12f1c54a7fb19ca76e99b748c50623f6558a5ae4cddd",
+          "registry_content_sha256": "e06c9d954656c6d1a39393a8643a50ae0d59369e0d8c60b51d6b8a35b23ba2db",
+          "crosswalk_sha256": "3edd023b339cd19dfe11077750afc0cff673621e13aabaa325be0ad6dc251333",
+          "bus_assignments_sha256": "4faef865573fa8f339760ee551caca253e8a4aca571ca4162c5bb18bcbeae4ac",
+          "grid_evidence_sha256": "e07ea0b8ab0d07968c2cef789aade3e4d0315898a5d5258bd7e256369ea2c4b8",
+          "network_buses": 215,
+          "buses_per_zone": {
+            "SE3": 115,
+            "SE2": 68,
+            "SE4": 17,
+            "SE1": 15
+          }
+        },
+        "DK": {
+          "registry_sha256": "9fb34712dabe543ee0d831aa4c63f90786bacc93f65e93609aaedd905b32be0e",
+          "registry_content_sha256": "4445e873853ae13fc7423e1b6cf389c9c5e96702d79f8175b4860d2446055879",
+          "crosswalk_sha256": "fe454eaa18d09db43c594c66e24af78e472a68dfd50cf99f70a64a5933cb9dc8",
+          "bus_assignments_sha256": "2338a44757d803be41d5857319b5d60f620def9002caaa121d6f34535d0b9cc6",
+          "grid_evidence_sha256": "fa248a41101b9902206ed11f30c9cd395e58dcde5d1c408872f74fd0f8cf1f46",
+          "network_buses": 60,
+          "buses_per_zone": {
+            "DK1": 43,
+            "DK2": 17
+          }
+        },
+        "IT": {
+          "registry_sha256": "9222d198356fbe929585a600e3d72ec33f371f26f451ec1ba665af3118bf03f2",
+          "registry_content_sha256": "5f443d0c81c3a7650e3d33be5e9f9c21771f019905bcfee6ba2a1d0701ce56d0",
+          "crosswalk_sha256": "4aa0702f14a4f1123b4a21253800cc7d00a590673765c96d3ec9f97b9c97e2c0",
+          "bus_assignments_sha256": "0a556759bcf5397caba7d1cfb3687801e8b678d5071d6c206b76ce080216055f",
+          "grid_evidence_sha256": "07421cc14f532008c737a06ece23e32f0f504d5969e65c2161b838b159e9a24e",
+          "network_buses": 592,
+          "buses_per_zone": {
+            "IT-North": 345,
+            "IT-Centre-South": 106,
+            "IT-South": 42,
+            "IT-Sicily": 34,
+            "IT-Centre-North": 29,
+            "IT-Sardinia": 20,
+            "IT-Calabria": 16
+          }
+        }
+      },
+      "network_buses": 1161,
+      "assignment_audit_sha256": "8f3468138d462d7087700491ecadfcefecb85e0f23dbf1eb98038d563732b7c6"
+    }
+  }
+}

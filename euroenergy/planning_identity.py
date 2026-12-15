@@ -43,12 +43,24 @@ def metadata(identity):
             "planning_phase_starts": [phase["from_utc"] for phase in identity["phases"]]}
 
 
-def bind_replay(identity, splits, start, end, areas, corridors):
+def bind_replay(identity, splits, start, end, areas, corridors, *, panel=None, corrections=None):
     specs = [s["registry"] for s in splits]
     check_registry_portfolio(specs, start, end)
     reference = identity["historical_reference"]
     if {s["country"] for s in specs} != set(reference):
-        raise ValueError("The March bridge requires all four historical partitions")
+        raise ValueError("The planning bridge requires all four historical partitions")
+    priority = set(identity["bidding_zone_to_node"])
+    if not priority.issubset(areas) or set(reference).intersection(areas) or len(areas) != len(set(areas)):
+        raise ValueError("Historical bidding areas must remain distinct")
+    expected = set(identity["reference_paths"])
+    actual = ["--".join(sorted((a, b))) for a, b in zip(corridors.origin, corridors.destination, strict=True)
+              if a in priority or b in priority]
+    if set(actual) != expected or len(actual) != len(expected):
+        raise ValueError("Historical market endpoints differ from planning reference")
+    if panel is not None:
+        from euroenergy.planning_windows import bind
+
+        return bind(identity, splits, start, end, panel, corrections, areas)
     for record in splits:
         spec = record["registry"]
         expected = reference[spec["country"]]
@@ -57,14 +69,6 @@ def bind_replay(identity, splits, start, end, areas, corridors):
                 or any(spec[k] != expected[k] for k in ("control_area", "capacity_calculation_region", "coupling",
                                                        "market_time_unit_minutes", "valid_from_utc", "valid_to_utc"))):
             raise ValueError("Different historical market registry")
-    priority = set(identity["bidding_zone_to_node"])
-    if not priority.issubset(areas) or set(reference).intersection(areas):
-        raise ValueError("Historical bidding areas must remain distinct")
-    expected = set(identity["reference_paths"])
-    actual = ["--".join(sorted((a, b))) for a, b in zip(corridors.origin, corridors.destination, strict=True)
-              if a in priority or b in priority]
-    if set(actual) != expected or len(actual) != len(expected):
-        raise ValueError("Historical market endpoints differ from planning reference")
     return metadata(identity)
 
 

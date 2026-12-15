@@ -244,7 +244,8 @@ def run_replay(
         from euroenergy.planning_identity import bind_replay, label_replay, read_identity
 
         identity = read_identity(planning_registry)
-        assignment = bind_replay(identity, splits, first, end, history.demand.columns, history.corridors)
+        assignment = bind_replay(identity, splits, first, end, history.demand.columns, history.corridors,
+                                 panel=panel, corrections=country_provenance)
     physical_grid, rating_provenance = apply_hvdc_ratings(grid, hvdc_ratings, selected, selected + pd.Timedelta(minutes=15))
     routes = None
     corridors, positions = history.corridors, None

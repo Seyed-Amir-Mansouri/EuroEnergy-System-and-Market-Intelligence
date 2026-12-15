@@ -69,7 +69,8 @@ def _infer_terminals(branches, zones):
         inferred.update(dict.fromkeys(component, adjacent.pop()))
     if inferred:
         zones.update(pd.Series(inferred))
-    return zones, inferred
+    # Connected components are sets. Keep evidence and downstream coverage hashes stable across processes.
+    return zones, dict(sorted(inferred.items()))
 
 
 def _assign_grid(grid, grid_dir, crosswalk, spec, start, end, *, transit_cuts=None):

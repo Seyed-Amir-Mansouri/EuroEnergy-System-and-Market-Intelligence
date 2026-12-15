@@ -18,6 +18,51 @@ The [versioned registry](../data/planning-market-2026.json) links 18 historical 
 * The graph uses the 12 external aliases enumerated in `external_graph_assumptions`, including DE-LU to DE00. It excludes DKKF, ITCO and ITVI from the candidate bidding zones. The Centre-North to Sardinia route runs through ITCO for graph matching. The two individual corridors remain in the dispatch. The model also retains FR15 as a link endpoint. Fourteen source links per TYNDP phase fall outside this scenario's endpoint set and are listed in the registry.
 * The compiler checks local archive hashes and receipts for [ERAA 2024 NTCs](https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/sdc-documents/ERAA/ERAA_2024/NTCs.zip), [ERAA 2025 NTCs](https://eepublicdownloads.blob.core.windows.net/public-cdn-container/clean-documents/sdc-documents/ERAA/ERAA_2025_NTCs.zip), [TYNDP nodes](https://2026-data.entsos-tyndp-scenarios.eu/input/model-input/national-trends/Nodes.zip) and [TYNDP lines](https://2026-data.entsos-tyndp-scenarios.eu/input/model-input/national-trends/Line-data.zip). Reuse terms require separate review. Original publication and revision histories remain unverified. These planning inputs are ineligible as evidence of what was available before a historical auction.
 
+## Dated planning links for independent replays
+
+The [independent registry](../data/planning-replay-windows-2026.json) adds 36 dated country records across nine calibration and replay windows. The [July and November assignment audit](benchmarks/independent-replay-assignments-2026.json) uses the registries built for those weeks. The earlier March-only geography check remains a record of what was available before preparing those inputs.
+
+For each window, the compiler reopens 38 A44 price documents and 16 A31 directional capacity documents. It checks the 15-minute clock, the 18 split-market EICs, the control areas and the two Italian transit legs. It rebuilds the country correction and 1,161 bus assignments from the historical grid, crosswalks, electrical terminals and connectivity. It then infers the 18 planning correspondences from the active links in each of the six planning phases. All 54 comparisons give the same zone identities and 43 routes. No observed price or measured flow determines the match.
+
+The dated country records have separate validity and source fingerprints. The bus assignments agree across all nine periods because the studies share a fixed grid and assignment assumptions. This is a consistency check. It cannot identify changes to the historical physical network or certify a generator connection. The replay summary preserves the active historical dates and separates them from the inferred planning phases.
+
+The [replay audit](benchmarks/planning-independent-replays-2026.json) covers five independent weeks with complete 47-area controls. It checks 3,360 UTC quarters, including every original CSV field in 157,920 clearing, 309,120 exchange and 1,402,464 dispatch rows. The new columns label 60,480 area rows, 225,120 exchange endpoints and 527,520 offer rows. Other endpoints retain blank labels. Forty-five other files matched byte for byte, including native prices, grid results and price and spread scorecards. The only change to each summary is its planning assignment.
+
+The first two runs produced identical numbers but wrote the inferred network terminals in different orders, which changed the summary and its recorded checksum. Sorting the bus identifiers before export fixed this. Two further runs with Python hash seeds 123 and 9017 matched all 16 non-timing files per week byte for byte. The ten solves took 59.7 to 66.2 seconds each on the local machine. The repeat check excludes only `replay_seconds.txt`.
+
+| Delivery in 2026 UTC | Dated registry | Joint replay comparison |
+| --- | --- | --- |
+| 18–24 May, 6–12 July, 20–26 July, 24–30 August and 9–15 November | Verified | All five matched the original market, grid and price outputs. |
+| 19–25 January | Verified | Two Italian calibration days are missing from [Terna](external-independent.md#winter-coverage). |
+| 8–14 June and 14–20 September | Verified | The [routing study](routing-independent.md) lacks complete inputs. The June diagnostic has 45 areas and cannot pass the full-market check. |
+| 19–25 October | Verified | [Nordic input gaps](nordic-independent.md) prevent the full comparison. |
+| 23–29 November | Unavailable | [Missing A44 prices and A31 capacities](italian-independent.md) prevent a complete dated registry. |
+
+### Reproduce the independent links
+
+Use the original [independent](independent-replay.md), [Nordic](nordic-independent.md), [routing](routing-independent.md), [Italian](italian-independent.md) and [external trade](external-independent.md) source captures, assignment folders and control comparisons. Use fresh output paths. The original source documents stay local. The compiler checks the new index against the original planning graph. Runtime binding accepts the reviewed index only. Supply `--planning-registry` when solving a new joint case.
+
+```powershell
+$work = 'outputs/data-foundation/dated-planning-repeat'
+python -m scripts.prepare_independent_geography --output data/local/independent-2026 --verify-assignments "$work/assignments.json"
+python -m euroenergy.planning_windows --output "$work/replay-windows.json"
+if ((Get-FileHash "$work/replay-windows.json").Hash -ne 'd3b7d12e46a27941730da10cacf22454d8b142476a304209e4810f53f6d2e8d5') { throw 'Different dated registry' }
+$previousSeed = $env:PYTHONHASHSEED
+try {
+    foreach ($seed in '123','9017') {
+        $env:PYTHONHASHSEED = $seed
+        foreach ($name in 'may','july','summer_trade','august','november') {
+            python -m scripts.run_independent_replay --window $name --case joint --planning-registry data/planning-market-2026.json --output "$work/controls-$seed"
+            if ($LASTEXITCODE -ne 0) { throw $name }
+        }
+    }
+} finally {
+    $env:PYTHONHASHSEED = $previousSeed
+}
+python -m euroenergy.planning_window_audit --linked "$work/controls-123" --repeat "$work/controls-9017" --output "$work/audit.json"
+python -m pytest -q tests/test_planning_identity.py tests/test_planning_windows.py
+```
+
 ## Reconciliation
 
 The March replay retained all 47 areas on 672 UTC quarters. It matched 43 historical routes touching the priority zones. All original fields matched on 31,584 clearing rows, 286,944 generation rows and 61,824 border rows. The benchmark checks both labels and EICs, including missing references. The price comparison, native prices, grid borders, grid branches and redispatch CSVs retained their exact file hashes.
