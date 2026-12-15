@@ -2,6 +2,8 @@
 
 For 23–29 March 2026 UTC, **742 direct RTE records at 472 electrical sites** pass a retrospective screen. They represent 99,459.741 MW of reported installed power. All 742 are candidates. The audit assigns **zero** confirmed connection points and **zero** model buses. It changes no dispatch, flows or forecast inputs. [Machine-readable results](benchmarks/rte-connections-2026.json)
 
+The [municipal follow-up](french-spatial.md) adds a separate geographic screen and checks regional allocations against half-hourly RTE observations. It preserves the original two-register audit.
+
 ## Scope and evidence
 
 The [register workflow](data-sources.md#french-generation-storage-and-electrical-site-identifiers) selects mainland individual W-EICs in service, with a direct connection and the RTE operator EIC. Each register supplies its own denominator. These are records of generation and storage. Installed power is distinct from export capacity, storage discharge limits and energy.

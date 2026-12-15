@@ -9,6 +9,12 @@ The [December 2026 inventory](benchmarks/source-inventory-2026.json) checks the 
 | Five ENTSO-E generation outage archives | The January–12 April 2026 delivery study uses the UTC monthly archives from December 2025 through April 2026. All 5,961 active segments for 135 units agree with the saved daily snapshots. There are 1,262 distinct visible notice versions. For 181 notices, different versions were visible on different days. | The source reports the publication time of each version. The absence of a notice does not establish a unit's availability. |
 | Six planning years | The workflow checks 23 raw files, 92 normalized inputs and four hourly conditioning files. It validates 320 demand series and 1,213 renewable series of 8,760 hours each, 758 storage rows and 1,077 thermal cost rows across the six years. | The annual profiles use a standard year. The TYNDP case conditions on published model outputs. Neither the native profiles nor the commissioning assumptions constitute observed quarter-hour history. |
 
+## French regional extension
+
+The [regional audit](french-spatial.md) adds 216 RTE series records to the base inventory. Nine fields across 12 regions and two weeks make **6,797 evidence records** in the expanded build. All original 6,581 records matched field for field. The 216 additional records produced the same digest as the [separate spatial verification](benchmarks/march-2026-french-spatial.json). Each retains its half-hour resolution and consolidated status. RTE combines measurements and estimates. The capture time cannot establish original availability.
+
+The preceding week permits historical reconstruction only. Regional physical exchange is validation-only in both weeks. For 23–29 March 2026 UTC all fields are validation-only. The source contract rejects any attempt to mark them eligible for the day-ahead forecast.
+
 ## Development boundary
 
 Weather and outage delivery starts at 00:00 Berlin time on 1 January 2026 and stops before 00:00 on 13 April. The 29 March transition contains 92 quarters. The prior day's 11:00 Berlin cutoff is a development convention. The archive's legacy GFS publication column repeats HTTP Last-Modified. The common schema retains that timestamp only as an availability proxy. Original publication remains unknown.
@@ -67,5 +73,7 @@ python -m pytest -q tests/test_gfs_evidence.py tests/test_planning_sources.py te
 ```
 
 Compare `inventory.json` with the checked-in report. The local `records.json` preserves source IDs, licensing notes, units, geography, validity, revision evidence and usage. `gfs-receipts.json` resolves daily bundles to NOAA object URLs, ETags, ranges and field hashes. `planning-files.json` links planning input and receipt hashes to the verified raw file manifest. The compact report contains their canonical digests. Source data, individual records and local archives remain outside Git. Review source-specific reuse rights before redistributing any of them.
+
+For the extended build, add `--france data/raw/pilot-unit-registry/rte/regional-2026-03` to the inventory command and select a fresh output directory. With the original capture the expanded records digest is `93de2b4ed695ab32ff473202fa20c5e111381db9249e94630e10d8644871e211`. The unextended command continues to reproduce the original report.
 
 The inventory covers the named workflows. It does not yet include every national import, the August and October Nordic archives, historical commodity transactions or all physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits and the remaining physical validation work.

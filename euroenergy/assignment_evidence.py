@@ -239,7 +239,45 @@ def _norway(folder, market, evidence, buses, identity):
     return rows, details
 
 
-def run(generation, norway, market, grid, output, planning_registry=REGISTRY):
+def _french_candidates(fr, candidates, buses):
+    eligible = fr.loc[fr.march_status.eq("inferred_between_snapshots")]
+    labels = candidates.set_index("asset_eic", verify_integrity=True)
+    if (set(eligible.asset_id) != set(labels.index) or eligible.groupby("asset_id").size().ne(2).any()
+            or eligible.duplicated(["cohort", "asset_id"]).any() or labels.confirmed_injection_bus.any()
+            or labels.forecast_eligible.any() or not labels.zone.eq("FR").all()
+            or not labels.candidate_bus.notna().equals(labels.bus_evidence.eq("geographic_candidate"))):
+        raise ValueError("Invalid French candidate scope")
+    for field in ("site_id", "bidding_zone_eic"):
+        if not eligible.asset_id.map(labels[field]).eq(eligible[field]).fillna(False).all():
+            raise ValueError("Different French registry evidence")
+    if (not np.allclose(eligible.asset_id.map(labels.installed_mw), eligible.capacity_mw, rtol=0, atol=1e-6)
+            or not eligible.asset_id.map(labels.planning_assumption).eq(eligible.planning_area).fillna(False).all()):
+        raise ValueError("Different French installed capacity or planning area")
+    bus = labels.loc[labels.candidate_bus.notna()]
+    actual = buses.reindex(bus.candidate_bus)
+    if (not actual.country.eq("FR").all() or not actual.dc.eq("f").all()
+            or not np.array_equal(actual.voltage.to_numpy(), bus.voltage.to_numpy())):
+        raise ValueError("Incorrect French grid country or voltage")
+    result = fr.copy()
+    result["candidate_bus"] = fr.asset_id.map(labels.candidate_bus)
+    result["bus_evidence"] = fr.asset_id.map(labels.bus_evidence).fillna("unresolved")
+    return result
+
+
+def _attach_french(fr, folder, buses, evidence):
+    published = _json(BENCHMARKS / "march-2026-french-spatial.json")["assignments"]
+    if (_json(folder / "summary.json") != published or published["geography"]["grid_sha256"] != evidence["grid_sha256"]
+            or published["start_utc"] != START or published["end_exclusive_utc"] != END):
+        raise ValueError("Unexpected French geographical audit")
+    path = _checked(folder / "candidate-buses.csv", published["output_sha256"])
+    evidence["france"]["march_geography"] = {
+        "audit_canonical_sha256": _digest(published), "available_at_utc": published["available_at_utc"],
+        "distinct_screened": published["screened"], "candidate_sha256": published["output_sha256"],
+    }
+    return _french_candidates(fr, pd.read_csv(path, dtype={"asset_eic": "string"}), buses)
+
+
+def run(generation, norway, market, grid, output, planning_registry=REGISTRY, *, french_links=None):
     identity = read_identity(planning_registry)
     shared_grid = _json(BENCHMARKS / "march-2026-norwegian-spatial.json")["sources"]["grid_sha256"]
     for name, digest in shared_grid.items():
@@ -253,6 +291,8 @@ def run(generation, norway, market, grid, output, planning_registry=REGISTRY):
     }
     de, links = _germany(generation / "de-registered-connections", evidence, buses, identity)
     fr = _france(generation / "rte-connections", evidence, identity)
+    if french_links is not None:
+        fr = _attach_french(fr, french_links, buses, evidence)
     no, details = _norway(norway, market, evidence, buses, identity)
     assets = pd.concat([de, fr, no], ignore_index=True).sort_values(["cohort", "asset_id"])
     assets["registry_point_count"] = assets.registry_point_count.astype("Int64")
@@ -280,4 +320,5 @@ if __name__ == "__main__":
     for name in ("generation", "norway", "market", "grid", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--planning-registry", type=Path, default=REGISTRY)
+    parser.add_argument("--french-links", type=Path, help="Attach March municipal candidates to both register vintages")
     run(**vars(parser.parse_args()))

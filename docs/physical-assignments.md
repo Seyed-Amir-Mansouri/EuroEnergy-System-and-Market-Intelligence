@@ -14,6 +14,10 @@ The November German inventory, the two French snapshots and Norway's end-2024 in
 
 The [planning correspondence](planning-bridge.md) supplies distinct NO1–NO5 nodes. Germany uses DE00 as a German planning assumption within the wider DE-LU market. FR00 is also an external planning assumption. A planning node never supplies the network bus identifier.
 
+## Optional French municipal screen
+
+The [municipal and voltage comparison](french-spatial.md) overlays candidate buses for the March window. Supplying `--french-links` with that workflow's `links` folder leaves the original 3,580-row combined inventory intact and writes a separate result when a new output directory is chosen. Only the bus evidence and candidate bus columns change. The 173 eligible W-EICs appear in both French cohorts. The 346 updated rows represent 43,372.688 MW counted once. No assignment has a confirmed historical injection bus. Omitting the option reproduces the original [aggregate report](benchmarks/physical-assignments-2026.json).
+
 ## German point multiplicity
 
 The two connection inventories agree on 107 unit-to-point links through 37 technical locations to 40 distinct connection points. Four units have two points and two units have three. Together these six units represent 1,954 MW. Summing per point would give 32,680.55 MW for 99 units instead of 29,407.55 MW, an overstatement of **3,273 MW**. The report sums once per unit. The six units with multiple points and the six with corroborated boundaries are separate sets in these captures.
