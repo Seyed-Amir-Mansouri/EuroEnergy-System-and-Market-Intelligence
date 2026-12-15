@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "usage": "Prospective local verification only. No rights assumed for training, publication, redistribution or commercial use.",
+  "source": "ENTSO-E Transparency Platform",
+  "endpoint": "https://web-api.tp.entsoe.eu/api",
+  "source_version": "Web API XML, strict native A44/A01 and A65/A01 time series. Freeze each response and record document metadata separately.",
+  "registration_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "zones": {
+    "DE-LU": {
+      "eic": "10Y1001A1001A82H",
+      "clock": "Europe/Berlin",
+      "price_sequence": "1"
+    },
+    "ES": {
+      "eic": "10YES-REE------0",
+      "clock": "Europe/Madrid",
+      "price_sequence": null
+    }
+  },
+  "products": {
+    "A44": {
+      "field": "day_ahead_price",
+      "native_minutes": [
+        15
+      ],
+      "unit": "EUR/MWh",
+      "contract": "A01",
+      "selection": "DE-LU sequence 1 only. ES must be a single unnumbered day-ahead curve. No blending with other sequences."
+    },
+    "A65": {
+      "field": "day_ahead_load_forecast",
+      "native_minutes": [
+        15,
+        60
+      ],
+      "unit": "MW",
+      "process": "A01",
+      "selection": "Exact bidding zone, single forecast time series and native resolution."
+    }
+  },
+  "commissioning": {
+    "date_utc": "2026-12-15",
+    "slots_utc": [
+      "17:45",
+      "17:55"
+    ],
+    "slot_minutes": 5,
+    "local_delivery_dates": [
+      "2026-12-15",
+      "2026-12-16"
+    ],
+    "minimum_gap_seconds": 300,
+    "required_complete_cycles": 2,
+    "scope": "Two timed rounds on the same pair of delivery days. Track revisions without counting repeated observations as additional delivery intervals. No claims of continuous operation."
+  },
+  "operating_plan": {
+    "start": "2026-12-16",
+    "through": "2026-12-30",
+    "slots_utc": [
+      "09:00",
+      "12:30",
+      "17:45"
+    ],
+    "slot_minutes": 15,
+    "delivery": "Next local day for load in all slots. Next local day for price at 12:30 and 17:45 UTC. No timing assumption about actual auction closure. Explicit invocation only. No automatic scheduler.",
+    "active_scheduler": false
+  },
+  "acceptance": "Require every expected source request, verified receipt and complete native day. Keep errors and missing cycles visible. Record observed version changes by time and content. API document creation and revision are not operator publication, forecast issue or original revision times. No imputed prices, mixed sequences, failed responses or record deletion. Archive only. No model inputs until separate vintage and use checks pass."
+}

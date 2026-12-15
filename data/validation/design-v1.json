@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "study": "european_accuracy_v1",
+  "purpose": "registration_only",
+  "control_commit": "d2b07bccdc4fa1fcd9316fa977572dcc4e544413",
+  "baseline_evidence_commit": "10e223dd216e9bce4db6d661e5c39b2b23502082",
+  "baseline_sha256": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+  "registration_date_utc": "2026-12-15",
+  "pre_registration_quarantine_end_exclusive_utc": "2027-01-01T00:00:00Z",
+  "sealed_everywhere_utc": [
+    "2026-04-12T22:00:00Z",
+    "2026-05-10T22:00:00Z"
+  ],
+  "provisional_site_zone": "ES",
+  "sites": 2,
+  "designs": [
+    "solar",
+    "solar_plus_battery"
+  ],
+  "buyer_approved": false,
+  "interval_rule": "Half-open UTC, Monday 00:00 start, 672 consecutive quarter-hours. First and third Mondays of every month, alternating panel order by month. No replacements.",
+  "weeks": [
+    {
+      "start_utc": "2027-01-04",
+      "season": "winter",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-01-18",
+      "season": "winter",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-02-01",
+      "season": "winter",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-02-15",
+      "season": "winter",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-03-01",
+      "season": "spring",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-03-15",
+      "season": "spring",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-04-05",
+      "season": "spring",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-04-19",
+      "season": "spring",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-05-03",
+      "season": "spring",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-05-17",
+      "season": "spring",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-06-07",
+      "season": "summer",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-06-21",
+      "season": "summer",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-07-05",
+      "season": "summer",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-07-19",
+      "season": "summer",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-08-02",
+      "season": "summer",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-08-16",
+      "season": "summer",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-09-06",
+      "season": "autumn",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-09-20",
+      "season": "autumn",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-10-04",
+      "season": "autumn",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-10-18",
+      "season": "autumn",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-11-01",
+      "season": "autumn",
+      "panel": "components"
+    },
+    {
+      "start_utc": "2027-11-15",
+      "season": "autumn",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-12-06",
+      "season": "winter",
+      "panel": "integrated"
+    },
+    {
+      "start_utc": "2027-12-20",
+      "season": "winter",
+      "panel": "components"
+    }
+  ],
+  "lock": {
+    "before_utc": "2027-01-01T00:00:00Z",
+    "current_status": "unregistered_candidates_scoring_disabled",
+    "required_per_candidate": [
+      "git_tree",
+      "training_manifest",
+      "configuration",
+      "weights",
+      "sources",
+      "environment",
+      "evaluation_code",
+      "access_log"
+    ],
+    "roles": [
+      "national",
+      "joint",
+      "candidate",
+      "integrated"
+    ],
+    "rule": "Freeze all controls, component and assembled candidates before any trial labels or revealing proxies are released. No candidate can use either panel for selection, calibration or refitting. Late entry requires new dates."
+  },
+  "selection": {
+    "max_alternatives_per_module": 3,
+    "scope": "Development only. Reject infeasible variants. Rank by equal-week primary MAE on the five known replays, then spread MAE, then runtime, then configuration digest. Retain the incumbent if no qualifying candidate. Pre-register variants and hashes before selection."
+  },
+  "coverage": {
+    "price_zones": 38,
+    "domestic_spreads": 17,
+    "free_commercial_corridors": 27,
+    "paired_quarters_per_panel": 8064,
+    "minimum_meter_fraction_per_cut_month": 0.98,
+    "required_market_fraction": 1,
+    "reference": "Same labels, orientation, EIC and scope as the historical monthly panels in european-evidence-2026 and european-dispatch-2026. Preserve both Great Belt terminals separately.",
+    "diagnostics": "Full sample primary. Report the union of flagged intervals separately and on common clean observations. Include unserved energy and both signs of artificial energy. Never fill gaps or omit missing rows silently."
+  },
+  "timing": {
+    "market": "Retrospective replay only. No target prices, evaluated dispatch or meter labels in inputs. Require provenance for all inputs and disclose realized proxies. No short-term forecast claim.",
+    "forecast": "If assessed separately, use only snapshots demonstrably received and available by the earlier of the recorded decision and verified auction closure minus 60 minutes. Verified issue time required for forecasts. Unknown clock disqualifies.",
+    "outcomes": "First eligible complete source version by 12:00 UTC on day 30 following each week. Archive later corrections separately. Unverifiable histories, ambiguous revisions, late or incomplete samples are inconclusive."
+  },
+  "weights": "Mean within each week over exactly paired cells, then equal weights for weeks and seasons. Primary MAE in EUR/MWh for prices, MW per physical cut. Preserve timestamps and signs. Report bias, negative prices, tails >160 EUR/MWh, capture price, non-proxy generation, exchange, shortage, balance, runtime, regional regressions.",
+  "inference": {
+    "unit": "whole UTC week across all geographies and all competing models",
+    "strata": "season",
+    "minimum_blocks_per_season_per_panel": 3,
+    "method": "Paired seasonal block bootstrap with replacement. Resample whole matched weekly vectors within each season, recompute relative change. Equal seasonal means. Percentile interval. Require lower bound above zero plus the engineering threshold. If dependence persists across separated weeks or there are too few blocks, report inconclusive and pre-register a new larger panel before another trial.",
+    "replicates": 20000,
+    "seed": 20261215,
+    "confidence": 0.95,
+    "near_zero": 1e-8,
+    "near_zero_policy": "Report absolute differences in native units. Require no deterioration within 1e-8, withhold relative improvement claims."
+  },
+  "targets": {
+    "status": "proposed_engineering_thresholds_pending_approval",
+    "price_mae_reduction_vs_joint": 0.15,
+    "beat_national": true,
+    "spread_no_worse_than_better_control": true,
+    "max_nonproxy_generation_and_free_trade_mae_deterioration": 0.02,
+    "max_artificial_energy_increase_mwh": 0,
+    "no_new_unexplained_shortfalls": true,
+    "require_site_zone_gain": true,
+    "flag_regional_deterioration_above": 0.05,
+    "flow_mae_reduction_vs_better_baseline": 0.1,
+    "max_priority_boundary_deterioration": 0.05
+  },
+  "annual": {
+    "start_utc": "2028-01-01T00:00:00Z",
+    "end_exclusive_utc": "2030-01-01T00:00:00Z",
+    "window_months": 12,
+    "stride_months": 1,
+    "rule": "Separate rolling evidence from complete native histories. Report overlapping windows as sensitivity only. Require a full withheld operating year, actual contracts and independent cash-flow replication for site claims."
+  },
+  "prohibited": [
+    "read_through_sealed_derived_series",
+    "fit_or_select_on_any_reserved_week",
+    "impute_labels",
+    "silent_deletion",
+    "reclassify_known_dates_as_fresh",
+    "score_in_g01",
+    "promote_in_g01"
+  ]
+}
