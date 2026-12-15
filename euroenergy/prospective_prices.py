@@ -302,6 +302,14 @@ def _audit_day(folder, day, *, cutoff=None):
         "first_paired_at_utc": min(seen).isoformat() if seen else None,
         "attempts": records,
     }
+    if cutoff is not None and len(versions) > 1:
+        # Compare observed portal versions separately. Only final pairs enter the output curves above.
+        ordered = sorted(versions)
+        summary["nord_pool_version_comparisons"] = [
+            {"from_version": a, "to_version": b, "unobserved_intermediate_versions": b-a-1,
+             "quarters": len(times), "changed_quarters": int(versions[a].ne(versions[b]).sum()),
+             "maximum_difference_eur_per_mwh": float((versions[b]-versions[a]).abs().max())}
+            for a, b in zip(ordered, ordered[1:])]
     return summary, frames
 
 

@@ -132,6 +132,10 @@ The [11:39 UTC audit](benchmarks/de-lu-prospective-as-of-2026-12-15T1139Z.json) 
 
 Two offline audits at each cutoff reproduced the same results. The exported 15 December curve remains byte-identical to the earlier audit. Rerun the command above with `--as-of-utc 2026-12-15T11:38:00Z` and `--as-of-utc 2026-12-15T11:39:00Z` in separate fresh output directories. Both return status 1 for the missing final pair.
 
+The [12:12:30 UTC audit](benchmarks/de-lu-prospective-as-of-2026-12-15T121230Z.json) matched all 192 quarters for 15–16 December. For 16 December, Nord Pool moved from preliminary version 1 (updated at 11:55:35 UTC) to final version 2 (12:02:41 UTC). Their 96 prices were identical. ENTSO-E still returned only sequence 2 at 12:06 UTC. HTTP 599 responses at 12:04 and 12:08 and a read timeout at 12:10 prevented those comparisons. The first local pair with sequence 1 completed at 12:12:19.978028 UTC. The maximum absolute difference between sources was €0/MWh.
+
+When a dated audit sees multiple Nord Pool versions, `nord_pool_version_comparisons` counts changed quarters and reports any skipped version numbers. This includes preliminary versions for diagnosis. Only matched final pairs qualify for the exported capture file. Two offline runs with `--as-of-utc 2026-12-15T12:12:30Z` reproduced the report and export byte for byte. The timestamps establish what the collector had at each cutoff. Actual auction closure, first publication and complete revision history remain unverified.
+
 Sampling can miss intermediate changes. The observations cannot certify a first publication, all revisions or the actual order-book closure. The April–May holdout and its acceptance rules are unchanged. The archive has no access to the dates in that holdout.
 
 ### Evidence for the protected Germany–Luxembourg benchmark

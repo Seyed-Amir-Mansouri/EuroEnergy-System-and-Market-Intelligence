@@ -98,6 +98,28 @@ def test_excluded_sequence_is_diagnostic_even_if_it_matches_final_portal_values(
     assert "entsoe_excluded_curve" not in legacy["days"][DAY]["attempts"][result["sha256"]]
 
 
+def test_preliminary_changes_are_diagnostics_only_and_respect_capture_cutoff(tmp_path, feed):
+    archive = tmp_path / "source"
+    feed["data"] = _feeds(DAY, 74, 1, state="Preliminary")
+    live.capture_prices(archive, DAY)
+    feed["now"] += pd.Timedelta(minutes=2)
+    feed["data"] = _feeds(DAY, 74, 3)
+    feed["data"][1]["multiAreaEntries"][0]["entryPerArea"]["GER"] = 70
+    live.capture_prices(archive, DAY)
+    feed["now"] += pd.Timedelta(minutes=2)
+    feed["data"] = _feeds(DAY, 74, 4)
+    live.capture_prices(archive, DAY)
+    early = live.audit_prices(archive, DAY, DAY, tmp_path/"early", as_of_utc="2026-12-14T15:01:00Z")
+    assert early["matched_quarters"] == 0 and "nord_pool_version_comparisons" not in early["days"][DAY]
+    later = live.audit_prices(archive, DAY, DAY, tmp_path/"later", as_of_utc="2026-12-14T15:04:00Z")
+    day = later["days"][DAY]
+    assert day["nord_pool_version_comparisons"] == [
+        {"from_version": a, "to_version": b, "unobserved_intermediate_versions": b-a-1, "quarters": 96,
+         "changed_quarters": 1, "maximum_difference_eur_per_mwh": 4.} for a, b in ((1, 3), (3, 4))]
+    assert day["paired_captures"] == 1 and day["changed_quarters_across_updates"] == 0
+    assert later["observed_revision_rows"] == 96
+
+
 def test_changes_use_first_observation_of_each_curve_and_preserve_missing_days(tmp_path, feed):
     archive = tmp_path / "source"
     for price, version in [(74, 2), (74, 2), (-10, 4), (74, 5)]:
