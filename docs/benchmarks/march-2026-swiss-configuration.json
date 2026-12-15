@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_mapping",
+  "receipts": {
+    "capture-01": "7d9a7f4f720f281a04463c8b0678665486dc5b975f531b83d4453d8e1ae5741d",
+    "connections-01": "7f33f8ed63ce4e3c167c7b64e1333a74e919a32093aac540315af81369075750",
+    "connections-02": "050ef0a51efb3190dcd21f69328ea48d660d31816a7236981d98a89f51230416",
+    "review-01": "d632313724ae2bbc23d8d673c28ed626b6b82ec9383f2ca54a0b59a8512f3877"
+  },
+  "register_and_sites": {
+    "collection.json": {
+      "source": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bfe.kernkraftwerke",
+      "request": {},
+      "requested_utc": "2026-12-15T08:24:24.983296+00:00",
+      "terms": "review_provider_terms",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:25.695652+00:00",
+      "sha256": "db1c532ea1dc96a513d0afca3a9963e127ae75f467c79d90a6c67262a92abd7e",
+      "bytes": 2614
+    },
+    "items.json": {
+      "source": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bfe.kernkraftwerke/items",
+      "request": {},
+      "requested_utc": "2026-12-15T08:24:25.695652+00:00",
+      "terms": "review_provider_terms",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:26.349614+00:00",
+      "sha256": "dcd7577d5aa4387c543405914ea1e8d40696b6d3bbf9bc227f5fd7ebe775e7e0",
+      "bytes": 2683
+    },
+    "site-1.json": {
+      "source": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/1",
+      "request": {
+        "sr": "4326",
+        "geometryFormat": "geojson",
+        "lang": "en"
+      },
+      "requested_utc": "2026-12-15T08:24:26.349614+00:00",
+      "terms": "review_provider_terms",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:26.988773+00:00",
+      "sha256": "4b85c90290dc5f51e4b21a58b61db9cee582efe0ffcee275fc65a258cfedd42a",
+      "bytes": 5074
+    },
+    "site-2.json": {
+      "source": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/2",
+      "request": {
+        "sr": "4326",
+        "geometryFormat": "geojson",
+        "lang": "en"
+      },
+      "requested_utc": "2026-12-15T08:24:26.988773+00:00",
+      "terms": "review_provider_terms",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:27.574986+00:00",
+      "sha256": "8656ee50d54c1c7713b6b5693d204319c92010cf7095e4a17fc774703444542a",
+      "bytes": 5176
+    },
+    "site-3.json": {
+      "source": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/3",
+      "request": {
+        "sr": "4326",
+        "geometryFormat": "geojson",
+        "lang": "en"
+      },
+      "requested_utc": "2026-12-15T08:24:27.574986+00:00",
+      "terms": "review_provider_terms",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:28.164712+00:00",
+      "sha256": "8bc1af788cb6b07680d3abc0a5b9669d2663b9c7bbc05346f4ae745e82459e02",
+      "bytes": 5291
+    },
+    "site-4.json": {
+      "source": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.bfe.kernkraftwerke/4",
+      "request": {
+        "sr": "4326",
+        "geometryFormat": "geojson",
+        "lang": "en"
+      },
+      "requested_utc": "2026-12-15T08:24:28.164712+00:00",
+      "terms": "review_provider_terms",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:28.835127+00:00",
+      "sha256": "d301d02ce24e82a22c05620107ea87faedf786f8ca5d75717b353f91165099b3",
+      "bytes": 5114
+    },
+    "A95-2026-01-01.xml": {
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "request": {
+        "documentType": "A95",
+        "businessType": "B11",
+        "biddingZone_Domain": "10YCH-SWISSGRIDZ",
+        "implementation_DateAndOrTime": "2026-01-01"
+      },
+      "requested_utc": "2026-12-15T08:24:28.851223+00:00",
+      "terms": "https://www.entsoe.eu/data/transparency-platform/",
+      "status": 200,
+      "received_utc": "2026-12-15T08:24:47.997840+00:00",
+      "document": "0fef40d643734ebda686d464aae78923",
+      "created_utc": "2026-12-15T08:24:47Z",
+      "series": 32,
+      "sha256": "e27501210160f9c10c1ce7d9d3ed4b97348a1eefc17c0343241b31efa1546534",
+      "bytes": 54050
+    },
+    "A95-2026-03-23.xml": {
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "request": {
+        "documentType": "A95",
+        "businessType": "B11",
+        "biddingZone_Domain": "10YCH-SWISSGRIDZ",
+        "implementation_DateAndOrTime": "2026-03-23"
+      },
+      "requested_utc": "2026-12-15T08:24:47.997840+00:00",
+      "terms": "https://www.entsoe.eu/data/transparency-platform/",
+      "status": 200,
+      "received_utc": "2026-12-15T08:25:00.797726+00:00",
+      "document": "0c52df3ca5024c1887901bde0f796f3c",
+      "created_utc": "2026-12-15T08:25:00Z",
+      "series": 32,
+      "sha256": "5a61e0cc0086fdb48841e69b95a6906231ad7de43a2621e5121d6bbfe71cef0a",
+      "bytes": 54050
+    },
+    "A95-2026-03-30.xml": {
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "request": {
+        "documentType": "A95",
+        "businessType": "B11",
+        "biddingZone_Domain": "10YCH-SWISSGRIDZ",
+        "implementation_DateAndOrTime": "2026-03-30"
+      },
+      "requested_utc": "2026-12-15T08:25:00.797726+00:00",
+      "terms": "https://www.entsoe.eu/data/transparency-platform/",
+      "status": 200,
+      "received_utc": "2026-12-15T08:25:20.268375+00:00",
+      "document": "48925b00d2224b85a96f49e8ed0d8b5e",
+      "created_utc": "2026-12-15T08:25:19Z",
+      "series": 32,
+      "sha256": "b0c91b0bd843a2917c1e3e0d2ab1e7cde65533305773a925fe6de1aa380a3daa",
+      "bytes": 54050
+    }
+  },
+  "connection_evidence": {
+    "operator": {
+      "beznau.pdf": {
+        "source": "https://ensi.admin.ch/de/wp-content/uploads/sites/2/2012/01/stresstest-kkb_geschw.pdf",
+        "request": {},
+        "requested_utc": "2026-12-15T08:25:49.558663+00:00",
+        "terms": "review_provider_terms",
+        "status": 200,
+        "received_utc": "2026-12-15T08:25:50.911842+00:00",
+        "sha256": "4095290c86a498386031dbda3e35e9792e6b9511979396fe7c363dcde48f6ef3",
+        "bytes": 2558849
+      },
+      "beznau-review.pdf": {
+        "source": "https://ensi.admin.ch/de/wp-content/uploads/sites/2/2021/11/Sicherheitstechnische_Stellungnahme_web.pdf",
+        "request": {},
+        "requested_utc": "2026-12-15T08:25:50.926506+00:00",
+        "terms": "review_provider_terms",
+        "status": 200,
+        "received_utc": "2026-12-15T08:25:54.168847+00:00",
+        "sha256": "4621ffbdf3d9012870dfb27e038e158e9b43f4fdd338126c909b8c82a17e1c25",
+        "bytes": 5012076
+      },
+      "gosgen.html": {
+        "source": "https://www.kkg.ch/de/technik/unsere-anlage/dampfkraftanlage/turbosatz.html",
+        "request": {},
+        "requested_utc": "2026-12-15T08:25:54.186303+00:00",
+        "terms": "review_provider_terms",
+        "status": 200,
+        "received_utc": "2026-12-15T08:25:55.260907+00:00",
+        "sha256": "2223ae40fbcdbf2b5bf43ac529ca1263b81cbf447ff4e19df0fb15106bd8429a",
+        "bytes": 216867
+      },
+      "leibstadt.pdf": {
+        "source": "https://www.kkl.ch/fileadmin/seiteninhalt/Dateien/01_Unternehmen/E_Publikationen/technische_beschreibung_kkl.pdf",
+        "request": {},
+        "requested_utc": "2026-12-15T08:25:55.260907+00:00",
+        "terms": "review_provider_terms",
+        "issue": "SSLError"
+      }
+    },
+    "retry": {
+      "leibstadt.pdf": {
+        "source": "https://www.kkl.ch/fileadmin/seiteninhalt/Dateien/01_Unternehmen/E_Publikationen/technische_beschreibung_kkl.pdf",
+        "request": {},
+        "requested_utc": "2026-12-15T08:26:33.275902+00:00",
+        "terms": "review_provider_terms",
+        "issue": "SSLError"
+      }
+    },
+    "review": {
+      "network-review.pdf": {
+        "source": "https://ensi.admin.ch/de/wp-content/uploads/sites/2/2011/08/ensi_gutachten_ekkbpdf.pdf",
+        "request": {},
+        "requested_utc": "2026-12-15T08:27:29.344618+00:00",
+        "terms": "review_provider_terms",
+        "status": 403,
+        "received_utc": "2026-12-15T08:27:30.009751+00:00",
+        "issue": "HTTP 403"
+      }
+    }
+  },
+  "a73_receipt_sha256": "c033db8ae4d3b6998980e8fdc80af422ae272df24f4d730dc51cc67305622cc7",
+  "resources_sha256": "4e8a6b57a168e31b9585118fd74968d0287627788436e8c09d0a1aa11613f5e3",
+  "units_sha256": "3977a49f91d7082fb343aa1764c08986df409885158f7dfa85092b2c132cb6d1",
+  "planning_identity_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+  "grid_buses_sha256": "a409bece539c38f75e1dbbf4822105759b9ab3e8f434c1aa62e10f4bfa682d64",
+  "sfoe_vintage": "2019-12-20T00:00:00Z",
+  "sfoe_license_label": "proprietary",
+  "sfoe_terms": [
+    "https://opendata.swiss/en/terms-of-use/#terms_by"
+  ],
+  "resources": 32,
+  "resource_mw": 15527.7,
+  "units": 42,
+  "unit_mw": 12923.7,
+  "unlisted_resources": 7,
+  "unlisted_resource_mw": 2434.0,
+  "unequal_parent_minus_units_mw": {
+    "12W-0000000018-B": 80.0,
+    "12W-0000000851-D": -10.0,
+    "12W-0000000917-6": 100.0
+  },
+  "nuclear": [
+    {
+      "asset_id": "12W-0000000431-4",
+      "name": "Beznau 1",
+      "capacity_mw": 365.0,
+      "resource_eic": "12W-0000000017-E",
+      "technology": "B14",
+      "site_id": "ch.bfe.kernkraftwerke/3",
+      "site": "Beznau",
+      "zone": "CH",
+      "zone_eic": "10YCH-SWISSGRIDZ",
+      "control_area_eic": "10YCH-SWISSGRIDZ",
+      "planning_area": "CH00",
+      "planning_basis": "external_assumption",
+      "implementation_date": "2025-01-01",
+      "unit_evidence": "registry_linked",
+      "sfoe_net_mw": 365.0,
+      "high_voltage_kv": 380.0,
+      "operator_export_kv": 220,
+      "high_voltage_bus": "way/98648381-380",
+      "candidate_bus": "way/98648381-220",
+      "distance_km": 0.5181491873543047,
+      "bus_evidence": "geographic_candidate",
+      "confirmed_injection_bus": null,
+      "forecast_eligible": false
+    },
+    {
+      "asset_id": "12W-0000000433-Z",
+      "name": "Beznau 2",
+      "capacity_mw": 365.0,
+      "resource_eic": "12W-0000000017-E",
+      "technology": "B14",
+      "site_id": "ch.bfe.kernkraftwerke/3",
+      "site": "Beznau",
+      "zone": "CH",
+      "zone_eic": "10YCH-SWISSGRIDZ",
+      "control_area_eic": "10YCH-SWISSGRIDZ",
+      "planning_area": "CH00",
+      "planning_basis": "external_assumption",
+      "implementation_date": "2025-01-01",
+      "unit_evidence": "registry_linked",
+      "sfoe_net_mw": 365.0,
+      "high_voltage_kv": 380.0,
+      "operator_export_kv": 220,
+      "high_voltage_bus": "way/98648381-380",
+      "candidate_bus": "way/98648381-220",
+      "distance_km": 0.5181491873543047,
+      "bus_evidence": "geographic_candidate",
+      "confirmed_injection_bus": null,
+      "forecast_eligible": false
+    },
+    {
+      "asset_id": "12W-0000000438-K",
+      "name": "Leibstadt",
+      "capacity_mw": 1233.0,
+      "resource_eic": "12W-0000000052-D",
+      "technology": "B14",
+      "site_id": "ch.bfe.kernkraftwerke/4",
+      "site": "Leibstadt",
+      "zone": "CH",
+      "zone_eic": "10YCH-SWISSGRIDZ",
+      "control_area_eic": "10YCH-SWISSGRIDZ",
+      "planning_area": "CH00",
+      "planning_basis": "external_assumption",
+      "implementation_date": "2025-01-01",
+      "unit_evidence": "registry_linked",
+      "sfoe_net_mw": 1190.0,
+      "high_voltage_kv": 380.0,
+      "operator_export_kv": null,
+      "high_voltage_bus": "way/35840165-380",
+      "candidate_bus": "way/35840165-380",
+      "distance_km": 0.2806179478976165,
+      "bus_evidence": "geographic_candidate",
+      "confirmed_injection_bus": null,
+      "forecast_eligible": false
+    },
+    {
+      "asset_id": "12W-0000000945-0",
+      "name": "Kernkraftwerk G\u00f6sgen",
+      "capacity_mw": 1020.0,
+      "resource_eic": "12W-0000000056-1",
+      "technology": "B14",
+      "site_id": "ch.bfe.kernkraftwerke/2",
+      "site": "G\u00f6sgen",
+      "zone": "CH",
+      "zone_eic": "10YCH-SWISSGRIDZ",
+      "control_area_eic": "10YCH-SWISSGRIDZ",
+      "planning_area": "CH00",
+      "planning_basis": "external_assumption",
+      "implementation_date": "2025-01-01",
+      "unit_evidence": "registry_linked",
+      "sfoe_net_mw": 1010.0,
+      "high_voltage_kv": 380.0,
+      "operator_export_kv": 380,
+      "high_voltage_bus": "way/356292116-380",
+      "candidate_bus": "way/356292116-380",
+      "distance_km": 0.5040391844740888,
+      "bus_evidence": "geographic_candidate",
+      "confirmed_injection_bus": null,
+      "forecast_eligible": false
+    }
+  ],
+  "operator_voltage_units": 3,
+  "operator_voltage_mw": 1750.0,
+  "geographic_candidates": 4,
+  "candidate_mw": 2983.0,
+  "confirmed_bus_count": 0,
+  "confirmed_bus_mw": 0.0,
+  "files": {
+    "resources.csv": "d7944fb542625b076006a77b149795192537a10517b01dbc62f5203b145ffa0d",
+    "units.csv": "c56aac17e9c0e51b5d79add58bb21002d6ac0ed99e1c896cc409445af93b9f20",
+    "assignments.csv": "d239439333826ad04a319bbe5d732c82f6d2d9f66202d7c6ceb37b961f1f3a14"
+  }
+}

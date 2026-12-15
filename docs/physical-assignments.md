@@ -4,6 +4,8 @@ This audit links asset identifiers, connection points, named sites, candidate mo
 
 ## What the assignments mean
 
+The [separate Swiss audit](swiss-configuration.md) extends the comparison to a fourth country. It uses resource and generating unit EICs, the federal plant inventory and documented export voltages. Its 42 unit records are excluded from the three-cohort file below.
+
 | Population | Site or connection evidence | Model bus evidence |
 | --- | --- | --- |
 | [Germany](data-sources.md#german-generation-units-and-candidate-transmission-sites), 116 screened units, 30,562.955 MW net | 99 units have matching April and December register points, including six with corroborated 380 kV grid boundaries totalling 4,948 MW. | 76 have a single geographic candidate, totalling 18,641.705 MW. All six corroborated boundaries belong to units with competing geographic candidates. |
