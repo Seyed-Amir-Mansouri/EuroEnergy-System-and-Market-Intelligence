@@ -87,14 +87,24 @@ def _validate(row):
         from euroenergy.french_geography import REGIONS
 
         code = row["insee_region"]
-        if (row["dataset"] != SERIES or code not in REGIONS or row["areas"] != ["FR"]
+        valid = (row["dataset"] == SERIES and code in REGIONS
+                 and start in {pd.Timestamp("2026-03-16T00:00Z"), pd.Timestamp("2026-03-23T00:00Z")}
+                 and (row["usage"] == "validation_only" or stop <= pd.Timestamp("2026-03-23T00:00Z")))
+        if "french_window" in row:
+            from euroenergy.french_windows import FINGERPRINT, PRODUCTS as DATASETS, period
+
+            purpose = row["purpose"]
+            times = period(row["french_window"], purpose)
+            valid = (row["plan_sha256"] == FINGERPRINT and (start, stop) == times and purpose in DATASETS
+                     and row["dataset"] == DATASETS[purpose]
+                     and (code == "FR" if purpose == "national" else code in REGIONS)
+                     and (purpose != "evaluation" or row["usage"] == "validation_only"))
+        if (not valid or row["areas"] != ["FR"]
                 or row["series_id"] != code + "/" + field[4:] or row["native_minutes"] != 30
                 or row["availability_basis"] != "retrospective_capture" or _utc(row["available_at_utc"]) < stop
                 or row["usage"] not in {"historical_reconstruction", "validation_only"}
                 or (field == "rte_ech_physiques" and row["usage"] != "validation_only")
-                or (row["usage"] == "historical_reconstruction" and stop > pd.Timestamp("2026-03-23T00:00Z"))
-                or (stop - start) != pd.Timedelta(days=7) or start not in {
-                    pd.Timestamp("2026-03-16T00:00Z"), pd.Timestamp("2026-03-23T00:00Z")}):
+                or stop - start != pd.Timedelta(days=7)):
             raise ValueError("Invalid RTE regional time, geography or use")
         return
     if field in ENTSOE_FIELDS:

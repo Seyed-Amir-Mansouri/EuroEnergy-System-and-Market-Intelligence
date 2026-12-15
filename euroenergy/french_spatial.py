@@ -39,6 +39,10 @@ def _market(reference):
         raise ValueError("Expected the audited 47-area market")
     files = json.loads(proof.read_bytes())["results"]["joint"]["sha256"]
 
+    return market_values(root, files, QUARTERS, report["march_comparison_sha256"])
+
+
+def market_values(root, files, quarters, fingerprint):
     def table(name):
         path = root / name
         if _sha256(path) != files[name]:
@@ -48,14 +52,14 @@ def _market(reference):
 
     prices = table("zonal_clearing.csv").set_index("utc_start", verify_integrity=True).sort_index()
     dispatch = table("generation_dispatch.csv")
-    if (not prices.index.equals(QUARTERS) or dispatch.duplicated(["utc_start", "offer"]).any()
-            or not dispatch.country.eq("FR").all() or dispatch.groupby("offer").size().ne(len(QUARTERS)).any()
+    if (not prices.index.equals(quarters) or dispatch.duplicated(["utc_start", "offer"]).any()
+            or not dispatch.country.eq("FR").all() or dispatch.groupby("offer").size().ne(len(quarters)).any()
             or not np.allclose(prices[["unserved_mw", "unmodelled_generation_mw", "unmodelled_absorption_mw"]],
                                0, atol=1e-6, rtol=0)):
         raise ValueError("Missing or altered French market inputs")
     values = dispatch.groupby(["utc_start", "fuel"])[["generation_mw", "available_mw"]].sum().unstack()
     groups = {f for fuels in FUELS.values() for f in fuels}
-    if (not values.index.equals(QUARTERS) or set(values.generation_mw) != groups | {"Battery"}
+    if (not values.index.equals(quarters) or set(values.generation_mw) != groups | {"Battery"}
             or values.generation_mw.Battery.abs().max() > 1e-6 or not np.isfinite(values.values).all()):
         raise ValueError("Different French fuel inventory")
     # Keep any unused, non-dispatched battery headroom on the existing weights.
@@ -66,11 +70,16 @@ def _market(reference):
     reserve = group(values.available_mw) - supply
     if reserve.min().min() < -1e-6 or supply.min().min() < -1e-6:
         raise ValueError("Infeasible dispatch")
-    return prices.demand_mw, supply, reserve.clip(lower=0), report["march_comparison_sha256"]
+    return prices.demand_mw, supply, reserve.clip(lower=0), fingerprint
 
 
-def _calibration(prior):
-    times = pd.date_range(BEGIN, START, freq="30min", inclusive="left")
+def _calibration(prior, target=QUARTERS):
+    if (len(target) not in (336, 672) or target.tz is None or str(target.tz) != "UTC"
+            or target[0] != target[0].normalize() or target[0].weekday() != 0
+            or not target.equals(pd.date_range(target[0], periods=len(target),
+                                               freq="30min" if len(target) == 336 else "15min"))):
+        raise ValueError("Expected one complete UTC week starting Monday")
+    times = pd.date_range(target[0] - pd.Timedelta(days=7), target[0], freq="30min", inclusive="left")
     if (not prior.index.equals(pd.MultiIndex.from_product([times, REGIONS]))
             or not np.isfinite(prior.values).all() or set(prior) != {LOAD, *FUELS}):
         raise ValueError("Only the complete preceding week may determine spatial weights")
@@ -84,7 +93,7 @@ def _calibration(prior):
         return pd.MultiIndex.from_arrays([index.weekday >= 5, index.hour, index.minute // 30])
 
     shape = load.groupby(keys(times)).mean()
-    profiled = shape.reindex(keys(QUARTERS))
+    profiled = shape.reindex(keys(target))
     if not np.isfinite(profiled.values).all() or profiled.sum(axis=1).min() <= 0:
         raise ValueError("Incomplete weekday or weekend calibration profile")
     return flat, profiled.div(profiled.sum(axis=1), axis=0).to_numpy()
@@ -108,10 +117,14 @@ def _nuclear(buses, matrix, assets):
     return distribution / rows.installed_mw.sum()
 
 
-def allocate(buses, assets, market, prior):
+def allocate(buses, assets, market, prior, *, cases=CASES):
     """Yield per-bus load, supply and reserve while retaining every national total."""
-    flat, profiled = _calibration(prior)
     load, generation, reserve = market
+    if (not cases or len(set(cases)) != len(cases) or set(cases) - set(CASES)
+            or not load.index.equals(generation.index) or not load.index.equals(reserve.index)
+            or list(generation) != list(reserve)):
+        raise ValueError("Mismatched market inputs or allocation cases")
+    flat, profiled = _calibration(prior, load.index)
     weights = buses.control_weight.to_numpy()
     region = pd.get_dummies(buses.region, dtype=float).reindex(columns=REGIONS, fill_value=0).to_numpy()
     within = region.T * weights
@@ -121,8 +134,9 @@ def allocate(buses, assets, market, prior):
     within /= within.sum(axis=1, keepdims=True)
     unknown = weights * buses.region.isna().to_numpy()
     assigned = 1 - unknown.sum()
-    nuclear = _nuclear(buses, within, assets)
-    for name in CASES:
+    if "register_nuclear" in cases:
+        nuclear = _nuclear(buses, within, assets)
+    for name in cases:
         started = perf_counter()
         if name == "equal_sites":
             w = weights
