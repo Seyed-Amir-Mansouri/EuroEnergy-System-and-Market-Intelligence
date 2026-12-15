@@ -103,10 +103,15 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--nordic", action="store_true", help="Require the frozen August and October plan")
     group.add_argument("--routing", action="store_true", help="Require the frozen June and September plan")
+    group.add_argument("--italian", action="store_true", help="Require the frozen May and late November plan")
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--danish-only", action="store_true", help="Collect Energinet production settlements")
     args = parser.parse_args()
-    if args.routing:
+    if args.italian:
+        from euroenergy.italian_validation_plan import read_italian_plan
+
+        plan = read_italian_plan(args.plan)
+    elif args.routing:
         from euroenergy.routing_plan import read_routing_plan
 
         plan = read_routing_plan(args.plan)

@@ -1,0 +1,705 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+  "forecast_eligible": false,
+  "periods": {
+    "may": {
+      "role": "independent",
+      "calibration_start": "2026-05-11T00:00Z",
+      "start": "2026-05-18T00:00Z",
+      "end_exclusive": "2026-05-25T00:00Z"
+    },
+    "late_november": {
+      "role": "independent",
+      "calibration_start": "2026-11-16T00:00Z",
+      "start": "2026-11-23T00:00Z",
+      "end_exclusive": "2026-11-30T00:00Z"
+    }
+  },
+  "requests": 108,
+  "verified": 84,
+  "verified_windows": [
+    "may"
+  ],
+  "issues": {
+    "late_november/prices/DE-LU": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10Y1001A1001A82H",
+        "out_Domain": "10Y1001A1001A82H",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "6cb39d8bd12101be53e18dcca76329bae19a1d85449203999f02dcad364caac9",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:04:54.557999+00:00",
+          "sha256": "6ace8e4d922f91da487d67571fcc1850d2bc79574dbf187eabde0906099c8c66"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/FR": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YFR-RTE------C",
+        "out_Domain": "10YFR-RTE------C",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "4fdd616e9a5061438af7f339417e7995ca42576e9385619c58014bc6c500cbcc",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:05:49.159640+00:00",
+          "sha256": "a01d97be62e69613d678e785b0dfe8ac7479ad9d2a4e3080d5a3ff9473b89f9e"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/GR": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YGR-HTSO-----Y",
+        "out_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "83135dce982c2347abc4a81143919bbafbef888280482bf8402981ea1c5a36be",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:06:06.337831+00:00",
+          "sha256": "121114665f14777ba477102ade0f5478feac97de371b995fa943d223df37a059"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/HR": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YHR-HEP------M",
+        "out_Domain": "10YHR-HEP------M",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "92151c7054564996b87a06cb007b041de72a16ff6adecb76782d89652e7bb643",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:06:19.688859+00:00",
+          "sha256": "c6b2c0648477dc47c69058896e97de1df61536d2ca008372e540253e108aaf7a"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/HU": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YHU-MAVIR----U",
+        "out_Domain": "10YHU-MAVIR----U",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "ae1ec404fb93dd4052549faf94408b0b7cc88393148ff04ad657f1a3e0ecf648",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:06:33.187456+00:00",
+          "sha256": "7f3f6221cb31afc9e55210cf887d26133137ca9804c34d2877c99dc4c216e2ae"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/NL": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YNL----------L",
+        "out_Domain": "10YNL----------L",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "a7f2e53c33d0ded8a99203e4e824d44f14d2cf6ece66435ba5336ee13efd5219",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:08:05.403164+00:00",
+          "sha256": "269258eef77958a6c5a9b14f36d64e87ac97d1784dd0fe5c845c76c86e4e1d4d"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/RO": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YRO-TEL------P",
+        "out_Domain": "10YRO-TEL------P",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "820878a5a294e1ef88a8a87f819641d588ef310e8390c73870f574ccda9c3cf3",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:09:32.346051+00:00",
+          "sha256": "12dbea099017b1c1f085ef69a4caee8045cdac7c7f9b1d62ca300818da6f539d"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/prices/SK": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YSK-SEPS-----K",
+        "out_Domain": "10YSK-SEPS-----K",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "c4961bdbe8f27b252332834c08e3a0bec4e2342cbc8331e72154333482b84623",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:10:34.251921+00:00",
+          "sha256": "b055ecee896aec9903f499379a0b63a9c31088f1fa6146aebe3b4f4c3040c451"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-20T23:00:00+00:00",
+          "2026-11-21T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Centre-North-to-IT-North": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A73I",
+        "out_Domain": "10Y1001A1001A70O",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "f65129bd8e4c6e9a9388b794ca6a2236f083141c63fcd123a8294a924ed02059",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:00.506295+00:00",
+          "sha256": "418bcfc089cf96fb9f634f829d291b5a02aeef4b8ca9fa5d0592a98dc1ac3607"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-North-to-IT-Centre-North": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A70O",
+        "out_Domain": "10Y1001A1001A73I",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "3a196cec8eda3cda086ecbbf21d0184461254a4ce8a7107b5792701e559de28c",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:01.340175+00:00",
+          "sha256": "4998ad761f13db0f523a635e15c08ac5a1de5a17f4eaa682872b40190f3b9240"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Centre-South-to-IT-Centre-North": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A70O",
+        "out_Domain": "10Y1001A1001A71M",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "8bd5ce1b51cff070b55ca4c85fab3c714569af8333d0e77ce8d81f2774b48b5e",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:20.080213+00:00",
+          "sha256": "b172f77826179858e882041b55477a434bbb5f41846e81c91b4db444dde5715b"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Centre-North-to-IT-Centre-South": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A71M",
+        "out_Domain": "10Y1001A1001A70O",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "26ddf739cc72b9b03eb1f9625875d8396d8f2e40c6ca417034058d4cdd90b073",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:21.577399+00:00",
+          "sha256": "42b38d761f8f4b21dba6b579a5940a333c09dfca0ca636501ad2d9fc99a0b0f9"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-South-to-IT-Centre-South": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A71M",
+        "out_Domain": "10Y1001A1001A788",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "e645c578c46e3f5ce843fddfd23d9b39978d5dc43b7b3e8a776e1570ee6dd347",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:40.026570+00:00",
+          "sha256": "fb13f7f2bbfd9f9c9c8ea4754b476b1dcab6813df7adadb3442cf68d4f4ce614"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Centre-South-to-IT-South": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A788",
+        "out_Domain": "10Y1001A1001A71M",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "9d87c0e5b87c58cfb4b54312c347b3be3c90f168def128d677409f3a4216be12",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:41.744405+00:00",
+          "sha256": "fe0b300244b8bbc0e8c4a5c5ce26f5dcca89e57fd80e3aa5f4a4bf4ce41cb49f"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Calabria-to-IT-South": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A788",
+        "out_Domain": "10Y1001C--00096J",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "6432d32890baddf5c4bcb8db66def58dbc7f4a7883a9ee32d7a5e24b6a1ead41",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:11:59.986972+00:00",
+          "sha256": "c080dcb4dea180e54f6056b936341f3e9bbc9c2b631d051903a3e1249479863d"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-South-to-IT-Calabria": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001C--00096J",
+        "out_Domain": "10Y1001A1001A788",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "16482ca263aa188c0cc51744cd06b17bf95f702a7b768a9d20e7ced44075a5f9",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:12:01.173665+00:00",
+          "sha256": "3ae7148634f49054f6321d28b2f4856d91a6c7fe70adb7704f69b1e472a31df6"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Sicily-to-IT-Calabria": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001C--00096J",
+        "out_Domain": "10Y1001A1001A75E",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "03ff3a30baaef48e3c687bd6859afcab8be99996e02b93e039ed8e10de88f51c",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:12:20.440949+00:00",
+          "sha256": "f399aa65a64d3d5f82aec2b785c216805142c0d7a95b8e6c6caa4e4aeb8ca34a"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Calabria-to-IT-Sicily": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A75E",
+        "out_Domain": "10Y1001C--00096J",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "40657452558f0efde4322a7b4a3133ffed57dea6c4fa3388f309ebc36a67b142",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:12:22.432375+00:00",
+          "sha256": "c47e4fbc1e6f6835f189022d1661ac7e74d340c1694f34e37dc43e31e8ba638c"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Sardinia-to-IT-Centre-South": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A71M",
+        "out_Domain": "10Y1001A1001A74G",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "78ae46e51e1063e0d095d2f02e5a91094706dc2e369d31f8c00019fb7482851d",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:12:44.444483+00:00",
+          "sha256": "7ec1065b8dca6042be22f5cf8bce76739ec3f0e9260d3926a223a72420c8b92c"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Centre-South-to-IT-Sardinia": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A74G",
+        "out_Domain": "10Y1001A1001A71M",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "62419734c72b2af1b7dc704ef8ce3d35bf31b9a50f28d8fe46641a7dac4e5bbe",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:12:44.935177+00:00",
+          "sha256": "b07e99f7ae24a96d2a62adbc17a9cfc32e924e441cd6eb020e4f0a93458e9b57"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Sardinia-to-IT-SACODC": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A893",
+        "out_Domain": "10Y1001A1001A74G",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "c4a4b3d0c725223afc5111cd27e35a421cab6483b418537d1b4f40dcefec9edc",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:13:06.236702+00:00",
+          "sha256": "588b6a12ff1962489061dad595e2064cd4b5601f69711df94a56f0995998510a"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-SACODC-to-IT-Sardinia": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A74G",
+        "out_Domain": "10Y1001A1001A893",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "ded843f9805823eaa821eb0577a3005f03cc615b7ec9ea35b855e3138e1fc8b6",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:13:06.236702+00:00",
+          "sha256": "4777c145287776eb9b5f4550bc55bf1ab092c08e089e492496670d79107825b0"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-SACODC-to-IT-Centre-North": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A70O",
+        "out_Domain": "10Y1001A1001A893",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "e15b3bed81752a4b50e05e4c6d618260dcbf9fc390a0c526db9338d05b7e9e51",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:13:25.900583+00:00",
+          "sha256": "a9d2ca35666d32f7209cb89981d7afa67888913da2511299efb6d20fc64a0245"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    },
+    "late_november/italian-capacity/IT-Centre-North-to-IT-SACODC": {
+      "issue": "Unverified metadata, contract, sequence or delivery periods",
+      "request": {
+        "documentType": "A31",
+        "auction.Type": "A01",
+        "contract_MarketAgreement.Type": "A01",
+        "in_Domain": "10Y1001A1001A893",
+        "out_Domain": "10Y1001A1001A70O",
+        "periodStart": "202611160000",
+        "periodEnd": "202611300000"
+      },
+      "attempts": [
+        {
+          "capture": "capture-01",
+          "receipt_sha256": "046e3fc36ab8320c7735e51ef47fe2d949f6e37a858f3dc05c000013a3de0a49",
+          "http_status": 200,
+          "issue": "Unverified metadata, contract, sequence or delivery periods",
+          "retrieved_utc": "2026-12-15T10:13:26.458620+00:00",
+          "sha256": "e4d970486c781d9f6a9ae86c0c3125eb431377db7e2f1d6ee066c25caaad0242"
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-11-18T23:00:00+00:00",
+          "2026-11-19T23:00:00+00:00"
+        ]
+      ]
+    }
+  },
+  "recovered": {
+    "may/prices/BG": [
+      "HTTP 599"
+    ],
+    "may/prices/IT-North": [
+      "HTTP 599"
+    ],
+    "may/prices/LT": [
+      "HTTP 599"
+    ],
+    "late_november/prices/FI": [
+      "HTTP 599"
+    ],
+    "late_november/prices/IT-Centre-South": [
+      "HTTP 599"
+    ],
+    "late_november/prices/LV": [
+      "HTTP 599"
+    ]
+  },
+  "complete_panel_sha256": {
+    "may": "4b0d3b6181ca88d37ffc5c4c5ea2c389b93bd997a9056e85bf81d1001d8de94c"
+  }
+}

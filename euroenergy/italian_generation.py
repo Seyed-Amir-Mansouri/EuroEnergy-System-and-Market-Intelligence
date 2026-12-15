@@ -39,7 +39,7 @@ def _document(raw, row, request, clock):
     return root
 
 
-def production(root, zone, clock):
+def production(root, zone, clock, *, inspect_gaps=False, published_only=False):
     """Distinguish a missing series, a missing interval and an inactive storage leg."""
     eic = BIDDING_ZONE_EIC[zone]
     columns = {}
@@ -53,6 +53,9 @@ def production(root, zone, clock):
             key = psr
         elif direction == (None, eic) and psr in CHARGE:
             key = psr+"-load"
+        elif inspect_gaps and direction == (None, eic):
+            # Retain anomalous outgoing thermal readings for the audit only.
+            key = psr+"-out"
         else:
             raise ValueError(f"Unexpected direction or domain in {zone}")
         if key in columns:
@@ -61,11 +64,22 @@ def production(root, zone, clock):
     reported = pd.DataFrame(columns, index=clock).sort_index(axis=1)
     if reported.empty:
         raise ValueError(f"Empty production archive for {zone}")
+    if published_only:
+        return reported, reported.notna()
     values = reported.copy()
     for psr in CHARGE:
         pair = [psr, psr+"-load"]
         if not set(pair).intersection(columns):
             continue
+        if inspect_gaps and set(pair).issubset(columns):
+            present = reported[pair].notna().sum(axis=1)
+            if present.eq(2).all():
+                continue
+            if present.le(1).all():
+                # Preserve both NaNs when neither direction is known. Such gaps block calibration.
+                active = present.eq(1)
+                values.loc[active, pair] = reported.loc[active, pair].fillna(0.)
+                continue
         if not set(pair).issubset(columns) or not reported[pair].notna().sum(axis=1).eq(1).all():
             raise ValueError(f"Incomplete or overlapping {zone} {psr} storage directions")
         values[pair] = reported[pair].fillna(0.)

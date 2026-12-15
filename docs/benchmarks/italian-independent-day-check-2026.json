@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+  "forecast_eligible": false,
+  "price": {
+    "DE-LU": {
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10Y1001A1001A82H",
+        "out_Domain": "10Y1001A1001A82H",
+        "periodStart": "202611202300",
+        "periodEnd": "202611212300"
+      },
+      "sequences": [
+        "2"
+      ],
+      "reasons": [],
+      "sha256": "473f74b1a578b0370ead021cb7cc73b0bc61d2cd71af8c34abbf87e691d5ef16",
+      "receipt_sha256": "c3412164b1b6ad5c91443957fcfd6fe72ab35fc4499a2751652942198906830a"
+    },
+    "FR": {
+      "request": {
+        "documentType": "A44",
+        "in_Domain": "10YFR-RTE------C",
+        "out_Domain": "10YFR-RTE------C",
+        "periodStart": "202611202300",
+        "periodEnd": "202611212300"
+      },
+      "sequences": [],
+      "reasons": [
+        "999"
+      ],
+      "sha256": "bb71cd576fb7c93beac691d4c71eb7513ba80317bb5ac006dfe77cc81565e4ed",
+      "receipt_sha256": "77247f9806e4f7f752b0604636b5522242490de3d9acf10aa9fa4cb3282093f9"
+    }
+  },
+  "generation": {
+    "IT-North": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001A1001A73I"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 515,
+      "hours_without_any_readings": 13.25,
+      "sha256": "ed401fe23b756a1383eb95c94822afd6d6e54146991686d3355e67adc0cc4159"
+    },
+    "IT-Centre-North": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001A1001A70O"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 387,
+      "hours_without_any_readings": 13.25,
+      "sha256": "04f353e3ac3ec406ba939a75852eac43704ffa365abd8302cafa816e4e734fd3"
+    },
+    "IT-Centre-South": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001A1001A71M"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 472,
+      "hours_without_any_readings": 13.25,
+      "sha256": "4c11de5e6b8d10bdb3e86bf7f05ac18ec47570a96fc7bfc88c4e0acd8fc872ff"
+    },
+    "IT-South": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001A1001A788"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 387,
+      "hours_without_any_readings": 13.25,
+      "sha256": "bd5323f8874079139e285b278f617d11ad3c9d37e0318e8c4440c143cd00f50d"
+    },
+    "IT-Calabria": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001C--00096J"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 258,
+      "hours_without_any_readings": 13.25,
+      "sha256": "7705218b1202c36eefa025d417e0d1d79dc271a995182dd017690a88a60edd14"
+    },
+    "IT-Sicily": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001A1001A75E"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 430,
+      "hours_without_any_readings": 13.25,
+      "sha256": "407784fbefd3332f3645c72ccad26884492a7ccd784c36daef0b62f8ff939f33"
+    },
+    "IT-Sardinia": {
+      "request": {
+        "periodStart": "202611182300",
+        "periodEnd": "202611192300",
+        "documentType": "A75",
+        "processType": "A16",
+        "in_Domain": "10Y1001A1001A74G"
+      },
+      "response_end_exclusive_utc": "2026-11-19T09:45:00+00:00",
+      "published_cells": 473,
+      "hours_without_any_readings": 13.25,
+      "sha256": "45a07feb82d5324e12b69db7d382cf1efb68d744983269845f852c18822db95d"
+    }
+  },
+  "generation_receipt_sha256": "86ca16c0637e5624f22dd3c683f40a6ef7fd68368345247ee4c2ba2dacbdbb96"
+}

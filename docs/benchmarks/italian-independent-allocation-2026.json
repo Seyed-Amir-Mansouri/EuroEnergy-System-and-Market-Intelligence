@@ -1,0 +1,989 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+  "forecast_eligible": false,
+  "cases": {
+    "may": {
+      "period": {
+        "role": "independent",
+        "calibration_start": "2026-05-11T00:00Z",
+        "start": "2026-05-18T00:00Z",
+        "end_exclusive": "2026-05-25T00:00Z"
+      },
+      "receipts": {
+        "capture-01": "54b54d97fef8c0eeb6d7b7ac3fc993428cba27f1f82eb212d0cf102c8121baa7",
+        "capture-02": "fd5ce401b5055d4bed73a7448414e82d4ad8ad556abd8b873d18d8d764027452"
+      },
+      "failures": {
+        "A75-IT-Centre-North": [
+          "ReadTimeout"
+        ],
+        "A75-IT-Sicily": [
+          "HTTP 599"
+        ]
+      },
+      "load_cells": 9408,
+      "series": 79,
+      "published": 94080,
+      "quarantined_outgoing": {},
+      "inactive_directions": 12096,
+      "gaps_utc": {},
+      "allocation": {
+        "by_psr": {
+          "B01": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-North",
+              "IT-Centre-South",
+              "IT-South",
+              "IT-Calabria",
+              "IT-Sicily",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 4704,
+            "observed_mwh": 84607.25,
+            "annual": {
+              "mae_mw": 53.5081429748437,
+              "absolute_error_mwh": 62925.57613841619,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 108.73656727823712,
+                "IT-Centre-North": 19.74971682982999,
+                "IT-Centre-South": 32.057529263183824,
+                "IT-South": 73.28887587757352,
+                "IT-Calabria": 91.87418040931288,
+                "IT-Sicily": 26.734687040702035,
+                "IT-Sardinia": 22.11544412506652
+              }
+            },
+            "prior": {
+              "mae_mw": 17.450600810712636,
+              "absolute_error_mwh": 20521.90655339806,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 8.081769388580675,
+                "IT-Centre-North": 1.9583333333333333,
+                "IT-Centre-South": 23.423944608183078,
+                "IT-South": 28.618953710124828,
+                "IT-Calabria": 48.112062239944535,
+                "IT-Sicily": 5.792302357836338,
+                "IT-Sardinia": 6.166840036985669
+              }
+            }
+          },
+          "B03": {
+            "reported_zones": [
+              "IT-North",
+              "IT-South",
+              "IT-Sicily",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 2688,
+            "observed_mwh": 62480.0,
+            "annual": {
+              "mae_mw": 148.57134084827152,
+              "absolute_error_mwh": 99839.94105003845,
+              "outside_reported_zones_mwh": 16780.83396609821,
+              "mae_by_zone_mw": {
+                "IT-North": 170.78973878501031,
+                "IT-South": 46.88913498779352,
+                "IT-Sicily": 31.1833607909858,
+                "IT-Sardinia": 345.42312882929645
+              }
+            },
+            "prior": {
+              "mae_mw": 10.561015579071139,
+              "absolute_error_mwh": 7097.002469135806,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 4.774066725455614,
+                "IT-South": 14.388767636684303,
+                "IT-Sicily": 2.831845238095238,
+                "IT-Sardinia": 20.249382716049404
+              }
+            }
+          },
+          "B04": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-North",
+              "IT-Centre-South",
+              "IT-South",
+              "IT-Calabria",
+              "IT-Sicily"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 4032,
+            "observed_mwh": 1073902.5,
+            "annual": {
+              "mae_mw": 286.8452954028295,
+              "absolute_error_mwh": 289140.05776605214,
+              "outside_reported_zones_mwh": 38714.36313496498,
+              "mae_by_zone_mw": {
+                "IT-North": 503.07056003662444,
+                "IT-Centre-North": 116.28231800266842,
+                "IT-Centre-South": 283.4874751168977,
+                "IT-South": 193.6959539719657,
+                "IT-Calabria": 393.3867787147111,
+                "IT-Sicily": 231.1486865741098
+              }
+            },
+            "prior": {
+              "mae_mw": 290.30110956712144,
+              "absolute_error_mwh": 292623.5184436584,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 540.636468420112,
+                "IT-Centre-North": 148.99508927497226,
+                "IT-Centre-South": 290.64968940456424,
+                "IT-South": 209.89220864571195,
+                "IT-Calabria": 344.57007496657076,
+                "IT-Sicily": 207.06312669079756
+              }
+            }
+          },
+          "B05": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-South",
+              "IT-South",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 2688,
+            "observed_mwh": 27949.5,
+            "annual": {
+              "mae_mw": 72.46370210374332,
+              "absolute_error_mwh": 48695.60781371551,
+              "outside_reported_zones_mwh": 5188.2239704721505,
+              "mae_by_zone_mw": {
+                "IT-North": 80.84431461885295,
+                "IT-Centre-South": 27.528993513709345,
+                "IT-South": 21.112953305662025,
+                "IT-Sardinia": 160.368546976749
+              }
+            },
+            "prior": {
+              "mae_mw": 0.0,
+              "absolute_error_mwh": 0.0,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 0.0,
+                "IT-Centre-South": 0.0,
+                "IT-South": 0.0,
+                "IT-Sardinia": 0.0
+              }
+            }
+          },
+          "B06": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-South",
+              "IT-South",
+              "IT-Sicily",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 3360,
+            "observed_mwh": 3870.25,
+            "annual": {
+              "mae_mw": 7.500396970649198,
+              "absolute_error_mwh": 6300.333455345326,
+              "outside_reported_zones_mwh": 399.0494272854047,
+              "mae_by_zone_mw": {
+                "IT-North": 11.194751557402299,
+                "IT-Centre-South": 5.042722552039007,
+                "IT-South": 2.9086921895800293,
+                "IT-Sicily": 10.780063518702216,
+                "IT-Sardinia": 7.575755035522434
+              }
+            },
+            "prior": {
+              "mae_mw": 6.098988095238096,
+              "absolute_error_mwh": 5123.150000000001,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 0.0,
+                "IT-Centre-South": 3.6666666666666665,
+                "IT-South": 2.2888392857142854,
+                "IT-Sicily": 10.949404761904763,
+                "IT-Sardinia": 13.590029761904763
+              }
+            }
+          },
+          "B10": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-South",
+              "IT-Sicily",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 2688,
+            "observed_mwh": 61118.25,
+            "annual": {
+              "mae_mw": 78.74908404478357,
+              "absolute_error_mwh": 52919.38447809456,
+              "outside_reported_zones_mwh": 4412.9101477204495,
+              "mae_by_zone_mw": {
+                "IT-North": 136.72634811881517,
+                "IT-Centre-South": 104.1003799347324,
+                "IT-Sicily": 63.38564524042334,
+                "IT-Sardinia": 10.783962885163364
+              }
+            },
+            "prior": {
+              "mae_mw": 59.27117008432048,
+              "absolute_error_mwh": 39830.226296663364,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 92.54272804678529,
+                "IT-Centre-South": 73.82147478251294,
+                "IT-Sicily": 50.16075213947488,
+                "IT-Sardinia": 20.55972536850882
+              }
+            }
+          },
+          "B12": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-North",
+              "IT-Centre-South",
+              "IT-South",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 3360,
+            "observed_mwh": 44159.25,
+            "annual": {
+              "mae_mw": 18.01381987023334,
+              "absolute_error_mwh": 15131.608690996007,
+              "outside_reported_zones_mwh": 2933.0028188006345,
+              "mae_by_zone_mw": {
+                "IT-North": 22.603440947698612,
+                "IT-Centre-North": 23.645122930005318,
+                "IT-Centre-South": 22.492513639568454,
+                "IT-South": 16.777172686847596,
+                "IT-Sardinia": 4.550849147046718
+              }
+            },
+            "prior": {
+              "mae_mw": 15.276789659992785,
+              "absolute_error_mwh": 12832.50331439394,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 21.876390861742422,
+                "IT-Centre-North": 17.165694331709958,
+                "IT-Centre-South": 10.123554180194807,
+                "IT-South": 12.20886177624459,
+                "IT-Sardinia": 15.009447150072152
+              }
+            }
+          },
+          "B17": {
+            "excluded": "no reported zone"
+          },
+          "B20": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-North",
+              "IT-Centre-South",
+              "IT-South",
+              "IT-Calabria",
+              "IT-Sicily",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 4704,
+            "observed_mwh": 289102.5,
+            "annual": {
+              "mae_mw": 129.7254654079192,
+              "absolute_error_mwh": 152557.14731971297,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 453.7625631352796,
+                "IT-Centre-North": 4.3395366162120865,
+                "IT-Centre-South": 67.43741195768946,
+                "IT-South": 155.78432595638608,
+                "IT-Calabria": 58.22376544534363,
+                "IT-Sicily": 129.6917080385719,
+                "IT-Sardinia": 38.838946705951585
+              }
+            },
+            "prior": {
+              "mae_mw": 3.3509559394409933,
+              "absolute_error_mwh": 3940.724184782608,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 4.8854490165631415,
+                "IT-Centre-North": 4.850155279503104,
+                "IT-Centre-South": 5.301976578674955,
+                "IT-South": 2.8004820134575565,
+                "IT-Calabria": 1.2801145186335385,
+                "IT-Sicily": 2.650828157349897,
+                "IT-Sardinia": 1.6876860119047605
+              }
+            }
+          },
+          "B25": {
+            "reported_zones": [
+              "IT-North",
+              "IT-Centre-North",
+              "IT-Centre-South",
+              "IT-Sicily",
+              "IT-Sardinia"
+            ],
+            "scored_quarters": 672,
+            "scored_cells": 3360,
+            "observed_mwh": 38799.5,
+            "annual": {
+              "mae_mw": 34.85857530231308,
+              "absolute_error_mwh": 29281.203253942986,
+              "outside_reported_zones_mwh": 326.73670550502004,
+              "mae_by_zone_mw": {
+                "IT-North": 70.01931093779488,
+                "IT-Centre-North": 2.337276012416069,
+                "IT-Centre-South": 17.40740348461821,
+                "IT-Sicily": 1.9463199385864765,
+                "IT-Sardinia": 82.58256613814973
+              }
+            },
+            "prior": {
+              "mae_mw": 11.227854118053756,
+              "absolute_error_mwh": 9431.397459165155,
+              "outside_reported_zones_mwh": 0.0,
+              "mae_by_zone_mw": {
+                "IT-North": 20.774572026330194,
+                "IT-Centre-North": 1.4897507778065855,
+                "IT-Centre-South": 9.872392907556248,
+                "IT-Sicily": 2.1340122936651973,
+                "IT-Sardinia": 21.86854258491055
+              }
+            }
+          }
+        },
+        "scored_cells": 31584,
+        "observed_mwh": 1685989.0,
+        "annual": {
+          "mae_mw": 95.84484042126573,
+          "outside_reported_zones_mwh": 68755.12017084686
+        },
+        "prior": {
+          "mae_mw": 49.56945652497433,
+          "outside_reported_zones_mwh": 0.0
+        },
+        "complete": true
+      },
+      "total_load": {
+        "monthly_sources": {
+          "2026-05": {
+            "sha256": "192e5d56432373d56d5cf4245714a3555c3e89e30ccf861a5b315c65a4b81df0",
+            "retrieved_utc": "2026-12-15T10:05:25.990660+00:00",
+            "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&db=dati&pageSize=120000&filterYear=2026&filterMonth=5"
+          }
+        }
+      },
+      "demand_split_mae_mw": 110.10439346275565
+    },
+    "late_november": {
+      "period": {
+        "role": "independent",
+        "calibration_start": "2026-11-16T00:00Z",
+        "start": "2026-11-23T00:00Z",
+        "end_exclusive": "2026-11-30T00:00Z"
+      },
+      "receipts": {
+        "capture-01": "4b78e8146d9e00d9d9f1a945d407076d0b2c5b14ee5b61e1d4d18d7ae8b7957d"
+      },
+      "failures": {},
+      "load_cells": 9408,
+      "series": 80,
+      "published": 89034,
+      "quarantined_outgoing": {
+        "IT-South/B05-out": 1236,
+        "IT-Sicily/B03-out": 3,
+        "IT-Sardinia/B06-out": 1291
+      },
+      "inactive_directions": 11619,
+      "gaps_utc": {
+        "IT-North/B01": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B03": [
+          [
+            "2026-11-19T09:30:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B04": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B05": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B06": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B10": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B10-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B12": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B25": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-North/B25-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B01": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B04": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B09": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B12": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B25": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-North/B25-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B01": [
+          [
+            "2026-11-19T09:30:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B04": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B05": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B06": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B10": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B10-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B12": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B25": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Centre-South/B25-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B01": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B04": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B05": [
+          [
+            "2026-11-16T00:00:00+00:00",
+            "2026-11-18T16:30:00+00:00"
+          ],
+          [
+            "2026-11-18T23:00:00+00:00",
+            "2026-11-24T13:00:00+00:00"
+          ],
+          [
+            "2026-11-24T16:15:00+00:00",
+            "2026-11-26T21:45:00+00:00"
+          ],
+          [
+            "2026-11-27T00:45:00+00:00",
+            "2026-11-29T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B05-out": [
+          [
+            "2026-11-18T16:30:00+00:00",
+            "2026-11-18T23:00:00+00:00"
+          ],
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ],
+          [
+            "2026-11-24T13:00:00+00:00",
+            "2026-11-24T16:15:00+00:00"
+          ],
+          [
+            "2026-11-26T21:45:00+00:00",
+            "2026-11-27T00:45:00+00:00"
+          ],
+          [
+            "2026-11-29T23:00:00+00:00",
+            "2026-11-30T00:00:00+00:00"
+          ]
+        ],
+        "IT-South/B06": [
+          [
+            "2026-11-18T23:00:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B12": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B18": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-South/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Calabria/B01": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Calabria/B04": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Calabria/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Calabria/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Calabria/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Calabria/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B01": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B03": [
+          [
+            "2026-11-19T00:15:00+00:00",
+            "2026-11-19T00:30:00+00:00"
+          ],
+          [
+            "2026-11-19T04:15:00+00:00",
+            "2026-11-19T04:45:00+00:00"
+          ],
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B03-out": [
+          [
+            "2026-11-16T00:00:00+00:00",
+            "2026-11-19T00:15:00+00:00"
+          ],
+          [
+            "2026-11-19T00:30:00+00:00",
+            "2026-11-19T04:15:00+00:00"
+          ],
+          [
+            "2026-11-19T04:45:00+00:00",
+            "2026-11-30T00:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B04": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B06": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B10": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B10-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B25": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sicily/B25-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B01": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B03": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B05": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B06-out": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B10": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B10-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B11": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B12": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B16": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B19": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B20": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B25": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ],
+        "IT-Sardinia/B25-load": [
+          [
+            "2026-11-19T09:45:00+00:00",
+            "2026-11-19T23:00:00+00:00"
+          ]
+        ]
+      },
+      "allocation": {
+        "by_psr": {
+          "B01": {
+            "excluded": "incomplete calibration"
+          },
+          "B03": {
+            "excluded": "unresolved non-storage direction"
+          },
+          "B04": {
+            "excluded": "incomplete calibration"
+          },
+          "B05": {
+            "excluded": "unresolved non-storage direction"
+          },
+          "B06": {
+            "excluded": "unresolved non-storage direction"
+          },
+          "B10": {
+            "excluded": "incomplete calibration"
+          },
+          "B12": {
+            "excluded": "incomplete calibration"
+          },
+          "B17": {
+            "excluded": "no reported zone"
+          },
+          "B20": {
+            "excluded": "incomplete calibration"
+          },
+          "B25": {
+            "excluded": "incomplete calibration"
+          }
+        },
+        "scored_cells": 0,
+        "complete": false,
+        "issue": "No eligible allocation panel. See source gaps and exclusions."
+      },
+      "total_load": {
+        "monthly_sources": {
+          "2026-11": {
+            "sha256": "22d24884a218a41595eb7c0c5af9864780c50a9bab374f6c3360cd3437a6d919",
+            "retrieved_utc": "2026-12-14T18:57:59.204119+00:00",
+            "url": "https://dati.terna.it/api/sitecore/dati/downloadcenter/records?f=xlsx&filterDataset=TotalLoad&db=dati&pageSize=120000&filterYear=2026&filterMonth=11"
+          }
+        }
+      },
+      "demand_split_mae_mw": 97.74141264996983
+    }
+  },
+  "usage": "historical_allocation_only",
+  "province_mapping_sha256": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a",
+  "annual_sha256": "889020581267cc3a5a1b55bd121a3ec68a02ff7d48daad7bffe597f9b3852b8f",
+  "both_improve": false
+}

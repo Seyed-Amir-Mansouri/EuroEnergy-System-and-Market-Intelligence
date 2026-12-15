@@ -84,9 +84,9 @@ def danish(folder, clock):
             "normalized_sha256": {k: api._values_digest(v) for k, v in volumes.items()}}
 
 
-def inputs(root, window, span, acquire_italy=False):
+def inputs(root, window, span, acquire_italy=False, *, geography=GEOGRAPHY):
     clock = pd.date_range(span["calibration_start"], span["end_exclusive"], freq=STEP, inclusive="left")
-    geo = root / "local" / GEOGRAPHY / window
+    geo = root / "local" / geography / window
     base = root / "raw/nordic-independent" / window
     zones, sources = {}, {}
     for country, folder in (("SE", "se"), ("DK", "dk"), ("NO", "no-esett")):
