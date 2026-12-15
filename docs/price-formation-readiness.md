@@ -1,5 +1,9 @@
 # G02 independent reproduction and trial readiness
 
+The [native dispatch and shortage checks](price-formation-dispatch.md) compare
+generation on the original reporting intervals and quantify the system-wide
+effect of fixed schedules. These additional historical checks retain the incumbent.
+
 The [source and timing review](price-formation-sources.md) checks actual historical
 delivery boundaries, the 2027 calendar, UK settlement delays and the exposure risk
 from Italian monthly workbooks. It leaves the original registration unchanged.
