@@ -1,0 +1,3346 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+  "window": "august",
+  "role": "independent",
+  "calibration_start": "2026-08-17T00:00Z",
+  "start": "2026-08-24T00:00Z",
+  "end_exclusive": "2026-08-31T00:00Z",
+  "purpose": "independent historical reconstruction",
+  "hypotheses": {
+    "price": "settlement_shares/blocks_retain_external",
+    "meter": "observed_load/retain_external"
+  },
+  "controls": {
+    "joint": {
+      "elapsed_seconds": 49.551032,
+      "market_areas": 47,
+      "market_corridors": 92,
+      "market_unserved_mwh": 105289.04999999999,
+      "market_diagnostic_intervals": 0,
+      "energy_balance": {
+        "max_abs_recomputed_balance_mw": 3.092281986027956e-11,
+        "area_quarters": 31584,
+        "offer_quarters": 280896,
+        "corridor_quarters": 61824,
+        "generation_mwh": 53915550.673898995,
+        "demand_mwh": 54020839.723899,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "fixed_trade_quarters": 17472,
+        "free_trade_quarters_without_observations": 11424
+      },
+      "sha256": {
+        "coverage.csv": "2fad9920b033a70d2c42b184ecfcd8b590bf948ae62750e61c778deff830efd5",
+        "price_comparison.csv": "4ce0a236d5035fc3eaa3f22e32e07f073b810fd9cf59b6032f84a787ff74e20a",
+        "summary.json": "968354d2a73345e4c62f7111f9e7eee030debc8958382993751597e017f6bf9c",
+        "base_sources.json": "1bd48947036b85ea46ac581f742515b79c1f4e15a49e9fe9efea3e9a60334eee",
+        "native_prices.csv": "0bbb7df085f64cfa48d37465d91af534c3e9aedac6ce1c9e67664b7bb863ae3d",
+        "zonal_clearing.csv": "e7c0e3fa26c8b9be4f7714563c2e0fe4c04e7e2a5e583e7378ae66fc1d15280d",
+        "generation_dispatch.csv": "dd142914422263346f83a649216a433c727fd9d0990ab1e4d05480fb96981185",
+        "border_exchanges.csv": "db9ed2bc51e3f679dd1738553702f9fad65866d08649e64f77bb1f589ebc18b2"
+      },
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 77.7257890820802,
+          "bias": -30.880326989348372,
+          "rmse": 218.8076682189025
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.88434786414566,
+          "bias": -5.8113384103641454,
+          "rmse": 38.24221187155342
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 265.58947762238176,
+          "bias_mw": -17.17470491714412
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 396.3716515895677,
+          "bias_mw": -25.628617771183524
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1150.0033824613188,
+          "bias_mw": -120.17167304807148
+        }
+      },
+      "common_without_diagnostics": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 77.7257890820802,
+          "bias": -30.880326989348372,
+          "rmse": 218.8076682189025
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.88434786414566,
+          "bias": -5.8113384103641454,
+          "rmse": 38.24221187155342
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 265.58947762238176,
+          "bias_mw": -17.17470491714412
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 396.3716515895677,
+          "bias_mw": -25.628617771183524
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1150.0033824613188,
+          "bias_mw": -120.17167304807148
+        }
+      }
+    },
+    "national-eur": {
+      "elapsed_seconds": 38.053913,
+      "market_areas": 33,
+      "market_corridors": 69,
+      "market_unserved_mwh": 105289.04999999994,
+      "market_diagnostic_intervals": 0,
+      "energy_balance": {
+        "max_abs_recomputed_balance_mw": 3.8198777474462986e-11,
+        "area_quarters": 22176,
+        "offer_quarters": 198912,
+        "corridor_quarters": 46368,
+        "generation_mwh": 53913179.75,
+        "demand_mwh": 54018468.8,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "fixed_trade_quarters": 17472,
+        "free_trade_quarters_without_observations": 672
+      },
+      "sha256": {
+        "coverage.csv": "4ef3e8a423424388cd159766811f5bcacbc4b7e3a1571873b933c2f50426ca9e",
+        "price_comparison.csv": "06149e8fb11dd507df47cf788ece83b7938df82e642e23b32500596e69782a29",
+        "summary.json": "fcfcb2ca833e2c2cb804b7abbf4b689669e735930a74bdf98ab9f762cd855968",
+        "base_sources.json": "1bd48947036b85ea46ac581f742515b79c1f4e15a49e9fe9efea3e9a60334eee",
+        "native_prices.csv": "0bbb7df085f64cfa48d37465d91af534c3e9aedac6ce1c9e67664b7bb863ae3d",
+        "zonal_clearing.csv": "8477de5689abe07dcac41c5946eabc7e71bc6d5f24c7bd49d92b2903ed382159",
+        "generation_dispatch.csv": "c1b789ae693a4dc1168bbe18fc2d8cd1382e138817fa82291c9a3be1cf565f7e",
+        "border_exchanges.csv": "7ad39e3b0bab9a3d7e4af2e22b4ae64a0feb7fdc1bf77c9c92b6c253a69c8d95"
+      },
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 78.63129503446116,
+          "bias": -29.443289082080202,
+          "rmse": 219.088631585275
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.603342962184875,
+          "bias": -5.894640231092437,
+          "rmse": 38.21201015321269
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 268.69314812664936,
+          "bias_mw": -17.24617784598863
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 401.0040122100012,
+          "bias_mw": -25.735304483501505
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1149.317290388007,
+          "bias_mw": -112.36587473544981
+        }
+      },
+      "common_without_diagnostics": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 78.63129503446116,
+          "bias": -29.443289082080202,
+          "rmse": 219.088631585275
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.603342962184875,
+          "bias": -5.894640231092437,
+          "rmse": 38.21201015321269
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 268.69314812664936,
+          "bias_mw": -17.24617784598863
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 401.0040122100012,
+          "bias_mw": -25.735304483501505
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1149.317290388007,
+          "bias_mw": -112.36587473544981
+        }
+      }
+    }
+  },
+  "reference_sha256": "c25388d4f4a1e6d9189e55077d70bbe0b52bc41f7d37172897422112e6242998",
+  "swedish_demand": {
+    "source": "ENTSO-E A65 realized zonal load",
+    "role": "retrospective_demand_allocation",
+    "max_national_difference_mw": 3.410605131648481e-12,
+    "swedish_load_mwh": 2109742.75,
+    "mean_absolute_reallocation_mw": {
+      "SE1": 118.47277504815955,
+      "SE2": 143.32584609116756,
+      "SE3": 179.8459290674475,
+      "SE4": 81.1093716016686
+    },
+    "reallocated_mwh": 43911.32943190924,
+    "registry_sha256": "86b2f96c573e659960b2c2186fd83dc0d8e1e7b9afb63e4ac239ffc6c14935b0",
+    "source_receipt_sha256": "c0737ea90e55d060a8cc7b55ddd170fc8634ce185c8ea057ba8b0c03031944f9",
+    "source_files": 36
+  },
+  "run_sha256": {
+    "settlement_shares": "691e4ac181e8963dd9ddceb269991a54420cfe12d41d32eda16751bac1f66c55",
+    "observed_load": "ba403e05feb4b8381f42ef92e7fe8d6fb3be80b2349abd6c42503d0c74a7c48f"
+  },
+  "cases": {
+    "settlement_shares/control": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 11.661341700004414,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 10415,
+        "min_slack_mw": -2910.650583139771,
+        "binding_rows": 2475,
+        "swl_mode": "zero_for_position_diagnostic_only"
+      },
+      "audited_balance_max_mw": 3.092281986027956e-11,
+      "projection_imbalance_max_mw": 1.1683215612526965,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 77.7257890820802,
+          "bias": -30.880326989348372,
+          "rmse": 218.8076682189025
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.88434786414566,
+          "bias": -5.8113384103641454,
+          "rmse": 38.24221187155342
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 49.55578373015872,
+          "bias": -4.345203373015874,
+          "rmse": 56.24776945775907
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 26.851799107142856,
+          "bias": -6.540123511904762,
+          "rmse": 46.465253472384894
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 265.58947762238176,
+          "bias_mw": -17.174704917144116
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 396.3716515895677,
+          "bias_mw": -25.62861777118351
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1150.0033824613188,
+          "bias_mw": -120.17167304807151
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 919.7066181934578,
+          "bias_mw": 42.8294364767402
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 590.2138022582517,
+            "bias": -192.91653711885206,
+            "rmse": 775.2329428062511
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 35.97180493293319,
+              "bias": 30.2087392250326,
+              "rmse": 42.843769387204425
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 803.5524731321622,
+              "bias": -423.11224792840454,
+              "rmse": 908.0328221802965
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 762.1599824115508,
+              "bias": -700.1163990198071,
+              "rmse": 844.0344127312836
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 934.6568134129534,
+              "bias": -809.4865486970584,
+              "rmse": 1023.7523468453252
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 334.5104590652855,
+              "bias": -303.3399296806145,
+              "rmse": 368.70734311659936
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 688.9422655100083,
+              "bias": 20.401572552292215,
+              "rmse": 932.8812355114109
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 544.6022976779195,
+              "bias": -204.85191978229597,
+              "rmse": 780.3940576330665
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 206.8330903203251,
+              "bias": -21.096551963452544,
+              "rmse": 207.86810406595157
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 504.408048628037,
+              "bias": 374.95413672513143,
+              "rmse": 624.0999288513345
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 646.2575669435195,
+              "bias": -249.56576235364795,
+              "rmse": 779.0566594219682
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 836.0666300095147,
+              "bias": -100.17988553575354,
+              "rmse": 1029.7558460248724
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 784.6041950548121,
+              "bias": 71.18635103235374,
+              "rmse": 953.8068958378218
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 268.6567760659272,
+              "bias": -171.73976598716277,
+              "rmse": 317.0081404892737
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 266.8234427325939,
+              "bias": -168.4385755109723,
+              "rmse": 315.1720503562436
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/retain_external": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.28288579999935,
+        "max_balance_error_mw": 7.512426236644387e-10,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -2.3646862246096134e-11,
+        "binding_rows": 8016,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 7.516973710153252e-10,
+      "projection_imbalance_max_mw": 1.1441891930322754,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 76.63788420011227,
+          "bias": -31.63085849087458,
+          "rmse": 218.54152027558195
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.133468555653494,
+          "bias": -6.625449683733769,
+          "rmse": 37.57520021497823
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 46.62904297106995,
+          "bias": -6.713767159954895,
+          "rmse": 53.56902950175869
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 25.575304282706174,
+          "bias": -7.924112676633122,
+          "rmse": 45.53074691103516
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 256.5071831179409,
+          "bias_mw": -17.15434937204454
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 382.8169011860583,
+          "bias_mw": -25.598238406914138
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1102.6872092752071,
+          "bias_mw": -72.81386140585076
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 685.5237564769542,
+          "bias_mw": 48.32556594257844
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 420.90102846048154,
+            "bias": -22.10620075186098,
+            "rmse": 608.806905748384
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 26.263061079757467,
+              "bias": 23.139579345774525,
+              "rmse": 32.75123305321858
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 442.374066424988,
+              "bias": 105.59992721584906,
+              "rmse": 577.0636772338319
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 313.6098391246854,
+              "bias": -300.37699861451097,
+              "rmse": 367.86719367821604
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 538.6077301166744,
+              "bias": -535.8184411886289,
+              "rmse": 591.0523411577565
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 171.41558095956856,
+              "bias": -171.1608115769821,
+              "rmse": 185.62648119959897
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 580.559595261749,
+              "bias": 21.03595535181592,
+              "rmse": 810.9170597933391
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 504.85381606905804,
+              "bias": -151.003154827501,
+              "rmse": 746.9906754361904
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 207.94801693194066,
+              "bias": 0.895784789083534,
+              "rmse": 208.7744615986805
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 178.10270433924285,
+              "bias": 134.82219898904572,
+              "rmse": 244.37858570062485
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 659.4988339935189,
+              "bias": 336.93971070309556,
+              "rmse": 804.1219526011281
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 782.6253371591416,
+              "bias": 5.580230406223082,
+              "rmse": 1030.783073139117
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 644.9537600654535,
+              "bias": 265.0716103844036,
+              "rmse": 752.6842922209198
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 412.77217357216233,
+              "bias": -267.15721567308356,
+              "rmse": 491.81338368876
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 411.5126497626385,
+              "bias": -263.85602519689303,
+              "rmse": 490.051125286298
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/nordic_only": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.600781500004814,
+        "max_balance_error_mw": 4.729372449219227e-10,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -2.1827872842550278e-11,
+        "binding_rows": 10581,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 4.743014869745821e-10,
+      "projection_imbalance_max_mw": 1.14625700540887,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 76.67816086302861,
+          "bias": -31.56354791955236,
+          "rmse": 218.55338942384353
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.183818182529425,
+          "bias": -6.749404984202597,
+          "rmse": 37.53229363031676
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 46.63532680524976,
+          "bias": -6.655302853787583,
+          "rmse": 53.54764358890778
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 25.660898648395257,
+          "bias": -8.13483668743013,
+          "rmse": 45.47054523538271
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 258.60964572811054,
+          "bias_mw": -17.154349545399242
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 385.954693722914,
+          "bias_mw": -25.598238665635076
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1124.6653451672912,
+          "bias_mw": -79.57448496285478
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 724.8365072108942,
+          "bias_mw": 62.66676884825772
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 496.332616249521,
+            "bias": -5.516026679932753,
+            "rmse": 688.1485597402101
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 25.68789187732028,
+              "bias": 22.48215938194832,
+              "rmse": 32.288760428721126
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 529.6182250243443,
+              "bias": 180.3717187336409,
+              "rmse": 659.8380362893273
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 316.36310417330196,
+              "bias": -305.42384958965454,
+              "rmse": 371.58691637547037
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 525.7542121809512,
+              "bias": -521.8714134160778,
+              "rmse": 578.8242940911247
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 169.05750176228148,
+              "bias": -168.57156949878814,
+              "rmse": 184.14662952300478
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 577.9330734744931,
+              "bias": -84.36962505597215,
+              "rmse": 815.3249576040239
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 530.2257143241526,
+              "bias": -115.20658785306387,
+              "rmse": 790.245714133547
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 683.3965567681356,
+              "bias": -2.847522968334477,
+              "rmse": 691.7489865132246
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 226.72700398291445,
+              "bias": 189.9286911594449,
+              "rmse": 286.92751817935095
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 646.2204216430715,
+              "bias": 317.8729028866593,
+              "rmse": 793.6242610778048
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 807.1498363752171,
+              "bias": -4.901092202341374,
+              "rmse": 1079.100264005173
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 917.8578534080682,
+              "bias": 426.34386826334594,
+              "rmse": 1046.3002056262444
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 458.5466066272517,
+              "bias": -190.90976783985596,
+              "rmse": 535.7294223757177
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 457.8454161510612,
+              "bias": -187.6085773636655,
+              "rmse": 534.4162347684941
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/water_control": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 11.150603400004911,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 12614,
+        "min_slack_mw": -3187.7818041984483,
+        "binding_rows": 2377,
+        "swl_mode": "zero_for_position_diagnostic_only"
+      },
+      "audited_balance_max_mw": 3.092281986027956e-11,
+      "projection_imbalance_max_mw": 1.123537730555654,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 74.14279487781954,
+          "bias": -29.699297854010027,
+          "rmse": 217.92732262187823
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.144897584033615,
+          "bias": -4.217556897759104,
+          "rmse": 35.864003068992496
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 40.51213045634921,
+          "bias": -0.4711458333333351,
+          "rmse": 48.033350322761855
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 25.59473363095238,
+          "bias": -3.83069494047619,
+          "rmse": 43.120896218302825
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 265.8412396610834,
+          "bias_mw": -17.26864759607506
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 396.74739051699527,
+          "bias_mw": -25.768821280827844
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1187.3166060625558,
+          "bias_mw": -154.52887242298118
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 938.6212620912136,
+          "bias_mw": -209.23582087548735
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 704.4109165986791,
+            "bias": 309.2100587583278,
+            "rmse": 1019.2438017235235
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 24.303484333213692,
+              "bias": -13.652985569345836,
+              "rmse": 29.380809178744624
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 1430.303032400437,
+              "bias": -1430.303032400437,
+              "rmse": 1552.0838701918701
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 356.05104782996466,
+              "bias": -245.363455236241,
+              "rmse": 420.0188348349196
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 418.0746641671985,
+              "bias": 415.1294639319552,
+              "rmse": 478.70122480557336
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 132.67973936875592,
+              "bias": 131.4346512374734,
+              "rmse": 154.98780951725837
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1291.9670401785716,
+              "bias": 1291.6511324404762,
+              "rmse": 1595.7045629419802
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1348.3019355456843,
+              "bias": 1297.5763256912203,
+              "rmse": 1693.8248834824087
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 206.92719406339288,
+              "bias": 193.83462595535713,
+              "rmse": 208.08109419632402
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 595.4850046815245,
+              "bias": 595.4850046815245,
+              "rmse": 647.617326648621
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 877.7662639500863,
+              "bias": 775.8841825002776,
+              "rmse": 1110.1656261694811
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 1012.5887363988708,
+              "bias": 734.8156422800341,
+              "rmse": 1288.7454696242212
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 758.4828562664486,
+              "bias": -35.97085041236112,
+              "rmse": 924.9439529928052
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 250.71268716019867,
+              "bias": -168.86888768291115,
+              "rmse": 300.0558875677609
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 248.79125858877012,
+              "bias": -165.56769720672068,
+              "rmse": 298.21987178829556
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/water_retain_external": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.894834199993056,
+        "max_balance_error_mw": 6.184563972055912e-10,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -1.5234036254696548e-11,
+        "binding_rows": 8014,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 6.18513240624452e-10,
+      "projection_imbalance_max_mw": 1.1298711443647846,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 71.62038462417465,
+          "bias": -29.932814314217143,
+          "rmse": 217.4670221860897
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 10.746728245180664,
+          "bias": -2.467406958431807,
+          "rmse": 21.99762244561562
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 32.024449551535085,
+          "bias": -2.6486611953804475,
+          "rmse": 40.38029215515661
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 14.717845754902365,
+          "bias": -0.8554400436197861,
+          "rmse": 22.258671159478414
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.506406201364,
+          "bias_mw": -17.543964510925203
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 393.26279917669194,
+          "bias_mw": -26.17971437186703
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1130.4978628695328,
+          "bias_mw": -100.7882896445232
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 792.1323235104114,
+          "bias_mw": -224.67442791986613
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 521.8329543403935,
+            "bias": 180.3108403106067,
+            "rmse": 851.0829536028516
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 20.56738284682215,
+              "bias": -5.395042345045364,
+              "rmse": 25.10217773673495
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 454.9441653971827,
+              "bias": -354.33478166218003,
+              "rmse": 606.935943506901
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 237.33546848083355,
+              "bias": 181.53474847036784,
+              "rmse": 311.5641798749618
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 289.2613232705996,
+              "bias": 278.44508772736884,
+              "rmse": 374.05553791031923
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 83.19447959062242,
+              "bias": 51.07470348528862,
+              "rmse": 104.30718321040476
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1175.0027188179065,
+              "bias": 1161.2326938861956,
+              "rmse": 1511.9115073106254
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1299.9761095833335,
+              "bias": 1299.9761095833335,
+              "rmse": 1660.4785523814016
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 208.93700761053194,
+              "bias": 193.31004332481766,
+              "rmse": 209.3183454381842
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 307.21043515780997,
+              "bias": 301.12579711062824,
+              "rmse": 386.9647722555925
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 852.5463936543352,
+              "bias": -576.0876191237346,
+              "rmse": 1070.2070912513675
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 763.7677359319483,
+              "bias": -524.6865783915588,
+              "rmse": 1101.9743377134077
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 569.2522317427954,
+              "bias": 157.53492166179876,
+              "rmse": 692.0427756405958
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 376.65505619164657,
+              "bias": -153.86666741493852,
+              "rmse": 457.9436934884179
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 376.4907704773608,
+              "bias": -150.56547693874805,
+              "rmse": 456.8382977160981
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/water_nordic_only": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.075437799998326,
+        "max_balance_error_mw": 5.100901034893468e-09,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -1.659827830735594e-11,
+        "binding_rows": 10672,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 5.100673661218025e-09,
+      "projection_imbalance_max_mw": 1.1356881797455571,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 71.68801647507095,
+          "bias": -30.097652724622154,
+          "rmse": 217.48958943641338
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 11.380135776717387,
+          "bias": -3.23523916246054,
+          "rmse": 22.449590201708908
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 32.21763721950876,
+          "bias": -3.421404182668754,
+          "rmse": 40.72420643348691
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 15.794638558514794,
+          "bias": -2.160754790468633,
+          "rmse": 23.013023348225623
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.9194747535848,
+          "bias_mw": -17.47114794141069
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 393.8792778784289,
+          "bias_mw": -26.071040245023152
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1152.6114534523476,
+          "bias_mw": -104.114768449538
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 806.0925341700397,
+          "bias_mw": -242.37463765325435
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 582.2516510012833,
+            "bias": 223.9906042072054,
+            "rmse": 889.0922200046724
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 20.380420015172316,
+              "bias": -5.333934301840549,
+              "rmse": 24.88450533151988
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 421.02676613856136,
+              "bias": -318.1474130654936,
+              "rmse": 559.7568087000618
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 221.05023096150748,
+              "bias": 164.42736934615763,
+              "rmse": 288.1492416544161
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 284.88546054164925,
+              "bias": 274.6992884322141,
+              "rmse": 371.10431217658464
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 80.69487388493087,
+              "bias": 47.849822053233666,
+              "rmse": 101.66748124731642
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1100.0405756481584,
+              "bias": 984.8014287180756,
+              "rmse": 1404.202550955328
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1299.9761095833335,
+              "bias": 1299.9761095833335,
+              "rmse": 1660.4785523814016
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 687.3147632731076,
+              "bias": 640.1164925887309,
+              "rmse": 690.7071238857598
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 377.6431280008454,
+              "bias": 372.11332560946374,
+              "rmse": 443.58138751549654
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 851.4448089826265,
+              "bias": -589.3695995763339,
+              "rmse": 1084.3342145741306
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 817.3193355414538,
+              "bias": -524.7635795617758,
+              "rmse": 1191.0110199884502
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 825.2433394440535,
+              "bias": 341.51794066069954,
+              "rmse": 971.4347985646307
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 415.2515270037951,
+              "bias": -139.57321714007782,
+              "rmse": 488.5427005544315
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 414.7622412895094,
+              "bias": -136.27202666388735,
+              "rmse": 487.39174502406615
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/blocks_control": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 13.28599239999312,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 9137,
+        "min_slack_mw": -3085.8875242415625,
+        "binding_rows": 2381,
+        "swl_mode": "zero_for_position_diagnostic_only"
+      },
+      "audited_balance_max_mw": 3.092281986027956e-11,
+      "projection_imbalance_max_mw": 1.0966073465406225,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 76.32984437656641,
+          "bias": -33.09846013471178,
+          "rmse": 218.35600841132418
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.498094012605044,
+          "bias": -5.30622531512605,
+          "rmse": 37.56703482728755
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 46.865867807539686,
+          "bias": -9.88822544642857,
+          "rmse": 53.06367547778618
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 26.19516755952381,
+          "bias": -5.68143125,
+          "rmse": 45.5192909979816
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 262.0558719364389,
+          "bias_mw": -17.171023105912607
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 391.0979684829522,
+          "bias_mw": -25.623122900669063
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1166.8556959620262,
+          "bias_mw": -137.9908352952989
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 717.1930836919388,
+          "bias_mw": 6.096748012089623
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 618.0465670713922,
+            "bias": -9.924787944069418,
+            "rmse": 917.9947595540378
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 22.170609117503986,
+              "bias": -7.345799624344575,
+              "rmse": 26.41935446527141
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 1391.5138663177436,
+              "bias": -1177.6686029504144,
+              "rmse": 1502.1442001413507
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 393.47028873346096,
+              "bias": -229.20193897883252,
+              "rmse": 431.65556573042574
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 278.99580170953544,
+              "bias": 249.67358575301378,
+              "rmse": 356.3186031962498
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 87.59020407408181,
+              "bias": 70.05364382680622,
+              "rmse": 109.41433740002707
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1076.6877908828908,
+              "bias": 969.4912205625911,
+              "rmse": 1400.4350251614956
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1036.210841565776,
+              "bias": -807.719512016561,
+              "rmse": 1310.327704714506
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 203.82221742617392,
+              "bias": -109.7548163133409,
+              "rmse": 205.9618613081899
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 313.327108024889,
+              "bias": 258.88472956639964,
+              "rmse": 342.09612608013657
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 786.4052553313393,
+              "bias": 428.3258716460327,
+              "rmse": 992.125504137315
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 1073.234764350692,
+              "bias": 378.55745056005696,
+              "rmse": 1364.757581354349
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 753.1300573226215,
+              "bias": -142.3932873602399,
+              "rmse": 919.6048704846304
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 240.28334975909985,
+              "bias": -148.6506473755127,
+              "rmse": 294.02080557854555
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 238.47855844683752,
+              "bias": -145.34945689932223,
+              "rmse": 292.4265572413987
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/blocks_retain_external": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 19.18839690000459,
+        "max_balance_error_mw": 1.0368239600211382e-09,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -3.637978807091713e-12,
+        "binding_rows": 7123,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 1.0377334547229111e-09,
+      "projection_imbalance_max_mw": 1.11310287901307,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 73.26600938232426,
+          "bias": -33.04441792714497,
+          "rmse": 217.70517796399346
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 12.143933584250506,
+          "bias": -2.9969874356262767,
+          "rmse": 24.228692985593952
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 37.14905709833267,
+          "bias": -11.62602653750835,
+          "rmse": 44.11392143792259
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 17.0930948313211,
+          "bias": -1.7557268548503853,
+          "rmse": 25.899353885518767
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.40218050687577,
+          "bias_mw": -17.169143609998816
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 393.1072489163772,
+          "bias_mw": -25.620317871831542
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1146.571781706874,
+          "bias_mw": -101.46785801966546
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 657.5856781039741,
+          "bias_mw": -113.76214357095596
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 542.5431778565172,
+            "bias": 211.25288575250187,
+            "rmse": 843.6525944939672
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 21.004945412172134,
+              "bias": -4.161320368724737,
+              "rmse": 25.85778681714034
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 536.7936228206999,
+              "bias": 467.2145876110914,
+              "rmse": 661.1202679687284
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 198.7264982984683,
+              "bias": 147.8523016380991,
+              "rmse": 263.38865225361707
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 261.89410886402374,
+              "bias": 227.35382606900458,
+              "rmse": 363.2045079992471
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 80.21631877683724,
+              "bias": 51.12989943637688,
+              "rmse": 103.94701044617588
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1267.1531276793412,
+              "bias": 1035.9144803772006,
+              "rmse": 1509.5408228793956
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1057.9228598210143,
+              "bias": 666.5077015986232,
+              "rmse": 1416.2916369702193
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 205.64895437747268,
+              "bias": 179.22314619450907,
+              "rmse": 207.12810517643848
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 508.5559775521031,
+              "bias": 505.3836191071335,
+              "rmse": 559.4449522401504
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 762.2996307607377,
+              "bias": -338.7851533161246,
+              "rmse": 968.1681493810656
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 970.3511235607713,
+              "bias": -775.9765185311282,
+              "rmse": 1319.8559571307776
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 639.9509663545641,
+              "bias": 373.37805921396165,
+              "rmse": 755.8479835716589
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 385.02173060033664,
+              "bias": -281.5992954779825,
+              "rmse": 475.8043185978162
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 384.0288734574795,
+              "bias": -278.29810500179207,
+              "rmse": 473.8897890775923
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "settlement_shares/blocks_nordic_only": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 19.388141300005373,
+        "max_balance_error_mw": 1.862645149230957e-09,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.67389901,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -8.640199666842818e-12,
+        "binding_rows": 9800,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 1.862645149230957e-09,
+      "projection_imbalance_max_mw": 1.1192954822375043,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 73.32809388291506,
+          "bias": -33.00583820163461,
+          "rmse": 217.72649024549364
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 12.227429922809765,
+          "bias": -3.2363721911162315,
+          "rmse": 24.34532529346952
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 37.292286270503695,
+          "bias": -11.674605133057458,
+          "rmse": 44.350718732592036
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 17.235038606871836,
+          "bias": -2.162680939183309,
+          "rmse": 26.084622700746266
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.02581379463084,
+          "bias_mw": -17.173381445948106
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 392.5455453906685,
+          "bias_mw": -25.62664257408774
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1167.027794253637,
+          "bias_mw": -91.7443699728046
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 651.5603816065382,
+          "bias_mw": -112.23507132914976
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 614.6461254611754,
+            "bias": 259.19805432733966,
+            "rmse": 895.6701008054381
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 21.045040126835612,
+              "bias": -4.151913191544482,
+              "rmse": 25.94033964631242
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 617.4844701335717,
+              "bias": 555.9478963157651,
+              "rmse": 763.7689704794649
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 207.56316209068714,
+              "bias": 158.50333216150375,
+              "rmse": 278.7740600855798
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 257.7872284507971,
+              "bias": 225.71037406365056,
+              "rmse": 364.44477473444573
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 81.73298899155323,
+              "bias": 53.0928334291273,
+              "rmse": 105.7493200026204
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1241.3796600580285,
+              "bias": 758.5899195151551,
+              "rmse": 1445.7519642433547
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1081.9366066805953,
+              "bias": 644.9606774676332,
+              "rmse": 1438.860382289927
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 665.1451397272832,
+              "bias": 596.4415844523244,
+              "rmse": 675.2395364824533
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 525.73288799409,
+              "bias": 525.0153496271695,
+              "rmse": 575.602662737897
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 727.9192498659004,
+              "bias": -300.5538823507669,
+              "rmse": 937.6024403289706
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 978.7737911119204,
+              "bias": -716.6989230801246,
+              "rmse": 1349.9471341463573
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 969.2532803028421,
+              "bias": 613.5194035181837,
+              "rmse": 1082.4624350188637
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 423.91615471004565,
+              "bias": -170.3397178528428,
+              "rmse": 500.19908803592324
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 423.1934544873121,
+              "bias": -167.0385273766523,
+              "rmse": 498.80119523622204
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/control": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 11.330800600000657,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 10463,
+        "min_slack_mw": -3242.9100731504595,
+        "binding_rows": 2475,
+        "swl_mode": "zero_for_position_diagnostic_only"
+      },
+      "audited_balance_max_mw": 3.092281986027956e-11,
+      "projection_imbalance_max_mw": 1.169153546459711,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 77.7257890820802,
+          "bias": -30.880326989348372,
+          "rmse": 218.8076682189025
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.88434786414566,
+          "bias": -5.8113384103641454,
+          "rmse": 38.24221187155342
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 49.55578373015872,
+          "bias": -4.345203373015874,
+          "rmse": 56.24776945775907
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 26.851799107142856,
+          "bias": -6.540123511904762,
+          "rmse": 46.465253472384894
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 265.5894776223817,
+          "bias_mw": -17.174704917144116
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 396.3716515895677,
+          "bias_mw": -25.62861777118351
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1149.9539049480913,
+          "bias_mw": -120.17167304807151
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 932.6403549866484,
+          "bias_mw": 42.8294364767402
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 586.7091214944788,
+            "bias": -184.3913711050002,
+            "rmse": 772.2434560959169
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 36.040886446897716,
+              "bias": 30.316859362526106,
+              "rmse": 42.93471112663636
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 802.2315953350944,
+              "bias": -419.0664720924595,
+              "rmse": 905.4659968685149
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 760.6327655207659,
+              "bias": -697.5663954665002,
+              "rmse": 842.1850427978045
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 938.1877088522742,
+              "bias": -817.8012153913899,
+              "rmse": 1029.1092054394378
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 333.52608167401905,
+              "bias": -301.5130104643534,
+              "rmse": 367.2293745893765
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 688.9422655100083,
+              "bias": 20.401572552292215,
+              "rmse": 932.8812355114109
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 544.6022976779195,
+              "bias": -204.85191978229597,
+              "rmse": 780.3940576330665
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 206.8330903203251,
+              "bias": -21.096551963452544,
+              "rmse": 207.86810406595157
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 504.4127924182528,
+              "bias": 374.31834246286553,
+              "rmse": 623.9324730223248
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 631.0889498781021,
+              "bias": -173.37150817505778,
+              "rmse": 752.8421016648296
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 831.5184426615566,
+              "bias": -19.241995893831408,
+              "rmse": 1027.6366581795705
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 762.4925816385304,
+              "bias": 16.7758415916541,
+              "rmse": 947.0042727915863
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 268.6567760659272,
+              "bias": -171.73976598716277,
+              "rmse": 317.0081404892737
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 266.8234427325939,
+              "bias": -168.4385755109723,
+              "rmse": 315.1720503562436
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/retain_external": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.387880800000858,
+        "max_balance_error_mw": 1.127773430198431e-09,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -1.830358087318018e-11,
+        "binding_rows": 8042,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 1.1282281775493175e-09,
+      "projection_imbalance_max_mw": 1.1454309144081662,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 76.64009339633098,
+          "bias": -31.633376556453445,
+          "rmse": 218.5412629671347
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.10721884467722,
+          "bias": -6.63778321398754,
+          "rmse": 37.557543481267196
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 46.634753395919354,
+          "bias": -6.745490773242564,
+          "rmse": 53.57624667227021
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 25.53067977404652,
+          "bias": -7.945079678064535,
+          "rmse": 45.50597429167314
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 256.38647584301066,
+          "bias_mw": -17.15388427976874
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 382.6367532088299,
+          "bias_mw": -25.597544286093687
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1103.1629015529768,
+          "bias_mw": -72.32650113000709
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 693.8750143765556,
+          "bias_mw": 44.94718926084188
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 414.84727775185536,
+            "bias": -25.793991030180763,
+            "rmse": 599.1276973302871
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 26.267790230076333,
+              "bias": 23.356214382328865,
+              "rmse": 32.69970440235698
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 448.3334842635927,
+              "bias": 119.15179510345409,
+              "rmse": 586.9788552079211
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 313.15554901060034,
+              "bias": -301.8794928941363,
+              "rmse": 365.99453224549023
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 551.3203786994918,
+              "bias": -549.6354155204225,
+              "rmse": 599.6934495051213
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 173.19379375394675,
+              "bias": -173.016577209231,
+              "rmse": 186.66268415505795
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 580.5151856164446,
+              "bias": 32.62037589209937,
+              "rmse": 810.1628410016915
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 503.6216295271603,
+              "bias": -151.67177528437844,
+              "rmse": 745.7468491142255
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 207.78202764977453,
+              "bias": 0.7297955069173716,
+              "rmse": 208.65766470320614
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 176.20196016497766,
+              "bias": 132.6746998317154,
+              "rmse": 240.6516010110024
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 644.7570135492666,
+              "bias": 367.13499075217305,
+              "rmse": 791.7100878475511
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 749.0580706699186,
+              "bias": 16.593504839309226,
+              "rmse": 995.3939259146393
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 603.9604498870145,
+              "bias": 174.41399223800158,
+              "rmse": 708.406662688718
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 409.1616009096678,
+              "bias": -272.0915147623355,
+              "rmse": 491.23300375902306
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 407.8758866239535,
+              "bias": -268.79032428614505,
+              "rmse": 489.43454209481325
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/nordic_only": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 18.34451550000813,
+        "max_balance_error_mw": 7.876224117353559e-10,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -3.2741809263825417e-11,
+        "binding_rows": 10573,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 7.889866537880152e-10,
+      "projection_imbalance_max_mw": 1.1475256935979132,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 76.67081281271223,
+          "bias": -31.5756184417156,
+          "rmse": 218.54851882640497
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.162465877710474,
+          "bias": -6.7540808956552105,
+          "rmse": 37.51598304053341
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 46.64526089318931,
+          "bias": -6.702483906184987,
+          "rmse": 53.55517635408033
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 25.624599730203045,
+          "bias": -8.142785736899572,
+          "rmse": 45.44765720243401
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 258.5183077946214,
+          "bias_mw": -17.153871505120446
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 385.81837763118057,
+          "bias_mw": -25.59752522073866
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1125.2365405834666,
+          "bias_mw": -78.68958941694903
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 732.5207429568391,
+          "bias_mw": 59.70069984994214
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 488.8071151532283,
+            "bias": -13.281239022464685,
+            "rmse": 678.5524495252521
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 25.607924008978443,
+              "bias": 22.53710844587409,
+              "rmse": 32.1507596239852
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 526.5315210078595,
+              "bias": 169.17458438313412,
+              "rmse": 659.9947524480461
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 316.7633205920702,
+              "bias": -307.49628827120546,
+              "rmse": 370.0038925343595
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 534.2138946213533,
+              "bias": -531.405469096756,
+              "rmse": 584.668516196837
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 170.05573985914216,
+              "bias": -169.31246679817897,
+              "rmse": 184.34730239762098
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 581.4530819080533,
+              "bias": -79.90059547235248,
+              "rmse": 823.3934501818304
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 525.7943501156518,
+              "bias": -123.71553380435795,
+              "rmse": 784.0299705170703
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 681.8444527485384,
+              "bias": -6.804556921592253,
+              "rmse": 690.7096849820381
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 223.3224597210706,
+              "bias": 185.45366441387944,
+              "rmse": 283.2187677375788
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 627.4812269384416,
+              "bias": 351.30673566735675,
+              "rmse": 780.5674513719872
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 781.973840113383,
+              "bias": 17.941194995312653,
+              "rmse": 1061.4644579675867
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 870.6435702041979,
+              "bias": 312.8467541893099,
+              "rmse": 994.9298692800983
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 453.5068163943324,
+              "bias": -195.5055463019704,
+              "rmse": 530.5582755128102
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 452.58181639433235,
+              "bias": -192.2043558257799,
+              "rmse": 529.2022530342857
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/water_control": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 11.254974099996616,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 12633,
+        "min_slack_mw": -3490.9434349510375,
+        "binding_rows": 2377,
+        "swl_mode": "zero_for_position_diagnostic_only"
+      },
+      "audited_balance_max_mw": 3.092281986027956e-11,
+      "projection_imbalance_max_mw": 1.1243697157632369,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 74.13935698621555,
+          "bias": -29.698523652882205,
+          "rmse": 217.92508652555597
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.119673494397762,
+          "bias": -4.228327205882353,
+          "rmse": 35.84559639322611
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 40.48113963293651,
+          "bias": -0.48879836309523966,
+          "rmse": 47.98960419405316
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 25.55185267857143,
+          "bias": -3.8490044642857137,
+          "rmse": 43.09486977101053
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 265.8465446976806,
+          "bias_mw": -17.26864759607506
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 396.7553079487545,
+          "bias_mw": -25.76882128082784
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1187.3166060625558,
+          "bias_mw": -154.5288724229812
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 948.4479489936147,
+          "bias_mw": -209.23582087548735
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 705.0841423930214,
+            "bias": 317.22158171117985,
+            "rmse": 1022.2611526302082
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 24.278766486591397,
+              "bias": -13.54709620883692,
+              "rmse": 29.345546638657076
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 1426.729725723917,
+              "bias": -1426.729725723917,
+              "rmse": 1547.1455922090217
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 354.51576537874973,
+              "bias": -243.531575307101,
+              "rmse": 418.04255503117787
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 410.3590942150901,
+              "bias": 407.43244265802656,
+              "rmse": 472.29002493819075
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 134.30179037071824,
+              "bias": 133.05301885738493,
+              "rmse": 155.8840796573453
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1291.9670401785716,
+              "bias": 1291.6511324404762,
+              "rmse": 1595.7045629419802
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1348.3019355456843,
+              "bias": 1297.5763256912203,
+              "rmse": 1693.8248834824087
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 206.92719406339288,
+              "bias": 193.83462595535713,
+              "rmse": 208.08109419632402
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 594.9335186982295,
+              "bias": 594.9335186982295,
+              "rmse": 646.9998794826381
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 909.7209012044295,
+              "bias": 846.9209560695992,
+              "rmse": 1138.4141651409473
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 1029.296196637662,
+              "bias": 815.44671725678,
+              "rmse": 1309.5346580283892
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 729.6777802132207,
+              "bias": -90.38135985306077,
+              "rmse": 914.0493574623964
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 250.71268716019864,
+              "bias": -168.86888768291115,
+              "rmse": 300.0558875677609
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 248.7912585887701,
+              "bias": -165.56769720672068,
+              "rmse": 298.21987178829556
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/water_retain_external": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.105015599998296,
+        "max_balance_error_mw": 7.130438461899757e-10,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -1.0913936421275139e-11,
+        "binding_rows": 8028,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 7.125890988390893e-10,
+      "projection_imbalance_max_mw": 1.1306870997449323,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 71.60817268348603,
+          "bias": -29.913018905375765,
+          "rmse": 217.46316687823438
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 10.740478686870578,
+          "bias": -2.463609684750428,
+          "rmse": 21.99302959214996
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 32.004228835586154,
+          "bias": -2.6195378453606746,
+          "rmse": 40.34810463601748
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 14.707221505775221,
+          "bias": -0.8489846783614418,
+          "rmse": 22.250954346590625
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.64170237325425,
+          "bias_mw": -17.542872312517662
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 393.46472016038456,
+          "bias_mw": -26.17808433478795
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1132.5148471805896,
+          "bias_mw": -100.0324990931416
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 797.1855756287838,
+          "bias_mw": -227.6707192371169
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 511.98620609119513,
+            "bias": 180.20135187747132,
+            "rmse": 836.4797045608927
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 20.683251989618164,
+              "bias": -5.234397740901801,
+              "rmse": 25.19830913021156
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 449.47346618015547,
+              "bias": -349.98556867964976,
+              "rmse": 598.2300252743233
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 237.79590567429187,
+              "bias": 184.78318837103865,
+              "rmse": 313.1513006015229
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 283.30006512464234,
+              "bias": 271.3560558637359,
+              "rmse": 367.88051945862696
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 83.37403139087928,
+              "bias": 51.23422459967254,
+              "rmse": 104.3007457480105
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1174.856379426636,
+              "bias": 1160.6968990342427,
+              "rmse": 1511.6578397225492
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1299.9761095833335,
+              "bias": 1299.9761095833335,
+              "rmse": 1660.4785523814016
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 208.9344826766991,
+              "bias": 193.3075183909848,
+              "rmse": 209.3174959757992
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 306.1245761669398,
+              "bias": 299.97320612080375,
+              "rmse": 386.01407920029527
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 823.0672449498938,
+              "bias": -537.5696964977194,
+              "rmse": 1033.1924549298321
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 708.8646703222358,
+              "bias": -481.05818579426756,
+              "rmse": 1022.836385488333
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 547.384289609016,
+              "bias": 74.93686927838297,
+              "rmse": 666.9234779020414
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 374.32823111246284,
+              "bias": -150.6611906553238,
+              "rmse": 455.53124537410315
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 374.2568025410343,
+              "bias": -147.3600001791333,
+              "rmse": 454.44622147794684
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/water_nordic_only": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 17.217038199989474,
+        "max_balance_error_mw": 1.6897047316888347e-08,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -2.1827872842550278e-11,
+        "binding_rows": 10651,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 1.6896819943212904e-08,
+      "projection_imbalance_max_mw": 1.1364761349844628,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 71.6812565968799,
+          "bias": -30.08305373416093,
+          "rmse": 217.48788429327908
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 11.387777093771216,
+          "bias": -3.2185446977307577,
+          "rmse": 22.46394768509455
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 32.205229600943376,
+          "bias": -3.3878173719927593,
+          "rmse": 40.71011456627062
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 15.807628797506306,
+          "bias": -2.1323742004280017,
+          "rmse": 23.036828791345776
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 264.0837492255107,
+          "bias_mw": -17.470401678995124
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 394.1244471430389,
+          "bias_mw": -26.069926495543484
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1152.6448312788616,
+          "bias_mw": -104.62868563246754
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 811.368721826133,
+          "bias_mw": -245.08823588240097
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 572.5452631046919,
+            "bias": 223.45125077986472,
+            "rmse": 874.1051462947873
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 20.49472409858165,
+              "bias": -5.158799458437839,
+              "rmse": 24.97154549825926
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 417.1731861508238,
+              "bias": -313.96178339929213,
+              "rmse": 553.2593782266238
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 221.18486061492555,
+              "bias": 167.07693201562094,
+              "rmse": 289.3296262102502
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 279.76255026039973,
+              "bias": 267.7396491283268,
+              "rmse": 366.1841931977843
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 80.68721031471102,
+              "bias": 47.70495661128253,
+              "rmse": 101.6322200719855
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1099.9510845458028,
+              "bias": 984.0211796196603,
+              "rmse": 1404.2484678261853
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1299.9761095833335,
+              "bias": 1299.9761095833335,
+              "rmse": 1660.4785523814016
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 687.0924896873425,
+              "bias": 639.8920018792998,
+              "rmse": 690.6800532850635
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 376.7404811000485,
+              "bias": 371.2839940303391,
+              "rmse": 442.63145879076217
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 824.8873351768873,
+              "bias": -553.9842902956987,
+              "rmse": 1052.8721852601568
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 769.4569691557784,
+              "bias": -474.3479093596277,
+              "rmse": 1116.9877861331988
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 793.1361565676676,
+              "bias": 251.17296900357005,
+              "rmse": 935.7353686097883
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 411.24110780166103,
+              "bias": -129.12015543801684,
+              "rmse": 483.5712008734048
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 410.7720601826134,
+              "bias": -125.81896496182632,
+              "rmse": 482.4573097228108
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/blocks_control": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 13.400604599999497,
+        "max_balance_error_mw": 2.9103830456733704e-11,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 9182,
+        "min_slack_mw": -3363.9816620980773,
+        "binding_rows": 2381,
+        "swl_mode": "zero_for_position_diagnostic_only"
+      },
+      "audited_balance_max_mw": 3.092281986027956e-11,
+      "projection_imbalance_max_mw": 1.0958081578310157,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 76.3282572055138,
+          "bias": -33.10004730576441,
+          "rmse": 218.3555577092757
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 17.49776663165266,
+          "bias": -5.30622531512605,
+          "rmse": 37.565669598188904
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 46.86084176587301,
+          "bias": -9.893251488095238,
+          "rmse": 53.05780216285984
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 26.19461101190476,
+          "bias": -5.68143125,
+          "rmse": 45.517375564245214
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 262.0553946021809,
+          "bias_mw": -17.171023105912607
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 391.0972560917471,
+          "bias_mw": -25.623122900669067
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1166.8556959620262,
+          "bias_mw": -137.9951882494435
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 727.4492246382089,
+          "bias_mw": 6.096748012089625
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 617.5168604252559,
+            "bias": -1.446058165363528,
+            "rmse": 918.8468767887748
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 22.178384366524114,
+              "bias": -7.2328584174879405,
+              "rmse": 26.411447059139533
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 1388.905738335362,
+              "bias": -1173.6272482333748,
+              "rmse": 1497.6448388591054
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 392.12389380702615,
+              "bias": -226.75436154028444,
+              "rmse": 429.8593465613711
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 273.9609590888388,
+              "bias": 241.2294195968719,
+              "rmse": 351.30022729123175
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 88.00156051521961,
+              "bias": 71.82466571486299,
+              "rmse": 109.97598654145887
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1076.6877908828908,
+              "bias": 969.4912205625911,
+              "rmse": 1400.4350251614956
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1036.1520766848237,
+              "bias": -807.6607471356086,
+              "rmse": 1310.3247704823739
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 203.8222174261739,
+              "bias": -109.7548163133409,
+              "rmse": 205.9618613081899
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 312.7571357005315,
+              "bias": 258.264149776254,
+              "rmse": 341.43675575926363
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 797.5846264082893,
+              "bias": 504.1719134852094,
+              "rmse": 1009.7802153261081
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 1077.2686058195357,
+              "bias": 459.49976132088443,
+              "rmse": 1365.9143279934835
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 740.7593360678566,
+              "bias": -196.80379680093955,
+              "rmse": 919.1763148397104
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 240.28334975909985,
+              "bias": -148.6506473755127,
+              "rmse": 294.0208055785455
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 238.47855844683752,
+              "bias": -145.34945689932223,
+              "rmse": 292.4265572413987
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/blocks_retain_external": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 18.105949999997392,
+        "max_balance_error_mw": 1.4042598195374012e-09,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -7.503331289626658e-12,
+        "binding_rows": 7116,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 1.4038050721865147e-09,
+      "projection_imbalance_max_mw": 1.1136757464946925,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 73.24181336073208,
+          "bias": -33.00308143929312,
+          "rmse": 217.69950657938907
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 12.120045489039272,
+          "bias": -3.000970122176342,
+          "rmse": 24.203338626689884
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 37.089119217091294,
+          "bias": -11.5546355041896,
+          "rmse": 44.06326079357901
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 17.052485069462,
+          "bias": -1.7624974219854959,
+          "rmse": 25.85902152822143
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.56090733498155,
+          "bias_mw": -17.169474712353708
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 393.3441386732842,
+          "bias_mw": -25.620812021165328
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1147.3020162730936,
+          "bias_mw": -101.34231082119821
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 662.4304683145169,
+          "bias_mw": -116.82144922963411
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 530.9304903040232,
+            "bias": 210.66939705392798,
+            "rmse": 828.3937909569239
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 21.02796874709048,
+              "bias": -3.98575511101238,
+              "rmse": 25.888917464259393
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 539.7859668808157,
+              "bias": 470.8240544043486,
+              "rmse": 665.2364615379481
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 198.8558106311175,
+              "bias": 150.60853950422063,
+              "rmse": 264.38923400075265
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 255.90948933385928,
+              "bias": 218.66595402375458,
+              "rmse": 356.8968164525731
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 80.24241990910811,
+              "bias": 51.351123975796426,
+              "rmse": 103.79119732122994
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1261.0027322477213,
+              "bias": 1024.7701406054807,
+              "rmse": 1504.2466237596482
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1066.9910914972468,
+              "bias": 672.4887093699939,
+              "rmse": 1420.4697286327005
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 205.62426181984765,
+              "bias": 180.85547211008998,
+              "rmse": 207.13985740019
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 506.61516290758874,
+              "bias": 503.1852989508533,
+              "rmse": 558.2327911540534
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 724.1384400099201,
+              "bias": -294.17971796163397,
+              "rmse": 933.3333665838242
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 922.016162617683,
+              "bias": -738.0794760246507,
+              "rmse": 1257.67751896313
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 588.956377046281,
+              "bias": 291.5284207998945,
+              "rmse": 704.0518674589385
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 376.51068458336493,
+              "bias": -271.71618118741776,
+              "rmse": 469.30729257722834
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 375.6261607738411,
+              "bias": -268.41499071122723,
+              "rmse": 467.4287747750152
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    },
+    "observed_load/blocks_nordic_only": {
+      "diagnostics": {
+        "solve_and_verify_seconds": 16.72144280000066,
+        "max_balance_error_mw": 2.08092387765646e-09,
+        "unserved_mwh": 105289.04999999994,
+        "generation_mwh": 53915550.673898995,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "diagnostic_quarters": 0,
+        "violated_rows": 0,
+        "min_slack_mw": -5.5422333389287814e-12,
+        "binding_rows": 9788,
+        "swl_mode": "separate_lossless"
+      },
+      "audited_balance_max_mw": 2.08092387765646e-09,
+      "projection_imbalance_max_mw": 1.120369491351994,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 73.28373971008565,
+          "bias": -32.966031634299654,
+          "rmse": 217.71399705779723
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 12.197442888860179,
+          "bias": -3.2114046926614073,
+          "rmse": 24.28981289044997
+        },
+        "nordic_price_eur_per_mwh": {
+          "count": 8064,
+          "mae": 37.201740015083004,
+          "bias": -11.615742886692603,
+          "rmse": 44.26743910208781
+        },
+        "nordic_spread_eur_per_mwh": {
+          "count": 6720,
+          "mae": 17.18406064915754,
+          "bias": -2.1202361918101063,
+          "rmse": 25.99649573835416
+        },
+        "generation": {
+          "count": 197427,
+          "mae_mw": 263.1620045554611,
+          "bias_mw": -17.172923959551348
+        },
+        "generation_excluding_realised_output_proxies": {
+          "count": 132285,
+          "mae_mw": 392.74880149180194,
+          "bias_mw": -25.625959804560942
+        },
+        "free_commercial_exchange": {
+          "count": 18144,
+          "mae_mw": 1167.4834599526932,
+          "bias_mw": -92.5083768003408
+        },
+        "real_net_position": {
+          "count": 8064,
+          "mae_mw": 656.7477042209847,
+          "bias_mw": -114.66630737243813
+        },
+        "meters_mw": {
+          "quarterly": {
+            "count": 8064,
+            "mae": 602.4214281938931,
+            "bias": 254.86402128085325,
+            "rmse": 880.1432347249421
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 21.07469784031784,
+              "bias": -3.975327400850183,
+              "rmse": 25.985054020094235
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 608.8879572440599,
+              "bias": 548.2770461224959,
+              "rmse": 756.4266732311071
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 205.31892161989623,
+              "bias": 158.23295602666042,
+              "rmse": 276.92909629941346
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 253.5523821750841,
+              "bias": 217.75366183534754,
+              "rmse": 359.87016190431865
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 81.61533543794755,
+              "bias": 52.36621457305101,
+              "rmse": 105.403675035768
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 1242.207559523203,
+              "bias": 754.7356735614184,
+              "rmse": 1448.4543310101753
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 1079.9942285327343,
+              "bias": 633.8137165856699,
+              "rmse": 1433.8709229323376
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 663.8907902428432,
+              "bias": 594.0417350372738,
+              "rmse": 674.4093219899629
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 521.5696443222331,
+              "bias": 520.8872957735932,
+              "rmse": 572.5585357708133
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 710.1761261121977,
+              "bias": -268.7144498977667,
+              "rmse": 921.4787698078565
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 929.3864205039449,
+              "bias": -673.9425623748264,
+              "rmse": 1289.9818000146547
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 911.3830747722561,
+              "bias": 524.8922955281719,
+              "rmse": 1027.5356370268694
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 428.4934588816154,
+              "bias": -183.52515014224258,
+              "rmse": 505.778167608774
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 427.6159967541199,
+              "bias": -180.22395966605214,
+              "rmse": 504.31637168249506
+            }
+          }
+        }
+      },
+      "common_without_diagnostics": {
+        "identical_to": "all"
+      }
+    }
+  },
+  "max_control_deviation": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.6370904631912708e-11,
+    "simulated_exchange_mw": 1.546140993013978e-11
+  },
+  "diagnostic_union_utc": [],
+  "jao_reconciliation": {
+    "max_flow_residual_mw": 4.9993996640296245e-06,
+    "max_margin_excess_mw": 2.000000063162588e-05,
+    "checked_constraints": 81520,
+    "checked_directional_flows": 49728
+  },
+  "meter_evidence": {
+    "a11_receipt_sha256": "dccef960a1ac2f35ac68382b2368dfcf8be7839cecf88caf6ffb31328cb898bb",
+    "svk_receipt_sha256": "7cff0df323a9a380c363656330802e74c162316fb3640734524540657a3a61ea",
+    "energinet_sha256": {
+      "ProductionConsumptionSettlement-week-limit500": "fe837035655fb1925a88884dbfd1cc6d947b745f37a6f3185e99fa43da98d834"
+    },
+    "great_belt_native_hours_per_end": 168,
+    "svk_cross_check": {
+      "SE1--SE2": {
+        "common_quarters": 672,
+        "max_delta_mw": 0.005000000000109139,
+        "a11_missing_utc": []
+      },
+      "SE2--SE3": {
+        "common_quarters": 672,
+        "max_delta_mw": 0.005000000000109139,
+        "a11_missing_utc": []
+      },
+      "SE3--SE4": {
+        "common_quarters": 672,
+        "max_delta_mw": 0.004989999999907013,
+        "a11_missing_utc": []
+      }
+    },
+    "observations": {
+      "FI--NO4": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "NO1--SE3": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "NO3--SE2": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "NO4--SE1": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "NO4--SE2": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "DE-LU--NO2": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "DK1--NO2": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "NL--NO2": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "NO2--NO5": {
+        "source": "ENTSO-E A11",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "SE1--SE2": {
+        "source": "Svenska kraftnät",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "SE2--SE3": {
+        "source": "Svenska kraftnät",
+        "observed": 672,
+        "missing_utc": []
+      },
+      "SE3--SE4": {
+        "source": "Svenska kraftnät",
+        "observed": 672,
+        "missing_utc": []
+      }
+    }
+  },
+  "jao_meter_comparison_mw": {
+    "quarterly": {
+      "count": 8064,
+      "mae": 95.51472431237599,
+      "bias": 25.53217820176091,
+      "rmse": 162.56909217485594
+    },
+    "cuts": {
+      "FI--NO4": {
+        "count": 672,
+        "mae": 18.72763581547619,
+        "bias": 3.1050243333333327,
+        "rmse": 22.11697344907212
+      },
+      "NO1--SE3": {
+        "count": 672,
+        "mae": 88.30685038541667,
+        "bias": 47.60510737053572,
+        "rmse": 111.47052947463308
+      },
+      "NO3--SE2": {
+        "count": 672,
+        "mae": 47.0725350952381,
+        "bias": 13.873238595238096,
+        "rmse": 61.533096358645835
+      },
+      "NO4--SE1": {
+        "count": 672,
+        "mae": 68.68958529166667,
+        "bias": -11.33271625595238,
+        "rmse": 83.99434038485902
+      },
+      "NO4--SE2": {
+        "count": 672,
+        "mae": 28.875640586309526,
+        "bias": -12.157231583333331,
+        "rmse": 35.00958281428816
+      },
+      "DE-LU--NO2": {
+        "count": 672,
+        "mae": 105.23990279761905,
+        "bias": -24.218268065476174,
+        "rmse": 222.69642575083736
+      },
+      "DK1--NO2": {
+        "count": 672,
+        "mae": 120.17665810119048,
+        "bias": -11.47841398809526,
+        "rmse": 200.43668039601224
+      },
+      "NL--NO2": {
+        "count": 672,
+        "mae": 2.049122023809524,
+        "bias": -0.21055059523809525,
+        "rmse": 11.473098173398002
+      },
+      "NO2--NO5": {
+        "count": 672,
+        "mae": 129.35944291666667,
+        "bias": 122.48458198809524,
+        "rmse": 153.01295890436967
+      },
+      "SE1--SE2": {
+        "count": 672,
+        "mae": 168.99234343749998,
+        "bias": 61.0978234970238,
+        "rmse": 218.96942901691878
+      },
+      "SE2--SE3": {
+        "count": 672,
+        "mae": 219.18778444940472,
+        "bias": 1.667619241071439,
+        "rmse": 298.05282005493774
+      },
+      "SE3--SE4": {
+        "count": 672,
+        "mae": 149.49919084821425,
+        "bias": 115.94992388392859,
+        "rmse": 205.10090786328712
+      }
+    },
+    "great_belt": {
+      "west_mw": {
+        "count": 168,
+        "mae": 145.21411251488092,
+        "bias": 16.85467433035714,
+        "rmse": 190.83450416720203
+      },
+      "east_mw": {
+        "count": 168,
+        "mae": 145.13077918154764,
+        "bias": 20.155864806547616,
+        "rmse": 190.90658723846195
+      }
+    }
+  }
+}

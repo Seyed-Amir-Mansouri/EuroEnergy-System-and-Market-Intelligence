@@ -1,4 +1,4 @@
-"""Re-clear the audited March market with Nordic JAO constraints and unchanged European inputs."""
+"""Re-clear audited markets with Nordic JAO constraints and unchanged European inputs."""
 
 import argparse
 import json
@@ -10,7 +10,7 @@ import pandas as pd
 
 from euroenergy.clearing import Market
 from euroenergy.history import _load_prices
-from euroenergy.nordic_archive import CLOCK, DEFAULT, END, START
+from euroenergy.nordic_archive import DEFAULT, study_clock
 from euroenergy.nordic_domain import (
     AC, BORDERS, COORDS, GUARD, NordicRoutes, SWL, load_domain,
 )
@@ -26,26 +26,33 @@ CASES = tuple(prefix + case for prefix in ("", "water_", "blocks_") for case in 
 FILES = ("balance", "dispatch", "transfers", "net_positions", "projected_flows")
 
 
-def inputs(reference):
+def inputs(reference, *, window="march"):
+    clock = study_clock(window)
     root = Path(reference) / "joint"
     comparison = json.loads((root.parent / "comparison.json").read_bytes())
     summary = json.loads((root / "summary.json").read_bytes())
-    if (comparison["reference"] != "joint" or pd.Timestamp(summary["start"]) != START
-            or pd.Timestamp(summary["end_exclusive"]) != END or summary.get("flow_based_domain")
+    if window != "march":
+        from euroenergy.nordic_plan import NORDIC_SHA256
+
+        if (comparison["frozen_plan"]["window"] != window or comparison["frozen_plan"]["sha256"] != NORDIC_SHA256
+                or summary["price_panel"]["plan_sha256"] != NORDIC_SHA256):
+            raise ValueError("Unexpected Nordic plan or reference")
+    if (comparison["reference"] != "joint" or pd.Timestamp(summary["start"]) != clock[0]
+            or pd.Timestamp(summary["end_exclusive"]) != clock[-1]+pd.Timedelta(minutes=15) or summary.get("flow_based_domain")
             or len(summary["market_areas"]) != 47 or summary["market_corridors"] != 92
             or comparison["schema_version"] != 2 or comparison["quarters"] != 672):
-        raise ValueError("Expected the audited 47-area March experiment")
+        raise ValueError("Expected the audited 47-area experiment")
     hashes = comparison["results"]["joint"]["sha256"]
     for file in ("generation_dispatch.csv", "border_exchanges.csv", "zonal_clearing.csv", "summary.json",
                  "price_comparison.csv", "base_sources.json", "coverage.csv", "native_prices.csv"):
         if hashes[file] != _sha256(root / file):
-            raise ValueError(f"Different March reference export {file}")
-    _check_dispatch(root, summary, CLOCK)
+            raise ValueError(f"Different reference export {file}")
+    _check_dispatch(root, summary, clock)
 
     def table(name, key, attributes, values):
         rows = pd.read_csv(root / name, usecols=["utc_start", key, *attributes, *values], parse_dates=["utc_start"])
         metadata = rows[[key, *attributes]].drop_duplicates().set_index(key, verify_integrity=True)
-        wide = [rows.pivot(index="utc_start", columns=key, values=v).loc[CLOCK, metadata.index] for v in values]
+        wide = [rows.pivot(index="utc_start", columns=key, values=v).loc[clock, metadata.index] for v in values]
         if not np.isfinite(np.array(wide)).all():
             raise ValueError(f"Incomplete input {name}")
         return metadata, *wide
@@ -59,24 +66,25 @@ def inputs(reference):
     return demand, offers, available, borders, lo, hi
 
 
-def verified_archive(reference, data):
+def verified_archive(reference, data, *, window="march"):
     root = reference / "joint"
     summary = json.loads((root / "summary.json").read_bytes())
     start, end = [pd.Timestamp(summary[key]).strftime("%Y-%m-%dT%H:%MZ")
                   for key in ("calibration_start", "input_archive_end_exclusive")]
-    if pd.Timestamp(start) != START - pd.Timedelta(days=7) or pd.Timestamp(end) != END:
-        raise ValueError("Expected 16–29 March 2026 inputs")
-    inventory = verify_replay_sources(data, start, end)
+    clock = study_clock(window)
+    if pd.Timestamp(start) != clock[0]-pd.Timedelta(days=7) or pd.Timestamp(end) != clock[-1]+pd.Timedelta(minutes=15):
+        raise ValueError("Expected exact study and calibration weeks")
+    inventory = verify_replay_sources(data, start, end, separate_prices=window != "march")
     if (inventory != json.loads((root / "base_sources.json").read_bytes())
             or inventory["manifest_sha256"] != summary["market_input_manifest_sha256"]):
         raise ValueError("Reference archive changed")
     return market_folder(data, start, end)
 
 
-def water_offers(market_inputs, archive):
+def water_offers(market_inputs, archive, *, window="march", price_history=None):
     demand, offers, available, borders, lo, hi = market_inputs
-    calibration = CLOCK - pd.Timedelta(days=7)
-    prices = _load_prices(archive, calibration)
+    calibration = study_clock(window) - pd.Timedelta(days=7)
+    prices = _load_prices(archive, calibration) if window == "march" else price_history
     modified = offers.copy()
     norway = modified.loc[modified.country.eq("NO")].copy()
     medians = _reservoir_bids(norway, prices, calibration)
@@ -86,9 +94,9 @@ def water_offers(market_inputs, archive):
     return (demand, modified, available, borders, lo, hi), medians
 
 
-def reservoir_curve(generation, prices, capacity):
+def reservoir_curve(generation, prices, capacity, *, window="march"):
     """Match earlier quantity and price quantiles without assuming a plant production cost."""
-    calibration = CLOCK - pd.Timedelta(days=7)
+    calibration = study_clock(window) - pd.Timedelta(days=7)
     if (not generation.index.equals(calibration) or not prices.index.equals(calibration)
             or not np.isfinite(generation).all() or not np.isfinite(prices).all() or generation.lt(0.).any()
             or not np.isfinite(capacity) or capacity < generation.max()):
@@ -99,15 +107,21 @@ def reservoir_curve(generation, prices, capacity):
     return [(float(mw), float(price)) for mw, price in zip(np.diff(edges), bids, strict=True) if mw > 0.]
 
 
-def block_offers(market_inputs, archive, reference, data):
+def block_offers(market_inputs, archive, reference, data, *, window="march", price_history=None):
     from euroenergy.zonal_inputs import read_zonal_archive
 
     demand, offers, available, borders, lo, hi = market_inputs
-    calibration = CLOCK - pd.Timedelta(days=7)
-    prices = _load_prices(archive, calibration)
+    calibration = study_clock(window) - pd.Timedelta(days=7)
+    prices = _load_prices(archive, calibration) if window == "march" else price_history
     spec = json.loads((reference / "joint/summary.json").read_bytes())["zonal_reconstruction"]
-    actual, _, evidence = read_zonal_archive(data / "norway-market-march-2026.json",
-                                           data / "raw/entsoe/norway-20260316-20260330", calibration)
+    if window == "march":
+        registry, folder = data / "norway-market-march-2026.json", data / "raw/entsoe/norway-20260316-20260330"
+    else:
+        from euroenergy.nordic_plan import norwegian_archive
+
+        registry = data / "local/nordic-independent-2026" / window / "NO.json"
+        folder = norwegian_archive(data / "raw/nordic-independent" / window, window)
+    actual, _, evidence = read_zonal_archive(registry, folder, calibration)
     if any(evidence[key] != spec[key] for key in ("registry_sha256", "source_receipt_sha256")):
         raise ValueError("Norwegian calibration archive differs from the reference")
     modified, capacity = offers.copy(), available.copy()
@@ -117,7 +131,7 @@ def block_offers(market_inputs, archive, reference, data):
         if (prices[zone][1] != 15 or capacity[name].nunique() != 1
                 or modified.loc[name, "fuel"] != "Hydro water reservoir"):
             raise ValueError("Expected one fixed Norwegian reservoir capacity and native zonal prices")
-        curve = reservoir_curve(frame.B12, prices[zone][0], capacity[name].iat[0])
+        curve = reservoir_curve(frame.B12, prices[zone][0], capacity[name].iat[0], window=window)
         curves[zone] = curve
         for i, (mw, price) in enumerate(curve):
             key = f"{name}/block{i}"
@@ -140,7 +154,8 @@ def original_dispatch(dispatch, original):
     return totals[original]
 
 
-def solve(case, market_inputs, domain, monitors):
+def solve(case, market_inputs, domain, monitors, *, window="march"):
+    clock = study_clock(window)
     if case not in NETWORKS:
         raise ValueError("Unknown Nordic network case")
     demand, offers, available, borders, lower, upper = market_inputs
@@ -151,7 +166,9 @@ def solve(case, market_inputs, domain, monitors):
     balances, dispatch, trades, positions, flows = [], [], [], [], []
     binding, violations, min_slack, worst = 0, 0, np.inf, 0.
     started = perf_counter()
-    for i, t in enumerate(CLOCK):
+    if not all(x.index.equals(clock) for x in (demand, available, lower, upper)):
+        raise ValueError("Unmatched demand, offers or corridor limits")
+    for i, t in enumerate(clock):
         block = domain[t]
         lo, hi = lower.values[i], upper.values[i]
         if not control:
@@ -200,18 +217,19 @@ def solve(case, market_inputs, domain, monitors):
         "violated_rows": violations, "min_slack_mw": min_slack, "binding_rows": binding,
         "swl_mode": "zero_for_position_diagnostic_only" if control else "separate_lossless",
     }
-    frames = [balance, pd.DataFrame(dispatch, index=CLOCK, columns=offers.index),
-              pd.DataFrame(trades, index=CLOCK), pd.DataFrame(positions, index=CLOCK, columns=list(COORDS)),
-              pd.DataFrame(flows, index=CLOCK, columns=list(BORDERS))]
+    frames = [balance, pd.DataFrame(dispatch, index=clock, columns=offers.index),
+              pd.DataFrame(trades, index=clock), pd.DataFrame(positions, index=clock, columns=list(COORDS)),
+              pd.DataFrame(flows, index=clock, columns=list(BORDERS))]
     return metrics, frames
 
 
-def measured_swedish_demand(market_inputs, observations):
+def measured_swedish_demand(market_inputs, observations, *, window="march"):
     """Replace only the Swedish shares. Refuse any change of the quarter-hour national load."""
     zones = ["SE1", "SE2", "SE3", "SE4"]
     original = market_inputs[0]
-    if (set(observations) != set(zones) or not original.index.equals(CLOCK)
-            or not observations.index.equals(CLOCK) or not observations.columns.is_unique
+    clock = study_clock(window)
+    if (set(observations) != set(zones) or not original.index.equals(clock)
+            or not observations.index.equals(clock) or not observations.columns.is_unique
             or not np.isfinite(observations.values).all() or observations.lt(0.).any().any()):
         raise ValueError("Incomplete Swedish zonal observations")
     delta = observations[zones] - original[zones]
@@ -227,36 +245,52 @@ def measured_swedish_demand(market_inputs, observations):
     return (updated, *market_inputs[1:]), evidence
 
 
-def swedish_inputs(market_inputs, data, folder):
+def swedish_inputs(market_inputs, data, folder, *, window="march"):
     from euroenergy.zonal_inputs import read_zonal_archive
 
-    timeline = pd.date_range(START - pd.Timedelta(days=7), END, inclusive="left", freq="15min")
-    actuals, _, source = read_zonal_archive(data / "sweden-market-march-2026.json", folder, timeline)
+    clock = study_clock(window)
+    timeline = (clock - pd.Timedelta(days=7)).append(clock)
+    registry = (data / "sweden-market-march-2026.json" if window == "march" else
+                data / "local/nordic-independent-2026" / window / "SE.json")
+    actuals, _, source = read_zonal_archive(registry, folder, timeline)
     if source["registry"]["country"] != "SE" or source["source_files"] != 36:
-        raise ValueError("Expected the complete March SE1–SE4 archive")
-    observed = pd.DataFrame({z: values.load.loc[CLOCK] for z, values in actuals.items()})
-    changed, evidence = measured_swedish_demand(market_inputs, observed)
+        raise ValueError("Expected the complete SE1–SE4 archive")
+    observed = pd.DataFrame({z: values.load.loc[clock] for z, values in actuals.items()})
+    changed, evidence = measured_swedish_demand(market_inputs, observed, window=window)
     evidence.update({k: source[k] for k in ("registry_sha256", "source_receipt_sha256", "source_files")})
     return changed, evidence
 
 
-def run(reference, folder, output, data=Path("data"), *, swedish_archive=None):
+def run(reference, folder, output, data=Path("data"), *, swedish_archive=None, window="march"):
+    clock = study_clock(window)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     report = {"schema_version": 1, "reference_sha256": _sha256(reference / "comparison.json"),
-              "start_utc": START.isoformat(), "end_exclusive_utc": END.isoformat(),
+              "start_utc": clock[0].isoformat(), "end_exclusive_utc": (clock[-1]+pd.Timedelta(minutes=15)).isoformat(),
               "purpose": "historical_development_only", "jao": {}, "cases": {}}
-    market_inputs = inputs(reference)
+    market_inputs = inputs(reference, window=window)
+    price_history = None
+    if window != "march":
+        from euroenergy.nordic_plan import NORDIC_SHA256
+        from euroenergy.nordic_panel import load_nordic_panel
+
+        report.update(plan_sha256=NORDIC_SHA256, window=window, purpose="independent_reconstruction")
+        timeline = (clock-pd.Timedelta(days=7)).append(clock)
+        price_history = load_nordic_panel(data, timeline, clock[0]).price_series(calibration=True)
+        if not all(s.index.equals(timeline[:672]) for s, _, _ in price_history.values()):
+            raise ValueError("Unexpected calibration price clock")
     if swedish_archive is not None:
-        market_inputs, report["swedish_demand"] = swedish_inputs(market_inputs, data, swedish_archive)
-    archive = verified_archive(reference, data)
-    water, report["norwegian_medians_eur_per_mwh"] = water_offers(market_inputs, archive)
-    blocks, report["norwegian_blocks_mw_eur_per_mwh"] = block_offers(market_inputs, archive, reference, data)
-    domain, monitors = load_domain(folder, report["jao"])
+        market_inputs, report["swedish_demand"] = swedish_inputs(market_inputs, data, swedish_archive, window=window)
+    archive = verified_archive(reference, data, window=window)
+    water, report["norwegian_medians_eur_per_mwh"] = water_offers(
+        market_inputs, archive, window=window, price_history=price_history)
+    blocks, report["norwegian_blocks_mw_eur_per_mwh"] = block_offers(
+        market_inputs, archive, reference, data, window=window, price_history=price_history)
+    domain, monitors = load_domain(folder, report["jao"], window=window)
     for case in CASES:
         network = case.removeprefix("water_").removeprefix("blocks_")
         selected = blocks if case.startswith("blocks_") else water if case.startswith("water_") else market_inputs
-        metrics, frames = solve(network, selected, domain, monitors)
+        metrics, frames = solve(network, selected, domain, monitors, window=window)
         if selected is blocks:
             frames[1] = original_dispatch(frames[1], market_inputs[1].index)
         directory = output / case
@@ -264,14 +298,20 @@ def run(reference, folder, output, data=Path("data"), *, swedish_archive=None):
         metrics["sha256"] = {}
         for file, frame in zip(FILES, frames, strict=True):
             path = directory / (file + ".csv")
-            if not np.isfinite(frame.select_dtypes(include="number").to_numpy()).all():
+            numbers = frame.select_dtypes(include="number").to_numpy()
+            if file == "projected_flows" and window != "march":
+                valid = np.stack([monitors[t].available for t in clock])
+                if not np.array_equal(np.isnan(numbers), ~valid):
+                    raise ValueError("Projection coverage differs from JAO status")
+                numbers = numbers[valid]
+            if not np.isfinite(numbers).all():
                 raise ValueError(f"Nonfinite {file}")
             frame.to_csv(path, index=file != "balance", index_label="utc_start", mode="x")
             metrics["sha256"][file] = _sha256(path)
         report["cases"][case] = metrics
         print(case, metrics["solve_and_verify_seconds"], "seconds", flush=True)
     if _sha256(reference / "comparison.json") != report["reference_sha256"]:
-        raise ValueError("March comparison changed during run")
+        raise ValueError("Reference comparison changed during run")
     with (output / "run.json").open("x", encoding="utf-8") as file:
         file.write(json.dumps(report, indent=2, allow_nan=False) + "\n")
     return report
@@ -282,7 +322,8 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, default=REFERENCE)
     parser.add_argument("--folder", type=Path, default=DEFAULT)
     parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--window", choices=("march", "august", "october"), default="march")
     parser.add_argument("--swedish-archive", type=Path, help="Replace Swedish settlement shares with A65 demand")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    run(args.reference, args.folder, args.output, args.data, swedish_archive=args.swedish_archive)
+    run(args.reference, args.folder, args.output, args.data, swedish_archive=args.swedish_archive, window=args.window)

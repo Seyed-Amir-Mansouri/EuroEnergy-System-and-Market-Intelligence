@@ -9,6 +9,25 @@ All periods start at 00:00 UTC and include the last date shown. Each week has 67
 | 17–23 August | 24–30 August | 81,520 | 24,864 | 0 |
 | 12–18 October | 19–25 October | 71,092 | 24,324 | 540 |
 
+## August results
+
+The [18-case report](benchmarks/august-2026-nordic-replay.json) contains the national and joint controls, both Swedish load treatments, three Norwegian offer methods and three transfer models. It includes the two hypotheses named before collection. No parameters or defaults were chosen using these outcomes.
+
+The first two columns of errors are in €/MWh. Other errors are in MW. The price panel has 25,536 observations and 11,424 spreads. The generation panel has 197,427 country and fuel observations, or 132,285 after removing realized production proxies. Exchanges cover 18,144 free commercial observations. The physical comparison uses 8,064 signed border observations. Dashes indicate that the national model has no matching Nordic projection.
+
+| Model | Price MAE | Spread MAE | Generation MAE | Excluding proxies | Exchange MAE | Meter MAE |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| National control | 78.63 | 17.60 | 268.69 | 401.00 | 1,149.32 | — |
+| Joint transport reference | 77.73 | 17.88 | 265.59 | 396.37 | 1,150.00 | 590.21 |
+| Prespecified price case | 73.27 | 12.14 | 263.40 | 393.11 | 1,146.57 | 542.54 |
+| Prespecified meter case | 76.64 | 17.11 | 256.39 | 382.64 | 1,103.16 | 414.85 |
+
+- **Price hypothesis.** Norwegian reservoir blocks, settlement shares and retained external limits reduced European price MAE by €4.46/MWh relative to the joint reference. Nordic price error fell from €49.56 to €37.15/MWh. The case increased NO2 exchange projection errors against Germany–Luxembourg and western Denmark.
+- **Meter hypothesis.** Fixed offers, observed Swedish load and retained external limits reduced quarterly physical MAE by 175.37 MW relative to the joint reference. The same network and offers with settlement shares gave 420.90 MW. The incremental improvement from Swedish load was 6.05 MW. It reassigned 43.91 GWh among Swedish areas without changing the national total. Great Belt hourly errors rose from 268.7 to 409.2 MW at the western end and from 266.8 to 407.9 MW at the eastern end.
+- **Market feasibility.** All runs left 105.29 GWh of modeled demand unserved. In the joint control, Ireland accounted for 60.36 GWh and Moldova for 38.42 GWh. There was no artificial supply or absorption. The diagnostic exclusion therefore leaves all 672 quarters. The largest recomputed area balance error was below 0.00000002 MW. The transport reference violated 10,415 Nordic constraints when assessed retrospectively. Neither prespecified flow-based case violated any.
+- **Projection check.** Applying the coefficients to JAO's published positions reproduced its 49,728 directional flows within 0.000006 MW. The resulting projections still differed from independent meters by 95.51 MW MAE. Published positions and flows were used only for evaluation. Border projection residuals and market balances are separate quantities.
+- **Timing.** The national and joint controls took 38.1 and 49.6 seconds including one grid snapshot. Re-clearing and verifying 672 quarters took 11.7 seconds for the transport reference, 19.2 seconds for the price case and 17.4 seconds for the meter case. These local runs overlapped other work. Acquisition, scoring and file export are outside the re-clearing times.
+
 ## Native observations and grid assignments
 
 The [ENTSO-E inventory](benchmarks/nordic-independent-entsoe-2026.json) verifies 76 A44 day-ahead price documents and 32 A31 Italian capacity documents, with 1,344 native quarter hours each. These include the calibration weeks. The importer checks the document and receipt hashes, zone identifiers, units, auction sequence, revisions and every delivery interval. It uses only the preceding week for price calibration.
@@ -33,9 +52,17 @@ python -m scripts.prepare_independent_geography --nordic --output $geo --crosswa
 python -m scripts.prepare_independent_geography --nordic --output $geo --verify-assignments "$out/assignments.json"
 ```
 
+## Meter evidence and data access
+
+The [meter inventory](benchmarks/nordic-independent-meters-2026.json) verifies 8,064 physical cut-quarters and 336 native Great Belt end-hours in **each** week. A11 supplies nine signed cuts. Svenska kraftnät supplies the three internal Swedish cuts, independently checked against A11 to within 0.005001 MW. The SE3–SE4 projection adds the separate SouthWest Link. Great Belt comparisons require four retained simulated quarters for each observed hour, with separate west and east observations.
+
+- **ENTSO-E A09.** The NO1 to NO3 day-ahead schedule request for 17–30 August 2026 UTC returned HTTP 599. The complete Norwegian capture was repeated into `august/no-retry-1`. All 38 requests succeeded. Both original and retry receipts are pinned. The solver uses only the retry.
+- **Energinet ProductionConsumptionSettlement.** Requests for 24–30 August, 12–18 October and 19–25 October 2026 UTC returned HTTP 429. Following the provider's 300-second retry instruction resolved each request. The four calibration and evaluation files together contain 1,344 area-hour records.
+- **Energy-Charts.** For 17–30 August UTC, Albanian `public_power` and `cbet` returned HTTP 400 and Ukrainian `public_power` returned HTTP 404. The two countries remain outside the modeled market. No load or production was invented.
+
 ## Italian demand and the autumn clock change
 
-The [clock audit](benchmarks/october-2026-italian-clock.json) covers the 12–25 October UTC input archive. Terna's October `TotalLoad` workbook contains 2,980 quarter hours per zone. The 25 October 02:00, 02:15, 02:30 and 02:45 local labels each occur twice per area without an offset. This affects **00:00–01:45 UTC**. The Download Center CSV also lacks offsets. The JSON request returned HTTP 500. Terna's [Total Load API](https://developer.terna.it/docs/apis_catalog/load/Total_Load) lists explicit offsets and requires OAuth 2.0. No Terna credentials were configured.
+The [clock audit](benchmarks/october-2026-italian-clock.json) covers the 12–25 October UTC input archive. Terna's October `TotalLoad` workbook contains 2,980 quarter hours per zone. The 25 October 02:00, 02:15, 02:30 and 02:45 local labels each occur twice per area without an offset. This affects **00:00–01:45 UTC**. The Download Center CSV also lacks offsets. The JSON request returned HTTP 500. Terna's [Total Load API](https://developer.terna.it/docs/apis_catalog/load/Total_Load) lists explicit offsets and requires OAuth 2.0. The unauthenticated request for 25 October 2026 returned HTTP 401 at 00:06:25 UTC on 15 December 2026. No Terna credentials were configured.
 
 The audit compares each local pair without assuming file order. Neither the ENTSO-E A65 actual series (A16) nor the day-ahead load series (A01) matches Terna's repeated-hour values to within half a megawatt in any of the seven zones. Both archives are used for clock checks only. The joint October control and its 18 combinations require unambiguous Terna demand shares. They remain unavailable until those timestamps can be resolved. The national control, network evidence and meter coverage can be checked independently. Do not select a different week or silently substitute another demand series.
 
@@ -62,6 +89,43 @@ foreach ($window in 'august','october') {
     }
 }
 python -m euroenergy.nordic_domain_audit --output outputs/data-foundation/nordic-independent-2026/jao-check.json
+```
+
+## Reproduce the comparison
+
+Use the fresh acquisition commands below only for missing sources. Keep each complete capture intact. The original source receipts remain necessary for exact reproduction. Commands assume the network, dated registries, JAO, Italian workbooks and A44/A31 archives above are available. The archive scripts use the UTC bounds from the plan.
+
+```powershell
+$plan = 'data/nordic-independent-2026.json'
+$geo = 'data/local/nordic-independent-2026'
+$raw = 'data/raw/nordic-independent'
+$out = 'outputs/data-foundation/nordic-independent-2026'
+python -m euroenergy.independent_inputs --nordic --plan $plan
+python -m euroenergy.independent_inputs --nordic --plan $plan --danish-only
+foreach ($w in 'august','october') {
+    python -m euroenergy settlement-archive --registry "$geo/$w/SE.json" --output "$raw/$w/se"
+    python -m euroenergy settlement-archive --registry "$geo/$w/DK.json" --output "$raw/$w/dk"
+    python -m euroenergy zonal-archive --registry "$geo/$w/NO.json" --output "$raw/$w/no"
+    python -m euroenergy zonal-archive --registry "$geo/$w/SE.json" --output "$raw/$w/se-entsoe"
+}
+python -m euroenergy svk-meters --start 2026-08-24T00:00Z --end 2026-08-31T00:00Z --output "$raw/august/se-meters"
+python -m euroenergy svk-meters --start 2026-10-19T00:00Z --end 2026-10-26T00:00Z --output "$raw/october/se-meters"
+python -m euroenergy.nordic_meter_panel --acquire --output "$out/meter-inventory.json"
+```
+
+Omit `--acquire` for offline meter verification. The original August retry used the same Norwegian command with `--output "$raw/august/no-retry-1"`. For a new solve pick an unused output directory. The study inputs are held fixed. Timings and dependent checksums can change. To reproduce the report exactly from the original solution files, use `controls-01/august`, `august/settlement-01` and `august/swedish-01` under `$out` as the three input paths to the final command.
+
+```powershell
+$target = "$out/reproduction"
+$ref = "$target/controls/august"
+$jao = 'data/raw/jao/nordic-independent-2026/august/capture-01'
+foreach ($case in 'national-eur','joint','compare') {
+    python -m scripts.run_independent_replay --window august --case $case --output "$target/controls"
+    if ($LASTEXITCODE -ne 0) { throw "Incomplete August $case" }
+}
+python -m euroenergy.nordic_replay --window august --reference $ref --folder $jao --output "$target/settlement"
+python -m euroenergy.nordic_replay --window august --reference $ref --folder $jao --output "$target/swedish" --swedish-archive "$raw/august/se-entsoe"
+python -m euroenergy.nordic_independent_validation --window august --reference $ref --settlement "$target/settlement" --swedish "$target/swedish" --output "$target/results.json"
 ```
 
 This study uses historical reconstruction inputs. Original publication and revision times remain unverified. It cannot certify day-ahead forecast accuracy or unlock the [Germany–Luxembourg holdout](pilot-validation.md).

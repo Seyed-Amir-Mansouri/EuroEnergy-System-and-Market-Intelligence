@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+  "usage": "validation_only",
+  "windows": {
+    "august": {
+      "role": "independent",
+      "calibration_start": "2026-08-17T00:00Z",
+      "start": "2026-08-24T00:00Z",
+      "end_exclusive": "2026-08-31T00:00Z",
+      "a11_receipt_sha256": "dccef960a1ac2f35ac68382b2368dfcf8be7839cecf88caf6ffb31328cb898bb",
+      "svk_receipt_sha256": "7cff0df323a9a380c363656330802e74c162316fb3640734524540657a3a61ea",
+      "energinet_sha256": {
+        "ProductionConsumptionSettlement-week-limit500": "fe837035655fb1925a88884dbfd1cc6d947b745f37a6f3185e99fa43da98d834"
+      },
+      "great_belt_native_hours_per_end": 168,
+      "svk_cross_check": {
+        "SE1--SE2": {
+          "common_quarters": 672,
+          "max_delta_mw": 0.005000000000109139,
+          "a11_missing_utc": []
+        },
+        "SE2--SE3": {
+          "common_quarters": 672,
+          "max_delta_mw": 0.005000000000109139,
+          "a11_missing_utc": []
+        },
+        "SE3--SE4": {
+          "common_quarters": 672,
+          "max_delta_mw": 0.004989999999907013,
+          "a11_missing_utc": []
+        }
+      },
+      "observations": {
+        "FI--NO4": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO1--SE3": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO3--SE2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO4--SE1": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO4--SE2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "DE-LU--NO2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "DK1--NO2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NL--NO2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO2--NO5": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "SE1--SE2": {
+          "source": "Svenska kraftnät",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "SE2--SE3": {
+          "source": "Svenska kraftnät",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "SE3--SE4": {
+          "source": "Svenska kraftnät",
+          "observed": 672,
+          "missing_utc": []
+        }
+      }
+    },
+    "october": {
+      "role": "independent",
+      "calibration_start": "2026-10-12T00:00Z",
+      "start": "2026-10-19T00:00Z",
+      "end_exclusive": "2026-10-26T00:00Z",
+      "a11_receipt_sha256": "6479d9660cb0c396b3341c057b2aa28971baa5d483718afc46f0840f91ee6cd2",
+      "svk_receipt_sha256": "531e966e754815b47a568d742f48a5e313f1f719ae7da7ee84de5769d95da792",
+      "energinet_sha256": {
+        "ProductionConsumptionSettlement-week-limit500": "3dd3ba34e5f80b6d5ca4e87029b39a9ef356d269caa7eac1683b951e86084040"
+      },
+      "great_belt_native_hours_per_end": 168,
+      "svk_cross_check": {
+        "SE1--SE2": {
+          "common_quarters": 672,
+          "max_delta_mw": 0.004995000000008076,
+          "a11_missing_utc": []
+        },
+        "SE2--SE3": {
+          "common_quarters": 672,
+          "max_delta_mw": 0.005000000000109139,
+          "a11_missing_utc": []
+        },
+        "SE3--SE4": {
+          "common_quarters": 672,
+          "max_delta_mw": 0.005000000000109139,
+          "a11_missing_utc": []
+        }
+      },
+      "observations": {
+        "FI--NO4": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO1--SE3": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO3--SE2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO4--SE1": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO4--SE2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "DE-LU--NO2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "DK1--NO2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NL--NO2": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "NO2--NO5": {
+          "source": "ENTSO-E A11",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "SE1--SE2": {
+          "source": "Svenska kraftnät",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "SE2--SE3": {
+          "source": "Svenska kraftnät",
+          "observed": 672,
+          "missing_utc": []
+        },
+        "SE3--SE4": {
+          "source": "Svenska kraftnät",
+          "observed": 672,
+          "missing_utc": []
+        }
+      }
+    }
+  }
+}

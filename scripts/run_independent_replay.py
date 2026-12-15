@@ -7,7 +7,7 @@ import time
 from euroenergy.european_comparison import compare_europe
 from euroenergy.independent_panel import INVENTORY, PLAN
 from euroenergy.nordic_panel import INVENTORY as NORDIC_INVENTORY
-from euroenergy.nordic_plan import NORDIC_PLAN, read_nordic_plan
+from euroenergy.nordic_plan import NORDIC_PLAN, norwegian_archive, read_nordic_plan
 from euroenergy.replay import run_replay
 from euroenergy.replay_coverage import replay_coverage
 from euroenergy.scorecard import run_scorecard
@@ -36,7 +36,8 @@ def settings(root, window, case):
                    italian_market=(g / "IT.json", g / "IT-grid"))
     if case == "joint":
         markets.append((g / "DK.json", a / "dk", g / "DK-grid"))
-        options.update(zone_registry=g / "NO.json", zonal_archive=a / "no", zone_crosswalk=g / "NO-grid",
+        norway = norwegian_archive(a, window)
+        options.update(zone_registry=g / "NO.json", zonal_archive=norway, zone_crosswalk=g / "NO-grid",
                        danish_folder=a / "energinet")
     elif case == "sweden-italy":
         options.update(italian_load="market")

@@ -21,7 +21,7 @@ from euroenergy.sources import _sha256
 from euroenergy.zonal_comparison import _price_metrics
 
 
-def _results(path, metrics):
+def _results(path, metrics, *, clock=CLOCK, projectable=None):
     tables = {}
     for key in FILES:
         file = path / (key + ".csv")
@@ -30,27 +30,34 @@ def _results(path, metrics):
         values = pd.read_csv(file, parse_dates=["utc_start"])
         if key != "balance":
             values = values.set_index("utc_start", verify_integrity=True)
-            if not values.index.equals(CLOCK) or not np.isfinite(values.values).all():
+            invalid = ~np.isfinite(values.values)
+            if key == "projected_flows" and projectable is not None:
+                if not np.array_equal(np.isnan(values.values), ~projectable):
+                    raise ValueError("Missing or fabricated projection on a monitored border")
+                invalid = invalid & projectable
+            if not values.index.equals(clock) or invalid.any():
                 raise ValueError(f"Invalid timestamps or values in {key}")
         tables[key] = values
     return tables
 
 
-def _panel(archive, reference, panel):
+def _panel(archive, reference, panel, *, clock=CLOCK):
     root = reference / "joint"
     summary = json.loads((root / "summary.json").read_bytes())
     zones = panel["observed_zones"]
     pairs = panel["domestic_spreads"]
     country_fuels = list(map(tuple, panel["dispatch_panel"]["country_fuels"]))
     links = list(map(tuple, panel["dispatch_panel"]["commercial_corridors"]))
-    if tuple(map(len, (zones, pairs, country_fuels, links))) != (38, 17, 297, 27):
-        raise ValueError("Different March observation panel")
+    if (tuple(map(len, (zones, pairs, links))) != (38, 17, 27)
+            or not country_fuels or len(set(country_fuels)) != len(country_fuels)
+            or (clock.equals(CLOCK) and len(country_fuels) != 297)):
+        raise ValueError("Different historical observation panel")
     prices = pd.read_csv(root / "price_comparison.csv", parse_dates=["utc_start"])
     actual = prices.pivot(index="utc_start", columns="observed_zone", values="observed_price_eur_per_mwh")[zones]
-    if not actual.index.equals(CLOCK) or not np.isfinite(actual.values).all():
-        raise ValueError("Expected complete verified March price panel")
-    reported = _observations(archive, {a for a, _ in country_fuels}, CLOCK)[country_fuels]
-    _, _, _, trades = _check_dispatch(root, summary, CLOCK)
+    if not actual.index.equals(clock) or not np.isfinite(actual.values).all():
+        raise ValueError("Expected complete verified historical price panel")
+    reported = _observations(archive, {a for a, _ in country_fuels}, clock)[country_fuels]
+    _, _, _, trades = _check_dispatch(root, summary, clock)
     observed = trades[links].copy()
     observed.columns = ["--".join(link) for link in links]
     return actual, pairs, reported, observed
@@ -68,7 +75,7 @@ def _control(root, solution):
             replica = replica.pivot(index="utc_start", columns=key, values=field)
         if (set(replica) != set(original) or not replica.index.equals(original.index)
                 or not np.allclose(replica[original.columns], original, atol=1e-5, rtol=0)):
-            raise ValueError(f"March control does not reproduce {file}")
+            raise ValueError(f"Control does not reproduce {file}")
         differences[field] = float((original - replica).abs().max().max())
     return differences
 
@@ -96,7 +103,7 @@ def _reconcile(case, solution, market_inputs, domain):
     if not np.allclose(virtual[check], p[check], rtol=0, atol=1e-5):
         raise ValueError("Unmatched Nordic terminal net positions")
     slack = np.concatenate([domain[t].ram_mw.values - domain[t].ptdf.values @ row
-                            for t, row in zip(CLOCK, p.values, strict=True)])
+                            for t, row in zip(demand.index, p.values, strict=True)])
     if not control and slack.min() < -1e-5:
         raise ValueError("Exported solution violates a Nordic margin")
     # Real net exports exclude non-SDAC trades. Each fixed GB trade therefore enters once.
@@ -111,7 +118,7 @@ def _reconcile(case, solution, market_inputs, domain):
     supplied = dispatch.T.groupby(offers.area).sum().T.reindex(columns=demand.columns, fill_value=0.)
     balance = solution["balance"]
     def wide(key):
-        return balance.pivot(index="utc_start", columns="area", values=key).loc[CLOCK, demand.columns]
+        return balance.pivot(index="utc_start", columns="area", values=key).loc[demand.index, demand.columns]
     unserved = wide("unserved_mw")
     supply, sink = wide("unmodelled_generation_mw"), wide("unmodelled_absorption_mw")
     residual = supplied - demand - exports + unserved + supply - sink
@@ -128,7 +135,7 @@ def _reconcile(case, solution, market_inputs, domain):
         ac[a] -= f[name]
         ac[b] += f[name]
     return {"max_recomputed_balance_mw": float(residual.abs().values.max()),
-            "max_projection_imbalance_mw": float(ac.abs().values.max()),
+            "max_projection_imbalance_mw": float(ac.abs().max().max()),
             "min_slack_mw": float(slack.min()), "violations": int((slack < -1e-5).sum()),
             "outside_previous_bounds": {
                 k: int(((x[k] < lower[k] - 1e-5) | (x[k] > upper[k] + 1e-5)).sum())

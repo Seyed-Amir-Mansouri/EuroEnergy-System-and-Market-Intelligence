@@ -59,3 +59,20 @@ def configurations(plan):
         for offer in design["norwegian_offer"]
         for transfer in design["transfer"]
     )
+
+
+def norwegian_archive(base, window):
+    """Keep calibration and replay on the same preserved Norwegian source vintage."""
+    from euroenergy.sources import _sha256
+
+    original = base / "no"
+    retry = base / "no-retry-1"
+    if window == "august" and retry.exists():
+        # A09 NO1 to NO3 was unavailable in the first August capture.
+        if (_sha256(original / "source-receipt.json") !=
+                "49a64319af9f2fdda8bf03c9fc5dd5dd53557cc7bf6ac2e085592fad358e8c10"
+                or _sha256(retry / "source-receipt.json") !=
+                "cadd00ad8b5492947f8bb2fa25d95b714d99ef312165b34abbebb93441a9f30a"):
+            raise ValueError("Unexpected August Norwegian retry receipts")
+        return retry
+    return original
