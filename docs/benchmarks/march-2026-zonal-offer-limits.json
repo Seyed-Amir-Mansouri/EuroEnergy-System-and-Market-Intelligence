@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "proof_sha256": "7a18f94a887dd5b835d82654707fd8e4028caa6da6023bb139a21d953465ef79",
+  "calibration": {
+    "asset_keys": {
+      "absent_from_register": 11,
+      "date_change": 1,
+      "matched": 69,
+      "technology_conflict": 1,
+      "unreconciled": 8
+    },
+    "excluded_late_ratings_mwh": {
+      "IT-Centre-South/26W-1129698CNTRE": 151200.0
+    },
+    "quarterly_sha256": "345c4f8b0d6f7e37b28df34c8b7c12899ba6c83904dbc5c49a878e996d57389f",
+    "included_mwh": 3195240.9166666665,
+    "restriction_mwh": {
+      "DK1/B05": 35616.0,
+      "DK2/B01": 54258.0,
+      "IT-Calabria/B04": 68880.0,
+      "IT-Calabria/B11": 168.0,
+      "IT-Centre-North/B04": 117096.0,
+      "IT-Centre-South/B04": 67573.66666666667,
+      "IT-Centre-South/B10": 169034.7,
+      "IT-Centre-South/B11": 65792.0,
+      "IT-North/B04": 1009486.4,
+      "IT-North/B10": 344982.8666666667,
+      "IT-North/B11": 56335.9,
+      "IT-North/B12": 27424.0,
+      "IT-Sardinia/B03": 51595.5,
+      "IT-Sardinia/B05": 6141.0,
+      "IT-Sicily/B04": 156407.78333333333,
+      "IT-Sicily/B06": 31920.0,
+      "IT-Sicily/B10": 804.0,
+      "IT-South/B04": 132241.0,
+      "IT-South/B05": 101640.0,
+      "NO2/B10": 15840.0,
+      "NO2/B12": 95538.0,
+      "NO4/B12": 130870.40000000002,
+      "NO5/B12": 122045.19999999998,
+      "SE1/B12": 33768.0,
+      "SE3/B12": 21840.0,
+      "SE3/B14": 235200.0,
+      "SE4/B04": 42742.5
+    }
+  },
+  "study": {
+    "asset_keys": {
+      "absent_from_register": 11,
+      "date_change": 1,
+      "matched": 71,
+      "missing_type_or_id": 1,
+      "unreconciled": 10,
+      "zone_conflict": 1
+    },
+    "excluded_late_ratings_mwh": {
+      "IT-Centre-South/26W-1129698CNTRE": 151200.0
+    },
+    "quarterly_sha256": "2bde4e9cf6a5d1f1ff5e48b246eb3b144be67be8a9eb078108789a410ffd2405",
+    "included_mwh": 3392525.25,
+    "restriction_mwh": {
+      "DK1/B05": 35616.0,
+      "DK2/B01": 52752.0,
+      "IT-Calabria/B04": 9423.166666666666,
+      "IT-Calabria/B11": 1352.0,
+      "IT-Centre-North/B04": 117774.0,
+      "IT-Centre-South/B04": 131040.0,
+      "IT-Centre-South/B10": 170183.7,
+      "IT-Centre-South/B11": 68560.0,
+      "IT-North/B04": 966957.0,
+      "IT-North/B10": 301590.0,
+      "IT-North/B11": 68678.0,
+      "IT-North/B12": 39659.76666666666,
+      "IT-Sardinia/B03": 63725.666666666664,
+      "IT-Sardinia/B05": 0.0,
+      "IT-Sicily/B04": 137279.55,
+      "IT-Sicily/B06": 31920.0,
+      "IT-Sicily/B16": 9792.0,
+      "IT-South/B04": 205512.0,
+      "IT-South/B05": 101640.0,
+      "NO2/B10": 3840.0,
+      "NO2/B12": 86968.0,
+      "NO4/B12": 130670.40000000002,
+      "NO5/B12": 263080.0,
+      "SE1/B12": 33768.0,
+      "SE3/B12": 21840.0,
+      "SE3/B14": 264219.0,
+      "SE4/B04": 74685.0
+    }
+  },
+  "quarters": 1344,
+  "purpose": "historical_development_only",
+  "profiles_sha256": "3205135813f5c2037ea3d88306883f33959b8c6a6c39043cd1b3ec8919050e53"
+}
