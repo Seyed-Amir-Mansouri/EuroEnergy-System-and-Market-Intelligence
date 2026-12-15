@@ -1,0 +1,448 @@
+{
+  "assignments": {
+    "assets": 2825,
+    "candidate_buses": 304,
+    "candidates": 593,
+    "cohorts": {
+      "CH_A95": {
+        "bus_evidence": {
+          "geographic_candidate": {
+            "mw": 2983.0,
+            "records": 4
+          },
+          "unresolved": {
+            "mw": 9940.7,
+            "records": 38
+          }
+        },
+        "mapped": {
+          "mw": 2983.0,
+          "records": 4
+        },
+        "mw_basis": "A95_unit",
+        "population": {
+          "mw": 12923.7,
+          "records": 42
+        }
+      },
+      "DE_EHV": {
+        "bus_evidence": {
+          "geographic_candidate": {
+            "mw": 18641.705,
+            "records": 76
+          },
+          "unresolved": {
+            "mw": 11921.25,
+            "records": 40
+          }
+        },
+        "mapped": {
+          "mw": 18641.705,
+          "records": 76
+        },
+        "mw_basis": "net",
+        "population": {
+          "mw": 30562.955,
+          "records": 116
+        }
+      },
+      "FR_DIRECT": {
+        "bus_evidence": {
+          "geographic_candidate": {
+            "mw": 43372.688122,
+            "records": 173
+          },
+          "unresolved": {
+            "mw": 56087.052617,
+            "records": 569
+          }
+        },
+        "mapped": {
+          "mw": 43372.688122,
+          "records": 173
+        },
+        "mw_basis": "installed",
+        "population": {
+          "mw": 99459.740739,
+          "records": 742
+        }
+      },
+      "IT_A95": {
+        "bus_evidence": {
+          "geographic_candidate": {
+            "mw": 21252.0,
+            "records": 45
+          },
+          "unresolved": {
+            "mw": 36950.0,
+            "records": 93
+          }
+        },
+        "mapped": {
+          "mw": 21252.0,
+          "records": 45
+        },
+        "mw_basis": "A95_unit",
+        "population": {
+          "mw": 58202.0,
+          "records": 138
+        }
+      },
+      "NO_HYDRO": {
+        "bus_evidence": {
+          "geographic_candidate": {
+            "mw": 18864.6261,
+            "records": 294
+          },
+          "inferred_station_voltage": {
+            "mw": 250.0,
+            "records": 1
+          },
+          "unresolved": {
+            "mw": 14795.9516,
+            "records": 1492
+          }
+        },
+        "mapped": {
+          "mw": 19114.6261,
+          "records": 295
+        },
+        "mw_basis": "positive_inventory",
+        "population": {
+          "mw": 33910.5777,
+          "records": 1787
+        }
+      }
+    },
+    "confirmed_injection_buses": 0,
+    "norwegian_demand": {
+      "applied_proxy_mwh": 2777142.74450863,
+      "fallback_mwh": 104114.12095261982,
+      "served_mwh": 2881256.8654612503,
+      "sites": 290
+    }
+  },
+  "benchmark_sha256": {
+    "closed-loop-all-8794-days": "dd82c7c2e19f3c834c82adbce95db9aa5b25cdf408031a6f295e487af4d501d2",
+    "closed-loop-audit-2050": "f124a29e5276f097f72c37b05ba12a0d71a39b7e68379b196302c1bed1a0eb35",
+    "closed-loop-first-180-days": "a15c4bc0a3b86bed3c112cafaafa785c676f3faa85c05b5e04770b5d8e95241f",
+    "closed-loop-first-2557-days": "ef79f5195d6d1d1af8e918e06840ca5769029837b2a0e9fcdeea03b607647fb3",
+    "closed-loop-first-3653-days": "b0d9be549de04125d2b1fb1f52c13996173bbadc270e2dc17c40a523e2582f6c",
+    "closed-loop-first-4397-days": "d97be4031a28fb25a46b8a784adb3395544daa3e75e20f0d3a0a7a96c4f360f0",
+    "closed-loop-first-5479-days": "8ad02a6b3ff084b2f7a6da233c17f21a2ed678440a96a0e5be83f5018e8c1459",
+    "closed-loop-first-7305-days": "07c16bfa0b5e7b6d5f59a8a0d60ed892e05640d1077596045b8c2bbd6c203ffd",
+    "closed-loop-first-731-days": "413721478d6efe0f0b4090637136f48f0dcf97d0c6e69bcdeba1dad51bf01530",
+    "closed-loop-hours-8794": "4391ad9d1f639e5f720e5446770efaf7faef289f5e6d937c98cca42bf954c974",
+    "de-lu-input-readiness-2026-12-14": "228d7ab05001d8b1d1ff6a357be702309aedbd990b600447545f336ef27bcf9c",
+    "de-lu-prospective-as-of-2026-12-15T121230Z": "e942356e42a2e2e835c5bb8fa059dd89057826e3f770eadb9957a6f0341add87",
+    "european-dispatch-2026": "96e74851142de9d33693aab3196938b1788df6efaeb54bd815af7f51f437ebbf",
+    "european-evidence-2026": "721b78c624100ae9fdefc4778c0dc2f8c24521cc82ffceb9f4570b1a568141c6",
+    "independent-replay-2026": "f63ada02394762fddadb13c4c4bad803fa69fef127aafa102d9f4094a72520ae",
+    "italian-locations-2026": "1f99c3349555b4b87e9921d1a4bcbf2d031b7d2516bcb5be9ed2b6174577441d",
+    "march-2026-joint-price-drivers": "2b962faa88a128db65624642c8e3b6ac9ad4bc51fd0e9791cf7c7d30847a1fd1",
+    "march-2026-transformer-groups": "8bde27db1b43f033630576ffe8cd3a13e45d0217feab5182a9054b493e9c7c0c",
+    "march-2026-verified-coverage": "70f769f4532c0de5490996af7b4436034905d2c7c4e3f648cff5c00c13f7da4f",
+    "planning-bridge-2026-2050": "f96dab222f8c731df031b625625e95137f9dc91ad0e88c16a8ef13996e6e5da4",
+    "planning-independent-replays-2026": "9ea2ef49460846f54b04bc231123eecd2b95e29326ab7aff874569f38e7f073d",
+    "replay-compatibility-2026": "110f3fc433369f5e0199f247dfcaf878c296fadc43bc416d7878b34f6efe18b0",
+    "source-inventory-annual-capacity-2026": "d981602413e45d9eca67700d25015682cee721f4f46430f9a0ddc1ca2151c183",
+    "source-inventory-independent-configuration-2026": "50f67ea5ca448fdc9578a27a658b83bb65619727bb40f156dcf52d0cadfdfd87",
+    "source-inventory-zone-configuration-2026": "943d7777646ddc7f6c8a6755be5df6150342453238dff300c1329b13ddebb30e"
+  },
+  "dated_registers": {
+    "excluded_italian_snapshot_dates": [
+      "2026-08-17",
+      "2026-08-24",
+      "2026-08-31",
+      "2026-11-02",
+      "2026-11-09",
+      "2026-11-16"
+    ],
+    "march_matches": 1777,
+    "opening_records": 2016,
+    "preceding_week_matches": 2015
+  },
+  "forecast": {
+    "end_exclusive_utc": "2026-05-10T22:00:00+00:00",
+    "holdout": "sealed",
+    "holdout_quarters": 2688,
+    "holdout_start_utc": "2026-04-12T22:00:00+00:00",
+    "missing_closure_delivery_range_inclusive": [
+      "2026-01-01",
+      "2026-05-10"
+    ],
+    "missing_price_history_delivery_range_inclusive": [
+      "2025-12-25",
+      "2026-05-10"
+    ],
+    "preflight_passed": false,
+    "prospective_as_of": "2026-12-15T12:12:30+00:00",
+    "prospective_matched_quarters": 192,
+    "require_strict_wins_over_persistence_hours": [
+      24,
+      168
+    ],
+    "required_mae_at_most_eur_per_mwh": 25,
+    "scored_quarters": 0
+  },
+  "geography": {
+    "inferred_planning_links": {
+      "DK1": "DKW1",
+      "DK2": "DKE1",
+      "IT-Calabria": "ITCA",
+      "IT-Centre-North": "ITCN",
+      "IT-Centre-South": "ITCS",
+      "IT-North": "ITN1",
+      "IT-Sardinia": "ITSA",
+      "IT-Sicily": "ITSI",
+      "IT-South": "ITS1",
+      "NO1": "NOS1",
+      "NO2": "NOS2",
+      "NO3": "NOM1",
+      "NO4": "NON1",
+      "NO5": "NOS3",
+      "SE1": "SE01",
+      "SE2": "SE02",
+      "SE3": "SE03",
+      "SE4": "SE04"
+    },
+    "march_price_status": {
+      "approximated": 6,
+      "supported": 38,
+      "unsupported": 6
+    },
+    "outside_catalog": [
+      "BA",
+      "GB",
+      "MD"
+    ],
+    "phases": [
+      "2026-01-01T00:00Z",
+      "2028-01-01T00:00Z",
+      "2030-01-01T00:00Z",
+      "2035-01-01T00:00Z",
+      "2040-01-01T00:00Z",
+      "2050-01-01T00:00Z"
+    ]
+  },
+  "historical_reconstruction": {
+    "independent": {
+      "free_commercial_exchange": {
+        "count": 90720,
+        "joint": 1138.800012457266,
+        "joint_minus_national": 1.6040830920321696,
+        "national": 1137.1959293652337
+      },
+      "generation": {
+        "count": 976849,
+        "joint": 288.8992927990742,
+        "joint_minus_national": 1.7709234972255672,
+        "national": 287.12836930184864
+      },
+      "generation_excluding_realised_output_proxies": {
+        "count": 653979,
+        "joint": 431.50949042887737,
+        "joint_minus_national": 2.6449078900778886,
+        "national": 428.8645825387995
+      },
+      "price_eur_per_mwh": {
+        "count": 127680,
+        "joint": 71.55778692825814,
+        "joint_minus_national": -1.7330102208646707,
+        "national": 73.29079714912281
+      },
+      "spread_eur_per_mwh": {
+        "count": 57120,
+        "joint": 19.516036151960787,
+        "joint_minus_national": 0.445034051120448,
+        "national": 19.07100210084034
+      }
+    },
+    "independent_quarters": 3360,
+    "joint_price_driver_solves": 9408,
+    "march_quarters": 672,
+    "metered_cuts_and_terminals": {
+      "DK1--DK2-east": {
+        "mae_change_mw": -253.82512031781783,
+        "native_minutes": 60,
+        "readings": 336
+      },
+      "DK1--DK2-west": {
+        "mae_change_mw": -253.9695353077514,
+        "native_minutes": 60,
+        "readings": 336
+      },
+      "IT-Calabria--IT-South": {
+        "mae_change_mw": -119.23430481965829,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "IT-Centre-North--IT-North": {
+        "mae_change_mw": 282.9812832619143,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "IT-Centre-South--IT-Centre-North": {
+        "mae_change_mw": -697.6871689234774,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "IT-Sardinia--IT-Centre-North": {
+        "mae_change_mw": -20.43009924297661,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "IT-Sardinia--IT-Centre-South": {
+        "mae_change_mw": -86.01233056424024,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "IT-Sicily--IT-Calabria": {
+        "mae_change_mw": 368.64316508962645,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "IT-South--IT-Centre-South": {
+        "mae_change_mw": -1265.2890985801264,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "NO5--NO2": {
+        "mae_change_mw": 161.20874328948315,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "SE1--SE2": {
+        "mae_change_mw": -366.6237389558148,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "SE2--SE3": {
+        "mae_change_mw": -3068.3729872152503,
+        "native_minutes": 15,
+        "readings": 1344
+      },
+      "SE3--SE4": {
+        "mae_change_mw": 928.6904504335662,
+        "native_minutes": 15,
+        "readings": 1344
+      }
+    },
+    "totals": {
+      "artificial_absorption_mwh": {
+        "joint": 994.6000000000001,
+        "national-eur": 994.6000000000001
+      },
+      "artificial_supply_mwh": {
+        "joint": 0.0,
+        "national-eur": 0.0
+      },
+      "demand_mwh": {
+        "joint": 278235619.39691925,
+        "national-eur": 278179458.94
+      },
+      "generation_mwh": {
+        "joint": 277737582.68941927,
+        "national-eur": 277681422.2325
+      },
+      "runtime_seconds": {
+        "joint": 321.036513,
+        "national-eur": 231.56764900000002
+      },
+      "unserved_mwh": {
+        "joint": 499031.3075,
+        "national-eur": 499031.30749999994
+      }
+    },
+    "unchanged_rows": {
+      "border_exchanges": 309120,
+      "generation_dispatch": 1402464,
+      "zonal_clearing": 157920
+    }
+  },
+  "pilot_release_verified": false,
+  "provenance": {
+    "forecast_eligible_records": 0,
+    "records": 16369,
+    "records_sha256": "eae6dcc693c3ebf0808f3074b9ee1caf4bacc9513639b4d268e1944e8eb04e3d",
+    "schema": "euroenergy.source/1",
+    "selected_field_counts": {
+      "capacity": {
+        "day_ahead_offered_capacity": 112
+      },
+      "carbon": {
+        "carbon_price": 6,
+        "eua_primary_auction_price": 86
+      },
+      "demand": {
+        "actual_load": 80,
+        "day_ahead_load_forecast": 7
+      },
+      "fuel": {
+        "fuel_price": 82,
+        "gas_day_index": 137
+      },
+      "generation": {
+        "actual_generation_by_type": 56,
+        "actual_generation_by_unit": 132,
+        "registered_generation_capacity": 308
+      },
+      "meters": {
+        "metered_physical_flow": 204
+      },
+      "outages": {
+        "outage_available_capacity": 6102
+      },
+      "prices": {
+        "day_ahead_price": 296
+      },
+      "renewables": {
+        "renewable_capacity_factor": 6
+      },
+      "schedules": {
+        "day_ahead_schedule": 340
+      },
+      "storage": {
+        "storage_charge": 6,
+        "storage_discharge": 4,
+        "storage_energy": 6
+      },
+      "weather": {
+        "gfs_shortwave_w_per_m2": 102,
+        "gfs_temperature_c": 102,
+        "gfs_wind_speed_cubed": 102
+      }
+    }
+  },
+  "scenarios": {
+    "artificial_balance_mwh": 0,
+    "control": {
+      "affected_area_hours": 57394,
+      "duration_area_hours": 50093.0,
+      "partially_affected_area_hours": 14975,
+      "peak_hourly_shortfall_mw": 48281.434,
+      "peak_shortfall_mw": 48281.434,
+      "system_duration_h": 42322.25,
+      "system_partial_hours": 9138,
+      "unserved_mwh": 69563932.711
+    },
+    "interpretation": "conditional_simulations",
+    "mean_absolute_price_change_eur_per_mwh": 2.169362,
+    "planning_areas": 120,
+    "price_and_adequacy_calibration_verified": false,
+    "quarters": 844224,
+    "split": {
+      "affected_area_hours": 56858,
+      "duration_area_hours": 49581.5,
+      "partially_affected_area_hours": 14861,
+      "peak_hourly_shortfall_mw": 48281.434,
+      "peak_shortfall_mw": 48281.434,
+      "system_duration_h": 41820.75,
+      "system_partial_hours": 9034,
+      "unserved_mwh": 69781469.362
+    },
+    "unserved_change_mwh": 217536.651
+  },
+  "schema_version": 1,
+  "scope": "verification_of_versioned_reports"
+}

@@ -48,7 +48,7 @@ The [original 23–29 March 2026 replay](docs/italian-replay.md#matched-european
 | Separate bidding zones in Sweden and Italy | 42 | 43.17 | 17.71 |
 | Separate bidding zones in Norway, Sweden, Denmark and Italy | 47 | 44.16 | 18.78 |
 
-In the [July and November 2026 replays](docs/independent-replay.md), the 47-area model reduced price error and increased domestic spread error relative to the national reference. The [August Nordic comparison](docs/nordic-independent.md) tested separate configurations for price and flow accuracy across 38 price zones and 12 metered grid boundaries.
+Across [five independent weeks](docs/european-evidence.md#independent-comparison), the 47-area model reduced price MAE from €73.29 to €71.56/MWh across 38 zones. Domestic spread MAE rose from €19.07 to €19.52/MWh. The [July and November comparisons](docs/independent-replay.md#metered-flows) and [August Nordic study](docs/nordic-independent.md) report performance against physical grid measurements.
 
 These figures measure historical reconstruction. [Independent day-ahead forecast validation](docs/pilot-validation.md#germany-luxembourg-acceptance-period) for Germany–Luxembourg awaits verified auction and price publication records.
 
@@ -56,7 +56,7 @@ These figures measure historical reconstruction. [Independent day-ahead forecast
 - **Regional demand and generation.** The [French comparison](docs/france-independent.md) reduced regional demand error by 79% in February and 83% in June using national observations. The same allocation increased July cross-border flow error in seven grid snapshots, so the grid model retains its original weights.
 - **Generator connections.** The [four-country registry](docs/physical-assignments.md#four-country-registry) distinguishes documented connections from candidate grid buses. The [French unit comparison](docs/french-unit-check.md) checks output from 57 nuclear units against reported outages across 38,304 quarter-hour observations.
 - **Price drivers.** [Fourteen controlled cases across 47 market areas](docs/joint-price-drivers.md) show how demand, renewable output, generation availability, fuel costs and cross-border transfer limits affect modeled prices.
-- **Long-term scenarios.** The [continuous run through 2050](docs/pilot-validation.md#revised-continuous-scenario-through-2050) passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. [Additional scenarios](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
+- **Long-term scenarios.** [Two continuous simulations through 2050](docs/closed-loop-trajectory.md#full-comparison-through-2050) each passed balance and storage checks across 844,224 quarter-hours. Price and supply adequacy calibration continues. [Additional scenarios](docs/pilot-validation.md#coupled-electricity-and-hydrogen-dispatch) link electricity dispatch to hydrogen, synthetic fuels, hybrid heating and household demand.
 
 ## Data sources
 
@@ -74,7 +74,7 @@ These figures measure historical reconstruction. [Independent day-ahead forecast
 | **Gösgen plant operator, Swiss Federal Office of Energy, Swiss Federal Nuclear Safety Inspectorate, and EPEX SPOT** | Swiss nuclear availability and auction conventions used in benchmark studies. |
 | **Greenlink Interconnector, EirGrid, and the Irish Government** | Interconnector capacity, grid connection points, and commissioning information. |
 
-The [source register](docs/data-sources.md) documents provenance, reuse terms and integration status. The [data coverage and validation guide](docs/data-foundation-readiness.md) summarises which studies each dataset supports and where assumptions remain.
+The [source register](docs/data-sources.md) documents provenance, reuse terms and integration status. The [data coverage and validation guide](docs/data-foundation-readiness.md) summarises which studies each dataset supports and where assumptions remain. Run `python -m scripts.verify_foundation` from the repository root to [check the published results](docs/data-foundation-readiness.md#check-the-published-evidence) offline.
 
 ## Quick start
 
