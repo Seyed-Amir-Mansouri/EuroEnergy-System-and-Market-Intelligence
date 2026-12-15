@@ -9,6 +9,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from euroenergy.british_settlement import demand_series, generation_versions
 from euroenergy.sources import _sha256, _valid_grid_file, market_folder, replay_downloads
 
 
@@ -65,21 +66,12 @@ def _energy_charts(payload, kind, expected):
 
 def _british(payload, kind, expected):
     if kind == "gb/demand":
-        rows = pd.DataFrame(payload["result"]["records"])
-        local = pd.to_datetime(rows.SETTLEMENT_DATE).dt.tz_localize("Europe/London")
-        stamps = local.dt.tz_convert("UTC") + pd.to_timedelta((rows.SETTLEMENT_PERIOD-1)*30, unit="min")
-        if (stamps.duplicated().any() or not np.isfinite(rows.ND).all()
-                or not stamps.dt.tz_convert("Europe/London").dt.date.equals(local.dt.date)):
-            raise ValueError("Invalid national demand settlement periods")
+        stamps = demand_series(payload["result"]["records"]).index.to_series()
         revisions = 0
         metadata = {}
     else:
-        rows = pd.DataFrame(payload)
-        stamps = pd.to_datetime(rows.startTime, format="ISO8601", utc=True)
-        published = pd.to_datetime(rows.publishTime, format="ISO8601", utc=True)
-        if (rows.duplicated(["fuelType", "startTime", "publishTime"]).any() or published.isna().any()
-                or not np.isfinite(rows.generation).all()):
-            raise ValueError("Conflicting Elexon publication vintages or invalid generation")
+        rows = generation_versions(payload)
+        stamps, published = rows.startTime, rows.publishTime
         revisions = int(rows.duplicated(["fuelType", "startTime"]).sum())
         metadata = {"publication_min_utc": published.min().isoformat(), "publication_max_utc": published.max().isoformat(),
                     "selection": "Latest archived publication per settlement interval and fuel"}

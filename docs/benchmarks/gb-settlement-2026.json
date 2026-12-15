@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "unit": "MW",
+  "use": "Historical replay",
+  "forecast_eligible": false,
+  "original_publication_and_revisions_verified": false,
+  "terms": "review_provider_terms",
+  "previous_commit": "594090e",
+  "replay_columns": [
+    "Load",
+    "Biomass",
+    "Fossil gas",
+    "Fossil hard coal",
+    "Fossil oil",
+    "Hydro Run-of-River",
+    "Hydro pumped storage",
+    "Nuclear",
+    "Others",
+    "Wind onshore"
+  ],
+  "previous_inputs_sha256": "6fa38e852b24f39b76fbec3ceac67b61695729e09a1d350af769fcbd6855ff49",
+  "reproduced_inputs_sha256": "6fa38e852b24f39b76fbec3ceac67b61695729e09a1d350af769fcbd6855ff49",
+  "windows": {
+    "march": {
+      "start_utc": "2026-03-16T00:00Z",
+      "end_exclusive_utc": "2026-03-30T00:00Z",
+      "manifest_sha256": "db90bc7241e4e6e9ba7d5f617006a7dc682e63c70ef7088ec009d1b186d2556a",
+      "files_sha256": {
+        "gb/demand.json": "38677b50447b10fb5d8de4b81ce55f5dfc108f04ec095d98c3c279a577061271",
+        "gb/generation.json": "878de100c360a03161c406647fb2762fb25b284b48bf4a1b7d05150a7cbb610b"
+      },
+      "native_half_hours": 672,
+      "repeated_local_half_hours": 0,
+      "mapped_fuel_codes": [
+        "BIOMASS",
+        "CCGT",
+        "COAL",
+        "NPSHYD",
+        "NUCLEAR",
+        "OCGT",
+        "OIL",
+        "OTHER",
+        "PS",
+        "WIND"
+      ],
+      "excluded_codes": [
+        "INTELEC",
+        "INTEW",
+        "INTFR",
+        "INTGRNL",
+        "INTIFA2",
+        "INTIRL",
+        "INTNED",
+        "INTNEM",
+        "INTNSL",
+        "INTVKL"
+      ],
+      "fuelhh_selected_rows": 13440,
+      "additional_versions": 0,
+      "published_after_interval_end": 0,
+      "late_publications": [],
+      "min_seconds_from_delivery_start": 1800,
+      "max_seconds_from_delivery_start": 1800,
+      "replay_quarters": 1344,
+      "replay_values": 13440,
+      "replay_mw_sha256": "e1eecff1ca31aeca409b45729919f78edccc311dc02baaf029f9462f14a5a11f"
+    },
+    "july": {
+      "start_utc": "2026-06-29T00:00Z",
+      "end_exclusive_utc": "2026-07-13T00:00Z",
+      "manifest_sha256": "c280d486e23751964e5d00ea72c18484d0be13e8bb03aa99c94f6425a5b67a2a",
+      "files_sha256": {
+        "gb/demand.json": "04df8d7fc174ffcf7bfa8160b29b7d6ab02decd652d31ee62edd4375c9752782",
+        "gb/generation.json": "dd1036042a0676ac828362c4a8660054d2d8ddf5b228bf610ee3a34dab65829f"
+      },
+      "native_half_hours": 672,
+      "repeated_local_half_hours": 0,
+      "mapped_fuel_codes": [
+        "BIOMASS",
+        "CCGT",
+        "COAL",
+        "NPSHYD",
+        "NUCLEAR",
+        "OCGT",
+        "OIL",
+        "OTHER",
+        "PS",
+        "WIND"
+      ],
+      "excluded_codes": [
+        "INTELEC",
+        "INTEW",
+        "INTFR",
+        "INTGRNL",
+        "INTIFA2",
+        "INTIRL",
+        "INTNED",
+        "INTNEM",
+        "INTNSL",
+        "INTVKL"
+      ],
+      "fuelhh_selected_rows": 13440,
+      "additional_versions": 0,
+      "published_after_interval_end": 140,
+      "late_publications": [
+        {
+          "delivery_start_utc": "2026-07-07T09:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-07T12:55:00+00:00",
+          "latest_utc": "2026-07-07T12:55:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-07-07T10:00:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-07T12:55:00+00:00",
+          "latest_utc": "2026-07-07T12:55:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-07-07T10:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-07T12:56:00+00:00",
+          "latest_utc": "2026-07-07T12:56:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-07-07T11:00:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-07T12:56:00+00:00",
+          "latest_utc": "2026-07-07T12:56:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-07-07T11:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-07T12:56:00+00:00",
+          "latest_utc": "2026-07-07T12:56:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-07-07T12:00:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-07T12:57:00+00:00",
+          "latest_utc": "2026-07-07T12:57:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-07-10T08:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-07-10T09:06:00+00:00",
+          "latest_utc": "2026-07-10T09:06:00+00:00"
+        }
+      ],
+      "min_seconds_from_delivery_start": 1800,
+      "max_seconds_from_delivery_start": 12300,
+      "replay_quarters": 1344,
+      "replay_values": 13440,
+      "replay_mw_sha256": "1a3f8ee9b0864a791105c5181c87e9ac0a12dfb5d64dbad286b72660d616cd2a"
+    },
+    "november": {
+      "start_utc": "2026-11-02T00:00Z",
+      "end_exclusive_utc": "2026-11-16T00:00Z",
+      "manifest_sha256": "bd229a0b3436e4ae8da4ffb96eb8f3c77c5ee17ab297ae6559fc3692aeefaa82",
+      "files_sha256": {
+        "gb/demand.json": "68215df446917a3e16743d5bdd5542b48dbeb6cf0758bd23b22f1f461bd1f76e",
+        "gb/generation.json": "dab392b49797bfb5c707560da3c908ea65cd3aea3568a41ed702fece10ad3a3f"
+      },
+      "native_half_hours": 672,
+      "repeated_local_half_hours": 0,
+      "mapped_fuel_codes": [
+        "BIOMASS",
+        "CCGT",
+        "COAL",
+        "NPSHYD",
+        "NUCLEAR",
+        "OCGT",
+        "OIL",
+        "OTHER",
+        "PS",
+        "WIND"
+      ],
+      "excluded_codes": [
+        "INTELEC",
+        "INTEW",
+        "INTFR",
+        "INTGRNL",
+        "INTIFA2",
+        "INTIRL",
+        "INTNED",
+        "INTNEM",
+        "INTNSL",
+        "INTVKL"
+      ],
+      "fuelhh_selected_rows": 13440,
+      "additional_versions": 0,
+      "published_after_interval_end": 0,
+      "late_publications": [],
+      "min_seconds_from_delivery_start": 1800,
+      "max_seconds_from_delivery_start": 1800,
+      "replay_quarters": 1344,
+      "replay_values": 13440,
+      "replay_mw_sha256": "3410c3f394cce1f112620ca6142fe6174b3641b4eea6f6f81afcde42b4b940ed"
+    },
+    "august": {
+      "start_utc": "2026-08-17T00:00Z",
+      "end_exclusive_utc": "2026-08-31T00:00Z",
+      "manifest_sha256": "4781f2c703111eaae89d3c90575ace6edbdf5453296b91ab1c20973d08d607c9",
+      "files_sha256": {
+        "gb/demand.json": "1f9c689fdba97ccfa98490be0139fea33f32d999ac5026792b90f07eab3508e6",
+        "gb/generation.json": "51f72b35e5496147178734e4c16c98f8c03e76a0ecc8e6e1e98270a0a01addaf"
+      },
+      "native_half_hours": 672,
+      "repeated_local_half_hours": 0,
+      "mapped_fuel_codes": [
+        "BIOMASS",
+        "CCGT",
+        "COAL",
+        "NPSHYD",
+        "NUCLEAR",
+        "OCGT",
+        "OIL",
+        "OTHER",
+        "PS",
+        "WIND"
+      ],
+      "excluded_codes": [
+        "INTELEC",
+        "INTEW",
+        "INTFR",
+        "INTGRNL",
+        "INTIFA2",
+        "INTIRL",
+        "INTNED",
+        "INTNEM",
+        "INTNSL",
+        "INTVKL"
+      ],
+      "fuelhh_selected_rows": 13440,
+      "additional_versions": 0,
+      "published_after_interval_end": 0,
+      "late_publications": [],
+      "min_seconds_from_delivery_start": 1800,
+      "max_seconds_from_delivery_start": 1800,
+      "replay_quarters": 1344,
+      "replay_values": 13440,
+      "replay_mw_sha256": "b23efbb0b3f97e806fbae4c366ef6592bcfbd815e635974798c47a228a9b9eb8"
+    },
+    "october": {
+      "start_utc": "2026-10-12T00:00Z",
+      "end_exclusive_utc": "2026-10-26T00:00Z",
+      "manifest_sha256": "b8c7b647995c2d4419c437b8d5d4caba3404d44711ec9a934d49298a78c1fd61",
+      "files_sha256": {
+        "gb/demand.json": "563bcef5addabf909b2b0e7098dd97da8e2918a9e69c8cad796ed3ddcd2b72ee",
+        "gb/generation.json": "c8f20684510cdc6f1cb8410caaad4ae1e6a4b8201d8d82b199a2d0accff62659"
+      },
+      "native_half_hours": 672,
+      "repeated_local_half_hours": 2,
+      "mapped_fuel_codes": [
+        "BIOMASS",
+        "CCGT",
+        "COAL",
+        "NPSHYD",
+        "NUCLEAR",
+        "OCGT",
+        "OIL",
+        "OTHER",
+        "PS",
+        "WIND"
+      ],
+      "excluded_codes": [
+        "INTELEC",
+        "INTEW",
+        "INTFR",
+        "INTGRNL",
+        "INTIFA2",
+        "INTIRL",
+        "INTNED",
+        "INTNEM",
+        "INTNSL",
+        "INTVKL"
+      ],
+      "fuelhh_selected_rows": 13440,
+      "additional_versions": 0,
+      "published_after_interval_end": 120,
+      "late_publications": [
+        {
+          "delivery_start_utc": "2026-10-22T09:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-10-22T12:36:00+00:00",
+          "latest_utc": "2026-10-22T12:36:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-10-22T10:00:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-10-22T12:37:00+00:00",
+          "latest_utc": "2026-10-22T12:37:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-10-22T10:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-10-22T12:37:00+00:00",
+          "latest_utc": "2026-10-22T12:37:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-10-22T11:00:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-10-22T12:37:00+00:00",
+          "latest_utc": "2026-10-22T12:37:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-10-22T11:30:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-10-22T12:38:00+00:00",
+          "latest_utc": "2026-10-22T12:38:00+00:00"
+        },
+        {
+          "delivery_start_utc": "2026-10-22T12:00:00+00:00",
+          "rows": 20,
+          "earliest_utc": "2026-10-22T12:38:00+00:00",
+          "latest_utc": "2026-10-22T12:38:00+00:00"
+        }
+      ],
+      "min_seconds_from_delivery_start": 1800,
+      "max_seconds_from_delivery_start": 11160,
+      "replay_quarters": 1344,
+      "replay_values": 13440,
+      "replay_mw_sha256": "7d6e6f6e12157848af32d2eab1b9d77e581bb2014d4c609de13e626c99b61774"
+    }
+  }
+}

@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from euroenergy.british_settlement import demand_series, generation_versions
 from euroenergy.grid import MARKET_AREA, corridor_ratings
 from euroenergy.sources import COUNTRIES, PRICE_ZONES
 
@@ -223,16 +224,12 @@ def _gb_history(folder, timeline):
     supply = _read(folder / "gb" / "generation.json")
     if not demand or not supply:
         return pd.DataFrame(index=timeline), None
-    demand = pd.DataFrame(demand)
-    midnight = pd.to_datetime(demand.SETTLEMENT_DATE).dt.tz_localize("Europe/London")
-    settlement = pd.to_timedelta((demand.SETTLEMENT_PERIOD - 1) * 30, unit="min")
-    load = pd.Series(demand.ND.to_numpy(), index=midnight.dt.tz_convert("UTC") + settlement, name="Load")
-    fuel = pd.DataFrame(supply)
+    load = demand_series(demand)
+    fuel = generation_versions(supply)
     fuel = fuel.sort_values("publishTime").drop_duplicates(["startTime", "fuelType"], keep="last")
     fuel["fuel"] = fuel.fuelType.map(GB_FUELS)
-    fuel["timestamp"] = pd.to_datetime(fuel.startTime, utc=True)
     power = fuel.loc[fuel.fuel.notna()].pivot_table(
-        index="timestamp", columns="fuel", values="generation", aggfunc="sum",
+        index="startTime", columns="fuel", values="generation", aggfunc="sum",
     )
     native = pd.concat([load, power], axis=1).sort_index()
     return native.reindex(timeline, method="pad", tolerance=pd.Timedelta(minutes=29)), 30

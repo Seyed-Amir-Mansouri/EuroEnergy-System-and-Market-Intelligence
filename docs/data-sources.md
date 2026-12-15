@@ -16,9 +16,24 @@ The [JAO inventory](source-inventory.md#nordic-market-constraints-and-physical-f
 | --- | --- | --- | --- |
 | [Fraunhofer ISE Energy-Charts API](https://api.energy-charts.info/) | Observed load and generation by technology in MW, commercial cross-border exchange in GW and day-ahead prices in €/MWh. Load and generation are country-level where available. Prices are published by bidding zone. | Source timestamps are Unix seconds in UTC. The importer infers cadence from timestamps and records native load and price resolution. It does not reconstruct the provider's original issue times or revision history. | Energy-Charts.info specifies CC BY 4.0 unless an endpoint or response indicates otherwise. Preserve source-specific attribution and check the response's terms before reuse. |
 | [PyPSA-Eur OpenStreetMap transmission network, v0.6](https://doi.org/10.5281/zenodo.14144752) | Buses, lines, transformers, converters and controllable links in 36 countries. Bus location and nominal voltage accompany the branch topology. The model uses nameplate limits as rating proxies. | Versioned network snapshot published 13 November 2024. The downloader checks the five publisher-supplied MD5 values and records SHA-256 digests. The replay uses the same topology across all intervals. | ODbL 1.0. Attribute the authors and OpenStreetMap contributors. Check the licence terms before distributing the database or modifications. |
-| [NESO Historic Demand Data 2026](https://www.neso.energy/data-portal/historic-demand-data/historic_demand_data_2026) and [Elexon Insights FUELHH](https://bmrs.elexon.co.uk/api-documentation/endpoint/generation/outturn/current) | Great Britain fallback from national demand and generation by fuel in MW. | Half-hourly. Demand uses local settlement date and period in Europe/London. For generation, the importer selects the latest issue per delivery time and fuel. | Review each provider's terms before redistribution. |
+| [NESO Historic Demand Data 2026](https://www.neso.energy/data-portal/historic-demand-data/historic_demand_data_2026) and [Elexon Insights FUELHH](https://bmrs.elexon.co.uk/api-documentation/endpoint/generation/outturn/current) | Great Britain fallback from national demand and generation by fuel in MW. | Half-hourly. Demand uses local settlement date and period in Europe/London. For generation, the importer selects the latest archived issue by UTC instant for each fuel and delivery period. See the [clock check](#great-britain-settlement-and-publication-times). | Review each provider's terms before redistribution. |
 
 The downloader keeps source files under `data/grid/` and `data/market/`. Each archive's `sources.json` records request URLs, parameters, availability, and SHA-256 digests where available. The analysis exports stay local with the source files. A manifest checksum in `summary.json` identifies the archived inputs used for a run.
+
+## Great Britain settlement and publication times
+
+The [five-period audit](benchmarks/gb-settlement-2026.json) checks 16–29 March, 29 June–12 July, 17–30 August, 12–25 October and 2–15 November 2026 UTC, including each calibration week. Every period contains 672 half-hours. The local settlement days on 29 March and 25 October have 46 and 50 half-hours respectively. The importer resolves time zones before selecting a publication and rejects conflicting versions with the same UTC instant, fuel and delivery time. It also checks the Elexon delivery timestamp against the local settlement date and period.
+
+The five source panels contain 67,200 Elexon rows across 20 codes. The replay maps ten generation codes to nine fuel groups, combining CCGT and OCGT under fossil gas. The ten interconnector codes stay outside generation. Together with NESO demand, the replay has ten series on 6,720 quarter-hours. Each native value covers two quarters. All **67,200 replay values** reproduced the inputs from commit `594090e` exactly.
+
+The archived Elexon publication time follows the delivery half-hour’s end for 260 rows across 13 intervals. The affected UTC delivery starts were 09:30 through 12:00 on 7 July, 08:30 on 10 July, and 09:30 through 12:00 on 22 October. The longest lag from delivery start was 205 minutes in July and 186 minutes in October. Each archive contains one version per fuel and interval. The available timestamps cannot establish the complete revision history. The data are used for retrospective replay only.
+
+Run the check offline from the repository root with the five existing replay archives.
+
+```powershell
+python -m euroenergy.british_audit --output outputs/data-foundation/input-lineage/gb-clock-check.json
+python -m pytest -q tests/test_replay_archive.py
+```
 
 ## Bidding-zone identifiers and native intervals
 
