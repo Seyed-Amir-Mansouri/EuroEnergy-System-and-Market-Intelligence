@@ -41,7 +41,7 @@ Demand profiles use separate UTC half-hour buckets for weekdays and weekends. Ge
 
 The nuclear sensitivity divides the replay's nuclear output and headroom by reported installed capacity for 57 units. It places 24 geographic candidates (25,340 MW) at their candidate buses, with the remaining capacity on regional weights. This worsened generation error relative to using preceding production shares. Capacity alone does not capture availability. Regional scores cannot establish whether a candidate bus within a region was correct.
 
-The final row combines the two promising alternatives after the first comparison. It is exploratory. Its errors improved on each UTC day versus equal site weights. Weekly demand error still increased in Occitanie and Auvergne-Rhône-Alpes. All 12 regions improved for generation and net imports. Preserve the baseline until the alternative has been independently tested. No day-ahead or other frozen validation period informed the choices.
+The final row combines the two promising alternatives after the first comparison. It is exploratory. Its errors improved on each UTC day versus equal site weights. Weekly demand error still increased in Occitanie and Auvergne-Rhône-Alpes. All 12 regions improved for generation and net imports. No day-ahead or other frozen validation period informed the choices. The [independent comparison](france-independent.md) later confirmed the aggregate regional gains on two fresh weeks. The July physical grid test favoured the existing allocation.
 
 ## Source quality and reproducibility
 

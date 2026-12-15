@@ -15,6 +15,8 @@ The [regional audit](french-spatial.md) adds 216 RTE series records to the base 
 
 The preceding week permits historical reconstruction only. Regional physical exchange is validation-only in both weeks. For 23–29 March 2026 UTC all fields are validation-only. The source contract rejects any attempt to mark them eligible for the day-ahead forecast.
 
+The separate [French validation archive](france-independent.md) uses the same `euroenergy.source/1` contract for 774 RTE field records and 36 directional A11 documents. These counts are separate from the March extension. Regional observations in evaluation weeks and all physical exchanges are restricted to validation. Only the two fresh weeks may use national observations for conditional allocation. Neither the observation times nor the API document versions establish original availability.
+
 ## Development boundary
 
 Weather and outage delivery starts at 00:00 Berlin time on 1 January 2026 and stops before 00:00 on 13 April. The 29 March transition contains 92 quarters. The prior day's 11:00 Berlin cutoff is a development convention. The archive's legacy GFS publication column repeats HTTP Last-Modified. The common schema retains that timestamp only as an availability proxy. Original publication remains unknown.
