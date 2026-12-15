@@ -41,6 +41,23 @@ def _check_range(frame):
             raise ValueError("Solution outside the cut interval")
 
 
+def verified_chunks(folder, config, solve_seconds):
+    """Reassemble the fixed March week only when every block reproduces the run metadata."""
+    rows, elapsed = [], 0.
+    for i in range(0, len(STUDY), CHUNK):
+        part = json.loads((folder / f"part-{i:04d}.json").read_bytes())
+        if (part["first"] != i or part["metadata"] != config or len(part["rows"]) != CHUNK
+                or not np.isfinite(part["seconds"]) or part["seconds"] < 0):
+            raise ValueError("Mismatched or missing physical solve records")
+        rows.extend(part["rows"])
+        elapsed += part["seconds"]
+    if elapsed != solve_seconds:
+        raise ValueError("Solve times do not match")
+    frame = pd.DataFrame(rows, index=STUDY)
+    frame.index.name = "utc_start"
+    return frame
+
+
 def _read(folder, reference, label):
     path = folder / label / "solutions.csv"
     receipt = json.loads((path.parent / "receipt.json").read_bytes())
@@ -49,18 +66,7 @@ def _read(folder, reference, label):
     if (receipt["solutions_sha256"] != _sha256(path) or receipt["quarters"] != len(STUDY)
             or any(receipt[k] != v for k, v in config.items())):
         raise ValueError("Cut receipt or source digests do not match")
-    rows, elapsed = [], 0.
-    for i in range(0, len(STUDY), CHUNK):
-        part = json.loads((path.parent / f"part-{i:04d}.json").read_bytes())
-        if (part["first"] != i or part["metadata"] != config or len(part["rows"]) != CHUNK
-                or not np.isfinite(part["seconds"]) or part["seconds"] < 0):
-            raise ValueError("Mismatched or missing physical solve records")
-        rows.extend(part["rows"])
-        elapsed += part["seconds"]
-    if elapsed != receipt["solve_seconds"]:
-        raise ValueError("Solve times do not match")
-    frame = pd.DataFrame(rows, index=STUDY)
-    frame.index.name = "utc_start"
+    frame = verified_chunks(path.parent, config, receipt["solve_seconds"])
     frame["midpoint_mw"] = (frame.lower_mw + frame.upper_mw) / 2
     if frame.to_csv(lineterminator="\n").encode() != path.read_bytes():
         raise ValueError("Cut CSV differs from individual solves")

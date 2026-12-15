@@ -1,0 +1,430 @@
+{
+  "source": "https://publicationtool.jao.eu/nordic/api/data/finalComputation",
+  "retrieved_utc": "2026-12-14T05:18:21.815693+00:00",
+  "requests": [
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-23T00:00:00+00:00",
+        "ToUtc": "2026-03-23T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-23T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-23T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-23T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-23T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1172,
+      "source_count": 1172,
+      "response_last_modified_utc": "2026-03-22T08:32:17.387Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260323T0000Z.json.gz",
+      "sha256": "c513f0ad4c7b0edd3101d64613f371fcfdee74f204c33326472b6b82920ca290"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-23T12:00:00+00:00",
+        "ToUtc": "2026-03-24T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-23T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-24T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-23T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-24T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1192,
+      "source_count": 1192,
+      "response_last_modified_utc": "2026-03-23T08:44:00.38Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260323T1200Z.json.gz",
+      "sha256": "96cd17b5770d7a31263c2529c2c164d873a2c9eaeb820c1519e6649475f4367f"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-24T00:00:00+00:00",
+        "ToUtc": "2026-03-24T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-24T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-24T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-24T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-24T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1104,
+      "source_count": 1104,
+      "response_last_modified_utc": "2026-03-23T08:44:30.803Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260324T0000Z.json.gz",
+      "sha256": "75545fb863aac017fa5554fe02c1741c05e5a2d3b12ae4a656d985faf0d0d059"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-24T12:00:00+00:00",
+        "ToUtc": "2026-03-25T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-24T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-25T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-24T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-25T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1108,
+      "source_count": 1108,
+      "response_last_modified_utc": "2026-03-24T08:33:28.123Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260324T1200Z.json.gz",
+      "sha256": "bdaa517f3bf2d90c61e499943124e474395b2dd979c50431bd7306c42b13c8bc"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-25T00:00:00+00:00",
+        "ToUtc": "2026-03-25T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-25T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-25T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-25T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-25T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1152,
+      "source_count": 1152,
+      "response_last_modified_utc": "2026-03-24T08:33:57.703Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260325T0000Z.json.gz",
+      "sha256": "f2c233b5bc6ac701a6a60178e9ea006ca2e315ad7ab45c80a163248252d6eb3b"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-25T12:00:00+00:00",
+        "ToUtc": "2026-03-26T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-25T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-26T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-25T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-26T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1168,
+      "source_count": 1168,
+      "response_last_modified_utc": "2026-03-25T08:20:34.607Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260325T1200Z.json.gz",
+      "sha256": "10e6202d8b21d6716233a94f03bfe982aa7ad2222d93e20088d88744f4b29a94"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-26T00:00:00+00:00",
+        "ToUtc": "2026-03-26T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-26T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-26T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-26T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-26T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1344,
+      "source_count": 1344,
+      "response_last_modified_utc": "2026-03-25T08:21:07.317Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260326T0000Z.json.gz",
+      "sha256": "931e9e3a8de547e53878ee584eabdc70547585f610c522d233da0780c9677da0"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-26T12:00:00+00:00",
+        "ToUtc": "2026-03-27T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-26T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-27T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-26T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-27T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1376,
+      "source_count": 1376,
+      "response_last_modified_utc": "2026-03-26T10:07:20.717Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260326T1200Z.json.gz",
+      "sha256": "fb53c2dfa3df2078864868424a4736ed0c9e9bcdda184a19d7df205814c15af0"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-27T00:00:00+00:00",
+        "ToUtc": "2026-03-27T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-27T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-27T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-27T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-27T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1728,
+      "source_count": 1728,
+      "response_last_modified_utc": "2026-03-26T10:08:13.827Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260327T0000Z.json.gz",
+      "sha256": "86f0b790169f5c4712ea07da149c59a67f5cd9ad817e8161082251d79a14c35e"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-27T12:00:00+00:00",
+        "ToUtc": "2026-03-28T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-27T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-28T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-27T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-28T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1680,
+      "source_count": 1680,
+      "response_last_modified_utc": "2026-03-27T08:22:32.493Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260327T1200Z.json.gz",
+      "sha256": "62808f462d16b5826091ab3355df03f7a5d4556fc54f68f5db1352ed84448516"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-28T00:00:00+00:00",
+        "ToUtc": "2026-03-28T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-28T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-28T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-28T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-28T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1152,
+      "source_count": 1152,
+      "response_last_modified_utc": "2026-03-27T08:23:01.177Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260328T0000Z.json.gz",
+      "sha256": "4c9668495b247ac6109f9866b5e7933a00a8ddb457b0dd68c7b4ec7d1a2f26af"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-28T12:00:00+00:00",
+        "ToUtc": "2026-03-29T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-28T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-29T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-28T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-29T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1152,
+      "source_count": 1152,
+      "response_last_modified_utc": "2026-03-28T08:36:43.36Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260328T1200Z.json.gz",
+      "sha256": "4d6f123eefe8e542c84356d4ff9c82227fa8cb27e925970935274517be223d3e"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-29T00:00:00+00:00",
+        "ToUtc": "2026-03-29T12:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-29T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-29T12:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-29T00%3A00%3A00%2B00%3A00&ToUtc=2026-03-29T12%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1152,
+      "source_count": 1152,
+      "response_last_modified_utc": "2026-03-28T08:37:21.837Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260329T0000Z.json.gz",
+      "sha256": "abd338222cd16c92983b871d71a7c3d5f2fe279bd62e8e4686243ab3b4562558"
+    },
+    {
+      "request": {
+        "skip": 0,
+        "take": 1800,
+        "FromUtc": "2026-03-29T12:00:00+00:00",
+        "ToUtc": "2026-03-30T00:00:00+00:00",
+        "filter": "{\"CnecName\": \"Mauranger\"}"
+      },
+      "start_utc": "2026-03-29T12:00:00+00:00",
+      "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+      "http_status": 200,
+      "url": "https://publicationtool.jao.eu/nordic/api/data/finalComputation?skip=0&take=1800&FromUtc=2026-03-29T12%3A00%3A00%2B00%3A00&ToUtc=2026-03-30T00%3A00%3A00%2B00%3A00&filter=%7B%22CnecName%22%3A+%22Mauranger%22%7D",
+      "records": 1152,
+      "source_count": 1152,
+      "response_last_modified_utc": "2026-03-29T07:34:58.223Z",
+      "applied_filter": {
+        "cnecName": "Mauranger",
+        "tso": null,
+        "biddingZoneFrom": null,
+        "biddingZoneTo": null,
+        "contingency": null,
+        "nonRedundant": null,
+        "sortColumn": null,
+        "sortDescending": null
+      },
+      "file": "mauranger-20260329T1200Z.json.gz",
+      "sha256": "7268afdffd24491d38ad293649ff80b22f555eea2be724e9fc96edc524179854"
+    }
+  ],
+  "expected_quarters": 672,
+  "any_terminal_quarters": 672,
+  "base_case_quarters": 672,
+  "base_case_cont_names": [
+    "BASECASE"
+  ],
+  "quarter_details": {
+    "('N', '300BLAFALLI-MAURANGER - Terminal: 300BLAFALLI-MAURANGER_T1')": {
+      "rows": 672,
+      "quarters": 672,
+      "fmax_min": 981.0,
+      "fmax_max": 981.0,
+      "quarters_with_conflicting_fmax": 0
+    },
+    "('N', '300BLAFALLI-MAURANGER - Terminal: 300BLAFALLI-MAURANGER_T2')": {
+      "rows": 672,
+      "quarters": 672,
+      "fmax_min": 981.0,
+      "fmax_max": 981.0,
+      "quarters_with_conflicting_fmax": 0
+    },
+    "('NK', '300BLAFALLI-MAURANGER - Terminal: 300BLAFALLI-MAURANGER_T2')": {
+      "rows": 6016,
+      "quarters": 672,
+      "fmax_min": 1020.0,
+      "fmax_max": 9999.0,
+      "quarters_with_conflicting_fmax": 96
+    }
+  },
+  "matching_rows": 7360,
+  "input_response_rows": 17632,
+  "normalized_sha256": "6066ba5b3ee786f84b13e5c2feef901de27beadd9a6a87bc492a0e535856cbb7"
+}

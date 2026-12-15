@@ -9,10 +9,10 @@ import numpy as np
 import pandas as pd
 
 from euroenergy import norwegian_cut_limits
-from euroenergy.cut_range_validation import _read
+from euroenergy.cut_range_validation import _read, verified_chunks
 from euroenergy.grid import EQUATION_TOLERANCE_MW
 from euroenergy.norwegian_cut_limits import RELAXATIONS
-from euroenergy.norwegian_cut_range import CASES, CHUNK, REFERENCE
+from euroenergy.norwegian_cut_range import CASES, REFERENCE
 from euroenergy.norwegian_spatial import STUDY
 from euroenergy.sources import _sha256
 from euroenergy.zonal_flow import _meter_and_schedule
@@ -52,19 +52,8 @@ def _load(limits, solutions, reference, label):
             or anchored.primary_mw.abs().max() > 1e-9):
         raise ValueError("Unexpected counterfactuals, archived data or initial action requirements")
     config = {k: v for k, v in receipt.items() if k not in ("quarters", "solve_seconds", "limits_sha256")}
-    rows = []
-    elapsed = 0.
-    for i in range(0, len(STUDY), CHUNK):
-        part = json.loads((folder / f"part-{i:04d}.json").read_bytes())
-        if (part["first"] != i or part["metadata"] != config or len(part["rows"]) != CHUNK
-                or not np.isfinite(part["seconds"]) or part["seconds"] < 0):
-            raise ValueError("Inconsistent restriction experiment records")
-        rows.extend(part["rows"])
-        elapsed += part["seconds"]
-    table = pd.DataFrame(rows, index=STUDY)
-    table.index.name = "utc_start"
-    if (table.to_csv(lineterminator="\n").encode() != (folder / "limits.csv").read_bytes()
-            or elapsed != receipt["solve_seconds"]):
+    table = verified_chunks(folder, config, receipt["solve_seconds"])
+    if table.to_csv(lineterminator="\n").encode() != (folder / "limits.csv").read_bytes():
         raise ValueError("Counterfactual output differs from solve records")
     table["scheduled_lower"] = anchored.lower_mw
     table["scheduled_upper"] = anchored.upper_mw
