@@ -108,3 +108,36 @@ foreach ($run in '01', '02') {
 }
 python -m euroenergy.external_validation_market --window summer_trade --reference $ref --runs "$work/summer-run-01" "$work/summer-run-02" --output "$work/summer-verification.json"
 ```
+
+## Summer grid comparison
+
+The [July grid audit](benchmarks/external-independent-summer-grid-2026.json) rejected the terminal placement. It raised mean absolute flow error from **269.87 to 283.01 MW** over 1,344 matched hourly measurements on eight borders. The increase was largest into Moldova, from 516.98 to 616.98 MW. Flows into Greece, Montenegro, Poland and Hungary improved. The six other Bulgarian and Greek borders worsened overall. Neither placement repeated the aggregate reduction in the [March study](external-trade.md#physical-grid-comparison).
+
+| Placement | Eight borders, hourly MAE (MW) | Poland, 15-minute MAE (MW) | Six neighboring borders, hourly MAE (MW) | Redispatch (MWh) | Solver time, two runs (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Joint reference | 269.87 | 290.73 | 347.09 | 107,388.79 | 87.34 / 86.64 |
+| Distributed across sites | 281.97 | 285.43 | 355.44 | 110,096.53 | 106.79 / 102.00 |
+| Border terminals | 283.01 | 289.10 | 359.85 | 110,058.51 | 120.91 / 115.03 |
+
+The network has 6,737 buses and 9,974 branches. The ordered endpoints, area assignments, ratings, kinds and susceptances matched March. The branch exports also contain time-specific dispatch results, so their full file hashes differ. Each placement used the same single-threaded chronological HiGHS configuration. Two independent runs reproduced every primal and dual vector for all three placements. All 2,016 distinct points passed equation, bound and optimality checks. The largest nodal imbalance was below 0.000018 MW. The site run needed one cold restart and the terminal run needed two. None of the three grid cases added unserved energy or artificial balancing to the market outcomes.
+
+### Separate check of the Swedish DC link
+
+At 12:00 UTC on 20 July, the [single-interval and chronological solutions](benchmarks/external-independent-summer-noon-2026.json) agreed on redispatch to within 0.000001 MW. They differed by more than 1 MW on 1,143 branches, including 90 transformers. The modeled SE4-to-SE3 link `relation/8184633-300-DC` moved from +1,200 MW to −1,200 MW. The two solutions also differed in net actions at eight buses.
+
+Holding every chronological redispatch action and every other controllable link fixed, the diagnostic restored the archived link and both of its converters, then solved the passive AC flows again. This alternative passed balance, angle and thermal checks with the same objective and all monitored border totals unchanged. The model admits both directions at this point. Matching aggregate flows cannot establish the historical setpoint or identify a transformer-rating error. This check followed the comparison and did not alter either study case.
+
+### Reproduce the grid check
+
+Use the sequence solver dependencies in [the project configuration](../pyproject.toml). The grid solver constructs dispatch schedules from the verified market cases. The weekly audit reads meters after checking both solution sets.
+
+```powershell
+$shared = @('--window', 'summer_trade', '--reference', $ref, '--market', "$work/summer-run-01", '--evidence', "$work/summer-verification.json")
+foreach ($mode in 'reference', 'sites', 'terminals') {
+    foreach ($run in '01', '02') {
+        python -m euroenergy.external_validation_grid @shared --mode $mode --output "$work/summer-grid/$mode/$run"
+    }
+}
+python -m euroenergy.external_validation_grid @shared --runs "$work/summer-grid" --output "$work/summer-grid-comparison.json"
+python -m euroenergy.external_validation_noon --root $work --output "$work/summer-noon.json"
+```

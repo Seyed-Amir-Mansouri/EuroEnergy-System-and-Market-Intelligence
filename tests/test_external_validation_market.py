@@ -7,6 +7,7 @@ from euroenergy.external_trade_grid_audit import POLAND
 from euroenergy.external_trade_verify import native_values
 from euroenergy.external_validation_grid import FIXED, FREE, LINKS, grid_tests, scores
 from euroenergy.external_validation_market import market_tests, prepare
+from euroenergy.external_validation_noon import corridor
 from euroenergy.external_validation_plan import load_evidence
 from euroenergy.external_validation_sources import border_requests
 
@@ -64,6 +65,17 @@ def test_static_network_hash_includes_ratings_but_excludes_interval_results():
     assert structure(branches) != structure(branches.assign(rating_mw=201.))
     assert structure(branches) != structure(branches.assign(area0="ME"))
     assert structure(branches) != structure(branches.iloc[::-1])
+
+
+def test_link_probe_excludes_other_swedish_converters_and_requires_dedicated_terminals():
+    branches = pd.DataFrame({"bus0": ["a", "a", "b", "c"], "bus1": ["b", "x", "y", "x"],
+                             "kind": ["links", "converters", "converters", "converters"],
+                             "rating_mw": [1200., 1200., 1200., 800.]},
+                            index=["relation/8184633-300-DC", "conv-a", "conv-b", "conv-c"])
+    assert corridor(branches).tolist() == [0, 1, 2]
+    branches.loc["conv-c", "bus0"] = "b"
+    with pytest.raises(ValueError, match="circuit"):
+        corridor(branches)
 
 
 def test_primary_improvements_are_strict_and_guards_separate():

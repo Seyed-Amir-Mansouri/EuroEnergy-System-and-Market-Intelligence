@@ -2,7 +2,7 @@
 
 The [47-area replay](european-price-evidence.md) clears exchanges between modeled markets. Its national inputs also report eleven trading relationships with four markets outside that set. Dropping those trades leaves a large apparent shortage in some smaller areas. Including all eleven as fixed, signed positions reduced modeled unmet demand by **18.94 GWh (49.2%)** in the 23–29 March 2026 UTC development week. The change in European price MAE was less than €0.01/MWh. Artificial absorption increased.
 
-Use the experiment for historical attribution. Retain the original reference for matched comparisons. There is no independent validation of these configurations yet. None of the realized exchanges is eligible for forecasting. All figures below refer to model results, including the shortage figures.
+Use the experiment for historical attribution. Retain the original reference for matched comparisons. The [independent July replay](external-independent.md#summer-market-comparison) found lower shortages with eight external positions, higher price error and higher metered flow error. Missing January load blocked the winter comparison. None of the realized exchanges is eligible for forecasting. All figures below refer to model results, including the shortage figures.
 
 ## Market comparison
 

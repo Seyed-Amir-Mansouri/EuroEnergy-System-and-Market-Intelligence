@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "independent_historical_replay",
+  "plan_sha256": "81881d18aa86cd14038e8fbd75f960c26348963b5c2228259a0a8f20d002822b",
+  "window": "summer_trade",
+  "comparison_sha256": "7990bc9049b21858283a73c2dda5d525dca1ad4d7c4291a3cc28cfad1fe66adb",
+  "market_verification_sha256": "269a99b4b581af58c058279bef39eeb10ae814e196299d08a89fd0a1119e7f8d",
+  "march_grid_sha256": "bb6fd33946e1e765be3bf990e79dcaba59f372423594085b64b37abba5103445",
+  "grid_structure_sha256": "470e18b8b78c102d4e190ce6791721ff71753fc71ab8927406665aa8ffc2a0f7",
+  "case": "reference",
+  "market_case": "reference",
+  "quarters": 672,
+  "market_files": {
+    "balance": "b3e90d223bae8225d03a6495d514522ca941b0325a714b0f0f711391bb02b541",
+    "dispatch": "765b31f162e326dfda3f149466aa5d0087622117fb8015b9556cac89f7ca015c",
+    "transfers": "f2c5ca38af40f72e211575ae6ff5d0b5e1a5325c4f74b64edc9327392f6df0c2"
+  },
+  "grid_sha256": "6431a5060fb3cf086493a361e584c3253c73a6c60ceabe078792cb94cb5d2e47",
+  "market_checks": {
+    "max_balance_difference_mw": 3.092281986027956e-11,
+    "unserved_mwh": 103121.87499999999,
+    "artificial_supply_mwh": 0.0,
+    "artificial_absorption_mwh": 96.69999999999999,
+    "nuclear_dispatch_gwh": 7474.641125,
+    "france_net_export_gwh": 2987.224040183263,
+    "nuclear_offer_binding_quarters": 630
+  },
+  "buses": 6737,
+  "branches": 9974,
+  "exterior_sha256": "a4893192d93f331bb5c088587c508d3a150dc19cf88b63489128c8ee3b4669d7",
+  "solver": "highspy-simplex",
+  "threads": 1,
+  "clock_start": "2026-07-20T00:00:00+00:00",
+  "crossings": {
+    "AL-to-GR": 1,
+    "AL-to-XK": 2,
+    "AL-to-ME": 2,
+    "UA-IPS-to-MD": 6,
+    "UA-IPS-to-PL": 2,
+    "UA-IPS-to-RO": 2,
+    "UA-IPS-to-SK": 1,
+    "UA-IPS-to-HU": 4
+  },
+  "active_exterior_buses": {
+    "AL": 0,
+    "UA": 0
+  },
+  "diagnostic": "post_hoc",
+  "repeats": 2,
+  "noon": {
+    "utc_start": "2026-07-20T12:00:00+00:00",
+    "archived_sha256": {
+      "grid_branches.csv": "6431a5060fb3cf086493a361e584c3253c73a6c60ceabe078792cb94cb5d2e47",
+      "grid_redispatch.csv": "6dba70d1a028484791a2b2852064c37604e414439216464ecc549ba87a6b7317"
+    },
+    "archived": {
+      "objective": 1053.9662634450647,
+      "redispatch_mw": 1053.9662634450647,
+      "unserved_mw": 0.0,
+      "artificial_mw": 0.0,
+      "residuals": {
+        "balance_mw": 8.120809980027843e-08,
+        "angle_mw": 2.3389602361160125e-09,
+        "overload_mw": 0.0
+      },
+      "exports_mw": {
+        "AL-to-GR": 337.5726076363016,
+        "AL-to-XK": -181.8917151696422,
+        "AL-to-ME": -155.6808924666696,
+        "UA-IPS-to-MD": 556.7635350190187,
+        "UA-IPS-to-PL": -91.40079445353115,
+        "UA-IPS-to-RO": 514.7165367239368,
+        "UA-IPS-to-SK": -311.34809679671343,
+        "UA-IPS-to-HU": -668.7311804921264,
+        "BG--GR": 670.5677142079685,
+        "BG--RO": -715.0133865532732,
+        "GR--IT-South": 500.0,
+        "BG--RS": 232.15889392350073,
+        "BG--MK": 455.0867784217629,
+        "GR--MK": -1025.859678155743,
+        "GR--AL": -337.5726076363016,
+        "CH--AT": -6.4061603865441725,
+        "CH--DE-LU": 100.94241498455645,
+        "CH--FR": -3069.358887394271,
+        "CH--IT-North": 3939.8226327775474
+      }
+    },
+    "chronological": {
+      "objective": 1053.9662636615199,
+      "redispatch_mw": 1053.9662636615199,
+      "unserved_mw": 0.0,
+      "artificial_mw": 0.0,
+      "residuals": {
+        "balance_mw": 2.281726587227695e-06,
+        "angle_mw": 1.0715893949964084e-08,
+        "overload_mw": 5.564970706473105e-10
+      },
+      "exports_mw": {
+        "AL-to-GR": 337.5726076364378,
+        "AL-to-XK": -181.89171516960212,
+        "AL-to-ME": -155.68089246678971,
+        "UA-IPS-to-MD": 556.7635350189485,
+        "UA-IPS-to-PL": -91.40079445355724,
+        "UA-IPS-to-RO": 514.716536723748,
+        "UA-IPS-to-SK": -311.34809679687896,
+        "UA-IPS-to-HU": -668.7311804922223,
+        "BG--GR": 670.5677142079895,
+        "BG--RO": -715.0133865531902,
+        "GR--IT-South": 500.0,
+        "BG--RS": 232.15889392342262,
+        "BG--MK": 455.0867784217464,
+        "GR--MK": -1025.8596781558958,
+        "GR--AL": -337.5726076364378,
+        "CH--AT": -6.406160378436766,
+        "CH--DE-LU": 100.94241499934478,
+        "CH--FR": -3069.35888740077,
+        "CH--IT-North": 3939.8226327850025
+      }
+    },
+    "branches_above_1_mw": 1143,
+    "above_1_mw_by_kind": {
+      "lines": 1035,
+      "transformers": 90,
+      "converters": 12,
+      "links": 6
+    },
+    "max_cut_difference_mw": 1.4788327007408952e-08,
+    "net_actions_changed_buses": 8,
+    "max_change_mw": 2400.0,
+    "largest": {
+      "relation/8184633-300-DC": {
+        "area0": "SE4",
+        "area1": "SE3",
+        "archived_mw": 1200.0,
+        "chronological_mw": -1199.9999999999995
+      },
+      "conv-way/1265541077": {
+        "area0": "SE3",
+        "area1": "SE3",
+        "archived_mw": 1200.0,
+        "chronological_mw": -1200.0
+      },
+      "conv-way/235724487": {
+        "area0": "SE4",
+        "area1": "SE4",
+        "archived_mw": -1200.0,
+        "chronological_mw": 1199.9999999999995
+      }
+    },
+    "fixed_actions": {
+      "changed_control_branches": 3,
+      "max_overload_mw": 5.564970706473105e-10,
+      "verified": {
+        "objective": 1053.9662636615199,
+        "redispatch_mw": 1053.9662636615199,
+        "unserved_mw": 0.0,
+        "artificial_mw": 0.0,
+        "residuals": {
+          "balance_mw": 2.281726587227695e-06,
+          "angle_mw": 1.0715893949964084e-08,
+          "overload_mw": 5.564970706473105e-10
+        },
+        "exports_mw": {
+          "AL-to-GR": 337.5726076364378,
+          "AL-to-XK": -181.89171516960212,
+          "AL-to-ME": -155.68089246678971,
+          "UA-IPS-to-MD": 556.7635350189485,
+          "UA-IPS-to-PL": -91.40079445355724,
+          "UA-IPS-to-RO": 514.716536723748,
+          "UA-IPS-to-SK": -311.34809679687896,
+          "UA-IPS-to-HU": -668.7311804922223,
+          "BG--GR": 670.5677142079895,
+          "BG--RO": -715.0133865531902,
+          "GR--IT-South": 500.0,
+          "BG--RS": 232.15889392342262,
+          "BG--MK": 455.0867784217464,
+          "GR--MK": -1025.8596781558958,
+          "GR--AL": -337.5726076364378,
+          "CH--AT": -6.406160378436766,
+          "CH--DE-LU": 100.94241499934478,
+          "CH--FR": -3069.35888740077,
+          "CH--IT-North": 3939.8226327850025
+        }
+      }
+    }
+  }
+}
