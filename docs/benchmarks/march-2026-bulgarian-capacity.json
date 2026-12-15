@@ -1,0 +1,3911 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+  "inputs": {
+    "schema_version": 1,
+    "source": "https://web-api.tp.entsoe.eu/api",
+    "terms": "https://www.entsoe.eu/data/transparency-platform/",
+    "usage": "historical_reconstruction",
+    "source_publication_history_verified": false,
+    "unit": "MW",
+    "start_utc": "2026-03-23T00:00:00+00:00",
+    "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+    "study": "march_bg_capacity",
+    "products": {
+      "A31": "implicit_day_ahead",
+      "A26": "explicit_daily_nominations_A01"
+    },
+    "receipt_sha256": "6eccfd7418ebe3923d529620bc153d607de9a923e030cf8769a204d3ee1643d9",
+    "documents": {
+      "A31-BG-to-GR": {
+        "request": {
+          "documentType": "A31",
+          "out_Domain": "10YCA-BULGARIA-R",
+          "in_Domain": "10YGR-HTSO-----Y",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01",
+          "auction.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:10:47.259688+00:00",
+        "retrieved_utc": "2026-12-15T06:11:03.294532+00:00",
+        "http_status": 200,
+        "sha256": "433723f620d14fe81c123c10fb8eee4749f9f488bbc91f78e6e577349a7df6e7",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "d20b1b28341f40e6a02e394772b8e0eb",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:11:03Z",
+        "contract": "A01",
+        "intervals": 168,
+        "normalized_mw_sha256": "291edce580f3dc08a0859ef280719ae629bbbe659da72b19cb9d5617bb6cc719"
+      },
+      "A31-GR-to-BG": {
+        "request": {
+          "documentType": "A31",
+          "out_Domain": "10YGR-HTSO-----Y",
+          "in_Domain": "10YCA-BULGARIA-R",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01",
+          "auction.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:10:47.259688+00:00",
+        "retrieved_utc": "2026-12-15T06:11:03.278555+00:00",
+        "http_status": 200,
+        "sha256": "e720ffbb47c2cf00a1d041b923414e0b4b022d3037188f809a85c3546b9e7454",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "695c8201cb70443d8732dc9ffd313e1f",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:11:03Z",
+        "contract": "A01",
+        "intervals": 168,
+        "normalized_mw_sha256": "e2c4a4903de59d975e2c176dc770238979de02aa1fe4434723a4d44429ebbc78"
+      },
+      "A31-BG-to-RO": {
+        "request": {
+          "documentType": "A31",
+          "out_Domain": "10YCA-BULGARIA-R",
+          "in_Domain": "10YRO-TEL------P",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01",
+          "auction.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:10:47.259688+00:00",
+        "retrieved_utc": "2026-12-15T06:11:03.278555+00:00",
+        "http_status": 200,
+        "sha256": "eb68eebb377897cf74ddaa714b50040be183b4ef921977988091f425e8c9c297",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "a2a6902c53b646959e99423a83758441",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:11:03Z",
+        "contract": "A01",
+        "intervals": 168,
+        "normalized_mw_sha256": "bdd6d33bb34c0edf320088611c0a0ddf3d1814eb94cbf4425185e3ce76d89868"
+      },
+      "A31-RO-to-BG": {
+        "request": {
+          "documentType": "A31",
+          "out_Domain": "10YRO-TEL------P",
+          "in_Domain": "10YCA-BULGARIA-R",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01",
+          "auction.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:10:47.259688+00:00",
+        "retrieved_utc": "2026-12-15T06:11:03.294532+00:00",
+        "http_status": 200,
+        "sha256": "c47b87c69b96fa49c14769625b1aeb558c00e8023a44a5fac085466abb60fd42",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "cd5daded22a74a54875feb3fc8531168",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:11:03Z",
+        "contract": "A01",
+        "intervals": 168,
+        "normalized_mw_sha256": "b2e1b4641118a6169df572449eda7c7fd7c1339127877306b2567208bf65101c"
+      },
+      "A26-BG-to-RO": {
+        "request": {
+          "documentType": "A26",
+          "out_Domain": "10YCA-BULGARIA-R",
+          "in_Domain": "10YRO-TEL------P",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "businessType": "B08"
+        },
+        "requested_utc": "2026-12-15T06:11:03.278555+00:00",
+        "retrieved_utc": "2026-12-15T06:11:18.859051+00:00",
+        "http_status": 200,
+        "sha256": "87408f5d1a3ca98a91e4bfbe45b83a7272e37b8e9c23709c6c573ae927f846ee",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "21e4bbbde4c74d4aa81db5a197407891",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:11:18Z",
+        "contract": "A01",
+        "intervals": 168,
+        "normalized_mw_sha256": "4fa17f11dca887d8f1c272672ea27d066cca879f46fdd4d22c1113c5410367a9"
+      },
+      "A26-RO-to-BG": {
+        "request": {
+          "documentType": "A26",
+          "out_Domain": "10YRO-TEL------P",
+          "in_Domain": "10YCA-BULGARIA-R",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "businessType": "B08"
+        },
+        "requested_utc": "2026-12-15T06:11:03.278555+00:00",
+        "retrieved_utc": "2026-12-15T06:11:18.790232+00:00",
+        "http_status": 200,
+        "sha256": "0a14c49343fc0533cc140af26c38a2f1562bb8388d9d206aa4e6c3781e068bc9",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "5b1ed91e14754524be0a0e66da3c9bc8",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:11:18Z",
+        "contract": "A01",
+        "intervals": 168,
+        "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205"
+      }
+    }
+  },
+  "cases": {
+    "reference": {
+      "changed": [],
+      "files": {
+        "balance": "0cf0e45b3a48ce34098fed1ffbf99a414ca088d83b6c56eac46b19b54dd30d62",
+        "dispatch": "52199b3f346a05d9b1e7f6b80af4cd8aa4be6dc75fab030d9f332ced056918d6",
+        "transfers": "8528aa1c4f901449ed5cfe61598c2755b1fd72d5acfa5bcb9a09853adc5bc35f",
+        "minimum_gross": "58031e386644dbe8c449b099ed0fefa24b4025883ccae132ff25eefb0c4a687b"
+      },
+      "primary": {
+        "max_balance_difference_mw": 2.637534635141492e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10482045191102,
+          "bias": -1.2127347695802,
+          "rmse": 52.67656160592578
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.20982142857143,
+          "bias": -5.1381250000000005,
+          "rmse": 51.77114946535653
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.2607787448659,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 494.715183073336,
+          "bias_mw": -130.34431726896145
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.017184296129,
+          "bias_mw": -73.8503793101546
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1252.6805223820961,
+          "bias_mw": 1085.3818220882345
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1269.3393139492177,
+            "bias": 1094.2523578025202,
+            "rmse": 1493.1286397989625
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1093.8387084892065,
+            "bias": 791.3461078025201,
+            "rmse": 1227.5395859938396
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1269.3393139492177,
+                "bias_mw": 1094.2523578025202,
+                "modeled_mean_mw": 589.6377744691869,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 314,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1093.8387084892065,
+                "bias_mw": 791.3461078025201,
+                "modeled_mean_mw": 589.6377744691868,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1117.1996728099853,
+                "bias_mw": -791.3899122146549,
+                "modeled_mean_mw": -172.02086458072642,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 212,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 974.3083659100822,
+                "bias_mw": -420.8041979140597,
+                "modeled_mean_mw": -172.02086458072642,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 263.19252637518156,
+                "bias_mw": 36.9171089506566,
+                "modeled_mean_mw": 282.90520418875184,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 178,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 228.12772022633948,
+                "bias_mw": 6.021275617323254,
+                "modeled_mean_mw": 282.90520418875184,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 539.8388735800614,
+                "bias_mw": 288.13030273072235,
+                "modeled_mean_mw": 635.1823860789367,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 519.2237496447538,
+                "bias_mw": 337.72822950108025,
+                "modeled_mean_mw": 599.7334378517747,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 487.98813957113305,
+                "bias_mw": 258.1041425670319,
+                "modeled_mean_mw": 635.1823860789367,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 533.5391205354189,
+                "bias_mw": 392.846999709889,
+                "modeled_mean_mw": 635.1823860789367,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1206.006346183507,
+                "bias_mw": -1057.3352488518635,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1211.8922891591817,
+                "bias_mw": -1035.3471536137683,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1081.6653211512607,
+                "bias_mw": -813.7117369471018,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1170.5824282941178,
+                "bias_mw": -938.3815107566255,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      },
+      "minimum_gross": {
+        "max_balance_difference_mw": 2.6147972675971687e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10482045191102,
+          "bias": -1.2127347695802,
+          "rmse": 52.67656160592578
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.20982142857143,
+          "bias": -5.1381250000000005,
+          "rmse": 51.77114946535653
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.2607787448659,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 494.715183073336,
+          "bias_mw": -130.34431726896145
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1225.8189389300107,
+          "bias_mw": 20.5212358365544
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1251.4922083294182,
+          "bias_mw": 1088.8447833389034
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1268.468745759936,
+            "bias": 1097.7153190531892,
+            "rmse": 1487.6994121905784
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1088.9903844351454,
+            "bias": 794.8090690531892,
+            "rmse": 1223.2550904269533
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1268.468745759936,
+                "bias_mw": 1097.7153190531892,
+                "modeled_mean_mw": 593.1007357198558,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 316,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1088.9903844351454,
+                "bias_mw": 794.8090690531892,
+                "modeled_mean_mw": 593.1007357198558,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1112.962906379331,
+                "bias_mw": -794.852873465324,
+                "modeled_mean_mw": -175.48382583139542,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 209,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 970.8242649243032,
+                "bias_mw": -424.26715916472875,
+                "modeled_mean_mw": -175.48382583139542,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 261.9173471774016,
+                "bias_mw": 40.38007020132558,
+                "modeled_mean_mw": 286.36816543942086,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 173,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 229.72731921378158,
+                "bias_mw": 9.484236867992246,
+                "modeled_mean_mw": 286.3681654394208,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 539.8388735800614,
+                "bias_mw": 288.13030273072235,
+                "modeled_mean_mw": 635.1823860789366,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 519.2237496447539,
+                "bias_mw": 337.72822950108025,
+                "modeled_mean_mw": 599.7334378517747,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 487.98813957113305,
+                "bias_mw": 258.1041425670319,
+                "modeled_mean_mw": 635.1823860789366,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 533.5391205354189,
+                "bias_mw": 392.846999709889,
+                "modeled_mean_mw": 635.1823860789366,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1206.0063461835073,
+                "bias_mw": -1057.3352488518635,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1211.8922891591817,
+                "bias_mw": -1035.3471536137683,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1081.6653211512607,
+                "bias_mw": -813.7117369471018,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1170.5824282941178,
+                "bias_mw": -938.3815107566255,
+                "modeled_mean_mw": 102.80314400527926,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      }
+    },
+    "greece": {
+      "changed": [
+        "BG--GR"
+      ],
+      "files": {
+        "balance": "cb22ef99749852dce17291f799137ceb79f3e229b6a607364d610e12b182f6e1",
+        "dispatch": "0a63d6ff26ea45c4a04cef286c50a49f245ac883410b03894740e004696d240f",
+        "transfers": "62f5689b00a44dc75c89a11600ad11baca15b012bee4833bc2776a9fd53b460d",
+        "minimum_gross": "1336f665d7093b13e9fb107dd7cf5a2725188a28b3a13a2ab660737f9a4c4e06"
+      },
+      "primary": {
+        "max_balance_difference_mw": 2.637534635141492e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10003426770051,
+          "bias": -1.2121473635651623,
+          "rmse": 52.67289039681107
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.09491071428571,
+          "bias": -4.959553571428572,
+          "rmse": 51.7317469563397
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.05162915134497,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 488.1157717580842,
+          "bias_mw": -129.56842299842432
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1386.9161993745363,
+          "bias_mw": -73.96883100342471
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1169.6984479070234,
+          "bias_mw": 1067.1771285655425
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1185.7411680455734,
+            "bias": 1076.047664279828,
+            "rmse": 1417.5677149629043
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1016.1241637760385,
+            "bias": 773.1414142798282,
+            "rmse": 1133.8476744991397
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1185.7411680455734,
+                "bias_mw": 1076.047664279828,
+                "modeled_mean_mw": 571.4330809464949,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 314,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1016.1241637760385,
+                "bias_mw": 773.1414142798282,
+                "modeled_mean_mw": 571.4330809464949,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1065.3246657430202,
+                "bias_mw": -780.4969587191183,
+                "modeled_mean_mw": -161.1279110851898,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 210,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 918.220590985974,
+                "bias_mw": -409.91124441852315,
+                "modeled_mean_mw": -161.12791108518977,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 275.4590566556034,
+                "bias_mw": 23.367781051187087,
+                "modeled_mean_mw": 269.3558762892823,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 178,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 239.94588561323854,
+                "bias_mw": -7.528052282146253,
+                "modeled_mean_mw": 269.3558762892823,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 539.7341779534717,
+                "bias_mw": 280.818562703567,
+                "modeled_mean_mw": 627.8706460517813,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 514.5699822836427,
+                "bias_mw": 324.40057325108023,
+                "modeled_mean_mw": 586.4057816017747,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 486.25627573445377,
+                "bias_mw": 250.79240253987652,
+                "modeled_mean_mw": 627.8706460517813,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 528.2365566987397,
+                "bias_mw": 385.5352596827336,
+                "modeled_mean_mw": 627.8706460517813,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1149.45241404706,
+                "bias_mw": -1052.679883228641,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1155.6655985708696,
+                "bias_mw": -1030.691787990546,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1021.2348413957658,
+                "bias_mw": -809.0563713238791,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1111.7531390148135,
+                "bias_mw": -933.7261451334032,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      },
+      "minimum_gross": {
+        "max_balance_difference_mw": 2.6147972675971687e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10003426770051,
+          "bias": -1.2121473635651623,
+          "rmse": 52.67289039681107
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.09491071428571,
+          "bias": -4.959553571428572,
+          "rmse": 51.7317469563397
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.05162915134497,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 488.1157717580842,
+          "bias_mw": -129.56842299842432
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1219.632038114384,
+          "bias_mw": 20.49874836059496
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1169.076352737693,
+          "bias_mw": 1070.438397331932
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1185.4368187396392,
+            "bias": 1079.308933046218,
+            "rmse": 1413.1616319244333
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1011.074147237698,
+            "bias": 776.402683046218,
+            "rmse": 1129.9619216721385
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1185.4368187396392,
+                "bias_mw": 1079.308933046218,
+                "modeled_mean_mw": 574.6943497128847,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 316,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1011.074147237698,
+                "bias_mw": 776.402683046218,
+                "modeled_mean_mw": 574.6943497128847,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1061.6541181957134,
+                "bias_mw": -783.7582274855082,
+                "modeled_mean_mw": -164.38917985157954,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 207,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 914.5347975159159,
+                "bias_mw": -413.1725131849129,
+                "modeled_mean_mw": -164.38917985157954,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 274.38259375162653,
+                "bias_mw": 26.629049817576867,
+                "modeled_mean_mw": 272.61714505567215,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 175,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 241.7471770849599,
+                "bias_mw": -4.266783515756463,
+                "modeled_mean_mw": 272.6171450556721,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 539.7341779534717,
+                "bias_mw": 280.818562703567,
+                "modeled_mean_mw": 627.8706460517813,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 514.5699822836427,
+                "bias_mw": 324.40057325108023,
+                "modeled_mean_mw": 586.4057816017747,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 486.25627573445377,
+                "bias_mw": 250.79240253987652,
+                "modeled_mean_mw": 627.8706460517813,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 528.2365566987397,
+                "bias_mw": 385.5352596827336,
+                "modeled_mean_mw": 627.8706460517813,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1149.45241404706,
+                "bias_mw": -1052.679883228641,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1155.6655985708696,
+                "bias_mw": -1030.691787990546,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1021.2348413957658,
+                "bias_mw": -809.0563713238791,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1111.7531390148135,
+                "bias_mw": -933.7261451334032,
+                "modeled_mean_mw": 107.45850962850174,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      }
+    },
+    "romania": {
+      "changed": [
+        "BG--RO"
+      ],
+      "files": {
+        "balance": "1d9cd82cb2cc38aa3e4ba11063e8ddcb91c984b10dd8b815cdc72e3230251693",
+        "dispatch": "41a8222b097d56029689c11f7b8fb3a98e64dd8dcb5ffd7989c786dcdf268b7c",
+        "transfers": "b70b1780afdeb43f7167e26a64d5ad4602338dbeb5f9e9f2a64494ad67d567af",
+        "minimum_gross": "adc21e850961e12db0ce665c5c6a4d084a0ff9080f56851a07313b1d3b7c9313"
+      },
+      "primary": {
+        "max_balance_difference_mw": 2.637534635141492e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.107365877976186,
+          "bias": -1.2133221755952375,
+          "rmse": 52.67842374634833
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.239583333333336,
+          "bias": -5.167886904761905,
+          "rmse": 51.78150191693757
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.2298974978559,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 495.43481811584184,
+          "bias_mw": -133.15848522240145
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1390.107805322498,
+          "bias_mw": -73.73496180406893
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1244.0470104773344,
+          "bias_mw": 1105.1292328025202
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1262.6097306158845,
+            "bias": 1113.999768516806,
+            "rmse": 1486.7027628056762
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1084.083381108254,
+            "bias": 811.0935185168061,
+            "rmse": 1218.1070455947172
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1262.6097306158845,
+                "bias_mw": 1113.999768516806,
+                "modeled_mean_mw": 609.3851851834727,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 314,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1084.083381108254,
+                "bias_mw": 811.0935185168061,
+                "modeled_mean_mw": 609.3851851834726,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1078.9688833662353,
+                "bias_mw": -827.4993326107859,
+                "modeled_mean_mw": -208.1302849768574,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 212,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 941.5959959631859,
+                "bias_mw": -456.91361831019077,
+                "modeled_mean_mw": -208.1302849768574,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 260.51545076248823,
+                "bias_mw": 39.779511944302286,
+                "modeled_mean_mw": 285.7676071823975,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 177,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 225.4357636612652,
+                "bias_mw": 8.883678610968941,
+                "modeled_mean_mw": 285.7676071823975,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 529.357399612502,
+                "bias_mw": 271.7682930488771,
+                "modeled_mean_mw": 618.8203763970914,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 513.8973954780872,
+                "bias_mw": 330.2542711677469,
+                "modeled_mean_mw": 592.2594795184414,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 480.46394894881155,
+                "bias_mw": 241.74213288518663,
+                "modeled_mean_mw": 618.8203763970914,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 523.4493310916689,
+                "bias_mw": 376.48499002804374,
+                "modeled_mean_mw": 618.8203763970914,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1205.0789183433035,
+                "bias_mw": -1074.2202565725038,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1210.5879659623513,
+                "bias_mw": -1052.2321613344084,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1074.7723967639538,
+                "bias_mw": -830.5967446677417,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1163.7931348591922,
+                "bias_mw": -955.2665184772655,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      },
+      "minimum_gross": {
+        "max_balance_difference_mw": 2.6147972675971687e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.107365877976186,
+          "bias": -1.2133221755952375,
+          "rmse": 52.67842374634833
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.239583333333336,
+          "bias": -5.167886904761905,
+          "rmse": 51.78150191693757
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.2298974978559,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 495.43481811584184,
+          "bias_mw": -133.15848522240145
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1222.64532226301,
+          "bias_mw": 20.811686186303493
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1242.5571744775432,
+          "bias_mw": 1107.8857695717306
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1261.2977595271088,
+            "bias": 1116.7563052860164,
+            "rmse": 1481.4177914698503
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1079.9172904061195,
+            "bias": 813.8500552860163,
+            "rmse": 1214.3001359135012
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1261.2977595271088,
+                "bias_mw": 1116.7563052860164,
+                "modeled_mean_mw": 612.141721952683,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 316,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1079.9172904061195,
+                "bias_mw": 813.8500552860163,
+                "modeled_mean_mw": 612.141721952683,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1075.4385414170397,
+                "bias_mw": -830.2558693799964,
+                "modeled_mean_mw": -210.8868217460678,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 209,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 938.2618100229562,
+                "bias_mw": -459.6701550794011,
+                "modeled_mean_mw": -210.88682174606782,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 259.7732734271193,
+                "bias_mw": 42.536048713512685,
+                "modeled_mean_mw": 288.52414395160787,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 173,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 227.5713407015945,
+                "bias_mw": 11.640215380179361,
+                "modeled_mean_mw": 288.5241439516079,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 529.357399612502,
+                "bias_mw": 271.7682930488771,
+                "modeled_mean_mw": 618.8203763970914,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 513.8973954780872,
+                "bias_mw": 330.2542711677469,
+                "modeled_mean_mw": 592.2594795184414,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 480.46394894881155,
+                "bias_mw": 241.74213288518663,
+                "modeled_mean_mw": 618.8203763970914,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 523.4493310916689,
+                "bias_mw": 376.48499002804374,
+                "modeled_mean_mw": 618.8203763970914,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1205.0789183433035,
+                "bias_mw": -1074.2202565725038,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1210.5879659623513,
+                "bias_mw": -1052.2321613344084,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1074.7723967639538,
+                "bias_mw": -830.5967446677417,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1163.7931348591922,
+                "bias_mw": -955.2665184772655,
+                "modeled_mean_mw": 85.9181362846392,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      }
+    },
+    "both": {
+      "changed": [
+        "BG--GR",
+        "BG--RO"
+      ],
+      "files": {
+        "balance": "6cc4f0afe1075db220112f0c03c467023e2950157d0fec81440a81092475e667",
+        "dispatch": "9b6061c95d57b820800d10648cebe0ebdef1c767aa7aa89eedce7ce84b9c1b0a",
+        "transfers": "79ef61acf8c250731aa1f40d2f5a8f2267e70db067cd137b417f160002dc064c",
+        "minimum_gross": "98d9f03e2d5d509dd6dc76bc92d6a8ffa35d021e6972c5d39a89dd0ccd8dd552"
+      },
+      "primary": {
+        "max_balance_difference_mw": 2.637534635141492e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10218808975564,
+          "bias": -1.2131263735902251,
+          "rmse": 52.67422787167629
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.124672619047615,
+          "bias": -4.989315476190477,
+          "rmse": 51.742107291492154
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.02941038110094,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 489.63735827589835,
+          "bias_mw": -131.3159172543337
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1384.7768318761082,
+          "bias_mw": -74.09937397045854
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1169.1547574308327,
+          "bias_mw": 1078.816324994114
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1187.1014061408114,
+            "bias": 1087.6868607083995,
+            "rmse": 1417.52356597131
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1011.980086395086,
+            "bias": 784.7806107083995,
+            "rmse": 1131.012577879153
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1187.1014061408114,
+                "bias_mw": 1087.6868607083995,
+                "modeled_mean_mw": 583.0722773750664,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 314,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1011.980086395086,
+                "bias_mw": 784.7806107083995,
+                "modeled_mean_mw": 583.0722773750663,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1035.8191292754605,
+                "bias_mw": -808.6925844723922,
+                "modeled_mean_mw": -189.3235368384636,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 210,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 891.7549025866969,
+                "bias_mw": -438.1068701717969,
+                "modeled_mean_mw": -189.32353683846355,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 274.4782483815358,
+                "bias_mw": 24.522011944302275,
+                "modeled_mean_mw": 270.5101071823975,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 177,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 238.96210114869479,
+                "bias_mw": -6.37382138903106,
+                "modeled_mean_mw": 270.5101071823975,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 525.6599510097218,
+                "bias_mw": 264.26213337886463,
+                "modeled_mean_mw": 611.3142167270789,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 508.07239547808723,
+                "bias_mw": 316.38208366774694,
+                "modeled_mean_mw": 578.3872920184414,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 474.23196664784666,
+                "bias_mw": 234.2359732151741,
+                "modeled_mean_mw": 611.3142167270789,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 513.9228118978469,
+                "bias_mw": 368.97883035803125,
+                "modeled_mean_mw": 611.3142167270789,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1151.534046249183,
+                "bias_mw": -1063.1648487640973,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1157.7472307729925,
+                "bias_mw": -1041.1767535260024,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1018.2449949079286,
+                "bias_mw": -819.5413368593356,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1108.7632925269763,
+                "bias_mw": -944.2111106688592,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      },
+      "minimum_gross": {
+        "max_balance_difference_mw": 2.6147972675971687e-11,
+        "unserved_mwh": 38471.787499999984,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 951.6773504273505,
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10218808975564,
+          "bias": -1.2131263735902251,
+          "rmse": 52.67422787167629
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.124672619047615,
+          "bias": -4.989315476190477,
+          "rmse": 51.742107291492154
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.02941038110094,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 489.63735827589835,
+          "bias_mw": -131.3159172543337
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1217.3065477601733,
+          "bias_mw": 20.564276077503408
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1168.219044749624,
+          "bias_mw": 1081.383264843811
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1186.3435583706178,
+            "bias": 1090.2538005580968,
+            "rmse": 1413.0500962109677
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1007.6243987734382,
+            "bias": 787.3475505580967,
+            "rmse": 1127.4063415333062
+          }
+        },
+        "regional": {
+          "by_border": {
+            "BG--GR": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1186.3435583706178,
+                "bias_mw": 1090.2538005580968,
+                "modeled_mean_mw": 585.6392172247635,
+                "observed_mean_mw": -504.6145833333333
+              },
+              "opposite": 316,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 1007.6243987734382,
+                "bias_mw": 787.3475505580967,
+                "modeled_mean_mw": 585.6392172247635,
+                "observed_mean_mw": -201.70833333333334
+              }
+            },
+            "BG--RO": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 1032.8429106448468,
+                "bias_mw": -811.2595243220892,
+                "modeled_mean_mw": -191.89047668816073,
+                "observed_mean_mw": 619.3690476339286
+              },
+              "opposite": 207,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 888.2311197269538,
+                "bias_mw": -440.67381002149403,
+                "modeled_mean_mw": -191.8904766881607,
+                "observed_mean_mw": 248.78333333333336
+              }
+            },
+            "GR--IT-South": {
+              "fixed": false,
+              "vs_schedule": {
+                "count": 672,
+                "mae_mw": 273.9256679656802,
+                "bias_mw": 27.08895179399941,
+                "modeled_mean_mw": 273.07704703209464,
+                "observed_mean_mw": 245.98809523809524
+              },
+              "opposite": 175,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 241.28727510853736,
+                "bias_mw": -3.80688153933392,
+                "modeled_mean_mw": 273.07704703209464,
+                "observed_mean_mw": 276.88392857142856
+              }
+            },
+            "BG--RS": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 68.08928571428571,
+                "bias_mw": -14.732142857142858,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 299.0654761904762
+              },
+              "opposite": 1,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 120.81703154761904,
+                "bias_mw": 8.215927976190482,
+                "modeled_mean_mw": 284.3333333333333,
+                "observed_mean_mw": 276.11740535714284
+              }
+            },
+            "BG--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": -66.76785714285714
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 138.94824767857145,
+                "bias_mw": -120.65369529761905,
+                "modeled_mean_mw": -66.76785714285714,
+                "observed_mean_mw": 53.88583815476191
+              }
+            },
+            "GR--MK": {
+              "fixed": true,
+              "vs_schedule": {
+                "count": 168,
+                "mae_mw": 0.0,
+                "bias_mw": 0.0,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 409.5357142857143
+              },
+              "opposite": 0,
+              "exchange_vs_meter": {
+                "count": 168,
+                "mae_mw": 263.32738095238096,
+                "bias_mw": -28.386904761904763,
+                "modeled_mean_mw": 409.5357142857143,
+                "observed_mean_mw": 437.92261904761904
+              }
+            }
+          },
+          "by_country": {
+            "BG": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 525.6599510097218,
+                "bias_mw": 264.26213337886463,
+                "modeled_mean_mw": 611.3142167270789,
+                "observed_mean_mw": 347.0520833482143
+              },
+              "schedule_all": {
+                "count": 144,
+                "mae_mw": 508.07239547808723,
+                "bias_mw": 316.38208366774694,
+                "modeled_mean_mw": 578.3872920184414,
+                "observed_mean_mw": 262.00520835069443
+              },
+              "schedule_omitted": {
+                "count": 144,
+                "mae_mw": 124.35416666666667,
+                "bias_mw": -72.67361111111111,
+                "modeled_mean_mw": 262.00520835069443,
+                "observed_mean_mw": 334.6788194618055
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 474.23196664784666,
+                "bias_mw": 234.2359732151741,
+                "modeled_mean_mw": 611.3142167270789,
+                "observed_mean_mw": 377.07824351190476
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 513.9228118978468,
+                "bias_mw": 368.97883035803125,
+                "modeled_mean_mw": 611.3142167270789,
+                "observed_mean_mw": 242.33538636904763
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 170.4952380952381,
+                "bias_mw": -134.74285714285716,
+                "modeled_mean_mw": 242.33538636904763,
+                "observed_mean_mw": 377.07824351190476
+              }
+            },
+            "GR": {
+              "schedule_represented": {
+                "count": 168,
+                "mae_mw": 1151.534046249183,
+                "bias_mw": -1063.1648487640973,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "schedule_all": {
+                "count": 168,
+                "mae_mw": 1157.7472307729925,
+                "bias_mw": -1041.1767535260024,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 1138.1502976190477
+              },
+              "schedule_omitted": {
+                "count": 168,
+                "mae_mw": 133.33333333333334,
+                "bias_mw": -21.988095238095237,
+                "modeled_mean_mw": 1138.1502976190477,
+                "observed_mean_mw": 1160.138392857143
+              },
+              "meter_represented": {
+                "count": 168,
+                "mae_mw": 1018.2449949079286,
+                "bias_mw": -819.5413368593356,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 916.514880952381
+              },
+              "meter_all": {
+                "count": 168,
+                "mae_mw": 1108.7632925269763,
+                "bias_mw": -944.2111106688592,
+                "modeled_mean_mw": 96.97354409304552,
+                "observed_mean_mw": 1041.1846547619048
+              },
+              "meter_omitted": {
+                "count": 168,
+                "mae_mw": 288.7879285714286,
+                "bias_mw": 124.66977380952382,
+                "modeled_mean_mw": 1041.1846547619048,
+                "observed_mean_mw": 916.514880952381
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "control_differences": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.3642420526593924e-11,
+    "simulated_exchange_mw": 1.3869794202037156e-11
+  },
+  "evidence": {
+    "initial": {
+      "schema_version": 1,
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "terms": "https://www.entsoe.eu/data/transparency-platform/",
+      "usage": {
+        "A31": "historical_reconstruction",
+        "A09": "validation_only",
+        "A11": "validation_only"
+      },
+      "source_publication_history_verified": false,
+      "unit": "MW",
+      "start_utc": "2026-03-23T00:00:00+00:00",
+      "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+      "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+      "documents": {
+        "A31-BG-to-GR": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:16.299405+00:00",
+          "retrieved_utc": "2026-12-15T06:01:36.082679+00:00",
+          "http_status": 200,
+          "sha256": "d130dbd430dafa6fd80a3fe027a20a238fd3457860928f502885eafbbd13cd8d",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "4202e68892b249ce992a14debb864046",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:35Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 23,
+          "normalized_mw_sha256": "291edce580f3dc08a0859ef280719ae629bbbe659da72b19cb9d5617bb6cc719",
+          "missing_utc": []
+        },
+        "A31-GR-to-BG": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:16.299405+00:00",
+          "retrieved_utc": "2026-12-15T06:01:36.178080+00:00",
+          "http_status": 200,
+          "sha256": "61aedfc134926cddf4b4afb07687e4b8d971f2f09ca445e5f3c8f919dfa2af35",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "276c127f47d14b4097326ce5f9b1efa6",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:35Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 23,
+          "normalized_mw_sha256": "e2c4a4903de59d975e2c176dc770238979de02aa1fe4434723a4d44429ebbc78",
+          "missing_utc": []
+        },
+        "A11-BG-to-RO": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YRO-TEL------P",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:01:16.299405+00:00",
+          "retrieved_utc": "2026-12-15T06:01:34.956391+00:00",
+          "http_status": 200,
+          "sha256": "96cd52b1792fc6880d3249d222a7e36e258dbbfeb4739ac60f4fa3e35fc4d9bd",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "311b52ee1f63438cb5ecdd74e4d8891e",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:34Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "1b0327cb127be4d6bd2b60b63ece65fd4527903276c15cfd39259179fe4ab2f5",
+          "missing_utc": []
+        },
+        "A11-RO-to-BG": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YRO-TEL------P",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:01:16.299405+00:00",
+          "retrieved_utc": "2026-12-15T06:01:34.972227+00:00",
+          "http_status": 200,
+          "sha256": "e70380fc0e19400c91f6a8495ce78dd5e5c8035a2fa83e1d7e515acb36799e42",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "2655b65d767a469594299bc230f25095",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:34Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "b6abde7fae642279660b3b51449b0c9bc1f09a805fb5abbcf08b9476433007b7",
+          "missing_utc": []
+        },
+        "A09-BG-to-RO": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YRO-TEL------P",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:34.956391+00:00",
+          "retrieved_utc": "2026-12-15T06:01:54.158952+00:00",
+          "http_status": 200,
+          "sha256": "184e73eba372b568922066a41453f77a5a9b7349083bb3ffc4e6abd9a2131e62",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "e02b8dc788504f5cb4d3546d1c4edbe7",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:53Z",
+          "native_intervals": 672,
+          "native_minutes": 15,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "259cf236c3b533d3b2a9b08852a134eaeb8301f2b02ddba580a565c6bafa99cc",
+          "missing_utc": []
+        },
+        "A31-BG-to-RO": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YRO-TEL------P",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:34.988017+00:00",
+          "retrieved_utc": "2026-12-15T06:01:54.475777+00:00",
+          "http_status": 200,
+          "sha256": "f2fe2066db003c3c6c0f54314afc5dcbdc154f13c641cb0b1b04b36a83c3f967",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "824ab4e1d05b4d0388d1f29f6f62a08f",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:54Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 23,
+          "normalized_mw_sha256": "bdd6d33bb34c0edf320088611c0a0ddf3d1814eb94cbf4425185e3ce76d89868",
+          "missing_utc": []
+        },
+        "A09-RO-to-BG": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YRO-TEL------P",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:36.082679+00:00",
+          "retrieved_utc": "2026-12-15T06:01:55.441697+00:00",
+          "http_status": 200,
+          "sha256": "cdb20bfe58d9ea3acde9439ed31005daad0848bb9ca8bcfb8dcda2b1fb93a6cd",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "e1097068c0a343a2835993ff82156b1c",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:55Z",
+          "native_intervals": 672,
+          "native_minutes": 15,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "2d8cc4031958c554fa94d6ee37a8c4422647d28058e5eb3507d3683a4789ae29",
+          "missing_utc": []
+        },
+        "A31-RO-to-BG": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YRO-TEL------P",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:36.178080+00:00",
+          "retrieved_utc": "2026-12-15T06:01:55.568335+00:00",
+          "http_status": 200,
+          "sha256": "a4f2ff48c7fcdab26b007bbc4c166c92a039d471fddb363a953d35050a4b2abc",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "a483463750ad4bc996c8ec1ca4ebb418",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:01:55Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 23,
+          "normalized_mw_sha256": "b2e1b4641118a6169df572449eda7c7fd7c1339127877306b2567208bf65101c",
+          "missing_utc": []
+        },
+        "A11-GR-to-IT-South": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10Y1001A1001A788",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:01:54.158952+00:00",
+          "retrieved_utc": "2026-12-15T06:02:13.005632+00:00",
+          "http_status": 200,
+          "sha256": "72a9c428f0f45750dce8cf54ef4f2bc5269bb330bc7ec099f9d78b5dbbcf5482",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "a30db66ed5b04fa29baaf478bf8957af",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:02:12Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "4f2a05c6b9af8e10947b49d5a8b0c3f1f83afc1adb66699cb23884ad1344f2cd",
+          "missing_utc": []
+        },
+        "A11-IT-South-to-GR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10Y1001A1001A788",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:01:54.475777+00:00",
+          "retrieved_utc": "2026-12-15T06:02:13.369557+00:00",
+          "http_status": 200,
+          "sha256": "8c5b3a2c01ef4e154e2d71e1e183da501bad3b102648cc8fc1f2e8d2fe91460b",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "4e0fa5ffd1f44c82bb70c68f5bd7e0ac",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:02:13Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "971e0592467d3fc83245d67288728d5e464edc04a2a66559306d7f8aa051fdb6",
+          "missing_utc": []
+        },
+        "A09-GR-to-IT-South": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10Y1001A1001A788",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:55.441697+00:00",
+          "retrieved_utc": "2026-12-15T06:02:14.239445+00:00",
+          "http_status": 200,
+          "sha256": "eca18b108ca9bd01bc5f4ce0a54fdc12dc11711167dea62fb00d0b14a04f10d7",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "46d6b9ab3fac4ad6bae2756a64201115",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:02:14Z",
+          "native_intervals": 672,
+          "native_minutes": 15,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "5f08899c28617b5315c70e2d5322684766b7f95402892c50f9d0b4e4fa0bb75b",
+          "missing_utc": []
+        },
+        "A09-IT-South-to-GR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10Y1001A1001A788",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:02:13.005632+00:00",
+          "retrieved_utc": "2026-12-15T06:02:37.622254+00:00",
+          "http_status": 200,
+          "sha256": "642b4f41890560252d447cf9a62c9611436eecd3b2f4e9a707e7a7d04029fb8e",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "94f64e86a6ba497cb5d177f13594779b",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:02:37Z",
+          "native_intervals": 672,
+          "native_minutes": 15,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "4f3243a499a362ac32b5a3a77a9457d337d842229a4d64acb63f0008f0907f1d",
+          "missing_utc": []
+        },
+        "A11-BG-to-RS": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YCS-SERBIATSOV",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:02:14.223614+00:00",
+          "retrieved_utc": "2026-12-15T06:02:41.641951+00:00",
+          "http_status": 200,
+          "sha256": "cdba3b0e549d8026646e6617c3f64dfd51c41db5051b2aed4455da8318e783fe",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "a7bb8c531da843fc8328fcbfac278b4d",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:02:41Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "ab51e00148580bced0c97d361bf8394fe634092861823bc061a40d8580105995",
+          "missing_utc": []
+        },
+        "A11-RS-to-BG": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YCS-SERBIATSOV",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:02:14.239445+00:00",
+          "retrieved_utc": "2026-12-15T06:02:41.594483+00:00",
+          "http_status": 200,
+          "sha256": "3ce4cd925177e7c7262e38c275c336a41fa219ce9a8a08d7bec89e8d5199796a",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "3c710830f91848c09a214d5eb7032e78",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:02:41Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "7e3325df3fd171edb6f53aca6086ed5d522d1f822bba70c38fb49a61385ae22d",
+          "missing_utc": []
+        },
+        "A09-BG-to-RS": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YCS-SERBIATSOV",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:02:35.581037+00:00",
+          "retrieved_utc": "2026-12-15T06:03:06.643235+00:00",
+          "http_status": 200,
+          "sha256": "ed00bdc529fe96666b595feb46556e81f7a861ef685a0305b378a6cf1aef1a24",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "603d539f3f4545b1bad69e5125ccfee5",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:06Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "f2a38a825a594b8763799391fb8530f2d663807932c304e939b0c6bcd5ce7d0e",
+          "missing_utc": []
+        },
+        "A09-RS-to-BG": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCS-SERBIATSOV",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:02:37.622254+00:00",
+          "retrieved_utc": "2026-12-15T06:03:06.008249+00:00",
+          "http_status": 200,
+          "sha256": "4f6d279a8391614f070ca7b7c99fe0e20fc63bb504582b5e08ecf914f6d868c5",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "cf207f9fcb224f9ea48da6da78e96499",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:05Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "bccf1ad340f6f91eec0266dfaf567d510f4c0a4fe9128633de270a17514f71fc",
+          "missing_utc": []
+        },
+        "A11-BG-to-MK": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YMK-MEPSO----8",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:02:41.594483+00:00",
+          "retrieved_utc": "2026-12-15T06:03:06.595127+00:00",
+          "http_status": 200,
+          "sha256": "04963f404a0e2dca5576e6a5786b1d4baa7a0ed893a5177d92dfee8a14813252",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "f481611a1af4411c990267d418f5710c",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:06Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "68c95a6fb6bc2f5fa09e7384a398f4d1d81c5fa189cf3dfe0ffeb6cb526edbd9",
+          "missing_utc": []
+        },
+        "A11-MK-to-BG": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YMK-MEPSO----8",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:02:41.657855+00:00",
+          "retrieved_utc": "2026-12-15T06:03:05.849327+00:00",
+          "http_status": 200,
+          "sha256": "dff054de8d416e028d40bc3ac43e4a2c3bb90cf0384b2ac90e15e321334bfb39",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "b66c20d2bcea4e76a551d9d6de5c33df",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:05Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "650d7a0c06f55155e400d3c3c4cf5f43b1257a835bee7a970f04b0fca517b221",
+          "missing_utc": []
+        },
+        "A09-BG-to-MK": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YMK-MEPSO----8",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:05.850949+00:00",
+          "retrieved_utc": "2026-12-15T06:03:21.642137+00:00",
+          "http_status": 200,
+          "sha256": "9c19e8baa3881c8b85e94a472010fe3b67c592b38f5beb309d880f6cce51975e",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "76aa6e5aa0e74de1bb805ebecf12eeb0",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:21Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "47901db95bb53960979b1601fe681d85f0622b2dafa8114569d0cbcc15aa0e99",
+          "missing_utc": []
+        },
+        "A09-MK-to-BG": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YMK-MEPSO----8",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:06.008249+00:00",
+          "retrieved_utc": "2026-12-15T06:03:21.705527+00:00",
+          "http_status": 200,
+          "sha256": "ddb8ef6e1266675a3e09ec6ce91f03a4f4abd62a3e0be87787a45e492923b22c",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "07c556d5be1c41b2a74fd599246cdfd4",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:21Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "e87cf0c9bd4aba8a8013d00c10973e2931e0d29ace7c40793ab9760d7c19004a",
+          "missing_utc": []
+        },
+        "A11-GR-to-MK": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YMK-MEPSO----8",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:06.595127+00:00",
+          "retrieved_utc": "2026-12-15T06:03:24.919184+00:00",
+          "http_status": 200,
+          "sha256": "b4c5b3a7c50b3e0e6d17184925072c7244a22ed0cfe5c010c2cf31ea382bb355",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "8bde2eeb65b2439587db786510bda745",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:24Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "92e0773da73ec1542ffd8b9863b401e1fa2c7110ae966676020c8d676a09bbcd",
+          "missing_utc": []
+        },
+        "A11-MK-to-GR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YMK-MEPSO----8",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:06.653129+00:00",
+          "retrieved_utc": "2026-12-15T06:03:24.966694+00:00",
+          "http_status": 200,
+          "sha256": "b096e94fd6fe82b5b153bffdd2bfdecd23b7b84da695ab7b35ac4073295be9e3",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "69f625795e124c1ab1d6106454afd715",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:24Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "93756d8753bff80aaea435c338ecca1e6ad4e734e99d4584031434afd05b4582",
+          "missing_utc": []
+        },
+        "A09-GR-to-MK": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YMK-MEPSO----8",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:21.642137+00:00",
+          "retrieved_utc": "2026-12-15T06:03:35.498222+00:00",
+          "http_status": 200,
+          "sha256": "a6c0a264e64bb198c3b27453580eacd03b7df99b4465016ca93050aad56541aa",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "87760645f32b48599d71979574eb96fb",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:35Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "9dcf9171b05eebd1e8026920df5b1c55413758e8b85b73917cd2014ce320b6f5",
+          "missing_utc": []
+        },
+        "A09-MK-to-GR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YMK-MEPSO----8",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:21.705527+00:00",
+          "retrieved_utc": "2026-12-15T06:03:35.498222+00:00",
+          "http_status": 200,
+          "sha256": "c5f38ff052ccd77a7b1f1681afc98b9deef6b390bd844d1005ca1604dc679f8f",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "b6a64fe7863944a1b52fbd1f4aa0e0c5",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:35Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "bafb5a3ccca4a877b2d9d051461b71634a58e4fe5ce8f6f0518f3ae142d99573",
+          "missing_utc": []
+        },
+        "A11-BG-to-TR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YTR-TEIAS----W",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:24.950900+00:00",
+          "retrieved_utc": "2026-12-15T06:03:39.448802+00:00",
+          "http_status": 200,
+          "sha256": "31f9612a940698de17cc63e0e038570994d61d52aa4da008e3764fa2e760f6a0",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "4b5b9b6776ab4a2f83cb1d66571f3423",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:39Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "64ab5095891e764e5cfb9dc6a098dc475168e057968e0c486d85cce5842b55db",
+          "missing_utc": []
+        },
+        "A11-TR-to-BG": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YTR-TEIAS----W",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:24.966694+00:00",
+          "retrieved_utc": "2026-12-15T06:03:39.462448+00:00",
+          "http_status": 200,
+          "sha256": "7b0004c984353da69e3b056ebe80087765ccd715254a927811d8f3b29851445d",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "c64b6651ae784a48a770e3284b289689",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:39Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "ea90786dc01574faf5b180884734f5f5f2463e6dc800205eb87dcc70c39078bb",
+          "missing_utc": []
+        },
+        "A09-BG-to-TR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YTR-TEIAS----W",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:35.498222+00:00",
+          "retrieved_utc": "2026-12-15T06:03:49.243129+00:00",
+          "http_status": 200,
+          "sha256": "c2c9fbca27b6fb951c37f9ae6c431d50a75579710d72b16a5e353af88a257b1c",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "a75397e76ce64ce89d347d1d321d8a94",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:48Z",
+          "native_intervals": 576,
+          "native_minutes": 15,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "ba2a9906a15f7dee85d9a55f8b23886b5d6ca5d43ef0601cd3e84235d625d1d2",
+          "missing_utc": [
+            [
+              "2026-03-26T23:00:00+00:00",
+              "2026-03-27T23:00:00+00:00"
+            ]
+          ]
+        },
+        "A09-TR-to-BG": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YTR-TEIAS----W",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:35.514004+00:00",
+          "retrieved_utc": "2026-12-15T06:03:49.243129+00:00",
+          "http_status": 200,
+          "sha256": "29905803f3d0fb5edae5616261aa33a4bb3a3dba8d761865f4fe1b21936b8c2d",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "3422a59b7ea6469d9342fa18c17b9610",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:48Z",
+          "native_intervals": 576,
+          "native_minutes": 15,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "30fa4677db4635e1c97b10569f5b71228c366fa3eaf5255876c87c22aeed05d5",
+          "missing_utc": [
+            [
+              "2026-03-26T23:00:00+00:00",
+              "2026-03-27T23:00:00+00:00"
+            ]
+          ]
+        },
+        "A11-GR-to-TR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YTR-TEIAS----W",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:39.448802+00:00",
+          "retrieved_utc": "2026-12-15T06:03:54.129337+00:00",
+          "http_status": 200,
+          "sha256": "63421cd6f3b14474f379e8f7f309feefc53f44622d8f1a38359e1fad12fcfbb5",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "02aa345e6c634e2caaf30e891f6f7b92",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:53Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "176a936093e5fdd5f23d318d648f70c115ab6aa51d14a6636253ab2d26b474cb",
+          "missing_utc": []
+        },
+        "A11-TR-to-GR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YTR-TEIAS----W",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:39.462448+00:00",
+          "retrieved_utc": "2026-12-15T06:03:57.901111+00:00",
+          "http_status": 200,
+          "sha256": "7c1001c180cf6838e0eac0cb4f04ec66a87e4f3502e4a7265b99822c62425e97",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "3deb6f68e06740b0ae014d13f0904663",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:03:57Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "5dcd99c7c6f124327cb98ce72e9665e35516965f33b6e332604675f23e9a0e97",
+          "missing_utc": []
+        },
+        "A09-GR-to-TR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YTR-TEIAS----W",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:49.243129+00:00",
+          "retrieved_utc": "2026-12-15T06:04:02.728972+00:00",
+          "http_status": 200,
+          "sha256": "b5cb428ac0ab7999111d1516b8b2d2b40be2fca90efc99dc591a9ca4f4437a57",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "584cbce4d6c14d028b48d1a2ef3b8145",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:04:02Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "5e645e99a7d2e1b198ead48943f365a8d68cb6ce917112c7c016f0a548b93060",
+          "missing_utc": []
+        },
+        "A09-TR-to-GR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YTR-TEIAS----W",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:03:49.243129+00:00",
+          "retrieved_utc": "2026-12-15T06:04:03.943933+00:00",
+          "http_status": 200,
+          "sha256": "a6deafc15e79310e73b07fcae93808d3153a7d80fece155f9108109769159f61",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "820359439729494eade58a80d2ca7bf6",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:04:03Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "33aa53ad7332c44efc00bbce274baf9d85488addb4881ad9a38023ce061d4ef6",
+          "missing_utc": []
+        },
+        "A11-GR-to-AL": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YAL-KESH-----5",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:54.129337+00:00",
+          "retrieved_utc": "2026-12-15T06:04:08.540836+00:00",
+          "http_status": 200,
+          "sha256": "20f81670f6bf8f2853a22f480d7ce5e3bc28eb61dee6c1fc08c3b01f6bd15909",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "d20ee0a413a942439919650365ce3f4c",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:04:08Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "e48b860c44a20bf19b8a9ae964adfa32df15fc43338598f4f84feba538db1d09",
+          "missing_utc": []
+        },
+        "A11-AL-to-GR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YAL-KESH-----5",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T06:03:57.917120+00:00",
+          "retrieved_utc": "2026-12-15T06:04:13.055935+00:00",
+          "http_status": 200,
+          "sha256": "1b87bc8f0dd04dffa516829203e432defdc2f8be66d5e6cd0d5baca3ead10c35",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "62dbd042e1d64be28b8a6140bc967bf8",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:04:12Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "718c835d11b31d0646bc77c199d1be8ec4d49a9f3cdf43446d5056d68ee60a6b",
+          "missing_utc": []
+        },
+        "A09-GR-to-AL": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YAL-KESH-----5",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:04:02.732115+00:00",
+          "retrieved_utc": "2026-12-15T06:04:19.165449+00:00",
+          "http_status": 200,
+          "sha256": "8809403faadfc8fd8f5335719557fccb0d01760ccf99d1fd4d4aa45413edc599",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "408f18f62f2b433b9c0f10e73ec699b2",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:04:18Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "03454e9b712ab36094df69d65d4da8bcc31453cf9dd09e5a173dafae960447e6",
+          "missing_utc": []
+        },
+        "A09-AL-to-GR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YAL-KESH-----5",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:04:03.960050+00:00",
+          "retrieved_utc": "2026-12-15T06:04:20.936872+00:00",
+          "http_status": 200,
+          "sha256": "52cd18b3a882e5fa8a7918a423e5022632b42220ce3f5056a02e9fa42b060355",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "47f5a0a5be7f4808a12d9c6d359d15c0",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:04:20Z",
+          "native_intervals": 168,
+          "native_minutes": 60,
+          "outside_native_intervals": 0,
+          "normalized_mw_sha256": "1f1939d325731342a84cd691dd68f37df4df1dff9d1fc61d491b9491ce93fe18",
+          "missing_utc": []
+        }
+      },
+      "unavailable": {
+        "A31-GR-to-IT-South": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10Y1001A1001A788",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:01:55.568335+00:00",
+          "retrieved_utc": "2026-12-15T06:02:14.223614+00:00",
+          "http_status": 200,
+          "sha256": "012264a0c4a45c60ec7e603a5a8f805234999e91652c06b15a3b0fa1ad87d8ce",
+          "native_resolutions": [],
+          "document_id": "0d39cab1-73fd-4",
+          "revision": null,
+          "created_utc": "2026-12-15T06:02:13Z",
+          "issue": "Unexpected or empty document",
+          "reasons": [
+            "999"
+          ],
+          "reason_text": "No matching data found for Data item OFFERED_TRANSFER_CAPACITIES_IMPLICIT [11.1] (10Y1001A1001A788, 10YGR-HTSO-----Y) and interval 2026-03-23T00:00:00Z/2026-03-30T00:00:00Z."
+        },
+        "A31-IT-South-to-GR": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10Y1001A1001A788",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:02:13.369557+00:00",
+          "retrieved_utc": "2026-12-15T06:02:35.570706+00:00",
+          "http_status": 200,
+          "sha256": "12bbce41478e277a36256d6127e7bfd4dcc992f04d296bff17ef2d7b94331e6c",
+          "native_resolutions": [],
+          "document_id": "6b62841d-7f0c-4",
+          "revision": null,
+          "created_utc": "2026-12-15T06:02:35Z",
+          "issue": "Unexpected or empty document",
+          "reasons": [
+            "999"
+          ],
+          "reason_text": "No matching data found for Data item OFFERED_TRANSFER_CAPACITIES_IMPLICIT [11.1] (10YGR-HTSO-----Y, 10Y1001A1001A788) and interval 2026-03-23T00:00:00Z/2026-03-30T00:00:00Z."
+        }
+      },
+      "reused": {
+        "A09-BG-to-GR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+          "retrieved_utc": "2026-12-15T05:51:15.382090+00:00",
+          "http_status": 200,
+          "sha256": "3eb0ff3e95ee633ed13912f4c970caaac2525d14e8624580c4ef540ce9ff6cd5",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "09ea7ad79c5f4c819ef9efb7b3448127",
+          "revision": "1",
+          "created_utc": "2026-12-15T05:51:15Z",
+          "native_intervals": 672,
+          "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+          "normalized_values_sha256": "1b9d15405b34c8812ce8514fdd8ea36799ac0a06c69d27293567e4090ae0362e"
+        },
+        "A09-GR-to-BG": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T05:51:09.880423+00:00",
+          "retrieved_utc": "2026-12-15T05:51:26.665751+00:00",
+          "http_status": 200,
+          "sha256": "505df36f86896d04ecc6cb0b3e4094aa6cd8aaabf88d3a58bc71cad22db8c15e",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "ad76d582103c4d389d859bab4a67c21a",
+          "revision": "1",
+          "created_utc": "2026-12-15T05:51:26Z",
+          "native_intervals": 672,
+          "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+          "normalized_values_sha256": "608651ab503fb29e69474b59ad0a4e7bacf2072fa86e56e78a3c1d1489fae686"
+        },
+        "A11-BG-to-GR": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+          "retrieved_utc": "2026-12-15T05:51:15.350390+00:00",
+          "http_status": 200,
+          "sha256": "85fe68ac633c441036820f510464bb77f9aa5d0b25496f18737118f0aebc6fe4",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "abd8d8cd7ded424e80016424c1cc03f5",
+          "revision": "1",
+          "created_utc": "2026-12-15T05:51:15Z",
+          "native_intervals": 168,
+          "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+          "normalized_values_sha256": "85dacb5cbc96211c875cb3b610cf7e3420cbac7fa0a25cdc43527a37a6900ee5"
+        },
+        "A11-GR-to-BG": {
+          "request": {
+            "documentType": "A11",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000"
+          },
+          "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+          "retrieved_utc": "2026-12-15T05:51:09.880423+00:00",
+          "http_status": 200,
+          "sha256": "92371ce43ecd5bab13954f51a541e3d56e214e6a2b4350c61758785fd1d25848",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "6faf3a38e59344dfaeaa72ec4ab0b868",
+          "revision": "1",
+          "created_utc": "2026-12-15T05:51:09Z",
+          "native_intervals": 168,
+          "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+          "normalized_values_sha256": "cf24f16928f953e8961b51a1ea1b5f5ceeff4889a17b5577fdca381f2a93ccf0"
+        }
+      }
+    },
+    "supplement": {
+      "receipt_sha256": "918c051656738e43e6dc34cc55074c0402770023ca6c9ceb57bf96f5ca093df9",
+      "usage": "validation_only",
+      "documents": {
+        "A26-BG-to-GR": {
+          "request": {
+            "documentType": "A26",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "businessType": "B08"
+          },
+          "requested_utc": "2026-12-15T06:07:48.460551+00:00",
+          "retrieved_utc": "2026-12-15T06:08:06.604293+00:00",
+          "http_status": 200,
+          "sha256": "e93f78a52d3574cd90ee8f58cbe75554c67646aa25508ed9e46cc819a360fb4d",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "1367405d7164430b973cbbe2d622f261",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:06Z",
+          "by_horizon": {
+            "A06": {
+              "native_intervals": 672,
+              "normalised_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            }
+          }
+        },
+        "A26-GR-to-BG": {
+          "request": {
+            "documentType": "A26",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "businessType": "B08"
+          },
+          "requested_utc": "2026-12-15T06:07:48.460551+00:00",
+          "retrieved_utc": "2026-12-15T06:08:06.589168+00:00",
+          "http_status": 200,
+          "sha256": "05f0c17d5059082b9c0b5ceb6666b64865466af15f46acee1535b230979e730a",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "49d4e818eda14c3084bfdbea2fc902b7",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:06Z",
+          "by_horizon": {
+            "A06": {
+              "native_intervals": 672,
+              "normalised_sha256": "1cf181eb6008abf2cbe73c865c22dd7724b7fca7cc1f74375742fda98accd6ac",
+              "min_mw": 0.0,
+              "max_mw": 4.0
+            }
+          }
+        },
+        "A26-BG-to-RO": {
+          "request": {
+            "documentType": "A26",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YRO-TEL------P",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "businessType": "B08"
+          },
+          "requested_utc": "2026-12-15T06:07:48.460551+00:00",
+          "retrieved_utc": "2026-12-15T06:08:06.620267+00:00",
+          "http_status": 200,
+          "sha256": "85746b26cfcb7cbba9adaad2b4acf80268428e95d99e8eaff855916f572645d6",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "0154a87b00c14619bccfa6d3edc81a94",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:06Z",
+          "by_horizon": {
+            "A01": {
+              "native_intervals": 168,
+              "normalised_sha256": "4fa17f11dca887d8f1c272672ea27d066cca879f46fdd4d22c1113c5410367a9",
+              "min_mw": 368.0,
+              "max_mw": 480.0
+            },
+            "A06": {
+              "native_intervals": 168,
+              "normalised_sha256": "4fa17f11dca887d8f1c272672ea27d066cca879f46fdd4d22c1113c5410367a9",
+              "min_mw": 368.0,
+              "max_mw": 480.0
+            },
+            "A07": {
+              "native_intervals": 168,
+              "normalised_sha256": "4fa17f11dca887d8f1c272672ea27d066cca879f46fdd4d22c1113c5410367a9",
+              "min_mw": 368.0,
+              "max_mw": 480.0
+            }
+          }
+        },
+        "A26-RO-to-BG": {
+          "request": {
+            "documentType": "A26",
+            "out_Domain": "10YRO-TEL------P",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "businessType": "B08"
+          },
+          "requested_utc": "2026-12-15T06:07:48.460551+00:00",
+          "retrieved_utc": "2026-12-15T06:08:03.215051+00:00",
+          "http_status": 200,
+          "sha256": "a303d263d374627997143ea20ae54710fc8b0a28111c47871b73ad0a5187c9ff",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "a074c870119343048fc0bd9307f4315d",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:03Z",
+          "by_horizon": {
+            "A01": {
+              "native_intervals": 168,
+              "normalised_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            },
+            "A06": {
+              "native_intervals": 168,
+              "normalised_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            },
+            "A07": {
+              "native_intervals": 168,
+              "normalised_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            }
+          }
+        },
+        "A26-GR-to-IT-South": {
+          "request": {
+            "documentType": "A26",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10Y1001A1001A788",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "businessType": "B08"
+          },
+          "requested_utc": "2026-12-15T06:08:03.215051+00:00",
+          "retrieved_utc": "2026-12-15T06:08:24.057605+00:00",
+          "http_status": 200,
+          "sha256": "603cc5b76a13b97af894730acd00990f1d9ca938707ba3c71fd5c3ab2973904c",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "98d13b485d2f45c9898d7413dc0804e6",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:22Z",
+          "by_horizon": {
+            "A01": {
+              "native_intervals": 672,
+              "normalised_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            },
+            "A06": {
+              "native_intervals": 672,
+              "normalised_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            }
+          }
+        },
+        "A26-IT-South-to-GR": {
+          "request": {
+            "documentType": "A26",
+            "out_Domain": "10Y1001A1001A788",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "businessType": "B08"
+          },
+          "requested_utc": "2026-12-15T06:08:06.604293+00:00",
+          "retrieved_utc": "2026-12-15T06:08:26.964085+00:00",
+          "http_status": 200,
+          "sha256": "b25a663838c416ea8c4a93d28900fd3f864f7e3604eb9836324c4e27589d277b",
+          "native_resolutions": [
+            "PT15M"
+          ],
+          "document_id": "a3be7c71b80b429db1c15ad66fe56a48",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:26Z",
+          "by_horizon": {
+            "A01": {
+              "native_intervals": 672,
+              "normalised_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            },
+            "A06": {
+              "native_intervals": 672,
+              "normalised_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5",
+              "min_mw": 0.0,
+              "max_mw": 0.0
+            }
+          }
+        },
+        "A31-GR-to-IT": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YGR-HTSO-----Y",
+            "in_Domain": "10YIT-GRTN-----B",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:08:06.604293+00:00",
+          "retrieved_utc": "2026-12-15T06:08:23.266132+00:00",
+          "http_status": 200,
+          "sha256": "03831be5c90df26d3d0a5901053569f1e0979ec17cb84a0bd2db68f78b1d7f2a",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "dfec1f8c50514437b6eadb7181b16b8d",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:23Z",
+          "by_horizon": {
+            "A01": {
+              "native_intervals": 168,
+              "normalised_sha256": "428b2e05d8bea223433cbe5fa8dea0ddd03dcfed72138da87370483288c5bfa4",
+              "min_mw": 0.0,
+              "max_mw": 500.0
+            }
+          }
+        },
+        "A31-IT-to-GR": {
+          "request": {
+            "documentType": "A31",
+            "out_Domain": "10YIT-GRTN-----B",
+            "in_Domain": "10YGR-HTSO-----Y",
+            "periodStart": "202603230000",
+            "periodEnd": "202603300000",
+            "contract_MarketAgreement.Type": "A01",
+            "auction.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:08:06.620267+00:00",
+          "retrieved_utc": "2026-12-15T06:08:23.329421+00:00",
+          "http_status": 200,
+          "sha256": "d6e91f037e8981081af3eceec8129e04235bd12b816a68384a04da3c1ef13e72",
+          "native_resolutions": [
+            "PT60M"
+          ],
+          "document_id": "b665374dba24480e9d0db2df1f57d06e",
+          "revision": "1",
+          "created_utc": "2026-12-15T06:08:23Z",
+          "by_horizon": {
+            "A01": {
+              "native_intervals": 168,
+              "normalised_sha256": "27b4140852d6fe404edc9f33acd7e733c490179c17b6d49ce23831f22e058eec",
+              "min_mw": 500.0,
+              "max_mw": 500.0
+            }
+          }
+        }
+      },
+      "unavailable": {
+        "A09-BG-to-TR": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YCA-BULGARIA-R",
+            "in_Domain": "10YTR-TEIAS----W",
+            "periodStart": "202603262300",
+            "periodEnd": "202603272300",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:08:23.266132+00:00",
+          "retrieved_utc": "2026-12-15T06:08:41.240229+00:00",
+          "http_status": 200,
+          "sha256": "6178b4427fa3757acace513a7723018ff807e092342159c77ee8ad78452b8151",
+          "native_resolutions": [],
+          "document_id": "2d6fe0cf-a946-4",
+          "revision": null,
+          "created_utc": "2026-12-15T06:08:41Z",
+          "issue": "Unexpected or empty document",
+          "reasons": [
+            "999"
+          ],
+          "reason_text": "No matching data found for Data item COMMERCIAL_SCHEDULES [12.1.F] (10YTR-TEIAS----W, 10YCA-BULGARIA-R) and interval 2026-03-26T23:00:00Z/2026-03-27T23:00:00Z."
+        },
+        "A09-TR-to-BG": {
+          "request": {
+            "documentType": "A09",
+            "out_Domain": "10YTR-TEIAS----W",
+            "in_Domain": "10YCA-BULGARIA-R",
+            "periodStart": "202603262300",
+            "periodEnd": "202603272300",
+            "contract_MarketAgreement.Type": "A01"
+          },
+          "requested_utc": "2026-12-15T06:08:23.329421+00:00",
+          "retrieved_utc": "2026-12-15T06:08:41.287185+00:00",
+          "http_status": 200,
+          "sha256": "48cd1d9ff104354f181d1d333ca21d6c3cd129b808f2446d32b92a7daa32f1ee",
+          "native_resolutions": [],
+          "document_id": "593d297c-a8e7-4",
+          "revision": null,
+          "created_utc": "2026-12-15T06:08:41Z",
+          "issue": "Unexpected or empty document",
+          "reasons": [
+            "999"
+          ],
+          "reason_text": "No matching data found for Data item COMMERCIAL_SCHEDULES [12.1.F] (10YCA-BULGARIA-R, 10YTR-TEIAS----W) and interval 2026-03-26T23:00:00Z/2026-03-27T23:00:00Z."
+        }
+      }
+    },
+    "capacities": {
+      "BG--GR": {
+        "geography": "direct",
+        "implicit_only": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 159,
+          "upper_hits": 18,
+          "mean_lower_mw": -1314.0833333333333,
+          "mean_upper_mw": 1490.0714285714287
+        },
+        "A06": {
+          "quarters": 672,
+          "outside": 12,
+          "max_excess_mw": 4.0,
+          "lower_hits": 159,
+          "upper_hits": 11,
+          "mean_lower_mw": -1314.8214285714287,
+          "mean_upper_mw": 1489.3333333333333,
+          "offset_min_mw": -4.0,
+          "offset_max_mw": 0.0,
+          "offset_mean_mw": -0.7380952380952381
+        },
+        "applied": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 159,
+          "upper_hits": 18,
+          "mean_lower_mw": -1314.0833333333333,
+          "mean_upper_mw": 1490.0714285714287
+        }
+      },
+      "BG--RO": {
+        "geography": "direct",
+        "implicit_only": {
+          "quarters": 672,
+          "outside": 141,
+          "max_excess_mw": 473.0,
+          "lower_hits": 0,
+          "upper_hits": 0,
+          "mean_lower_mw": -2699.779761904762,
+          "mean_upper_mw": 1601.4761904761904
+        },
+        "A06": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 1,
+          "upper_hits": 50,
+          "mean_lower_mw": -2257.6666666666665,
+          "mean_upper_mw": 2043.5892857142858,
+          "offset_min_mw": 368.0,
+          "offset_max_mw": 480.0,
+          "offset_mean_mw": 442.11309523809524
+        },
+        "A01": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 1,
+          "upper_hits": 50,
+          "mean_lower_mw": -2257.6666666666665,
+          "mean_upper_mw": 2043.5892857142858,
+          "offset_min_mw": 368.0,
+          "offset_max_mw": 480.0,
+          "offset_mean_mw": 442.11309523809524
+        },
+        "A07": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 1,
+          "upper_hits": 50,
+          "mean_lower_mw": -2257.6666666666665,
+          "mean_upper_mw": 2043.5892857142858,
+          "offset_min_mw": 368.0,
+          "offset_max_mw": 480.0,
+          "offset_mean_mw": 442.11309523809524
+        },
+        "applied": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 1,
+          "upper_hits": 50,
+          "mean_lower_mw": -2257.6666666666665,
+          "mean_upper_mw": 2043.5892857142858
+        }
+      },
+      "GR--IT-South": {
+        "geography": "Italy exchange domain proxy, excluded from clearing",
+        "implicit_only": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 84,
+          "upper_hits": 464,
+          "mean_lower_mw": -500.0,
+          "mean_upper_mw": 455.35714285714283
+        },
+        "A06": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 84,
+          "upper_hits": 464,
+          "mean_lower_mw": -500.0,
+          "mean_upper_mw": 455.35714285714283,
+          "offset_min_mw": 0.0,
+          "offset_max_mw": 0.0,
+          "offset_mean_mw": 0.0
+        },
+        "A01": {
+          "quarters": 672,
+          "outside": 0,
+          "max_excess_mw": 0.0,
+          "lower_hits": 84,
+          "upper_hits": 464,
+          "mean_lower_mw": -500.0,
+          "mean_upper_mw": 455.35714285714283,
+          "offset_min_mw": 0.0,
+          "offset_max_mw": 0.0,
+          "offset_mean_mw": 0.0
+        }
+      }
+    },
+    "schedule_vs_meter": {
+      "BG--GR": {
+        "count": 168,
+        "mae_mw": 628.5854166666666,
+        "bias_mw": -302.90625,
+        "modeled_mean_mw": -504.6145833333333,
+        "observed_mean_mw": -201.70833333333334
+      },
+      "BG--RO": {
+        "count": 168,
+        "mae_mw": 629.5419642589286,
+        "bias_mw": 370.58571430059527,
+        "modeled_mean_mw": 619.3690476339286,
+        "observed_mean_mw": 248.78333333333336
+      },
+      "GR--IT-South": {
+        "count": 168,
+        "mae_mw": 56.401785714285715,
+        "bias_mw": -30.895833333333332,
+        "modeled_mean_mw": 245.98809523809524,
+        "observed_mean_mw": 276.88392857142856
+      },
+      "BG--RS": {
+        "count": 168,
+        "mae_mw": 119.71057678571431,
+        "bias_mw": 22.948070833333333,
+        "modeled_mean_mw": 299.0654761904762,
+        "observed_mean_mw": 276.11740535714284
+      },
+      "BG--MK": {
+        "count": 168,
+        "mae_mw": 138.94824767857145,
+        "bias_mw": -120.65369529761905,
+        "modeled_mean_mw": -66.76785714285714,
+        "observed_mean_mw": 53.88583815476191
+      },
+      "GR--MK": {
+        "count": 168,
+        "mae_mw": 263.32738095238096,
+        "bias_mw": -28.386904761904763,
+        "modeled_mean_mw": 409.5357142857143,
+        "observed_mean_mw": 437.92261904761904
+      },
+      "BG--TR": {
+        "count": 144,
+        "mae_mw": 110.78194444444443,
+        "bias_mw": 58.04305555555556,
+        "modeled_mean_mw": -72.67361111111111,
+        "observed_mean_mw": -130.71666666666667
+      },
+      "GR--TR": {
+        "count": 168,
+        "mae_mw": 106.77380952380952,
+        "bias_mw": -51.44047619047619,
+        "modeled_mean_mw": -30.303571428571427,
+        "observed_mean_mw": 21.136904761904763
+      },
+      "GR--AL": {
+        "count": 168,
+        "mae_mw": 194.08277380952381,
+        "bias_mw": -95.21739285714287,
+        "modeled_mean_mw": 8.31547619047619,
+        "observed_mean_mw": 103.53286904761906
+      }
+    }
+  },
+  "verified_export_pairs": 16,
+  "run_seconds_clear_then_reroute": [
+    {
+      "reference": [
+        8.900873200007482,
+        8.766301800002111
+      ],
+      "greece": [
+        9.09193989999767,
+        8.744932899993728
+      ],
+      "romania": [
+        9.05162769999879,
+        8.126474899996538
+      ],
+      "both": [
+        9.417277400003513,
+        8.094913799999631
+      ]
+    },
+    {
+      "reference": [
+        8.764731499992195,
+        8.321930899997824
+      ],
+      "greece": [
+        9.050278099995921,
+        8.217695700004697
+      ],
+      "romania": [
+        8.885388099995907,
+        8.479444299999159
+      ],
+      "both": [
+        8.820032799994806,
+        8.372411800010013
+      ]
+    }
+  ]
+}

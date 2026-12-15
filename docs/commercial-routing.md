@@ -21,6 +21,8 @@ Against the separate [day-ahead schedule](greek-demand.md#border-diagnosis), Bul
 
 The modeled prices were equal in 570 quarters. With cost-preserving changes in generation, 545 trades could vary and 213 published schedules became feasible in total. The error floor fell to 674.85 MW and 156 quarters still required the opposite direction. The observed exchange mismatch cannot be resolved solely by choosing a different optimal solution. The minimum gross alternative had 316 opposite quarters and MAE of 1,268.47 MW.
 
+The [Bulgarian capacity experiment](bulgarian-capacity.md) changes directional limits independently of this routing rule. It reduces the magnitude of the Bulgarian schedule errors while leaving the number of opposite Bulgaria–Greece quarters unchanged.
+
 ## Checks and reproduction
 
 [The range calculation](../euroenergy/trade_ranges.py) applies to this lossless market with individual transfer bounds and linear bids. It checks market balance, bounds and complementary slackness at the archived prices. With those prices, a variable with nonzero reduced cost must remain at its active bound for every optimum. A target trade can increase only if a return path restores balance. Remove that corridor in both directions, give each other direction its unused capacity, and compute the maximum return flow up to the target's remaining headroom. Reverse the calculation for the minimum. The generation variant also allows output to move across marginal offers at a common price. This construction excludes losses, coupled constraints and physical angle equations.

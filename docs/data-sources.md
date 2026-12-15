@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [Bulgarian capacity study](bulgarian-capacity.md) distinguishes implicit offers from explicit daily nominations, commercial schedules and physical meter readings. The [evidence report](benchmarks/march-2026-bulgarian-capacity.json) records the missing Greece–IT-South offers and the 24-hour Bulgaria–Türkiye schedule gap.
+
 The [load gap check](source-inventory.md#independent-checks-of-national-load-gaps) compares ENTSO-E A65 actuals and the Irish operator's quarter-hour system workbook with national demand. The [supplementary report](benchmarks/national-load-checks-2026.json) keeps missing periods, reporting intervals, control area identifiers and file revisions separate.
 
 The [national inventory](source-inventory.md#national-observations-and-trade) compares five archives of Energy-Charts, NESO and Elexon data with the replay inputs. The [machine-readable report](benchmarks/source-inventory-national-2026.json) preserves missing files and dates, coverage by series type, restrictions on reuse and differences between bilateral reports, schedules and meters.
