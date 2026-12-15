@@ -1,0 +1,233 @@
+{
+  "baseline_sha256": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+  "clock_tested": "Europe/Brussels",
+  "complete_revision_history": false,
+  "first_publication_verified": false,
+  "market_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "schema_version": 1,
+  "totals": {
+    "A31": {
+      "documents": 80,
+      "extra_after": 7104,
+      "extra_before": 576,
+      "selected_quarters": 107520
+    },
+    "A44": {
+      "documents": 190,
+      "extra_after": 16872,
+      "extra_before": 1368,
+      "selected_quarters": 255360
+    }
+  },
+  "trial_access": false,
+  "use": "development_transport_metadata_only",
+  "weeks": {
+    "august": {
+      "captures": {
+        "capture-01": 54
+      },
+      "clipped_quarters_per_document": 1344,
+      "documents": {
+        "A31": 16,
+        "A44": 38
+      },
+      "envelope_utc": [
+        "2026-08-16T22:00:00Z",
+        "2026-08-31T22:00:00Z"
+      ],
+      "excluded_periods_by_contract_sequence": {
+        "AT": {
+          "A01/2": 15
+        },
+        "DE-LU": {
+          "A01/2": 15
+        },
+        "DK1": {
+          "A01/2": 6
+        },
+        "DK2": {
+          "A01/2": 9
+        },
+        "ES": {
+          "A07/1": 14,
+          "A07/2": 13,
+          "A07/3": 14
+        }
+      },
+      "extra_after": 88,
+      "extra_before": 8,
+      "query_utc": [
+        "2026-08-17T00:00:00Z",
+        "2026-08-31T00:00:00Z"
+      ],
+      "selected_periods_per_document": 15,
+      "summary_sha256": "968354d2a73345e4c62f7111f9e7eee030debc8958382993751597e017f6bf9c"
+    },
+    "july": {
+      "captures": {
+        "capture-01": 54
+      },
+      "clipped_quarters_per_document": 1344,
+      "documents": {
+        "A31": 16,
+        "A44": 38
+      },
+      "envelope_utc": [
+        "2026-06-28T22:00:00Z",
+        "2026-07-13T22:00:00Z"
+      ],
+      "excluded_periods_by_contract_sequence": {
+        "AT": {
+          "A01/2": 15
+        },
+        "DE-LU": {
+          "A01/2": 15
+        },
+        "DK1": {
+          "A01/2": 3
+        },
+        "DK2": {
+          "A01/2": 12
+        },
+        "ES": {
+          "A07/1": 15,
+          "A07/2": 15,
+          "A07/3": 14
+        }
+      },
+      "extra_after": 88,
+      "extra_before": 8,
+      "query_utc": [
+        "2026-06-29T00:00:00Z",
+        "2026-07-13T00:00:00Z"
+      ],
+      "selected_periods_per_document": 15,
+      "summary_sha256": "66ab214effa63cf47e1eb2288759ad810f4a555a39af3c94f47b381fe79a4030"
+    },
+    "may": {
+      "captures": {
+        "capture-01": 51,
+        "capture-02": 3
+      },
+      "clipped_quarters_per_document": 1344,
+      "documents": {
+        "A31": 16,
+        "A44": 38
+      },
+      "envelope_utc": [
+        "2026-05-10T22:00:00Z",
+        "2026-05-25T22:00:00Z"
+      ],
+      "excluded_periods_by_contract_sequence": {
+        "AT": {
+          "A01/2": 15
+        },
+        "DE-LU": {
+          "A01/2": 15
+        },
+        "DK1": {
+          "A01/2": 4
+        },
+        "DK2": {
+          "A01/2": 11
+        },
+        "ES": {
+          "A07/1": 12,
+          "A07/2": 15,
+          "A07/3": 14
+        }
+      },
+      "extra_after": 88,
+      "extra_before": 8,
+      "query_utc": [
+        "2026-05-11T00:00:00Z",
+        "2026-05-25T00:00:00Z"
+      ],
+      "selected_periods_per_document": 15,
+      "summary_sha256": "e74e654668afa0baa230eaeccfbc9072d168a4e95e38d0fc3bee2eff43707195"
+    },
+    "november": {
+      "captures": {
+        "capture-01": 54
+      },
+      "clipped_quarters_per_document": 1344,
+      "documents": {
+        "A31": 16,
+        "A44": 38
+      },
+      "envelope_utc": [
+        "2026-11-01T23:00:00Z",
+        "2026-11-16T23:00:00Z"
+      ],
+      "excluded_periods_by_contract_sequence": {
+        "AT": {
+          "A01/2": 15
+        },
+        "DE-LU": {
+          "A01/2": 15
+        },
+        "DK1": {
+          "A01/2": 5
+        },
+        "DK2": {
+          "A01/2": 10
+        },
+        "ES": {
+          "A07/1": 15,
+          "A07/2": 15,
+          "A07/3": 14
+        }
+      },
+      "extra_after": 92,
+      "extra_before": 4,
+      "query_utc": [
+        "2026-11-02T00:00:00Z",
+        "2026-11-16T00:00:00Z"
+      ],
+      "selected_periods_per_document": 15,
+      "summary_sha256": "3da9b480512a52cd31a8323c2d1583cd8c676e8be8e0ed58f40270ac719d3aaa"
+    },
+    "summer_trade": {
+      "captures": {
+        "capture-01": 51,
+        "capture-02": 3
+      },
+      "clipped_quarters_per_document": 1344,
+      "documents": {
+        "A31": 16,
+        "A44": 38
+      },
+      "envelope_utc": [
+        "2026-07-12T22:00:00Z",
+        "2026-07-27T22:00:00Z"
+      ],
+      "excluded_periods_by_contract_sequence": {
+        "AT": {
+          "A01/2": 15
+        },
+        "DE-LU": {
+          "A01/2": 15
+        },
+        "DK1": {
+          "A01/2": 3
+        },
+        "DK2": {
+          "A01/2": 12
+        },
+        "ES": {
+          "A07/1": 13,
+          "A07/2": 15,
+          "A07/3": 14
+        }
+      },
+      "extra_after": 88,
+      "extra_before": 8,
+      "query_utc": [
+        "2026-07-13T00:00:00Z",
+        "2026-07-27T00:00:00Z"
+      ],
+      "selected_periods_per_document": 15,
+      "summary_sha256": "249f8cf1b3d9a2faf6a733fdca8897c22aaf1c6b3ec24d360d853c856a8f949f"
+    }
+  }
+}
