@@ -36,6 +36,8 @@ Day-ahead schedules averaged −504.61 MW and metered flows −201.71 MW. The av
 
 All schedules fell inside the original ±1,672 MW limit. The original model reached the positive limit in 200 quarters and the negative limit in 45. The direction discrepancy persists after correcting Greek load resolution. The result warrants checking the neighboring offers, available transfer capacity and fixed exchanges independently before changing the border model.
 
+The [commercial routing analysis](commercial-routing.md#bulgaria-and-greece) separates the effect of alternative flow paths from that of equally optimal generation. With fixed dispatch, 313 of the 314 opposite quarters must retain the opposite direction.
+
 ## Reproduction
 
 Use the [audited March market exports](european-price-evidence.md#reproduction), [national load receipts](source-inventory.md#independent-checks-of-national-load-gaps) and the separate local capture at `data/raw/entsoe/greek-load-march-2026/capture-01`. Use a new output directory.

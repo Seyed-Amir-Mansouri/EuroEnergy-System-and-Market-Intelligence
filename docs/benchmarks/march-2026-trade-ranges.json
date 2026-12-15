@@ -1,0 +1,1296 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "usage": "historical_development_only",
+  "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+  "quarters": 672,
+  "corridors": 92,
+  "free": 66,
+  "matched_observations": 18144,
+  "runtime": {
+    "graph_seconds": 4.1129671999951825,
+    "checked": "BG--GR",
+    "lp_endpoints": 2688,
+    "lp_seconds": 31.726880300004268,
+    "max_lp_difference_mw": 3.3651303965598345e-09,
+    "minimum_gross_seconds": 7.692888000005041,
+    "joint_floor_seconds": 21.666448800009675
+  },
+  "reference_mae_mw": 1393.0171842961292,
+  "minimum_gross_mae_mw": 1225.8189389300107,
+  "reference_gross_mwh": 18048593.850063756,
+  "minimum_gross_mwh": 15911056.52403096,
+  "joint_floor_is_hindsight": true,
+  "ranges": {
+    "fixed": {
+      "all_free": {
+        "variable": 23397,
+        "mean_width_mw": 810.7013801322571,
+        "maximum_width_mw": 8826.720800212679,
+        "either_direction": 12161
+      },
+      "matched": {
+        "variable": 11403,
+        "mean_width_mw": 1075.741086465856,
+        "maximum_width_mw": 8826.720800212679,
+        "either_direction": 5888,
+        "inside": 6906,
+        "separate_floor_mw": 892.9190627280135,
+        "forced_opposite": 3060
+      },
+      "joint_floor_mw": 1102.453361345352
+    },
+    "optimal": {
+      "all_free": {
+        "variable": 32454,
+        "mean_width_mw": 1594.7016768607864,
+        "maximum_width_mw": 11298.0,
+        "either_direction": 20721
+      },
+      "matched": {
+        "variable": 15253,
+        "mean_width_mw": 1954.3703497571319,
+        "maximum_width_mw": 11298.0,
+        "either_direction": 9509,
+        "inside": 10348,
+        "separate_floor_mw": 577.7372168285856,
+        "forced_opposite": 1767
+      },
+      "joint_floor_mw": 799.2082056120151
+    }
+  },
+  "by_corridor": {
+    "AT--CZ": {
+      "fixed": {
+        "variable": 557,
+        "mean_width_mw": 1909.9834344044648,
+        "maximum_width_mw": 4892.0,
+        "either_direction": 231,
+        "inside": 352,
+        "separate_floor_mw": 627.7849292001368,
+        "forced_opposite": 21
+      },
+      "optimal": {
+        "variable": 596,
+        "mean_width_mw": 2680.1011129599606,
+        "maximum_width_mw": 4892.0,
+        "either_direction": 366,
+        "inside": 444,
+        "separate_floor_mw": 505.4003991959556,
+        "forced_opposite": 15
+      },
+      "equal_prices": 596,
+      "reference_mae_mw": 1494.2407690039504,
+      "minimum_gross_mae_mw": 1214.389387548928
+    },
+    "AT--DE-LU": {
+      "fixed": {
+        "variable": 504,
+        "mean_width_mw": 1795.2408814638034,
+        "maximum_width_mw": 7860.0,
+        "either_direction": 125,
+        "inside": 237,
+        "separate_floor_mw": 1130.1983116462789,
+        "forced_opposite": 75
+      },
+      "optimal": {
+        "variable": 583,
+        "mean_width_mw": 3838.540428386467,
+        "maximum_width_mw": 7860.0,
+        "either_direction": 316,
+        "inside": 415,
+        "separate_floor_mw": 532.7566644800853,
+        "forced_opposite": 9
+      },
+      "equal_prices": 583,
+      "reference_mae_mw": 1847.8000794553955,
+      "minimum_gross_mae_mw": 1662.446336262429
+    },
+    "AT--HU": {
+      "fixed": {
+        "variable": 568,
+        "mean_width_mw": 1777.8092880292031,
+        "maximum_width_mw": 4046.0,
+        "either_direction": 269,
+        "inside": 312,
+        "separate_floor_mw": 524.7333827419504,
+        "forced_opposite": 58
+      },
+      "optimal": {
+        "variable": 629,
+        "mean_width_mw": 2656.430774850802,
+        "maximum_width_mw": 4046.0,
+        "either_direction": 452,
+        "inside": 486,
+        "separate_floor_mw": 276.5663492380797,
+        "forced_opposite": 27
+      },
+      "equal_prices": 629,
+      "reference_mae_mw": 1261.785270566672,
+      "minimum_gross_mae_mw": 1068.4534854326357
+    },
+    "AT--SI": {
+      "fixed": {
+        "variable": 571,
+        "mean_width_mw": 1423.5402548099464,
+        "maximum_width_mw": 2834.0,
+        "either_direction": 327,
+        "inside": 367,
+        "separate_floor_mw": 382.80539503708013,
+        "forced_opposite": 41
+      },
+      "optimal": {
+        "variable": 630,
+        "mean_width_mw": 2061.409236995275,
+        "maximum_width_mw": 2834.0,
+        "either_direction": 492,
+        "inside": 494,
+        "separate_floor_mw": 259.235490479532,
+        "forced_opposite": 11
+      },
+      "equal_prices": 630,
+      "reference_mae_mw": 884.0323491102442,
+      "minimum_gross_mae_mw": 825.204918883603
+    },
+    "BE--DE-LU": {
+      "fixed": {
+        "variable": 445,
+        "mean_width_mw": 1084.58290609957,
+        "maximum_width_mw": 2024.0,
+        "either_direction": 358,
+        "inside": 349,
+        "separate_floor_mw": 417.88526921128096,
+        "forced_opposite": 145
+      },
+      "optimal": {
+        "variable": 518,
+        "mean_width_mw": 1363.0466791936276,
+        "maximum_width_mw": 2024.0,
+        "either_direction": 451,
+        "inside": 443,
+        "separate_floor_mw": 255.83078033070498,
+        "forced_opposite": 94
+      },
+      "equal_prices": 547,
+      "reference_mae_mw": 1239.0440914929147,
+      "minimum_gross_mae_mw": 893.1705095810269
+    },
+    "BE--FR": {
+      "fixed": {
+        "variable": 318,
+        "mean_width_mw": 1361.1044232782635,
+        "maximum_width_mw": 7133.8499999999985,
+        "either_direction": 48,
+        "inside": 147,
+        "separate_floor_mw": 2340.335995178719,
+        "forced_opposite": 50
+      },
+      "optimal": {
+        "variable": 435,
+        "mean_width_mw": 2563.7638279771622,
+        "maximum_width_mw": 10570.950000000004,
+        "either_direction": 164,
+        "inside": 253,
+        "separate_floor_mw": 1858.1496581515767,
+        "forced_opposite": 49
+      },
+      "equal_prices": 435,
+      "reference_mae_mw": 2992.1956905955667,
+      "minimum_gross_mae_mw": 2771.5988571968146
+    },
+    "BE--NL": {
+      "fixed": {
+        "variable": 439,
+        "mean_width_mw": 1736.8406984662386,
+        "maximum_width_mw": 7136.819999999998,
+        "either_direction": 204,
+        "inside": 157,
+        "separate_floor_mw": 2138.113709287636,
+        "forced_opposite": 339
+      },
+      "optimal": {
+        "variable": 556,
+        "mean_width_mw": 3294.5649702759124,
+        "maximum_width_mw": 7586.0,
+        "either_direction": 352,
+        "inside": 303,
+        "separate_floor_mw": 1511.264610610834,
+        "forced_opposite": 218
+      },
+      "equal_prices": 595,
+      "reference_mae_mw": 3247.88339434469,
+      "minimum_gross_mae_mw": 2649.0450909729607
+    },
+    "BG--GR": {
+      "fixed": {
+        "variable": 54,
+        "mean_width_mw": 39.56097986341928,
+        "maximum_width_mw": 1002.0,
+        "either_direction": 7,
+        "inside": 3,
+        "separate_floor_mw": 1234.0148335423435,
+        "forced_opposite": 308
+      },
+      "optimal": {
+        "variable": 545,
+        "mean_width_mw": 1254.7898775062433,
+        "maximum_width_mw": 3344.0,
+        "either_direction": 298,
+        "inside": 223,
+        "separate_floor_mw": 664.9829548639741,
+        "forced_opposite": 151
+      },
+      "equal_prices": 570,
+      "reference_mae_mw": 1252.6805223820961,
+      "minimum_gross_mae_mw": 1251.4922083294182
+    },
+    "BG--RO": {
+      "fixed": {
+        "variable": 54,
+        "mean_width_mw": 39.56097986341928,
+        "maximum_width_mw": 1002.0000000000002,
+        "either_direction": 10,
+        "inside": 8,
+        "separate_floor_mw": 1031.4749329489962,
+        "forced_opposite": 194
+      },
+      "optimal": {
+        "variable": 660,
+        "mean_width_mw": 1669.8104782925172,
+        "maximum_width_mw": 3711.07,
+        "either_direction": 310,
+        "inside": 362,
+        "separate_floor_mw": 355.6723558762634,
+        "forced_opposite": 84
+      },
+      "equal_prices": 660,
+      "reference_mae_mw": 1050.0311608962948,
+      "minimum_gross_mae_mw": 1046.4384420817119
+    },
+    "CZ--DE-LU": {
+      "fixed": {
+        "variable": 534,
+        "mean_width_mw": 2038.3438478871824,
+        "maximum_width_mw": 4510.0,
+        "either_direction": 324,
+        "inside": 308,
+        "separate_floor_mw": 827.655441305994,
+        "forced_opposite": 66
+      },
+      "optimal": {
+        "variable": 610,
+        "mean_width_mw": 3008.6845462539154,
+        "maximum_width_mw": 4510.0,
+        "either_direction": 473,
+        "inside": 454,
+        "separate_floor_mw": 576.8070305740368,
+        "forced_opposite": 25
+      },
+      "equal_prices": 610,
+      "reference_mae_mw": 1455.0597651236826,
+      "minimum_gross_mae_mw": 1460.7415503072498
+    },
+    "CZ--PL": {
+      "fixed": {
+        "variable": 519,
+        "mean_width_mw": 1392.5371669346298,
+        "maximum_width_mw": 2782.0,
+        "either_direction": 337,
+        "inside": 335,
+        "separate_floor_mw": 505.6341962601517,
+        "forced_opposite": 112
+      },
+      "optimal": {
+        "variable": 597,
+        "mean_width_mw": 1869.347522107404,
+        "maximum_width_mw": 2782.0,
+        "either_direction": 458,
+        "inside": 454,
+        "separate_floor_mw": 323.13438622363697,
+        "forced_opposite": 70
+      },
+      "equal_prices": 597,
+      "reference_mae_mw": 1033.1606966674926,
+      "minimum_gross_mae_mw": 855.2083446445074
+    },
+    "CZ--SK": {
+      "fixed": {
+        "variable": 598,
+        "mean_width_mw": 1236.3308329690674,
+        "maximum_width_mw": 2330.0,
+        "either_direction": 395,
+        "inside": 419,
+        "separate_floor_mw": 190.94711696523672,
+        "forced_opposite": 19
+      },
+      "optimal": {
+        "variable": 635,
+        "mean_width_mw": 1620.999486977734,
+        "maximum_width_mw": 2330.0,
+        "either_direction": 510,
+        "inside": 525,
+        "separate_floor_mw": 119.39955943290917,
+        "forced_opposite": 0
+      },
+      "equal_prices": 635,
+      "reference_mae_mw": 665.180887833012,
+      "minimum_gross_mae_mw": 517.0949127792095
+    },
+    "DE-LU--FR": {
+      "fixed": {
+        "variable": 330,
+        "mean_width_mw": 1416.3297011036907,
+        "maximum_width_mw": 8826.720800212679,
+        "either_direction": 111,
+        "inside": 120,
+        "separate_floor_mw": 2700.024681425193,
+        "forced_opposite": 119
+      },
+      "optimal": {
+        "variable": 437,
+        "mean_width_mw": 3607.9036974774153,
+        "maximum_width_mw": 11298.0,
+        "either_direction": 267,
+        "inside": 272,
+        "separate_floor_mw": 2038.8633132255525,
+        "forced_opposite": 51
+      },
+      "equal_prices": 451,
+      "reference_mae_mw": 3386.1343737824673,
+      "minimum_gross_mae_mw": 3083.4749037752867
+    },
+    "DE-LU--NL": {
+      "fixed": {
+        "variable": 468,
+        "mean_width_mw": 2043.9113961527964,
+        "maximum_width_mw": 7501.967855354222,
+        "either_direction": 144,
+        "inside": 124,
+        "separate_floor_mw": 2599.266637605729,
+        "forced_opposite": 303
+      },
+      "optimal": {
+        "variable": 543,
+        "mean_width_mw": 3574.9175879401496,
+        "maximum_width_mw": 7634.0,
+        "either_direction": 291,
+        "inside": 268,
+        "separate_floor_mw": 1911.4815078164922,
+        "forced_opposite": 215
+      },
+      "equal_prices": 543,
+      "reference_mae_mw": 3685.5583604319454,
+      "minimum_gross_mae_mw": 3588.60886856243
+    },
+    "DE-LU--PL": {
+      "fixed": {
+        "variable": 413,
+        "mean_width_mw": 1450.9502854858583,
+        "maximum_width_mw": 5136.0,
+        "either_direction": 194,
+        "inside": 191,
+        "separate_floor_mw": 1209.0654307450338,
+        "forced_opposite": 187
+      },
+      "optimal": {
+        "variable": 535,
+        "mean_width_mw": 2562.6975329037077,
+        "maximum_width_mw": 5136.0,
+        "either_direction": 352,
+        "inside": 370,
+        "separate_floor_mw": 676.3502180564914,
+        "forced_opposite": 111
+      },
+      "equal_prices": 535,
+      "reference_mae_mw": 2132.9303721196006,
+      "minimum_gross_mae_mw": 1770.483221423383
+    },
+    "EE--FI": {
+      "fixed": {
+        "variable": 641,
+        "mean_width_mw": 577.3646587827492,
+        "maximum_width_mw": 1375.4,
+        "either_direction": 200,
+        "inside": 601,
+        "separate_floor_mw": 17.923182795688096,
+        "forced_opposite": 13
+      },
+      "optimal": {
+        "variable": 652,
+        "mean_width_mw": 606.570073639203,
+        "maximum_width_mw": 1375.4,
+        "either_direction": 206,
+        "inside": 610,
+        "separate_floor_mw": 15.486638138941338,
+        "forced_opposite": 13
+      },
+      "equal_prices": 654,
+      "reference_mae_mw": 192.44272994241098,
+      "minimum_gross_mae_mw": 194.2525548669962
+    },
+    "EE--LV": {
+      "fixed": {
+        "variable": 641,
+        "mean_width_mw": 577.3646587827492,
+        "maximum_width_mw": 1375.4,
+        "either_direction": 425,
+        "inside": 298,
+        "separate_floor_mw": 59.58549380751107,
+        "forced_opposite": 3
+      },
+      "optimal": {
+        "variable": 666,
+        "mean_width_mw": 605.7600930474662,
+        "maximum_width_mw": 1375.4,
+        "either_direction": 437,
+        "inside": 306,
+        "separate_floor_mw": 54.39348666511226,
+        "forced_opposite": 3
+      },
+      "equal_prices": 670,
+      "reference_mae_mw": 229.3114245865253,
+      "minimum_gross_mae_mw": 243.00170760850892
+    },
+    "ES--FR": {
+      "fixed": {
+        "variable": 0,
+        "mean_width_mw": 0.0,
+        "maximum_width_mw": 0.0,
+        "either_direction": 0,
+        "inside": 0,
+        "separate_floor_mw": 2253.8764364251383,
+        "forced_opposite": 214
+      },
+      "optimal": {
+        "variable": 453,
+        "mean_width_mw": 2139.601995470387,
+        "maximum_width_mw": 7604.0,
+        "either_direction": 215,
+        "inside": 255,
+        "separate_floor_mw": 1181.9379435334772,
+        "forced_opposite": 101
+      },
+      "equal_prices": 549,
+      "reference_mae_mw": 2253.8764364251383,
+      "minimum_gross_mae_mw": 2253.8764364251383
+    },
+    "ES--PT": {
+      "fixed": {
+        "variable": 0,
+        "mean_width_mw": 0.0,
+        "maximum_width_mw": 0.0,
+        "either_direction": 0,
+        "inside": 0,
+        "separate_floor_mw": 1074.8943060805445,
+        "forced_opposite": 212
+      },
+      "optimal": {
+        "variable": 445,
+        "mean_width_mw": 819.9064463583096,
+        "maximum_width_mw": 2702.050000000001,
+        "either_direction": 166,
+        "inside": 168,
+        "separate_floor_mw": 681.6874740327576,
+        "forced_opposite": 127
+      },
+      "equal_prices": 672,
+      "reference_mae_mw": 1074.8943060805445,
+      "minimum_gross_mae_mw": 1074.8943060805445
+    },
+    "HR--HU": {
+      "fixed": {
+        "variable": 661,
+        "mean_width_mw": 1108.9191390201636,
+        "maximum_width_mw": 1920.0,
+        "either_direction": 396,
+        "inside": 525,
+        "separate_floor_mw": 74.2907635528131,
+        "forced_opposite": 37
+      },
+      "optimal": {
+        "variable": 671,
+        "mean_width_mw": 1377.985263118245,
+        "maximum_width_mw": 1932.0,
+        "either_direction": 499,
+        "inside": 591,
+        "separate_floor_mw": 38.35401785714288,
+        "forced_opposite": 31
+      },
+      "equal_prices": 672,
+      "reference_mae_mw": 721.4538314842814,
+      "minimum_gross_mae_mw": 369.44027751801633
+    },
+    "HR--SI": {
+      "fixed": {
+        "variable": 661,
+        "mean_width_mw": 1108.9191390201636,
+        "maximum_width_mw": 1920.0,
+        "either_direction": 400,
+        "inside": 522,
+        "separate_floor_mw": 63.12071544857637,
+        "forced_opposite": 12
+      },
+      "optimal": {
+        "variable": 671,
+        "mean_width_mw": 1375.2586967722395,
+        "maximum_width_mw": 1920.0,
+        "either_direction": 504,
+        "inside": 573,
+        "separate_floor_mw": 39.18105927081168,
+        "forced_opposite": 3
+      },
+      "equal_prices": 671,
+      "reference_mae_mw": 620.3544659530577,
+      "minimum_gross_mae_mw": 326.8642550187059
+    },
+    "HU--RO": {
+      "fixed": {
+        "variable": 54,
+        "mean_width_mw": 39.56097986341928,
+        "maximum_width_mw": 1002.0000000000002,
+        "either_direction": 6,
+        "inside": 9,
+        "separate_floor_mw": 1346.3039237839441,
+        "forced_opposite": 251
+      },
+      "optimal": {
+        "variable": 556,
+        "mean_width_mw": 1713.0427161857453,
+        "maximum_width_mw": 4720.0,
+        "either_direction": 221,
+        "inside": 254,
+        "separate_floor_mw": 711.3281499931103,
+        "forced_opposite": 150
+      },
+      "equal_prices": 556,
+      "reference_mae_mw": 1359.7354808405585,
+      "minimum_gross_mae_mw": 1356.7767008781038
+    },
+    "HU--SI": {
+      "fixed": {
+        "variable": 661,
+        "mean_width_mw": 1877.6798850421696,
+        "maximum_width_mw": 2542.0,
+        "either_direction": 618,
+        "inside": 538,
+        "separate_floor_mw": 221.59212366046432,
+        "forced_opposite": 2
+      },
+      "optimal": {
+        "variable": 671,
+        "mean_width_mw": 2237.690307297645,
+        "maximum_width_mw": 2542.0,
+        "either_direction": 654,
+        "inside": 576,
+        "separate_floor_mw": 170.26184523809522,
+        "forced_opposite": 0
+      },
+      "equal_prices": 671,
+      "reference_mae_mw": 1155.7167997120098,
+      "minimum_gross_mae_mw": 592.3298217075952
+    },
+    "HU--SK": {
+      "fixed": {
+        "variable": 478,
+        "mean_width_mw": 1392.8856788440085,
+        "maximum_width_mw": 4650.0,
+        "either_direction": 186,
+        "inside": 322,
+        "separate_floor_mw": 567.8972888641177,
+        "forced_opposite": 48
+      },
+      "optimal": {
+        "variable": 585,
+        "mean_width_mw": 2188.4738685336197,
+        "maximum_width_mw": 4650.0,
+        "either_direction": 298,
+        "inside": 431,
+        "separate_floor_mw": 393.2104902143604,
+        "forced_opposite": 32
+      },
+      "equal_prices": 588,
+      "reference_mae_mw": 987.9070997541979,
+      "minimum_gross_mae_mw": 921.7541905176067
+    },
+    "LT--LV": {
+      "fixed": {
+        "variable": 641,
+        "mean_width_mw": 577.3646587827492,
+        "maximum_width_mw": 1375.4,
+        "either_direction": 243,
+        "inside": 282,
+        "separate_floor_mw": 66.94454738335197,
+        "forced_opposite": 0
+      },
+      "optimal": {
+        "variable": 666,
+        "mean_width_mw": 605.6395047417498,
+        "maximum_width_mw": 1375.4,
+        "either_direction": 257,
+        "inside": 302,
+        "separate_floor_mw": 59.100732593200355,
+        "forced_opposite": 0
+      },
+      "equal_prices": 672,
+      "reference_mae_mw": 230.01441531000668,
+      "minimum_gross_mae_mw": 257.51486988671587
+    },
+    "LT--PL": {
+      "fixed": {
+        "variable": 88,
+        "mean_width_mw": 40.88162616220619,
+        "maximum_width_mw": 374.0,
+        "either_direction": 72,
+        "inside": 78,
+        "separate_floor_mw": 96.95640413448879,
+        "forced_opposite": 151
+      },
+      "optimal": {
+        "variable": 125,
+        "mean_width_mw": 58.98723355683368,
+        "maximum_width_mw": 374.0,
+        "either_direction": 103,
+        "inside": 110,
+        "separate_floor_mw": 86.22423044550806,
+        "forced_opposite": 128
+      },
+      "equal_prices": 127,
+      "reference_mae_mw": 115.1205738715914,
+      "minimum_gross_mae_mw": 112.74491428752091
+    },
+    "PL--SK": {
+      "fixed": {
+        "variable": 505,
+        "mean_width_mw": 997.4418334661814,
+        "maximum_width_mw": 2450.0,
+        "either_direction": 258,
+        "inside": 302,
+        "separate_floor_mw": 405.4892446179651,
+        "forced_opposite": 80
+      },
+      "optimal": {
+        "variable": 583,
+        "mean_width_mw": 1412.075484622828,
+        "maximum_width_mw": 2450.0,
+        "either_direction": 397,
+        "inside": 406,
+        "separate_floor_mw": 301.84350783316654,
+        "forced_opposite": 49
+      },
+      "equal_prices": 587,
+      "reference_mae_mw": 1042.9186282291394,
+      "minimum_gross_mae_mw": 735.8102785332454
+    },
+    "DE-LU--NO2": {
+      "fixed": {
+        "variable": 80,
+        "mean_width_mw": 226.06943531614772,
+        "maximum_width_mw": 2798.0,
+        "either_direction": 56
+      },
+      "optimal": {
+        "variable": 155,
+        "mean_width_mw": 527.5972512199766,
+        "maximum_width_mw": 2798.0,
+        "either_direction": 125
+      },
+      "equal_prices": 155
+    },
+    "FI--NO4": {
+      "fixed": {
+        "variable": 256,
+        "mean_width_mw": 92.4931834059599,
+        "maximum_width_mw": 294.93359999999996,
+        "either_direction": 213
+      },
+      "optimal": {
+        "variable": 258,
+        "mean_width_mw": 93.98492848275896,
+        "maximum_width_mw": 294.93359999999996,
+        "either_direction": 217
+      },
+      "equal_prices": 258
+    },
+    "NL--NO2": {
+      "fixed": {
+        "variable": 70,
+        "mean_width_mw": 77.33697179108688,
+        "maximum_width_mw": 866.0,
+        "either_direction": 57
+      },
+      "optimal": {
+        "variable": 129,
+        "mean_width_mw": 155.85878286042148,
+        "maximum_width_mw": 866.0,
+        "either_direction": 122
+      },
+      "equal_prices": 131
+    },
+    "NO1--NO2": {
+      "fixed": {
+        "variable": 672,
+        "mean_width_mw": 3424.9128185641302,
+        "maximum_width_mw": 5827.5,
+        "either_direction": 497
+      },
+      "optimal": {
+        "variable": 672,
+        "mean_width_mw": 5342.309415984033,
+        "maximum_width_mw": 5827.5,
+        "either_direction": 672
+      },
+      "equal_prices": 672
+    },
+    "NO1--NO3": {
+      "fixed": {
+        "variable": 570,
+        "mean_width_mw": 863.3184107923738,
+        "maximum_width_mw": 3472.265134512155,
+        "either_direction": 56
+      },
+      "optimal": {
+        "variable": 672,
+        "mean_width_mw": 1861.8896215113234,
+        "maximum_width_mw": 4246.25,
+        "either_direction": 178
+      },
+      "equal_prices": 672
+    },
+    "NO1--NO5": {
+      "fixed": {
+        "variable": 672,
+        "mean_width_mw": 3715.1900634166377,
+        "maximum_width_mw": 5679.15,
+        "either_direction": 542
+      },
+      "optimal": {
+        "variable": 672,
+        "mean_width_mw": 5633.586050971177,
+        "maximum_width_mw": 5679.15,
+        "either_direction": 672
+      },
+      "equal_prices": 672
+    },
+    "NO2--NO5": {
+      "fixed": {
+        "variable": 672,
+        "mean_width_mw": 3393.407296876696,
+        "maximum_width_mw": 5178.6,
+        "either_direction": 490
+      },
+      "optimal": {
+        "variable": 672,
+        "mean_width_mw": 4945.801722578147,
+        "maximum_width_mw": 5178.6,
+        "either_direction": 672
+      },
+      "equal_prices": 672
+    },
+    "NO3--NO4": {
+      "fixed": {
+        "variable": 120,
+        "mean_width_mw": 308.16118484562435,
+        "maximum_width_mw": 2533.4,
+        "either_direction": 91
+      },
+      "optimal": {
+        "variable": 556,
+        "mean_width_mw": 604.0327273683799,
+        "maximum_width_mw": 2533.4000000000005,
+        "either_direction": 114
+      },
+      "equal_prices": 556
+    },
+    "NO3--NO5": {
+      "fixed": {
+        "variable": 570,
+        "mean_width_mw": 761.3151592649294,
+        "maximum_width_mw": 994.25,
+        "either_direction": 519
+      },
+      "optimal": {
+        "variable": 672,
+        "mean_width_mw": 953.3375742827382,
+        "maximum_width_mw": 994.25,
+        "either_direction": 655
+      },
+      "equal_prices": 672
+    },
+    "DE-LU--SE4": {
+      "fixed": {
+        "variable": 139,
+        "mean_width_mw": 79.68465172914345,
+        "maximum_width_mw": 432.0,
+        "either_direction": 125
+      },
+      "optimal": {
+        "variable": 162,
+        "mean_width_mw": 95.95440860116511,
+        "maximum_width_mw": 432.0,
+        "either_direction": 149
+      },
+      "equal_prices": 162
+    },
+    "FI--SE1": {
+      "fixed": {
+        "variable": 666,
+        "mean_width_mw": 1382.3261500137792,
+        "maximum_width_mw": 2850.6832112043767,
+        "either_direction": 331
+      },
+      "optimal": {
+        "variable": 669,
+        "mean_width_mw": 1463.367511492228,
+        "maximum_width_mw": 3382.7315740584536,
+        "either_direction": 333
+      },
+      "equal_prices": 669
+    },
+    "FI--SE3": {
+      "fixed": {
+        "variable": 646,
+        "mean_width_mw": 1000.3525670666505,
+        "maximum_width_mw": 1314.6796112043771,
+        "either_direction": 496
+      },
+      "optimal": {
+        "variable": 652,
+        "mean_width_mw": 1025.6945711700293,
+        "maximum_width_mw": 1314.6796112043771,
+        "either_direction": 508
+      },
+      "equal_prices": 652
+    },
+    "LT--SE4": {
+      "fixed": {
+        "variable": 656,
+        "mean_width_mw": 586.8699137521593,
+        "maximum_width_mw": 1400.0,
+        "either_direction": 311
+      },
+      "optimal": {
+        "variable": 664,
+        "mean_width_mw": 616.5076088960874,
+        "maximum_width_mw": 1400.0,
+        "either_direction": 327
+      },
+      "equal_prices": 668
+    },
+    "NO1--SE3": {
+      "fixed": {
+        "variable": 103,
+        "mean_width_mw": 64.24808965546333,
+        "maximum_width_mw": 472.0,
+        "either_direction": 90
+      },
+      "optimal": {
+        "variable": 129,
+        "mean_width_mw": 85.63687678084943,
+        "maximum_width_mw": 472.0,
+        "either_direction": 121
+      },
+      "equal_prices": 129
+    },
+    "NO3--SE2": {
+      "fixed": {
+        "variable": 120,
+        "mean_width_mw": 330.44663474414403,
+        "maximum_width_mw": 3410.2270069328424,
+        "either_direction": 52
+      },
+      "optimal": {
+        "variable": 143,
+        "mean_width_mw": 558.3943088577726,
+        "maximum_width_mw": 4452.0,
+        "either_direction": 81
+      },
+      "equal_prices": 143
+    },
+    "NO4--SE1": {
+      "fixed": {
+        "variable": 257,
+        "mean_width_mw": 446.4688745668564,
+        "maximum_width_mw": 3414.0,
+        "either_direction": 96
+      },
+      "optimal": {
+        "variable": 259,
+        "mean_width_mw": 531.8164596468574,
+        "maximum_width_mw": 3414.0,
+        "either_direction": 98
+      },
+      "equal_prices": 259
+    },
+    "NO4--SE2": {
+      "fixed": {
+        "variable": 257,
+        "mean_width_mw": 383.2496151014645,
+        "maximum_width_mw": 2042.0,
+        "either_direction": 113
+      },
+      "optimal": {
+        "variable": 259,
+        "mean_width_mw": 392.66639978510875,
+        "maximum_width_mw": 2042.0,
+        "either_direction": 116
+      },
+      "equal_prices": 259
+    },
+    "PL--SE4": {
+      "fixed": {
+        "variable": 88,
+        "mean_width_mw": 40.24305100977061,
+        "maximum_width_mw": 360.0,
+        "either_direction": 75
+      },
+      "optimal": {
+        "variable": 124,
+        "mean_width_mw": 59.50378606387182,
+        "maximum_width_mw": 360.0,
+        "either_direction": 109
+      },
+      "equal_prices": 124
+    },
+    "SE1--SE2": {
+      "fixed": {
+        "variable": 667,
+        "mean_width_mw": 1711.6609235896935,
+        "maximum_width_mw": 4964.922975640116,
+        "either_direction": 304
+      },
+      "optimal": {
+        "variable": 670,
+        "mean_width_mw": 1864.8800253827012,
+        "maximum_width_mw": 4964.922975640116,
+        "either_direction": 326
+      },
+      "equal_prices": 672
+    },
+    "SE2--SE3": {
+      "fixed": {
+        "variable": 647,
+        "mean_width_mw": 1427.2881503972408,
+        "maximum_width_mw": 4836.744361025227,
+        "either_direction": 13
+      },
+      "optimal": {
+        "variable": 653,
+        "mean_width_mw": 1566.4803565610612,
+        "maximum_width_mw": 4836.744361025227,
+        "either_direction": 13
+      },
+      "equal_prices": 655
+    },
+    "SE3--SE4": {
+      "fixed": {
+        "variable": 660,
+        "mean_width_mw": 707.4095378103726,
+        "maximum_width_mw": 2532.2318689996937,
+        "either_direction": 28
+      },
+      "optimal": {
+        "variable": 666,
+        "mean_width_mw": 806.1836607182638,
+        "maximum_width_mw": 2694.4318689996935,
+        "either_direction": 29
+      },
+      "equal_prices": 672
+    },
+    "DE-LU--DK1": {
+      "fixed": {
+        "variable": 509,
+        "mean_width_mw": 1071.8964704453176,
+        "maximum_width_mw": 5470.014873215382,
+        "either_direction": 214
+      },
+      "optimal": {
+        "variable": 607,
+        "mean_width_mw": 1640.8570492599506,
+        "maximum_width_mw": 5764.049568596779,
+        "either_direction": 277
+      },
+      "equal_prices": 663
+    },
+    "DE-LU--DK2": {
+      "fixed": {
+        "variable": 139,
+        "mean_width_mw": 72.71328942965734,
+        "maximum_width_mw": 388.6318689996938,
+        "either_direction": 126
+      },
+      "optimal": {
+        "variable": 162,
+        "mean_width_mw": 87.12286465905727,
+        "maximum_width_mw": 388.6318689996938,
+        "either_direction": 150
+      },
+      "equal_prices": 162
+    },
+    "DK1--DK2": {
+      "fixed": {
+        "variable": 141,
+        "mean_width_mw": 68.60569922260397,
+        "maximum_width_mw": 360.0,
+        "either_direction": 127
+      },
+      "optimal": {
+        "variable": 163,
+        "mean_width_mw": 81.64236315583089,
+        "maximum_width_mw": 360.0,
+        "either_direction": 151
+      },
+      "equal_prices": 163
+    },
+    "DK1--NL": {
+      "fixed": {
+        "variable": 452,
+        "mean_width_mw": 747.8544442785325,
+        "maximum_width_mw": 1400.0,
+        "either_direction": 356
+      },
+      "optimal": {
+        "variable": 539,
+        "mean_width_mw": 960.2215593805297,
+        "maximum_width_mw": 1400.0,
+        "either_direction": 460
+      },
+      "equal_prices": 539
+    },
+    "DK1--NO2": {
+      "fixed": {
+        "variable": 82,
+        "mean_width_mw": 247.02557879205148,
+        "maximum_width_mw": 3360.0,
+        "either_direction": 53
+      },
+      "optimal": {
+        "variable": 156,
+        "mean_width_mw": 599.3401319355312,
+        "maximum_width_mw": 3360.0,
+        "either_direction": 120
+      },
+      "equal_prices": 164
+    },
+    "DK1--SE3": {
+      "fixed": {
+        "variable": 141,
+        "mean_width_mw": 111.39334932030116,
+        "maximum_width_mw": 644.0495685967785,
+        "either_direction": 120
+      },
+      "optimal": {
+        "variable": 163,
+        "mean_width_mw": 137.46394341006817,
+        "maximum_width_mw": 644.0495685967785,
+        "either_direction": 148
+      },
+      "equal_prices": 163
+    },
+    "DK2--SE4": {
+      "fixed": {
+        "variable": 141,
+        "mean_width_mw": 123.27570316148976,
+        "maximum_width_mw": 748.6318689996938,
+        "either_direction": 53
+      },
+      "optimal": {
+        "variable": 306,
+        "mean_width_mw": 208.19172025191205,
+        "maximum_width_mw": 905.7689080774244,
+        "either_direction": 94
+      },
+      "equal_prices": 650
+    },
+    "AT--IT-North": {
+      "fixed": {
+        "variable": 104,
+        "mean_width_mw": 92.12087163600508,
+        "maximum_width_mw": 770.0,
+        "either_direction": 80
+      },
+      "optimal": {
+        "variable": 248,
+        "mean_width_mw": 267.78595487812555,
+        "maximum_width_mw": 770.0,
+        "either_direction": 234
+      },
+      "equal_prices": 248
+    },
+    "FR--IT-North": {
+      "fixed": {
+        "variable": 65,
+        "mean_width_mw": 123.398123076825,
+        "maximum_width_mw": 2668.330800212677,
+        "either_direction": 7
+      },
+      "optimal": {
+        "variable": 176,
+        "mean_width_mw": 1172.115374303132,
+        "maximum_width_mw": 9008.0,
+        "either_direction": 95
+      },
+      "equal_prices": 200
+    },
+    "GR--IT-South": {
+      "fixed": {
+        "variable": 54,
+        "mean_width_mw": 39.56097986341928,
+        "maximum_width_mw": 1002.0,
+        "either_direction": 27
+      },
+      "optimal": {
+        "variable": 375,
+        "mean_width_mw": 420.98950732577805,
+        "maximum_width_mw": 1002.0,
+        "either_direction": 278
+      },
+      "equal_prices": 375
+    },
+    "IT-Calabria--IT-Sicily": {
+      "fixed": {
+        "variable": 0,
+        "mean_width_mw": 0.0,
+        "maximum_width_mw": 0.0,
+        "either_direction": 0
+      },
+      "optimal": {
+        "variable": 642,
+        "mean_width_mw": 1205.5264611099597,
+        "maximum_width_mw": 1905.3417084931289,
+        "either_direction": 489
+      },
+      "equal_prices": 672
+    },
+    "IT-Calabria--IT-South": {
+      "fixed": {
+        "variable": 0,
+        "mean_width_mw": 0.0,
+        "maximum_width_mw": 0.0,
+        "either_direction": 0
+      },
+      "optimal": {
+        "variable": 642,
+        "mean_width_mw": 2149.59667182355,
+        "maximum_width_mw": 3290.737022168198,
+        "either_direction": 435
+      },
+      "equal_prices": 672
+    },
+    "IT-Centre-North--IT-Centre-South": {
+      "fixed": {
+        "variable": 454,
+        "mean_width_mw": 197.4447770458875,
+        "maximum_width_mw": 1302.0,
+        "either_direction": 18
+      },
+      "optimal": {
+        "variable": 663,
+        "mean_width_mw": 4403.372256470489,
+        "maximum_width_mw": 7916.0,
+        "either_direction": 471
+      },
+      "equal_prices": 663
+    },
+    "IT-Centre-North--IT-North": {
+      "fixed": {
+        "variable": 54,
+        "mean_width_mw": 39.56097986341928,
+        "maximum_width_mw": 1002.0000000000001,
+        "either_direction": 4
+      },
+      "optimal": {
+        "variable": 640,
+        "mean_width_mw": 4630.918938784225,
+        "maximum_width_mw": 8636.345188201181,
+        "either_direction": 534
+      },
+      "equal_prices": 672
+    },
+    "IT-Centre-North--IT-Sardinia": {
+      "fixed": {
+        "variable": 454,
+        "mean_width_mw": 161.65081063990593,
+        "maximum_width_mw": 300.0,
+        "either_direction": 363
+      },
+      "optimal": {
+        "variable": 663,
+        "mean_width_mw": 286.1678202509877,
+        "maximum_width_mw": 300.0,
+        "either_direction": 649
+      },
+      "equal_prices": 663
+    },
+    "IT-Centre-South--IT-Sardinia": {
+      "fixed": {
+        "variable": 454,
+        "mean_width_mw": 161.65081063990593,
+        "maximum_width_mw": 300.0,
+        "either_direction": 114
+      },
+      "optimal": {
+        "variable": 672,
+        "mean_width_mw": 643.3430556272264,
+        "maximum_width_mw": 1132.3622772302017,
+        "either_direction": 497
+      },
+      "equal_prices": 672
+    },
+    "IT-Centre-South--IT-South": {
+      "fixed": {
+        "variable": 54,
+        "mean_width_mw": 39.56097986341928,
+        "maximum_width_mw": 1002.0000000000002,
+        "either_direction": 0
+      },
+      "optimal": {
+        "variable": 624,
+        "mean_width_mw": 3856.926289425222,
+        "maximum_width_mw": 7222.883624107566,
+        "either_direction": 270
+      },
+      "equal_prices": 647
+    },
+    "IT-North--SI": {
+      "fixed": {
+        "variable": 108,
+        "mean_width_mw": 141.11620316178391,
+        "maximum_width_mw": 1652.0,
+        "either_direction": 56
+      },
+      "optimal": {
+        "variable": 252,
+        "mean_width_mw": 545.2452181027954,
+        "maximum_width_mw": 1652.0,
+        "either_direction": 223
+      },
+      "equal_prices": 252
+    }
+  },
+  "bg_gr_schedule": {
+    "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+    "fixed": {
+      "variable": 54,
+      "mean_width_mw": 39.56097986341928,
+      "maximum_width_mw": 1002.0,
+      "either_direction": 7,
+      "inside": 3,
+      "separate_floor_mw": 1250.7988331914091,
+      "forced_opposite": 313
+    },
+    "optimal": {
+      "variable": 545,
+      "mean_width_mw": 1254.7898775062433,
+      "maximum_width_mw": 3344.0,
+      "either_direction": 298,
+      "inside": 213,
+      "separate_floor_mw": 674.8495471258789,
+      "forced_opposite": 156
+    },
+    "reference_mae_mw": 1269.3393139492177,
+    "minimum_gross_mae_mw": 1268.468745759936,
+    "reference_opposite": 314,
+    "minimum_gross_opposite": 316
+  },
+  "limits_sha256": "bd90aa305c8289ea14cb7e4869f460935fabaaaa2ce25f7d2f34461761fe1df0"
+}
