@@ -107,6 +107,25 @@ def _validate(row):
                 or stop - start != pd.Timedelta(days=7)):
             raise ValueError("Invalid RTE regional time, geography or use")
         return
+    if field == "outage_available_capacity" and row["areas"] == ["FR"]:
+        from math import isfinite
+
+        from euroenergy.entsoe_outages import ARCHIVE_ITEM
+
+        cutoff = _utc(row["cutoff_utc"])
+        if (row["dataset"] != ARCHIVE_ITEM or row["usage"] != "historical_reconstruction"
+                or row["eic"] != [BIDDING_ZONE_EIC["FR"]] or row["area_type"] != "BZN/CTA"
+                or row["production_type"] != "Nuclear" or row["asset_type"] != "GENERATION"
+                or row["availability_basis"] != "version_publication" or row["native_minutes"] is not None
+                or row["available_at_utc"] is not None or _utc(row["version_published_utc"]) > cutoff
+                or cutoff != start.floor("D") - pd.Timedelta(days=1) or stop > start.floor("D") + pd.Timedelta(days=1)
+                or start < pd.Timestamp("2026-03-23T00:00Z") or stop > pd.Timestamp("2026-03-30T00:00Z")
+                or _utc(row["segment_start_utc"]) > start or stop > _utc(row["segment_end_utc"])
+                or not row["instance_code"] or not row["asset_code"] or row["revision"] < 1
+                or not isfinite(row["available_capacity_mw"]) or row["available_capacity_mw"] < 0
+                or not re.fullmatch("[0-9a-f]{64}", row["revision_archive_sha256"])):
+            raise ValueError("Invalid French nuclear notice, version cutoff, units or historical use")
+        return
     if field in ENTSOE_FIELDS:
         if (row["usage"] not in {"historical_reconstruction", "validation_only"}
                 or row["availability_basis"] != "retrospective_capture" or not row["document_revision"]

@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+  "inputs": {
+    "schema_version": 1,
+    "dataset": "UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1",
+    "usage": "historical_development_only",
+    "forecast_eligible": false,
+    "original_history_verified": false,
+    "area": "FR",
+    "eic": "10YFR-RTE------C",
+    "area_type": "BZN/CTA",
+    "production_type": "Nuclear",
+    "asset_type": "GENERATION",
+    "unit": "MW",
+    "native_resolution": "notice_segments",
+    "terms": "ENTSO-E Transparency Platform file library, review reuse by product",
+    "sources": {
+      "2025_12_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip": {
+        "sha256": "d9b46827151f9dbdb6b1e18acf4c8191d92b80f0a1951b145b981847c9f47d17",
+        "nuclear_rows": 720
+      },
+      "2026_01_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip": {
+        "sha256": "29cfbd2cc3cbfec9843936f197a248710c759b2449055610b22385ff20bae5dc",
+        "nuclear_rows": 641
+      },
+      "2026_02_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip": {
+        "sha256": "041c5751d74fea5b5517c582047725fb2acd830f3e3a814b41d5eafe3f7732d2",
+        "nuclear_rows": 746
+      },
+      "2026_03_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip": {
+        "sha256": "c390323b25b306f2e5b4edef73b2f110d37df6e5992288b2d5f379942c1bd892",
+        "nuclear_rows": 954
+      },
+      "2026_04_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip": {
+        "sha256": "d16a7a690fbc98801c064e7fbed37f14fe279f12177961b2e6cdc2ea4c58be37",
+        "nuclear_rows": 1299
+      },
+      "2026_05_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip": {
+        "sha256": "e3327d7382820c8cd3b58a98cca625e3dcf817c17655044ca7ae5bb17a5c037d",
+        "nuclear_rows": 1063
+      }
+    },
+    "source_digest": "d1f5d6fabf849a5f8a7d6aba28e8a811ec853a3b122294bdee1c09f0ff27413c",
+    "assignment_sha256": "4cfee5aa0195ab24024ce044380f8fd7ab31e72bc52e5894c15c007a31283b16",
+    "asset_count": 57,
+    "installed_mw": 62990.0,
+    "operator_confirmed_buses": 0,
+    "registered_sites": 18,
+    "unmatched_historical_unit_codes": 2,
+    "versions": {
+      "march_instances": 218,
+      "march_versions": 954,
+      "cross_month_versions": 1058,
+      "additional_versions": 104,
+      "last_march_version_superseded": 8,
+      "latest_status": {
+        "Active": 171,
+        "Cancelled": 44,
+        "Withdrawn": 3
+      },
+      "instances_without_all_version_numbers": 8,
+      "publication_order_reversals": 2
+    },
+    "daily": [
+      {
+        "cutoff_utc": "2026-03-22T00:00:00+00:00",
+        "month_only": 20,
+        "reconciled": 16,
+        "displaced_instances": 4,
+        "displaced_units": 4
+      },
+      {
+        "cutoff_utc": "2026-03-23T00:00:00+00:00",
+        "month_only": 21,
+        "reconciled": 17,
+        "displaced_instances": 4,
+        "displaced_units": 4
+      },
+      {
+        "cutoff_utc": "2026-03-24T00:00:00+00:00",
+        "month_only": 29,
+        "reconciled": 25,
+        "displaced_instances": 4,
+        "displaced_units": 4
+      },
+      {
+        "cutoff_utc": "2026-03-25T00:00:00+00:00",
+        "month_only": 22,
+        "reconciled": 18,
+        "displaced_instances": 4,
+        "displaced_units": 4
+      },
+      {
+        "cutoff_utc": "2026-03-26T00:00:00+00:00",
+        "month_only": 30,
+        "reconciled": 25,
+        "displaced_instances": 5,
+        "displaced_units": 5
+      },
+      {
+        "cutoff_utc": "2026-03-27T00:00:00+00:00",
+        "month_only": 27,
+        "reconciled": 21,
+        "displaced_instances": 6,
+        "displaced_units": 6
+      },
+      {
+        "cutoff_utc": "2026-03-28T00:00:00+00:00",
+        "month_only": 25,
+        "reconciled": 19,
+        "displaced_instances": 6,
+        "displaced_units": 6
+      }
+    ],
+    "cases": {
+      "march_only": {
+        "units": 31,
+        "installed_mw": 34560.0,
+        "sites": 18,
+        "geographic_candidates": 10,
+        "candidate_mw": 10460.0,
+        "unit_quarters_with_notice": 14156,
+        "unit_quarters_at_zero": 12124,
+        "unit_quarters_below_nameplate": 14156,
+        "units_sha256": "8c9b4b3ddddbdb51775ba66a843dc79acf372c40c7210d3d489a4d377d4900d1",
+        "notices_sha256": "21db49e2b6b3b3f924fe96578227639c20061c69ac0a0d5a4267812f40b4f610",
+        "mean_limit_mw": 41657.494047619046,
+        "min_limit_mw": 39276.0,
+        "max_limit_mw": 43075.0
+      },
+      "cross_month": {
+        "units": 26,
+        "installed_mw": 28815.0,
+        "sites": 15,
+        "geographic_candidates": 8,
+        "candidate_mw": 8245.0,
+        "unit_quarters_with_notice": 11086,
+        "unit_quarters_at_zero": 9052,
+        "unit_quarters_below_nameplate": 11086,
+        "units_sha256": "a70918d841491ed84bbdd9fe41fd9b2dcb15504e991f5070a43c2f00f982b55e",
+        "notices_sha256": "cd5e79a33e2993f4e18f558c5d86d0cd3ea114571fa0581fda35c4febd92831c",
+        "mean_limit_mw": 47433.958333333336,
+        "min_limit_mw": 45985.0,
+        "max_limit_mw": 49330.0
+      },
+      "final_retrospective": {
+        "units": 31,
+        "installed_mw": 34150.0,
+        "sites": 16,
+        "geographic_candidates": 10,
+        "candidate_mw": 10450.0,
+        "unit_quarters_with_notice": 12106,
+        "unit_quarters_at_zero": 9401,
+        "unit_quarters_below_nameplate": 12086,
+        "units_sha256": "053db765b0232f15908914610d8f5383e135fa5d1c1c2647f3417128c4de46f5",
+        "notices_sha256": "a8b5a8a1616ef16f9014c6f6380def299c412d26ff66e9e30091650ead21b92d",
+        "mean_limit_mw": 46686.46130952381,
+        "min_limit_mw": 44965.0,
+        "max_limit_mw": 49073.0
+      }
+    },
+    "limits_sha256": "2babdd079945cc931fb7e848456c98a7574ee7b9ac0b786a19b29bfe2ff13898",
+    "changed_quarters": 672,
+    "mean_limit_correction_mw": 5776.464285714285,
+    "maximum_abs_limit_correction_mw": 7075.0
+  },
+  "reference_capacity_mw": 52478.69,
+  "cases": {
+    "reference": {
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "nuclear_dispatch_gwh": 8752.243583229663,
+      "france_net_export_gwh": 2924.6394546882643,
+      "nuclear_offer_binding_quarters": 592,
+      "files": {
+        "balance": "be35338eef6fe2c984a56b7c336fdd4d6a5a3d77e41faeca26626460b9f23fb3",
+        "dispatch": "b1cdd5f36c497531e705ab961b71d38054f21716577fa08cdb75c494f0144454",
+        "transfers": "4f4b87d0f4bc2b13d2a46f1948294b41ae1ada35280396f8c844f33e6eee5631"
+      },
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.10482045191102,
+        "bias": -1.2127347695802,
+        "rmse": 52.67656160592578
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78216037219888,
+        "bias": 7.025258236694677,
+        "rmse": 34.932570545542106
+      },
+      "fr_price_eur_per_mwh": {
+        "count": 672,
+        "mae": 33.32861607142858,
+        "bias": 9.395461309523808,
+        "rmse": 40.837033640041206
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 334.2607787448659,
+        "bias_mw": -9.299235679860635
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1393.017184296129,
+        "bias_mw": -73.8503793101546
+      },
+      "france_free_exchanges": {
+        "count": 2016,
+        "mae_mw": 2877.4021669343906,
+        "bias_mw": -2154.6962648823705
+      },
+      "france_nuclear": {
+        "count": 672,
+        "mae": 8317.566864462276,
+        "bias": 8317.566864462276,
+        "rmse": 8584.67775801351
+      },
+      "quarters_reported_above_offer": 0,
+      "maximum_reported_excess_mw": 0.0,
+      "reported_excess_gwh": 0.0
+    },
+    "march_only": {
+      "max_balance_difference_mw": 3.092281986027956e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "nuclear_dispatch_gwh": 6998.459,
+      "france_net_export_gwh": 1456.9537556651933,
+      "nuclear_offer_binding_quarters": 672,
+      "files": {
+        "balance": "f8715ce7fb44e59d53c5af8eb1034d86ae0395e3d4ddacf0f60f90059eba6565",
+        "dispatch": "878d4f013eb2ce3636b71efa314453ad02cd5a70af1b27f012b051accad1cb6b",
+        "transfers": "35011cea8b8b6a6e426c1cd346a04f5a3326e8c2a002e8b4afe7bd3e7afe6d66"
+      },
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 45.58694764481517,
+        "bias": 0.969713538690477,
+        "rmse": 54.14529503753691
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.93779937920168,
+        "bias": 7.0296349873949575,
+        "rmse": 35.10064399507302
+      },
+      "fr_price_eur_per_mwh": {
+        "count": 672,
+        "mae": 47.85683035714286,
+        "bias": 25.377604166666668,
+        "rmse": 55.450148523514
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 322.27882757901483,
+        "bias_mw": -9.333640584657068
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1380.8349981762128,
+        "bias_mw": 139.5488507322084
+      },
+      "france_free_exchanges": {
+        "count": 2016,
+        "mae_mw": 2725.2053795337943,
+        "bias_mw": 327.9147504840885
+      },
+      "france_nuclear": {
+        "count": 672,
+        "mae": 2918.8017857142854,
+        "bias": -2121.6270833333333,
+        "rmse": 3286.699357049706
+      },
+      "quarters_reported_above_offer": 537,
+      "maximum_reported_excess_mw": 6775.300000000003,
+      "reported_excess_gwh": 423.396025
+    },
+    "cross_month": {
+      "max_balance_difference_mw": 3.092281986027956e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "nuclear_dispatch_gwh": 7957.823219999999,
+      "france_net_export_gwh": 2273.6737351644997,
+      "nuclear_offer_binding_quarters": 655,
+      "files": {
+        "balance": "04785527a0f3ad855ccf5f046e505f10d66b7bcfd76ae1af80d5695b5067f442",
+        "dispatch": "25074c2185025010574d9eb97855fb3d2b4028e5a02d2394562cb83d1640aa73",
+        "transfers": "f93f24b882bc93986da645f6198cbfcc65d88f5c3fc9799142308a9b897f6247"
+      },
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.89361979393797,
+        "bias": -0.07379366682330744,
+        "rmse": 53.490490644314036
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.816452214985993,
+        "bias": 7.0655243431372545,
+        "rmse": 34.966216383368895
+      },
+      "fr_price_eur_per_mwh": {
+        "count": 672,
+        "mae": 43.3746875,
+        "bias": 20.4936755952381,
+        "rmse": 51.11994224458089
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 320.0377628133415,
+        "bias_mw": -9.310448388874581
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1365.3065600260018,
+        "bias_mw": 27.58658212631476
+      },
+      "france_free_exchanges": {
+        "count": 2016,
+        "mae_mw": 2642.2227925659363,
+        "bias_mw": -1015.3969906503403
+      },
+      "france_nuclear": {
+        "count": 672,
+        "mae": 3588.8742261904763,
+        "bias": 3588.8742261904763,
+        "rmse": 4353.437195509251
+      },
+      "quarters_reported_above_offer": 0,
+      "maximum_reported_excess_mw": 0.0,
+      "reported_excess_gwh": 0.0
+    },
+    "final_retrospective": {
+      "max_balance_difference_mw": 3.092281986027956e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "nuclear_dispatch_gwh": 7829.552995,
+      "france_net_export_gwh": 2171.1672021634054,
+      "nuclear_offer_binding_quarters": 656,
+      "files": {
+        "balance": "5228f3e871603848ede55646fe23f2cffa82c9b4ffb10f1c8800d03b076af969",
+        "dispatch": "5ae8d6f127c291e96dabe62f7ce15bd511ce73aaee79d76f2dd98e616eb314fc",
+        "transfers": "6ef50c05d7d558a27a16ca0ab4f486a26aaad808357a054a96da4b775b41b424"
+      },
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.82984708090539,
+        "bias": -0.030051498903507945,
+        "rmse": 53.42655556780141
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.827823013830532,
+        "bias": 7.077779245098038,
+        "rmse": 34.97737702511769
+      },
+      "fr_price_eur_per_mwh": {
+        "count": 672,
+        "mae": 43.358318452380956,
+        "bias": 20.596354166666668,
+        "rmse": 51.2027446003932
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 318.14514071988276,
+        "bias_mw": -9.314858153220271
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1364.4846541826134,
+        "bias_mw": 42.8504107787034
+      },
+      "france_free_exchanges": {
+        "count": 2016,
+        "mae_mw": 2632.3375060461904,
+        "bias_mw": -853.7383814587072
+      },
+      "france_nuclear": {
+        "count": 672,
+        "mae": 2826.5309226190475,
+        "bias": 2825.360982142857,
+        "rmse": 3924.336502722163
+      },
+      "quarters_reported_above_offer": 1,
+      "maximum_reported_excess_mw": 393.09999999999854,
+      "reported_excess_gwh": 0.09827499999999964
+    }
+  },
+  "control_differences": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.3642420526593924e-11,
+    "simulated_exchange_mw": 1.3869794202037156e-11
+  },
+  "verified_unit_arrays": {
+    "march_only": {
+      "unit_quarters_checked": 38304,
+      "overlapping_unit_quarters": 2
+    },
+    "cross_month": {
+      "unit_quarters_checked": 38304,
+      "overlapping_unit_quarters": 0
+    },
+    "final_retrospective": {
+      "unit_quarters_checked": 38304,
+      "overlapping_unit_quarters": 38
+    }
+  },
+  "seconds": [
+    {
+      "reference": 8.41346809999959,
+      "march_only": 9.900966400004108,
+      "cross_month": 9.741831500010449,
+      "final_retrospective": 9.75806389999343
+    },
+    {
+      "reference": 8.578146800005925,
+      "march_only": 9.672442199997022,
+      "cross_month": 9.366428500012262,
+      "final_retrospective": 9.097274999992806
+    }
+  ],
+  "identical_files_and_scores": true,
+  "historical_notice_inventory": {
+    "schema": "euroenergy.source/1",
+    "records": 141,
+    "records_sha256": "be7e32a9378db1464a7cd2258648ff5f0d86cefce70f19d703bfcbf9d8e3c33e",
+    "records_by_field": {
+      "outage_available_capacity": 141
+    },
+    "forecast_eligible_records": 0
+  }
+}

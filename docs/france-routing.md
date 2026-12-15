@@ -73,4 +73,4 @@ python -m euroenergy.french_balance --rte "$rte/snapshot-01" --archive "$a11/sna
 python -m pytest -q tests/test_grid_routing.py tests/test_french_routing.py tests/test_french_grid.py
 ```
 
-The same dispatch archive regenerated both diagnostic reports byte for byte. Fresh dispatch and range timings can change. Keep the existing grid control and the original acceptance rules. Investigate unit availability and offer construction on a development period before any new independent comparison.
+The same dispatch archive regenerated both diagnostic reports byte for byte. Fresh dispatch and range timings can change. Keep the existing grid control and the original acceptance rules. The [March nuclear comparison](france-nuclear.md) tests unit availability on a development week and reports the resulting price and trade errors.

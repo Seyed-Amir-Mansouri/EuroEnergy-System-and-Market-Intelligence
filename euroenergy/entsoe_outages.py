@@ -32,12 +32,23 @@ FEATURES = ("generation_units_with_outage_notice", "generation_units_reported_at
 QUARTER = pd.Timedelta(minutes=15)
 
 
-def _read_month(path, raw, area):
+def _read_month(path, raw, area, *, include_flags=False):
     selector = ("AreaCode", "AreaTypeCode", "AssetType")
+    fields = [*FIELDS, "OldVersion"] if include_flags else list(FIELDS)
     source = pd.read_csv(BytesIO(_archive_csv(path, raw)), sep="\t", encoding="utf-8-sig", dtype="string",
-                         usecols=[*selector, *FIELDS])
-    rows = source.loc[source.AreaCode.eq(EIC[area]) & source.AreaTypeCode.eq("BZN")
-                      & source.AssetType.eq("GENERATION"), list(FIELDS)].rename(columns=FIELDS)
+                         usecols=[*selector, *fields])
+    area_types = ("BZN", "BZN/CTA") if area == "FR" else ("BZN",)
+    selected = source.AreaCode.eq(EIC[area]) & source.AreaTypeCode.isin(area_types) & source.AssetType.eq("GENERATION")
+    if source.loc[selected, "AreaTypeCode"].nunique() > 1:
+        raise ValueError(f"Mixed generation outage area types for {area} in {path.name}")
+    rows = source.loc[selected, fields]
+    if include_flags:
+        rows = rows.assign(area_type=source.loc[selected, "AreaTypeCode"])
+    return _normalize_month(rows, path)
+
+
+def _normalize_month(rows, path):
+    rows = rows.rename(columns=FIELDS)
     for column in (name for name in FIELDS.values() if name.endswith("_utc")):
         rows[column] = pd.to_datetime(rows[column], format="ISO8601", utc=True)
     rows["version"] = pd.to_numeric(rows.version)
@@ -95,10 +106,16 @@ def _outage_features(auctions, snapshots):
     )
 
 
-def reconstruct_outages(archive_root, auctions, area):
-    """Select generation notices as published, then count distinct reported units per quarter."""
+def reconstruct_outages(archive_root, auctions, area, *, revision_months=()):
+    """Include supplied neighbouring archives when versions move across delivery months."""
     first_month = auctions[DELIVERY].min().floor("d").replace(day=1)
     months = pd.date_range(first_month, auctions[DELIVERY].max(), freq="MS")
+    if len(revision_months):
+        extra = pd.DatetimeIndex(revision_months)
+        if (extra.hasnans or str(extra.tz) != "UTC" or not extra.is_month_start.all()
+                or not extra.equals(extra.normalize())):
+            raise ValueError("Revision archives require explicit UTC month starts")
+        months = months.union(extra.unique()).sort_values()
     tables, inputs = [], []
     for month in months:
         path = archive_root / "generation-outages" / f"{month:%Y_%m}_{ARCHIVE_ITEM}.zip"
