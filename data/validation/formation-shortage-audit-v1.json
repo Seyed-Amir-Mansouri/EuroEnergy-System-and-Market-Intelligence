@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "historical_shortage_certificate_only",
+  "baseline_sha256": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+  "formation_registration_sha256": "89aa59595e014d520147bbf1d07152dcbd7a612a99e5662a0d899ba9809ee096",
+  "nomination_sha256": "0400d6b22e6f7770035c996083e3c8c6c4da276bc8d02337be3b617b3954c5a0",
+  "regression": [
+    "may",
+    "july",
+    "summer_trade",
+    "august",
+    "november"
+  ],
+  "separate": "march",
+  "geometries": [
+    "joint",
+    "national-eur"
+  ],
+  "reason": "The previous local cut bound removes positive fixed net exports in each short group without reconciling receipts at the other endpoints. Measure the possible system effect without relaxing any free capacity.",
+  "fixed": "Retain every signed bound. Minimize the sum of positive area deficits subject to those bounds. Use only demand, total available offers, directed topology and transfer bounds. Allow surplus disposal. Reconcile against observed model unserved load plus artificial supply and report any excess by quarter.",
+  "relaxation": "Only for an accounting bound, give every fixed schedule the closed interval between zero and its signed value, at both ends of the same link. No reversal or extra transfer. Preserve all free limits and model inputs. Recompute the minimum total deficit. The reduction is an upper bound on the relief from coordinated schedule curtailment.",
+  "certificate": "Check each primal optimum against a matching cut and the algebraic area balances to 0.00001 MW. A reconciled zero-shortfall dispatch proves a zero lower bound for both problems.",
+  "restrictions": "No price or bid optimization, candidate selection, input change, production configuration, promotion, physical scarcity inference or trial access."
+}
