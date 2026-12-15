@@ -34,7 +34,11 @@ def norway(geo, base, window, clock, consumption):
     registry = geo / "NO.json"
     folder = base / "no"
     retry = None
-    if window == "june":
+    if window in ("winter_trade", "summer_trade"):
+        from euroenergy.external_validation_plan import norwegian_archive
+
+        folder, retry = norwegian_archive(geo, base, window)
+    elif window == "june":
         folder = base / "no-retry-1"
         retry = zonal_retry.verify(registry, base / "no", folder)
     report, fingerprint, unresolved = zonal_retry.inspect(registry, folder)
@@ -84,7 +88,7 @@ def danish(folder, clock):
             "normalized_sha256": {k: api._values_digest(v) for k, v in volumes.items()}}
 
 
-def inputs(root, window, span, acquire_italy=False, *, geography=GEOGRAPHY):
+def nordic_inputs(root, window, span, *, geography=GEOGRAPHY):
     clock = pd.date_range(span["calibration_start"], span["end_exclusive"], freq=STEP, inclusive="left")
     geo = root / "local" / geography / window
     base = root / "raw/nordic-independent" / window
@@ -95,6 +99,18 @@ def inputs(root, window, span, acquire_italy=False, *, geography=GEOGRAPHY):
         sources[country] = {k: v for k, v in source.items() if k != "registry"}
         sources[country]["columns"] = {area: list(frame) for area, frame in actuals.items()}
         sources[country]["mw_sha256"] = {area: api._values_digest(frame) for area, frame in actuals.items()}
+    return {"window": span, "quarters": len(clock),
+            "esett": {"source": settlement.API, "terms": "https://opendata.esett.com/", "native_minutes": 15,
+                      "use": {"NO": "corroboration only", "SE": "consumption shares and production",
+                              "DK": "consumption shares only"}, "countries": sources},
+            "energinet": danish(base / "energinet", clock),
+            "norway": norway(geo, base, window, clock, zones["NO"])}
+
+
+def inputs(root, window, span, acquire_italy=False, *, geography=GEOGRAPHY):
+    info = nordic_inputs(root, window, span, geography=geography)
+    clock = pd.date_range(span["calibration_start"], span["end_exclusive"], freq=STEP, inclusive="left")
+    geo = root/"local"/geography/window
     italy = root / "raw/terna"
     if acquire_italy:
         for month in terna._months(clock):
@@ -107,15 +123,11 @@ def inputs(root, window, span, acquire_italy=False, *, geography=GEOGRAPHY):
     shares, capacity = terna.allocation(italy, spec, "GenerationPlants")
     if set(shares.index) != set(demand) or not np.allclose(shares.sum(), 1, atol=1e-12, rtol=0):
         raise ValueError("Invalid Italian allocation")
-    return {"window": span, "quarters": len(clock),
-            "esett": {"source": settlement.API, "terms": "https://opendata.esett.com/", "native_minutes": 15,
-                      "use": {"NO": "corroboration only", "SE": "consumption shares and production",
-                              "DK": "consumption shares only"}, "countries": sources},
-            "energinet": danish(base / "energinet", clock),
+    return {**{k: v for k, v in info.items() if k != "norway"},
             "terna": {"registry_sha256": _sha256(registry), "TotalLoad": source, "native_minutes": 15,
                       "zones": list(demand), "mw_sha256": api._values_digest(demand),
                       "national_tolerance_mw": 0.01, "GenerationPlants_2024_allocation_proxy": capacity},
-            "norway": norway(geo, base, window, clock, zones["NO"])}
+            "norway": info["norway"]}
 
 
 def run(root, output, acquire_italy=False):

@@ -41,6 +41,29 @@ def acquire_borders(data, window, attempt):
     sources.acquire(data/ARCHIVE/"borders"/window, attempt, tasks=tasks, spec=spec)
 
 
+def audit_inputs(data, window):
+    from euroenergy.external_validation_plan import external_inputs
+    from euroenergy.routing_inputs import inputs, nordic_inputs
+    from euroenergy.routing_national import coverage
+
+    span = external_inputs()[0]["windows"][window]
+    _, _, national = coverage(data, span)
+    if window == "winter_trade":
+        from euroenergy.external_validation_load import audit
+
+        zonal = nordic_inputs(data, window, span, geography=STUDY)
+        zonal["terna_diagnostic"] = audit(data, 1)
+        if zonal["terna_diagnostic"]["complete_terna_total_load"]:
+            raise ValueError("Recheck winter controls against the changed Terna file")
+    else:
+        zonal = inputs(data, window, span, geography=STUDY)
+    eligible = ("terna" in zonal and zonal["norway"]["complete"]
+                and not any(g["remaining_missing_utc"] for g in national["public_power_load_gaps"].values()))
+    return {"schema_version": 1, "plan_sha256": PIN, "forecast_eligible": False,
+            "complete_load_inputs": eligible,
+            "source_publication_history_verified": False, "national": national, "zonal": zonal}
+
+
 def observations(data, window, attempts):
     """Keep net imports undefined wherever either directional series is missing."""
     clock, tasks, spec = border_requests(window)
@@ -82,6 +105,7 @@ if __name__ == "__main__":
     mode.add_argument("--acquire-nordic", action="store_true")
     mode.add_argument("--borders", choices=("winter_trade", "summer_trade", "both"))
     mode.add_argument("--audit-borders", choices=("winter_trade", "summer_trade"))
+    mode.add_argument("--audit-inputs", choices=("winter_trade", "summer_trade"))
     parser.add_argument("--attempt", type=int, default=1)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -96,12 +120,16 @@ if __name__ == "__main__":
     elif args.borders:
         for name in plan["windows"] if args.borders == "both" else (args.borders,):
             acquire_borders(args.data, name, args.attempt)
-    elif args.audit_borders:
+    elif args.audit_borders or args.audit_inputs:
         if not args.output or args.attempt < 1:
             parser.error("Provide a new --output path and a positive --attempt count")
-        _, report = observations(args.data, args.audit_borders, args.attempt)
+        if args.audit_inputs:
+            report = audit_inputs(args.data, args.audit_inputs)
+            print(args.audit_inputs, report["national"]["status"], report["zonal"]["norway"]["missing_area_quarters"])
+        else:
+            _, report = observations(args.data, args.audit_borders, args.attempt)
+            print(args.audit_borders, report["net_missing_utc"])
         args.output.parent.mkdir(exist_ok=True, parents=True)
         with args.output.open("x", encoding="utf-8", newline="\n") as out:
             json.dump(report, out, indent=2, allow_nan=False)
             out.write("\n")
-        print(args.audit_borders, report["net_missing_utc"])

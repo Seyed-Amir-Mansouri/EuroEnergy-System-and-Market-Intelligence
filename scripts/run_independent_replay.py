@@ -51,7 +51,11 @@ def settings(root, window, case):
                    italian_market=(g / "IT.json", g / "IT-grid"))
     if case == "joint":
         markets.append((g / "DK.json", a / "dk", g / "DK-grid"))
-        if window == "june":
+        if window in ("winter_trade", "summer_trade"):
+            from euroenergy.external_validation_plan import norwegian_archive as checked_norway
+
+            norway, _ = checked_norway(g, a, window)
+        elif window == "june":
             from euroenergy.zonal_retry import verify
 
             norway = a / "no-retry-1"

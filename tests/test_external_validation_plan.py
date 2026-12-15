@@ -32,7 +32,9 @@ def test_reject_replacement_window_and_combined_requests(tmp_path):
         audit(tmp_path, external=True, italian=True, acquire=True)
 
 
-def test_external_study_controls_bind_exact_windows_and_panel_hashes(tmp_path):
+def test_external_study_controls_bind_exact_windows_and_panel_hashes(tmp_path, monkeypatch):
+    monkeypatch.setattr("euroenergy.external_validation_plan.norwegian_archive",
+                        lambda geo, base, name: (base/"checked", []))
     plan, _, pin = external_inputs()
     assert pin == PIN and _design(False, False, external=True)[2] == PIN
     with pytest.raises(ValueError, match="only one"):
@@ -53,6 +55,7 @@ def test_external_study_controls_bind_exact_windows_and_panel_hashes(tmp_path):
         with pytest.raises(ValueError, match="inventory"):
             inventory(name, wrong)
         opts = settings(tmp_path, name, "joint")
+        assert opts["zonal_archive"] == tmp_path/"raw/nordic-independent"/name/"checked"
         assert opts["zone_registry"] == tmp_path/"local"/STUDY/name/"NO.json"
         assert "zone_registry" not in settings(tmp_path, name, "national-eur")
         with pytest.raises(ValueError, match="Unspecified"):

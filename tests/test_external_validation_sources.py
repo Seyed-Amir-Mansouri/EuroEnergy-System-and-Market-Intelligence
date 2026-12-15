@@ -5,6 +5,7 @@ import pytest
 
 from euroenergy import external_validation_sources as study
 from euroenergy.external_validation_plan import ARCHIVE, PIN
+from euroenergy.external_validation_load import coverage, requests, ZONES
 from euroenergy.terna import _months
 
 
@@ -54,3 +55,19 @@ def test_retries_preserve_missing_direction_and_net_import_sign(tmp_path, monkey
     path.write_text(json.dumps(dict(spec, files=files)))
     with pytest.raises(ValueError, match="retry scope"):
         study.observations(tmp_path, window, 2)
+
+
+def test_italian_gap_is_not_replaced_by_corroborating_data():
+    clock, tasks, spec = requests()
+    assert len(tasks) == 7 and spec["usage"] == {"A65": "coverage_check_only"}
+    assert len(clock) == 1344 and all(q["processType"] == "A16" for q in tasks.values())
+    frame = pd.DataFrame([{"Date": t, "Bidding Zone": zone.removeprefix("IT-"),
+                           "Total Load [MW]": 7. if zone == "Italy" else 1.}
+                          for t in clock[:2].tz_convert("Europe/Rome").tz_localize(None)
+                          for zone in (*ZONES, "Italy")])
+    load, evidence = coverage(frame, "TotalLoad", clock[:3])
+    assert evidence["missing_cells"] == 8 and load.iloc[2].isna().all()
+    assert evidence["missing_utc"]["IT-North"] == [[clock[2].isoformat(), clock[3].isoformat()]]
+    frame.loc[0, "Total Load [MW]"] = 2.
+    with pytest.raises(ValueError, match="national"):
+        coverage(frame, "TotalLoad", clock[:3])
