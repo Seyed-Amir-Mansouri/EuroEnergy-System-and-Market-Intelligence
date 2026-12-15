@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "study": "commercial_routing_and_bulgarian_capacity",
+  "frozen_on": "2026-12-15",
+  "development_commit": "7b7ff0b622cc09aaa06d55bf68b341a70268ccc6",
+  "inherited_replay_sha256": "ec05fbdf2ceaf9f09e7d0fde66243a0cd1a7f09bedb8d700dd938cca2681c122",
+  "nordic_plan_sha256": "5f8dd39e42bd1034ede58273d93295c4c2ae7dd98e4bb16ce34d3f097fd3a057",
+  "cadence_minutes": 15,
+  "forecast_eligible": false,
+  "selection": "The second Monday of June and the second Monday of September, after the sealed spring period and outside earlier replay and calibration periods. Include all seven UTC days following each start, including that Monday. No outcome-based replacement.",
+  "windows": {
+    "june": {
+      "role": "independent",
+      "calibration_start": "2026-06-01T00:00Z",
+      "start": "2026-06-08T00:00Z",
+      "end_exclusive": "2026-06-15T00:00Z"
+    },
+    "september": {
+      "role": "independent",
+      "calibration_start": "2026-09-07T00:00Z",
+      "start": "2026-09-14T00:00Z",
+      "end_exclusive": "2026-09-21T00:00Z"
+    }
+  },
+  "controls": {
+    "national": "national-eur",
+    "geography": "joint",
+    "assumptions": "Keep prior model settings and the 38 observed zones, 17 domestic spreads and 27 free commercial corridors. Use the same Norwegian, Swedish, Danish and Italian area splits and source conventions as in the March joint market. Recheck dated market and grid evidence. Fit medians and limits only on the preceding 672 quarters. Realized production proxies and externally fixed schedules are historical inputs."
+  },
+  "design": {
+    "markets": [
+      "reference",
+      "both"
+    ],
+    "routing": [
+      "primary",
+      "minimum_gross"
+    ],
+    "primary": "Test minimum gross routing at unchanged reference dispatch against its original routing on the 27 common corridors. A strict reduction in each independent week's MAE is required for a replicated improvement.",
+    "secondary": "Change only BG--GR and BG--RO limits in the 47-area market. Apply A31/A01 hourly offers separately by direction, adding net A26/B08 daily nominations only on BG--RO as in March. Require nonnegative complete verified native series. Do not infer missing nominations or include A06 or A07. If unavailable, keep the reference comparison separate. Compare each routing rule with itself before and after the change.",
+    "constraints": "Preserve all primary prices, generator output, net positions, unserved demand, artificial supply and absorption during routing. Minimize total absolute trade on all market corridors without reference to observed exchanges. Keep the primary dispatch and solve each quarter separately. No fitting, case selection or rule changes based on the independent outcomes."
+  },
+  "validation": {
+    "borders": [
+      [
+        "BG",
+        "GR"
+      ],
+      [
+        "BG",
+        "RO"
+      ],
+      [
+        "GR",
+        "IT-South"
+      ],
+      [
+        "BG",
+        "RS"
+      ],
+      [
+        "BG",
+        "MK"
+      ],
+      [
+        "GR",
+        "MK"
+      ],
+      [
+        "GR",
+        "AL"
+      ]
+    ],
+    "commercial": "Evaluate 672 quarters, 25,536 prices, 11,424 spreads and 18,144 free exchanges per week. Use the common generation observations with and without realized production proxies. Include the national and original joint controls. Report regional A09/A01 schedules separately and label fixed exchanges. Do not use any evaluation-only series in dispatch.",
+    "physical": "Compare both market dispatches on the original and extended networks at 12:00 to 13:00 UTC every day using the four-quarter means and seven net A11 borders from the March study. Use HiGHS interior point first, retain solver identity and verify constraints independently. The same allocation is required on both grids. Treat GR--AL as physical only. Keep the second circuit a candidate. A reallocation of trade with identical bus injections does not add another physical observation.",
+    "metrics": "Show MAE and paired changes by week, units and counts for every comparison, unserved MWh, artificial supply and absorption, maximum balance errors and runtime. Show the common subpanel excluding the union of artificially balanced quarters alongside full results. Disclose all missing dates, response issues, revisions and proxies. No promotion on incomplete panels or adverse tradeoffs."
+  },
+  "exclusions": [
+    "All calibration and replay weeks of the original and Nordic designs",
+    "DE-LU delivery 2026-04-13 through 2026-05-10 inclusive in Europe/Berlin"
+  ]
+}
