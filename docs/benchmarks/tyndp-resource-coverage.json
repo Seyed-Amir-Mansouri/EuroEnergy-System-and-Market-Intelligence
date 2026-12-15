@@ -1,0 +1,800 @@
+{
+  "schema_version": 1,
+  "edition": "TYNDP 2026 Scenarios",
+  "purpose": "published_model_comparison",
+  "scenario_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+  "coverage_sha256": "b86925dbef4fa5e2039503a12e73459a831bb0751aab940739d6fe4a1baa5579",
+  "input_sha256": {
+    "Hydro-Inflow.zip": "4540e3e87f6dd0669fad246ed032ced7e545203c3527ea52e752dc0a62c8d6a1",
+    "NT+_TimeSeriesDashboard.zip": "593e6cbc3cf86115a06a3eaceecae773b42db9ec288ae3eb0300721e9385aefa",
+    "NT+_KPI_Dashboard.xlsx": "019592da14626c8452e16f452e98c1e3afc880a4a6e4913f498dba6df70cda6e",
+    "PEMMDB_2.X.zip": "cc438759c5c877624e5b67271568d651d425cb8ea3d0dd9445a6f808cac532ee",
+    "PECD.zip": "2c2552c31cfad9ca7e7a10939e308a2ca0aa804953d3a789fadfb1cc7ca40f95"
+  },
+  "years": {
+    "2030": {
+      "weather": "WS003",
+      "workbooks": 8,
+      "coverage": {
+        "unmatched_excluding_csp_storage_mw": 8812.23,
+        "csp_storage_rows_with_unverified_additivity_mw": {
+          "ES00:Solar_Thermal_Storage": 3534.0
+        }
+      },
+      "by_dashboard_status": {
+        "product_not_listed_for_zone": 11,
+        "capacity_and_series_listed": 1,
+        "zone_not_listed": 4
+      },
+      "gaps": {
+        "EE00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1570.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ES00:Solar_Thermal_Storage": {
+          "reason": "no_technology_mapping",
+          "unmatched_mw": 3534.0,
+          "status": "capacity_and_series_listed",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": 4805.0,
+          "hourly_column_present": true,
+          "thermal_mw": 4805.0,
+          "storage_equipped_mw": 3534.0,
+          "reported_storage_mwh": 29838.0,
+          "kpi_mw": 4805.0,
+          "kpi_mwh": 7161572.226170002,
+          "hourly_check": {
+            "source_hours": 8760,
+            "published_generation_mwh": 7161572.226,
+            "three_decimal_factor_diagnostic": {
+              "hours_above_rounded_availability": 0,
+              "hours_equal_within_0_0001_mw": 8267,
+              "maximum_excess_mw": 0.0
+            },
+            "thermal_total": {
+              "disagreement_with_published_rating_mw": 0.0,
+              "availability_mwh": 7689416.684,
+              "hours_dispatch_above_availability": 1979,
+              "maximum_excess_mw": 2.400482,
+              "dispatch_above_availability_mwh": 2328.699
+            },
+            "add_storage_rating": {
+              "disagreement_with_published_rating_mw": 3534.0,
+              "availability_mwh": 13344858.632,
+              "hours_dispatch_above_availability": 0,
+              "maximum_excess_mw": 0.0,
+              "dispatch_above_availability_mwh": 0.0
+            }
+          }
+        },
+        "FR15:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "zone_not_listed",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:HRR": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": 14.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Run-of-River",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 340.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Wind_Onshore": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 28.8,
+          "status": "zone_not_listed",
+          "dashboard_category": "Wind Onshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "HR00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 124.59,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "MD00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 413.87,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ME00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 749.97,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOM1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1321.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1966.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS2:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1685.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS3:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 599.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "SI00:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        }
+      }
+    },
+    "2035": {
+      "weather": "WS032",
+      "workbooks": 9,
+      "coverage": {
+        "unmatched_excluding_csp_storage_mw": 16202.23,
+        "csp_storage_rows_with_unverified_additivity_mw": {
+          "ES00:Solar_Thermal_Storage": 3534.0
+        }
+      },
+      "by_dashboard_status": {
+        "product_not_listed_for_zone": 13,
+        "capacity_and_series_listed": 1,
+        "zone_not_listed": 4
+      },
+      "gaps": {
+        "EE00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1600.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ES00:Solar_Thermal_Storage": {
+          "reason": "no_technology_mapping",
+          "unmatched_mw": 3534.0,
+          "status": "capacity_and_series_listed",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": 4805.0,
+          "hourly_column_present": true,
+          "thermal_mw": 4805.0,
+          "storage_equipped_mw": 3534.0,
+          "reported_storage_mwh": 29838.0,
+          "kpi_mw": 4805.0,
+          "kpi_mwh": 6670682.07183,
+          "hourly_check": {
+            "source_hours": 8760,
+            "published_generation_mwh": 6670682.072,
+            "three_decimal_factor_diagnostic": {
+              "hours_above_rounded_availability": 0,
+              "hours_equal_within_0_0001_mw": 8028,
+              "maximum_excess_mw": 0.0
+            },
+            "thermal_total": {
+              "disagreement_with_published_rating_mw": 0.0,
+              "availability_mwh": 7789955.895,
+              "hours_dispatch_above_availability": 1938,
+              "maximum_excess_mw": 2.401683,
+              "dispatch_above_availability_mwh": 2371.102
+            },
+            "add_storage_rating": {
+              "disagreement_with_published_rating_mw": 3534.0,
+              "availability_mwh": 13519342.811,
+              "hours_dispatch_above_availability": 0,
+              "maximum_excess_mw": 0.0,
+              "dispatch_above_availability_mwh": 0.0
+            }
+          }
+        },
+        "FR15:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "zone_not_listed",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:HRR": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": 14.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Run-of-River",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 340.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Wind_Onshore": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 28.8,
+          "status": "zone_not_listed",
+          "dashboard_category": "Wind Onshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "HR00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 475.59,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "MD00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 576.87,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ME00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 749.97,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOM1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1701.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 100.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 2715.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS2:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 2201.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS3:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 700.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "SI00:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "TR00:Wind_Offshore_Radial": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 5000.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Wind Offshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        }
+      }
+    },
+    "2040": {
+      "weather": "WS065",
+      "workbooks": 10,
+      "coverage": {
+        "unmatched_excluding_csp_storage_mw": 21982.23,
+        "csp_storage_rows_with_unverified_additivity_mw": {
+          "ES00:Solar_Thermal_Storage": 3534.0,
+          "PT00:Solar_Thermal_Storage": 540.0
+        }
+      },
+      "by_dashboard_status": {
+        "product_not_listed_for_zone": 15,
+        "capacity_and_series_listed": 1,
+        "zone_not_listed": 4
+      },
+      "gaps": {
+        "EE00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 2500.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ES00:Solar_Thermal_Storage": {
+          "reason": "no_technology_mapping",
+          "unmatched_mw": 3534.0,
+          "status": "capacity_and_series_listed",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": 4805.0,
+          "hourly_column_present": true,
+          "thermal_mw": 4805.0,
+          "storage_equipped_mw": 3534.0,
+          "reported_storage_mwh": 29838.0,
+          "kpi_mw": 4805.0,
+          "kpi_mwh": 6432820.239120001,
+          "hourly_check": {
+            "source_hours": 8760,
+            "published_generation_mwh": 6432820.239,
+            "three_decimal_factor_diagnostic": {
+              "hours_above_rounded_availability": 0,
+              "hours_equal_within_0_0001_mw": 8000,
+              "maximum_excess_mw": 0.0
+            },
+            "thermal_total": {
+              "disagreement_with_published_rating_mw": 0.0,
+              "availability_mwh": 7686220.58,
+              "hours_dispatch_above_availability": 1817,
+              "maximum_excess_mw": 2.402164,
+              "dispatch_above_availability_mwh": 2210.232
+            },
+            "add_storage_rating": {
+              "disagreement_with_published_rating_mw": 3534.0,
+              "availability_mwh": 13339311.845,
+              "hours_dispatch_above_availability": 0,
+              "maximum_excess_mw": 0.0,
+              "dispatch_above_availability_mwh": 0.0
+            }
+          }
+        },
+        "FR15:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "zone_not_listed",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:HRR": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": 14.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Run-of-River",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 340.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Wind_Onshore": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 28.8,
+          "status": "zone_not_listed",
+          "dashboard_category": "Wind Onshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "HR00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 475.59,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "MD00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 616.87,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ME00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 749.97,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOM1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 3101.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 200.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 4415.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS2:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 3101.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS3:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 900.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "PT00:Solar_Thermal": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 540.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "PT00:Solar_Thermal_Storage": {
+          "reason": "no_technology_mapping",
+          "unmatched_mw": 540.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": null,
+          "hourly_column_present": false,
+          "thermal_mw": 540.0,
+          "storage_equipped_mw": 540.0,
+          "reported_storage_mwh": 3.78,
+          "kpi_mw": null,
+          "kpi_mwh": null
+        },
+        "SI00:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "TR00:Wind_Offshore_Radial": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 5000.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Wind Offshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        }
+      }
+    },
+    "2050": {
+      "weather": "WS091",
+      "workbooks": 10,
+      "coverage": {
+        "unmatched_excluding_csp_storage_mw": 28172.23,
+        "csp_storage_rows_with_unverified_additivity_mw": {
+          "ES00:Solar_Thermal_Storage": 3534.0,
+          "PT00:Solar_Thermal_Storage": 540.0
+        }
+      },
+      "by_dashboard_status": {
+        "product_not_listed_for_zone": 15,
+        "capacity_and_series_listed": 1,
+        "zone_not_listed": 4
+      },
+      "gaps": {
+        "EE00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 4000.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ES00:Solar_Thermal_Storage": {
+          "reason": "no_technology_mapping",
+          "unmatched_mw": 3534.0,
+          "status": "capacity_and_series_listed",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": 4805.0,
+          "hourly_column_present": true,
+          "thermal_mw": 4805.0,
+          "storage_equipped_mw": 3534.0,
+          "reported_storage_mwh": 29838.0,
+          "kpi_mw": 4805.0,
+          "kpi_mwh": 7065709.154510001,
+          "hourly_check": {
+            "source_hours": 8760,
+            "published_generation_mwh": 7065709.155,
+            "three_decimal_factor_diagnostic": {
+              "hours_above_rounded_availability": 0,
+              "hours_equal_within_0_0001_mw": 8087,
+              "maximum_excess_mw": 0.0
+            },
+            "thermal_total": {
+              "disagreement_with_published_rating_mw": 0.0,
+              "availability_mwh": 7901633.887,
+              "hours_dispatch_above_availability": 1923,
+              "maximum_excess_mw": 2.399857,
+              "dispatch_above_availability_mwh": 2312.112
+            },
+            "add_storage_rating": {
+              "disagreement_with_published_rating_mw": 3534.0,
+              "availability_mwh": 13713158.166,
+              "hours_dispatch_above_availability": 0,
+              "maximum_excess_mw": 0.0,
+              "dispatch_above_availability_mwh": 0.0
+            }
+          }
+        },
+        "FR15:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "zone_not_listed",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:HRR": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": 14.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Run-of-River",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 340.0,
+          "status": "zone_not_listed",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "FR15:Wind_Onshore": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 28.8,
+          "status": "zone_not_listed",
+          "dashboard_category": "Wind Onshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "HR00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 865.59,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "MD00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 616.87,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "ME00:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 749.97,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOM1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 4401.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NON1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 300.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:HOL": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Pump Storage - Open Loop (turbine)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS1:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 5815.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS2:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 4301.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "NOS3:Solar_PV_Utility": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 1200.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar (Photovoltaic)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "PT00:Solar_Thermal": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 540.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "PT00:Solar_Thermal_Storage": {
+          "reason": "no_technology_mapping",
+          "unmatched_mw": 540.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Solar CSP (Thermal)",
+          "dashboard_mw": null,
+          "hourly_column_present": false,
+          "thermal_mw": 540.0,
+          "storage_equipped_mw": 540.0,
+          "reported_storage_mwh": 3.78,
+          "kpi_mw": null,
+          "kpi_mwh": null
+        },
+        "SI00:HRI": {
+          "reason": "no_matching_inflow_file",
+          "unmatched_mw": null,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Reservoir",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        },
+        "TR00:Wind_Offshore_Radial": {
+          "reason": "no_matching_pecd_file",
+          "unmatched_mw": 5000.0,
+          "status": "product_not_listed_for_zone",
+          "dashboard_category": "Wind Offshore",
+          "dashboard_mw": null,
+          "hourly_column_present": false
+        }
+      }
+    }
+  }
+}

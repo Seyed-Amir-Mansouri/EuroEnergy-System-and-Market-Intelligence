@@ -208,6 +208,20 @@ def planning_profiles(path, *, renewable):
     return profiles
 
 
+def weather_coverage(unmatched):
+    """Keep ambiguous CSP storage subcategories separate from unmatched generation ratings."""
+    overlays, other = {}, {}
+    for key, mw in unmatched.items():
+        if not np.isfinite(mw) or mw < 0:
+            raise ValueError(f"Invalid unmatched capacity for {key}")
+        if key.endswith(":Solar_Thermal_Storage"):
+            overlays[key] = mw
+        else:
+            other[key] = mw
+    return {"unmatched_excluding_csp_storage_mw": round(sum(other.values()), 3),
+            "csp_storage_rows_with_unverified_additivity_mw": overlays}
+
+
 def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=False, daily_demand_response=False,
                  source_demand=False):
     suffix = f"{year}-{weather.lower()}"
@@ -349,6 +363,7 @@ def _year_inputs(root, year, weather, *, hourly_root=None, weekly_checkpoints=Fa
         paths.append(electrolyzer_path)
     paths.extend(restricted_paths)
     evidence = {"year": year, "weather": weather.lower(), "unmatched_weather_capacity_mw": missing_weather,
+                "weather_coverage": weather_coverage(missing_weather),
                 "stores_without_inflow": missing_inflows, "omitted_cross_border_corridors": skipped_corridors[["origin", "destination"]].values.tolist(),
                 "shared_renewable_surplus_outside_market_nodes_mwh": excluded_surplus, "thermal_fixed_reduction_mw": fixed_reductions,
                 "input_sha256": {str(path.relative_to(root)): _sha256(path) for path in paths}}

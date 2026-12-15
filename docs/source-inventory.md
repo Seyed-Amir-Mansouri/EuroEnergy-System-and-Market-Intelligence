@@ -21,18 +21,18 @@ The workflow rebuilds the reference case with the six original planning years an
 
 The ERAA 2024 assumptions for 2026 use 2023 euros. The 2028 ERAA 2025 final assumptions and the TYNDP 2026 Scenarios inputs for 2030–2050 use 2024 euros. The inventory preserves the workbook units for fuel and carbon. No currency rebasing is applied. These prices represent planning assumptions. Historical fuel trades and allowance quotes require separate evidence. See the [commodity source register](data-sources.md) for the TYNDP cost reconciliation and its biofuel limitations.
 
-| Planning year | Weather case | Capacity without matched profiles or technology (MW) | Stores without inflows |
-| --- | --- | ---: | ---: |
-| 2026 | WS1 | 70.00 | 1 |
-| 2028 | WS01 | 0.00 | 0 |
-| 2030 | WS003 | 12,346.23 | 4 |
-| 2035 | WS032 | 19,736.23 | 4 |
-| 2040 | WS065 | 26,056.23 | 4 |
-| 2050 | WS091 | 32,246.23 | 4 |
+| Planning year | Weather case | Gross unmatched rows (MW) | Excluding potentially overlapping solar storage rows (MW) | Stores without inflows |
+| --- | --- | ---: | ---: | ---: |
+| 2026 | WS1 | 70.00 | 70.00 | 1 |
+| 2028 | WS01 | 0.00 | 0.00 | 0 |
+| 2030 | WS003 | 12,346.23 | 8,812.23 | 4 |
+| 2035 | WS032 | 19,736.23 | 16,202.23 | 4 |
+| 2040 | WS065 | 26,056.23 | 21,982.23 | 4 |
+| 2050 | WS091 | 32,246.23 | 28,172.23 | 4 |
 
-For the four TYNDP years, each CSV key in the relevant `PECD.zip` year directory matches a normalized series. The report lists each unmatched node and technology. In 2050, 22,589.43 MW of utility solar lacks a matching profile, including 16,017 MW across the five Norwegian planning areas. Türkiye lacks a matching offshore wind series for 5,000 MW in 2035, 2040 and 2050. Spain and Portugal together have 4,074 MW of solar thermal generation with storage in 2050 without a mapped technology. A profile for generation without storage would change the operating assumptions.
+For the four TYNDP years, each CSV key in the relevant `PECD.zip` year directory matches a normalized series. The report lists each unmatched node and technology. In 2050, 22,589.43 MW of utility solar lacks a matching profile, including 16,017 MW across the five Norwegian planning areas. Türkiye lacks a matching offshore wind series for 5,000 MW in 2035, 2040 and 2050. The [published dashboard comparison](tyndp-resources.md) explains why the gross totals cannot be interpreted as distinct missing capacity. The 2050 total includes 4,074 MW in storage-equipped solar thermal rows whose additivity is unverified.
 
-For every TYNDP year, `Hydro-Inflow.zip` lacks the corresponding FR15 run-of-river input and the FR15 and SI00 reservoir and NON1 and NOS1 open-loop pumping inflow files. No neighboring profiles or new weather years are substituted. The 2026 ERAA case separately lacks a matching 70 MW thermal solar profile at GR03. These omissions can change supply and prices. None of the capacity figures estimates unserved energy.
+For every TYNDP year, `Hydro-Inflow.zip` lacks the corresponding FR15 run-of-river input and the FR15 and SI00 reservoir and NON1 and NOS1 open-loop pumping inflow files. No neighboring profiles or new weather years are substituted. The 2026 ERAA case separately lacks a matching 70 MW thermal solar profile at GR03. These omissions can change supply and prices. Three of the four stores with no inflow file have zero installed discharge capability. Only FR15 has positive discharge capacity, at 182 MW. None of the capacity figures estimates unserved energy.
 
 ### Storage coverage
 
