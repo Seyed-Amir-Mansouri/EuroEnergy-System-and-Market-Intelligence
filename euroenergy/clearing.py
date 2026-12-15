@@ -131,7 +131,13 @@ class Market:
         trades = sparse.csc_matrix(coefficients) @ self.net_exports
         return sparse.hstack((sparse.csc_matrix((len(ram), supply_columns)), trades), format="csc"), margins
 
-    def clear(self, demand, availability, lower, upper, *, flow_based=None, offer_prices=None):
+    def clear(self, demand, availability, lower, upper, *, flow_based=None, offer_prices=None,
+              external_net_import_mw=None):
+        """Fixed trade with unmodeled neighbours is positive into the named electricity area.
+
+        Keep the load shedding bound at domestic demand. The boundary series must be
+        aligned to all rows. A flow-based study needs its own mapping to PTDF coordinates.
+        """
         if self.variable_columns.size:
             raise ValueError("Weather-dependent conversions require chronological dispatch")
         demand = np.asarray(demand, dtype=float)
@@ -145,6 +151,16 @@ class Market:
                 or (demand < 0).any() or (availability < 0).any() or (lower > upper).any()
                 or (lower[self.directed_corridors] < 0).any()):
             raise ValueError("Clearing inputs require finite demand, availability and valid border bounds")
+        required = demand
+        if external_net_import_mw is not None:
+            if (flow_based is not None or not isinstance(external_net_import_mw, pd.Series)
+                    or not external_net_import_mw.index.equals(self.areas) or not self.areas.is_unique
+                    or external_net_import_mw.dtype.kind not in "iuf"):
+                raise ValueError("Require one aligned external net import per market area without PTDF constraints")
+            imports = external_net_import_mw.to_numpy(dtype=float)
+            if not np.isfinite(imports).all() or imports[~self.electricity].any():
+                raise ValueError("External net imports require finite MW at electricity endpoints")
+            required = demand - imports
         objective = self.objective
         if offer_prices is not None:
             offer_prices = np.asarray(offer_prices, dtype=float)
@@ -160,7 +176,7 @@ class Market:
         if flow_based is not None:
             flow_rows, margins = self._flow_based_rows(flow_based, len(availability) + len(demand))
         result = linprog(
-            objective, A_eq=self.balance, b_eq=demand, A_ub=flow_rows, b_ub=margins, bounds=bounds, method="highs",
+            objective, A_eq=self.balance, b_eq=required, A_ub=flow_rows, b_ub=margins, bounds=bounds, method="highs",
         )
         n_area = len(self.areas)
         variable_count = len(self.objective)
@@ -175,7 +191,7 @@ class Market:
                 extended_flows = sparse.hstack((flow_rows, sparse.csc_matrix((len(margins), 2 * n_area))), format="csc")
             result = linprog(
                 np.r_[objective, np.full(2 * n_area, UNMODELLED_BALANCE_COST)],
-                A_eq=balance, b_eq=demand,
+                A_eq=balance, b_eq=required,
                 A_ub=extended_flows, b_ub=margins,
                 bounds=np.vstack((bounds, np.tile((0, np.inf), (2 * n_area, 1)))),
                 method="highs",
@@ -192,8 +208,10 @@ class Market:
             "simulated_price_eur_per_mwh": result.eqlin.marginals,
             "unmodelled_generation_mw": external[0],
             "unmodelled_absorption_mw": external[1],
-            "balance_residual_mw": balance @ result.x - demand,
+            "balance_residual_mw": balance @ result.x - required,
         }, index=self.areas)
+        if external_net_import_mw is not None:
+            values["external_net_import_mw"] = imports
         flow_report = None
         if flow_rows is not None:
             used = flow_rows @ result.x[:variable_count]

@@ -34,15 +34,20 @@ def capacity(original, limits):
     return modified
 
 
-def clear(market_inputs, available, *, clock=CLOCK):
+def clear(market_inputs, available, *, clock=CLOCK, external_imports=None):
     demand, offers, _, borders, lower, upper = market_inputs
     if not all(table.index.equals(clock) for table in (demand, available, lower, upper)):
         raise ValueError("Unmatched market clearing clocks")
+    if external_imports is not None and (not external_imports.index.equals(clock)
+                                         or not external_imports.columns.equals(demand.columns)):
+        raise ValueError("Unmatched external net import panel")
     market = Market(demand.columns, offers, borders)
     balances, outputs, trades = [], [], []
     start = perf_counter()
     for i, t in enumerate(clock):
-        outcome = market.clear(demand.values[i], available.values[i], lower.values[i], upper.values[i])
+        trade = None if external_imports is None else external_imports.iloc[i]
+        outcome = market.clear(demand.values[i], available.values[i], lower.values[i], upper.values[i],
+                               external_net_import_mw=trade)
         balances.append(outcome.areas.assign(utc_start=t).reset_index())
         outputs.append(outcome.dispatch.reindex(offers.index).values)
         trades.append(outcome.exchanges.reindex(borders.index).values)
@@ -51,7 +56,7 @@ def clear(market_inputs, available, *, clock=CLOCK):
             "transfers": pd.DataFrame(trades, index=clock, columns=borders.index)}, perf_counter() - start
 
 
-def audit(solution, market_inputs, available, *, clock=CLOCK):
+def audit(solution, market_inputs, available, *, clock=CLOCK, external_imports=None):
     demand, offers, _, borders, lower, upper = market_inputs
     gen, trades = solution["dispatch"], solution["transfers"]
     for frame, expected in ((gen, available), (trades, lower)):
@@ -72,6 +77,13 @@ def audit(solution, market_inputs, available, *, clock=CLOCK):
     supplied = gen.T.groupby(offers.area).sum().T.reindex(columns=demand.columns, fill_value=0.)
     exports = trades.T.groupby(borders.origin).sum().T.reindex(columns=demand.columns, fill_value=0.)
     exports -= trades.T.groupby(borders.destination).sum().T.reindex(columns=demand.columns, fill_value=0.)
+    if external_imports is not None:
+        if (not external_imports.index.equals(clock) or not external_imports.columns.equals(demand.columns)
+                or not np.array_equal(external_imports, wide("external_net_import_mw"))):
+            raise ValueError("Changed external trade, delivery times or geography")
+        supplied = supplied + external_imports
+    elif "external_net_import_mw" in solution["balance"]:
+        raise ValueError("Unexpected external trade in the baseline")
     residual = float((supplied - demand - exports + shed + artificial - absorbed).abs().values.max())
     if (residual > 1e-5 or not np.allclose(demand, wide("demand_mw"), atol=1e-5, rtol=0)
             or min(x.values.min() for x in (shed, artificial, absorbed)) < -1e-5

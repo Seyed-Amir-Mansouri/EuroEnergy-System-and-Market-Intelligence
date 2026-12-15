@@ -1,0 +1,2630 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+  "quarters": 672,
+  "areas": 47,
+  "corridors": 92,
+  "boundary_trade": {
+    "schema_version": 1,
+    "usage": "historical_reconstruction",
+    "forecast_eligible": false,
+    "source_unit": "GW",
+    "unit": "MW",
+    "positive": "import_into_model",
+    "publication_history_verified": false,
+    "original_publication_utc": null,
+    "manifest_sha256": "db90bc7241e4e6e9ba7d5f617006a7dc682e63c70ef7088ec009d1b186d2556a",
+    "repeat_receipt_sha256": "6835fce81b8259776ef6b12e9949b35681097463ac9a02a2406a5e05a9b57a79",
+    "matching_reporters": {
+      "cbet/BG.json": {
+        "source_id": "cbet/BG.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "bg"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "BG",
+        "sha256": "3beac0afb8cb60576b6f9acc796a055ef25e5fcc2a62fd17124526531f71de03",
+        "local_file_time_utc": "2026-12-15T10:51:28.256993+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Greece",
+          "North Macedonia",
+          "Romania",
+          "Serbia",
+          "Turkey",
+          "sum"
+        ]
+      },
+      "cbet/GR.json": {
+        "source_id": "cbet/GR.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "gr"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "GR",
+        "sha256": "2d4d70928849035885bad0a352f5d364a91f0f9d3d2894f7bbd26dc70bc1175e",
+        "local_file_time_utc": "2026-12-15T10:51:57.571428+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Albania",
+          "Bulgaria",
+          "Italy",
+          "North Macedonia",
+          "Turkey",
+          "sum"
+        ]
+      },
+      "cbet/HU.json": {
+        "source_id": "cbet/HU.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "hu"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "HU",
+        "sha256": "c40864fe54d2a87c4516730115e0b9876ddfdc207f1377044c72ca37c625d172",
+        "local_file_time_utc": "2026-12-15T10:52:28.608270+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Austria",
+          "Croatia",
+          "Romania",
+          "Serbia",
+          "Slovakia",
+          "Slovenia",
+          "Ukraine",
+          "sum"
+        ]
+      },
+      "cbet/IT.json": {
+        "source_id": "cbet/IT.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "it"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "IT",
+        "sha256": "ab651f2ea4fbc85ce61e7791686c92e6c5232e5e5b5d859b57c5a90a9766fdba",
+        "local_file_time_utc": "2026-12-15T10:52:59.539165+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Austria",
+          "France",
+          "Greece",
+          "Malta",
+          "Montenegro",
+          "Slovenia",
+          "Switzerland",
+          "sum"
+        ]
+      },
+      "cbet/MD.json": {
+        "source_id": "cbet/MD.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "md"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "MD",
+        "sha256": "7664e62884556afecc85ca530f8b33fca78e5c0053b6a1496f58e11b57cf6d15",
+        "local_file_time_utc": "2026-12-15T10:53:30.423308+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 60,
+        "observed_points": 336,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Romania",
+          "Ukraine",
+          "sum"
+        ]
+      },
+      "cbet/ME.json": {
+        "source_id": "cbet/ME.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "me"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "ME",
+        "sha256": "495def4f2db83af5adf26c8a90493edea947bf67e90318c632d3167ca8b699a4",
+        "local_file_time_utc": "2026-12-15T10:54:02.263177+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 60,
+        "observed_points": 336,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Albania",
+          "Bosnia-Herzegovina",
+          "Italy",
+          "Kosovo",
+          "Serbia",
+          "sum"
+        ]
+      },
+      "cbet/PL.json": {
+        "source_id": "cbet/PL.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "pl"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "PL",
+        "sha256": "4222bea70777dd7a78266ecf5e2b10dca58ddcb95f5a27faec88698382c73553",
+        "local_file_time_utc": "2026-12-15T10:54:32.542545+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Czech Republic",
+          "Germany",
+          "Lithuania",
+          "Slovakia",
+          "Sweden",
+          "Ukraine",
+          "sum"
+        ]
+      },
+      "cbet/RO.json": {
+        "source_id": "cbet/RO.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "ro"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "RO",
+        "sha256": "e5a5bb8f8eba301f712dec207f30026d351748773597dc38f8c76fe581560e90",
+        "local_file_time_utc": "2026-12-15T10:55:03.674665+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Bulgaria",
+          "Hungary",
+          "Moldova",
+          "Serbia",
+          "Ukraine",
+          "sum"
+        ]
+      },
+      "cbet/SK.json": {
+        "source_id": "cbet/SK.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "sk"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "SK",
+        "sha256": "5210f1528cad0edd6f062b7e47e895a91415ee04d0563de64b295a5dc8f24d42",
+        "local_file_time_utc": "2026-12-15T10:55:34.528495+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 15,
+        "observed_points": 1344,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Czech Republic",
+          "Hungary",
+          "Poland",
+          "Ukraine",
+          "sum"
+        ]
+      },
+      "cbet/XK.json": {
+        "source_id": "cbet/XK.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-03-16T00:00Z",
+          "end": "2026-03-30T00:00Z",
+          "country": "xk"
+        },
+        "unit": "GW",
+        "status": "available",
+        "geography": "XK",
+        "sha256": "ff1001b5e459f1bfa835c85be1a24bb3f445d48f81dad2ac54dd4e5e53a7b6e5",
+        "local_file_time_utc": "2026-12-15T10:56:05.973418+00:00",
+        "reuse": "review_provider_terms",
+        "notice_sha256": null,
+        "native_minutes": 60,
+        "observed_points": 336,
+        "missing_timestamp_quarters": 0.0,
+        "missing_native_starts": [],
+        "series_with_null_values": {},
+        "series": [
+          "Albania",
+          "Montenegro",
+          "North Macedonia",
+          "Serbia",
+          "sum"
+        ]
+      }
+    },
+    "largest_country_rounding_mw": 3.0,
+    "links": {
+      "BG--TR": {
+        "reporter": "BG",
+        "partner": "TR",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "dd59c47e451e3eed1ee3a281542ebcb337bf2b4973d734ced0bfd560a7066bd9",
+        "net_import_mwh": 12661.0,
+        "gross_absolute_mwh": 20103.0,
+        "import_mwh": 16382.0,
+        "export_mwh": 3721.0
+      },
+      "GR--TR": {
+        "reporter": "GR",
+        "partner": "TR",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "2afd3e097cbbaf229fea9ed05011676d5f64fc6383af43a1485ca6fa9a5d4c5b",
+        "net_import_mwh": 5091.0,
+        "gross_absolute_mwh": 10545.0,
+        "import_mwh": 7818.0,
+        "export_mwh": 2727.0
+      },
+      "GR--AL": {
+        "reporter": "GR",
+        "partner": "AL",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "75497b66b7adc3e0bb62f3729c1d5dec5514ce66bd7931d841ac070146c8a680",
+        "net_import_mwh": -1397.0,
+        "gross_absolute_mwh": 14779.0,
+        "import_mwh": 6691.0,
+        "export_mwh": 8088.0
+      },
+      "XK--AL": {
+        "reporter": "XK",
+        "partner": "AL",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "dc91e3c16939867300fe640d42956cc2b81c83462f730cd1a92272180dfb594f",
+        "net_import_mwh": 24562.0,
+        "gross_absolute_mwh": 25204.0,
+        "import_mwh": 24883.0,
+        "export_mwh": 321.0
+      },
+      "ME--AL": {
+        "reporter": "ME",
+        "partner": "AL",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "9902eecb28ac424a3f4d225919dc9ba985755539722e635007a253c44ea4ead2",
+        "net_import_mwh": 18256.0,
+        "gross_absolute_mwh": 21272.0,
+        "import_mwh": 19764.0,
+        "export_mwh": 1508.0
+      },
+      "IT-Sicily--MT": {
+        "reporter": "IT",
+        "partner": "MT",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "2b661ac0839b4debbad5b9b234a8f41f303bda58f9cf1ae2dde55d46b37b0d2f",
+        "net_import_mwh": -16177.75,
+        "gross_absolute_mwh": 16177.75,
+        "import_mwh": 0.0,
+        "export_mwh": 16177.75
+      },
+      "MD--UA-IPS": {
+        "reporter": "MD",
+        "partner": "UA",
+        "native_minutes": 60,
+        "normalized_mw_sha256": "4f84aa120388471a76f8adc462cea4b307654274bab028ddbf8a37f21e98275b",
+        "net_import_mwh": 9277.0,
+        "gross_absolute_mwh": 13249.0,
+        "import_mwh": 11263.0,
+        "export_mwh": 1986.0,
+        "reciprocal_reporter": "UA"
+      },
+      "PL--UA-IPS": {
+        "reporter": "PL",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "c6454581038f87a00b795578d74edcc3f9457ab98b39746ae33a81b2c57b1399",
+        "net_import_mwh": -33108.0,
+        "gross_absolute_mwh": 33108.0,
+        "import_mwh": 0.0,
+        "export_mwh": 33108.0,
+        "reciprocal_reporter": "UA"
+      },
+      "RO--UA-IPS": {
+        "reporter": "RO",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "1c3f4998a5c5a45709ccda0892ec95d1de13b221b95183855c74bb7e99f9545d",
+        "net_import_mwh": -42714.0,
+        "gross_absolute_mwh": 42714.0,
+        "import_mwh": 0.0,
+        "export_mwh": 42714.0,
+        "reciprocal_reporter": "UA"
+      },
+      "SK--UA-IPS": {
+        "reporter": "SK",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "1525a77ad64ecea0f1df9556b541954120441184f7bdff99898189bec92f25b1",
+        "net_import_mwh": -37547.0,
+        "gross_absolute_mwh": 37547.0,
+        "import_mwh": 0.0,
+        "export_mwh": 37547.0,
+        "reciprocal_reporter": "UA"
+      },
+      "HU--UA-IPS": {
+        "reporter": "HU",
+        "partner": "UA",
+        "native_minutes": 15,
+        "normalized_mw_sha256": "dd08a2b51bb5f644f3ad922ef51e9336039f86bcb2fd601925d34f96a0e95f71",
+        "net_import_mwh": -89908.0,
+        "gross_absolute_mwh": 90052.0,
+        "import_mwh": 72.0,
+        "export_mwh": 89980.0,
+        "reciprocal_reporter": "UA"
+      }
+    }
+  },
+  "cases": {
+    "reference": {
+      "files": {
+        "balance": "be35338eef6fe2c984a56b7c336fdd4d6a5a3d77e41faeca26626460b9f23fb3",
+        "dispatch": "b1cdd5f36c497531e705ab961b71d38054f21716577fa08cdb75c494f0144454",
+        "transfers": "4f4b87d0f4bc2b13d2a46f1948294b41ae1ada35280396f8c844f33e6eee5631"
+      },
+      "solve_seconds": 8.624900300012087,
+      "partners": [],
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.10482045191102,
+        "bias": -1.2127347695802,
+        "rmse": 52.67656160592578
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78216037219888,
+        "bias": 7.025258236694677,
+        "rmse": 34.932570545542106
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 334.2607787448659,
+        "bias_mw": -9.299235679860635
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1393.017184296129,
+        "bias_mw": -73.8503793101546
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 113.69999999999982,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 39.84315476190476
+        },
+        "CH": {
+          "unserved_mwh": 8766.117499999982,
+          "unserved_quarters": 59,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 42.20982142857143
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 47.44177083333334
+        },
+        "IE": {
+          "unserved_mwh": 4513.609999999997,
+          "unserved_quarters": 62,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 66.29315476190476
+        },
+        "MD": {
+          "unserved_mwh": 10658.499999999998,
+          "unserved_quarters": 380,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 209.78846153846155,
+          "external_net_import_mwh": 0.0
+        },
+        "ME": {
+          "unserved_mwh": 134.15999999999985,
+          "unserved_quarters": 12,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 37.81346726190476
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 41.89497023809523
+        },
+        "RS": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 741.8888888888889,
+          "external_net_import_mwh": 0.0
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 41.37157738095238
+        },
+        "XK": {
+          "unserved_mwh": 14285.700000000004,
+          "unserved_quarters": 440,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        }
+      },
+      "external_net_import_mwh": 0.0,
+      "all_area_balance_mwh": 1.4901161193847656e-08
+    },
+    "albania": {
+      "files": {
+        "balance": "40208664f162767652f42b55a8a86b27795c23a79d37208178658672e2850e4f",
+        "dispatch": "7dd07884a25324ba62db0f6cf73922f1cbf1688086d50d8dfd52560bea4843b4",
+        "transfers": "132e701a14fb97798eb845d6e72bcc95ebc3e5c587c6dd47b222da99220db4b3"
+      },
+      "solve_seconds": 9.726679700004752,
+      "partners": [
+        "AL"
+      ],
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 24747.707499999982,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.11209018875313,
+        "bias": -1.2080355214598992,
+        "rmse": 52.685586006263556
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.78259804726891,
+        "bias": 7.025695911764705,
+        "rmse": 34.93386653575242
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 333.3218777193795,
+        "bias_mw": -9.861615387456206
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1398.1477485045907,
+        "bias_mw": -65.51528334949326
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 113.69999999999982,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 39.902678571428574
+        },
+        "CH": {
+          "unserved_mwh": 8766.117499999982,
+          "unserved_quarters": 59,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -1397.0,
+          "price_mae_eur_per_mwh": 42.37446428571428
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 47.43433035714286
+        },
+        "IE": {
+          "unserved_mwh": 4513.609999999997,
+          "unserved_quarters": 62,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 66.30059523809524
+        },
+        "MD": {
+          "unserved_mwh": 10658.499999999998,
+          "unserved_quarters": 380,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 209.78846153846155,
+          "external_net_import_mwh": 0.0
+        },
+        "ME": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 18256.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 37.81346726190476
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 41.95449404761904
+        },
+        "RS": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 741.8888888888889,
+          "external_net_import_mwh": 0.0
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 41.36413690476191
+        },
+        "XK": {
+          "unserved_mwh": 695.7800000000008,
+          "unserved_quarters": 96,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 24562.0
+        }
+      },
+      "external_net_import_mwh": 41421.0,
+      "all_area_balance_mwh": 1.4901161193847656e-08
+    },
+    "ukraine": {
+      "files": {
+        "balance": "9f41a5f40f3cfb5a2e568f5d48c44d2dc28f04f2b6ec85e092e5546d3180da55",
+        "dispatch": "5f4baf1070b5e20137c569cba2e65388af6123e32c1a148105b599296ba4f7fc",
+        "transfers": "306f5a7ad1453cdeb15b6a2d99292519a2e7bd5b396175b36aaa2a401148eaf0"
+      },
+      "solve_seconds": 9.425651700003073,
+      "partners": [
+        "UA-IPS"
+      ],
+      "max_balance_difference_mw": 2.8194335754960775e-11,
+      "unserved_mwh": 33257.08749999998,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 1110.2735042735044,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.06826108489975,
+        "bias": -1.0453240552944856,
+        "rmse": 52.65170588647664
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.791335793067226,
+        "bias": 7.0326987128851535,
+        "rmse": 34.94704546918621
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 334.0857613005377,
+        "bias_mw": -5.252807032964892
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1376.3241260910825,
+        "bias_mw": -67.2075396688951
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 113.69999999999982,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 39.763214285714284
+        },
+        "CH": {
+          "unserved_mwh": 8766.117499999982,
+          "unserved_quarters": 59,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 42.28422619047619
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -89908.0,
+          "price_mae_eur_per_mwh": 47.21772321428572
+        },
+        "IE": {
+          "unserved_mwh": 4513.609999999997,
+          "unserved_quarters": 62,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 66.31547619047619
+        },
+        "MD": {
+          "unserved_mwh": 5443.8,
+          "unserved_quarters": 144,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 368.38461538461536,
+          "external_net_import_mwh": 9277.0
+        },
+        "ME": {
+          "unserved_mwh": 134.15999999999985,
+          "unserved_quarters": 12,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -33108.0,
+          "price_mae_eur_per_mwh": 37.75394345238095
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -42714.0,
+          "price_mae_eur_per_mwh": 41.85967261904762
+        },
+        "RS": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 741.8888888888889,
+          "external_net_import_mwh": 0.0
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -37547.0,
+          "price_mae_eur_per_mwh": 40.97130952380952
+        },
+        "XK": {
+          "unserved_mwh": 14285.700000000004,
+          "unserved_quarters": 440,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        }
+      },
+      "external_net_import_mwh": -194000.0,
+      "all_area_balance_mwh": 7.450580596923828e-09
+    },
+    "turkiye_malta": {
+      "files": {
+        "balance": "255cf5a3889a3aed023df29b94ebc29c102ecfea484ad3509686f159854c96a2",
+        "dispatch": "ca70a4c72b68a04bc2558689cc8f6d97a226b2350a94749053a78209bf608979",
+        "transfers": "247d699c3820d74525406e921050936081e0ff399b7bc5baf8d0456b5c679038"
+      },
+      "solve_seconds": 9.339843599998858,
+      "partners": [
+        "TR",
+        "MT"
+      ],
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.106097864191725,
+        "bias": -1.2148885916353378,
+        "rmse": 52.676147464203495
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.784348747549018,
+        "bias": 7.034449413165265,
+        "rmse": 34.949306031671014
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 334.19572437929895,
+        "bias_mw": -9.33120723889843
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1392.8742151285087,
+        "bias_mw": -72.13314716473197
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 113.69999999999982,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 12661.0,
+          "price_mae_eur_per_mwh": 39.7389880952381
+        },
+        "CH": {
+          "unserved_mwh": 8766.117499999982,
+          "unserved_quarters": 59,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 5091.0,
+          "price_mae_eur_per_mwh": 42.16782738095238
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 47.45665178571429
+        },
+        "IE": {
+          "unserved_mwh": 4513.609999999997,
+          "unserved_quarters": 62,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -16177.75,
+          "price_mae_eur_per_mwh": 66.39136904761905
+        },
+        "MD": {
+          "unserved_mwh": 10658.499999999998,
+          "unserved_quarters": 380,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 209.78846153846155,
+          "external_net_import_mwh": 0.0
+        },
+        "ME": {
+          "unserved_mwh": 134.15999999999985,
+          "unserved_quarters": 12,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 37.81346726190476
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 41.79080357142857
+        },
+        "RS": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 741.8888888888889,
+          "external_net_import_mwh": 0.0
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 41.39389880952381
+        },
+        "XK": {
+          "unserved_mwh": 14285.700000000004,
+          "unserved_quarters": 440,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        }
+      },
+      "external_net_import_mwh": 1574.25,
+      "all_area_balance_mwh": 7.450580596923828e-09
+    },
+    "network": {
+      "files": {
+        "balance": "dec747c6b4ddc6d390261eae9bb69dfbacdfb680f3d99e79fd75f90ab2fe00c7",
+        "dispatch": "f04302b07a0c7d5cd7d2b717c6abd7a0cc26db9a86a99bdebd546256c347da70",
+        "transfers": "a4d4d7b47902eb71c3391a1f106c468a1ddfe44744fdce77ec773af39271abe5"
+      },
+      "solve_seconds": 9.245491300011054,
+      "partners": [
+        "AL",
+        "UA-IPS"
+      ],
+      "max_balance_difference_mw": 2.8194335754960775e-11,
+      "unserved_mwh": 19533.007499999978,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 1110.2735042735044,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.06887355357142,
+        "bias": -1.0433660352443603,
+        "rmse": 52.65352461639413
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.791773468137254,
+        "bias": 7.033136387955182,
+        "rmse": 34.94855306983721
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 333.28833750288135,
+        "bias_mw": -5.815041198071033
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1380.9207993734258,
+        "bias_mw": -59.48229583938992
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 113.69999999999982,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 39.75577380952381
+        },
+        "CH": {
+          "unserved_mwh": 8766.117499999982,
+          "unserved_quarters": 59,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -1397.0,
+          "price_mae_eur_per_mwh": 42.35958333333333
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -89908.0,
+          "price_mae_eur_per_mwh": 47.20284226190476
+        },
+        "IE": {
+          "unserved_mwh": 4513.609999999997,
+          "unserved_quarters": 62,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0,
+          "price_mae_eur_per_mwh": 66.32291666666667
+        },
+        "MD": {
+          "unserved_mwh": 5443.8,
+          "unserved_quarters": 144,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 368.38461538461536,
+          "external_net_import_mwh": 9277.0
+        },
+        "ME": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 18256.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -33108.0,
+          "price_mae_eur_per_mwh": 37.75394345238095
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -42714.0,
+          "price_mae_eur_per_mwh": 41.85223214285715
+        },
+        "RS": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 741.8888888888889,
+          "external_net_import_mwh": 0.0
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -37547.0,
+          "price_mae_eur_per_mwh": 40.956428571428575
+        },
+        "XK": {
+          "unserved_mwh": 695.7800000000008,
+          "unserved_quarters": 96,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 24562.0
+        }
+      },
+      "external_net_import_mwh": -152579.0,
+      "all_area_balance_mwh": 7.450580596923828e-09
+    },
+    "all": {
+      "files": {
+        "balance": "756832214dcdffe5d2e3f60bf70edaa9d45ba9aad1a7d2a0b4165c3f9858b875",
+        "dispatch": "06a19f481dcc621dcbc03a8dc779eb462620e23f432c146fdf5fac24a7aeb99c",
+        "transfers": "4d87d7ae8f49ffedc6713cb71c03a70ba867751cde3a096e75fdf9af0542f1dc"
+      },
+      "solve_seconds": 9.275741500008735,
+      "partners": [
+        "AL",
+        "UA-IPS",
+        "TR",
+        "MT"
+      ],
+      "max_balance_difference_mw": 2.8194335754960775e-11,
+      "unserved_mwh": 19533.007499999978,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 1110.2735042735044,
+      "price_eur_per_mwh": {
+        "count": 25536,
+        "mae": 44.095639687656636,
+        "bias": -1.047282075344611,
+        "rmse": 52.67463540446085
+      },
+      "spread_eur_per_mwh": {
+        "count": 11424,
+        "mae": 18.791773468137254,
+        "bias": 7.04013918907563,
+        "rmse": 34.96022657037635
+      },
+      "generation": {
+        "count": 197049,
+        "mae_mw": 333.2377676571786,
+        "bias_mw": -5.847012757108829
+      },
+      "free_exchanges": {
+        "count": 18144,
+        "mae_mw": 1381.711501473865,
+        "bias_mw": -57.96563604199753
+      },
+      "areas": {
+        "BA": {
+          "unserved_mwh": 113.69999999999982,
+          "unserved_quarters": 4,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "BG": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 12661.0,
+          "price_mae_eur_per_mwh": 39.87482142857143
+        },
+        "CH": {
+          "unserved_mwh": 8766.117499999982,
+          "unserved_quarters": 59,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "GR": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 3694.0,
+          "price_mae_eur_per_mwh": 42.391041666666666
+        },
+        "HU": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -89908.0,
+          "price_mae_eur_per_mwh": 47.31444940476191
+        },
+        "IE": {
+          "unserved_mwh": 4513.609999999997,
+          "unserved_quarters": 62,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 0.0
+        },
+        "IT-Sicily": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -16177.75,
+          "price_mae_eur_per_mwh": 66.42113095238095
+        },
+        "MD": {
+          "unserved_mwh": 5443.8,
+          "unserved_quarters": 144,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 368.38461538461536,
+          "external_net_import_mwh": 9277.0
+        },
+        "ME": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 18256.0
+        },
+        "PL": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -33108.0,
+          "price_mae_eur_per_mwh": 37.78370535714286
+        },
+        "RO": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -42714.0,
+          "price_mae_eur_per_mwh": 41.97127976190476
+        },
+        "RS": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 741.8888888888889,
+          "external_net_import_mwh": 0.0
+        },
+        "SK": {
+          "unserved_mwh": 0.0,
+          "unserved_quarters": 0,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": -37547.0,
+          "price_mae_eur_per_mwh": 41.02339285714286
+        },
+        "XK": {
+          "unserved_mwh": 695.7800000000008,
+          "unserved_quarters": 96,
+          "artificial_supply_mwh": 0.0,
+          "artificial_absorption_mwh": 0.0,
+          "external_net_import_mwh": 24562.0
+        }
+      },
+      "external_net_import_mwh": -151004.75,
+      "all_area_balance_mwh": 7.450580596923828e-09
+    }
+  },
+  "control_differences": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.3642420526593924e-11,
+    "simulated_exchange_mw": 1.3869794202037156e-11
+  },
+  "validation_sources": {
+    "source": "https://web-api.tp.entsoe.eu/api",
+    "terms": "https://www.entsoe.eu/data/transparency-platform/",
+    "usage": "validation_only",
+    "unit": "MW",
+    "revision_history_verified": false,
+    "forecast_eligible": false,
+    "failures": {
+      "A11-MT-to-IT-Sicily": [
+        "HTTP 599"
+      ]
+    },
+    "documents": {
+      "A09-BG-to-TR": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YCA-BULGARIA-R",
+          "in_Domain": "10YTR-TEIAS----W",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:03:35.498222+00:00",
+        "retrieved_utc": "2026-12-15T06:03:49.243129+00:00",
+        "http_status": 200,
+        "sha256": "c2c9fbca27b6fb951c37f9ae6c431d50a75579710d72b16a5e353af88a257b1c",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "a75397e76ce64ce89d347d1d321d8a94",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:03:48Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 576,
+        "native_minutes": 15,
+        "missing_utc": [
+          [
+            "2026-03-26T23:00:00+00:00",
+            "2026-03-27T23:00:00+00:00"
+          ]
+        ],
+        "normalized_mw_sha256": "ba2a9906a15f7dee85d9a55f8b23886b5d6ca5d43ef0601cd3e84235d625d1d2"
+      },
+      "A09-TR-to-BG": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YTR-TEIAS----W",
+          "in_Domain": "10YCA-BULGARIA-R",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:03:35.514004+00:00",
+        "retrieved_utc": "2026-12-15T06:03:49.243129+00:00",
+        "http_status": 200,
+        "sha256": "29905803f3d0fb5edae5616261aa33a4bb3a3dba8d761865f4fe1b21936b8c2d",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "3422a59b7ea6469d9342fa18c17b9610",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:03:48Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 576,
+        "native_minutes": 15,
+        "missing_utc": [
+          [
+            "2026-03-26T23:00:00+00:00",
+            "2026-03-27T23:00:00+00:00"
+          ]
+        ],
+        "normalized_mw_sha256": "30fa4677db4635e1c97b10569f5b71228c366fa3eaf5255876c87c22aeed05d5"
+      },
+      "A11-BG-to-TR": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YCA-BULGARIA-R",
+          "in_Domain": "10YTR-TEIAS----W",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T06:03:24.950900+00:00",
+        "retrieved_utc": "2026-12-15T06:03:39.448802+00:00",
+        "http_status": 200,
+        "sha256": "31f9612a940698de17cc63e0e038570994d61d52aa4da008e3764fa2e760f6a0",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "4b5b9b6776ab4a2f83cb1d66571f3423",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:03:39Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "64ab5095891e764e5cfb9dc6a098dc475168e057968e0c486d85cce5842b55db"
+      },
+      "A11-TR-to-BG": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YTR-TEIAS----W",
+          "in_Domain": "10YCA-BULGARIA-R",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T06:03:24.966694+00:00",
+        "retrieved_utc": "2026-12-15T06:03:39.462448+00:00",
+        "http_status": 200,
+        "sha256": "7b0004c984353da69e3b056ebe80087765ccd715254a927811d8f3b29851445d",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "c64b6651ae784a48a770e3284b289689",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:03:39Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "ea90786dc01574faf5b180884734f5f5f2463e6dc800205eb87dcc70c39078bb"
+      },
+      "A09-GR-to-TR": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YGR-HTSO-----Y",
+          "in_Domain": "10YTR-TEIAS----W",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:03:49.243129+00:00",
+        "retrieved_utc": "2026-12-15T06:04:02.728972+00:00",
+        "http_status": 200,
+        "sha256": "b5cb428ac0ab7999111d1516b8b2d2b40be2fca90efc99dc591a9ca4f4437a57",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "584cbce4d6c14d028b48d1a2ef3b8145",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:04:02Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "5e645e99a7d2e1b198ead48943f365a8d68cb6ce917112c7c016f0a548b93060"
+      },
+      "A09-TR-to-GR": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YTR-TEIAS----W",
+          "in_Domain": "10YGR-HTSO-----Y",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:03:49.243129+00:00",
+        "retrieved_utc": "2026-12-15T06:04:03.943933+00:00",
+        "http_status": 200,
+        "sha256": "a6deafc15e79310e73b07fcae93808d3153a7d80fece155f9108109769159f61",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "820359439729494eade58a80d2ca7bf6",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:04:03Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "33aa53ad7332c44efc00bbce274baf9d85488addb4881ad9a38023ce061d4ef6"
+      },
+      "A11-GR-to-TR": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YGR-HTSO-----Y",
+          "in_Domain": "10YTR-TEIAS----W",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T06:03:39.448802+00:00",
+        "retrieved_utc": "2026-12-15T06:03:54.129337+00:00",
+        "http_status": 200,
+        "sha256": "63421cd6f3b14474f379e8f7f309feefc53f44622d8f1a38359e1fad12fcfbb5",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "02aa345e6c634e2caaf30e891f6f7b92",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:03:53Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "176a936093e5fdd5f23d318d648f70c115ab6aa51d14a6636253ab2d26b474cb"
+      },
+      "A11-TR-to-GR": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YTR-TEIAS----W",
+          "in_Domain": "10YGR-HTSO-----Y",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T06:03:39.462448+00:00",
+        "retrieved_utc": "2026-12-15T06:03:57.901111+00:00",
+        "http_status": 200,
+        "sha256": "7c1001c180cf6838e0eac0cb4f04ec66a87e4f3502e4a7265b99822c62425e97",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "3deb6f68e06740b0ae014d13f0904663",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:03:57Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "5dcd99c7c6f124327cb98ce72e9665e35516965f33b6e332604675f23e9a0e97"
+      },
+      "A09-GR-to-AL": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YGR-HTSO-----Y",
+          "in_Domain": "10YAL-KESH-----5",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:04:02.732115+00:00",
+        "retrieved_utc": "2026-12-15T06:04:19.165449+00:00",
+        "http_status": 200,
+        "sha256": "8809403faadfc8fd8f5335719557fccb0d01760ccf99d1fd4d4aa45413edc599",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "408f18f62f2b433b9c0f10e73ec699b2",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:04:18Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "03454e9b712ab36094df69d65d4da8bcc31453cf9dd09e5a173dafae960447e6"
+      },
+      "A09-AL-to-GR": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YAL-KESH-----5",
+          "in_Domain": "10YGR-HTSO-----Y",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T06:04:03.960050+00:00",
+        "retrieved_utc": "2026-12-15T06:04:20.936872+00:00",
+        "http_status": 200,
+        "sha256": "52cd18b3a882e5fa8a7918a423e5022632b42220ce3f5056a02e9fa42b060355",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "47f5a0a5be7f4808a12d9c6d359d15c0",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:04:20Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "1f1939d325731342a84cd691dd68f37df4df1dff9d1fc61d491b9491ce93fe18"
+      },
+      "A11-GR-to-AL": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YGR-HTSO-----Y",
+          "in_Domain": "10YAL-KESH-----5",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T06:03:54.129337+00:00",
+        "retrieved_utc": "2026-12-15T06:04:08.540836+00:00",
+        "http_status": 200,
+        "sha256": "20f81670f6bf8f2853a22f480d7ce5e3bc28eb61dee6c1fc08c3b01f6bd15909",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "d20ee0a413a942439919650365ce3f4c",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:04:08Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "e48b860c44a20bf19b8a9ae964adfa32df15fc43338598f4f84feba538db1d09"
+      },
+      "A11-AL-to-GR": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YAL-KESH-----5",
+          "in_Domain": "10YGR-HTSO-----Y",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T06:03:57.917120+00:00",
+        "retrieved_utc": "2026-12-15T06:04:13.055935+00:00",
+        "http_status": 200,
+        "sha256": "1b87bc8f0dd04dffa516829203e432defdc2f8be66d5e6cd0d5baca3ead10c35",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "62dbd042e1d64be28b8a6140bc967bf8",
+        "revision": "1",
+        "created_utc": "2026-12-15T06:04:12Z",
+        "receipt_sha256": "ac21bc9ee4688391d1b25f48f71c54f6c458e09d565e29eeacfa75e8f503581a",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "718c835d11b31d0646bc77c199d1be8ec4d49a9f3cdf43446d5056d68ee60a6b"
+      },
+      "A09-XK-to-AL": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001C--00100H",
+          "in_Domain": "10YAL-KESH-----5",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:49:57.557746+00:00",
+        "retrieved_utc": "2026-12-15T10:50:10.257011+00:00",
+        "http_status": 200,
+        "sha256": "b8f5c95ee820c7f97853e39b4c7d39db747f8a2c41a275164b52cccebbed54bf",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "02027d74d1aa4704ae85c6fc72b8fb59",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:09Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "4dadfbbea8c99b7a56ec1adf1da211a256dcafb1a4e53e59eecc10f8c6065052"
+      },
+      "A09-AL-to-XK": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YAL-KESH-----5",
+          "in_Domain": "10Y1001C--00100H",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:49:57.558612+00:00",
+        "retrieved_utc": "2026-12-15T10:50:14.126194+00:00",
+        "http_status": 200,
+        "sha256": "7e85e96ca1f9d71daa8d23c8f9c3596618b45414ded1e97d0d45a3ec440fc72e",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "46f95f7f39da46a184284882c393557a",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:13Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "a32cbe077ca1c70160451fafd55e2ab113ad767fc1b986f256a46996bfa1fd36"
+      },
+      "A11-XK-to-AL": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001C--00100H",
+          "in_Domain": "10YAL-KESH-----5",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:49:57.554775+00:00",
+        "retrieved_utc": "2026-12-15T10:50:10.194810+00:00",
+        "http_status": 200,
+        "sha256": "08e19a94d88570586d32a6e8c94b74a77662793d5b76d8b9ce2cffe676f22067",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "820a911a4f9f41b98f419ae1f879757b",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:09Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "a4fd57411789045efd93290395a2b210361f500177ddcd33adeaa978df9f3a00"
+      },
+      "A11-AL-to-XK": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YAL-KESH-----5",
+          "in_Domain": "10Y1001C--00100H",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:49:57.556836+00:00",
+        "retrieved_utc": "2026-12-15T10:50:14.179323+00:00",
+        "http_status": 200,
+        "sha256": "12cd4ef4d0898179304d9ac65997c8642877137e37dfbfc82c3adc028ab6a6f2",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "7329f963a794475e94c47f4f07ebfdb7",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:13Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d8f5604009fe13a75ee5d4df1d68c0e39654f13549fab5de96e75e150b17ace6"
+      },
+      "A09-ME-to-AL": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YCS-CG-TSO---S",
+          "in_Domain": "10YAL-KESH-----5",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:50:14.130524+00:00",
+        "retrieved_utc": "2026-12-15T10:50:37.547401+00:00",
+        "http_status": 200,
+        "sha256": "82b06794c248d93116e5235b8d8fb742dc9ac559dc57f06a2a165d89883c2da1",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "e530e9c9b6a445aa9383f1e66c6b910c",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:37Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "5389ebfda3b961cda3139874126f2e2b9af1aaccf81d8d412e6053c11a11c6f5"
+      },
+      "A09-AL-to-ME": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YAL-KESH-----5",
+          "in_Domain": "10YCS-CG-TSO---S",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:50:14.195544+00:00",
+        "retrieved_utc": "2026-12-15T10:50:36.230931+00:00",
+        "http_status": 200,
+        "sha256": "9cba0fcacb157e4060ee1f66a63c0c23bf17c69e2ef836e070bf28cd88749aca",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "7463d3a67d1247fab56c792b95ae29d0",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:35Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "1e745f9e30b4d62d0a2d2f4cec1fe703b58f1cd8994a530e9977c982e5b9a02c"
+      },
+      "A11-ME-to-AL": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YCS-CG-TSO---S",
+          "in_Domain": "10YAL-KESH-----5",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:50:10.207702+00:00",
+        "retrieved_utc": "2026-12-15T10:50:28.810398+00:00",
+        "http_status": 200,
+        "sha256": "5ae8a62abc529cf53eab1cd7b808b83603de61aed19fc57fa82f2cd609019862",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "438f64faf0af4589977447984a0425ca",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:28Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205"
+      },
+      "A11-AL-to-ME": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YAL-KESH-----5",
+          "in_Domain": "10YCS-CG-TSO---S",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:50:10.274882+00:00",
+        "retrieved_utc": "2026-12-15T10:50:28.882423+00:00",
+        "http_status": 200,
+        "sha256": "a89e99f021c38b402279d33b25fb430c0ef0288d20609fbd7cf0ace7f108c1df",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "3261be1cf3784e129309ebaac238b0f6",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:28Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "aed10765410687428c6189b5b477748ccaf50f35e34dd7eb3b8f7c799ba61aad"
+      },
+      "A09-IT-Sicily-to-MT": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001A1001A75E",
+          "in_Domain": "10Y1001A1001A93C",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:50:34.648482+00:00",
+        "retrieved_utc": "2026-12-15T10:50:57.320746+00:00",
+        "http_status": 200,
+        "sha256": "dd18a270d0a4c825cca8b5ab27982733b8566490b1b15c839ee18b422106e334",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "59635233368449a38744f0857001ef54",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:55Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 672,
+        "native_minutes": 15,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d4dbff5fde7b1872aa95cb7b88662e353787828aac739443c83a55f7d0427a6b"
+      },
+      "A09-MT-to-IT-Sicily": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001A1001A93C",
+          "in_Domain": "10Y1001A1001A75E",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:50:36.234922+00:00",
+        "retrieved_utc": "2026-12-15T10:50:54.451465+00:00",
+        "http_status": 200,
+        "sha256": "2a7b5c7412404eede7e0feb1eb554348b651aeadb3003ed35ed8041d300fff4c",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "ea37138c9e39446687e2449f4956b10c",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:53Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 672,
+        "native_minutes": 15,
+        "missing_utc": [],
+        "normalized_mw_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5"
+      },
+      "A11-IT-Sicily-to-MT": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001A1001A75E",
+          "in_Domain": "10Y1001A1001A93C",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:50:28.813395+00:00",
+        "retrieved_utc": "2026-12-15T10:50:48.856903+00:00",
+        "http_status": 200,
+        "sha256": "e5ae7e71ba5310115256a207cd8faa30e63725f682ad0c0b3d9edec56b195176",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "5155b130b3164fc4b6793d572ff5571f",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:48Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 672,
+        "native_minutes": 15,
+        "missing_utc": [],
+        "normalized_mw_sha256": "ac6716c56436b20d613526f0dd83564064530e68e637543c5beb9c61bf4ee442"
+      },
+      "A11-MT-to-IT-Sicily": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001A1001A93C",
+          "in_Domain": "10Y1001A1001A75E",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:52:31.142859+00:00",
+        "retrieved_utc": "2026-12-15T10:52:50.007843+00:00",
+        "http_status": 200,
+        "sha256": "931a05a8212619f20f0a59bd6eaa35bcf0180569c27919e05d0c8ceb2be0ed36",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "774470404545459e936f400777c5d1ce",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:49Z",
+        "receipt_sha256": "03f21dbcc37c80b3329ff62e7432f35c28858b2248d405252c3963f6600e788b",
+        "native_intervals": 672,
+        "native_minutes": 15,
+        "missing_utc": [],
+        "normalized_mw_sha256": "4a64eaf24c22f0be3ad2e17eea28aac909e428095c726d91165b498cf82bca54"
+      },
+      "A09-MD-to-UA-IPS": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001A1001A990",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:50:54.454495+00:00",
+        "retrieved_utc": "2026-12-15T10:51:11.139740+00:00",
+        "http_status": 200,
+        "sha256": "fb9ade6debcde0487af7009fa0079ac77035175c8f5c6428777dfaa40f70487e",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "1c34d37a2f2c4275b362a04309530c07",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:10Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "418f7a85ed6d5f2fad546abff0ad0c75f7f4f10dbaba9a46e4ce4bbc92a04bfc"
+      },
+      "A09-UA-IPS-to-MD": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10Y1001A1001A990",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:50:55.100854+00:00",
+        "retrieved_utc": "2026-12-15T10:51:11.808291+00:00",
+        "http_status": 200,
+        "sha256": "fb047803e3002ad15da3ccbd8928d02f1c9830fffac15fa3b7c4cf91d12e8c78",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "450254f91b9b41438e7119ba5f5d2a70",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:11Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "da4bc9cdcd9d144d6829b30eca0904d11948fb45f9adc4728c85038f0ea96637"
+      },
+      "A11-MD-to-UA-IPS": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001A1001A990",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:50:37.551490+00:00",
+        "retrieved_utc": "2026-12-15T10:50:55.100854+00:00",
+        "http_status": 200,
+        "sha256": "c1255c3b0ddda30f2882d320728b113166f76fbf735bc35c90417ee1881ec70d",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "bca052970376424a91203aab9db4fc94",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:50:54Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "2d2c248de7d444be32ba3ee927633414198f8311d161d40598a58538aa75bdfa"
+      },
+      "A11-UA-IPS-to-MD": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10Y1001A1001A990",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:50:48.863374+00:00",
+        "retrieved_utc": "2026-12-15T10:51:06.355509+00:00",
+        "http_status": 200,
+        "sha256": "b5868f5620103a0274021f6726ad0bb22e250e2b8ca02dfb728393862b4bef6f",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "88d0afa95bd34ac3bc8d4a8b7a41337e",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:05Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "82b0f24af8f515daf9aa52a0ed577a6512a3df310fd296a9b7e770a0f1c871d7"
+      },
+      "A09-PL-to-UA-IPS": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YPL-AREA-----S",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:51:11.143737+00:00",
+        "retrieved_utc": "2026-12-15T10:51:29.451141+00:00",
+        "http_status": 200,
+        "sha256": "b1942bf0f877e07ab7ac1f3e0aa453b7a70306a6467c5a7216c23008192cf7d3",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "b9bc0f3ff6384210a81d99eec0bb64a1",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:28Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "263648763c355051d1028398c346205cec45f6cd2d299ee8debf94ccbf7b2d2d"
+      },
+      "A09-UA-IPS-to-PL": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YPL-AREA-----S",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:51:11.810861+00:00",
+        "retrieved_utc": "2026-12-15T10:51:30.413067+00:00",
+        "http_status": 200,
+        "sha256": "33fbaae586d0b17afadac05acc167fee1ba3997cf6af9bb0a67721622816649f",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "645872097443410a9f44c61fec34e2b0",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:28Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205"
+      },
+      "A11-PL-to-UA-IPS": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YPL-AREA-----S",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:50:57.336396+00:00",
+        "retrieved_utc": "2026-12-15T10:51:14.048686+00:00",
+        "http_status": 200,
+        "sha256": "0ca634e81668b8b04b960f258cb999e345f19fc484d7871adf4c18e568d5b4dd",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "7dd31df3fb0341c7bb096e43319d9865",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:13Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 672,
+        "native_minutes": 15,
+        "missing_utc": [],
+        "normalized_mw_sha256": "110cae52efb5f9ecc6615c84d5312f5b0405af6f1d918c41a2b8f9f06723af0d"
+      },
+      "A11-UA-IPS-to-PL": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YPL-AREA-----S",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:06.359399+00:00",
+        "retrieved_utc": "2026-12-15T10:51:23.558897+00:00",
+        "http_status": 200,
+        "sha256": "02a1cd85a683c31dd602ec00281833506f0c9b45094bd69c135871a4b3997c7f",
+        "native_resolutions": [
+          "PT15M"
+        ],
+        "document_id": "6d7c7fe827724e308bda5aeb460b43e8",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:23Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 672,
+        "native_minutes": 15,
+        "missing_utc": [],
+        "normalized_mw_sha256": "e5de309f5ef2a62e799302c8b6349e5eadc39be00983b349a4298a20ae21b4d5"
+      },
+      "A09-RO-to-UA-IPS": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YRO-TEL------P",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:51:29.455278+00:00",
+        "retrieved_utc": "2026-12-15T10:51:46.490670+00:00",
+        "http_status": 200,
+        "sha256": "f806d6698beead29b5bd58b9307c7b908e249a3dcce0ab7a4037e28086e43a74",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "715737c6992642ec9304415f31da547d",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:46Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "fbc130b81c4b486c0bb8780259f9e76c50ee236f37dfb717e636a18d07cf1594"
+      },
+      "A09-UA-IPS-to-RO": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YRO-TEL------P",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:51:30.422724+00:00",
+        "retrieved_utc": "2026-12-15T10:51:49.332947+00:00",
+        "http_status": 200,
+        "sha256": "b94a3e36d155e92e72e2ba53edd0e6e33c297e428570d96dd51bb4f406ea0b65",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "4cb266d385034a00a393b02da21c5488",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:48Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "10e11670ba4505cb6b2b58b2f2fcb1361368fb8925d4334ecadb04a91ce664c0"
+      },
+      "A11-RO-to-UA-IPS": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YRO-TEL------P",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:14.056427+00:00",
+        "retrieved_utc": "2026-12-15T10:51:32.732312+00:00",
+        "http_status": 200,
+        "sha256": "d3ee1ecc234e1e792c1cc4daf4378bc18c7aed9d5e8a09904922ad080b7a9041",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "2dec9ef715f04ed7be336489467daacf",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:32Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "291756d109950c9306a20e3e2acb206f2b7e844981422058d7ac1d531338773e"
+      },
+      "A11-UA-IPS-to-RO": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YRO-TEL------P",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:23.563282+00:00",
+        "retrieved_utc": "2026-12-15T10:51:40.291387+00:00",
+        "http_status": 200,
+        "sha256": "4d2ed019902f903d2a9c250d048b4c1f0bc75c02b868db258d0b6385c452c1b9",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "346d502497b7484d9b6c45639d33b281",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:39Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "c45500a1829e2723453f2d0b4d80d24e2bcd3212d80452a71cf033d1dcdcff75"
+      },
+      "A09-SK-to-UA-IPS": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YSK-SEPS-----K",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:51:46.537270+00:00",
+        "retrieved_utc": "2026-12-15T10:52:01.849375+00:00",
+        "http_status": 200,
+        "sha256": "e644a28c4557433f65218b32af94b1467e99ef9ba2ecfbe51b932a6cd5c4f98d",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "6e0ddad3fcf6465f91db135cf897692c",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:01Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "bb850224ee22e9fed323557d9d501b31655ed2f88bd373dbc974ee91827e7180"
+      },
+      "A09-UA-IPS-to-SK": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YSK-SEPS-----K",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:51:49.337344+00:00",
+        "retrieved_utc": "2026-12-15T10:52:07.175649+00:00",
+        "http_status": 200,
+        "sha256": "771677478ea1d5bb0659fab4b6d520fa66505f41c87c48d9a764d3ea78f70e31",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "115159c3f52b4dc49085632558c70a92",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:06Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205"
+      },
+      "A11-SK-to-UA-IPS": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YSK-SEPS-----K",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:32.735605+00:00",
+        "retrieved_utc": "2026-12-15T10:51:49.893742+00:00",
+        "http_status": 200,
+        "sha256": "8e660fb255527edfb112eafd15731812c9a8becfcf994b5b12294032fc16214a",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "39006fefc1fc4da8ab962a817181a54b",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:49Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d994c4a187797689e55ce6b64981b3b4bb62c7ca111acd7ee36c679432abc4d6"
+      },
+      "A11-UA-IPS-to-SK": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YSK-SEPS-----K",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:40.294838+00:00",
+        "retrieved_utc": "2026-12-15T10:51:57.913472+00:00",
+        "http_status": 200,
+        "sha256": "7789f1a948944355d6805080f74ba42a05081c327642eb7437e455b7a9294676",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "1649b47d7e8b4aadaee5dcb58a3c9f60",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:51:57Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "ae951dac19851bb279baf09761a66cbc8f4a2b7d1570c981ae0ae2edae07f826"
+      },
+      "A09-HU-to-UA-IPS": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10YHU-MAVIR----U",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:52:01.856557+00:00",
+        "retrieved_utc": "2026-12-15T10:52:20.066593+00:00",
+        "http_status": 200,
+        "sha256": "43c4893f55649ee4afbef6065bc0476869c5da57f41f7681c637829bac501f46",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "9202f20a68ab4db5bb2ac1ba2ba978a8",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:19Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "e432555cf4072c30a534c59f3a8054d74d65f866d6b81c2ebf40b5ab3a5e4cda"
+      },
+      "A09-UA-IPS-to-HU": {
+        "request": {
+          "documentType": "A09",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YHU-MAVIR----U",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000",
+          "contract_MarketAgreement.Type": "A01"
+        },
+        "requested_utc": "2026-12-15T10:52:05.194320+00:00",
+        "retrieved_utc": "2026-12-15T10:52:20.788696+00:00",
+        "http_status": 200,
+        "sha256": "2f7fbc2d26a7a89d58984ce7dab94ba84b1c53b584e1d1cf209f0b9959c22a22",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "962af4b5613c402d8eb1f3a8e2f000eb",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:20Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "2478f34abf080f63829c69a4dafce685edc6d25a5bbf03d39958de461eca5511"
+      },
+      "A11-HU-to-UA-IPS": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10YHU-MAVIR----U",
+          "in_Domain": "10Y1001C--000182",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:49.897750+00:00",
+        "retrieved_utc": "2026-12-15T10:52:05.191344+00:00",
+        "http_status": 200,
+        "sha256": "b88ae8b71708a3210a1e862166b4b3d74d604ed6f2c3d4c2c501aef95bea655e",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "0e7da3fe3958403ba18c5c7f8dcfd750",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:04Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "5868db94bec3f1b28a2465d81f0faaece9be05fcdfe57c1ce7b730667fa3a39c"
+      },
+      "A11-UA-IPS-to-HU": {
+        "request": {
+          "documentType": "A11",
+          "out_Domain": "10Y1001C--000182",
+          "in_Domain": "10YHU-MAVIR----U",
+          "periodStart": "202603230000",
+          "periodEnd": "202603300000"
+        },
+        "requested_utc": "2026-12-15T10:51:57.916525+00:00",
+        "retrieved_utc": "2026-12-15T10:52:12.263121+00:00",
+        "http_status": 200,
+        "sha256": "429be59408c7b88ee2aaedc66d10db519f50996fac2bd7162e11c8a16259ad27",
+        "native_resolutions": [
+          "PT60M"
+        ],
+        "document_id": "2de0a4985ece4a2d95e1f7d04e92e49a",
+        "revision": "1",
+        "created_utc": "2026-12-15T10:52:11Z",
+        "receipt_sha256": "56ff28c8efac491134a4236e60c22764cca304b808d0dc38117ca82fe18f8b7d",
+        "native_intervals": 168,
+        "native_minutes": 60,
+        "missing_utc": [],
+        "normalized_mw_sha256": "d8a16bd6a528e19c64fd1d6285c4c3ec4e6b2987ebfcc65b52c5ab4d3f5dc420"
+      }
+    }
+  },
+  "commercial_vs_observations": {
+    "BG--TR": {
+      "A09": {
+        "comparison_minutes": 15,
+        "count": 576,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 105.33452380952379,
+        "bias_mw": -59.379761904761914,
+        "maximum_mw": 281.0,
+        "above_one_mw": 167
+      }
+    },
+    "GR--TR": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 106.77380952380952,
+        "bias_mw": 51.44047619047619,
+        "maximum_mw": 371.0,
+        "above_one_mw": 167
+      }
+    },
+    "GR--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 194.08277380952381,
+        "bias_mw": 95.21739285714287,
+        "maximum_mw": 613.106,
+        "above_one_mw": 168
+      }
+    },
+    "XK--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 8.92345238095238,
+        "bias_mw": 2.645357142857141,
+        "maximum_mw": 70.19999999999999,
+        "above_one_mw": 56
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 87.4892380952381,
+        "bias_mw": -67.24366666666667,
+        "maximum_mw": 260.4,
+        "above_one_mw": 167
+      }
+    },
+    "ME--AL": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 17.303571428571427,
+        "bias_mw": 1.6488095238095237,
+        "maximum_mw": 85.0,
+        "above_one_mw": 108
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 266.6714166666667,
+        "bias_mw": -225.53363095238092,
+        "maximum_mw": 693.816,
+        "above_one_mw": 168
+      }
+    },
+    "IT-Sicily--MT": {
+      "A09": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 29.933035714285715,
+        "bias_mw": 22.822916666666668,
+        "maximum_mw": 226.0,
+        "above_one_mw": 481
+      }
+    },
+    "MD--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 234.75,
+        "bias_mw": 33.142857142857146,
+        "maximum_mw": 867.0,
+        "above_one_mw": 168
+      }
+    },
+    "PL--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 15,
+        "count": 672,
+        "mae_mw": 266.44017857142853,
+        "bias_mw": 265.8455357142857,
+        "maximum_mw": 769.7,
+        "above_one_mw": 672
+      }
+    },
+    "RO--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 231.36755952380952,
+        "bias_mw": -89.80505952380952,
+        "maximum_mw": 690.5,
+        "above_one_mw": 168
+      }
+    },
+    "SK--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 191.36636904761906,
+        "bias_mw": 67.01904761904761,
+        "maximum_mw": 627.975,
+        "above_one_mw": 167
+      }
+    },
+    "HU--UA-IPS": {
+      "A09": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 0.0,
+        "bias_mw": 0.0,
+        "maximum_mw": 0.0,
+        "above_one_mw": 0
+      },
+      "A11": {
+        "comparison_minutes": 60,
+        "count": 168,
+        "mae_mw": 366.24569196428575,
+        "bias_mw": -342.98882886904767,
+        "maximum_mw": 964.043,
+        "above_one_mw": 167
+      }
+    }
+  }
+}

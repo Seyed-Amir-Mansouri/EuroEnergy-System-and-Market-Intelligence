@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "purpose": "historical_development_only",
+  "forecast_eligible": false,
+  "replay_sha256": [
+    "2fee38b0c3af890417c67ebce4338035f9957435a18e476b92b6c9b17fa0f94c",
+    "04e8d2f3a0bddd992f4f0d49e751c573364927c637c3f6b5f6a340c2b9ba6beb"
+  ],
+  "matching_market_exports": 18,
+  "native_reporters": 10,
+  "native_comparisons": {
+    "A09": 2760,
+    "A11": 2856
+  },
+  "cases": {
+    "reference": {
+      "solve_seconds": [
+        8.624900300012087,
+        8.876285400008783
+      ],
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 14285.700000000004,
+          "quarters": 440,
+          "peak_mw": 279.9200000000001,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 134.15999999999974,
+          "quarters": 12,
+          "peak_mw": 65.51999999999987,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 10658.5,
+          "quarters": 380,
+          "peak_mw": 302.3,
+          "excess_mwh": 209.78846153846155
+        }
+      }
+    },
+    "albania": {
+      "solve_seconds": [
+        9.726679700004752,
+        9.210651299988967
+      ],
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 695.7800000000011,
+          "quarters": 96,
+          "peak_mw": 73.92000000000007,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 0.0,
+          "quarters": 0,
+          "peak_mw": 0.0,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 10658.5,
+          "quarters": 380,
+          "peak_mw": 302.3,
+          "excess_mwh": 209.78846153846155
+        }
+      }
+    },
+    "ukraine": {
+      "solve_seconds": [
+        9.425651700003073,
+        9.042902800007141
+      ],
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 14285.700000000004,
+          "quarters": 440,
+          "peak_mw": 279.9200000000001,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 134.15999999999974,
+          "quarters": 12,
+          "peak_mw": 65.51999999999987,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 5443.800000000001,
+          "quarters": 144,
+          "peak_mw": 302.3,
+          "excess_mwh": 368.38461538461536
+        }
+      }
+    },
+    "turkiye_malta": {
+      "solve_seconds": [
+        9.339843599998858,
+        8.89356549999502
+      ],
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 14285.700000000004,
+          "quarters": 440,
+          "peak_mw": 279.9200000000001,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 134.15999999999974,
+          "quarters": 12,
+          "peak_mw": 65.51999999999987,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 10658.5,
+          "quarters": 380,
+          "peak_mw": 302.3,
+          "excess_mwh": 209.78846153846155
+        }
+      }
+    },
+    "network": {
+      "solve_seconds": [
+        9.245491300011054,
+        9.08504219999304
+      ],
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 695.7800000000011,
+          "quarters": 96,
+          "peak_mw": 73.92000000000007,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 0.0,
+          "quarters": 0,
+          "peak_mw": 0.0,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 5443.800000000001,
+          "quarters": 144,
+          "peak_mw": 302.3,
+          "excess_mwh": 368.38461538461536
+        }
+      }
+    },
+    "all": {
+      "solve_seconds": [
+        9.275741500008735,
+        8.867564300002414
+      ],
+      "input_deficits": {
+        "XK": {
+          "deficit_mwh": 695.7800000000011,
+          "quarters": 96,
+          "peak_mw": 73.92000000000007,
+          "excess_mwh": 0.0
+        },
+        "ME": {
+          "deficit_mwh": 0.0,
+          "quarters": 0,
+          "peak_mw": 0.0,
+          "excess_mwh": 0.0
+        },
+        "MD": {
+          "deficit_mwh": 5443.800000000001,
+          "quarters": 144,
+          "peak_mw": 302.3,
+          "excess_mwh": 368.38461538461536
+        }
+      }
+    }
+  }
+}
