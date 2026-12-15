@@ -1,0 +1,577 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "purpose": "historical_development_only",
+  "source": "https://web-api.tp.entsoe.eu/api",
+  "terms": "https://www.entsoe.eu/data/transparency-platform/",
+  "usage": {
+    "A65": "historical_reconstruction",
+    "A09": "validation_only",
+    "A11": "validation_only"
+  },
+  "source_publication_history_verified": false,
+  "unit": "MW",
+  "start_utc": "2026-03-23T00:00:00+00:00",
+  "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+  "march_comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+  "areas": 47,
+  "corridors": 92,
+  "load": {
+    "request": {
+      "documentType": "A65",
+      "processType": "A16",
+      "outBiddingZone_Domain": "10YGR-HTSO-----Y",
+      "periodStart": "202603230000",
+      "periodEnd": "202603300000"
+    },
+    "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+    "retrieved_utc": "2026-12-15T05:51:09.928786+00:00",
+    "http_status": 200,
+    "sha256": "6ff1ab1dd90b676e46157cbbcb5d4f34b678e990a8f23a89aa74ce79f00eb4c2",
+    "native_resolutions": [
+      "PT15M"
+    ],
+    "document_id": "de5b8c98be984cd08772f7c2d452665c",
+    "revision": "1",
+    "created_utc": "2026-12-15T05:51:09Z",
+    "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+    "repeat_sha256": "a1239e78cc4fbd834f9ecf2be81878438fa564028c10f5bffa61f21d49085b98",
+    "matching_native_values": 671,
+    "missing_utc": [
+      [
+        "2026-03-29T01:00:00+00:00",
+        "2026-03-29T01:15:00+00:00"
+      ]
+    ],
+    "normalized_values_sha256": "4129a48368beb690e045928247c6db8a2aab8deacb07fbe17fb407a069242439"
+  },
+  "cases": {
+    "reference": {
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "files": {
+        "balance": "be35338eef6fe2c984a56b7c336fdd4d6a5a3d77e41faeca26626460b9f23fb3",
+        "dispatch": "b1cdd5f36c497531e705ab961b71d38054f21716577fa08cdb75c494f0144454",
+        "transfers": "4f4b87d0f4bc2b13d2a46f1948294b41ae1ada35280396f8c844f33e6eee5631"
+      },
+      "demand_sha256": "9fc4a8c33edd0735d970872c47c3b6cd81268fa6092a090d8c25de4238f971c8",
+      "greek_demand_mwh": 929696.0,
+      "interpolated_inputs": 4,
+      "affected_quarters": 4,
+      "demand_mae_observed_mw": 103.89418777943368,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10482045191102,
+          "bias": -1.2127347695802,
+          "rmse": 52.67656160592578
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.932570545542106
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.20982142857143,
+          "bias": -5.1381250000000005,
+          "rmse": 51.77114946535653
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.2607787448659,
+          "bias_mw": -9.299235679860635
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 494.715183073336,
+          "bias_mw": -130.34431726896145
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.017184296129,
+          "bias_mw": -73.8503793101546
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1252.6805223820961,
+          "bias_mw": 1085.3818220882345
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1269.3393139492177,
+            "bias": 1094.2523578025202,
+            "rmse": 1493.1286397989625
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1093.8387084892065,
+            "bias": 791.3461078025201,
+            "rmse": 1227.5395859938396
+          }
+        }
+      },
+      "complete_hours": {
+        "quarters": 668,
+        "price_eur_per_mwh": {
+          "count": 25384,
+          "mae": 44.18383844374409,
+          "bias": -1.2174990179640723,
+          "rmse": 52.74712020484435
+        },
+        "spread_eur_per_mwh": {
+          "count": 11356,
+          "mae": 18.818443121521664,
+          "bias": 7.058276690736174,
+          "rmse": 34.99496949673296
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 668,
+          "mae": 42.35420658682635,
+          "bias": -5.060523952095808,
+          "rmse": 51.90684251185867
+        },
+        "generation": {
+          "count": 195881,
+          "mae_mw": 334.37395994732225,
+          "bias_mw": -9.44909608057144
+        },
+        "greek_generation": {
+          "count": 4008,
+          "mae_mw": 493.7707630118989,
+          "bias_mw": -130.75216747216876
+        },
+        "free_exchanges": {
+          "count": 18036,
+          "mae_mw": 1393.8224897626283,
+          "bias_mw": -72.30162833852545
+        },
+        "bg_gr_market_exchange": {
+          "count": 668,
+          "mae_mw": 1256.4456752107315,
+          "bias_mw": 1088.1451862923557
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 668,
+            "mae": 1273.4317649309496,
+            "bias": 1097.2963838971461,
+            "rmse": 1496.8381982546725
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 167,
+            "mae": 1092.3323534502197,
+            "bias": 788.0284198252899,
+            "rmse": 1226.799731228491
+          }
+        }
+      }
+    },
+    "hourly_mean": {
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "files": {
+        "balance": "15e0490c3ff117a25825b2bc00fc4557d75ab5ce48532ef491ee0f76c6699f7e",
+        "dispatch": "679e65cd89ad2e2326705279b14d4901bd78addfb725ed7be9622b69eca0dd74",
+        "transfers": "5d68d8663191bea703eb2795fabfe684f82ecfde4c624b5d5beea0af1f7b704f"
+      },
+      "demand_sha256": "fc7fd218e3e2a5c9509833b55b821e1ec6a349ad6042d283637545f1004769ff",
+      "greek_demand_mwh": 931181.875,
+      "interpolated_inputs": 1,
+      "affected_quarters": 4,
+      "demand_mae_observed_mw": 71.2863263785395,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.101060270206766,
+          "bias": -1.210972551535087,
+          "rmse": 52.66804643137364
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.78216037219888,
+          "bias": 7.025258236694677,
+          "rmse": 34.93180024549142
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.20086309523809,
+          "bias": -5.160446428571428,
+          "rmse": 51.75125930432353
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.26504786009826,
+          "bias_mw": -9.26907313145897
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 495.3130031116835,
+          "bias_mw": -129.6196861423459
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.200110662189,
+          "bias_mw": -73.7648461511617
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1254.965515989465,
+          "bias_mw": 1088.2757919856244
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1271.640277894227,
+            "bias": 1097.1463276999104,
+            "rmse": 1496.7012848500756
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1091.181054461961,
+            "bias": 794.2400776999102,
+            "rmse": 1229.5253347619223
+          }
+        }
+      },
+      "complete_hours": {
+        "quarters": 668,
+        "price_eur_per_mwh": {
+          "count": 25384,
+          "mae": 44.180055745981726,
+          "bias": -1.2157262477150965,
+          "rmse": 52.73856549770034
+        },
+        "spread_eur_per_mwh": {
+          "count": 11356,
+          "mae": 18.818443121521664,
+          "bias": 7.058276690736174,
+          "rmse": 34.99419596582051
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 668,
+          "mae": 42.34519461077844,
+          "bias": -5.082979041916167,
+          "rmse": 51.88688555276053
+        },
+        "generation": {
+          "count": 195881,
+          "mae_mw": 334.378466381777,
+          "bias_mw": -9.418541815481921
+        },
+        "greek_generation": {
+          "count": 4008,
+          "mae_mw": 494.372162810955,
+          "bias_mw": -130.02319723701063
+        },
+        "free_exchanges": {
+          "count": 18036,
+          "mae_mw": 1394.0088124497981,
+          "bias_mw": -72.21328205127953
+        },
+        "bg_gr_market_exchange": {
+          "count": 668,
+          "mae_mw": 1258.8064771630545,
+          "bias_mw": 1091.1186110993108
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 668,
+            "mae": 1275.8086328516772,
+            "bias": 1100.2698087041013,
+            "rmse": 1500.464821771555
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 167,
+            "mae": 1089.7209110755055,
+            "bias": 791.001844632245,
+            "rmse": 1228.866320573787
+          }
+        }
+      }
+    },
+    "native": {
+      "max_balance_difference_mw": 2.637534635141492e-11,
+      "unserved_mwh": 38471.787499999984,
+      "artificial_supply_mwh": 0.0,
+      "artificial_absorption_mwh": 951.6773504273505,
+      "files": {
+        "balance": "373bacbe7d858825ac8f5a12fa1cfd2968a4c0e428f51927c2e7fdf0df15dcfb",
+        "dispatch": "6ac8eed74fd1f4ed92b7348359ea10d9882cb7ea9b614126573c85fac7fd5ad6",
+        "transfers": "f0432c6ddbdae5795ff90cd96841b3e92c655be24846599fbcf513e77a5487ae"
+      },
+      "demand_sha256": "a13a002b116b208a1a5b71e85996d5411a9610b5d81e84b3701c39e6bc16d0a5",
+      "greek_demand_mwh": 931181.875,
+      "interpolated_inputs": 1,
+      "affected_quarters": 1,
+      "demand_mae_observed_mw": 0.0,
+      "all": {
+        "quarters": 672,
+        "price_eur_per_mwh": {
+          "count": 25536,
+          "mae": 44.10410303336466,
+          "bias": -1.2146927896303252,
+          "rmse": 52.6753763704471
+        },
+        "spread_eur_per_mwh": {
+          "count": 11424,
+          "mae": 18.781722697128853,
+          "bias": 7.024820561624649,
+          "rmse": 34.93130608183927
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 672,
+          "mae": 42.204880952380954,
+          "bias": -5.160446428571428,
+          "rmse": 51.760754693958
+        },
+        "generation": {
+          "count": 197049,
+          "mae_mw": 334.27084538512395,
+          "bias_mw": -9.26935569570441
+        },
+        "greek_generation": {
+          "count": 4032,
+          "mae_mw": 495.3425293476262,
+          "bias_mw": -129.33306654495536
+        },
+        "free_exchanges": {
+          "count": 18144,
+          "mae_mw": 1393.3404310773044,
+          "bias_mw": -73.76341747899703
+        },
+        "bg_gr_market_exchange": {
+          "count": 672,
+          "mae_mw": 1253.472567065478,
+          "bias_mw": 1086.4932079726527
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 672,
+            "mae": 1270.4326343574455,
+            "bias": 1095.3637436869387,
+            "rmse": 1495.754433945668
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 168,
+            "mae": 1090.143687795943,
+            "bias": 792.4574936869385,
+            "rmse": 1227.9484701041633
+          }
+        }
+      },
+      "complete_hours": {
+        "quarters": 668,
+        "price_eur_per_mwh": {
+          "count": 25384,
+          "mae": 44.18311672927828,
+          "bias": -1.2194687626851566,
+          "rmse": 52.745929467058836
+        },
+        "spread_eur_per_mwh": {
+          "count": 11356,
+          "mae": 18.818002825642832,
+          "bias": 7.057836394857344,
+          "rmse": 34.99369972948113
+        },
+        "greek_price_eur_per_mwh": {
+          "count": 668,
+          "mae": 42.34923652694611,
+          "bias": -5.082979041916167,
+          "rmse": 51.896412831913146
+        },
+        "generation": {
+          "count": 195881,
+          "mae_mw": 334.3842984763078,
+          "bias_mw": -9.418826064602559
+        },
+        "greek_generation": {
+          "count": 4008,
+          "mae_mw": 494.40186585070586,
+          "bias_mw": -129.73486135460578
+        },
+        "free_exchanges": {
+          "count": 18036,
+          "mae_mw": 1394.1499731069198,
+          "bias_mw": -72.21184482419174
+        },
+        "bg_gr_market_exchange": {
+          "count": 668,
+          "mae_mw": 1257.3045884251515,
+          "bias_mw": 1089.325352930573
+        },
+        "bg_gr_official": {
+          "exchange_vs_schedule_mw": {
+            "count": 668,
+            "mae": 1274.5937579164722,
+            "bias": 1098.4765505353635,
+            "rmse": 1499.5008676297675
+          },
+          "hourly_exchange_vs_meter_mw": {
+            "count": 167,
+            "mae": 1088.6773326330444,
+            "bias": 789.2085864635071,
+            "rmse": 1227.2791557087492
+          }
+        }
+      }
+    }
+  },
+  "control_differences": {
+    "simulated_price_eur_per_mwh": 0.0,
+    "generation_mw": 1.3642420526593924e-11,
+    "simulated_exchange_mw": 1.3869794202037156e-11
+  },
+  "exchange_documents": {
+    "A09-BG-to-GR": {
+      "request": {
+        "documentType": "A09",
+        "out_Domain": "10YCA-BULGARIA-R",
+        "in_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202603230000",
+        "periodEnd": "202603300000",
+        "contract_MarketAgreement.Type": "A01"
+      },
+      "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+      "retrieved_utc": "2026-12-15T05:51:15.382090+00:00",
+      "http_status": 200,
+      "sha256": "3eb0ff3e95ee633ed13912f4c970caaac2525d14e8624580c4ef540ce9ff6cd5",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "09ea7ad79c5f4c819ef9efb7b3448127",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:51:15Z",
+      "native_intervals": 672,
+      "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+      "normalized_values_sha256": "1b9d15405b34c8812ce8514fdd8ea36799ac0a06c69d27293567e4090ae0362e"
+    },
+    "A09-GR-to-BG": {
+      "request": {
+        "documentType": "A09",
+        "out_Domain": "10YGR-HTSO-----Y",
+        "in_Domain": "10YCA-BULGARIA-R",
+        "periodStart": "202603230000",
+        "periodEnd": "202603300000",
+        "contract_MarketAgreement.Type": "A01"
+      },
+      "requested_utc": "2026-12-15T05:51:09.880423+00:00",
+      "retrieved_utc": "2026-12-15T05:51:26.665751+00:00",
+      "http_status": 200,
+      "sha256": "505df36f86896d04ecc6cb0b3e4094aa6cd8aaabf88d3a58bc71cad22db8c15e",
+      "native_resolutions": [
+        "PT15M"
+      ],
+      "document_id": "ad76d582103c4d389d859bab4a67c21a",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:51:26Z",
+      "native_intervals": 672,
+      "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+      "normalized_values_sha256": "608651ab503fb29e69474b59ad0a4e7bacf2072fa86e56e78a3c1d1489fae686"
+    },
+    "A11-BG-to-GR": {
+      "request": {
+        "documentType": "A11",
+        "out_Domain": "10YCA-BULGARIA-R",
+        "in_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202603230000",
+        "periodEnd": "202603300000"
+      },
+      "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+      "retrieved_utc": "2026-12-15T05:51:15.350390+00:00",
+      "http_status": 200,
+      "sha256": "85fe68ac633c441036820f510464bb77f9aa5d0b25496f18737118f0aebc6fe4",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "abd8d8cd7ded424e80016424c1cc03f5",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:51:15Z",
+      "native_intervals": 168,
+      "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+      "normalized_values_sha256": "85dacb5cbc96211c875cb3b610cf7e3420cbac7fa0a25cdc43527a37a6900ee5"
+    },
+    "A11-GR-to-BG": {
+      "request": {
+        "documentType": "A11",
+        "out_Domain": "10YGR-HTSO-----Y",
+        "in_Domain": "10YCA-BULGARIA-R",
+        "periodStart": "202603230000",
+        "periodEnd": "202603300000"
+      },
+      "requested_utc": "2026-12-15T05:50:58.734367+00:00",
+      "retrieved_utc": "2026-12-15T05:51:09.880423+00:00",
+      "http_status": 200,
+      "sha256": "92371ce43ecd5bab13954f51a541e3d56e214e6a2b4350c61758785fd1d25848",
+      "native_resolutions": [
+        "PT60M"
+      ],
+      "document_id": "6faf3a38e59344dfaeaa72ec4ab0b868",
+      "revision": "1",
+      "created_utc": "2026-12-15T05:51:09Z",
+      "native_intervals": 168,
+      "receipt_sha256": "49373dacd92149ed770ece479a809f8e3b7548ebf7cff920e41eaddc822840d7",
+      "normalized_values_sha256": "cf24f16928f953e8961b51a1ea1b5f5ceeff4889a17b5577fdca381f2a93ccf0"
+    }
+  },
+  "bg_gr_schedule_vs_meter_mw": {
+    "count": 168,
+    "mae": 628.5854166666666,
+    "bias": -302.90625,
+    "rmse": 694.3499176441519
+  },
+  "bg_gr_archive_vs_schedule_mw": {
+    "count": 672,
+    "mae": 102.70803571428574,
+    "bias": 8.870535714285717,
+    "rmse": 149.63744667170906
+  },
+  "timings_seconds": [
+    {
+      "reference": 9.004290400000173,
+      "hourly_mean": 8.547687900005258,
+      "native": 8.843301200002315
+    },
+    {
+      "reference": 8.619832800002769,
+      "hourly_mean": 8.693457800007309,
+      "native": 8.578890899996622
+    }
+  ],
+  "verified_export_pairs": 9,
+  "bg_gr_direction": {
+    "positive": "BG to GR",
+    "schedule_mean_mw": -504.6145833333333,
+    "observation_mean_mw": -495.7440476190476,
+    "meter_mean_mw": -201.70833333333334,
+    "schedules_outside_bounds": 0,
+    "cases": {
+      "reference": {
+        "mean_mw": 589.6377744691869,
+        "opposite_quarters": 314,
+        "lower_binding": 45,
+        "upper_binding": 200
+      },
+      "hourly_mean": {
+        "mean_mw": 592.531744366577,
+        "opposite_quarters": 314,
+        "lower_binding": 45,
+        "upper_binding": 203
+      },
+      "native": {
+        "mean_mw": 590.7491603536054,
+        "opposite_quarters": 311,
+        "lower_binding": 45,
+        "upper_binding": 204
+      }
+    }
+  }
+}

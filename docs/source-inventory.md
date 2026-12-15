@@ -104,6 +104,8 @@ python -m euroenergy.national_load_checks --acquire data/raw/entsoe/national-loa
 python -m euroenergy.national_load_checks --acquire-eirgrid data/raw/eirgrid/system-load-2026/v11-repeat-02
 ```
 
+The [Greek demand replay](greek-demand.md) tests first-quarter sampling, hourly means and native quarters against the same March observations. It uses a separate A65 development capture. Bulgaria–Greece schedules and meters enter after clearing.
+
 ### Bilateral reporting and metered flows
 
 The trade archive contains 68 pairs with reports from both sides in each period. Both sides report every quarter for 47 pairs, hourly for eight, and at different resolutions for 13. Another 14 pairs have a single reporter. These include country pairs that the market model combines or excludes. After aligning signs, 455,210 of 456,960 paired quarter-hours agree. In all 1,750 disagreements the Swedish series reported zero while Germany reported nonzero exchange. The comparison preserves both values. It cannot establish why either series reported zero.
