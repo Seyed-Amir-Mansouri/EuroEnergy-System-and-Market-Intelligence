@@ -1,5 +1,9 @@
 # G02 independent reproduction and trial readiness
 
+The [source and timing review](price-formation-sources.md) checks actual historical
+delivery boundaries, the 2027 calendar, UK settlement delays and the exposure risk
+from Italian monthly workbooks. It leaves the original registration unchanged.
+
 **Keep the joint incumbent. Trial access remains disabled.** The
 [historical nomination](price-formation-decision.md) is reproducible. The
 [readiness inventory](benchmarks/formation-readiness-v1.json) records evidence
