@@ -88,6 +88,27 @@ reserved sample, requires new dates. The clock check distinguishes those outcome
 from a still-open registration window. It does not authenticate timestamps.
 The DE-LU forecast holdout remains excluded throughout.
 
+## Decision arithmetic
+
+The [calculation](../scripts/formation_criteria.py) accepts paired weekly loss
+summaries. The [tests](../tests/test_formation_criteria.py) construct synthetic
+inputs. The calculation reads no observations, qualifies no region and grants
+no release authority. It requires the caller to verify common timestamps, sources,
+complete native coverage and independence upstream. The production trial reader
+and its permissions remain outstanding.
+
+The tests exercise the proposed G02 conditions at their numerical boundaries.
+Three whole weeks per season receive equal weight. The 15% price reduction and
+2% dispatch deterioration limits are inclusive. The national price comparison,
+the positive lower endpoint of the paired 95% interval and the provisional
+Spanish price gain are strict. Spread error must match or beat the better
+control. The generation and exchange comparisons use the joint incumbent.
+Artificial supply and absorption are evaluated separately. A smaller total
+unexplained deficit cannot hide a new shortfall. Increases above 5% are flagged
+by zone. Near-zero controls use the registered absolute tolerance and withhold
+relative claims. Missing seasonal blocks or unverified independence leave
+the statistical comparison inconclusive.
+
 ## Reproduction
 
 Use the [G01 environment](validation-protocol.md) and original private G02 files.
@@ -100,7 +121,7 @@ $dir = 'outputs/data-foundation/g02'
 python -B -m scripts.formation_reproduction --folder "$dir/development-02" --panel "$dir/panel-01.json" --output "$dir/reproduction-repeat.json"
 python -B -m scripts.formation_calendar --output "$dir/calendar-repeat.json"
 python -B -m scripts.formation_readiness --base "$dir" --output "$dir/readiness-repeat.json"
-python -B -m pytest -q tests/test_formation_reproduction.py tests/test_formation_calendar.py tests/test_formation_readiness.py tests/test_validation_controls.py
+python -B -m pytest -q tests/test_formation_reproduction.py tests/test_formation_calendar.py tests/test_formation_readiness.py tests/test_formation_criteria.py tests/test_validation_controls.py
 python -m pytest -q -rs --tb=short
 python -S -m scripts.verify_foundation
 ```
@@ -113,3 +134,6 @@ The readiness command expects verified originals `reproduction-01.json` and
 `calendar-01.json` alongside the original development receipts. Its timestamp and
 calendar disposition may change as the deadline approaches. The rollback command
 in the [decision record](price-formation-decision.md) remains valid.
+
+The full suite passed 961 tests. The foundation verifier confirmed agreement
+across 25 reports, a sealed forecast holdout and unverified pilot release.
