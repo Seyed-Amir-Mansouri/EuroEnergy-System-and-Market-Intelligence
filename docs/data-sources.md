@@ -8,6 +8,8 @@ The [independent replay source register](independent-replay.md#source-evidence-a
 
 The [Nordic source extension](source-inventory.md#nordic-observations-and-national-controls) covers 17–30 August and 12–25 October 2026 UTC. The [verification report](benchmarks/source-inventory-nordic-2026.json) separates historical market inputs, settlement volumes, physical measurements and load forecasts used to check the October clock change. It preserves the [failed requests and retries](nordic-independent.md#meter-evidence-and-data-access) and excludes unavailable intervals from source comparisons.
 
+The [JAO inventory](source-inventory.md#nordic-market-constraints-and-physical-flows) separates Nordic market constraints and projection coefficients from published post-clearing results for 23–29 March, 24–30 August and 19–25 October 2026 UTC. The [meter comparison](nordic-independent.md#published-projections-and-meter-readings) retains missing coefficients and measurements separately.
+
 ## Sources used in the reference replay
 
 | Source | Inputs and geography | Resolution, delivery time and revisions | Attribution and reuse |

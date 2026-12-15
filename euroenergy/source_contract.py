@@ -14,6 +14,10 @@ from euroenergy.bidding_zones import BIDDING_ZONE_EIC
 VERSION = "euroenergy.source/1"
 PRODUCTS = {name: (unit, basis) for name, unit, basis in KINDS.values()}
 PRODUCTS.update({
+    "jao_remaining_margin": ("MW", "published_constraint"),
+    "jao_border_projection": ("MW", "published_coefficients"),
+    "jao_cleared_position": ("MW", "market_result"),
+    "jao_cleared_flow": ("MW", "market_result"),
     "esett_load": ("MW", "settlement"),
     "esett_generation": ("MW", "settlement"),
     "energinet_generation": ("MW", "settlement"),
@@ -88,6 +92,11 @@ def _validate(row):
     start, stop = (_utc(row[key]) for key in ("delivery_start_utc", "delivery_end_exclusive_utc"))
     if start >= stop:
         raise ValueError("Empty delivery window")
+    if field.startswith("jao_"):
+        from euroenergy.jao_evidence import validate
+
+        validate(row, start, stop)
+        return
     if (field.startswith(("esett_", "energinet_", "svk_"))
             or field in ENTSOE_FIELDS and ("window" in row or "overlap_check" in row)):
         from euroenergy.nordic_contract import validate

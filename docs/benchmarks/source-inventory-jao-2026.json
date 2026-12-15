@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 8497,
+  "records_sha256": "041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a",
+  "records_by_field": {
+    "actual_generation_by_type": 27,
+    "actual_load": 37,
+    "carbon_price": 6,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 64,
+    "day_ahead_price": 152,
+    "day_ahead_schedule": 176,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "fuel_price": 82,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 92,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 8119,
+  "extension": {
+    "preceding_records_sha256": "06783a1f8c1b376e750faab9fb892b22b107a639ea71e4c116116e067406230f",
+    "additional": {
+      "schema": "euroenergy.source/1",
+      "records": 378,
+      "records_sha256": "cab43af2007de18acfe0f24c11454b319209ef968f13368386da5ffccdfb54f3",
+      "records_by_field": {
+        "jao_border_projection": 84,
+        "jao_cleared_flow": 84,
+        "jao_cleared_position": 42,
+        "jao_remaining_margin": 168
+      },
+      "forecast_eligible_records": 0
+    },
+    "windows": {
+      "march": {
+        "start_utc": "2026-03-23T00:00:00+00:00",
+        "end_exclusive_utc": "2026-03-30T00:00:00+00:00",
+        "products": {
+          "domain": {
+            "batches": 56,
+            "native_quarters": 672,
+            "published_rows": 79228,
+            "usable_rows": 79228
+          },
+          "monitor": {
+            "batches": 28,
+            "native_quarters": 672,
+            "published_rows": 49728,
+            "usable_rows": 49728
+          },
+          "outcome": {
+            "batches": 28,
+            "native_quarters": 672,
+            "published_rows": 49728,
+            "usable_rows": 49728
+          },
+          "positions": {
+            "batches": 14,
+            "native_quarters": 672,
+            "published_rows": 20832,
+            "usable_rows": 20832
+          }
+        },
+        "unavailable_projections": [],
+        "records": {
+          "schema": "euroenergy.source/1",
+          "records": 126,
+          "records_sha256": "7a70c6f2276c71082d2ed08ccd8b08bb9720bf42cfc3d79287c34a91a43ac9be",
+          "records_by_field": {
+            "jao_border_projection": 28,
+            "jao_cleared_flow": 28,
+            "jao_cleared_position": 14,
+            "jao_remaining_margin": 56
+          },
+          "forecast_eligible_records": 0
+        },
+        "published_position_check": {
+          "max_flow_residual_mw": 3.000000106112566e-05,
+          "max_margin_excess_mw": 3.0000000606378308e-05,
+          "checked_constraints": 79228,
+          "checked_directional_flows": 49728
+        },
+        "meter_evidence_sha256": "89f85edb36362eeff2c4383f29902f5f7d20f1d6bb1f7cfec4c750e08d79954e",
+        "published_vs_meter_mw": {
+          "possible_quarters_across_cuts": 8064,
+          "missing_meter": 228,
+          "missing_projection": 0,
+          "both_missing": 0,
+          "quarterly": {
+            "count": 7836,
+            "mae": 139.1103798107453,
+            "bias": 29.973234211204698,
+            "rmse": 231.5744988336124
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 23.922940279761903,
+              "bias": -12.372030729166667,
+              "rmse": 30.636865891001783
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 144.79880713690477,
+              "bias": -96.31450153273809,
+              "rmse": 190.50874403059157
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 78.36428644642857,
+              "bias": -56.88878819345239,
+              "rmse": 110.33338809230644
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 71.90242354910714,
+              "bias": 29.592724465773813,
+              "rmse": 92.63062864744768
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 34.185041699404756,
+              "bias": 11.980846145833333,
+              "rmse": 41.41852175773634
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 121.09907151785713,
+              "bias": -6.089278660714278,
+              "rmse": 255.30120868191761
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 125.10413857589285,
+              "bias": 25.90867792410714,
+              "rmse": 200.6907333650954
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 82.2672797172619,
+              "bias": -3.1193068601190497,
+              "rmse": 146.42707269333204
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 165.07637065625,
+              "bias": 156.67138002827383,
+              "rmse": 190.36261956532678
+            },
+            "SE1--SE2": {
+              "count": 596,
+              "mae": 347.9328851510067,
+              "bias": 51.07113209731545,
+              "rmse": 454.8411146990884
+            },
+            "SE2--SE3": {
+              "count": 596,
+              "mae": 326.6020075335571,
+              "bias": 108.30949582214765,
+              "rmse": 421.68668314952083
+            },
+            "SE3--SE4": {
+              "count": 596,
+              "mae": 199.74842033557044,
+              "bias": 179.03180446308724,
+              "rmse": 262.89634390394764
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 132.21649358630953,
+              "bias": -61.53494986607143,
+              "rmse": 191.58624350510763
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 130.25665623511904,
+              "bias": -56.48078319940476,
+              "rmse": 190.26807991945128
+            }
+          }
+        }
+      },
+      "august": {
+        "start_utc": "2026-08-24T00:00:00+00:00",
+        "end_exclusive_utc": "2026-08-31T00:00:00+00:00",
+        "products": {
+          "domain": {
+            "batches": 56,
+            "native_quarters": 672,
+            "published_rows": 81520,
+            "usable_rows": 81520
+          },
+          "monitor": {
+            "batches": 28,
+            "native_quarters": 672,
+            "published_rows": 49728,
+            "usable_rows": 49728
+          },
+          "outcome": {
+            "batches": 28,
+            "native_quarters": 672,
+            "published_rows": 49728,
+            "usable_rows": 49728
+          },
+          "positions": {
+            "batches": 14,
+            "native_quarters": 672,
+            "published_rows": 20832,
+            "usable_rows": 20832
+          }
+        },
+        "unavailable_projections": [],
+        "records": {
+          "schema": "euroenergy.source/1",
+          "records": 126,
+          "records_sha256": "a4ac0139e322cf0c3d700c9e90693b718d6f7b4cf1c4de2d0ab7cfa2d5382147",
+          "records_by_field": {
+            "jao_border_projection": 28,
+            "jao_cleared_flow": 28,
+            "jao_cleared_position": 14,
+            "jao_remaining_margin": 56
+          },
+          "forecast_eligible_records": 0
+        },
+        "published_position_check": {
+          "max_flow_residual_mw": 4.9993996640296245e-06,
+          "max_margin_excess_mw": 2.000000063162588e-05,
+          "checked_constraints": 81520,
+          "checked_directional_flows": 49728
+        },
+        "meter_evidence_sha256": "c49a46c4a52357bbb04d79850b2670a11be85d6f3c14db6231262748788dc761",
+        "published_vs_meter_mw": {
+          "possible_quarters_across_cuts": 8064,
+          "missing_meter": 0,
+          "missing_projection": 0,
+          "both_missing": 0,
+          "quarterly": {
+            "count": 8064,
+            "mae": 95.51472431237599,
+            "bias": 25.53217820176091,
+            "rmse": 162.56909217485594
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 18.72763581547619,
+              "bias": 3.1050243333333327,
+              "rmse": 22.11697344907212
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 88.30685038541667,
+              "bias": 47.60510737053572,
+              "rmse": 111.47052947463308
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 47.0725350952381,
+              "bias": 13.873238595238096,
+              "rmse": 61.533096358645835
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 68.68958529166667,
+              "bias": -11.33271625595238,
+              "rmse": 83.99434038485902
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 28.875640586309526,
+              "bias": -12.157231583333331,
+              "rmse": 35.00958281428816
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 105.23990279761905,
+              "bias": -24.218268065476174,
+              "rmse": 222.69642575083736
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 120.17665810119048,
+              "bias": -11.47841398809526,
+              "rmse": 200.43668039601224
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 2.049122023809524,
+              "bias": -0.21055059523809525,
+              "rmse": 11.473098173398002
+            },
+            "NO2--NO5": {
+              "count": 672,
+              "mae": 129.35944291666667,
+              "bias": 122.48458198809524,
+              "rmse": 153.01295890436967
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 168.99234343749998,
+              "bias": 61.0978234970238,
+              "rmse": 218.96942901691878
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 219.18778444940472,
+              "bias": 1.667619241071439,
+              "rmse": 298.05282005493774
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 149.49919084821425,
+              "bias": 115.94992388392859,
+              "rmse": 205.10090786328712
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 145.21411251488092,
+              "bias": 16.85467433035714,
+              "rmse": 190.83450416720203
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 145.13077918154764,
+              "bias": 20.155864806547616,
+              "rmse": 190.90658723846195
+            }
+          }
+        }
+      },
+      "october": {
+        "start_utc": "2026-10-19T00:00:00+00:00",
+        "end_exclusive_utc": "2026-10-26T00:00:00+00:00",
+        "products": {
+          "domain": {
+            "batches": 56,
+            "native_quarters": 672,
+            "published_rows": 71092,
+            "usable_rows": 71092
+          },
+          "monitor": {
+            "batches": 28,
+            "native_quarters": 672,
+            "published_rows": 49728,
+            "usable_rows": 48648
+          },
+          "outcome": {
+            "batches": 28,
+            "native_quarters": 672,
+            "published_rows": 49728,
+            "usable_rows": 48648
+          },
+          "positions": {
+            "batches": 14,
+            "native_quarters": 672,
+            "published_rows": 20832,
+            "usable_rows": 20832
+          }
+        },
+        "unavailable_projections": [
+          {
+            "border": "NO2--NO5",
+            "start": "2026-10-19T07:00:00+00:00",
+            "end_exclusive": "2026-10-24T22:00:00+00:00",
+            "quarters": 540,
+            "reason": "JAO OUT on both directions. No published transfer factors. Projection unavailable."
+          }
+        ],
+        "records": {
+          "schema": "euroenergy.source/1",
+          "records": 126,
+          "records_sha256": "ce0341d089b9dc523c4424ce253021d72cc75a14aa39ea79a6b594ac6fc0f3ad",
+          "records_by_field": {
+            "jao_border_projection": 28,
+            "jao_cleared_flow": 28,
+            "jao_cleared_position": 14,
+            "jao_remaining_margin": 56
+          },
+          "forecast_eligible_records": 0
+        },
+        "published_position_check": {
+          "max_flow_residual_mw": 4.999300131203199e-06,
+          "max_margin_excess_mw": 1.5054900131872273e-05,
+          "checked_constraints": 71092,
+          "checked_directional_flows": 48648
+        },
+        "meter_evidence_sha256": "50150355ec45e1e0c6177ca9040bd1c6cf8969c4b3532f9f6df81675285a3461",
+        "published_vs_meter_mw": {
+          "possible_quarters_across_cuts": 8064,
+          "missing_meter": 0,
+          "missing_projection": 540,
+          "both_missing": 0,
+          "quarterly": {
+            "count": 7524,
+            "mae": 100.0010432383041,
+            "bias": 21.72833741002127,
+            "rmse": 166.30592898765204
+          },
+          "cuts": {
+            "FI--NO4": {
+              "count": 672,
+              "mae": 9.486658229166666,
+              "bias": 0.03747328869047535,
+              "rmse": 12.635170863660484
+            },
+            "NO1--SE3": {
+              "count": 672,
+              "mae": 74.03233455654762,
+              "bias": 40.49823767857143,
+              "rmse": 94.88451849848978
+            },
+            "NO3--SE2": {
+              "count": 672,
+              "mae": 65.13989385267857,
+              "bias": 27.608367977678572,
+              "rmse": 81.56951143412515
+            },
+            "NO4--SE1": {
+              "count": 672,
+              "mae": 95.3208785952381,
+              "bias": -87.0645475,
+              "rmse": 113.75028844200385
+            },
+            "NO4--SE2": {
+              "count": 672,
+              "mae": 56.31011752678571,
+              "bias": 53.44500380059524,
+              "rmse": 65.81713434610215
+            },
+            "DE-LU--NO2": {
+              "count": 672,
+              "mae": 137.54198017857146,
+              "bias": 14.349477589285723,
+              "rmse": 246.2384220673116
+            },
+            "DK1--NO2": {
+              "count": 672,
+              "mae": 166.61706321428568,
+              "bias": 43.957226255952364,
+              "rmse": 250.89649114723252
+            },
+            "NL--NO2": {
+              "count": 672,
+              "mae": 0.0,
+              "bias": 0.0,
+              "rmse": 0.0
+            },
+            "NO2--NO5": {
+              "count": 132,
+              "mae": 64.72833,
+              "bias": 54.25601965151515,
+              "rmse": 83.64893771610382
+            },
+            "SE1--SE2": {
+              "count": 672,
+              "mae": 221.16945160714286,
+              "bias": 74.58491821428572,
+              "rmse": 276.36429910312813
+            },
+            "SE2--SE3": {
+              "count": 672,
+              "mae": 152.43829247023808,
+              "bias": -29.16266449404762,
+              "rmse": 191.83839269085104
+            },
+            "SE3--SE4": {
+              "count": 672,
+              "mae": 128.8833740625,
+              "bias": 94.36885254464286,
+              "rmse": 196.07056301762904
+            }
+          },
+          "great_belt": {
+            "west_mw": {
+              "count": 168,
+              "mae": 192.03422206845238,
+              "bias": 145.36732534226192,
+              "rmse": 267.9877825918062
+            },
+            "east_mw": {
+              "count": 168,
+              "mae": 193.9236158779762,
+              "bias": 148.82149200892857,
+              "rmse": 270.08959788512215
+            }
+          }
+        }
+      }
+    },
+    "scope": "Published JAO flows compared with meters. No market simulation or October model score."
+  },
+  "entsoe": {
+    "documents": 555,
+    "unique_delivery_scopes": 531,
+    "canonical_records_sha256": "98531858b5fa4916cff5b06b9e9b29d38fbfa31621804a3c004f85d70c5207ec"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

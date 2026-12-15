@@ -122,6 +122,20 @@ foreach ($window in 'august','october') {
 python -m euroenergy.nordic_domain_audit --output outputs/data-foundation/nordic-independent-2026/jao-check.json
 ```
 
+## Published projections and meter readings
+
+The [three-week source comparison](benchmarks/source-inventory-jao-2026.json) uses JAO’s published net positions and border flows. Applying the published coefficients and offsets to the net positions reproduced every available direction within 0.000031 MW. That checks the arithmetic and sign conventions. The following comparison with physical meters shows how much discrepancy remains even with the published market results.
+
+| Week in 2026, UTC | Constraints checked | Published directions checked | Meter comparisons across 12 cuts | MAE in MW | Great Belt west / east MAE in MW |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 23–29 March | 79,228 | 49,728 | 7,836 | 139.11 | 132.22 / 130.26 |
+| 24–30 August | 81,520 | 49,728 | 8,064 | 95.51 | 145.21 / 145.13 |
+| 19–25 October | 71,092 | 48,648 | 7,524 | 100.00 | 192.03 / 193.92 |
+
+March lacks 76 meter readings on each of three Swedish cuts. October has all 8,064 meter readings. The 540 unavailable NO2–NO5 projections leave only 132 comparable quarters on that link. Both series omit the unmatched quarters from the error calculation. Each Great Belt terminal has 168 hours per week and a separate comparison against four-quarter means. The quarterly MAE excludes those hourly readings.
+
+The largest mean absolute discrepancy was on SE1–SE2 in March and October and SE2–SE3 in August. Differences in coverage limit comparisons across weeks. This check provides no October EuroEnergy dispatch or price score and changes no model settings. [Reproduction commands](source-inventory.md#reproduction)
+
 ## Reproduce the comparison
 
 Use the fresh acquisition commands below only for missing sources. Keep each complete capture intact. The original source receipts remain necessary for exact reproduction. Commands assume the network, dated registries, JAO, Italian workbooks and A44/A31 archives above are available. The archive scripts use the UTC bounds from the plan.

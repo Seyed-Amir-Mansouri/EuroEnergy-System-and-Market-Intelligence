@@ -36,6 +36,19 @@ The [August and October inventory](benchmarks/source-inventory-nordic-2026.json)
 
 Across all extensions the ENTSO-E inventory now counts **555 documents and 531 distinct delivery scopes**. Repeated schedule captures contribute one set of intervals. Distinct scopes can cover the same time for different uses. The [national comparison](nordic-independent.md#native-observations-and-grid-assignments) checks each underlying manifest and reconstructs the bus assignments for 18 market areas. It records missing intervals, failed requests and the hashes of the files that were available. None of the 8,119 records establishes eligibility for day-ahead prediction.
 
+## Nordic market constraints and physical flows
+
+The [JAO extension](benchmarks/source-inventory-jao-2026.json) adds 378 batches to the 8,119 preceding records and preserves their order. The three delivery weeks are 23–29 March, 24–30 August and 19–25 October 2026 UTC. Each has 672 quarters. These four products have separate uses.
+
+| JAO product | Batches per week | Permitted use |
+| --- | ---: | --- |
+| Nonredundant constraints | 56 | Historical market clearing with remaining available margins in MW and dimensionless power transfer distribution factors |
+| Border monitors | 28 | Projecting flows from net positions using the published coefficients and offsets |
+| Post-clearing net positions | 14 | Checking signs, identities and margins across 12 real zones and 19 virtual coordinates |
+| Post-clearing border flows | 28 | Comparing the projected flows with published market results and separate physical measurements |
+
+The audit loads the first two products before opening either post-clearing product. It checks each request and response, the 31 coordinates, both directions on 37 monitors and the number of usable observations. Unavailable coefficients and corresponding flows remain missing. Each batch retains its last modification and retrieval timestamps. Neither establishes the complete revision history. The [meter check](nordic-independent.md#published-projections-and-meter-readings) uses no simulated market case.
+
 ## Development boundary
 
 Weather and outage delivery starts at 00:00 Berlin time on 1 January 2026 and stops before 00:00 on 13 April. The 29 March transition contains 92 quarters. The prior day's 11:00 Berlin cutoff is a development convention. The archive's legacy GFS publication column repeats HTTP Last-Modified. The common schema retains that timestamp only as an availability proxy. Original publication remains unknown.
@@ -133,4 +146,11 @@ python -m euroenergy.nordic_inventory --original "$base/nuclear" --expanded "$ba
 python -m pytest -q tests/test_market_evidence.py tests/test_nordic_inventory.py
 ```
 
-The combined records digest is `06783a1f8c1b376e750faab9fb892b22b107a639ea71e4c116116e067406230f`. The national file checks and grid crosswalks are supporting evidence. The common schema still lacks individual records for many national imports, JAO flow-based inputs, historical commodity transactions and some physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits.
+The combined records digest through the settlement and meter extension is `06783a1f8c1b376e750faab9fb892b22b107a639ea71e4c116116e067406230f`. Use that inventory as the input for the three archived JAO weeks. The command verifies the existing records against the checked-in report, carries forward the original weather and planning files, and writes the combined inventory and a compact `verified.json` in a fresh directory.
+
+```powershell
+python -m euroenergy.jao_inventory --original "$base/nordic" --output "$base/jao"
+python -m pytest -q tests/test_jao_inventory.py
+```
+
+The resulting **8,497 records** have digest `041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a`. The national file checks and grid crosswalks are supporting evidence. The common schema still lacks individual records for many national imports, historical commodity transactions and some physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits.
