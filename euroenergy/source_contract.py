@@ -9,10 +9,12 @@ import pandas as pd
 
 from euroenergy.entsoe_evidence import KINDS, _utc, validate_delivery
 from euroenergy.bidding_zones import BIDDING_ZONE_EIC
+from euroenergy import national_contract
 
 
 VERSION = "euroenergy.source/1"
 PRODUCTS = {name: (unit, basis) for name, unit, basis in KINDS.values()}
+PRODUCTS.update(national_contract.FIELDS)
 PRODUCTS.update({
     "jao_remaining_margin": ("MW", "published_constraint"),
     "jao_border_projection": ("MW", "published_coefficients"),
@@ -92,6 +94,9 @@ def _validate(row):
     start, stop = (_utc(row[key]) for key in ("delivery_start_utc", "delivery_end_exclusive_utc"))
     if start >= stop:
         raise ValueError("Empty delivery window")
+    if field in national_contract.FIELDS:
+        national_contract.validate(row, start, stop)
+        return
     if field.startswith("jao_"):
         from euroenergy.jao_evidence import validate
 
@@ -152,6 +157,19 @@ def _validate(row):
         return
     if field in ENTSOE_FIELDS:
         validate_delivery(row, start, stop)
+        if "national_period" in row or row.get("purpose") == "cross_reporter_check":
+            from euroenergy.german_swedish_exchange import EXISTING, LINK, RECEIPTS
+            from euroenergy.national_periods import clock
+
+            name = row.get("national_period")
+            panel = clock(name)
+            if (start != panel[0] or stop != panel[-1]+pd.Timedelta(minutes=15)
+                    or row.get("purpose") != "cross_reporter_check" or row["usage"] != "validation_only"
+                    or row["dataset"] not in ("A11", "A09") or name in EXISTING and row["dataset"] == "A09"
+                    or set(row["areas"]) != set(LINK) or row["receipt_sha256"] != RECEIPTS[name]
+                    or row["native_minutes"] != 15 or _utc(row["retrieved_utc"]) < stop
+                    or not re.fullmatch("[0-9a-f]{64}", row.get("normalized_mw_sha256", ""))):
+                raise ValueError("Invalid DE-LU and SE4 verification scope")
         if (row["usage"] not in {"historical_reconstruction", "validation_only"}
                 or row["availability_basis"] != "retrospective_capture" or not row["document_revision"]
                 or KINDS[row["dataset"]][0] != field or [BIDDING_ZONE_EIC[a] for a in row["areas"]] != row["eic"]

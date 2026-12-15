@@ -10,11 +10,10 @@ import pandas as pd
 from euroenergy.british_settlement import demand_series, generation_versions
 from euroenergy.entsoe_evidence import _values_digest
 from euroenergy.history import GB_FUELS, _gb_history
-from euroenergy.nordic_plan import INHERITED_PLAN, read_nordic_plan
+from euroenergy.national_periods import periods
 from euroenergy.replay_archive import verify_replay_sources
 from euroenergy.source_contract import digest
 from euroenergy.sources import market_folder
-from euroenergy.validation_plan import read_plan
 
 
 # Digest of UTC bounds, column names and 67,200 input values before UTC version selection.
@@ -22,11 +21,8 @@ BASELINE = "6fa38e852b24f39b76fbec3ceac67b61695729e09a1d350af769fcbd6855ff49"
 
 
 def audit(root):
-    periods = {"march": {"calibration_start": "2026-03-16T00:00Z", "end_exclusive": "2026-03-30T00:00Z"}}
-    periods.update({k: v for k, v in read_plan(INHERITED_PLAN)["windows"].items() if v["role"] == "independent"})
-    periods.update(read_nordic_plan()["windows"])
     reports, inputs = {}, {}
-    for window, span in periods.items():
+    for window, span in periods(chronological=False).items():
         start, stop = span["calibration_start"], span["end_exclusive"]
         clock = pd.date_range(start, stop, freq="15min", inclusive="left")
         folder = market_folder(root, start, stop)

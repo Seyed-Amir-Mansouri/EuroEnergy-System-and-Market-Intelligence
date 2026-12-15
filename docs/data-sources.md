@@ -1,5 +1,7 @@
 # Replay data sources
 
+The [national inventory](source-inventory.md#national-observations-and-trade) compares five archives of Energy-Charts, NESO and Elexon data with the replay inputs. The [machine-readable report](benchmarks/source-inventory-national-2026.json) preserves missing files and dates, coverage by series type, restrictions on reuse and differences between bilateral reports, schedules and meters.
+
 The [cross-source inventory](source-inventory.md) connects the historical ENTSO-E records to development weather and outage evidence and six planning years of demand, renewable availability, storage and commodity inputs. Its [machine-readable report](benchmarks/source-inventory-2026.json) lists unresolved resource profiles and energy stocks without eligible generating capacity.
 
 The [ENTSO-E delivery evidence inventory](swedish-demand.md#interface-and-scope) covers A65 and A75 actuals, A09 schedules, A11 meters, A44 prices and A31 offered capacity for the listed historical comparisons. It reconciles overlapping captures and keeps incomplete meter data separate from complete market inputs. The [planning registry](planning-bridge.md) and [NVE stock audit](norwegian-reserve-geography.md) document the planning sources and the corrected NO5 assignment.

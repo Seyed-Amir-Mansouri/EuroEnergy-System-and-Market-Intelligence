@@ -1,0 +1,2448 @@
+{
+  "schema_version": 1,
+  "schema": "euroenergy.source/1",
+  "records": 11556,
+  "records_sha256": "0a5cc77a2880b25a226a5a0b0b80e42d007a7142c99ee071f43f9fb8d9a3fcfc",
+  "records_by_field": {
+    "actual_generation_by_type": 27,
+    "actual_load": 37,
+    "carbon_price": 6,
+    "country_bilateral_import": 750,
+    "country_generation": 1589,
+    "country_load": 170,
+    "country_reported_trade": 165,
+    "country_storage_withdrawal": 110,
+    "country_total_import": 170,
+    "day_ahead_load_forecast": 7,
+    "day_ahead_offered_capacity": 64,
+    "day_ahead_price": 152,
+    "day_ahead_schedule": 180,
+    "energinet_end_flow": 4,
+    "energinet_generation": 8,
+    "energinet_gross_consumption": 8,
+    "energy_charts_non_euro_price": 1,
+    "energy_charts_price": 40,
+    "esett_generation": 12,
+    "esett_load": 12,
+    "fuel_price": 82,
+    "gb_interconnector": 50,
+    "gfs_shortwave_w_per_m2": 102,
+    "gfs_temperature_c": 102,
+    "gfs_wind_speed_cubed": 102,
+    "jao_border_projection": 84,
+    "jao_cleared_flow": 84,
+    "jao_cleared_position": 42,
+    "jao_remaining_margin": 168,
+    "metered_physical_flow": 102,
+    "outage_available_capacity": 6102,
+    "planning_demand": 6,
+    "renewable_capacity_factor": 6,
+    "rte_bioenergies": 110,
+    "rte_consommation": 110,
+    "rte_ech_physiques": 110,
+    "rte_eolien": 110,
+    "rte_hydraulique": 110,
+    "rte_nucleaire": 110,
+    "rte_pompage": 110,
+    "rte_solaire": 110,
+    "rte_thermique": 110,
+    "storage_charge": 6,
+    "storage_discharge": 4,
+    "storage_energy": 6,
+    "svk_physical_flow": 6
+  },
+  "forecast_eligible_records": 0,
+  "unchanged_records": 8497,
+  "extension": {
+    "additional": {
+      "schema": "euroenergy.source/1",
+      "records": 3059,
+      "records_sha256": "a9981c770622c4619c88c99f82fce2574e5d60582247d3f9dc4e57d44a490c98",
+      "records_by_field": {
+        "country_bilateral_import": 750,
+        "country_generation": 1589,
+        "country_load": 170,
+        "country_reported_trade": 165,
+        "country_storage_withdrawal": 110,
+        "country_total_import": 170,
+        "day_ahead_schedule": 4,
+        "energy_charts_non_euro_price": 1,
+        "energy_charts_price": 40,
+        "gb_interconnector": 50,
+        "metered_physical_flow": 10
+      },
+      "forecast_eligible_records": 0
+    },
+    "windows": {
+      "march": {
+        "calibration_start": "2026-03-16T00:00Z",
+        "start": "2026-03-23T00:00Z",
+        "end_exclusive": "2026-03-30T00:00Z",
+        "manifest_sha256": "db90bc7241e4e6e9ba7d5f617006a7dc682e63c70ef7088ec009d1b186d2556a",
+        "available_files_excluding_grid": 110,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "price/AL.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "AL"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "price/BA.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "BA"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "BA",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "price/GB.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "GB"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "GB",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "price/GR.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "GR"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "GR",
+            "issue": "HTTP 429"
+          },
+          {
+            "source_id": "price/IT-Sicily.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "IT-Sicily"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "IT-Sicily",
+            "issue": "HTTP 429"
+          },
+          {
+            "source_id": "price/MD.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "MD"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "MD",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "price/MK.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "MK"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "MK",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "price/XK.json",
+            "dataset": "bidding_zone_day_ahead_price",
+            "url": "https://api.energy-charts.info/price",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "bzn": "XK"
+            },
+            "unit": "EUR/MWh",
+            "status": "unavailable",
+            "geography": "XK",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-03-16T00:00Z",
+              "end": "2026-03-30T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 640,
+          "records_sha256": "5600839d24766a3ed663ac06894125d49eece516f902b9358c321b2d88ce4b4b",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 318,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 18,
+            "country_total_import": 34,
+            "energy_charts_non_euro_price": 1,
+            "energy_charts_price": 40,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 295,
+            "native_intervals": 311440,
+            "covered_quarters": 423619,
+            "absent_timestamp": 0,
+            "null_value": 3728,
+            "partial": 23
+          },
+          "country_load": {
+            "complete": 30,
+            "native_intervals": 30232,
+            "covered_quarters": 45664,
+            "absent_timestamp": 0,
+            "null_value": 8,
+            "partial": 4
+          },
+          "country_reported_trade": {
+            "complete": 33,
+            "native_intervals": 29568,
+            "covered_quarters": 44352,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_storage_withdrawal": {
+            "complete": 16,
+            "native_intervals": 18840,
+            "covered_quarters": 22536,
+            "absent_timestamp": 0,
+            "null_value": 1656,
+            "partial": 2
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "energy_charts_non_euro_price": {
+            "complete": 1,
+            "native_intervals": 1344,
+            "covered_quarters": 1344,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "energy_charts_price": {
+            "complete": 40,
+            "native_intervals": 52752,
+            "covered_quarters": 53760,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 597,
+          "CC-BY-4.0": 15,
+          "private_and_internal_only": 26
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 2,
+          "records_sha256": "e315ea47180903dfa95fe28a1473359a6bca6366530058bedb195af3aa4cb9b5",
+          "records_by_field": {
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 3.0,
+          "reciprocal_disagreements": {
+            "DE--SE": {
+              "quarters": 199,
+              "max_absolute_mw": 204.0,
+              "intervals": [
+                [
+                  "2026-03-16T10:15:00+00:00",
+                  "2026-03-16T10:45:00+00:00"
+                ],
+                [
+                  "2026-03-16T11:00:00+00:00",
+                  "2026-03-16T12:30:00+00:00"
+                ],
+                [
+                  "2026-03-16T12:45:00+00:00",
+                  "2026-03-16T13:00:00+00:00"
+                ],
+                [
+                  "2026-03-17T06:00:00+00:00",
+                  "2026-03-17T06:15:00+00:00"
+                ],
+                [
+                  "2026-03-18T09:15:00+00:00",
+                  "2026-03-18T14:15:00+00:00"
+                ],
+                [
+                  "2026-03-19T09:15:00+00:00",
+                  "2026-03-19T13:30:00+00:00"
+                ],
+                [
+                  "2026-03-19T16:30:00+00:00",
+                  "2026-03-19T16:45:00+00:00"
+                ],
+                [
+                  "2026-03-20T05:00:00+00:00",
+                  "2026-03-20T05:15:00+00:00"
+                ],
+                [
+                  "2026-03-20T06:00:00+00:00",
+                  "2026-03-20T07:00:00+00:00"
+                ],
+                [
+                  "2026-03-20T07:15:00+00:00",
+                  "2026-03-20T08:00:00+00:00"
+                ],
+                [
+                  "2026-03-22T08:30:00+00:00",
+                  "2026-03-22T14:30:00+00:00"
+                ],
+                [
+                  "2026-03-24T09:45:00+00:00",
+                  "2026-03-24T14:15:00+00:00"
+                ],
+                [
+                  "2026-03-24T23:15:00+00:00",
+                  "2026-03-25T00:00:00+00:00"
+                ],
+                [
+                  "2026-03-25T00:15:00+00:00",
+                  "2026-03-25T06:00:00+00:00"
+                ],
+                [
+                  "2026-03-25T06:15:00+00:00",
+                  "2026-03-25T15:00:00+00:00"
+                ],
+                [
+                  "2026-03-26T11:00:00+00:00",
+                  "2026-03-26T13:45:00+00:00"
+                ],
+                [
+                  "2026-03-28T10:00:00+00:00",
+                  "2026-03-28T10:15:00+00:00"
+                ],
+                [
+                  "2026-03-28T10:45:00+00:00",
+                  "2026-03-28T11:45:00+00:00"
+                ],
+                [
+                  "2026-03-28T12:45:00+00:00",
+                  "2026-03-28T13:00:00+00:00"
+                ],
+                [
+                  "2026-03-29T10:15:00+00:00",
+                  "2026-03-29T15:15:00+00:00"
+                ],
+                [
+                  "2026-03-29T23:15:00+00:00",
+                  "2026-03-30T00:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "021445a316e8facaa8629998b21d69c2b1baac88eb90d88bc12a395ef32b93e3",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 80,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 80
+              },
+              "nonzero_quarters": {
+                "A09": 526,
+                "A11": 570,
+                "DE": 522,
+                "SE": 442
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 22.473214,
+                "mean_mw": 22.473214,
+                "max_absolute_mw": 204.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.709821,
+                "mean_mw": -0.525298,
+                "max_absolute_mw": 22.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 23.144345,
+                "mean_mw": -22.998512,
+                "max_absolute_mw": 209.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 5.677265,
+                "mean_mw": 2.01733,
+                "max_absolute_mw": 61.874783
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 5.110301,
+                "mean_mw": 1.492032,
+                "max_absolute_mw": 61.874783
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 26.193031,
+                "mean_mw": -20.981182,
+                "max_absolute_mw": 203.216217
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 119,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 119
+              },
+              "nonzero_quarters": {
+                "A09": 624,
+                "A11": 651,
+                "DE": 621,
+                "SE": 502
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 34.014881,
+                "mean_mw": 34.014881,
+                "max_absolute_mw": 204.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.986607,
+                "mean_mw": -0.915179,
+                "max_absolute_mw": 21.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 34.956845,
+                "mean_mw": -34.93006,
+                "max_absolute_mw": 209.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 5.323922,
+                "mean_mw": 2.079091,
+                "max_absolute_mw": 71.524355
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 4.423625,
+                "mean_mw": 1.163912,
+                "max_absolute_mw": 71.524355
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 36.98909,
+                "mean_mw": -32.850969,
+                "max_absolute_mw": 203.227234
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22824,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "GR": {
+              "calibration_missing": 0,
+              "evaluation_missing": 4,
+              "interpolable_evaluation": 4,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-03-29T01:00:00+00:00",
+                  "2026-03-29T02:00:00+00:00"
+                ]
+              ]
+            },
+            "MD": {
+              "calibration_missing": 0,
+              "evaluation_missing": 12,
+              "interpolable_evaluation": 12,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-03-25T11:00:00+00:00",
+                  "2026-03-25T14:00:00+00:00"
+                ]
+              ]
+            },
+            "RS": {
+              "calibration_missing": 0,
+              "evaluation_missing": 8,
+              "interpolable_evaluation": 8,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-03-29T00:00:00+00:00",
+                  "2026-03-29T02:00:00+00:00"
+                ]
+              ]
+            },
+            "SK": {
+              "calibration_missing": 8,
+              "evaluation_missing": 0,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-03-17T15:00:00+00:00",
+                  "2026-03-17T17:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 45341.075,
+            "EE/Fossil oil shale": 2970.525,
+            "EE/Other renewables": 20.3,
+            "ES/Other renewables": 11495.0,
+            "FI/Fossil peat": 19921.1,
+            "FI/Other renewables": 3303.125,
+            "HR/Other renewables": 5500.4,
+            "HU/Other renewables": 2359.075,
+            "IE/Fossil peat": 4402.55,
+            "NO/Other renewables": 8404.775,
+            "PL/Other renewables": 11592.75,
+            "SK/Other renewables": 8628.0
+          },
+          "unmapped_generation_missing_quarters": {
+            "EE/Fossil oil shale": 8,
+            "EE/Other renewables": 8
+          },
+          "observed_unmapped_mwh": 123938.675,
+          "energy_charts_euro_price_series": 40,
+          "rejected_currency": {
+            "UA-IPS": "UAH / MWh"
+          }
+        }
+      },
+      "july": {
+        "calibration_start": "2026-06-29T00:00Z",
+        "start": "2026-07-06T00:00Z",
+        "end_exclusive": "2026-07-13T00:00Z",
+        "manifest_sha256": "c280d486e23751964e5d00ea72c18484d0be13e8bb03aa99c94f6425a5b67a2a",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-06-29T00:00Z",
+              "end": "2026-07-13T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-06-29T00:00Z",
+              "end": "2026-07-13T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-06-29T00:00Z",
+              "end": "2026-07-13T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 603,
+          "records_sha256": "b7f71f19123954d7d0f7ef196d00a8e3a93cc144dd3512c3bc69bb29c92f5957",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 316,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 22,
+            "country_total_import": 34,
+            "day_ahead_schedule": 2,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 281,
+            "native_intervals": 305869,
+            "covered_quarters": 416679,
+            "absent_timestamp": 225,
+            "null_value": 4706,
+            "partial": 35
+          },
+          "country_load": {
+            "complete": 32,
+            "native_intervals": 30135,
+            "covered_quarters": 45276,
+            "absent_timestamp": 45,
+            "null_value": 60,
+            "partial": 2
+          },
+          "country_reported_trade": {
+            "complete": 32,
+            "native_intervals": 29523,
+            "covered_quarters": 44172,
+            "absent_timestamp": 45,
+            "null_value": 0,
+            "partial": 1
+          },
+          "country_storage_withdrawal": {
+            "complete": 17,
+            "native_intervals": 21185,
+            "covered_quarters": 26892,
+            "absent_timestamp": 0,
+            "null_value": 2671,
+            "partial": 5
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 599
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 4,
+          "records_sha256": "4fe57a7d4f05bd6892695da477fa1dccfde578ef0332dfafd88b90bd4001e34f",
+          "records_by_field": {
+            "day_ahead_schedule": 2,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 3.0,
+          "reciprocal_disagreements": {},
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 4995
+          },
+          "total_differences_over_half_mw": [
+            {
+              "country": "BE",
+              "start_utc": "2026-06-30T21:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": -201.4
+            },
+            {
+              "country": "BG",
+              "start_utc": "2026-06-30T20:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": -204.5
+            },
+            {
+              "country": "CH",
+              "start_utc": "2026-06-30T21:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": -69.1
+            },
+            {
+              "country": "GR",
+              "start_utc": "2026-06-30T20:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": 27.65
+            },
+            {
+              "country": "LV",
+              "start_utc": "2026-06-30T20:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": -4.25
+            },
+            {
+              "country": "PT",
+              "start_utc": "2026-06-30T22:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": 75.3
+            },
+            {
+              "country": "SI",
+              "start_utc": "2026-06-30T21:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": 2.65
+            },
+            {
+              "country": "SK",
+              "start_utc": "2026-06-30T21:00:00+00:00",
+              "minutes": 60,
+              "public_power_minus_cbet_mw": 95.9
+            }
+          ],
+          "importer_series": 76,
+          "importer_sha256": "ef54fd8dc6e8d88f1fc4650ff3222c168e48e0d870103054c05903d2efcbd738",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 11,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.074,
+                "mean_mw": -0.074,
+                "max_absolute_mw": 5.376
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.074,
+                "mean_mw": -0.074,
+                "max_absolute_mw": 5.376
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.074,
+                "mean_mw": -0.074,
+                "max_absolute_mw": 5.376
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 0,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22848,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "BA": {
+              "calibration_missing": 104,
+              "evaluation_missing": 0,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-07-03T09:00:00+00:00",
+                  "2026-07-03T22:00:00+00:00"
+                ],
+                [
+                  "2026-07-04T09:00:00+00:00",
+                  "2026-07-04T22:00:00+00:00"
+                ]
+              ]
+            },
+            "MD": {
+              "calibration_missing": 316,
+              "evaluation_missing": 0,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-06-29T00:00:00+00:00",
+                  "2026-07-02T07:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 43909.475,
+            "EE/Fossil oil shale": 1508.9,
+            "EE/Other renewables": 1.125,
+            "ES/Other renewables": 10921.0,
+            "FI/Fossil peat": 6.375,
+            "FI/Other renewables": 7.2,
+            "HR/Other renewables": 5204.2,
+            "HU/Other renewables": 2510.025,
+            "IE/Fossil peat": 0.0,
+            "NO/Other renewables": 8953.375,
+            "PL/Other renewables": 9930.5,
+            "SI/Other renewables": 1810.9,
+            "SK/Other renewables": 8010.5
+          },
+          "unmapped_generation_missing_quarters": {
+            "IE/Fossil peat": 4,
+            "SK/Other renewables": 4
+          },
+          "observed_unmapped_mwh": 92773.575,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      },
+      "august": {
+        "calibration_start": "2026-08-17T00:00Z",
+        "start": "2026-08-24T00:00Z",
+        "end_exclusive": "2026-08-31T00:00Z",
+        "manifest_sha256": "4781f2c703111eaae89d3c90575ace6edbdf5453296b91ab1c20973d08d607c9",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-08-17T00:00Z",
+              "end": "2026-08-31T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-08-17T00:00Z",
+              "end": "2026-08-31T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-08-17T00:00Z",
+              "end": "2026-08-31T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 599,
+          "records_sha256": "39cf8ef0a239eae30857204296829b336c8374583ca5e2ab233f24f2813f0eeb",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 314,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 22,
+            "country_total_import": 34,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 304,
+            "native_intervals": 307471,
+            "covered_quarters": 419689,
+            "absent_timestamp": 0,
+            "null_value": 2321,
+            "partial": 10
+          },
+          "country_load": {
+            "complete": 33,
+            "native_intervals": 30239,
+            "covered_quarters": 45695,
+            "absent_timestamp": 0,
+            "null_value": 1,
+            "partial": 1
+          },
+          "country_reported_trade": {
+            "complete": 33,
+            "native_intervals": 29568,
+            "covered_quarters": 44352,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_storage_withdrawal": {
+            "complete": 18,
+            "native_intervals": 21720,
+            "covered_quarters": 27429,
+            "absent_timestamp": 0,
+            "null_value": 2136,
+            "partial": 4
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 597
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 2,
+          "records_sha256": "4770003fdc252ce2b5f771a99f972926cd84ae814649baa4dd8a7d359ed8df7e",
+          "records_by_field": {
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 3.0,
+          "reciprocal_disagreements": {},
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "db5a42e13d5582cb0383c48e353a785747cf6ac2bfc3e9450f3ab61eefc486f3",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 0,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 0,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 0
+              },
+              "nonzero_quarters": {
+                "A09": 0,
+                "A11": 0,
+                "DE": 0,
+                "SE": 0
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 0.0,
+                "mean_mw": 0.0,
+                "max_absolute_mw": 0.0
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22847,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "EE": {
+              "calibration_missing": 0,
+              "evaluation_missing": 1,
+              "interpolable_evaluation": 1,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-08-28T16:00:00+00:00",
+                  "2026-08-28T16:15:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 44067.7,
+            "EE/Fossil oil shale": 17431.075,
+            "EE/Other renewables": 1.2,
+            "ES/Other renewables": 11534.0,
+            "FI/Fossil peat": 217.975,
+            "FI/Other renewables": 5721.525,
+            "HR/Other renewables": 5125.2,
+            "HU/Other renewables": 2500.2,
+            "IE/Fossil peat": 6279.8,
+            "NO/Other renewables": 13417.325,
+            "PL/Other renewables": 9284.85,
+            "SI/Other renewables": 1145.9,
+            "SK/Other renewables": 7313.5
+          },
+          "unmapped_generation_missing_quarters": {},
+          "observed_unmapped_mwh": 124040.25,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      },
+      "october": {
+        "calibration_start": "2026-10-12T00:00Z",
+        "start": "2026-10-19T00:00Z",
+        "end_exclusive": "2026-10-26T00:00Z",
+        "manifest_sha256": "b8c7b647995c2d4419c437b8d5d4caba3404d44711ec9a934d49298a78c1fd61",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-10-12T00:00Z",
+              "end": "2026-10-26T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-10-12T00:00Z",
+              "end": "2026-10-26T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-10-12T00:00Z",
+              "end": "2026-10-26T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 606,
+          "records_sha256": "69b460497679e381474804d30c9198239af39ef6fd48318e5c0e3139dc3dd121",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 319,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 24,
+            "country_total_import": 34,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 276,
+            "native_intervals": 308242,
+            "covered_quarters": 424762,
+            "absent_timestamp": 0,
+            "null_value": 3566,
+            "partial": 43
+          },
+          "country_load": {
+            "complete": 29,
+            "native_intervals": 30173,
+            "covered_quarters": 45546,
+            "absent_timestamp": 0,
+            "null_value": 67,
+            "partial": 5
+          },
+          "country_reported_trade": {
+            "complete": 32,
+            "native_intervals": 29544,
+            "covered_quarters": 44304,
+            "absent_timestamp": 0,
+            "null_value": 24,
+            "partial": 1
+          },
+          "country_storage_withdrawal": {
+            "complete": 17,
+            "native_intervals": 22760,
+            "covered_quarters": 29432,
+            "absent_timestamp": 0,
+            "null_value": 2776,
+            "partial": 7
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 604
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 2,
+          "records_sha256": "e23f1e8b2911cd77768a9fff72aa73ae0621ee3f24f135699dfd300856880c29",
+          "records_by_field": {
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 2.0,
+          "reciprocal_disagreements": {
+            "DE--SE": {
+              "quarters": 621,
+              "max_absolute_mw": 420.0,
+              "intervals": [
+                [
+                  "2026-10-12T07:00:00+00:00",
+                  "2026-10-12T07:15:00+00:00"
+                ],
+                [
+                  "2026-10-12T22:00:00+00:00",
+                  "2026-10-13T10:00:00+00:00"
+                ],
+                [
+                  "2026-10-13T10:30:00+00:00",
+                  "2026-10-13T11:00:00+00:00"
+                ],
+                [
+                  "2026-10-13T11:15:00+00:00",
+                  "2026-10-13T12:00:00+00:00"
+                ],
+                [
+                  "2026-10-13T12:15:00+00:00",
+                  "2026-10-13T17:00:00+00:00"
+                ],
+                [
+                  "2026-10-13T17:45:00+00:00",
+                  "2026-10-13T20:00:00+00:00"
+                ],
+                [
+                  "2026-10-14T21:00:00+00:00",
+                  "2026-10-15T00:00:00+00:00"
+                ],
+                [
+                  "2026-10-15T02:00:00+00:00",
+                  "2026-10-15T03:00:00+00:00"
+                ],
+                [
+                  "2026-10-15T03:15:00+00:00",
+                  "2026-10-15T20:00:00+00:00"
+                ],
+                [
+                  "2026-10-16T11:00:00+00:00",
+                  "2026-10-16T11:15:00+00:00"
+                ],
+                [
+                  "2026-10-17T04:00:00+00:00",
+                  "2026-10-17T05:15:00+00:00"
+                ],
+                [
+                  "2026-10-17T05:30:00+00:00",
+                  "2026-10-17T05:45:00+00:00"
+                ],
+                [
+                  "2026-10-17T06:00:00+00:00",
+                  "2026-10-17T08:30:00+00:00"
+                ],
+                [
+                  "2026-10-17T11:00:00+00:00",
+                  "2026-10-17T17:00:00+00:00"
+                ],
+                [
+                  "2026-10-17T18:00:00+00:00",
+                  "2026-10-17T20:00:00+00:00"
+                ],
+                [
+                  "2026-10-18T04:15:00+00:00",
+                  "2026-10-18T04:30:00+00:00"
+                ],
+                [
+                  "2026-10-18T04:45:00+00:00",
+                  "2026-10-18T05:00:00+00:00"
+                ],
+                [
+                  "2026-10-18T14:45:00+00:00",
+                  "2026-10-18T16:00:00+00:00"
+                ],
+                [
+                  "2026-10-18T16:30:00+00:00",
+                  "2026-10-18T21:00:00+00:00"
+                ],
+                [
+                  "2026-10-18T22:45:00+00:00",
+                  "2026-10-18T23:00:00+00:00"
+                ],
+                [
+                  "2026-10-19T06:00:00+00:00",
+                  "2026-10-19T07:00:00+00:00"
+                ],
+                [
+                  "2026-10-19T09:30:00+00:00",
+                  "2026-10-19T09:45:00+00:00"
+                ],
+                [
+                  "2026-10-19T10:00:00+00:00",
+                  "2026-10-19T10:15:00+00:00"
+                ],
+                [
+                  "2026-10-19T10:45:00+00:00",
+                  "2026-10-19T14:45:00+00:00"
+                ],
+                [
+                  "2026-10-19T15:00:00+00:00",
+                  "2026-10-19T20:00:00+00:00"
+                ],
+                [
+                  "2026-10-19T21:30:00+00:00",
+                  "2026-10-19T22:00:00+00:00"
+                ],
+                [
+                  "2026-10-20T04:15:00+00:00",
+                  "2026-10-20T09:00:00+00:00"
+                ],
+                [
+                  "2026-10-20T09:15:00+00:00",
+                  "2026-10-20T10:45:00+00:00"
+                ],
+                [
+                  "2026-10-20T11:00:00+00:00",
+                  "2026-10-20T11:15:00+00:00"
+                ],
+                [
+                  "2026-10-20T13:00:00+00:00",
+                  "2026-10-20T14:00:00+00:00"
+                ],
+                [
+                  "2026-10-20T14:15:00+00:00",
+                  "2026-10-20T19:15:00+00:00"
+                ],
+                [
+                  "2026-10-21T13:00:00+00:00",
+                  "2026-10-21T15:45:00+00:00"
+                ],
+                [
+                  "2026-10-21T22:00:00+00:00",
+                  "2026-10-22T05:00:00+00:00"
+                ],
+                [
+                  "2026-10-22T05:15:00+00:00",
+                  "2026-10-22T07:30:00+00:00"
+                ],
+                [
+                  "2026-10-22T07:45:00+00:00",
+                  "2026-10-22T10:00:00+00:00"
+                ],
+                [
+                  "2026-10-22T12:00:00+00:00",
+                  "2026-10-22T12:30:00+00:00"
+                ],
+                [
+                  "2026-10-22T14:00:00+00:00",
+                  "2026-10-22T14:30:00+00:00"
+                ],
+                [
+                  "2026-10-22T15:45:00+00:00",
+                  "2026-10-22T16:00:00+00:00"
+                ],
+                [
+                  "2026-10-22T23:00:00+00:00",
+                  "2026-10-22T23:15:00+00:00"
+                ],
+                [
+                  "2026-10-23T00:45:00+00:00",
+                  "2026-10-23T01:00:00+00:00"
+                ],
+                [
+                  "2026-10-23T01:30:00+00:00",
+                  "2026-10-23T12:00:00+00:00"
+                ],
+                [
+                  "2026-10-23T12:30:00+00:00",
+                  "2026-10-24T05:00:00+00:00"
+                ],
+                [
+                  "2026-10-24T07:30:00+00:00",
+                  "2026-10-24T15:00:00+00:00"
+                ],
+                [
+                  "2026-10-24T22:45:00+00:00",
+                  "2026-10-24T23:00:00+00:00"
+                ],
+                [
+                  "2026-10-24T23:45:00+00:00",
+                  "2026-10-25T15:15:00+00:00"
+                ],
+                [
+                  "2026-10-25T16:00:00+00:00",
+                  "2026-10-25T21:00:00+00:00"
+                ],
+                [
+                  "2026-10-25T23:30:00+00:00",
+                  "2026-10-26T00:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "total_checks_by_minutes": {
+            "15": 24192,
+            "60": 5028
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "eb0097fb10570b342f668841e389f19906a6cf4b961fbe6b0dcef7aeb39da271",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 240,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 240
+              },
+              "nonzero_quarters": {
+                "A09": 555,
+                "A11": 566,
+                "DE": 508,
+                "SE": 268
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 76.837798,
+                "mean_mw": 76.837798,
+                "max_absolute_mw": 420.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 5.53125,
+                "mean_mw": -4.525298,
+                "max_absolute_mw": 153.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 81.955357,
+                "mean_mw": -81.363095,
+                "max_absolute_mw": 430.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 11.36173,
+                "mean_mw": 6.603656,
+                "max_absolute_mw": 176.214218
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 6.778094,
+                "mean_mw": 2.078358,
+                "max_absolute_mw": 168.214218
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 78.477906,
+                "mean_mw": -74.759439,
+                "max_absolute_mw": 419.11142
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 381,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 381
+              },
+              "nonzero_quarters": {
+                "A09": 561,
+                "A11": 588,
+                "DE": 539,
+                "SE": 158
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 95.130952,
+                "mean_mw": 95.130952,
+                "max_absolute_mw": 204.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 3.388393,
+                "mean_mw": -1.796131,
+                "max_absolute_mw": 24.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 97.495536,
+                "mean_mw": -96.927083,
+                "max_absolute_mw": 209.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 7.860138,
+                "mean_mw": 2.195915,
+                "max_absolute_mw": 88.100216
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 5.257214,
+                "mean_mw": 0.399784,
+                "max_absolute_mw": 86.100216
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 96.539921,
+                "mean_mw": -94.731168,
+                "max_absolute_mw": 203.144623
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22706,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "BG": {
+              "calibration_missing": 0,
+              "evaluation_missing": 24,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 24,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-10-24T21:00:00+00:00",
+                  "2026-10-25T03:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-10-24T21:00:00+00:00",
+                  "2026-10-25T03:00:00+00:00"
+                ]
+              ]
+            },
+            "DK": {
+              "calibration_missing": 0,
+              "evaluation_missing": 16,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 16,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-10-24T23:00:00+00:00",
+                  "2026-10-25T03:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-10-24T23:00:00+00:00",
+                  "2026-10-25T03:00:00+00:00"
+                ]
+              ]
+            },
+            "ES": {
+              "calibration_missing": 0,
+              "evaluation_missing": 2,
+              "interpolable_evaluation": 2,
+              "unresolved_evaluation": 0,
+              "unresolved_evaluation_utc": [],
+              "missing_utc": [
+                [
+                  "2026-10-25T00:00:00+00:00",
+                  "2026-10-25T00:30:00+00:00"
+                ]
+              ]
+            },
+            "IE": {
+              "calibration_missing": 8,
+              "evaluation_missing": 56,
+              "interpolable_evaluation": 32,
+              "unresolved_evaluation": 24,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-10-23T12:00:00+00:00",
+                  "2026-10-23T18:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-10-12T04:00:00+00:00",
+                  "2026-10-12T05:00:00+00:00"
+                ],
+                [
+                  "2026-10-13T10:00:00+00:00",
+                  "2026-10-13T11:00:00+00:00"
+                ],
+                [
+                  "2026-10-19T02:00:00+00:00",
+                  "2026-10-19T03:00:00+00:00"
+                ],
+                [
+                  "2026-10-21T06:00:00+00:00",
+                  "2026-10-21T07:00:00+00:00"
+                ],
+                [
+                  "2026-10-21T19:00:00+00:00",
+                  "2026-10-21T20:00:00+00:00"
+                ],
+                [
+                  "2026-10-22T12:00:00+00:00",
+                  "2026-10-22T14:00:00+00:00"
+                ],
+                [
+                  "2026-10-23T12:00:00+00:00",
+                  "2026-10-23T18:00:00+00:00"
+                ],
+                [
+                  "2026-10-24T23:00:00+00:00",
+                  "2026-10-25T01:00:00+00:00"
+                ],
+                [
+                  "2026-10-25T04:00:00+00:00",
+                  "2026-10-25T05:00:00+00:00"
+                ]
+              ]
+            },
+            "ME": {
+              "calibration_missing": 0,
+              "evaluation_missing": 44,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 44,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-10-25T12:00:00+00:00",
+                  "2026-10-25T23:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-10-25T12:00:00+00:00",
+                  "2026-10-25T23:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 45582.725,
+            "EE/Fossil oil shale": 17210.45,
+            "EE/Other renewables": 5.4,
+            "ES/Other renewables": 9401.0,
+            "FI/Fossil peat": 13570.4,
+            "FI/Other renewables": 3536.5,
+            "HR/Other renewables": 5211.7,
+            "HU/Other renewables": 3905.75,
+            "IE/Fossil peat": 8989.5,
+            "NO/Other renewables": 8300.825,
+            "PL/Other renewables": 13011.0,
+            "SI/Other renewables": 1833.6,
+            "SK/Other renewables": 7867.0
+          },
+          "unmapped_generation_missing_quarters": {
+            "ES/Other renewables": 2,
+            "IE/Fossil peat": 52,
+            "SK/Other renewables": 8
+          },
+          "observed_unmapped_mwh": 138425.85,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      },
+      "november": {
+        "calibration_start": "2026-11-02T00:00Z",
+        "start": "2026-11-09T00:00Z",
+        "end_exclusive": "2026-11-16T00:00Z",
+        "manifest_sha256": "bd229a0b3436e4ae8da4ffb96eb8f3c77c5ee17ab297ae6559fc3692aeefaa82",
+        "available_files_excluding_grid": 69,
+        "unavailable_inputs": [
+          {
+            "source_id": "cbet/AL.json",
+            "dataset": "reported_net_commercial_import",
+            "url": "https://api.energy-charts.info/cbet",
+            "parameters": {
+              "start": "2026-11-02T00:00Z",
+              "end": "2026-11-16T00:00Z",
+              "country": "al"
+            },
+            "unit": "GW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/AL.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-11-02T00:00Z",
+              "end": "2026-11-16T00:00Z",
+              "country": "al"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "AL",
+            "issue": "HTTP 400"
+          },
+          {
+            "source_id": "public_power/UA.json",
+            "dataset": "country_demand_and_generation",
+            "url": "https://api.energy-charts.info/public_power",
+            "parameters": {
+              "start": "2026-11-02T00:00Z",
+              "end": "2026-11-16T00:00Z",
+              "country": "ua"
+            },
+            "unit": "MW",
+            "status": "unavailable",
+            "geography": "UA",
+            "issue": "HTTP 404"
+          }
+        ],
+        "excluded_derived_series": {
+          "Renewable share of generation": 32,
+          "Renewable share of load": 32,
+          "Residual load": 33
+        },
+        "evidence": {
+          "schema": "euroenergy.source/1",
+          "records": 611,
+          "records_sha256": "a1c3c5703882ba237795f179492dd77d2546c80bd0234205ef74f038d9de4d08",
+          "records_by_field": {
+            "country_bilateral_import": 150,
+            "country_generation": 322,
+            "country_load": 34,
+            "country_reported_trade": 33,
+            "country_storage_withdrawal": 24,
+            "country_total_import": 34,
+            "day_ahead_schedule": 2,
+            "gb_interconnector": 10,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "series_support": {
+          "country_bilateral_import": {
+            "complete": 150,
+            "native_intervals": 167328,
+            "covered_quarters": 201600,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "country_generation": {
+            "complete": 293,
+            "native_intervals": 300237,
+            "covered_quarters": 418173,
+            "absent_timestamp": 7840,
+            "null_value": 5747,
+            "partial": 28,
+            "empty": 1
+          },
+          "country_load": {
+            "complete": 33,
+            "native_intervals": 29120,
+            "covered_quarters": 44576,
+            "absent_timestamp": 1120,
+            "null_value": 0,
+            "partial": 1
+          },
+          "country_reported_trade": {
+            "complete": 32,
+            "native_intervals": 28448,
+            "covered_quarters": 43232,
+            "absent_timestamp": 1120,
+            "null_value": 0,
+            "partial": 1
+          },
+          "country_storage_withdrawal": {
+            "complete": 19,
+            "native_intervals": 22591,
+            "covered_quarters": 29311,
+            "absent_timestamp": 0,
+            "null_value": 1937,
+            "partial": 4,
+            "empty": 1
+          },
+          "country_total_import": {
+            "complete": 34,
+            "native_intervals": 37632,
+            "covered_quarters": 45696,
+            "absent_timestamp": 0,
+            "null_value": 0
+          },
+          "gb_interconnector": {
+            "complete": 10,
+            "native_intervals": 6720,
+            "covered_quarters": 13440,
+            "absent_timestamp": 0,
+            "null_value": 0
+          }
+        },
+        "reuse": {
+          "review_provider_terms": 607
+        },
+        "new_exchange_documents": {
+          "schema": "euroenergy.source/1",
+          "records": 4,
+          "records_sha256": "bb56dc525b10a0798cd26cc9151135a4f6de7a84d826f4e3bd500f9c44edbfc9",
+          "records_by_field": {
+            "day_ahead_schedule": 2,
+            "metered_physical_flow": 2
+          },
+          "forecast_eligible_records": 0
+        },
+        "commercial": {
+          "paired": 68,
+          "pairs_by_native_minutes": {
+            "15/15": 47,
+            "15/60": 13,
+            "60/60": 8
+          },
+          "one_reporter": [
+            "BE--GB",
+            "BG--TR",
+            "DK--GB",
+            "FR--GB",
+            "GR--AL",
+            "GR--TR",
+            "IE--GB",
+            "IT--MT",
+            "ME--AL",
+            "NL--GB",
+            "NO--GB",
+            "UA--BY",
+            "UA--RU",
+            "XK--AL"
+          ],
+          "max_total_residual_mw": 2.0,
+          "reciprocal_disagreements": {
+            "DE--SE": {
+              "quarters": 930,
+              "max_absolute_mw": 341.0,
+              "intervals": [
+                [
+                  "2026-11-02T05:00:00+00:00",
+                  "2026-11-02T05:30:00+00:00"
+                ],
+                [
+                  "2026-11-02T05:45:00+00:00",
+                  "2026-11-02T21:15:00+00:00"
+                ],
+                [
+                  "2026-11-02T23:00:00+00:00",
+                  "2026-11-03T04:00:00+00:00"
+                ],
+                [
+                  "2026-11-03T04:15:00+00:00",
+                  "2026-11-03T05:00:00+00:00"
+                ],
+                [
+                  "2026-11-03T05:15:00+00:00",
+                  "2026-11-03T22:00:00+00:00"
+                ],
+                [
+                  "2026-11-03T22:30:00+00:00",
+                  "2026-11-04T22:00:00+00:00"
+                ],
+                [
+                  "2026-11-04T22:15:00+00:00",
+                  "2026-11-05T04:45:00+00:00"
+                ],
+                [
+                  "2026-11-05T05:00:00+00:00",
+                  "2026-11-05T20:30:00+00:00"
+                ],
+                [
+                  "2026-11-05T21:00:00+00:00",
+                  "2026-11-06T20:00:00+00:00"
+                ],
+                [
+                  "2026-11-06T20:45:00+00:00",
+                  "2026-11-06T21:45:00+00:00"
+                ],
+                [
+                  "2026-11-06T22:00:00+00:00",
+                  "2026-11-07T07:30:00+00:00"
+                ],
+                [
+                  "2026-11-07T07:45:00+00:00",
+                  "2026-11-07T08:00:00+00:00"
+                ],
+                [
+                  "2026-11-07T08:15:00+00:00",
+                  "2026-11-07T12:00:00+00:00"
+                ],
+                [
+                  "2026-11-07T13:00:00+00:00",
+                  "2026-11-07T13:15:00+00:00"
+                ],
+                [
+                  "2026-11-07T14:00:00+00:00",
+                  "2026-11-07T14:45:00+00:00"
+                ],
+                [
+                  "2026-11-07T15:00:00+00:00",
+                  "2026-11-07T21:00:00+00:00"
+                ],
+                [
+                  "2026-11-07T23:30:00+00:00",
+                  "2026-11-08T05:00:00+00:00"
+                ],
+                [
+                  "2026-11-08T05:30:00+00:00",
+                  "2026-11-10T21:00:00+00:00"
+                ],
+                [
+                  "2026-11-10T22:00:00+00:00",
+                  "2026-11-11T05:45:00+00:00"
+                ],
+                [
+                  "2026-11-11T06:00:00+00:00",
+                  "2026-11-11T08:00:00+00:00"
+                ],
+                [
+                  "2026-11-11T12:45:00+00:00",
+                  "2026-11-11T13:00:00+00:00"
+                ],
+                [
+                  "2026-11-11T13:15:00+00:00",
+                  "2026-11-11T15:00:00+00:00"
+                ],
+                [
+                  "2026-11-11T15:30:00+00:00",
+                  "2026-11-11T16:00:00+00:00"
+                ],
+                [
+                  "2026-11-11T16:15:00+00:00",
+                  "2026-11-11T17:45:00+00:00"
+                ],
+                [
+                  "2026-11-11T21:00:00+00:00",
+                  "2026-11-11T21:30:00+00:00"
+                ],
+                [
+                  "2026-11-11T22:00:00+00:00",
+                  "2026-11-11T22:15:00+00:00"
+                ],
+                [
+                  "2026-11-12T03:30:00+00:00",
+                  "2026-11-12T06:30:00+00:00"
+                ],
+                [
+                  "2026-11-12T07:45:00+00:00",
+                  "2026-11-12T08:00:00+00:00"
+                ],
+                [
+                  "2026-11-12T08:15:00+00:00",
+                  "2026-11-12T20:30:00+00:00"
+                ],
+                [
+                  "2026-11-12T21:00:00+00:00",
+                  "2026-11-12T21:15:00+00:00"
+                ],
+                [
+                  "2026-11-12T21:30:00+00:00",
+                  "2026-11-12T22:30:00+00:00"
+                ],
+                [
+                  "2026-11-13T06:15:00+00:00",
+                  "2026-11-13T07:00:00+00:00"
+                ],
+                [
+                  "2026-11-13T07:30:00+00:00",
+                  "2026-11-13T08:15:00+00:00"
+                ],
+                [
+                  "2026-11-13T10:00:00+00:00",
+                  "2026-11-13T12:00:00+00:00"
+                ],
+                [
+                  "2026-11-15T15:45:00+00:00",
+                  "2026-11-15T16:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "total_checks_by_minutes": {
+            "15": 23072,
+            "60": 5040
+          },
+          "total_differences_over_half_mw": [],
+          "importer_series": 76,
+          "importer_sha256": "2197c3cc5f9e7aec127ffe8560728882a95b72a43788fca508c4c8241ffb65d3",
+          "de_lu_se4": {
+            "calibration": {
+              "disagreeing_quarters": 610,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 610
+              },
+              "nonzero_quarters": {
+                "A09": 616,
+                "A11": 637,
+                "DE": 612,
+                "SE": 2
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 197.366071,
+                "mean_mw": 197.366071,
+                "max_absolute_mw": 341.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 4.924107,
+                "mean_mw": -4.775298,
+                "max_absolute_mw": 23.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 202.233631,
+                "mean_mw": -202.141369,
+                "max_absolute_mw": 349.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 8.405554,
+                "mean_mw": 4.87092,
+                "max_absolute_mw": 58.327705
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 3.880884,
+                "mean_mw": 0.095623,
+                "max_absolute_mw": 58.327721
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 197.356705,
+                "mean_mw": -197.270449,
+                "max_absolute_mw": 340.212036
+              }
+            },
+            "evaluation": {
+              "disagreeing_quarters": 320,
+              "reported_zero_when_other_side_nonzero": {
+                "DE": 0,
+                "SE": 320
+              },
+              "nonzero_quarters": {
+                "A09": 478,
+                "A11": 511,
+                "DE": 473,
+                "SE": 153
+              },
+              "missing_meter_utc": [],
+              "DE_minus_SE": {
+                "quarters": 672,
+                "mae_mw": 136.150298,
+                "mean_mw": 136.150298,
+                "max_absolute_mw": 341.0
+              },
+              "DE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 3.519345,
+                "mean_mw": -3.263393,
+                "max_absolute_mw": 24.0
+              },
+              "SE_minus_A09": {
+                "quarters": 672,
+                "mae_mw": 139.41369,
+                "mean_mw": -139.41369,
+                "max_absolute_mw": 349.0
+              },
+              "A09_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 7.443952,
+                "mean_mw": 3.416459,
+                "max_absolute_mw": 62.409035
+              },
+              "DE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 4.319578,
+                "mean_mw": 0.153066,
+                "max_absolute_mw": 71.860413
+              },
+              "SE_minus_A11": {
+                "quarters": 672,
+                "mae_mw": 138.071805,
+                "mean_mw": -135.997231,
+                "max_absolute_mw": 340.283661
+              }
+            }
+          }
+        },
+        "national": {
+          "reporters": 34,
+          "observed_evaluation_load_quarters": 22176,
+          "expected_evaluation_load_quarters": 22848,
+          "load_gaps_before_substitution": {
+            "DK": {
+              "calibration_missing": 448,
+              "evaluation_missing": 672,
+              "interpolable_evaluation": 0,
+              "unresolved_evaluation": 672,
+              "unresolved_evaluation_utc": [
+                [
+                  "2026-11-09T00:00:00+00:00",
+                  "2026-11-16T00:00:00+00:00"
+                ]
+              ],
+              "missing_utc": [
+                [
+                  "2026-11-04T08:00:00+00:00",
+                  "2026-11-16T00:00:00+00:00"
+                ]
+              ]
+            }
+          },
+          "unmapped_generation_mwh": {
+            "CZ/Other renewables": 46563.425,
+            "EE/Fossil oil shale": 65399.875,
+            "EE/Other renewables": 25.175,
+            "ES/Other renewables": 8856.0,
+            "FI/Fossil peat": 30641.925,
+            "FI/Other renewables": 5142.625,
+            "HR/Other renewables": 5426.2,
+            "HU/Other renewables": 3941.225,
+            "IE/Fossil peat": 9550.7,
+            "NO/Other renewables": 10922.3,
+            "PL/Other renewables": 19317.625,
+            "SI/Other renewables": 1983.0,
+            "SK/Other renewables": 7903.5
+          },
+          "unmapped_generation_missing_quarters": {},
+          "observed_unmapped_mwh": 215673.575,
+          "energy_charts_euro_price_series": 0,
+          "rejected_currency": {}
+        }
+      }
+    },
+    "original_trade_sha256": "ffd2fb56a2ecddb87898fea508cc9e20d7778fe18c77939e9392c5e3024f848e",
+    "reproduced_trade_sha256": "ffd2fb56a2ecddb87898fea508cc9e20d7778fe18c77939e9392c5e3024f848e",
+    "reference_commit": "4f4b37d",
+    "scope": "Native observations before substitutions. No model selection, price scoring or eligibility assertion.",
+    "preceding_records_sha256": "041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a"
+  },
+  "entsoe": {
+    "documents": 569,
+    "unique_delivery_scopes": 545,
+    "canonical_records_sha256": "ff5d0ed8f373e158d41a4b4cd5072ac4aa5eb65cf93172ae85c9546fed98ebf4"
+  },
+  "gfs_receipts_sha256": "3e1441d554266d9656e2b65763b578ae671d495db9c7bf9c01d601769c64fbcf",
+  "planning_files_sha256": "e802b3175f05b5a4a5df116665a4ea303c168acf09fb9e3789159dcf372ea789"
+}

@@ -34,7 +34,7 @@ The [August and October inventory](benchmarks/source-inventory-nordic-2026.json)
 | eSett | 24 | Six market balance areas per period, with withdrawals and generation measured in MWh per quarter. The conversion to MW reverses the withdrawal sign. The Danish generation product reports only the category “other”. |
 | Energinet and Svenska kraftnät | 26 | Eight Danish generation records group four technologies each. Those records, eight gross consumption series and four Great Belt terminal series retain native hours. Six Swedish flow series retain native quarters. |
 
-Across all extensions the ENTSO-E inventory now counts **555 documents and 531 distinct delivery scopes**. Repeated schedule captures contribute one set of intervals. Distinct scopes can cover the same time for different uses. The [national comparison](nordic-independent.md#native-observations-and-grid-assignments) checks each underlying manifest and reconstructs the bus assignments for 18 market areas. It records missing intervals, failed requests and the hashes of the files that were available. None of the 8,119 records establishes eligibility for day-ahead prediction.
+Through the Nordic extension the ENTSO-E inventory counts **555 documents and 531 distinct delivery scopes**. Repeated schedule captures contribute one set of intervals. Distinct scopes can cover the same time for different uses. The [national comparison](nordic-independent.md#native-observations-and-grid-assignments) checks each underlying manifest and reconstructs the bus assignments for 18 market areas. It records missing intervals, failed requests and the hashes of the files that were available. None of the 8,119 records establishes eligibility for day-ahead prediction.
 
 ## Nordic market constraints and physical flows
 
@@ -48,6 +48,48 @@ The [JAO extension](benchmarks/source-inventory-jao-2026.json) adds 378 batches 
 | Post-clearing border flows | 28 | Comparing the projected flows with published market results and separate physical measurements |
 
 The audit loads the first two products before opening either post-clearing product. It checks each request and response, the 31 coordinates, both directions on 37 monitors and the number of usable observations. Unavailable coefficients and corresponding flows remain missing. Each batch retains its last modification and retrieval timestamps. Neither establishes the complete revision history. The [meter check](nordic-independent.md#published-projections-and-meter-readings) uses no simulated market case.
+
+## National observations and trade
+
+The [five-period inventory](benchmarks/source-inventory-national-2026.json) verifies **11,556 records**. The first 8,497 match the JAO build. Another 3,045 describe national and price series from Energy-Charts, NESO and Elexon. Fourteen new ENTSO-E documents bring the Web API inventory to 569 documents in 545 delivery scopes. The extension covers 3,068,217 observed native values. Repeating a value across its delivery interval gives 4,063,291 quarter-hour slots across series, including overlapping sources. This count measures time coverage.
+
+Of the 3,045 series, 2,866 have complete native coverage and 177 have gaps. Both Latvian battery series in November contain only null values. The checks distinguish absent timestamps from nulls, preserve signed withdrawals and convert country imports from GW to MW. They exclude residual load and the two derived renewable shares. Ten British interconnector series per window remain separate from generation. The [Elexon check](data-sources.md#great-britain-settlement-and-publication-times) preserves the selected publication times. A local file timestamp establishes neither first publication nor permission to redistribute. The archive flags 26 March series for private and internal use.
+
+### Load and generation before substitutions
+
+Each row covers 34 reporting areas and 672 UTC quarters. Each acquisition also includes the previous seven days for calibration. The gap test applies the existing interpolation rule and counts remaining missing quarters before any independent replacement. It never writes interpolated values into source records.
+
+| Evaluation in 2026 | Reported load quarters out of 22,848 | Short gaps | Unresolved | Generation without a matching offer category in GWh |
+| --- | ---: | ---: | ---: | ---: |
+| 23–29 March | 22,824 | 24 | 0 | 123.94 |
+| 6–12 July | 22,848 | 0 | 0 | 92.77 |
+| 24–30 August | 22,847 | 1 | 0 | 124.04 |
+| 19–25 October | 22,706 | 34 | 108 | 138.43 |
+| 9–15 November | 22,176 | 0 | 672 | 215.67 |
+
+The October price panel already excluded scoring because of the [missing Bulgarian and Danish data](nordic-independent.md). The national archive has two more unresolved gaps outside that panel. Ireland lacks 23 October from 12:00 to 18:00 UTC and Montenegro lacks 25 October from 12:00 to 23:00 UTC. National Irish consumption and the all-island market have different boundaries. November's [Danish replacement](independent-replay.md#november-danish-substitution) remains separately identified. In the calibration week for July, Bosnia and Herzegovina and Moldova lack 104 and 316 quarters respectively.
+
+The last column integrates reported output for other renewables, fossil peat and fossil oil shale only where observations exist. It measures the size of the unmapped categories. It gives no evidence about offer costs or dispatchable capacity. The historical configurations and scores remain unchanged.
+
+All five archives lack Albanian Energy-Charts `public_power` and `cbet` files (HTTP 400) and Ukrainian `public_power` (HTTP 404). For 16–29 March the price endpoint returned HTTP 400 for AL, BA, GB, MD, MK and XK and HTTP 429 for GR and IT-Sicily. The inventory stores 40 euro price series and keeps UA-IPS in UAH/MWh outside euro comparisons. The [European price study](european-price-evidence.md) documents the separate price archive. The report retains the original failed requests and dates.
+
+### Bilateral reporting and metered flows
+
+The trade archive contains 68 pairs with reports from both sides in each period. Both sides report every quarter for 47 pairs, hourly for eight, and at different resolutions for 13. Another 14 pairs have a single reporter. These include country pairs that the market model combines or excludes. After aligning signs, 455,210 of 456,960 paired quarter-hours agree. In all 1,750 disagreements the Swedish series reported zero while Germany reported nonzero exchange. The comparison preserves both values. It cannot establish why either series reported zero.
+
+The additional ENTSO-E requests cover both directions between DE-LU and SE4. Ten A11 physical flow and four A09 day-ahead schedule documents returned HTTP 200. Six schedules already in the preceding inventory matched the archived XML and decoded values. All 20 series cover 1,344 native quarter-hours. Net exports from DE-LU to SE4 are positive. Each figure below is mean absolute difference in MW over the 672 evaluation quarters.
+
+| Evaluation week | German report vs schedule | Swedish report vs schedule | Schedule vs meter |
+| --- | ---: | ---: | ---: |
+| March | 0.99 | 34.96 | 5.32 |
+| July | 0 | 0 | 0 |
+| August | 0 | 0 | 0 |
+| October | 3.39 | 97.50 | 7.86 |
+| November | 3.52 | 139.41 | 7.44 |
+
+The July and August weeks contain only zeros in these four series. They cannot establish accuracy under load. Germany's report is closer to the schedule in the other three weeks. The importer retains its original country priority and recognizes the alternate name for Bosnia and Herzegovina. Reversing the supplied country order reproduces all 510,720 values from commit `4f4b37d` across 76 exchange series. Physical measurements remain validation inputs.
+
+Country totals differ from the sum of rounded partners by at most 3 MW. The separate `public_power` trade series differs from `cbet` by more than 0.5 MW on eight complete native intervals beginning on 30 June between 20:00 and 22:00 UTC. The report lists each exception. Neither series overwrites the other.
 
 ## Development boundary
 
@@ -153,4 +195,11 @@ python -m euroenergy.jao_inventory --original "$base/nordic" --output "$base/jao
 python -m pytest -q tests/test_jao_inventory.py
 ```
 
-The resulting **8,497 records** have digest `041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a`. The national file checks and grid crosswalks are supporting evidence. The common schema still lacks individual records for many national imports, historical commodity transactions and some physical grid sources. The [readiness assessment](data-foundation-readiness.md) tracks those limits.
+The **8,497 records** through the JAO extension have digest `041e04239a52147ebfeac4b58723c92b4463ad3d4f6dd4c18d795d1c293e746a`. With the five archived national panels and the DE-LU and SE4 receipts, run the final comparison offline.
+
+```powershell
+python -m euroenergy.national_inventory --original "$base/jao" --output "$base/national"
+python -m pytest -q tests/test_national_inventory.py
+```
+
+Two builds reproduced all five files byte for byte. The combined records digest is `0a5cc77a2880b25a226a5a0b0b80e42d007a7142c99ee071f43f9fb8d9a3fcfc`. Compare `verified.json` with the [compact report](benchmarks/source-inventory-national-2026.json). The original receipts are pinned to `data/raw/entsoe/de-lu-se4-2026/capture-01`. For a separate new capture, set `ENTSOE_API_KEY` and run `python -m euroenergy.german_swedish_exchange --acquire data/raw/entsoe/de-lu-se4-2026/capture-02` with an unused directory. Fresh receipts require separate review. Historical commodity transactions and some physical network inputs still lack equivalent records. See the [readiness assessment](data-foundation-readiness.md).

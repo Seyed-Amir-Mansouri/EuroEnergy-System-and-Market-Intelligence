@@ -51,7 +51,7 @@ GB_FUELS = {
     "SOLAR": "Solar", "WIND": "Wind onshore", "OTHER": "Others",
 }
 COUNTRY_NAMES = {
-    "Albania": "AL", "Austria": "AT", "Belgium": "BE", "Bosnia and Herzegovina": "BA",
+    "Albania": "AL", "Austria": "AT", "Belgium": "BE", "Bosnia and Herzegovina": "BA", "Bosnia-Herzegovina": "BA",
     "Bulgaria": "BG", "Croatia": "HR", "Czech Republic": "CZ", "Czechia": "CZ",
     "Denmark": "DK", "Estonia": "EE", "Finland": "FI", "France": "FR",
     "Germany": "DE", "Greece": "GR", "Hungary": "HU", "Ireland": "IE", "Italy": "IT",
@@ -199,12 +199,17 @@ def _load_prices(folder, timeline, *, excluded_units=None):
 
 def _load_exchanges(folder, timeline, origins):
     exchanges = {}
-    for country in origins:
+    # Keep the original country priority even when callers pass an unordered subset.
+    for country in sorted(origins, key=COUNTRIES.index):
         record = _read(folder / "cbet" / f"{country}.json")
-        payload = {
-            COUNTRY_NAMES[series["name"]]: series["data"]
-            for series in record.get("countries", []) if series["name"] in COUNTRY_NAMES
-        }
+        payload = {}
+        for series in record.get("countries", []):
+            neighbour = COUNTRY_NAMES.get(series["name"])
+            if neighbour is None:
+                continue
+            if neighbour in payload or neighbour == country:
+                raise ValueError(f"Duplicate or self-reported trading endpoint for {country} and {neighbour}")
+            payload[neighbour] = series["data"]
         frame, _ = _series_frame(record, payload, timeline)
         for neighbour in frame:
             origin = MARKET_AREA.get(country, country)
