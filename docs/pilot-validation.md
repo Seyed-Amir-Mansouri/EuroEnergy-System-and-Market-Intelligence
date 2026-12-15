@@ -14,7 +14,7 @@ An integration check used an original ENTSO-E outage notice in the 23 March 12:0
 
 The pilot is ready for release when the frozen holdout meets the price criteria below, the calibrated European scenarios run continuously through 2050, and the forecast, scenario and metered grid results can be reproduced from the documented inputs.
 
-The 14 December input-only preflight still has zero verified auction-calendar quarters. The 2,688-quarter holdout remains sealed. The revised chronological scenario passed the full 844,224-quarter physical audit through 2050. Its anchor-year reference-price errors and unserved energy leave calibration open. See [the full archive and reference comparisons](#revised-continuous-scenario-through-2050) and [the auction evidence](#de-lu-official-auction-timing-evidence-14-december-2026).
+The 15 December input-only preflight still has zero verified auction-calendar quarters. The 2,688-quarter holdout remains sealed. The revised chronological scenario passed the full 844,224-quarter physical audit through 2050. Its anchor-year reference-price errors and unserved energy leave calibration open. See [the full archive and reference comparisons](#revised-continuous-scenario-through-2050) and [the auction evidence](#de-lu-official-auction-timing-evidence-14-december-2026).
 
 The Luxembourg open-data captures supply timestamped DE-LU prices for 7,392 of the 12,476 quarters in the preflight window. The push-pinned mirror supplements the development archive to cover all 9,788 pre-holdout quarters at the nominal label deadlines. Verified auction cutoffs and the acceptance price vintages remain required. The meter and controlled price-driver checks reproduced locally. Both earlier conditioned European dispatch cases ran all 844,224 quarter-hours through 2050. The full-horizon control and reserve cases both underestimate the published 2050 prices.
 
@@ -219,6 +219,8 @@ python -m euroenergy forecast-development --archive-root data/raw/entsoe --evalu
 On the same 1,824 scored quarters, daily refits changed boosting MAE from 45.54 to 40.65 EUR/MWh and ridge MAE from 40.40 to 41.73 EUR/MWh. The 21 daily fits used between 384 and 2,016 training quarters. Each fit used price revisions recorded by its forecast cutoff from earlier auctions. The original fixed ridge retains the lowest development error. The daily comparison did not use April–May holdout outcomes. The JSON reports the cutoff and coverage for every fit.
 
 #### Generation outage comparison
+
+The [15 December revision audit](outage-revisions.md) reproduces the original five-file development run below. Adding the May 2026 outage archive removes 316 stale segments from the 1 January–12 April inputs. The revised counts did not improve either model on the separate 580-quarter development sample. Keep the earlier results as a comparison. The input-only preflight still has no verified calendar or price revision records. The holdout remains sealed.
 
 ```powershell
 python -m euroenergy forecast-development --archive-root data/raw/entsoe --evaluation-prices data/local/de-lu-smard-evaluation-prices.csv --include-outages --output outputs/pilot/de-lu-outage-development

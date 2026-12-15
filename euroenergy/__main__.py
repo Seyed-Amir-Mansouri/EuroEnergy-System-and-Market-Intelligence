@@ -1,6 +1,7 @@
 """Command-line entry point for data acquisition and replay."""
 
 import argparse
+from datetime import datetime, timezone
 import json
 from zipfile import BadZipFile
 
@@ -69,6 +70,13 @@ from euroenergy.svk_meter import acquire_svk_meters
 SOURCE_START = "2026-03-16T00:00Z"
 SOURCE_END = "2026-03-30T00:00Z"
 REPLAY_START = "2026-03-23T00:00Z"
+
+
+def _outage_month(value):
+    month = datetime.strptime(value, "%Y-%m").replace(tzinfo=timezone.utc)
+    if month.strftime("%Y-%m") != value:
+        raise argparse.ArgumentTypeError("Use YYYY-MM for the outage archive")
+    return month
 
 
 def main():
@@ -479,6 +487,9 @@ def main():
     development.add_argument("--archive-root", required=True, help="Directory with original ENTSO-E ZIPs")
     development.add_argument("--evaluation-prices", required=True, help="CSV of observed prices for development scoring")
     development.add_argument("--include-outages", action="store_true", help="Test features from ENTSO-E generation notices")
+    for command in (development, unit_availability):
+        command.add_argument("--outage-revision-month", action="append", type=_outage_month, default=[],
+                             metavar="YYYY-MM", help="Include an extra UTC outage archive to track moved revisions. Repeatable.")
     development.add_argument("--walk-forward", action="store_true", help="Test daily refits within the development period")
     development.add_argument("--include-merit-order", action="store_true", help="Test a DE-LU market-clearing proxy fitted on earlier vintages")
     development.add_argument("--merit-calibration-end", help="Exclusive UTC end of the proxy's offer-curve fitting period")
@@ -830,6 +841,7 @@ def main():
                 args.archive_root, args.register, args.output, args.start, args.end, args.as_of, area=args.area,
                 registry_snapshot_utc=args.registry_snapshot_utc,
                 verified_registry_update_times=args.verified_registry_update_times,
+                revision_months=args.outage_revision_month,
             )
         except (OSError, ValueError, KeyError) as error:
             unit_availability.exit(1, f"{error}\n")
@@ -924,6 +936,7 @@ def main():
         try:
             summary = run_de_lu_development(args.archive_root, args.evaluation_prices, args.output,
                                             include_outages=args.include_outages, walk_forward=args.walk_forward,
+                                            revision_months=args.outage_revision_month,
                                             include_merit_order=args.include_merit_order,
                                             feature_archive=args.feature_archive, price_sequence=args.price_sequence,
                                             price_revisions=args.price_revisions,

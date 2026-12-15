@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "holdout_scored": false,
+  "usage": "historical_development_only",
+  "training_quarters": 3744,
+  "training_labels_available_as_of_utc": "2026-03-15T10:00:00+00:00",
+  "possible_training_quarters": 7104,
+  "matched": 580,
+  "possible": 2684,
+  "quarters_by_local_day": {
+    "2026-03-19": 96,
+    "2026-03-20": 96,
+    "2026-04-01": 96,
+    "2026-04-02": 4,
+    "2026-04-07": 96,
+    "2026-04-08": 96,
+    "2026-04-09": 96
+  },
+  "price_revisions_sha256": "f341f5abab82cf3ab690192807fb2314163affd4e2d128af81bba9529f734b00",
+  "evaluation_source_sha256": "7b7d69701133e75bbc95ea0162f536da05453c40baaaa17d865d51388abb9122",
+  "availability_basis": {
+    "prices": "declared availability in the normalized revision archive",
+    "demand": "recorded EvolutionDateTime(UTC)",
+    "publication_semantics_verified": false,
+    "auction_gate_exceptions_verified": false
+  },
+  "paired_unchanged_controls": true,
+  "identical_repeated_exports": true,
+  "results": {
+    "original": {
+      "mae_eur_per_mwh": {
+        "previous_day": 32.491224137931034,
+        "previous_week": 62.22289655172413,
+        "ridge": 48.68049623984067,
+        "gradient_boosting": 52.78847262232564,
+        "ridge_with_outages": 52.289782667066284,
+        "gradient_boosting_with_outages": 51.997085767866594
+      },
+      "sha256": {
+        "development_metrics.json": "3a755de9d265adea0bead96bcd096cd8459135439abf1a8aecdc4e7a5cae391d",
+        "generation_outage_snapshots.csv": "1fc42f1704b0be17e84391bc38772cbf8f92c562a065dcb00aa4ae84eef80ab0",
+        "development_comparison.csv": "7e5fcad0d7971ab8bad4e7a1e4179d9861a18268bfae2914db98ee86357d0e06"
+      }
+    },
+    "six_months": {
+      "mae_eur_per_mwh": {
+        "previous_day": 32.491224137931034,
+        "previous_week": 62.22289655172413,
+        "ridge": 48.68049623984067,
+        "gradient_boosting": 52.78847262232564,
+        "ridge_with_outages": 52.36657579036144,
+        "gradient_boosting_with_outages": 55.604251923791125
+      },
+      "sha256": {
+        "development_metrics.json": "26d3673e65d0a1429c490aecd9aadcbe26c55a9b57f4097edc48a195aef20477",
+        "generation_outage_snapshots.csv": "4c0f918313a0223d63cfef75e3ef70bc95149ffc59e230e672f55061b92f31d4",
+        "development_comparison.csv": "555104a54d8d8db80fa3c9e78c7a322a15556df1f41f7d547f9634d72da0dee0"
+      }
+    }
+  }
+}

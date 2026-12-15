@@ -69,7 +69,7 @@ def _select_register(rows, auctions, cutoff):
 
 
 def run_unit_availability(archive_root, register, output, first, end, as_of, *, area, registry_snapshot_utc=None,
-                          verified_registry_update_times=False):
+                          verified_registry_update_times=False, revision_months=()):
     """Write capacity limits based on exact generation-unit identifiers and eligible records."""
     first, end = map(_quarter_hour, (first, end))
     cutoff = _utc(pd.Series([as_of], dtype="string"), "Forecast cutoff").iat[0]
@@ -88,7 +88,7 @@ def run_unit_availability(archive_root, register, output, first, end, as_of, *, 
     register_hash = hashlib.sha256(raw).hexdigest()
     auctions = pd.DataFrame({DELIVERY: pd.date_range(first, end, freq="15min", inclusive="left"), AS_OF: cutoff})
     units = _select_register(_read_register(register, raw, area, snapshot), auctions, cutoff)
-    _, snapshots, outage_inputs = reconstruct_outages(archive_root, auctions, area)
+    _, snapshots, outage_inputs = reconstruct_outages(archive_root, auctions, area, revision_months=revision_months)
     notice_caps = outage_unit_caps(auctions, snapshots).rename(columns={
         "asset_code": "offer", "available_capacity_mw": "reported_outage_cap_mw",
     })

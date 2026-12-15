@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "forecast_eligible": false,
+  "original_availability_verified": false,
+  "monthly_source_digest": "d1f5d6fabf849a5f8a7d6aba28e8a811ec853a3b122294bdee1c09f0ff27413c",
+  "monthly_files": [
+    "2025_12_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip",
+    "2026_01_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip",
+    "2026_02_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip",
+    "2026_03_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip",
+    "2026_04_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip",
+    "2026_05_UnavailabilityOfProductionAndGenerationUnits_15.1.A_B_C_D_r3.1.zip"
+  ],
+  "archive": {
+    "requests": 28,
+    "no_matching_data": {
+      "FR-2017-aBW7XE01jAulDWF499lcJQ": "No matching data found for Data item UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS [15.1.A, 15.1.B, 15.1.C, 15.1.D] (10YFR-RTE------C) and interval 2017-01-01T00:00:00Z/2018-01-01T00:00:00Z.",
+      "FR-2016-Ry5Sic3B7qqfGzZplJbVOg": "No matching data found for Data item UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS [15.1.A, 15.1.B, 15.1.C, 15.1.D] (10YFR-RTE------C) and interval 2016-01-01T00:00:00Z/2017-01-01T00:00:00Z.",
+      "FR-2017-Ry5Sic3B7qqfGzZplJbVOg": "No matching data found for Data item UNAVAILABILITY_OF_PRODUCTION_AND_GENERATION_UNITS [15.1.A, 15.1.B, 15.1.C, 15.1.D] (10YFR-RTE------C) and interval 2017-01-01T00:00:00Z/2018-01-01T00:00:00Z."
+    },
+    "receipts_sha256": "0ef99e0b8e903d3036cc870b4e2527d2fd31f3821a05fab12d2bda344c92c47d",
+    "documents": 196,
+    "distinct_versions": 158,
+    "identical_repeats": 38,
+    "documents_sha256": "d97b484c0a63d482cccdfbe5c47703b0c54b3c1d80b00a82b8f3ffe6a65c8519"
+  },
+  "usage": "historical_development_only",
+  "terms": "Check ENTSO-E reuse rights by product.",
+  "french_nuclear": {
+    "targeted_notices": 8,
+    "matched_versions": 72,
+    "additional_versions": 39,
+    "monthly_segments_checked": 306,
+    "numbers_still_missing_in_targeted_sequences": 0,
+    "details": {
+      "AUvsgeaOH4mLE5EywInlZw": {
+        "asset": "17W100P100P0127L",
+        "monthly_versions": 36,
+        "matched": 36,
+        "matched_segments": 164,
+        "missing_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "highest_combined": 42,
+        "applied_monthly_segments": 7
+      },
+      "Ry5Sic3B7qqfGzZplJbVOg": {
+        "asset": "17W100P100P0125P",
+        "monthly_versions": 8,
+        "matched": 8,
+        "matched_segments": 48,
+        "missing_numbers": [
+          1,
+          8
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1,
+          8
+        ],
+        "highest_combined": 10,
+        "applied_monthly_segments": 0
+      },
+      "aBW7XE01jAulDWF499lcJQ": {
+        "asset": "17W100P100P0124R",
+        "monthly_versions": 12,
+        "matched": 12,
+        "matched_segments": 72,
+        "missing_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          22,
+          23,
+          24
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          22,
+          23,
+          24
+        ],
+        "highest_combined": 26,
+        "applied_monthly_segments": 0
+      },
+      "gO1p-Zebazg7Dj9l3UJRhw": {
+        "asset": "17W100P100P0105V",
+        "monthly_versions": 52,
+        "matched": 0,
+        "matched_segments": 0,
+        "missing_numbers": [
+          1
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1
+        ],
+        "highest_combined": 53,
+        "applied_monthly_segments": 7
+      },
+      "hjL1FEwh6xJOsTM8mgwvdQ": {
+        "asset": "17W100P100P0091G",
+        "monthly_versions": 17,
+        "matched": 14,
+        "matched_segments": 19,
+        "missing_numbers": [
+          1,
+          8,
+          10,
+          11,
+          12
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1,
+          8,
+          10,
+          11,
+          12
+        ],
+        "highest_combined": 22,
+        "applied_monthly_segments": 0
+      },
+      "kSO9JD5bhvP5YKX00aPngQ": {
+        "asset": "17W100P100P0143N",
+        "monthly_versions": 14,
+        "matched": 1,
+        "matched_segments": 1,
+        "missing_numbers": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "highest_combined": 18,
+        "applied_monthly_segments": 7
+      },
+      "l4jXVW9nfYF4RT1MdsXlVQ": {
+        "asset": "17W100P100P0112Y",
+        "monthly_versions": 20,
+        "matched": 0,
+        "matched_segments": 0,
+        "missing_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "highest_combined": 26,
+        "applied_monthly_segments": 7
+      },
+      "odPB6btw9Gnfc54rK_2WOQ": {
+        "asset": "17W100P100P0128J",
+        "monthly_versions": 29,
+        "matched": 1,
+        "matched_segments": 2,
+        "missing_numbers": [
+          1
+        ],
+        "highest_monthly_superseded": false,
+        "added_by_api": [
+          1
+        ],
+        "highest_combined": 30,
+        "applied_monthly_segments": 0
+      }
+    },
+    "changed_march_segments": 0
+  },
+  "de_lu": {
+    "usage": "development_diagnostic",
+    "forecast_eligible": false,
+    "quarters": 9788,
+    "start_utc": "2025-12-31T23:00:00+00:00",
+    "end_exclusive_utc": "2026-04-12T22:00:00+00:00",
+    "daily_cutoffs": 102,
+    "original_snapshots_sha256": "1fc42f1704b0be17e84391bc38772cbf8f92c562a065dcb00aa4ae84eef80ab0",
+    "numbering_or_latest_flag_issues_in_applied_histories": 5,
+    "monthly_notices_in_six_files": 3928,
+    "other_untested_incomplete_notices": 49,
+    "monthly_displacements": {
+      "WKaMfYsHoOiCjD6hjDnF8w": 106,
+      "rS6pCn-wbiT_6nMg4GcuFQ": 94,
+      "5IHZUJ5Kkcw_0P-LgWJunQ": 51,
+      "A-20Og38jxMO2PbC02vwpQ": 51,
+      "mDNvIMRa6qUC_hb8Qt7cBQ": 11,
+      "d2NEi4YGwSLo7zlhiDY65g": 3
+    },
+    "creation_sensitivity_displacements": {
+      "3nn3smckdhU97MYQ5NsfKA": 101
+    },
+    "revision_evidence": {
+      "targeted_notices": 9,
+      "matched_versions": 34,
+      "additional_versions": 13,
+      "monthly_segments_checked": 105,
+      "numbers_still_missing_in_targeted_sequences": 0,
+      "details": {
+        "3nn3smckdhU97MYQ5NsfKA": {
+          "asset": "11WD8MARK1H---EE",
+          "monthly_versions": 1,
+          "matched": 1,
+          "matched_segments": 5,
+          "missing_numbers": [],
+          "highest_monthly_superseded": true,
+          "added_by_api": [
+            2,
+            3,
+            4
+          ],
+          "highest_combined": 4,
+          "applied_monthly_segments": 101
+        },
+        "5IHZUJ5Kkcw_0P-LgWJunQ": {
+          "asset": "11WD2S1G3000098K",
+          "monthly_versions": 4,
+          "matched": 4,
+          "matched_segments": 17,
+          "missing_numbers": [],
+          "highest_monthly_superseded": true,
+          "added_by_api": [
+            5,
+            6,
+            7
+          ],
+          "highest_combined": 7,
+          "applied_monthly_segments": 1
+        },
+        "A-20Og38jxMO2PbC02vwpQ": {
+          "asset": "11WD2S1G2000097U",
+          "monthly_versions": 4,
+          "matched": 4,
+          "matched_segments": 17,
+          "missing_numbers": [],
+          "highest_monthly_superseded": true,
+          "added_by_api": [
+            5,
+            6,
+            7
+          ],
+          "highest_combined": 7,
+          "applied_monthly_segments": 1
+        },
+        "S1NbNWPaL9PDoUVHwqOicg": {
+          "asset": "11WD7GARE5XPSW1U",
+          "monthly_versions": 6,
+          "matched": 6,
+          "matched_segments": 12,
+          "missing_numbers": [
+            1,
+            2,
+            3
+          ],
+          "highest_monthly_superseded": false,
+          "added_by_api": [
+            1,
+            2,
+            3
+          ],
+          "highest_combined": 9,
+          "applied_monthly_segments": 27
+        },
+        "WKaMfYsHoOiCjD6hjDnF8w": {
+          "asset": "11WD8WED15C---1M",
+          "monthly_versions": 3,
+          "matched": 3,
+          "matched_segments": 8,
+          "missing_numbers": [],
+          "highest_monthly_superseded": false,
+          "added_by_api": [],
+          "highest_combined": 3,
+          "applied_monthly_segments": 0
+        },
+        "d2NEi4YGwSLo7zlhiDY65g": {
+          "asset": "11W0-0000-0044-W",
+          "monthly_versions": 4,
+          "matched": 4,
+          "matched_segments": 5,
+          "missing_numbers": [],
+          "highest_monthly_superseded": false,
+          "added_by_api": [],
+          "highest_combined": 4,
+          "applied_monthly_segments": 0
+        },
+        "mDNvIMRa6qUC_hb8Qt7cBQ": {
+          "asset": "11W0-0000-0004-B",
+          "monthly_versions": 6,
+          "matched": 6,
+          "matched_segments": 11,
+          "missing_numbers": [],
+          "highest_monthly_superseded": false,
+          "added_by_api": [],
+          "highest_combined": 6,
+          "applied_monthly_segments": 0
+        },
+        "rS6pCn-wbiT_6nMg4GcuFQ": {
+          "asset": "11WD7VIAN2H-1-3K",
+          "monthly_versions": 2,
+          "matched": 2,
+          "matched_segments": 6,
+          "missing_numbers": [],
+          "highest_monthly_superseded": false,
+          "added_by_api": [],
+          "highest_combined": 2,
+          "applied_monthly_segments": 0
+        },
+        "sR3ZZ-AFzHR557YeZhGN-A": {
+          "asset": "11WD7VOLK5S-HKVM",
+          "monthly_versions": 4,
+          "matched": 4,
+          "matched_segments": 24,
+          "missing_numbers": [],
+          "highest_monthly_superseded": true,
+          "added_by_api": [
+            5
+          ],
+          "highest_combined": 5,
+          "applied_monthly_segments": 106
+        }
+      }
+    },
+    "cases": {
+      "original": {
+        "segments": 5961,
+        "units": 135,
+        "notices": 909,
+        "features_sha256": "a5d2d30dab8bb11156355719499563c11961be9b39d65dc9c088f0736e43e426",
+        "changed_quarters": 0,
+        "changed_delivery_days": 0,
+        "unit_quarters_with_notice": 396725,
+        "unit_quarters_at_zero": 239586,
+        "largest_unit_count_decrease": 0,
+        "largest_zero_count_decrease": 0
+      },
+      "six_months": {
+        "segments": 5645,
+        "units": 135,
+        "notices": 905,
+        "features_sha256": "2634eded2ef6abdcf74816145e60f15bb780a80b37c99d6ee59334a38e9d8bcb",
+        "changed_quarters": 9788,
+        "changed_delivery_days": 102,
+        "unit_quarters_with_notice": 368345,
+        "unit_quarters_at_zero": 212170,
+        "largest_unit_count_decrease": 6,
+        "largest_zero_count_decrease": 5
+      },
+      "creation_time_sensitivity": {
+        "segments": 5544,
+        "units": 135,
+        "notices": 904,
+        "features_sha256": "26b40cb96d9ff9afecee92a6a83331f511ea4eb0564686d2cca4fa0b238d2ab5",
+        "changed_quarters": 9788,
+        "changed_delivery_days": 102,
+        "unit_quarters_with_notice": 361541,
+        "unit_quarters_at_zero": 205366,
+        "largest_unit_count_decrease": 7,
+        "largest_zero_count_decrease": 6
+      }
+    },
+    "six_month_snapshots_sha256": "30c1a72a12ff3c4a6ca4c812f78515b1c15be14ffcee6e77582cfb91888e0e99"
+  }
+}

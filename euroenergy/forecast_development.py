@@ -148,9 +148,11 @@ def _compare_merit_order(fit, prices, training, matched, calibration_end=MERIT_C
 
 def run_de_lu_development(archive_root, evaluation_prices, output, *, include_outages=False, walk_forward=False,
                           include_merit_order=False, feature_archive=None, price_sequence=None, price_revisions=None,
-                          merit_calibration_end=None):
+                          merit_calibration_end=None, revision_months=()):
     """Compare models on development dates under the recorded timestamp assumptions."""
     archive_root, output = map(Path, (archive_root, output))
+    if len(revision_months) and not include_outages:
+        raise ValueError("Extra notice archives require --include-outages")
     if price_sequence is not None and price_sequence < 1:
         raise ValueError("Select a positive auction sequence")
     calibration_end = MERIT_CALIBRATION_END
@@ -191,7 +193,7 @@ def run_de_lu_development(archive_root, evaluation_prices, output, *, include_ou
                              recorded_at="demand_recorded_at_utc")
     if include_outages:
         outage_features, outage_snapshots, outage_inputs = reconstruct_outages(
-            archive_root, forecasts[[DELIVERY, AS_OF]], AREA,
+            archive_root, forecasts[[DELIVERY, AS_OF]], AREA, revision_months=revision_months,
         )
         forecasts = forecasts.merge(outage_features, on=[DELIVERY, AS_OF], validate="one_to_one")
     extra_features = []

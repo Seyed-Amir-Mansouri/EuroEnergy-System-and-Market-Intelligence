@@ -59,3 +59,20 @@ def test_outage_features_apply_only_the_latest_notice_available_at_each_cutoff(t
     assert result["known_capacity_loss_mwh"] == 12.5
     assert result["unmatched_outage_unit_intervals"] == 2
     assert pd.read_csv(output / "unmatched_unit_notices.csv").offer.tolist() == ["unit-a", "unit-a"]
+
+    # A revision already published at the cutoff moves the original limit to April.
+    moved = [(area, "BZN", "GENERATION", "b", 3, "unit-b", "Fossil Gas", "Planned", "Active",
+              "2026-04-04 00:00", "2026-04-05 00:00", "2026-04-04 00:00", "2026-04-05 00:00",
+              "2026-03-17 09:59", 10)]
+    april = f"2026_04_{ARCHIVE_ITEM}"
+    with ZipFile(folder / f"{april}.zip", "w") as archive:
+        archive.writestr(f"{april}.csv", pd.DataFrame(moved, columns=columns).to_csv(sep="\t", index=False))
+    revised = run_unit_availability(
+        tmp_path, register, tmp_path / "revised", "2026-03-18T00:00Z", "2026-03-18T00:30Z",
+        "2026-03-17T10:00Z", area="DE-LU", verified_registry_update_times=True,
+        revision_months=[pd.Timestamp("2026-04-01T00:00Z")],
+    )
+    updated = pd.read_csv(tmp_path / "revised/unit_availability.csv")
+    assert updated.unit_capacity_mw.tolist() == [0, 30]
+    assert len(revised["outage_inputs"]) == 2 and revised["known_capacity_loss_mwh"] == 7.5
+    assert updated.revision_id.iloc[0] != caps.revision_id.iloc[0]

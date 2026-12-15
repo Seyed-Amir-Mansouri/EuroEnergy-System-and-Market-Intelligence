@@ -14,7 +14,7 @@ Against the existing market model, the revised ceiling reduced French nuclear ge
 
 The 57 units total 62,990 MW at 18 registry-linked sites. The reconciled notices apply to 26 units totalling 28,815 MW at 15 sites. Of these, eight have geographic bus candidates totalling 8,245 MW. No injection bus is operator-confirmed. Of 38,304 unit-quarters, 11,086 have an applicable notice, including 9,052 at zero. Two historical unit codes outside the register had no applicable active notices.
 
-Eight notice identifiers have gaps in version numbering across the six files. The archive identifies each retained version's publication time. It cannot certify an exhaustive history or when a particular version first reached a market participant. The register also relies on later snapshots. The cutoffs are a development convention across seven UTC days, including the 29 March clock change. These inputs are ineligible for forecast acceptance. The final-version case deliberately uses hindsight.
+Eight notice identifiers have gaps in version numbering across the six files. The [separate A80 audit](outage-revisions.md) recovered all 39 intervening or earlier version numbers. None changed the applied March segments. The archive identifies each retained version's publication time. It cannot certify an exhaustive history or when a particular version first reached a market participant. The register also relies on later snapshots. The cutoffs are a development convention across seven UTC days, including the 29 March clock change. These inputs are ineligible for forecast acceptance. The final-version case deliberately uses hindsight.
 
 ## Paired results
 
