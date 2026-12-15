@@ -15,11 +15,15 @@ from euroenergy.validation_plan import read_plan
 
 
 def _study(window):
+    if window in ("june", "september"):
+        from euroenergy import routing_plan
+
+        return routing_plan.read_routing_plan(), routing_plan.PLAN, routing_plan.INVENTORY, routing_plan.GEOGRAPHY
     if window in ("august", "october"):
         return read_nordic_plan(), NORDIC_PLAN, NORDIC_INVENTORY, "nordic-independent-2026"
     if window in ("july", "november"):
         return read_plan(PLAN), PLAN, INVENTORY, "independent-2026"
-    raise ValueError("Require one of the four frozen independent windows")
+    raise ValueError("Require a frozen independent window")
 
 
 def settings(root, window, case):
@@ -74,7 +78,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, default=Path("outputs/data-foundation/independent-2026"))
-    parser.add_argument("--window", choices=("july", "november", "august", "october"), required=True)
+    parser.add_argument("--window", choices=("july", "november", "august", "october", "june", "september"),
+                        required=True)
     parser.add_argument("--case", choices=("national-eur", "joint", "sweden-italy", "compare"), required=True)
     parser.add_argument("--score-only", action="store_true", help="Resume at scoring after a completed solve")
     args = parser.parse_args()

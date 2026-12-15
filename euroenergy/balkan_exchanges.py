@@ -78,11 +78,11 @@ def capacity(raw, q, minutes):
     return pd.concat(blocks, verify_integrity=True).sort_index()
 
 
-def direction(raw, a, b, kind, minutes):
+def direction(raw, a, b, kind, minutes, *, clock=CLOCK):
     parts = []
     for start, end, cadence, values in _exchange_periods(raw, a, b, kind):
         if (cadence != pd.Timedelta(minutes=minutes) or start.floor(cadence) != start
-                or start < CLOCK[0] or end > CLOCK[-1]+STEP):
+                or start < clock[0] or end > clock[-1]+STEP):
             raise ValueError("Unexpected exchange clock")
         parts.append(pd.Series(values, index=pd.date_range(start, end, freq=cadence, inclusive="left")))
     return pd.concat(parts, verify_integrity=True).sort_index()

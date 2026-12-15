@@ -66,10 +66,13 @@ def compare_europe(reference, cases, price_catalog, output, *, data="data", plan
         from euroenergy.validation_plan import PLAN_SHA256, check_cases, read_plan
 
         from euroenergy.nordic_plan import NORDIC_SHA256, read_nordic_plan
+        from euroenergy.routing_plan import PLAN_DIGEST, read_routing_plan
 
         plan_hash = first.get("price_panel", {}).get("plan_sha256", PLAN_SHA256)
         if plan_hash == NORDIC_SHA256:
             plan = read_nordic_plan(plan_path)
+        elif plan_hash == PLAN_DIGEST:
+            plan = read_routing_plan(plan_path)
         elif plan_hash == PLAN_SHA256:
             plan = read_plan(plan_path)
         else:

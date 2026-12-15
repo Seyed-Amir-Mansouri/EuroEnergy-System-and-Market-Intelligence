@@ -11,6 +11,9 @@ from euroenergy.validation_plan import PLAN_SHA256, read_plan
 PLAN = Path("data/routing-independent-2026.json")
 PLAN_DIGEST = "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b"
 GEOGRAPHY = "routing-independent-2026"
+ARCHIVE = Path("raw/entsoe") / GEOGRAPHY
+INVENTORY = Path("docs/benchmarks/routing-independent-entsoe-2026.json")
+INVENTORY_SHA = "aab61cff0a8db1d159090686276e3e6bbc8dbe47463bce0e1a9c951981f75053"
 
 
 def read_routing_plan(path=PLAN):
@@ -30,3 +33,15 @@ def read_routing_plan(path=PLAN):
     for key in ("model", "observed_zones", "internal_spreads", "commercial_corridors"):
         study[key] = earlier[key]
     return study
+
+
+def inventory(path=INVENTORY):
+    from euroenergy.nordic_panel import _inventory
+
+    return _inventory(path, INVENTORY_SHA, PLAN_DIGEST)
+
+
+def load_routing_panel(root, timeline, start, *, inventory_path=INVENTORY):
+    from euroenergy.nordic_panel import _load
+
+    return _load(root, timeline, start, inventory_path, read_routing_plan(), ARCHIVE, INVENTORY_SHA, PLAN_DIGEST)

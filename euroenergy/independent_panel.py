@@ -191,6 +191,11 @@ def select_panel(timeline, start):
         from euroenergy.nordic_panel import load_nordic_panel
 
         return _select_window(nordic, timeline, start), load_nordic_panel
+    from euroenergy import routing_plan
+
+    routing = routing_plan.read_routing_plan()
+    if any(pd.Timestamp(w["start"]) == start for w in routing["windows"].values()):
+        return _select_window(routing, timeline, start), routing_plan.load_routing_panel
     return _select_window(read_plan(PLAN), timeline, start), load_panel
 
 

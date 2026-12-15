@@ -142,6 +142,7 @@ def _validate_panel(root, panel, groups, start, end, price_catalog):
     from euroenergy.replay_prices import MONTH_SHA, _overlap
     from euroenergy.independent_panel import INVENTORY, INVENTORY_SHA, SOURCE_ID, _inventory
     from euroenergy.nordic_plan import NORDIC_SHA256
+    from euroenergy import routing_plan
     from euroenergy.validation_plan import PLAN_SHA256
 
     path = root / "native_prices.csv"
@@ -149,11 +150,12 @@ def _validate_panel(root, panel, groups, start, end, price_catalog):
     independent = panel["schema_version"] == 2
     expected_source = MONTH_SHA
     if independent:
-        if panel["plan_sha256"] == NORDIC_SHA256:
+        if panel["plan_sha256"] in (NORDIC_SHA256, routing_plan.PLAN_DIGEST):
             from euroenergy import nordic_panel
 
-            expected_source = nordic_panel.INVENTORY_SHA
-            inventory = nordic_panel.inventory(price_catalog or nordic_panel.INVENTORY)[panel["window"]]
+            source = nordic_panel if panel["plan_sha256"] == NORDIC_SHA256 else routing_plan
+            expected_source = source.INVENTORY_SHA
+            inventory = source.inventory(price_catalog or source.INVENTORY)[panel["window"]]
             hashes = {key: doc["metadata"]["sha256"] for key, doc in inventory["prices"]["documents"].items()}
         elif panel["plan_sha256"] == PLAN_SHA256:
             expected_source = INVENTORY_SHA

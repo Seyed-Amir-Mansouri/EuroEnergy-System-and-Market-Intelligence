@@ -2,6 +2,8 @@
 
 In the [March 2026 replay](european-price-evidence.md), the solver could change 23,397 of 44,352 freely cleared corridor-quarters while keeping every generator's output and each zone's net position unchanged. An observation-free second optimization reduced mean absolute error against the common 27-border commercial panel by **12.00%**, from 1,393.02 to 1,225.82 MW. Keep this as a development alternative. It still needs an independent test and does not determine physical power flows.
 
+The [independent comparison](routing-independent.md) fixes two new evaluation weeks and the required improvement before inspecting their outcomes.
+
 ## What routing can explain
 
 The [reproduced results](benchmarks/march-2026-trade-ranges.json) cover 23–29 March 2026 UTC. All calculations preserve the 47 areas, 92 corridors, fixed trades, demand, unserved load and artificial balancing in each of 672 quarters. The commercial observations cover 27 of the 66 freely cleared corridors, giving 18,144 comparisons.

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "source": "https://web-api.tp.entsoe.eu/api",
+  "terms": "https://www.entsoe.eu/data/transparency-platform/",
+  "source_publication_history_verified": false,
+  "usage": "coverage_check_only",
+  "unit": "MW",
+  "window": "september",
+  "start_utc": "2026-09-14T00:00:00+00:00",
+  "end_exclusive_utc": "2026-09-21T00:00:00+00:00",
+  "original_receipt_sha256": "5cadbef9152de78a6a91356870d0809d9443fb5d44d694f6318891c482d04ba9",
+  "forecast_eligible": false,
+  "attempt": 1,
+  "receipt_sha256": "737a27d97a90e44e4dd7135733b3e23a07e2f77e11deaaf5f2e092397ab74787",
+  "requested_direction_hours": 118,
+  "returned_direction_hours": 0,
+  "rechecks": {
+    "A31-BG-to-GR-gap-1": {
+      "request": {
+        "documentType": "A31",
+        "out_Domain": "10YCA-BULGARIA-R",
+        "in_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202609140000",
+        "periodEnd": "202609142200",
+        "contract_MarketAgreement.Type": "A01",
+        "auction.Type": "A01"
+      },
+      "requested_utc": "2026-12-15T07:00:41.226031+00:00",
+      "retrieved_utc": "2026-12-15T07:00:58.650037+00:00",
+      "http_status": 200,
+      "sha256": "0c58d77ee61428a6d1515596f187d159cde17455d71e10817ac315083c681618",
+      "native_resolutions": [],
+      "document_id": "b5356b99-9d55-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:00:58Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item OFFERED_TRANSFER_CAPACITIES_IMPLICIT [11.1] (10YGR-HTSO-----Y, 10YCA-BULGARIA-R) and interval 2026-09-14T00:00:00Z/2026-09-14T22:00:00Z."
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-09-14T00:00:00+00:00",
+          "2026-09-14T22:00:00+00:00"
+        ]
+      ],
+      "native_intervals": 0,
+      "areas": [
+        "BG",
+        "GR"
+      ],
+      "original": "A31-BG-to-GR"
+    },
+    "A31-BG-to-GR-gap-2": {
+      "request": {
+        "documentType": "A31",
+        "out_Domain": "10YCA-BULGARIA-R",
+        "in_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202609162200",
+        "periodEnd": "202609182200",
+        "contract_MarketAgreement.Type": "A01",
+        "auction.Type": "A01"
+      },
+      "requested_utc": "2026-12-15T07:00:41.226031+00:00",
+      "retrieved_utc": "2026-12-15T07:01:00.859295+00:00",
+      "http_status": 200,
+      "sha256": "31bc3a654353803def6572a6f85e4ecc1ee317417921be767da7971d4c175e63",
+      "native_resolutions": [],
+      "document_id": "261e8196-900c-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:01:00Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item OFFERED_TRANSFER_CAPACITIES_IMPLICIT [11.1] (10YGR-HTSO-----Y, 10YCA-BULGARIA-R) and interval 2026-09-16T22:00:00Z/2026-09-18T22:00:00Z."
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-09-16T22:00:00+00:00",
+          "2026-09-18T22:00:00+00:00"
+        ]
+      ],
+      "native_intervals": 0,
+      "areas": [
+        "BG",
+        "GR"
+      ],
+      "original": "A31-BG-to-GR"
+    },
+    "A31-BG-to-GR-gap-3": {
+      "request": {
+        "documentType": "A31",
+        "out_Domain": "10YCA-BULGARIA-R",
+        "in_Domain": "10YGR-HTSO-----Y",
+        "periodStart": "202609192200",
+        "periodEnd": "202609202200",
+        "contract_MarketAgreement.Type": "A01",
+        "auction.Type": "A01"
+      },
+      "requested_utc": "2026-12-15T07:00:41.226031+00:00",
+      "retrieved_utc": "2026-12-15T07:00:57.861776+00:00",
+      "http_status": 200,
+      "sha256": "e8f25eadffa53076c7a44e948bab1e05ff2952f4f872444282716c65a85b59b2",
+      "native_resolutions": [],
+      "document_id": "3266442c-4941-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:00:57Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item OFFERED_TRANSFER_CAPACITIES_IMPLICIT [11.1] (10YGR-HTSO-----Y, 10YCA-BULGARIA-R) and interval 2026-09-19T22:00:00Z/2026-09-20T22:00:00Z."
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-09-19T22:00:00+00:00",
+          "2026-09-20T22:00:00+00:00"
+        ]
+      ],
+      "native_intervals": 0,
+      "areas": [
+        "BG",
+        "GR"
+      ],
+      "original": "A31-BG-to-GR"
+    },
+    "A31-GR-to-BG-gap-1": {
+      "request": {
+        "documentType": "A31",
+        "out_Domain": "10YGR-HTSO-----Y",
+        "in_Domain": "10YCA-BULGARIA-R",
+        "periodStart": "202609192200",
+        "periodEnd": "202609202200",
+        "contract_MarketAgreement.Type": "A01",
+        "auction.Type": "A01"
+      },
+      "requested_utc": "2026-12-15T07:00:41.226031+00:00",
+      "retrieved_utc": "2026-12-15T07:00:58.115514+00:00",
+      "http_status": 200,
+      "sha256": "8a66d14c7aaa712746a11438b3ff5c83b0b1dbe9d9ba9c8bddcb3fbbef03d3c2",
+      "native_resolutions": [],
+      "document_id": "81876a70-50eb-4",
+      "revision": null,
+      "created_utc": "2026-12-15T07:00:57Z",
+      "issue": "Unexpected or empty document",
+      "reasons": [
+        {
+          "code": "999",
+          "text": "No matching data found for Data item OFFERED_TRANSFER_CAPACITIES_IMPLICIT [11.1] (10YCA-BULGARIA-R, 10YGR-HTSO-----Y) and interval 2026-09-19T22:00:00Z/2026-09-20T22:00:00Z."
+        }
+      ],
+      "missing_utc": [
+        [
+          "2026-09-19T22:00:00+00:00",
+          "2026-09-20T22:00:00+00:00"
+        ]
+      ],
+      "native_intervals": 0,
+      "areas": [
+        "GR",
+        "BG"
+      ],
+      "original": "A31-GR-to-BG"
+    }
+  }
+}

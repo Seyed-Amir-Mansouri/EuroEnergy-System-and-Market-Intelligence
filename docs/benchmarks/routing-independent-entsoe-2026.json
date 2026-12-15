@@ -1,0 +1,3677 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "source": "https://web-api.tp.entsoe.eu/api",
+  "reuse": "ENTSO-E Web API. Review provider terms before reuse.",
+  "role": "retrospective_reconstruction",
+  "original_publication_verified": false,
+  "native_minutes": 15,
+  "requests": 108,
+  "verified": 108,
+  "windows": {
+    "june": {
+      "role": "independent",
+      "calibration_start": "2026-06-01T00:00Z",
+      "start": "2026-06-08T00:00Z",
+      "end_exclusive": "2026-06-15T00:00Z",
+      "prices": {
+        "product": "A44",
+        "unit": "EUR/MWh",
+        "documents": {
+          "AT": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YAT-APG------L",
+              "out_Domain": "10YAT-APG------L",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b1d60df69dbb35044920b45fe78494892515dc2fb50a044aa33a45ad7c79b18d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:51:51.630851+00:00",
+                "sha256": "b1168e13a3d50b5fc437e18bcc4825324abdbdbb1648f1a459253dd157d0f74d"
+              }
+            ],
+            "metadata": {
+              "sequence": "1",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:51:51Z",
+              "document_id": "c0c4b87b19cf46359fd5d43f82fbbfc0",
+              "revision": "1",
+              "sha256": "b1168e13a3d50b5fc437e18bcc4825324abdbdbb1648f1a459253dd157d0f74d",
+              "retrieved_utc": "2026-12-15T06:51:51.630851+00:00",
+              "receipt_sha256": "b1d60df69dbb35044920b45fe78494892515dc2fb50a044aa33a45ad7c79b18d",
+              "in_domain": "10YAT-APG------L",
+              "out_domain": "10YAT-APG------L"
+            },
+            "quarters": 1344
+          },
+          "BE": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YBE----------2",
+              "out_Domain": "10YBE----------2",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "34f86bcfc02579fdab07b24738585fb55c0b56f38626bcbb340663802177f83f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:51:51.615166+00:00",
+                "sha256": "821b3ae2ff169ce9869188412e47898e763461a4381e71a2937f9ea7cca416ba"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:51:51Z",
+              "document_id": "7e0639cf6a724b989607d08a003290b8",
+              "revision": "1",
+              "sha256": "821b3ae2ff169ce9869188412e47898e763461a4381e71a2937f9ea7cca416ba",
+              "retrieved_utc": "2026-12-15T06:51:51.615166+00:00",
+              "receipt_sha256": "34f86bcfc02579fdab07b24738585fb55c0b56f38626bcbb340663802177f83f",
+              "in_domain": "10YBE----------2",
+              "out_domain": "10YBE----------2"
+            },
+            "quarters": 1344
+          },
+          "BG": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "eea6712fde4d204ddf88e53988cee508ed9b68822b0670f538529d7dfcf699bd",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:07.428833+00:00",
+                "sha256": "37994565bf59ee218cf324ac4320d46f37d629b106b90addb377d741afda870b"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:07Z",
+              "document_id": "1961278ae30946df88edef2cb4cf2084",
+              "revision": "1",
+              "sha256": "37994565bf59ee218cf324ac4320d46f37d629b106b90addb377d741afda870b",
+              "retrieved_utc": "2026-12-15T06:52:07.428833+00:00",
+              "receipt_sha256": "eea6712fde4d204ddf88e53988cee508ed9b68822b0670f538529d7dfcf699bd",
+              "in_domain": "10YCA-BULGARIA-R",
+              "out_domain": "10YCA-BULGARIA-R"
+            },
+            "quarters": 1344
+          },
+          "CZ": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YCZ-CEPS-----N",
+              "out_Domain": "10YCZ-CEPS-----N",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "6f96d7d6f06589c0b037fd965400a1cba9b29a7767d5859aa4a63a8481345f1c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:08.039223+00:00",
+                "sha256": "2c8c5cab968d612c8596496a9c26cec6df335845d00e4ef962573d7281d18438"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:07Z",
+              "document_id": "8d2777fda9f446a387b318a10bbfcc9f",
+              "revision": "1",
+              "sha256": "2c8c5cab968d612c8596496a9c26cec6df335845d00e4ef962573d7281d18438",
+              "retrieved_utc": "2026-12-15T06:52:08.039223+00:00",
+              "receipt_sha256": "6f96d7d6f06589c0b037fd965400a1cba9b29a7767d5859aa4a63a8481345f1c",
+              "in_domain": "10YCZ-CEPS-----N",
+              "out_domain": "10YCZ-CEPS-----N"
+            },
+            "quarters": 1344
+          },
+          "DE-LU": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A82H",
+              "out_Domain": "10Y1001A1001A82H",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "0e6bcba8fd9e0e6ac5c9fb55d19aa64c7fed8c759bbc2ceb717f4c2f488c60c3",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:26.032521+00:00",
+                "sha256": "3b1d0cd30593260c0d3bc8629aaa80b77732966c8d159cb5dd319fc43adcc7a3"
+              }
+            ],
+            "metadata": {
+              "sequence": "1",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:25Z",
+              "document_id": "57d9115358e04a429443eee08dec10e9",
+              "revision": "1",
+              "sha256": "3b1d0cd30593260c0d3bc8629aaa80b77732966c8d159cb5dd319fc43adcc7a3",
+              "retrieved_utc": "2026-12-15T06:52:26.032521+00:00",
+              "receipt_sha256": "0e6bcba8fd9e0e6ac5c9fb55d19aa64c7fed8c759bbc2ceb717f4c2f488c60c3",
+              "in_domain": "10Y1001A1001A82H",
+              "out_domain": "10Y1001A1001A82H"
+            },
+            "quarters": 1344
+          },
+          "DK1": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YDK-1--------W",
+              "out_Domain": "10YDK-1--------W",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b284da25bf45ba23e35017cf2a8efe6dd006f908ea13fd765950dbf2caae7d4d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:24.907222+00:00",
+                "sha256": "58e1c30950f660f64509a66ab5b25525b64cd06b4f9f70d05a0367663618e650"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:24Z",
+              "document_id": "bec70ff4853b41db841587cb362e7f33",
+              "revision": "1",
+              "sha256": "58e1c30950f660f64509a66ab5b25525b64cd06b4f9f70d05a0367663618e650",
+              "retrieved_utc": "2026-12-15T06:52:24.907222+00:00",
+              "receipt_sha256": "b284da25bf45ba23e35017cf2a8efe6dd006f908ea13fd765950dbf2caae7d4d",
+              "in_domain": "10YDK-1--------W",
+              "out_domain": "10YDK-1--------W"
+            },
+            "quarters": 1344
+          },
+          "DK2": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YDK-2--------M",
+              "out_Domain": "10YDK-2--------M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "c4b17fb90e904887f9880e393090022d7f986e9fd6bd09c35e3742764a0454f1",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:41.525090+00:00",
+                "sha256": "ee4588f81a275e1ee43693877241f213a3ecd8336d0f372b55a7cd025a2269c1"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:41Z",
+              "document_id": "363587dc6e8847e3b9ca5ab4bcc38271",
+              "revision": "1",
+              "sha256": "ee4588f81a275e1ee43693877241f213a3ecd8336d0f372b55a7cd025a2269c1",
+              "retrieved_utc": "2026-12-15T06:52:41.525090+00:00",
+              "receipt_sha256": "c4b17fb90e904887f9880e393090022d7f986e9fd6bd09c35e3742764a0454f1",
+              "in_domain": "10YDK-2--------M",
+              "out_domain": "10YDK-2--------M"
+            },
+            "quarters": 1344
+          },
+          "EE": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A39I",
+              "out_Domain": "10Y1001A1001A39I",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "fa0d7938d19de9aafb848f43ed3c57029bdc7d693b17dfca2d6038a00f8394e5",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:43.490109+00:00",
+                "sha256": "6d4763245c188eaaafde1f15926723b473ca5c74f7620ff2f26ecefaa0a98ee6"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:43Z",
+              "document_id": "0367e27f3ec24ae19e7c277c7032cbc8",
+              "revision": "1",
+              "sha256": "6d4763245c188eaaafde1f15926723b473ca5c74f7620ff2f26ecefaa0a98ee6",
+              "retrieved_utc": "2026-12-15T06:52:43.490109+00:00",
+              "receipt_sha256": "fa0d7938d19de9aafb848f43ed3c57029bdc7d693b17dfca2d6038a00f8394e5",
+              "in_domain": "10Y1001A1001A39I",
+              "out_domain": "10Y1001A1001A39I"
+            },
+            "quarters": 1344
+          },
+          "ES": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YES-REE------0",
+              "out_Domain": "10YES-REE------0",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e4bea9b41b19079b756a9181005aa4554f609cea09d6366f259ae22b79baf957",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:58.605816+00:00",
+                "sha256": "95f32696df0926cfdf0561f96458c2e742b4d2a47ed911601559b86d4f5f50e4"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:58Z",
+              "document_id": "3e43d5e3c2e942c3ade747f89bd06464",
+              "revision": "1",
+              "sha256": "95f32696df0926cfdf0561f96458c2e742b4d2a47ed911601559b86d4f5f50e4",
+              "retrieved_utc": "2026-12-15T06:52:58.605816+00:00",
+              "receipt_sha256": "e4bea9b41b19079b756a9181005aa4554f609cea09d6366f259ae22b79baf957",
+              "in_domain": "10YES-REE------0",
+              "out_domain": "10YES-REE------0"
+            },
+            "quarters": 1344
+          },
+          "FI": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YFI-1--------U",
+              "out_Domain": "10YFI-1--------U",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "39608bd5af1b4f72724c8a3126441c711c57ef0a61c1ad715933d7785b8ec64e",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:59.330155+00:00",
+                "sha256": "50168515253778bc81e791fb3f3f8ab01bd8f931a2d8a80e23056e0c7b8cfd7b"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:59Z",
+              "document_id": "d5f006f6381546e5b385c413085c751c",
+              "revision": "1",
+              "sha256": "50168515253778bc81e791fb3f3f8ab01bd8f931a2d8a80e23056e0c7b8cfd7b",
+              "retrieved_utc": "2026-12-15T06:52:59.330155+00:00",
+              "receipt_sha256": "39608bd5af1b4f72724c8a3126441c711c57ef0a61c1ad715933d7785b8ec64e",
+              "in_domain": "10YFI-1--------U",
+              "out_domain": "10YFI-1--------U"
+            },
+            "quarters": 1344
+          },
+          "FR": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YFR-RTE------C",
+              "out_Domain": "10YFR-RTE------C",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "c9cce5e821da260d426fc8ddef0622d7f2935ac4fbb1c771e06882c5ef257d50",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:15.266553+00:00",
+                "sha256": "934d456fe6e82a2904c707b972562eb729c7038d94dc6f402e643ed9333f44b1"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:15Z",
+              "document_id": "8216d8a99ae341bf9c4c8b81e6643f90",
+              "revision": "1",
+              "sha256": "934d456fe6e82a2904c707b972562eb729c7038d94dc6f402e643ed9333f44b1",
+              "retrieved_utc": "2026-12-15T06:53:15.266553+00:00",
+              "receipt_sha256": "c9cce5e821da260d426fc8ddef0622d7f2935ac4fbb1c771e06882c5ef257d50",
+              "in_domain": "10YFR-RTE------C",
+              "out_domain": "10YFR-RTE------C"
+            },
+            "quarters": 1344
+          },
+          "GR": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e5a2499bb5fc12e4a3d2804c8d3f115770bd1bdec0161a0794d94498276dd738",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:13.777639+00:00",
+                "sha256": "c07666d2091283d33ef22808d21321d01b4cfeb22e462a81a3eff751b9250163"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:13Z",
+              "document_id": "803dbf93066845aea85ce54d61a4d350",
+              "revision": "1",
+              "sha256": "c07666d2091283d33ef22808d21321d01b4cfeb22e462a81a3eff751b9250163",
+              "retrieved_utc": "2026-12-15T06:53:13.777639+00:00",
+              "receipt_sha256": "e5a2499bb5fc12e4a3d2804c8d3f115770bd1bdec0161a0794d94498276dd738",
+              "in_domain": "10YGR-HTSO-----Y",
+              "out_domain": "10YGR-HTSO-----Y"
+            },
+            "quarters": 1344
+          },
+          "HR": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YHR-HEP------M",
+              "out_Domain": "10YHR-HEP------M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "14fad3774d2cb29008e622cc4df466d91728456697345657a7f40247c3e80c27",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:28.567830+00:00",
+                "sha256": "10f26c13986e4268129e995dc8d39a7d3f891ad8ce8759c57a3706831638832f"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:28Z",
+              "document_id": "ebc2bc60fcde42c4812967e3fbb71f9e",
+              "revision": "1",
+              "sha256": "10f26c13986e4268129e995dc8d39a7d3f891ad8ce8759c57a3706831638832f",
+              "retrieved_utc": "2026-12-15T06:53:28.567830+00:00",
+              "receipt_sha256": "14fad3774d2cb29008e622cc4df466d91728456697345657a7f40247c3e80c27",
+              "in_domain": "10YHR-HEP------M",
+              "out_domain": "10YHR-HEP------M"
+            },
+            "quarters": 1344
+          },
+          "HU": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YHU-MAVIR----U",
+              "out_Domain": "10YHU-MAVIR----U",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "0800cadcb23f6a79658c158ab571e094d00eaf81929a74fbee504fbe4ab8552f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:32.075254+00:00",
+                "sha256": "05d1e5c2fffcbe45c63ffa41fe9828a5545c808097eb2463404046199c9cf8b4"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:31Z",
+              "document_id": "1929d18e174347f699313fed136f7632",
+              "revision": "1",
+              "sha256": "05d1e5c2fffcbe45c63ffa41fe9828a5545c808097eb2463404046199c9cf8b4",
+              "retrieved_utc": "2026-12-15T06:53:32.075254+00:00",
+              "receipt_sha256": "0800cadcb23f6a79658c158ab571e094d00eaf81929a74fbee504fbe4ab8552f",
+              "in_domain": "10YHU-MAVIR----U",
+              "out_domain": "10YHU-MAVIR----U"
+            },
+            "quarters": 1344
+          },
+          "IT-Calabria": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001C--00096J",
+              "out_Domain": "10Y1001C--00096J",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "4dba40cc29b205fe00ebac2cc1605f2914ca7c74b3483cdd01b2730b0cfedee3",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:44.733851+00:00",
+                "sha256": "0057b8e4d1f99998b32b9b4f0e84e4e4e33724f602501d195563c89131002fe9"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:44Z",
+              "document_id": "c54b73aec5c7409fa36412130a76f44c",
+              "revision": "1",
+              "sha256": "0057b8e4d1f99998b32b9b4f0e84e4e4e33724f602501d195563c89131002fe9",
+              "retrieved_utc": "2026-12-15T06:53:44.733851+00:00",
+              "receipt_sha256": "4dba40cc29b205fe00ebac2cc1605f2914ca7c74b3483cdd01b2730b0cfedee3",
+              "in_domain": "10Y1001C--00096J",
+              "out_domain": "10Y1001C--00096J"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-North": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "7b5216db06a2b6ea0bd867ed126fd66bf526d7d3f7af0c92c95cd157ef5347fd",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:46.089561+00:00",
+                "sha256": "dab114f80e44701805e98659f2d1047d3f38849b7e81285cfbbb366689bc0305"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:45Z",
+              "document_id": "00ca4416675c4e37acf8b7fe6566b852",
+              "revision": "1",
+              "sha256": "dab114f80e44701805e98659f2d1047d3f38849b7e81285cfbbb366689bc0305",
+              "retrieved_utc": "2026-12-15T06:53:46.089561+00:00",
+              "receipt_sha256": "7b5216db06a2b6ea0bd867ed126fd66bf526d7d3f7af0c92c95cd157ef5347fd",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "56471efda94856afc0d84483714a8ea1320f39ae3b4129459378a4ae56a3b211",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:57.473217+00:00",
+                "sha256": "c1a34803739e531bef7cd2f08d1b44f927d8e340339734e5ac2635f069bed6a0"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:57Z",
+              "document_id": "85b48e1b6c964ddcb4be2b6c85349def",
+              "revision": "1",
+              "sha256": "c1a34803739e531bef7cd2f08d1b44f927d8e340339734e5ac2635f069bed6a0",
+              "retrieved_utc": "2026-12-15T06:53:57.473217+00:00",
+              "receipt_sha256": "56471efda94856afc0d84483714a8ea1320f39ae3b4129459378a4ae56a3b211",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-North": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A73I",
+              "out_Domain": "10Y1001A1001A73I",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "88ffb62485bb62cb61a96be178ae1aef0b165a78d3776ce09ec2205fba71866d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:58.233545+00:00",
+                "sha256": "72cb59ffe61cf900f4912ea0cedf65b329027c4e44e4be9fc52ce7daa904a1e1"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:57Z",
+              "document_id": "e60bd5a409094921970516567db607df",
+              "revision": "1",
+              "sha256": "72cb59ffe61cf900f4912ea0cedf65b329027c4e44e4be9fc52ce7daa904a1e1",
+              "retrieved_utc": "2026-12-15T06:53:58.233545+00:00",
+              "receipt_sha256": "88ffb62485bb62cb61a96be178ae1aef0b165a78d3776ce09ec2205fba71866d",
+              "in_domain": "10Y1001A1001A73I",
+              "out_domain": "10Y1001A1001A73I"
+            },
+            "quarters": 1344
+          },
+          "IT-Sardinia": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A74G",
+              "out_Domain": "10Y1001A1001A74G",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "28734a7d372504454d68a07efd0d034683d87afe1bcd761552e7f55b74e3416f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:12.984754+00:00",
+                "sha256": "baff427b74dcab7f3f78c0696ba8626b26d33d72e72176d6c21f2cb79c4fa42e"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:12Z",
+              "document_id": "c408d0d04b6b415bba9e56aaee8791d0",
+              "revision": "1",
+              "sha256": "baff427b74dcab7f3f78c0696ba8626b26d33d72e72176d6c21f2cb79c4fa42e",
+              "retrieved_utc": "2026-12-15T06:54:12.984754+00:00",
+              "receipt_sha256": "28734a7d372504454d68a07efd0d034683d87afe1bcd761552e7f55b74e3416f",
+              "in_domain": "10Y1001A1001A74G",
+              "out_domain": "10Y1001A1001A74G"
+            },
+            "quarters": 1344
+          },
+          "IT-Sicily": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A75E",
+              "out_Domain": "10Y1001A1001A75E",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "2dd032761fb5093949f68d0340c6c6ecdd7234550c93168aa434341abf1e2ef2",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:14.124753+00:00",
+                "sha256": "df6cd7332f03d06cf6117bf250a3bae60d1b2fc21cfbe366c066c9c6e483dee4"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:13Z",
+              "document_id": "089f53d41c1b41fa89f40bd2f9cb95b5",
+              "revision": "1",
+              "sha256": "df6cd7332f03d06cf6117bf250a3bae60d1b2fc21cfbe366c066c9c6e483dee4",
+              "retrieved_utc": "2026-12-15T06:54:14.124753+00:00",
+              "receipt_sha256": "2dd032761fb5093949f68d0340c6c6ecdd7234550c93168aa434341abf1e2ef2",
+              "in_domain": "10Y1001A1001A75E",
+              "out_domain": "10Y1001A1001A75E"
+            },
+            "quarters": 1344
+          },
+          "IT-South": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A788",
+              "out_Domain": "10Y1001A1001A788",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "a70147efba99fa23fb94537e0f8ef894fc8ecf0c9b181b035383fb6b1039c5d0",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:26.941717+00:00",
+                "sha256": "3ff2fae00ccd0cd17c1f36578ee778d239e62a2cf4194216b7b1ecb12084c20e"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:26Z",
+              "document_id": "e11e8817f8574d06a462bd7b80de6bec",
+              "revision": "1",
+              "sha256": "3ff2fae00ccd0cd17c1f36578ee778d239e62a2cf4194216b7b1ecb12084c20e",
+              "retrieved_utc": "2026-12-15T06:54:26.941717+00:00",
+              "receipt_sha256": "a70147efba99fa23fb94537e0f8ef894fc8ecf0c9b181b035383fb6b1039c5d0",
+              "in_domain": "10Y1001A1001A788",
+              "out_domain": "10Y1001A1001A788"
+            },
+            "quarters": 1344
+          },
+          "LT": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YLT-1001A0008Q",
+              "out_Domain": "10YLT-1001A0008Q",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "32311125fb23a12f8b3c04d295fd2ead12800cb691f93b6c59f550d327902c81",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:30.311145+00:00",
+                "sha256": "ce4363e3ddd7c64abda7492ab7b8a205d6bc1ef600bd139b0ce5bcd69ce1fc17"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:30Z",
+              "document_id": "5424047bd1e94f1189bf798cd1de8de4",
+              "revision": "1",
+              "sha256": "ce4363e3ddd7c64abda7492ab7b8a205d6bc1ef600bd139b0ce5bcd69ce1fc17",
+              "retrieved_utc": "2026-12-15T06:54:30.311145+00:00",
+              "receipt_sha256": "32311125fb23a12f8b3c04d295fd2ead12800cb691f93b6c59f550d327902c81",
+              "in_domain": "10YLT-1001A0008Q",
+              "out_domain": "10YLT-1001A0008Q"
+            },
+            "quarters": 1344
+          },
+          "LV": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YLV-1001A00074",
+              "out_Domain": "10YLV-1001A00074",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "9580a107418ad386bbf55bc4fd8c692a7d4793bd9fa2bb1b836e0df737a86f76",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:40.327136+00:00",
+                "sha256": "336b62539e712689abb5d924fbb315ab007e27c0999598bc13dde9eead2ab921"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:40Z",
+              "document_id": "a95b56cf9be04f7299d6258d85375ac3",
+              "revision": "1",
+              "sha256": "336b62539e712689abb5d924fbb315ab007e27c0999598bc13dde9eead2ab921",
+              "retrieved_utc": "2026-12-15T06:54:40.327136+00:00",
+              "receipt_sha256": "9580a107418ad386bbf55bc4fd8c692a7d4793bd9fa2bb1b836e0df737a86f76",
+              "in_domain": "10YLV-1001A00074",
+              "out_domain": "10YLV-1001A00074"
+            },
+            "quarters": 1344
+          },
+          "NL": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNL----------L",
+              "out_Domain": "10YNL----------L",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "280d026a7e8bda8b6677561a1944abf6eec98486526d1e3466d2e27b25a7234e",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:43.334520+00:00",
+                "sha256": "1f58d4e05d3b9c5ca6cf91d2755dd8bd3104f650b0ca00218ce321200c8e3dfc"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:43Z",
+              "document_id": "c0e4787c5c9844ac99191fdfb2a53bf1",
+              "revision": "1",
+              "sha256": "1f58d4e05d3b9c5ca6cf91d2755dd8bd3104f650b0ca00218ce321200c8e3dfc",
+              "retrieved_utc": "2026-12-15T06:54:43.334520+00:00",
+              "receipt_sha256": "280d026a7e8bda8b6677561a1944abf6eec98486526d1e3466d2e27b25a7234e",
+              "in_domain": "10YNL----------L",
+              "out_domain": "10YNL----------L"
+            },
+            "quarters": 1344
+          },
+          "NO1": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-1--------2",
+              "out_Domain": "10YNO-1--------2",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "8592ed16d9801a3d8574623895ff7fde8072832286a4b075cb2c9bd26bf94a1c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:57.064578+00:00",
+                "sha256": "e3706b89fdb05d4a05671092d4e7ab7282cbe84c308893baffff664c0726a7e8"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:56Z",
+              "document_id": "db5a7047bf7c46eba9206c9c0e006cca",
+              "revision": "1",
+              "sha256": "e3706b89fdb05d4a05671092d4e7ab7282cbe84c308893baffff664c0726a7e8",
+              "retrieved_utc": "2026-12-15T06:54:57.064578+00:00",
+              "receipt_sha256": "8592ed16d9801a3d8574623895ff7fde8072832286a4b075cb2c9bd26bf94a1c",
+              "in_domain": "10YNO-1--------2",
+              "out_domain": "10YNO-1--------2"
+            },
+            "quarters": 1344
+          },
+          "NO2": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-2--------T",
+              "out_Domain": "10YNO-2--------T",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "f9ebb0213340875b73855ccd72268a7fffee9317f6d5a0200bb2776fc7f1578c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:59.421462+00:00",
+                "sha256": "c450286469ac16086f9871dd9b3cc48f86defff94f65bc63d64c8ae4e061cd97"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:59Z",
+              "document_id": "587f406268c1443d8ff07297e5b6ca49",
+              "revision": "1",
+              "sha256": "c450286469ac16086f9871dd9b3cc48f86defff94f65bc63d64c8ae4e061cd97",
+              "retrieved_utc": "2026-12-15T06:54:59.421462+00:00",
+              "receipt_sha256": "f9ebb0213340875b73855ccd72268a7fffee9317f6d5a0200bb2776fc7f1578c",
+              "in_domain": "10YNO-2--------T",
+              "out_domain": "10YNO-2--------T"
+            },
+            "quarters": 1344
+          },
+          "NO3": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-3--------J",
+              "out_Domain": "10YNO-3--------J",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "62ca1e61e51348a5c4f6892bf49544c0eb7e6b5cb28fadf85da8be81d1d048db",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:11.813897+00:00",
+                "sha256": "89e1a180f55e5d983f871f2844c71f06f77a7bd0a2b088b17d1f4cdc16d0bab7"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:11Z",
+              "document_id": "f9bb2120d6e84ebbb7de3f8776949b20",
+              "revision": "1",
+              "sha256": "89e1a180f55e5d983f871f2844c71f06f77a7bd0a2b088b17d1f4cdc16d0bab7",
+              "retrieved_utc": "2026-12-15T06:55:11.813897+00:00",
+              "receipt_sha256": "62ca1e61e51348a5c4f6892bf49544c0eb7e6b5cb28fadf85da8be81d1d048db",
+              "in_domain": "10YNO-3--------J",
+              "out_domain": "10YNO-3--------J"
+            },
+            "quarters": 1344
+          },
+          "NO4": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-4--------9",
+              "out_Domain": "10YNO-4--------9",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "7a1eb0f74665ce80b408e27a8107f3d0f27bce104ab532a67f9fdf1f7d6be947",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:14.192356+00:00",
+                "sha256": "ecb549533d92710be7e5dd0d3ff9ee9061544f11144196845a64c5d8143d588f"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:13Z",
+              "document_id": "1fb9da4f2bc54b8daa423d4e54cb8a11",
+              "revision": "1",
+              "sha256": "ecb549533d92710be7e5dd0d3ff9ee9061544f11144196845a64c5d8143d588f",
+              "retrieved_utc": "2026-12-15T06:55:14.192356+00:00",
+              "receipt_sha256": "7a1eb0f74665ce80b408e27a8107f3d0f27bce104ab532a67f9fdf1f7d6be947",
+              "in_domain": "10YNO-4--------9",
+              "out_domain": "10YNO-4--------9"
+            },
+            "quarters": 1344
+          },
+          "NO5": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A48H",
+              "out_Domain": "10Y1001A1001A48H",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b9af7dd041d6665f9895d9a7b2d07fde26f9f9f66b10521e8f98015afe893f46",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:30.676732+00:00",
+                "sha256": "3c964d38c5430706a7575c54af1c0ec83fc1ab4e0f4d042e76608d8f08ead633"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:30Z",
+              "document_id": "2bf015e810104d008297e3496b872881",
+              "revision": "1",
+              "sha256": "3c964d38c5430706a7575c54af1c0ec83fc1ab4e0f4d042e76608d8f08ead633",
+              "retrieved_utc": "2026-12-15T06:55:30.676732+00:00",
+              "receipt_sha256": "b9af7dd041d6665f9895d9a7b2d07fde26f9f9f66b10521e8f98015afe893f46",
+              "in_domain": "10Y1001A1001A48H",
+              "out_domain": "10Y1001A1001A48H"
+            },
+            "quarters": 1344
+          },
+          "PL": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YPL-AREA-----S",
+              "out_Domain": "10YPL-AREA-----S",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "f586f7fc8e4da147ee0d44d4963a56bdfb4fa5871c78108368a44b22e6fea04c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:33.858923+00:00",
+                "sha256": "d96fba462f3b6ed87652b5e76088b18092e5f30f62a1901a7b82e34faa2e5fb1"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:33Z",
+              "document_id": "1c25e579dd054032be1581d73e628a98",
+              "revision": "1",
+              "sha256": "d96fba462f3b6ed87652b5e76088b18092e5f30f62a1901a7b82e34faa2e5fb1",
+              "retrieved_utc": "2026-12-15T06:55:33.858923+00:00",
+              "receipt_sha256": "f586f7fc8e4da147ee0d44d4963a56bdfb4fa5871c78108368a44b22e6fea04c",
+              "in_domain": "10YPL-AREA-----S",
+              "out_domain": "10YPL-AREA-----S"
+            },
+            "quarters": 1344
+          },
+          "PT": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YPT-REN------W",
+              "out_Domain": "10YPT-REN------W",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "2d5c1ea1bfb1f091a606aa260e55c7f20c388c03d97ab12c70ca5b44a01c109f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:46.043233+00:00",
+                "sha256": "d302cabf9152fd63cd3ead221cc8062ba9a6c54ec88d876bb94862d7c4f12a43"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:45Z",
+              "document_id": "592b3f652b4e430987f70cdfaa7ef75a",
+              "revision": "1",
+              "sha256": "d302cabf9152fd63cd3ead221cc8062ba9a6c54ec88d876bb94862d7c4f12a43",
+              "retrieved_utc": "2026-12-15T06:55:46.043233+00:00",
+              "receipt_sha256": "2d5c1ea1bfb1f091a606aa260e55c7f20c388c03d97ab12c70ca5b44a01c109f",
+              "in_domain": "10YPT-REN------W",
+              "out_domain": "10YPT-REN------W"
+            },
+            "quarters": 1344
+          },
+          "RO": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YRO-TEL------P",
+              "out_Domain": "10YRO-TEL------P",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "d5e4d56b2f8b7fed05f6fed258bbdcbca823221e179ef5941a8984fbe0b699cb",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:48.987565+00:00",
+                "sha256": "a1a7d898174776afd8851327945c58db18f93093b4829e8ca97f42ce4026da03"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:48Z",
+              "document_id": "cdf7777cbf4e4bcdb160291c13003f54",
+              "revision": "1",
+              "sha256": "a1a7d898174776afd8851327945c58db18f93093b4829e8ca97f42ce4026da03",
+              "retrieved_utc": "2026-12-15T06:55:48.987565+00:00",
+              "receipt_sha256": "d5e4d56b2f8b7fed05f6fed258bbdcbca823221e179ef5941a8984fbe0b699cb",
+              "in_domain": "10YRO-TEL------P",
+              "out_domain": "10YRO-TEL------P"
+            },
+            "quarters": 1344
+          },
+          "SE1": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A44P",
+              "out_Domain": "10Y1001A1001A44P",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "fe439f1cffcbd4a9681476701234d8863f42063521ba08d224fc26a0a7914d08",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:59.800804+00:00",
+                "sha256": "d50164ae64f16390e0ae4284657fb1fdb31287c6ac731dc8d61f50bd0f3d92da"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:59Z",
+              "document_id": "26afe9363a12426ab299c34ac3cba0a7",
+              "revision": "1",
+              "sha256": "d50164ae64f16390e0ae4284657fb1fdb31287c6ac731dc8d61f50bd0f3d92da",
+              "retrieved_utc": "2026-12-15T06:55:59.800804+00:00",
+              "receipt_sha256": "fe439f1cffcbd4a9681476701234d8863f42063521ba08d224fc26a0a7914d08",
+              "in_domain": "10Y1001A1001A44P",
+              "out_domain": "10Y1001A1001A44P"
+            },
+            "quarters": 1344
+          },
+          "SE2": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A45N",
+              "out_Domain": "10Y1001A1001A45N",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "12212259f346b14dddcec0114b5b811ef1fd0d8eadaf43b620a88c6d0e872163",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:02.005266+00:00",
+                "sha256": "67294959a11581f205449060a1c27b26fe0abb9abcf675304fed69378e183c5a"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:01Z",
+              "document_id": "1d9e7b0576c743c9b367ee882b891e00",
+              "revision": "1",
+              "sha256": "67294959a11581f205449060a1c27b26fe0abb9abcf675304fed69378e183c5a",
+              "retrieved_utc": "2026-12-15T06:56:02.005266+00:00",
+              "receipt_sha256": "12212259f346b14dddcec0114b5b811ef1fd0d8eadaf43b620a88c6d0e872163",
+              "in_domain": "10Y1001A1001A45N",
+              "out_domain": "10Y1001A1001A45N"
+            },
+            "quarters": 1344
+          },
+          "SE3": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A46L",
+              "out_Domain": "10Y1001A1001A46L",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "9493a9d0d0daba33dd8fe67dd19701af06fba0a1c8dacf112a6ccb91061b3665",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:14.595215+00:00",
+                "sha256": "b367e15f3cf96813159839d683e3e5a335e7f797beaad0feae77afadd0516175"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:14Z",
+              "document_id": "0ee0276f10e1400eb0e5eedcbb05e8be",
+              "revision": "1",
+              "sha256": "b367e15f3cf96813159839d683e3e5a335e7f797beaad0feae77afadd0516175",
+              "retrieved_utc": "2026-12-15T06:56:14.595215+00:00",
+              "receipt_sha256": "9493a9d0d0daba33dd8fe67dd19701af06fba0a1c8dacf112a6ccb91061b3665",
+              "in_domain": "10Y1001A1001A46L",
+              "out_domain": "10Y1001A1001A46L"
+            },
+            "quarters": 1344
+          },
+          "SE4": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A47J",
+              "out_Domain": "10Y1001A1001A47J",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "8293eebf3dca78e76aa3132c06eb2393444d6478a869e5ad67ccb74cdf345b71",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:17.310647+00:00",
+                "sha256": "f10b968d2e30f86bd270ad326e7c6c9760a922ae60576c2d280df5ac0f5866d2"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:17Z",
+              "document_id": "b4c6448494b3477ba129eab31db8cd14",
+              "revision": "1",
+              "sha256": "f10b968d2e30f86bd270ad326e7c6c9760a922ae60576c2d280df5ac0f5866d2",
+              "retrieved_utc": "2026-12-15T06:56:17.310647+00:00",
+              "receipt_sha256": "8293eebf3dca78e76aa3132c06eb2393444d6478a869e5ad67ccb74cdf345b71",
+              "in_domain": "10Y1001A1001A47J",
+              "out_domain": "10Y1001A1001A47J"
+            },
+            "quarters": 1344
+          },
+          "SI": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YSI-ELES-----O",
+              "out_Domain": "10YSI-ELES-----O",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "4f310d401cbd8e4d7d24cad3608cb9b2f01966f306b2c2e35399aa729369773d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:29.225458+00:00",
+                "sha256": "424ca43974f750db6effca56f5d98505c76d5c154972cf94f9e416ecbf10c142"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:28Z",
+              "document_id": "85f3c3a434da4654b8468152d75f860f",
+              "revision": "1",
+              "sha256": "424ca43974f750db6effca56f5d98505c76d5c154972cf94f9e416ecbf10c142",
+              "retrieved_utc": "2026-12-15T06:56:29.225458+00:00",
+              "receipt_sha256": "4f310d401cbd8e4d7d24cad3608cb9b2f01966f306b2c2e35399aa729369773d",
+              "in_domain": "10YSI-ELES-----O",
+              "out_domain": "10YSI-ELES-----O"
+            },
+            "quarters": 1344
+          },
+          "SK": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YSK-SEPS-----K",
+              "out_Domain": "10YSK-SEPS-----K",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ac9dda4afa138d052ae7bca6a87d936db8e37a689b4c4f4c284c4dd022208aaa",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:33.575658+00:00",
+                "sha256": "29803ccb5875b666091c1096373915526524bea64391ae7d76542df7c0a4b01d"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:33Z",
+              "document_id": "32a1cc339ffc4a038c527d1a064e0ecb",
+              "revision": "1",
+              "sha256": "29803ccb5875b666091c1096373915526524bea64391ae7d76542df7c0a4b01d",
+              "retrieved_utc": "2026-12-15T06:56:33.575658+00:00",
+              "receipt_sha256": "ac9dda4afa138d052ae7bca6a87d936db8e37a689b4c4f4c284c4dd022208aaa",
+              "in_domain": "10YSK-SEPS-----K",
+              "out_domain": "10YSK-SEPS-----K"
+            },
+            "quarters": 1344
+          }
+        }
+      },
+      "italian-capacity": {
+        "product": "A31",
+        "unit": "MW",
+        "documents": {
+          "IT-Centre-North-to-IT-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A73I",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "7f63d26beb93d8454b6a41f26987795889317f13e05b8b4abfcbebbb1e696b7c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:00.118479+00:00",
+                "sha256": "b3751796325a7e53494c0ef1c6ddacdf8a87b95af263be8eb9b750efc00b97da"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:59Z",
+              "document_id": "0887be9337b74b0e8e9dab080aa1f9ab",
+              "revision": "1",
+              "sha256": "b3751796325a7e53494c0ef1c6ddacdf8a87b95af263be8eb9b750efc00b97da",
+              "retrieved_utc": "2026-12-15T06:57:00.118479+00:00",
+              "receipt_sha256": "7f63d26beb93d8454b6a41f26987795889317f13e05b8b4abfcbebbb1e696b7c",
+              "in_domain": "10Y1001A1001A73I",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          },
+          "IT-North-to-IT-Centre-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A73I",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "078dcdc10dda229865fcc8c5a0f2d90b1361b4872896327bcafbff4953a0edc6",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:58.948351+00:00",
+                "sha256": "fa98e9a8f1ca1c6a6c92dfdb7e9a3b681309f6e0af38d517c3967ca41e0c2046"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:58Z",
+              "document_id": "9d30f0a15d934f80ba39a31c8b90dd96",
+              "revision": "1",
+              "sha256": "fa98e9a8f1ca1c6a6c92dfdb7e9a3b681309f6e0af38d517c3967ca41e0c2046",
+              "retrieved_utc": "2026-12-15T06:56:58.948351+00:00",
+              "receipt_sha256": "078dcdc10dda229865fcc8c5a0f2d90b1361b4872896327bcafbff4953a0edc6",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A73I"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South-to-IT-Centre-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "43e8ecee6ad04be7e4e075dab396301be3840c069ba40fa48feb9a5bf142684f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:14.469787+00:00",
+                "sha256": "079fd1bfee4c2ce30ba10d0d62cbb8ef7bdf4fc6d578f6426e7bb33ff076442c"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:14Z",
+              "document_id": "60d4ca019b294bf88e4eea80ebb76b7c",
+              "revision": "1",
+              "sha256": "079fd1bfee4c2ce30ba10d0d62cbb8ef7bdf4fc6d578f6426e7bb33ff076442c",
+              "retrieved_utc": "2026-12-15T06:57:14.469787+00:00",
+              "receipt_sha256": "43e8ecee6ad04be7e4e075dab396301be3840c069ba40fa48feb9a5bf142684f",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-North-to-IT-Centre-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b661c4650d4cdc4ca7d830c12a61d97217dc0f76030806d063ef5d3ca0c7c281",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:16.409220+00:00",
+                "sha256": "21f34943ef83a6259e254c3603e7c2376b879dd064d20b2a0a6fb3eaf241952a"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:16Z",
+              "document_id": "3eb4638dfb42445b914d39c5e1d2f37d",
+              "revision": "1",
+              "sha256": "21f34943ef83a6259e254c3603e7c2376b879dd064d20b2a0a6fb3eaf241952a",
+              "retrieved_utc": "2026-12-15T06:57:16.409220+00:00",
+              "receipt_sha256": "b661c4650d4cdc4ca7d830c12a61d97217dc0f76030806d063ef5d3ca0c7c281",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          },
+          "IT-South-to-IT-Centre-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A788",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ddc2f7ee5b4bb4fb1393ae70c69f2e81c3fb2699d47427005ec35768b397bf1d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:28.815863+00:00",
+                "sha256": "3e82402dbd5b76c0f5464149b70ba9c5f1b25cb42a0a84789a17c85535e54614"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:28Z",
+              "document_id": "70000244372f460690fe06f4affda7e3",
+              "revision": "1",
+              "sha256": "3e82402dbd5b76c0f5464149b70ba9c5f1b25cb42a0a84789a17c85535e54614",
+              "retrieved_utc": "2026-12-15T06:57:28.815863+00:00",
+              "receipt_sha256": "ddc2f7ee5b4bb4fb1393ae70c69f2e81c3fb2699d47427005ec35768b397bf1d",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A788"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South-to-IT-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A788",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "beec9059fe75631b6b2ff75ea502094093ab908fc0a32f9c6d8fafc5dddc41db",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:30.081302+00:00",
+                "sha256": "466c0d4146c724433cb61c2e82ed73bec11d59dc956c929c675f1ac854db1a8f"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:29Z",
+              "document_id": "31d60cf052394a4892fa54939dce69d8",
+              "revision": "1",
+              "sha256": "466c0d4146c724433cb61c2e82ed73bec11d59dc956c929c675f1ac854db1a8f",
+              "retrieved_utc": "2026-12-15T06:57:30.081302+00:00",
+              "receipt_sha256": "beec9059fe75631b6b2ff75ea502094093ab908fc0a32f9c6d8fafc5dddc41db",
+              "in_domain": "10Y1001A1001A788",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-Calabria-to-IT-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A788",
+              "out_Domain": "10Y1001C--00096J",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "137a90c745e47ace8d35f8b4a7abd656834b12440cbee6bc92fa711de47df40b",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:44.226261+00:00",
+                "sha256": "946b24e850fdc4a6957c0e1d6d77568e5c3ad623fa755e680df057950155d553"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:43Z",
+              "document_id": "9f324df8ebab4729a4d2ad6435b9ec0d",
+              "revision": "1",
+              "sha256": "946b24e850fdc4a6957c0e1d6d77568e5c3ad623fa755e680df057950155d553",
+              "retrieved_utc": "2026-12-15T06:57:44.226261+00:00",
+              "receipt_sha256": "137a90c745e47ace8d35f8b4a7abd656834b12440cbee6bc92fa711de47df40b",
+              "in_domain": "10Y1001A1001A788",
+              "out_domain": "10Y1001C--00096J"
+            },
+            "quarters": 1344
+          },
+          "IT-South-to-IT-Calabria": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001C--00096J",
+              "out_Domain": "10Y1001A1001A788",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "be04411e156d0de6b2de2725ca447650a6c335b8f97e8a843301a0ef4ff3681f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:46.893175+00:00",
+                "sha256": "b2b9dedb591d3ddde6f862582d4aab4a7dd16f5e1ff0568e6de3cb3ab38229e7"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:46Z",
+              "document_id": "a97a52ad2ac44ba394035bc4a30f6c9e",
+              "revision": "1",
+              "sha256": "b2b9dedb591d3ddde6f862582d4aab4a7dd16f5e1ff0568e6de3cb3ab38229e7",
+              "retrieved_utc": "2026-12-15T06:57:46.893175+00:00",
+              "receipt_sha256": "be04411e156d0de6b2de2725ca447650a6c335b8f97e8a843301a0ef4ff3681f",
+              "in_domain": "10Y1001C--00096J",
+              "out_domain": "10Y1001A1001A788"
+            },
+            "quarters": 1344
+          },
+          "IT-Sicily-to-IT-Calabria": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001C--00096J",
+              "out_Domain": "10Y1001A1001A75E",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "2eb52037ab0168de1ce73a9b481194f41899b1c18758432341b44c865554450f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:54.238349+00:00",
+                "sha256": "7c6b3799c5b1f3657908b30ab533ab50fc3259747b0836c1e1e983b31d236ff9"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:53Z",
+              "document_id": "b2801df425454147bd1bae255f459823",
+              "revision": "1",
+              "sha256": "7c6b3799c5b1f3657908b30ab533ab50fc3259747b0836c1e1e983b31d236ff9",
+              "retrieved_utc": "2026-12-15T06:57:54.238349+00:00",
+              "receipt_sha256": "2eb52037ab0168de1ce73a9b481194f41899b1c18758432341b44c865554450f",
+              "in_domain": "10Y1001C--00096J",
+              "out_domain": "10Y1001A1001A75E"
+            },
+            "quarters": 1344
+          },
+          "IT-Calabria-to-IT-Sicily": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A75E",
+              "out_Domain": "10Y1001C--00096J",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "2f6a4f1d925704c309e8da691e16f59b71482ead7aefd53445563bb963fe009b",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:00.076642+00:00",
+                "sha256": "75d196d3a0488437d099e9f3c52906c99e2b9982d3174a1ed9ed0d60695e15a7"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:59Z",
+              "document_id": "1c54a3289ef04b45a9236440b9ca0658",
+              "revision": "1",
+              "sha256": "75d196d3a0488437d099e9f3c52906c99e2b9982d3174a1ed9ed0d60695e15a7",
+              "retrieved_utc": "2026-12-15T06:58:00.076642+00:00",
+              "receipt_sha256": "2f6a4f1d925704c309e8da691e16f59b71482ead7aefd53445563bb963fe009b",
+              "in_domain": "10Y1001A1001A75E",
+              "out_domain": "10Y1001C--00096J"
+            },
+            "quarters": 1344
+          },
+          "IT-Sardinia-to-IT-Centre-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A74G",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "c6c91a26a342b938727249124d761d4a5943abae0123cef59a677b1bfe26ccae",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:04.465441+00:00",
+                "sha256": "0750a1668cabfa755c2c90ee6e1b0823274d4636897b0760ee9d38bf574f67d0"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:04Z",
+              "document_id": "2e3227394efc411a84543b6fc5ba033f",
+              "revision": "1",
+              "sha256": "0750a1668cabfa755c2c90ee6e1b0823274d4636897b0760ee9d38bf574f67d0",
+              "retrieved_utc": "2026-12-15T06:58:04.465441+00:00",
+              "receipt_sha256": "c6c91a26a342b938727249124d761d4a5943abae0123cef59a677b1bfe26ccae",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A74G"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South-to-IT-Sardinia": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A74G",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "a0f8fbbb801537a171feb1ad543d91032cbc4e9b6f3ef2f9980770f9bb5094b1",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:13.873211+00:00",
+                "sha256": "39a44d40526c5ccd09db89ed618e3bbd61236e48f681aff77bfafc5e723dba72"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:13Z",
+              "document_id": "4c2a3dbbc8314330860a2f37ed1415a1",
+              "revision": "1",
+              "sha256": "39a44d40526c5ccd09db89ed618e3bbd61236e48f681aff77bfafc5e723dba72",
+              "retrieved_utc": "2026-12-15T06:58:13.873211+00:00",
+              "receipt_sha256": "a0f8fbbb801537a171feb1ad543d91032cbc4e9b6f3ef2f9980770f9bb5094b1",
+              "in_domain": "10Y1001A1001A74G",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-Sardinia-to-IT-SACODC": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A893",
+              "out_Domain": "10Y1001A1001A74G",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "02bb557ca5bbf0034f30b564ff1ceefe1093a2272c4ef2e64c4215904b4e8b0a",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:17.325922+00:00",
+                "sha256": "1c2614ef81944c9f2c9311caef20b5d7c27f1d37a1d1e01d2b2ff640ff9ed4df"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:17Z",
+              "document_id": "b70a0274e0ca41759b060caf5473893d",
+              "revision": "1",
+              "sha256": "1c2614ef81944c9f2c9311caef20b5d7c27f1d37a1d1e01d2b2ff640ff9ed4df",
+              "retrieved_utc": "2026-12-15T06:58:17.325922+00:00",
+              "receipt_sha256": "02bb557ca5bbf0034f30b564ff1ceefe1093a2272c4ef2e64c4215904b4e8b0a",
+              "in_domain": "10Y1001A1001A893",
+              "out_domain": "10Y1001A1001A74G"
+            },
+            "quarters": 1344
+          },
+          "IT-SACODC-to-IT-Sardinia": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A74G",
+              "out_Domain": "10Y1001A1001A893",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "0e99d875b20c588dbd6dbeb3b3225d5ede98b3ae216b688b1adbe2dbfe21269d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:29.716554+00:00",
+                "sha256": "615eeb348a93a2cdbc155a4a922047c31cf69d94f3389590e9e37afc46ac6220"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:29Z",
+              "document_id": "409aebc691e64813bd2711a2429869c8",
+              "revision": "1",
+              "sha256": "615eeb348a93a2cdbc155a4a922047c31cf69d94f3389590e9e37afc46ac6220",
+              "retrieved_utc": "2026-12-15T06:58:29.716554+00:00",
+              "receipt_sha256": "0e99d875b20c588dbd6dbeb3b3225d5ede98b3ae216b688b1adbe2dbfe21269d",
+              "in_domain": "10Y1001A1001A74G",
+              "out_domain": "10Y1001A1001A893"
+            },
+            "quarters": 1344
+          },
+          "IT-SACODC-to-IT-Centre-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A893",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "f30e2db564d141cec41ebfc373554b7cd9c01e7d0a357551baab11523fd0d15a",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:40.133473+00:00",
+                "sha256": "b5202d07f60f0104afd818713cf7074311febe09cb77dec994a3d701ce2b0221"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:35Z",
+              "document_id": "996e4948a6bc4197a2b107e7e1488d2b",
+              "revision": "1",
+              "sha256": "b5202d07f60f0104afd818713cf7074311febe09cb77dec994a3d701ce2b0221",
+              "retrieved_utc": "2026-12-15T06:58:40.133473+00:00",
+              "receipt_sha256": "f30e2db564d141cec41ebfc373554b7cd9c01e7d0a357551baab11523fd0d15a",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A893"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-North-to-IT-SACODC": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A893",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202606010000",
+              "periodEnd": "202606150000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "86e903dae5187e381ae7e9d7f07681517758202a6f7cf83d54bb1ca214909d1b",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:40.211999+00:00",
+                "sha256": "eb29a66aacd6aff2ead9488709b004ad9fd66d9678f22a99bd844b1e365e0984"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:39Z",
+              "document_id": "cf15c54c958342e6930c141aef47e1e9",
+              "revision": "1",
+              "sha256": "eb29a66aacd6aff2ead9488709b004ad9fd66d9678f22a99bd844b1e365e0984",
+              "retrieved_utc": "2026-12-15T06:58:40.211999+00:00",
+              "receipt_sha256": "86e903dae5187e381ae7e9d7f07681517758202a6f7cf83d54bb1ca214909d1b",
+              "in_domain": "10Y1001A1001A893",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          }
+        }
+      }
+    },
+    "september": {
+      "role": "independent",
+      "calibration_start": "2026-09-07T00:00Z",
+      "start": "2026-09-14T00:00Z",
+      "end_exclusive": "2026-09-21T00:00Z",
+      "prices": {
+        "product": "A44",
+        "unit": "EUR/MWh",
+        "documents": {
+          "AT": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YAT-APG------L",
+              "out_Domain": "10YAT-APG------L",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b6b86f937f96b7c344e16b7cc662b9eb2c31738d0ce9d3758e1809e4e71156b5",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:51:51.615166+00:00",
+                "sha256": "0b9fd6a544c306f3cfab08a0e03c42f3ab1917962f51edc49633906f58549457"
+              }
+            ],
+            "metadata": {
+              "sequence": "1",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:51:51Z",
+              "document_id": "5dbdba39546a4c14abd88289f5f9349a",
+              "revision": "1",
+              "sha256": "0b9fd6a544c306f3cfab08a0e03c42f3ab1917962f51edc49633906f58549457",
+              "retrieved_utc": "2026-12-15T06:51:51.615166+00:00",
+              "receipt_sha256": "b6b86f937f96b7c344e16b7cc662b9eb2c31738d0ce9d3758e1809e4e71156b5",
+              "in_domain": "10YAT-APG------L",
+              "out_domain": "10YAT-APG------L"
+            },
+            "quarters": 1344
+          },
+          "BE": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YBE----------2",
+              "out_Domain": "10YBE----------2",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "1a031e95bb4d45d817f2bf6be507b08eefbd292348ee657f93e9b19c9c480937",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:51:50.902182+00:00",
+                "sha256": "dacc7c8f630f69954ee479f26c17b97596975f5c42d9983ab1727462782ec36e"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:51:50Z",
+              "document_id": "68a32a77d0614d67bd80e3177d9e2908",
+              "revision": "1",
+              "sha256": "dacc7c8f630f69954ee479f26c17b97596975f5c42d9983ab1727462782ec36e",
+              "retrieved_utc": "2026-12-15T06:51:50.902182+00:00",
+              "receipt_sha256": "1a031e95bb4d45d817f2bf6be507b08eefbd292348ee657f93e9b19c9c480937",
+              "in_domain": "10YBE----------2",
+              "out_domain": "10YBE----------2"
+            },
+            "quarters": 1344
+          },
+          "BG": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "7585d1f9da90c366b51f775d4ca96eb23c2453709f5317b251f00787e04c99fe",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:07.975782+00:00",
+                "sha256": "e69934b5c9593a1dd4f61c137def64f6fbe0d3fcde750509fe19da9864d304fe"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:07Z",
+              "document_id": "97d6a7b7ab5b4d57abf7b7f3e320a26f",
+              "revision": "1",
+              "sha256": "e69934b5c9593a1dd4f61c137def64f6fbe0d3fcde750509fe19da9864d304fe",
+              "retrieved_utc": "2026-12-15T06:52:07.975782+00:00",
+              "receipt_sha256": "7585d1f9da90c366b51f775d4ca96eb23c2453709f5317b251f00787e04c99fe",
+              "in_domain": "10YCA-BULGARIA-R",
+              "out_domain": "10YCA-BULGARIA-R"
+            },
+            "quarters": 1344
+          },
+          "CZ": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YCZ-CEPS-----N",
+              "out_Domain": "10YCZ-CEPS-----N",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b235832c7f52539a2e08020cd1661f7bdcd9b3c329d26906a29646283ef1549a",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:07.231535+00:00",
+                "sha256": "aadc529014c3c6695460e8565b6d071c745db296a048416642e76ca7fa893d5d"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:06Z",
+              "document_id": "230056efe7ff4f18afd87af0e5e4faa5",
+              "revision": "1",
+              "sha256": "aadc529014c3c6695460e8565b6d071c745db296a048416642e76ca7fa893d5d",
+              "retrieved_utc": "2026-12-15T06:52:07.231535+00:00",
+              "receipt_sha256": "b235832c7f52539a2e08020cd1661f7bdcd9b3c329d26906a29646283ef1549a",
+              "in_domain": "10YCZ-CEPS-----N",
+              "out_domain": "10YCZ-CEPS-----N"
+            },
+            "quarters": 1344
+          },
+          "DE-LU": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A82H",
+              "out_Domain": "10Y1001A1001A82H",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ea6c55022da55d647d2ed3fb037ef50ee2d660e7eabb8f128e40c838aa7275f3",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:26.285857+00:00",
+                "sha256": "144cb436f4d98159c7636f2db5ffe8c49b17a107d2a20aabda7394477cf380c3"
+              }
+            ],
+            "metadata": {
+              "sequence": "1",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:26Z",
+              "document_id": "7e84413a47884b858375981137634153",
+              "revision": "1",
+              "sha256": "144cb436f4d98159c7636f2db5ffe8c49b17a107d2a20aabda7394477cf380c3",
+              "retrieved_utc": "2026-12-15T06:52:26.285857+00:00",
+              "receipt_sha256": "ea6c55022da55d647d2ed3fb037ef50ee2d660e7eabb8f128e40c838aa7275f3",
+              "in_domain": "10Y1001A1001A82H",
+              "out_domain": "10Y1001A1001A82H"
+            },
+            "quarters": 1344
+          },
+          "DK1": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YDK-1--------W",
+              "out_Domain": "10YDK-1--------W",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "a25a800e34ab42d7ae51a9110d98e702bcbbad7c2875652a9eb9b0e061c381bb",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:26.760155+00:00",
+                "sha256": "80598b027ba5f6768a4b66784e25966cf31c1bf225054246e206606f5facc0cb"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:26Z",
+              "document_id": "2f31efa8f30541968fe4527052959cbf",
+              "revision": "1",
+              "sha256": "80598b027ba5f6768a4b66784e25966cf31c1bf225054246e206606f5facc0cb",
+              "retrieved_utc": "2026-12-15T06:52:26.760155+00:00",
+              "receipt_sha256": "a25a800e34ab42d7ae51a9110d98e702bcbbad7c2875652a9eb9b0e061c381bb",
+              "in_domain": "10YDK-1--------W",
+              "out_domain": "10YDK-1--------W"
+            },
+            "quarters": 1344
+          },
+          "DK2": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YDK-2--------M",
+              "out_Domain": "10YDK-2--------M",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "40cef5957fe5aa111fd0046a6cb332a7162e74e8fe82455c7dc3d4a0ec98a164",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:43.253568+00:00",
+                "sha256": "4312b88b11a733824c0961c1d32943507f97427088824be98b4f8408dd6e420f"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:42Z",
+              "document_id": "89034c3cde1b436dbd376dc719f81133",
+              "revision": "1",
+              "sha256": "4312b88b11a733824c0961c1d32943507f97427088824be98b4f8408dd6e420f",
+              "retrieved_utc": "2026-12-15T06:52:43.253568+00:00",
+              "receipt_sha256": "40cef5957fe5aa111fd0046a6cb332a7162e74e8fe82455c7dc3d4a0ec98a164",
+              "in_domain": "10YDK-2--------M",
+              "out_domain": "10YDK-2--------M"
+            },
+            "quarters": 1344
+          },
+          "EE": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A39I",
+              "out_Domain": "10Y1001A1001A39I",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "5b812adbc077bf98db02afaa9d04c11d75c0b9a11978a578405e8cedfc8f96a3",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:43.804692+00:00",
+                "sha256": "38389acce9708d33fe3c80395766161bb7ff28e36d35388415aa6a56ab0fcff2"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:43Z",
+              "document_id": "72f5032d52b14945b1a5430b61c8be4f",
+              "revision": "1",
+              "sha256": "38389acce9708d33fe3c80395766161bb7ff28e36d35388415aa6a56ab0fcff2",
+              "retrieved_utc": "2026-12-15T06:52:43.804692+00:00",
+              "receipt_sha256": "5b812adbc077bf98db02afaa9d04c11d75c0b9a11978a578405e8cedfc8f96a3",
+              "in_domain": "10Y1001A1001A39I",
+              "out_domain": "10Y1001A1001A39I"
+            },
+            "quarters": 1344
+          },
+          "ES": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YES-REE------0",
+              "out_Domain": "10YES-REE------0",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "f784990c898f235ef5d4a7a24bf08366e4db819cda39c2dfbfdc517a1b869120",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:59.031078+00:00",
+                "sha256": "137f945a10474d043a9b0a7bfcbd7d2d336888e5d1802ba3091f84cc3459694b"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:58Z",
+              "document_id": "66e4b9db576f48e3bcafdd16404d534f",
+              "revision": "1",
+              "sha256": "137f945a10474d043a9b0a7bfcbd7d2d336888e5d1802ba3091f84cc3459694b",
+              "retrieved_utc": "2026-12-15T06:52:59.031078+00:00",
+              "receipt_sha256": "f784990c898f235ef5d4a7a24bf08366e4db819cda39c2dfbfdc517a1b869120",
+              "in_domain": "10YES-REE------0",
+              "out_domain": "10YES-REE------0"
+            },
+            "quarters": 1344
+          },
+          "FI": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YFI-1--------U",
+              "out_Domain": "10YFI-1--------U",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "bce64dc42a764097e4abda4841eb970209e98fa45ae11555107ca8132008bc75",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:52:59.377195+00:00",
+                "sha256": "3950bcffb252b347eb2b5fc99ae0a50ec08ac096845a05b6b94c6e20b8a7745d"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:52:59Z",
+              "document_id": "aef2ad1592c6451599fe6b93b078ee83",
+              "revision": "1",
+              "sha256": "3950bcffb252b347eb2b5fc99ae0a50ec08ac096845a05b6b94c6e20b8a7745d",
+              "retrieved_utc": "2026-12-15T06:52:59.377195+00:00",
+              "receipt_sha256": "bce64dc42a764097e4abda4841eb970209e98fa45ae11555107ca8132008bc75",
+              "in_domain": "10YFI-1--------U",
+              "out_domain": "10YFI-1--------U"
+            },
+            "quarters": 1344
+          },
+          "FR": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YFR-RTE------C",
+              "out_Domain": "10YFR-RTE------C",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ff025c5906445972031673b66f948f756e00eeea1a87ea01e173de04e3d31954",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:15.663389+00:00",
+                "sha256": "9324f3d5505c16d4ff42323e7df856b9f37664cb80594a4079ccb410554e0fc3"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:15Z",
+              "document_id": "7f1ce683f68942baa9b6f9fca7bd22fd",
+              "revision": "1",
+              "sha256": "9324f3d5505c16d4ff42323e7df856b9f37664cb80594a4079ccb410554e0fc3",
+              "retrieved_utc": "2026-12-15T06:53:15.663389+00:00",
+              "receipt_sha256": "ff025c5906445972031673b66f948f756e00eeea1a87ea01e173de04e3d31954",
+              "in_domain": "10YFR-RTE------C",
+              "out_domain": "10YFR-RTE------C"
+            },
+            "quarters": 1344
+          },
+          "GR": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "94cde2f8b24246fbc6d20b7d11990221c173bf43ccd5283f83032fcdc617267c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:13.856819+00:00",
+                "sha256": "890bdb79c527651ca11edbb25e02d464737521689dadd77489b5fba36b507ef4"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:13Z",
+              "document_id": "f428495526f34407b6652e7402acabe9",
+              "revision": "1",
+              "sha256": "890bdb79c527651ca11edbb25e02d464737521689dadd77489b5fba36b507ef4",
+              "retrieved_utc": "2026-12-15T06:53:13.856819+00:00",
+              "receipt_sha256": "94cde2f8b24246fbc6d20b7d11990221c173bf43ccd5283f83032fcdc617267c",
+              "in_domain": "10YGR-HTSO-----Y",
+              "out_domain": "10YGR-HTSO-----Y"
+            },
+            "quarters": 1344
+          },
+          "HR": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YHR-HEP------M",
+              "out_Domain": "10YHR-HEP------M",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "5bdb104e4e8a0182b046a8c83336f447d2f44cf73488a7f9f45c2266cdd207b4",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:28.708703+00:00",
+                "sha256": "e3b1c46fc352dceab3a0e21d9d6b7209b51ff7d2cbe204255b9f8f22a6df662e"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:28Z",
+              "document_id": "08e4c8a6d1c240be819afb92d8aad21c",
+              "revision": "1",
+              "sha256": "e3b1c46fc352dceab3a0e21d9d6b7209b51ff7d2cbe204255b9f8f22a6df662e",
+              "retrieved_utc": "2026-12-15T06:53:28.708703+00:00",
+              "receipt_sha256": "5bdb104e4e8a0182b046a8c83336f447d2f44cf73488a7f9f45c2266cdd207b4",
+              "in_domain": "10YHR-HEP------M",
+              "out_domain": "10YHR-HEP------M"
+            },
+            "quarters": 1344
+          },
+          "HU": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YHU-MAVIR----U",
+              "out_Domain": "10YHU-MAVIR----U",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e54fa5335493e3092d0c682c096192df9ffd2df6b81e3913557944fb00b2c879",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:32.482235+00:00",
+                "sha256": "db853e25adfbc03feaa7208a2c3cc3cc35c0f52743cdd5793b78cdbd54b79e1a"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:32Z",
+              "document_id": "a50cc48026884683918a3b38f5ee4038",
+              "revision": "1",
+              "sha256": "db853e25adfbc03feaa7208a2c3cc3cc35c0f52743cdd5793b78cdbd54b79e1a",
+              "retrieved_utc": "2026-12-15T06:53:32.482235+00:00",
+              "receipt_sha256": "e54fa5335493e3092d0c682c096192df9ffd2df6b81e3913557944fb00b2c879",
+              "in_domain": "10YHU-MAVIR----U",
+              "out_domain": "10YHU-MAVIR----U"
+            },
+            "quarters": 1344
+          },
+          "IT-Calabria": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001C--00096J",
+              "out_Domain": "10Y1001C--00096J",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "7e14e6514ae2104fd2428abb019bd8d3fe913e54a8f5709589c6217dca94619f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:44.666717+00:00",
+                "sha256": "49bf4661dfd8e4ae28a4a18af0724e1e3d25d6e85d7de7745facde5922bb25f1"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:44Z",
+              "document_id": "e196f54edf074adab33a3b14b7321a11",
+              "revision": "1",
+              "sha256": "49bf4661dfd8e4ae28a4a18af0724e1e3d25d6e85d7de7745facde5922bb25f1",
+              "retrieved_utc": "2026-12-15T06:53:44.666717+00:00",
+              "receipt_sha256": "7e14e6514ae2104fd2428abb019bd8d3fe913e54a8f5709589c6217dca94619f",
+              "in_domain": "10Y1001C--00096J",
+              "out_domain": "10Y1001C--00096J"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-North": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "a6db6b7f406ca88d01b9c8419c80826b7be95513fd6a4ce192b0a7d148993da4",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:46.467691+00:00",
+                "sha256": "48fcf59f158b9d1f43410c8f7f0934cd86955457ed96a09c9b9baabf2ed593e8"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:46Z",
+              "document_id": "fd35306becfa40c49a207f6576829d72",
+              "revision": "1",
+              "sha256": "48fcf59f158b9d1f43410c8f7f0934cd86955457ed96a09c9b9baabf2ed593e8",
+              "retrieved_utc": "2026-12-15T06:53:46.467691+00:00",
+              "receipt_sha256": "a6db6b7f406ca88d01b9c8419c80826b7be95513fd6a4ce192b0a7d148993da4",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "9d41441c0de4232455b9f7134cc197bde0c0c64c19ff15cb9b287efbaa7529d9",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:53:59.971781+00:00",
+                "sha256": "f5e31c3381741b1f1f465671c5f8f3edd4e928ad5899313411acae0cb060ec7a"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:53:59Z",
+              "document_id": "f16e3fae2a6a400c9e083ec57a6a175f",
+              "revision": "1",
+              "sha256": "f5e31c3381741b1f1f465671c5f8f3edd4e928ad5899313411acae0cb060ec7a",
+              "retrieved_utc": "2026-12-15T06:53:59.971781+00:00",
+              "receipt_sha256": "9d41441c0de4232455b9f7134cc197bde0c0c64c19ff15cb9b287efbaa7529d9",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-North": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A73I",
+              "out_Domain": "10Y1001A1001A73I",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "9d9152a5dc587da76edcdfd97bb6c5004f7d69f8a879a28b299e2f7db3c478aa",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:01.603030+00:00",
+                "sha256": "8128299060df68f22add9173fa3315aad2b49c498e39870594cf8357596698f9"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:01Z",
+              "document_id": "29ba6f8466564b708757ee9ce7ec3ca6",
+              "revision": "1",
+              "sha256": "8128299060df68f22add9173fa3315aad2b49c498e39870594cf8357596698f9",
+              "retrieved_utc": "2026-12-15T06:54:01.603030+00:00",
+              "receipt_sha256": "9d9152a5dc587da76edcdfd97bb6c5004f7d69f8a879a28b299e2f7db3c478aa",
+              "in_domain": "10Y1001A1001A73I",
+              "out_domain": "10Y1001A1001A73I"
+            },
+            "quarters": 1344
+          },
+          "IT-Sardinia": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A74G",
+              "out_Domain": "10Y1001A1001A74G",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "42f0194e162088a1fa30cefb980d93f9f9cc671f54ab91a462e2a62ce7667966",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:12.480098+00:00",
+                "sha256": "4e75fff12e9f9cf0f8a91549feb4b8afe8bcb9434bebe57892619f598fba9423"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:11Z",
+              "document_id": "1349ebeebccc459bb70a055437fb1826",
+              "revision": "1",
+              "sha256": "4e75fff12e9f9cf0f8a91549feb4b8afe8bcb9434bebe57892619f598fba9423",
+              "retrieved_utc": "2026-12-15T06:54:12.480098+00:00",
+              "receipt_sha256": "42f0194e162088a1fa30cefb980d93f9f9cc671f54ab91a462e2a62ce7667966",
+              "in_domain": "10Y1001A1001A74G",
+              "out_domain": "10Y1001A1001A74G"
+            },
+            "quarters": 1344
+          },
+          "IT-Sicily": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A75E",
+              "out_Domain": "10Y1001A1001A75E",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "5974f5c4d55e0b1b9fcae96eb68e44c496be9bf272ec110dce9ed407994f893c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:17.823838+00:00",
+                "sha256": "35b51c62b34557a7799822e873594827082eed20cfe7c540f2ec20a0039a4306"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:17Z",
+              "document_id": "562c86777d944ba4b89f70ca9a96a0f8",
+              "revision": "1",
+              "sha256": "35b51c62b34557a7799822e873594827082eed20cfe7c540f2ec20a0039a4306",
+              "retrieved_utc": "2026-12-15T06:54:17.823838+00:00",
+              "receipt_sha256": "5974f5c4d55e0b1b9fcae96eb68e44c496be9bf272ec110dce9ed407994f893c",
+              "in_domain": "10Y1001A1001A75E",
+              "out_domain": "10Y1001A1001A75E"
+            },
+            "quarters": 1344
+          },
+          "IT-South": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A788",
+              "out_Domain": "10Y1001A1001A788",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b6d75bd88f50094b196907ec3d03e4df1d27de3c94641578613ae644dd240302",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:29.044518+00:00",
+                "sha256": "48518e003a79bcb1144c6b4004e7f33f18e2c95a7913c8e8058c08b12770c677"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:28Z",
+              "document_id": "ec7a4f76e11c4958ab61627b53c31536",
+              "revision": "1",
+              "sha256": "48518e003a79bcb1144c6b4004e7f33f18e2c95a7913c8e8058c08b12770c677",
+              "retrieved_utc": "2026-12-15T06:54:29.044518+00:00",
+              "receipt_sha256": "b6d75bd88f50094b196907ec3d03e4df1d27de3c94641578613ae644dd240302",
+              "in_domain": "10Y1001A1001A788",
+              "out_domain": "10Y1001A1001A788"
+            },
+            "quarters": 1344
+          },
+          "LT": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YLT-1001A0008Q",
+              "out_Domain": "10YLT-1001A0008Q",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "6fe9c0ce0afaa3a60a746f9697331f2a2df07200ddda47b6097b815d7206051c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:31.672147+00:00",
+                "sha256": "d2f22c62295440d67dd555b33d573f6b9d321e1c2e9eba523ec5e5ec7f774817"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:31Z",
+              "document_id": "7304573a965a43d2bb02ee0c016de95a",
+              "revision": "1",
+              "sha256": "d2f22c62295440d67dd555b33d573f6b9d321e1c2e9eba523ec5e5ec7f774817",
+              "retrieved_utc": "2026-12-15T06:54:31.672147+00:00",
+              "receipt_sha256": "6fe9c0ce0afaa3a60a746f9697331f2a2df07200ddda47b6097b815d7206051c",
+              "in_domain": "10YLT-1001A0008Q",
+              "out_domain": "10YLT-1001A0008Q"
+            },
+            "quarters": 1344
+          },
+          "LV": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YLV-1001A00074",
+              "out_Domain": "10YLV-1001A00074",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "f1721cc517fa5b8d4064da82fbdb7a3491a167d0ceef973a1eda019b9f1cc185",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:41.939268+00:00",
+                "sha256": "34bfb794d174fc3049cf25342888fd0ca38db429607012d0001f599f9b3cb2dd"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:41Z",
+              "document_id": "b37367152a5f455b982af4b46110df74",
+              "revision": "1",
+              "sha256": "34bfb794d174fc3049cf25342888fd0ca38db429607012d0001f599f9b3cb2dd",
+              "retrieved_utc": "2026-12-15T06:54:41.939268+00:00",
+              "receipt_sha256": "f1721cc517fa5b8d4064da82fbdb7a3491a167d0ceef973a1eda019b9f1cc185",
+              "in_domain": "10YLV-1001A00074",
+              "out_domain": "10YLV-1001A00074"
+            },
+            "quarters": 1344
+          },
+          "NL": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNL----------L",
+              "out_Domain": "10YNL----------L",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "c491d7e1f8f64af93f1d9aaef29bd64be5b4a452f97105fb9325462139519ff9",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:47.894853+00:00",
+                "sha256": "241b084dd8530cd2ef696d6f2e3f7ba2c6f85b80751de82d53fd23f152c91a76"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:47Z",
+              "document_id": "6a8d253c4ecd43d1a82c3fe700cd5348",
+              "revision": "1",
+              "sha256": "241b084dd8530cd2ef696d6f2e3f7ba2c6f85b80751de82d53fd23f152c91a76",
+              "retrieved_utc": "2026-12-15T06:54:47.894853+00:00",
+              "receipt_sha256": "c491d7e1f8f64af93f1d9aaef29bd64be5b4a452f97105fb9325462139519ff9",
+              "in_domain": "10YNL----------L",
+              "out_domain": "10YNL----------L"
+            },
+            "quarters": 1344
+          },
+          "NO1": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-1--------2",
+              "out_Domain": "10YNO-1--------2",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "8bd2cd52d46f25f76736540882e7a99a10b8fad5f1c349fd337905c5d6296e8d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:54:55.483218+00:00",
+                "sha256": "333a6f2217bd39ef1491768d69b0afd6d55cce81029afdd6717e515eb33cbb59"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:54:55Z",
+              "document_id": "f3e3b4282a6e4f94ba1346f98e3f6475",
+              "revision": "1",
+              "sha256": "333a6f2217bd39ef1491768d69b0afd6d55cce81029afdd6717e515eb33cbb59",
+              "retrieved_utc": "2026-12-15T06:54:55.483218+00:00",
+              "receipt_sha256": "8bd2cd52d46f25f76736540882e7a99a10b8fad5f1c349fd337905c5d6296e8d",
+              "in_domain": "10YNO-1--------2",
+              "out_domain": "10YNO-1--------2"
+            },
+            "quarters": 1344
+          },
+          "NO2": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-2--------T",
+              "out_Domain": "10YNO-2--------T",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e08c56f1e067e4671da80d8ff20e7eefee9e997ce5aae36944ffc12819bedf84",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:01.070194+00:00",
+                "sha256": "fc9b7af18799b04b2e8bedcaf6a4e2a1f8d6c2cccd343511c3e13f92b4205f1c"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:00Z",
+              "document_id": "089ae054021f4066906647f6962fd026",
+              "revision": "1",
+              "sha256": "fc9b7af18799b04b2e8bedcaf6a4e2a1f8d6c2cccd343511c3e13f92b4205f1c",
+              "retrieved_utc": "2026-12-15T06:55:01.070194+00:00",
+              "receipt_sha256": "e08c56f1e067e4671da80d8ff20e7eefee9e997ce5aae36944ffc12819bedf84",
+              "in_domain": "10YNO-2--------T",
+              "out_domain": "10YNO-2--------T"
+            },
+            "quarters": 1344
+          },
+          "NO3": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-3--------J",
+              "out_Domain": "10YNO-3--------J",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b709ce03e9cc1113f3de18b6c5f3ae5142f8180118c816706c175b9c5eb44f0d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:11.694502+00:00",
+                "sha256": "f6ab3a09afe487ecb9655ea9bcbbdf08b785f9ad2502840b43e914213ba759c6"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:11Z",
+              "document_id": "4429816702c24f4c8ac2b82275d23663",
+              "revision": "1",
+              "sha256": "f6ab3a09afe487ecb9655ea9bcbbdf08b785f9ad2502840b43e914213ba759c6",
+              "retrieved_utc": "2026-12-15T06:55:11.694502+00:00",
+              "receipt_sha256": "b709ce03e9cc1113f3de18b6c5f3ae5142f8180118c816706c175b9c5eb44f0d",
+              "in_domain": "10YNO-3--------J",
+              "out_domain": "10YNO-3--------J"
+            },
+            "quarters": 1344
+          },
+          "NO4": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YNO-4--------9",
+              "out_Domain": "10YNO-4--------9",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "74986ca9588789e53204159ee986261388d6b60e6dc280ddfaa1d11c11448c60",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:18.593501+00:00",
+                "sha256": "d8b60f443f7a1d69dce1b121a21bea04cf33c7a8f3b263d868ead6297aa42370"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:18Z",
+              "document_id": "0aa9c2a4edaf4d7194b815c451716418",
+              "revision": "1",
+              "sha256": "d8b60f443f7a1d69dce1b121a21bea04cf33c7a8f3b263d868ead6297aa42370",
+              "retrieved_utc": "2026-12-15T06:55:18.593501+00:00",
+              "receipt_sha256": "74986ca9588789e53204159ee986261388d6b60e6dc280ddfaa1d11c11448c60",
+              "in_domain": "10YNO-4--------9",
+              "out_domain": "10YNO-4--------9"
+            },
+            "quarters": 1344
+          },
+          "NO5": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A48H",
+              "out_Domain": "10Y1001A1001A48H",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "b4ce069f47d80603f76b7f1974794f2920bd91a0cde3b2f9833066287c57d650",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:32.115182+00:00",
+                "sha256": "0b0a00d69bbc83bf71e30ba45d30beed49a9ba5be1aca32c2feac94b8b628590"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:31Z",
+              "document_id": "7bf19775971b4b41bc1947ab64e3315a",
+              "revision": "1",
+              "sha256": "0b0a00d69bbc83bf71e30ba45d30beed49a9ba5be1aca32c2feac94b8b628590",
+              "retrieved_utc": "2026-12-15T06:55:32.115182+00:00",
+              "receipt_sha256": "b4ce069f47d80603f76b7f1974794f2920bd91a0cde3b2f9833066287c57d650",
+              "in_domain": "10Y1001A1001A48H",
+              "out_domain": "10Y1001A1001A48H"
+            },
+            "quarters": 1344
+          },
+          "PL": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YPL-AREA-----S",
+              "out_Domain": "10YPL-AREA-----S",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "636a82ac30f9027da65c77fe70545109b68e71301b7fdf5fdb423c648d04ffb8",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:36.440417+00:00",
+                "sha256": "502455dc82342c3aef10e6a198c455f36fa3c1b69b86b2bd38bed5c657b747c2"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:36Z",
+              "document_id": "f47a71d492854e1d9f56a9e24c3b8062",
+              "revision": "1",
+              "sha256": "502455dc82342c3aef10e6a198c455f36fa3c1b69b86b2bd38bed5c657b747c2",
+              "retrieved_utc": "2026-12-15T06:55:36.440417+00:00",
+              "receipt_sha256": "636a82ac30f9027da65c77fe70545109b68e71301b7fdf5fdb423c648d04ffb8",
+              "in_domain": "10YPL-AREA-----S",
+              "out_domain": "10YPL-AREA-----S"
+            },
+            "quarters": 1344
+          },
+          "PT": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YPT-REN------W",
+              "out_Domain": "10YPT-REN------W",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "7f0f0392eceebb09092cf8b5d4f923cd35894d374d7fec680e2b9b67cc18d65f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:47.148707+00:00",
+                "sha256": "368d2408128de7590abba2b6b4d57794ae0a394f40a8d72d554e75d03a5d04f3"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:46Z",
+              "document_id": "cf99725055d94bab8a7c437388547887",
+              "revision": "1",
+              "sha256": "368d2408128de7590abba2b6b4d57794ae0a394f40a8d72d554e75d03a5d04f3",
+              "retrieved_utc": "2026-12-15T06:55:47.148707+00:00",
+              "receipt_sha256": "7f0f0392eceebb09092cf8b5d4f923cd35894d374d7fec680e2b9b67cc18d65f",
+              "in_domain": "10YPT-REN------W",
+              "out_domain": "10YPT-REN------W"
+            },
+            "quarters": 1344
+          },
+          "RO": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YRO-TEL------P",
+              "out_Domain": "10YRO-TEL------P",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "17dd14085c266ec8f9fcb0e8e5a98432d9fc2b6ea065085c79803cca568b93ae",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:55:51.327563+00:00",
+                "sha256": "746d103cfbb402db778d0d596472a053cf06271f4bdd98b02c9d1dea0d49f3d6"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:55:51Z",
+              "document_id": "bc16eec2a836442387aaaa3bb39c529c",
+              "revision": "1",
+              "sha256": "746d103cfbb402db778d0d596472a053cf06271f4bdd98b02c9d1dea0d49f3d6",
+              "retrieved_utc": "2026-12-15T06:55:51.327563+00:00",
+              "receipt_sha256": "17dd14085c266ec8f9fcb0e8e5a98432d9fc2b6ea065085c79803cca568b93ae",
+              "in_domain": "10YRO-TEL------P",
+              "out_domain": "10YRO-TEL------P"
+            },
+            "quarters": 1344
+          },
+          "SE1": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A44P",
+              "out_Domain": "10Y1001A1001A44P",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "dd5458753f8776fd9e73926fc096270facb49325eb84d83811c038340614a569",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:00.705254+00:00",
+                "sha256": "11cfcd930c91e491f3c71bd5ede847967b3cc5a7555a92bbe1f026fb93c36b3a"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:00Z",
+              "document_id": "43b95bf06a384f73bdf418e5bfb86147",
+              "revision": "1",
+              "sha256": "11cfcd930c91e491f3c71bd5ede847967b3cc5a7555a92bbe1f026fb93c36b3a",
+              "retrieved_utc": "2026-12-15T06:56:00.705254+00:00",
+              "receipt_sha256": "dd5458753f8776fd9e73926fc096270facb49325eb84d83811c038340614a569",
+              "in_domain": "10Y1001A1001A44P",
+              "out_domain": "10Y1001A1001A44P"
+            },
+            "quarters": 1344
+          },
+          "SE2": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A45N",
+              "out_Domain": "10Y1001A1001A45N",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ae04f6d84621917c9819fdc74e201e116cc7381a8a17c23125c42ef8b8baca8d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:04.350375+00:00",
+                "sha256": "7c9227b49b739a59b619c59aa19b9c938d003c2d7c5da077fa9ecdd29bbb0ec6"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:04Z",
+              "document_id": "8db42a6c6e8e40d481ba53ba6eea237f",
+              "revision": "1",
+              "sha256": "7c9227b49b739a59b619c59aa19b9c938d003c2d7c5da077fa9ecdd29bbb0ec6",
+              "retrieved_utc": "2026-12-15T06:56:04.350375+00:00",
+              "receipt_sha256": "ae04f6d84621917c9819fdc74e201e116cc7381a8a17c23125c42ef8b8baca8d",
+              "in_domain": "10Y1001A1001A45N",
+              "out_domain": "10Y1001A1001A45N"
+            },
+            "quarters": 1344
+          },
+          "SE3": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A46L",
+              "out_Domain": "10Y1001A1001A46L",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "22d15349263a416334017713b9d5904bb46b3db4342b9043185b49eed777433e",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:15.292318+00:00",
+                "sha256": "d92d9106c14f2bd7bfec14c4cc3ea2122436485c7cbd46f4d82e32673910954c"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:15Z",
+              "document_id": "192b70e2676e40668e91ee4f091e1de2",
+              "revision": "1",
+              "sha256": "d92d9106c14f2bd7bfec14c4cc3ea2122436485c7cbd46f4d82e32673910954c",
+              "retrieved_utc": "2026-12-15T06:56:15.292318+00:00",
+              "receipt_sha256": "22d15349263a416334017713b9d5904bb46b3db4342b9043185b49eed777433e",
+              "in_domain": "10Y1001A1001A46L",
+              "out_domain": "10Y1001A1001A46L"
+            },
+            "quarters": 1344
+          },
+          "SE4": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10Y1001A1001A47J",
+              "out_Domain": "10Y1001A1001A47J",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "2158105c34253ad9c11f00608cac11ef018b5630ec64da917c3c46a6f8f0b476",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:20.399383+00:00",
+                "sha256": "438d18ce88d2e58403c8d062a71525d35cb0c33b1dd092403c31d6b2b1711dab"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:20Z",
+              "document_id": "9b2098709b354c2a81f74a5e4097483e",
+              "revision": "1",
+              "sha256": "438d18ce88d2e58403c8d062a71525d35cb0c33b1dd092403c31d6b2b1711dab",
+              "retrieved_utc": "2026-12-15T06:56:20.399383+00:00",
+              "receipt_sha256": "2158105c34253ad9c11f00608cac11ef018b5630ec64da917c3c46a6f8f0b476",
+              "in_domain": "10Y1001A1001A47J",
+              "out_domain": "10Y1001A1001A47J"
+            },
+            "quarters": 1344
+          },
+          "SI": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YSI-ELES-----O",
+              "out_Domain": "10YSI-ELES-----O",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ccd27733a813c10f97ab36801e536f258e4eb96a50c8a52877838630dd8dfb90",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:31.201292+00:00",
+                "sha256": "f74588e0389b9001a11849a8701468262e68ad884d357c0c20fce839ecb548d2"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:30Z",
+              "document_id": "fffa735187c14c21965b86f26ce648d9",
+              "revision": "1",
+              "sha256": "f74588e0389b9001a11849a8701468262e68ad884d357c0c20fce839ecb548d2",
+              "retrieved_utc": "2026-12-15T06:56:31.201292+00:00",
+              "receipt_sha256": "ccd27733a813c10f97ab36801e536f258e4eb96a50c8a52877838630dd8dfb90",
+              "in_domain": "10YSI-ELES-----O",
+              "out_domain": "10YSI-ELES-----O"
+            },
+            "quarters": 1344
+          },
+          "SK": {
+            "request": {
+              "documentType": "A44",
+              "in_Domain": "10YSK-SEPS-----K",
+              "out_Domain": "10YSK-SEPS-----K",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e16b482516df7137ef525cef9c1ff67dc972401536d5e5f8ecf807e3ea44ba4d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:36.371036+00:00",
+                "sha256": "22a29864ea4afab9c5d0e2669adbde481aac5867899b8d6e2d06b7e295f46295"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:36Z",
+              "document_id": "0e53b2bf51d244ff8daf07f4b842c954",
+              "revision": "1",
+              "sha256": "22a29864ea4afab9c5d0e2669adbde481aac5867899b8d6e2d06b7e295f46295",
+              "retrieved_utc": "2026-12-15T06:56:36.371036+00:00",
+              "receipt_sha256": "e16b482516df7137ef525cef9c1ff67dc972401536d5e5f8ecf807e3ea44ba4d",
+              "in_domain": "10YSK-SEPS-----K",
+              "out_domain": "10YSK-SEPS-----K"
+            },
+            "quarters": 1344
+          }
+        }
+      },
+      "italian-capacity": {
+        "product": "A31",
+        "unit": "MW",
+        "documents": {
+          "IT-Centre-North-to-IT-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A73I",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e7a8594737368837f8b42ff1b937f3e5cafa1261ee168e40507f107b0580959d",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:56:59.074791+00:00",
+                "sha256": "0356957e2aaa0248bc8129b86bb11da2ce6426f4c807b44718a05ec3c42ecd24"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:58Z",
+              "document_id": "0e188219d3ca46869131d9cfad15d74c",
+              "revision": "1",
+              "sha256": "0356957e2aaa0248bc8129b86bb11da2ce6426f4c807b44718a05ec3c42ecd24",
+              "retrieved_utc": "2026-12-15T06:56:59.074791+00:00",
+              "receipt_sha256": "e7a8594737368837f8b42ff1b937f3e5cafa1261ee168e40507f107b0580959d",
+              "in_domain": "10Y1001A1001A73I",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          },
+          "IT-North-to-IT-Centre-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A73I",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "3a72c8f8c5444f409444d547f5cd9729a71dd01e128acb581c1d6b585aa3d8c1",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:00.102784+00:00",
+                "sha256": "90952c5f84f0873b27f545407ce89347fbccc738fecf398bfd9272ccf3c73460"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:56:59Z",
+              "document_id": "c9829d8650e94bb6b5653cdec07382f0",
+              "revision": "1",
+              "sha256": "90952c5f84f0873b27f545407ce89347fbccc738fecf398bfd9272ccf3c73460",
+              "retrieved_utc": "2026-12-15T06:57:00.102784+00:00",
+              "receipt_sha256": "3a72c8f8c5444f409444d547f5cd9729a71dd01e128acb581c1d6b585aa3d8c1",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A73I"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South-to-IT-Centre-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "99f24672d68851115563c3109745baf0b01e7477bf126148d21bf9526ba44f54",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:12.212363+00:00",
+                "sha256": "7c810868042b120fa2f1674e1e3db8c5cd77d04950e0b19287c6a07528f58da8"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:11Z",
+              "document_id": "d3da0c4cc88c4e8aa5872c63c3c3fb4a",
+              "revision": "1",
+              "sha256": "7c810868042b120fa2f1674e1e3db8c5cd77d04950e0b19287c6a07528f58da8",
+              "retrieved_utc": "2026-12-15T06:57:12.212363+00:00",
+              "receipt_sha256": "99f24672d68851115563c3109745baf0b01e7477bf126148d21bf9526ba44f54",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-North-to-IT-Centre-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "ac904d5d1261544388c31a0003b2d926685d9f366f7cdeef24ad2fd6ede405fc",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:16.345792+00:00",
+                "sha256": "536f7e6b3da0ff638677181523701d1d5ef5acb372cf7956cf0c7578f52d3cf5"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:16Z",
+              "document_id": "ac1dcca9214d4239b95c20578eb01130",
+              "revision": "1",
+              "sha256": "536f7e6b3da0ff638677181523701d1d5ef5acb372cf7956cf0c7578f52d3cf5",
+              "retrieved_utc": "2026-12-15T06:57:16.345792+00:00",
+              "receipt_sha256": "ac904d5d1261544388c31a0003b2d926685d9f366f7cdeef24ad2fd6ede405fc",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          },
+          "IT-South-to-IT-Centre-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A788",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "1a8bd369b168cd0a38bfb61ea4875507e36548b7fdb271b684c627de89fb5db7",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:31.110471+00:00",
+                "sha256": "705b2554bc20c2f3bf0329064b8123c4f20167affdc6efc113987cf27e15c7ab"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:30Z",
+              "document_id": "b6d97a9536d04bb68294b2d316777d92",
+              "revision": "1",
+              "sha256": "705b2554bc20c2f3bf0329064b8123c4f20167affdc6efc113987cf27e15c7ab",
+              "retrieved_utc": "2026-12-15T06:57:31.110471+00:00",
+              "receipt_sha256": "1a8bd369b168cd0a38bfb61ea4875507e36548b7fdb271b684c627de89fb5db7",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A788"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South-to-IT-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A788",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "8e23ce19ca708b85fa46a49a5e369098708f2b1d99a378920e7ea595629b153f",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:32.785999+00:00",
+                "sha256": "50626993ee97551c63fbfc852e5ff075cdf330eadd25a87f272e262ac27010aa"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:32Z",
+              "document_id": "ef61b07fdc4a4416bbbf445b29fdfaf7",
+              "revision": "1",
+              "sha256": "50626993ee97551c63fbfc852e5ff075cdf330eadd25a87f272e262ac27010aa",
+              "retrieved_utc": "2026-12-15T06:57:32.785999+00:00",
+              "receipt_sha256": "8e23ce19ca708b85fa46a49a5e369098708f2b1d99a378920e7ea595629b153f",
+              "in_domain": "10Y1001A1001A788",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-Calabria-to-IT-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A788",
+              "out_Domain": "10Y1001C--00096J",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "1972ee4b002019343bb37b5967760b88df72e27528307476fe769a209acb21f2",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:42.558652+00:00",
+                "sha256": "94534b9d477f1b8aeaa966816b59afeb4fc9b089fa0b6b3f31b53399fe30c8d7"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:42Z",
+              "document_id": "46843794c903435b9f808505e10cf0ec",
+              "revision": "1",
+              "sha256": "94534b9d477f1b8aeaa966816b59afeb4fc9b089fa0b6b3f31b53399fe30c8d7",
+              "retrieved_utc": "2026-12-15T06:57:42.558652+00:00",
+              "receipt_sha256": "1972ee4b002019343bb37b5967760b88df72e27528307476fe769a209acb21f2",
+              "in_domain": "10Y1001A1001A788",
+              "out_domain": "10Y1001C--00096J"
+            },
+            "quarters": 1344
+          },
+          "IT-South-to-IT-Calabria": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001C--00096J",
+              "out_Domain": "10Y1001A1001A788",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "127475e9d234c56c2ecf9e1d46cfd791ca0984ee9bf01bc883ae038ef8f01339",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:45.073375+00:00",
+                "sha256": "877fa38d9ab8ddf9a340936b6661fb906f564a60d25b06e1663ef2b3618240dd"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:44Z",
+              "document_id": "67d4419dbe1b4e4896d4479c8308934c",
+              "revision": "1",
+              "sha256": "877fa38d9ab8ddf9a340936b6661fb906f564a60d25b06e1663ef2b3618240dd",
+              "retrieved_utc": "2026-12-15T06:57:45.073375+00:00",
+              "receipt_sha256": "127475e9d234c56c2ecf9e1d46cfd791ca0984ee9bf01bc883ae038ef8f01339",
+              "in_domain": "10Y1001C--00096J",
+              "out_domain": "10Y1001A1001A788"
+            },
+            "quarters": 1344
+          },
+          "IT-Sicily-to-IT-Calabria": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001C--00096J",
+              "out_Domain": "10Y1001A1001A75E",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "c969a17a2cdfedfae4aaa272a7bed0b9a7b3c9d163e64170c5babb79fc0efb9c",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:55.502159+00:00",
+                "sha256": "6e4f073328f9737420724c966e612994091b19282b6574f8fce3fbbeca058c00"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:55Z",
+              "document_id": "e143753b77a04ca6b7dcb1576e3263f9",
+              "revision": "1",
+              "sha256": "6e4f073328f9737420724c966e612994091b19282b6574f8fce3fbbeca058c00",
+              "retrieved_utc": "2026-12-15T06:57:55.502159+00:00",
+              "receipt_sha256": "c969a17a2cdfedfae4aaa272a7bed0b9a7b3c9d163e64170c5babb79fc0efb9c",
+              "in_domain": "10Y1001C--00096J",
+              "out_domain": "10Y1001A1001A75E"
+            },
+            "quarters": 1344
+          },
+          "IT-Calabria-to-IT-Sicily": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A75E",
+              "out_Domain": "10Y1001C--00096J",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "9f0a6d2f43a49ba827d9b55fb8e5188fa0a9ee56ccecee56193e8e76c3fd56e7",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:57:58.239925+00:00",
+                "sha256": "d3aa758fe8063c67bc37216f2f676c3e6f5a1ffae7d9b8d416b4b0d1b64464f4"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:57:58Z",
+              "document_id": "25ba1a056ff9413fb0f4d104f94dd645",
+              "revision": "1",
+              "sha256": "d3aa758fe8063c67bc37216f2f676c3e6f5a1ffae7d9b8d416b4b0d1b64464f4",
+              "retrieved_utc": "2026-12-15T06:57:58.239925+00:00",
+              "receipt_sha256": "9f0a6d2f43a49ba827d9b55fb8e5188fa0a9ee56ccecee56193e8e76c3fd56e7",
+              "in_domain": "10Y1001A1001A75E",
+              "out_domain": "10Y1001C--00096J"
+            },
+            "quarters": 1344
+          },
+          "IT-Sardinia-to-IT-Centre-South": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A71M",
+              "out_Domain": "10Y1001A1001A74G",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "5f9900f2cb0982b57262cd97f15d1303369ca42daeaec132cbaed21bc3449562",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:05.623259+00:00",
+                "sha256": "535deb886437a77354a70953ec2a82466cc288da98c1beacac2ce0ec43ce1445"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:05Z",
+              "document_id": "4e21bdef02154e5b9618dd3cf4f77e0e",
+              "revision": "1",
+              "sha256": "535deb886437a77354a70953ec2a82466cc288da98c1beacac2ce0ec43ce1445",
+              "retrieved_utc": "2026-12-15T06:58:05.623259+00:00",
+              "receipt_sha256": "5f9900f2cb0982b57262cd97f15d1303369ca42daeaec132cbaed21bc3449562",
+              "in_domain": "10Y1001A1001A71M",
+              "out_domain": "10Y1001A1001A74G"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-South-to-IT-Sardinia": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A74G",
+              "out_Domain": "10Y1001A1001A71M",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "775c9ae55eb6be386c375daa04bb106f1109c917e5efbf3655bd191af546c180",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:10.553356+00:00",
+                "sha256": "d3eb58ec753225b529fa1cd3976e80a5dfa42d034d570a551cd7b2a953c35e04"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:10Z",
+              "document_id": "2bc71cb46b1b4b7eac1fc7eaef6cec93",
+              "revision": "1",
+              "sha256": "d3eb58ec753225b529fa1cd3976e80a5dfa42d034d570a551cd7b2a953c35e04",
+              "retrieved_utc": "2026-12-15T06:58:10.553356+00:00",
+              "receipt_sha256": "775c9ae55eb6be386c375daa04bb106f1109c917e5efbf3655bd191af546c180",
+              "in_domain": "10Y1001A1001A74G",
+              "out_domain": "10Y1001A1001A71M"
+            },
+            "quarters": 1344
+          },
+          "IT-Sardinia-to-IT-SACODC": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A893",
+              "out_Domain": "10Y1001A1001A74G",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "03a7b06e14a5db1013449217dd5979c4ead85ad1874e36d48c2bb650d76a7e11",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:18.498227+00:00",
+                "sha256": "8cca75d391551b1775afd7a76252398690b5d70d2946e4de0e25904b27963a15"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:18Z",
+              "document_id": "61fb6454b53e406cac69c76a6b28518d",
+              "revision": "1",
+              "sha256": "8cca75d391551b1775afd7a76252398690b5d70d2946e4de0e25904b27963a15",
+              "retrieved_utc": "2026-12-15T06:58:18.498227+00:00",
+              "receipt_sha256": "03a7b06e14a5db1013449217dd5979c4ead85ad1874e36d48c2bb650d76a7e11",
+              "in_domain": "10Y1001A1001A893",
+              "out_domain": "10Y1001A1001A74G"
+            },
+            "quarters": 1344
+          },
+          "IT-SACODC-to-IT-Sardinia": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A74G",
+              "out_Domain": "10Y1001A1001A893",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "722afe15f784e781a6e87218cdbcdadaccedbafdedbe2d91fd8d2d088a3a72e5",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:32.312610+00:00",
+                "sha256": "261821c68a5e4cc277308ec4e34cb471e3c52b9f75cdaafb7c7f96f3fef6df2c"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:32Z",
+              "document_id": "8d2a17ba5fab4beb9e2cbae6c4a31ebb",
+              "revision": "1",
+              "sha256": "261821c68a5e4cc277308ec4e34cb471e3c52b9f75cdaafb7c7f96f3fef6df2c",
+              "retrieved_utc": "2026-12-15T06:58:32.312610+00:00",
+              "receipt_sha256": "722afe15f784e781a6e87218cdbcdadaccedbafdedbe2d91fd8d2d088a3a72e5",
+              "in_domain": "10Y1001A1001A74G",
+              "out_domain": "10Y1001A1001A893"
+            },
+            "quarters": 1344
+          },
+          "IT-SACODC-to-IT-Centre-North": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A70O",
+              "out_Domain": "10Y1001A1001A893",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "f14cec31bb68e715c85b511639ddd8a9e2cd47047efdfb45b147ee8741e60209",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:29.906129+00:00",
+                "sha256": "707258e896d534a3889d9b219df8bece16c59afb9bff7e8198a8e8cb5d4758c0"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:29Z",
+              "document_id": "9e37e2be26c7438399214cae684f5d93",
+              "revision": "1",
+              "sha256": "707258e896d534a3889d9b219df8bece16c59afb9bff7e8198a8e8cb5d4758c0",
+              "retrieved_utc": "2026-12-15T06:58:29.906129+00:00",
+              "receipt_sha256": "f14cec31bb68e715c85b511639ddd8a9e2cd47047efdfb45b147ee8741e60209",
+              "in_domain": "10Y1001A1001A70O",
+              "out_domain": "10Y1001A1001A893"
+            },
+            "quarters": 1344
+          },
+          "IT-Centre-North-to-IT-SACODC": {
+            "request": {
+              "documentType": "A31",
+              "auction.Type": "A01",
+              "contract_MarketAgreement.Type": "A01",
+              "in_Domain": "10Y1001A1001A893",
+              "out_Domain": "10Y1001A1001A70O",
+              "periodStart": "202609070000",
+              "periodEnd": "202609210000"
+            },
+            "attempts": [
+              {
+                "capture": "capture-01",
+                "receipt_sha256": "e923a4e47163842ac6ce1777bdbed5572799613fae83821048ebb7eb2142ff13",
+                "http_status": 200,
+                "retrieved_utc": "2026-12-15T06:58:40.464880+00:00",
+                "sha256": "4dc73c4dbb2365fe5b992100b55c7f1ceb8d725b21c15a9ab9aad91e29795acd"
+              }
+            ],
+            "metadata": {
+              "sequence": "unnumbered",
+              "resolution": "PT15M",
+              "delivery_periods": 15,
+              "period_quarters": 1344,
+              "created_utc": "2026-12-15T06:58:40Z",
+              "document_id": "54255b1d90f04436a5fa55d7c0756253",
+              "revision": "1",
+              "sha256": "4dc73c4dbb2365fe5b992100b55c7f1ceb8d725b21c15a9ab9aad91e29795acd",
+              "retrieved_utc": "2026-12-15T06:58:40.464880+00:00",
+              "receipt_sha256": "e923a4e47163842ac6ce1777bdbed5572799613fae83821048ebb7eb2142ff13",
+              "in_domain": "10Y1001A1001A893",
+              "out_domain": "10Y1001A1001A70O"
+            },
+            "quarters": 1344
+          }
+        }
+      }
+    }
+  }
+}

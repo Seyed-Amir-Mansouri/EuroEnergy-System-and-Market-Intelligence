@@ -64,9 +64,20 @@ def _assignments(source, output, windows, basis):
     pd.concat(inputs, ignore_index=True).to_csv(output, mode="x", index=False, lineterminator="\n")
 
 
-def prepare(root, output, *, nordic=False):
-    plan = read_nordic_plan() if nordic else read_plan(PLAN)
-    loader = load_nordic_panel if nordic else load_panel
+def _design(nordic, routing):
+    if nordic and routing:
+        raise ValueError("Choose only one independent study")
+    if routing:
+        from euroenergy.routing_plan import PLAN_DIGEST, load_routing_panel, read_routing_plan
+
+        return read_routing_plan(), load_routing_panel, PLAN_DIGEST
+    if nordic:
+        return read_nordic_plan(), load_nordic_panel, NORDIC_SHA256
+    return read_plan(PLAN), load_panel, PLAN_SHA256
+
+
+def prepare(root, output, *, nordic=False, routing=False):
+    plan, loader, plan_hash = _design(nordic, routing)
     windows = {n: v for n, v in plan["windows"].items() if v["role"] == "independent"}
     output.mkdir(parents=True, exist_ok=False)
     norwegian = root / "raw/pilot-market-geography/norway-march-2026"
@@ -94,13 +105,13 @@ def prepare(root, output, *, nordic=False):
             with path.open("x", encoding="utf-8", newline="\n") as file:
                 file.write(json.dumps(spec, indent=2, allow_nan=False) + "\n")
             registries.append(path)
-    report = check_geography(plan, registries, correction, plan_sha256=NORDIC_SHA256 if nordic else PLAN_SHA256)
+    report = check_geography(plan, registries, correction, plan_sha256=plan_hash)
     report["windows"] = {name: report["windows"][name] for name in windows}
     return report
 
 
-def crosswalks(root, output, *, nordic=False):
-    plan = read_nordic_plan() if nordic else read_plan(PLAN)
+def crosswalks(root, output, *, nordic=False, routing=False):
+    plan, _, _ = _design(nordic, routing)
     for period, window in plan["windows"].items():
         if window["role"] != "independent":
             continue
@@ -112,12 +123,11 @@ def crosswalks(root, output, *, nordic=False):
             )
 
 
-def verify_assignments(root, output, *, nordic=False):
+def verify_assignments(root, output, *, nordic=False, routing=False):
     """Rebuild the four assignments and distinguish evidence from network inference."""
     from euroenergy.italian_replay import italian_grid
 
-    plan = read_nordic_plan() if nordic else read_plan(PLAN)
-    digest = NORDIC_SHA256 if nordic else PLAN_SHA256
+    plan, _, digest = _design(nordic, routing)
     correction = output / "country-assignments.csv"
     windows = {key: w for key, w in plan["windows"].items() if w["role"] == "independent"}
     registries = [output / w / f"{c}.json" for w in windows for c in COUNTRIES]
@@ -162,20 +172,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--nordic", action="store_true", help="Use the frozen August and October plan")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--nordic", action="store_true", help="Use the frozen August and October plan")
+    group.add_argument("--routing", action="store_true", help="Use the frozen June and September plan")
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--crosswalks", action="store_true", help="Build crosswalks from previously prepared inputs")
     phase.add_argument("--verify-assignments", type=Path, help="Write an offline assignment audit")
     args = parser.parse_args()
     if args.verify_assignments:
-        audit = verify_assignments(args.root, args.output, nordic=args.nordic)
+        audit = verify_assignments(args.root, args.output, nordic=args.nordic, routing=args.routing)
         args.verify_assignments.parent.mkdir(exist_ok=True, parents=True)
         with args.verify_assignments.open("x", encoding="utf-8", newline="\n") as file:
             file.write(json.dumps(audit, indent=2, allow_nan=False, sort_keys=True) + "\n")
     elif args.crosswalks:
-        crosswalks(args.root, args.output, nordic=args.nordic)
+        crosswalks(args.root, args.output, nordic=args.nordic, routing=args.routing)
     else:
-        audit = prepare(args.root, args.output, nordic=args.nordic)
+        audit = prepare(args.root, args.output, nordic=args.nordic, routing=args.routing)
         with (args.output / "registry-check.json").open("x", encoding="utf-8") as file:
             file.write(json.dumps(audit, indent=2, allow_nan=False) + "\n")
         print({name: row["dated_metadata_complete"] for name, row in audit["windows"].items()})

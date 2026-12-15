@@ -1,0 +1,1937 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+  "forecast_eligible": false,
+  "windows": {
+    "june": {
+      "limits": {
+        "schema_version": 1,
+        "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source_publication_history_verified": false,
+        "usage": "historical_reconstruction",
+        "unit": "MW",
+        "window": "june",
+        "start_utc": "2026-06-08T00:00:00+00:00",
+        "end_exclusive_utc": "2026-06-15T00:00:00+00:00",
+        "attempt": 1,
+        "receipt_sha256": "c9b5d79bdac25e25eeb956a95002a561472783815235ebcdce6f96016ef02cfc",
+        "documents": {
+          "A31-BG-to-GR": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:54:26.322818+00:00",
+            "retrieved_utc": "2026-12-15T06:54:43.096217+00:00",
+            "http_status": 200,
+            "sha256": "93b6e1d57405e5671be0571f1e9c5f593c430e6de3336a0280803087991f7b36",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "ed44c33e4fa341c787cffff7946f99f5",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:54:42Z",
+            "areas": [
+              "BG",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "61efdb0b544dbabaf30f695eecad2025c47fec221e9a1fbe1bbc8a1a8455f37a",
+            "missing_utc": []
+          },
+          "A31-GR-to-BG": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:54:26.322818+00:00",
+            "retrieved_utc": "2026-12-15T06:54:39.926278+00:00",
+            "http_status": 200,
+            "sha256": "53ce774700043aea36488aa24c3a81b749742808c11d93ef1f97d7f717a0fa88",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "ebfb4298849a438e9e045b2ff0ea7db2",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:54:39Z",
+            "areas": [
+              "GR",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "899c7ac5e078405993f8015ad57c4b220cf514f79e77bf9f24887e5a8f7f5449",
+            "missing_utc": []
+          },
+          "A31-BG-to-RO": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:54:26.322818+00:00",
+            "retrieved_utc": "2026-12-15T06:54:39.919151+00:00",
+            "http_status": 200,
+            "sha256": "993d62a8d8869b1917fbe75294fbdf95ad08b8c9121a9543659ddecc804dbcaf",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "8c70dfb811f746e6a406ada647cd8fa4",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:54:39Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "7265b7ccf623d01095cd4cffaaea9bcada1a0851c882c3066b56b1450ca4e1b1",
+            "missing_utc": []
+          },
+          "A26-BG-to-RO": {
+            "request": {
+              "documentType": "A26",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "businessType": "B08"
+            },
+            "requested_utc": "2026-12-15T06:54:26.322818+00:00",
+            "retrieved_utc": "2026-12-15T06:54:43.143940+00:00",
+            "http_status": 200,
+            "sha256": "2db71a03064caa3ffbee283fa232924da1cbe65409f66785d7e312dc4e919533",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "6cfa7506179942558d1216e3574b4610",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:54:42Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "da0f0abddea89ceacb57d9b9bf3c4743fd156dca6b854d84daf0a1c8b20567ef",
+            "missing_utc": []
+          },
+          "A31-RO-to-BG": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:54:39.926278+00:00",
+            "retrieved_utc": "2026-12-15T06:54:54.359264+00:00",
+            "http_status": 200,
+            "sha256": "45dba4f1d109c4e5616fe50317c88c6216fcc6deabda81292b2b7a59a2ea9fe3",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "8f7e9f699aa54253992dc2ede0311c69",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:54:53Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "69162acabe23a9493315793cbe13acac0abd2db2d42e4076eb752c07e0a39249",
+            "missing_utc": []
+          },
+          "A26-RO-to-BG": {
+            "request": {
+              "documentType": "A26",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "businessType": "B08"
+            },
+            "requested_utc": "2026-12-15T06:54:39.934805+00:00",
+            "retrieved_utc": "2026-12-15T06:54:53.933813+00:00",
+            "http_status": 200,
+            "sha256": "5c4f875f421ca8e52238a58a6f64ce227d493e163f254ca8de67c7c090d81edd",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "d545f08734ad437f93cbdfb2468ef254",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:54:53Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+            "missing_utc": []
+          }
+        },
+        "unavailable": {},
+        "complete": true
+      },
+      "observations": {
+        "schema_version": 1,
+        "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source_publication_history_verified": false,
+        "usage": "validation_only",
+        "unit": "MW",
+        "window": "june",
+        "start_utc": "2026-06-08T00:00:00+00:00",
+        "end_exclusive_utc": "2026-06-15T00:00:00+00:00",
+        "attempt": 1,
+        "receipt_sha256": "9dd170bb277d9a0ebac17bb50955e3fd6b4c28b8a928a9244320aa7b1d70d417",
+        "documents": {
+          "A11-BG-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:54:54.627154+00:00",
+            "retrieved_utc": "2026-12-15T06:55:08.805697+00:00",
+            "http_status": 200,
+            "sha256": "18897e634e2c02a35361a68783e63db3d54ee28aef77971e32d294af5aa8977b",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "3667cfb2cf864042b6fe04237a24e268",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:08Z",
+            "areas": [
+              "BG",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "0481cf4758beef95c7d36f368d79ec53b96c11ad164452a70cc07ca7e1b859ba",
+            "missing_utc": []
+          },
+          "A11-GR-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:54:54.627154+00:00",
+            "retrieved_utc": "2026-12-15T06:55:08.930323+00:00",
+            "http_status": 200,
+            "sha256": "2a971a9199b5aad999359f038e9c04671752a2dbb28200aed897e3502e172241",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "20da914b77e143198f1de286b0e8ca08",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:08Z",
+            "areas": [
+              "GR",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "af10bdebf4b9119c41fe812de7531025ecb83e50b0c8c87f0fe67783f5bb89b9",
+            "missing_utc": []
+          },
+          "A09-BG-to-GR": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:54:54.627154+00:00",
+            "retrieved_utc": "2026-12-15T06:55:09.041003+00:00",
+            "http_status": 200,
+            "sha256": "fd238dab2bd2d91b661f911160ddab0a382f157602557313136f0240dad48ade",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "650b0b918bbb4dc6a00f15dbf7185ef6",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:08Z",
+            "areas": [
+              "BG",
+              "GR"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "3d159ba8c270dcd2f562be74f736c20b97a1ad06fa0c33d8bec6b4c3bdf64209",
+            "missing_utc": []
+          },
+          "A09-GR-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:54:54.627154+00:00",
+            "retrieved_utc": "2026-12-15T06:55:11.291512+00:00",
+            "http_status": 200,
+            "sha256": "872110d69596827a67a95343dbb3978587267fdd4b4c350a5003a1886e1db793",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "ea6f4eba302b4dd5869c4e8a97dd6118",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:10Z",
+            "areas": [
+              "GR",
+              "BG"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "a9f70bd3fb87c8a82cbab2ee51a6cbe3e95fb5e52c4d48a6a0ee427e005d521f",
+            "missing_utc": []
+          },
+          "A11-BG-to-RO": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:08.805697+00:00",
+            "retrieved_utc": "2026-12-15T06:55:27.634990+00:00",
+            "http_status": 200,
+            "sha256": "b2ba533d42be0be73e60d5df92f889dd38529f39f31f926ad319dd90b06a27cf",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "9e2708fdd14a40cd995f481c182d7d4c",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:27Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "467c769b5e1bf58b8c8ab5dafccc93593136fbba2bc1597f4a6cf1b568cec146",
+            "missing_utc": []
+          },
+          "A11-RO-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:08.930323+00:00",
+            "retrieved_utc": "2026-12-15T06:55:28.376614+00:00",
+            "http_status": 200,
+            "sha256": "c4592eb7269e6e42336fdd865dc10782e55b0019e7f90b6004b8541595de8f3b",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "50ecc79f61fa4b1fac310a38d1676bc6",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:28Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "685ff9456261f06415e46f92a665fc512e80c37365a443cbfeaf2dda26cb187a",
+            "missing_utc": []
+          },
+          "A09-BG-to-RO": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:09.041003+00:00",
+            "retrieved_utc": "2026-12-15T06:55:28.077315+00:00",
+            "http_status": 200,
+            "sha256": "15218040fcb8c672462f5b6876e7e706a08dcf39f438da75dbd43d5d06a4fb48",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "b649f56eba0c4c0194a627b57476a53a",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:27Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "cd6cceb22f588eab944f2b20e71a77c7f873ac3be06ccb421712c359397b8e6f",
+            "missing_utc": []
+          },
+          "A09-RO-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:11.338954+00:00",
+            "retrieved_utc": "2026-12-15T06:55:31.576401+00:00",
+            "http_status": 200,
+            "sha256": "2b00ff32c79ef2a71e707e801396a083beb6e7d09fc06f8f797c2820ddd4f8d8",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "4de50513d7a3436897e0fc85215a9cd3",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:31Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "037bff8691286be6825100a60ece084b1c5d378d0f7560f84933ede01c568149",
+            "missing_utc": []
+          },
+          "A11-GR-to-IT-South": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10Y1001A1001A788",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:27.634990+00:00",
+            "retrieved_utc": "2026-12-15T06:55:44.611906+00:00",
+            "http_status": 200,
+            "sha256": "300a07d0678625b752da7f89b70c12038ddd9133c3dd2de6e5d152ece7ba52fc",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "1cd88ad3e39c4caeb5f379018f9df124",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:44Z",
+            "areas": [
+              "GR",
+              "IT-South"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "dfad4870aee50770fff00c616be2c700dafffe1201ac27298c11fb9f339f50c4",
+            "missing_utc": []
+          },
+          "A11-IT-South-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10Y1001A1001A788",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:28.077315+00:00",
+            "retrieved_utc": "2026-12-15T06:55:44.123586+00:00",
+            "http_status": 200,
+            "sha256": "d219f55fbba1558718f14d0be4b9ffc82fc2aa1e6347ea8513eadfa8632411fc",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "b4ad57b92bd342f98d2bfcb48fcb4d6e",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:43Z",
+            "areas": [
+              "IT-South",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "add322a6f69cb29bd55ad4cbc8e8992e04864a2890d786e0f52ab6836a0a022c",
+            "missing_utc": []
+          },
+          "A09-GR-to-IT-South": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10Y1001A1001A788",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:28.392570+00:00",
+            "retrieved_utc": "2026-12-15T06:55:44.407078+00:00",
+            "http_status": 200,
+            "sha256": "590e365403a254f4bd45048bad3dab0ccd1435b0de1d42bb299c9cb2f87be143",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "2553ac7932b641e2893b27e3ca84bc7d",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:44Z",
+            "areas": [
+              "GR",
+              "IT-South"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "a6905d30bcf82dff348cdcca4c7b5cfd3b03fd50b576fc3a1bcde0c12ee6405f",
+            "missing_utc": []
+          },
+          "A09-IT-South-to-GR": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10Y1001A1001A788",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:31.592128+00:00",
+            "retrieved_utc": "2026-12-15T06:55:47.385835+00:00",
+            "http_status": 200,
+            "sha256": "6a01c77186e6364c26e5075ab5267d38389c194629bf8f6fe2e57299e4ecdab5",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "3e1bee9742af4f87bc047349a079aeea",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:47Z",
+            "areas": [
+              "IT-South",
+              "GR"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "ac0587f1c45c5fba3929214a8e62fc2315c51ca056cdfc35ef623efe32bf5142",
+            "missing_utc": []
+          },
+          "A11-BG-to-RS": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YCS-SERBIATSOV",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:44.139330+00:00",
+            "retrieved_utc": "2026-12-15T06:55:57.472782+00:00",
+            "http_status": 200,
+            "sha256": "5869597aff59905220d625f62267a5ad11a618356166f16fd5c7aeaed8b7e0a3",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "90db718868e64072ba0802bb12ab5037",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:57Z",
+            "areas": [
+              "BG",
+              "RS"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "875a4392faab95525b61d8fcf99766efb6b153054c6dcbd1a1784233c6451d9e",
+            "missing_utc": []
+          },
+          "A11-RS-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCS-SERBIATSOV",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:44.422755+00:00",
+            "retrieved_utc": "2026-12-15T06:55:57.695263+00:00",
+            "http_status": 200,
+            "sha256": "472eceb2ebe916f40c542cc8fd9a59c030336df13bca1b354b8f19618f6af2f6",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "d60f942812474a7887ed22d4cda7a091",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:57Z",
+            "areas": [
+              "RS",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "a526a83e0319704100a664068e2619fee5ac03c35ca3e6f00b14aca6ef2cdacb",
+            "missing_utc": []
+          },
+          "A09-BG-to-RS": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YCS-SERBIATSOV",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:44.611906+00:00",
+            "retrieved_utc": "2026-12-15T06:55:58.882187+00:00",
+            "http_status": 200,
+            "sha256": "e48cda43ba297c3cc7698302ff566adbfb0de259e0818e2fad8a208fc41bee08",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "b605c76fa3ef425c85692dfd5dc695a2",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:55:58Z",
+            "areas": [
+              "BG",
+              "RS"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "07da6370fe2be31fdf9f1296e304570bf98b0ebecd3e6c3c3a923dd0e6429ae7",
+            "missing_utc": []
+          },
+          "A09-RS-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCS-SERBIATSOV",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:47.385835+00:00",
+            "retrieved_utc": "2026-12-15T06:56:00.736128+00:00",
+            "http_status": 200,
+            "sha256": "c4840cb5faa0cf943a246edfefdbd939f8482c468ce81015397006aa8cd4eaf8",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "c2685ded7b2e4131ba771cce860693a3",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:00Z",
+            "areas": [
+              "RS",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "f5cf26070f28924aa864bf3cc706a8f7758081cb80a281b9dfa861c9ed55ffc5",
+            "missing_utc": []
+          },
+          "A11-BG-to-MK": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:57.488486+00:00",
+            "retrieved_utc": "2026-12-15T06:56:11.587801+00:00",
+            "http_status": 200,
+            "sha256": "3fa24957b5bc3bdf0a9cbe75cfcd7efc292c3d21b7c71d318e82b490d89d4024",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "524c140efc554cdaa90442fb59fd0a47",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:11Z",
+            "areas": [
+              "BG",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "f75a2c968973a57303803708a5951fd3d4f93848ee3d57ecdf393b1de9c4bf4b",
+            "missing_utc": []
+          },
+          "A11-MK-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:55:57.695263+00:00",
+            "retrieved_utc": "2026-12-15T06:56:11.902974+00:00",
+            "http_status": 200,
+            "sha256": "c9e52696e6d83f79e1b309120ba924cb7b9fe1221a2356bc7d7fc20d4d986151",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "1c21ace5da804b9cb3a55951772c7c13",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:11Z",
+            "areas": [
+              "MK",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "568d517852bcf8083f94bd6471aa1dfd80dea656a1280cd2b56bda4df6375693",
+            "missing_utc": []
+          },
+          "A09-BG-to-MK": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:55:58.882187+00:00",
+            "retrieved_utc": "2026-12-15T06:56:12.961631+00:00",
+            "http_status": 200,
+            "sha256": "acecb4fd0a3909e76df3272849f98d43db79287d14aa6d995a6f9f992ffddf30",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "2c15b2d12ea74addb41ef8b06d0adb0e",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:12Z",
+            "areas": [
+              "BG",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "91914cf30f2063b322aeb73dd93defeca681b4cfcceb330ab6023030ee51f97e",
+            "missing_utc": []
+          },
+          "A09-MK-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:00.736128+00:00",
+            "retrieved_utc": "2026-12-15T06:56:15.829500+00:00",
+            "http_status": 200,
+            "sha256": "9ee8b5194683681e2ac8b62d894e258558244bf66dd44bd438bc9c649f522626",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "a108ce1630444a22b3266504f12909be",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:15Z",
+            "areas": [
+              "MK",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "a4457d8096f9e1c68e5c0ba2428b202c4767db02f64c2085a7adcd04d70287eb",
+            "missing_utc": []
+          },
+          "A11-GR-to-MK": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:56:11.603348+00:00",
+            "retrieved_utc": "2026-12-15T06:56:28.170090+00:00",
+            "http_status": 200,
+            "sha256": "732f5d806cb668026977d0471eaab41c61bb9e7d00c9e86d1bb046effaad2b4a",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "1bf13260b37d45968dca56e4e32e1eb1",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:27Z",
+            "areas": [
+              "GR",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "4a02d11cefa191e932e4170c3eace63f743059c2ad8f9d85fa07ff396f0f1d5d",
+            "missing_utc": []
+          },
+          "A11-MK-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:56:11.918676+00:00",
+            "retrieved_utc": "2026-12-15T06:56:28.264254+00:00",
+            "http_status": 200,
+            "sha256": "33edc41c64a5464745e819bf2e817eae72aab0768e20b6d393f8f67da31385ce",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "576aa3a6fb434f6691aad99d791b865c",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:28Z",
+            "areas": [
+              "MK",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "f93f4751d4110187963ae84990b79e8414cd5986368cf79fac6e7beff2355b5f",
+            "missing_utc": []
+          },
+          "A09-GR-to-MK": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:12.977544+00:00",
+            "retrieved_utc": "2026-12-15T06:56:29.052068+00:00",
+            "http_status": 200,
+            "sha256": "e1f1d811f31ff86111213f89920d34c864b585389e0c2b2da7e79856a3f5f6fc",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "fb337403fa274eef9cbf519ee1041651",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:28Z",
+            "areas": [
+              "GR",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "95f98417e9a3c1047379b19d7cc4544e7c2d0b4ff42abaff93fee8c3d9327f73",
+            "missing_utc": []
+          },
+          "A09-MK-to-GR": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:15.829500+00:00",
+            "retrieved_utc": "2026-12-15T06:56:31.534180+00:00",
+            "http_status": 200,
+            "sha256": "af13fd7fa9cbdbc4fe31b58740a19bfbc1d1f0450ddd4e990526734266854056",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "b9a0a33c2ad84e1692468978f30d1c14",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:31Z",
+            "areas": [
+              "MK",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "df931a560ab9948614d63fe4e7f3508271d300237b0ab67d18b93cc3f2d93bf7",
+            "missing_utc": []
+          },
+          "A11-GR-to-AL": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YAL-KESH-----5",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:56:28.170090+00:00",
+            "retrieved_utc": "2026-12-15T06:56:43.846601+00:00",
+            "http_status": 200,
+            "sha256": "cdc2e5e642a4406bf0a6700d937b1d1883aafc32520276d38e868a2258045db3",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "65dbc224edbb4d1d8d5aa046362cd97e",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:43Z",
+            "areas": [
+              "GR",
+              "AL"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "07d7b1c3cc7bd2a5fa69243b185367fe45cc0d4ffea79ec0f2225ea3327f6c8b",
+            "missing_utc": []
+          },
+          "A11-AL-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YAL-KESH-----5",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202606080000",
+              "periodEnd": "202606150000"
+            },
+            "requested_utc": "2026-12-15T06:56:28.264254+00:00",
+            "retrieved_utc": "2026-12-15T06:56:41.253665+00:00",
+            "http_status": 200,
+            "sha256": "86b5ef566c57f3800fd856e59b0e010bb1a8476cbc2a7cdbe9535f0edd010757",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "b73952736d2944199394e137542a071e",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:40Z",
+            "areas": [
+              "AL",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "bed2f270567272f84732a56521a6baf365463438c825e0aaa225f40fc0686f79",
+            "missing_utc": []
+          }
+        },
+        "unavailable": {},
+        "complete": true
+      }
+    },
+    "september": {
+      "limits": {
+        "schema_version": 1,
+        "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source_publication_history_verified": false,
+        "usage": "historical_reconstruction",
+        "unit": "MW",
+        "window": "september",
+        "start_utc": "2026-09-14T00:00:00+00:00",
+        "end_exclusive_utc": "2026-09-21T00:00:00+00:00",
+        "attempt": 1,
+        "receipt_sha256": "5cadbef9152de78a6a91356870d0809d9443fb5d44d694f6318891c482d04ba9",
+        "documents": {
+          "A31-BG-to-GR": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:44.512316+00:00",
+            "retrieved_utc": "2026-12-15T06:56:58.362701+00:00",
+            "http_status": 200,
+            "sha256": "4a7339bf35659d222b32141e8a379816adb05d87d32586e2f763fb77c8a4a348",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "b2c595cf7be342f4bcc55f0ac2e00e3e",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:58Z",
+            "areas": [
+              "BG",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 74,
+            "outside_native_intervals": 22,
+            "normalized_mw_sha256": "69c97cffb1af625073539d02609a3d61c5f84c3d28a79fe4ab748094da894321",
+            "missing_utc": [
+              [
+                "2026-09-14T00:00:00+00:00",
+                "2026-09-14T22:00:00+00:00"
+              ],
+              [
+                "2026-09-16T22:00:00+00:00",
+                "2026-09-18T22:00:00+00:00"
+              ],
+              [
+                "2026-09-19T22:00:00+00:00",
+                "2026-09-20T22:00:00+00:00"
+              ]
+            ]
+          },
+          "A31-GR-to-BG": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:44.528130+00:00",
+            "retrieved_utc": "2026-12-15T06:56:59.533610+00:00",
+            "http_status": 200,
+            "sha256": "f66f64b4e9bc2055638644f09fbbb581824b54ef47508b8bb29f6f17d6341535",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "3cb53aa697f343e2a2e0f3545d594153",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:59Z",
+            "areas": [
+              "GR",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 144,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "3f3d7239611b36833b917ce97e40efab48b70e176b1f4a1d012d32822f282ea6",
+            "missing_utc": [
+              [
+                "2026-09-19T22:00:00+00:00",
+                "2026-09-20T22:00:00+00:00"
+              ]
+            ]
+          },
+          "A31-BG-to-RO": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:44.528130+00:00",
+            "retrieved_utc": "2026-12-15T06:56:59.581049+00:00",
+            "http_status": 200,
+            "sha256": "a6691c6b9803d3539c2eecff346a53d11ed988c33e11106415246a12edf340eb",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "6afa4c331ffe4e3ebb6a981119bbdd7e",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:59Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "20c245baba4f979ed65aaffa3e6875af15a0495eea88486ddfb9a67febb8a1d5",
+            "missing_utc": []
+          },
+          "A26-BG-to-RO": {
+            "request": {
+              "documentType": "A26",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "businessType": "B08"
+            },
+            "requested_utc": "2026-12-15T06:56:44.528130+00:00",
+            "retrieved_utc": "2026-12-15T06:56:59.422743+00:00",
+            "http_status": 200,
+            "sha256": "fd3d14462e4af5f9e75fbbe8c5f4eae25db42929065cf23fc67479910a5f94fb",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "df68852febaf48e39c10a6201fa45875",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:56:59Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "161ee07595b82c3958af5225d6c65651341a52fe90e269e405534264473a4d21",
+            "missing_utc": []
+          },
+          "A31-RO-to-BG": {
+            "request": {
+              "documentType": "A31",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01",
+              "auction.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:56:58.362701+00:00",
+            "retrieved_utc": "2026-12-15T06:57:13.809369+00:00",
+            "http_status": 200,
+            "sha256": "6d8160ff656bc3d67cedfb9228080b21f059ef08c703b0bb05a4412f6341a847",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "529309cb031544fdbea7f9ceccebe78b",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:13Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 24,
+            "normalized_mw_sha256": "c71943e00f5a811f5b84c5e482eefd6a41d1af019acd5789580a5c077fa9fe08",
+            "missing_utc": []
+          },
+          "A26-RO-to-BG": {
+            "request": {
+              "documentType": "A26",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "businessType": "B08"
+            },
+            "requested_utc": "2026-12-15T06:56:59.438502+00:00",
+            "retrieved_utc": "2026-12-15T06:57:12.435752+00:00",
+            "http_status": 200,
+            "sha256": "db317bd510278f27abfa878e82852e7ad1219126f6513dc81dfdc2fb30701c6c",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "db772e698583429983412ddbf7b34ef2",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:12Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+            "missing_utc": []
+          }
+        },
+        "unavailable": {},
+        "complete": false
+      },
+      "observations": {
+        "schema_version": 1,
+        "plan_sha256": "661f820cf607134deb199bec2baa72b17bdd2b0ccc3d173e893c5c0c6286b32b",
+        "source": "https://web-api.tp.entsoe.eu/api",
+        "terms": "https://www.entsoe.eu/data/transparency-platform/",
+        "source_publication_history_verified": false,
+        "usage": "validation_only",
+        "unit": "MW",
+        "window": "september",
+        "start_utc": "2026-09-14T00:00:00+00:00",
+        "end_exclusive_utc": "2026-09-21T00:00:00+00:00",
+        "attempt": 1,
+        "receipt_sha256": "ea56d47b0679a509c7fae4267e19a978e8bf129c44ac12257c4c641b904fbc2e",
+        "documents": {
+          "A11-BG-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:14.031250+00:00",
+            "retrieved_utc": "2026-12-15T06:57:28.118501+00:00",
+            "http_status": 200,
+            "sha256": "be02e0c534148e5eac3b801fade1920ccb5c7411729b31f75210c2a88d3cb7bc",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "7b5a8d8db1094123b4a6273258c12a86",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:27Z",
+            "areas": [
+              "BG",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "884d6fe17ca1d56439c165067a5b2fbba4442d9a9aebc2901360a0680d31f057",
+            "missing_utc": []
+          },
+          "A11-GR-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:14.031250+00:00",
+            "retrieved_utc": "2026-12-15T06:57:28.118501+00:00",
+            "http_status": 200,
+            "sha256": "f433b5c783223a48c655f9d96c222fa5bc1159cb3bf09732c59a993265855d12",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "f5c4d44235cb4cc495799d54f1cf723c",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:27Z",
+            "areas": [
+              "GR",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "d36e2619ebc4441d48d81b258e1bcb6bcbec8330f296b5793c2aa1b72acd6cb0",
+            "missing_utc": []
+          },
+          "A09-BG-to-GR": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:14.035076+00:00",
+            "retrieved_utc": "2026-12-15T06:57:30.888493+00:00",
+            "http_status": 200,
+            "sha256": "4accb3ce3e66a3e50847283e8f759ebc46460c43e8ccb15f8d152f1a0f71d6ad",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "24cba03a4c26477898ec9e5a1fd12381",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:30Z",
+            "areas": [
+              "BG",
+              "GR"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "adc5b8543bfcd74d5df24470067fce625c86114ba5e6a37b2238c2f0e02e422e",
+            "missing_utc": []
+          },
+          "A09-GR-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:14.035076+00:00",
+            "retrieved_utc": "2026-12-15T06:57:30.888493+00:00",
+            "http_status": 200,
+            "sha256": "3bad0ebd44d62587e251199db5faa919e97390583d5ba11500769f870bcad6a4",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "060af2514067441baf7f2022c75971b3",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:30Z",
+            "areas": [
+              "GR",
+              "BG"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "8b0310241b0b7af5d200ad4ece6e3e3da15d2e50550ec0cdc68014f5d7d87fad",
+            "missing_utc": []
+          },
+          "A11-BG-to-RO": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:28.118501+00:00",
+            "retrieved_utc": "2026-12-15T06:57:40.451284+00:00",
+            "http_status": 200,
+            "sha256": "be836fb1a424dc255d109d302e9dd6a4fa1771ef457887b290501441d44caf64",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "74c6e0bda3b643a6942a70be094c71a3",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:40Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "4656dea755445ef0032ccdd731240ec103e043aeae65a53cd5b747db2a1705e8",
+            "missing_utc": []
+          },
+          "A11-RO-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:28.134170+00:00",
+            "retrieved_utc": "2026-12-15T06:57:43.952008+00:00",
+            "http_status": 200,
+            "sha256": "81fc470f3c77c2189704c87b02b041711f9bdd3103ffd10c80d8023d3008b411",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "3f590d7657bb441581346930a20b73a1",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:43Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "21dff8aadaa4f0c0146c9de9495e16d95c22b4a83ea41b045fc1f5045b2bb40e",
+            "missing_utc": []
+          },
+          "A09-BG-to-RO": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YRO-TEL------P",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:30.899193+00:00",
+            "retrieved_utc": "2026-12-15T06:57:46.782684+00:00",
+            "http_status": 200,
+            "sha256": "4dc2dd377ce16d3fdd6924de7445c4c84d5999d4226f0cd2d55ed0fe3409617e",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "89cd218317684c039b3cab042d310190",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:46Z",
+            "areas": [
+              "BG",
+              "RO"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "ac49d9445557d4337332499d590d8cba223b220680188332bfd12fde59b81fce",
+            "missing_utc": []
+          },
+          "A09-RO-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YRO-TEL------P",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:30.904794+00:00",
+            "retrieved_utc": "2026-12-15T06:57:43.524271+00:00",
+            "http_status": 200,
+            "sha256": "14dee870bdbc5058b7fc5a92f32b16f2c79157410891a1f2c0675058878d36f5",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "860a42ccab084720bf8e9de29b49fe83",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:43Z",
+            "areas": [
+              "RO",
+              "BG"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "50ff49d4d06a57d8bcbf6927d4944564e8e6c5ba064a2955383e6135674838d2",
+            "missing_utc": []
+          },
+          "A11-GR-to-IT-South": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10Y1001A1001A788",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:40.451284+00:00",
+            "retrieved_utc": "2026-12-15T06:57:55.187410+00:00",
+            "http_status": 200,
+            "sha256": "ab213a40b7343fe0a2c2ad62e64c92954711e6658452ecd041c527d9aa550b91",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "d1461fb5f5e84867a189ef98e762c891",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:54Z",
+            "areas": [
+              "GR",
+              "IT-South"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "f3ac918e0cbcc50d274e022446c155075004444d46d6e9cc611252a03b26aac5",
+            "missing_utc": []
+          },
+          "A11-IT-South-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10Y1001A1001A788",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:43.538920+00:00",
+            "retrieved_utc": "2026-12-15T06:57:58.462306+00:00",
+            "http_status": 200,
+            "sha256": "945e296662872a3d75d1a25adf16158d48b7f5edd414a27bd3d26713b9c26714",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "57ae0275e0814545b3b0461f255682d2",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:58Z",
+            "areas": [
+              "IT-South",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "e5153cbf48123c444023ba7f7ae632a148271977ac311df08dc75f423213cc5e",
+            "missing_utc": []
+          },
+          "A09-GR-to-IT-South": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10Y1001A1001A788",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:43.952008+00:00",
+            "retrieved_utc": "2026-12-15T06:57:59.172840+00:00",
+            "http_status": 200,
+            "sha256": "3c517103109537e46cb4235d922590af63d50d009ac227f8b58a9f98983a48ee",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "fe607fd431d540afa94555a51e9f37a9",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:58Z",
+            "areas": [
+              "GR",
+              "IT-South"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "3e5e2a0f6ffab289df478bce6baed673f7ef4e8647ac5e99a6ada1df9791b9a6",
+            "missing_utc": []
+          },
+          "A09-IT-South-to-GR": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10Y1001A1001A788",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:46.782684+00:00",
+            "retrieved_utc": "2026-12-15T06:57:57.875946+00:00",
+            "http_status": 200,
+            "sha256": "18db1aab7b88ee88b0dcc17522e23cada82fef1e49eb4e67047f70671f3a4453",
+            "native_resolutions": [
+              "PT15M"
+            ],
+            "document_id": "80e3ed752f704db5927c0b75cf21757f",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:57:57Z",
+            "areas": [
+              "IT-South",
+              "GR"
+            ],
+            "native_minutes": 15,
+            "native_intervals": 672,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "17a3a8618fa2141f33e362a8ff516e2cd63f2a16d29c987dc4f0a7b7cfc4c12f",
+            "missing_utc": []
+          },
+          "A11-BG-to-RS": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YCS-SERBIATSOV",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:55.203093+00:00",
+            "retrieved_utc": "2026-12-15T06:58:10.616788+00:00",
+            "http_status": 200,
+            "sha256": "13ccc905327e9660fd485172c1c3e74546ad75c79b2f8ca44b2ee04946648958",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "a871846152ec4da8a6d982f3e612d899",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:10Z",
+            "areas": [
+              "BG",
+              "RS"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "92663e2e5e6f8d2d9a9e886bc67e99367bad5cef19349bb43aaa2a01bd1b303c",
+            "missing_utc": []
+          },
+          "A11-RS-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCS-SERBIATSOV",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:57:57.875946+00:00",
+            "retrieved_utc": "2026-12-15T06:58:07.699431+00:00",
+            "http_status": 200,
+            "sha256": "9e0f0cbb4f79c8540ce589bc49cc9ebfd84c82ac02f52d85af1ecbd4309c1258",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "5235f1bfacf6447b87d0d7e280b04677",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:07Z",
+            "areas": [
+              "RS",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "ec5c3e104412aca7bf12855c0d61f798c3d5e6a9408ae1f65db72adaa6f19f28",
+            "missing_utc": []
+          },
+          "A09-BG-to-RS": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YCS-SERBIATSOV",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:58.462306+00:00",
+            "retrieved_utc": "2026-12-15T06:58:08.222812+00:00",
+            "http_status": 200,
+            "sha256": "8b6ef1d5c29e59a8e758e5427cd7bfee577a9442905662e76c9fa82020fd4cff",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "f8a127beb29448a9a0ac481b050cdea4",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:07Z",
+            "areas": [
+              "BG",
+              "RS"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "4957db0feec2edc975e93470cda36322bef1e244c0d2979b26b394ebc15b7648",
+            "missing_utc": []
+          },
+          "A09-RS-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCS-SERBIATSOV",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:57:59.172840+00:00",
+            "retrieved_utc": "2026-12-15T06:58:14.616353+00:00",
+            "http_status": 200,
+            "sha256": "bd30de26787069d5927d405af8a23c5829ae6ea3e536ec6fd8735a7b2c5fac31",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "ef8cb746c5424672a5d3c608c7b5c07c",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:14Z",
+            "areas": [
+              "RS",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "fe74868a6458e0999fd24215318a782239c3e46a18ec19c0c391520976a3e5d8",
+            "missing_utc": []
+          },
+          "A11-BG-to-MK": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:58:07.699431+00:00",
+            "retrieved_utc": "2026-12-15T06:58:21.063372+00:00",
+            "http_status": 200,
+            "sha256": "ee176f540d18bdfa3f0a4fe065060c034428c5d146e0e7df7bd5e504f1fe8b2d",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "f3b5b2ee4b2c43c89464bb30900b1324",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:20Z",
+            "areas": [
+              "BG",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "e354a254fb746a2a45bfb864a4a7b906b774c86c872df833cbc9a8c73e243189",
+            "missing_utc": []
+          },
+          "A11-MK-to-BG": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:58:08.238706+00:00",
+            "retrieved_utc": "2026-12-15T06:58:21.206202+00:00",
+            "http_status": 200,
+            "sha256": "1407e91a476412ca84e1e76794b01c9583acbd4b1d50bcf2f8c834eea5f694bd",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "8e818001751447f4b9407738b66744f4",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:20Z",
+            "areas": [
+              "MK",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "ec1d8f52d429ccd234eca2308797212c8c3bd960e196b046665030bb5ee2adea",
+            "missing_utc": []
+          },
+          "A09-BG-to-MK": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YCA-BULGARIA-R",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:58:10.632636+00:00",
+            "retrieved_utc": "2026-12-15T06:58:29.700682+00:00",
+            "http_status": 200,
+            "sha256": "32d75dda50134a3c7d8d6d3efd194e2e4220bf821967d82d2b87428513592359",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "82bac538803e47a6bb4556d52fc8060c",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:29Z",
+            "areas": [
+              "BG",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "81a35ba29dc4ac14ec3c76c6e677df4a7e663bc2052b2fc1913ff0ff3e64523b",
+            "missing_utc": []
+          },
+          "A09-MK-to-BG": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YCA-BULGARIA-R",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:58:14.616353+00:00",
+            "retrieved_utc": "2026-12-15T06:58:26.754663+00:00",
+            "http_status": 200,
+            "sha256": "1a1826351e5dda60f1c7db56e7df0fd5796f590e61f6de824f084708d8d75c21",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "4374c7bc770d4d86a1e3f77ae66188a1",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:26Z",
+            "areas": [
+              "MK",
+              "BG"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "c9acdca42e5ba8d46b655be20b9654312f0c454399095d09c5cb5dd00850ebf9",
+            "missing_utc": []
+          },
+          "A11-GR-to-MK": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:58:21.063372+00:00",
+            "retrieved_utc": "2026-12-15T06:58:39.276494+00:00",
+            "http_status": 200,
+            "sha256": "b404ddc00171ccc7be989d4acd7114ed839c2bf7c33d08fbe6d52fbf48c8de15",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "a10422a0ca8941e49959f415ba69a96f",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:39Z",
+            "areas": [
+              "GR",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "4d43c38e091318f8ae997a11e20df4440f0b9a5a8be5f679346e10faedaf0814",
+            "missing_utc": []
+          },
+          "A11-MK-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:58:21.206202+00:00",
+            "retrieved_utc": "2026-12-15T06:58:39.455225+00:00",
+            "http_status": 200,
+            "sha256": "5fad0d0df32cf4d3348fad441e85424f4afe3eee6980d92feb481b148d40fde7",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "4503062944c5444e9b5ec190672b4549",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:39Z",
+            "areas": [
+              "MK",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "819be545c1f18b329a3c051b7122df376adaa6b3c8a9de9264a3bc60dcdbffcc",
+            "missing_utc": []
+          },
+          "A09-GR-to-MK": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YMK-MEPSO----8",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:58:26.754663+00:00",
+            "retrieved_utc": "2026-12-15T06:58:44.009869+00:00",
+            "http_status": 200,
+            "sha256": "cfa0a8046611f780ee3a76e6daf63434f9113dbfd090a5d03b589bd20be7572d",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "56b286202abc4e368d158ccff63d9b29",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:43Z",
+            "areas": [
+              "GR",
+              "MK"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "8e74ef5fbb82e8c8de1e43934ec2293b6c575f5032d0d84d78d4a5166ad632be",
+            "missing_utc": []
+          },
+          "A09-MK-to-GR": {
+            "request": {
+              "documentType": "A09",
+              "out_Domain": "10YMK-MEPSO----8",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000",
+              "contract_MarketAgreement.Type": "A01"
+            },
+            "requested_utc": "2026-12-15T06:58:29.716554+00:00",
+            "retrieved_utc": "2026-12-15T06:58:47.850194+00:00",
+            "http_status": 200,
+            "sha256": "323cd2061062c555b558a8ec4ff23a64fca0b0d82975c9a6cf2b221a19c4a9da",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "9c5875957d4245c3a5b0fc40b398d4e2",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:47Z",
+            "areas": [
+              "MK",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "fa668819d468a09c377f73cf26ee008dfd7f0f9b8621f81ea30fed843854f76c",
+            "missing_utc": []
+          },
+          "A11-GR-to-AL": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YGR-HTSO-----Y",
+              "in_Domain": "10YAL-KESH-----5",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:58:39.282086+00:00",
+            "retrieved_utc": "2026-12-15T06:58:48.450506+00:00",
+            "http_status": 200,
+            "sha256": "ea1ca0b2c9e01173d10b02b594720588c3c361f3d87d624d0bfc667d622cfa23",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "c8484eb071fe40ef9bc184a3474e3b54",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:48Z",
+            "areas": [
+              "GR",
+              "AL"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "d457efc0edd106bb2ab6c7b0630f50618de6e1d29c67937e15368e6d5c9df205",
+            "missing_utc": []
+          },
+          "A11-AL-to-GR": {
+            "request": {
+              "documentType": "A11",
+              "out_Domain": "10YAL-KESH-----5",
+              "in_Domain": "10YGR-HTSO-----Y",
+              "periodStart": "202609140000",
+              "periodEnd": "202609210000"
+            },
+            "requested_utc": "2026-12-15T06:58:39.455225+00:00",
+            "retrieved_utc": "2026-12-15T06:58:49.131500+00:00",
+            "http_status": 200,
+            "sha256": "af5c6fa656f7dd960f7bbd306c9a4d784e63783869c1dafa420dae2b2fdafc76",
+            "native_resolutions": [
+              "PT60M"
+            ],
+            "document_id": "e0b0c80b60db462cacdd8b85797dc132",
+            "revision": "1",
+            "created_utc": "2026-12-15T06:58:48Z",
+            "areas": [
+              "AL",
+              "GR"
+            ],
+            "native_minutes": 60,
+            "native_intervals": 168,
+            "outside_native_intervals": 0,
+            "normalized_mw_sha256": "c2fd5943e149d0a93f80af1b329962efdc5680bd952c0f20ab49ca4eb0d68a87",
+            "missing_utc": []
+          }
+        },
+        "unavailable": {},
+        "complete": true
+      }
+    }
+  }
+}

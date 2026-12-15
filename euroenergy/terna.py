@@ -34,7 +34,7 @@ FOREIGN = {"Austria": "AT", "France": "FR", "Greece": "GR", "Slovenia": "SI", "S
 
 
 MONTH_FOLDERS = {3: "march-2026", 6: "june-2026", 7: "july-2026", 8: "august-2026",
-                 10: "october-2026", 11: "november-2026"}
+                 9: "september-2026", 10: "october-2026", 11: "november-2026"}
 
 
 def _request(root, name, month=3):

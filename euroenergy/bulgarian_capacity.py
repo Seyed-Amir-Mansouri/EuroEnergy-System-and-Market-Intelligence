@@ -68,7 +68,7 @@ def read(data):
     return values, {**header(), "receipt_sha256": RECEIPT, "documents": records}
 
 
-def bounds(values):
+def bounds(values, *, clock=CLOCK):
     """Net day-ahead exchange equals net explicit daily nominations plus the implicit trade."""
     result = {}
     for a, b in LINKS:
@@ -77,10 +77,10 @@ def bounds(values):
             offset = values["A26-BG-to-RO"] - values["A26-RO-to-BG"]
         lower = offset-values[f"A31-{b}-to-{a}"]
         upper = offset+values[f"A31-{a}-to-{b}"]
-        if (not lower.index.equals(CLOCK[::4]) or not upper.index.equals(CLOCK[::4])
+        if (not lower.index.equals(clock[::4]) or not upper.index.equals(clock[::4])
                 or lower.isna().any() or upper.isna().any() or (lower > upper).any()):
             raise ValueError("Inconsistent directional capacities")
-        result[a+"--"+b] = pd.DataFrame({"lower": lower, "upper": upper}).reindex(CLOCK, method="ffill", limit=3)
+        result[a+"--"+b] = pd.DataFrame({"lower": lower, "upper": upper}).reindex(clock, method="ffill", limit=3)
     return result
 
 
