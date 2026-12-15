@@ -27,6 +27,9 @@ PRODUCTS.update({
     "carbon_price": ("EUR/tCO2", "scenario_assumption"),
 })
 ENTSOE_FIELDS = {name for name, _, _ in KINDS.values()}
+RTE_FIELDS = ("consommation", "thermique", "nucleaire", "eolien", "solaire", "hydraulique", "pompage",
+              "bioenergies", "ech_physiques")
+PRODUCTS.update({"rte_" + key: ("MW", "consolidated") for key in RTE_FIELDS})
 
 
 def digest(obj):
@@ -79,6 +82,21 @@ def _validate(row):
     start, stop = (_utc(row[key]) for key in ("delivery_start_utc", "delivery_end_exclusive_utc"))
     if start >= stop:
         raise ValueError("Empty delivery window")
+    if field.startswith("rte_"):
+        from euroenergy.french_archive import SERIES
+        from euroenergy.french_geography import REGIONS
+
+        code = row["insee_region"]
+        if (row["dataset"] != SERIES or code not in REGIONS or row["areas"] != ["FR"]
+                or row["series_id"] != code + "/" + field[4:] or row["native_minutes"] != 30
+                or row["availability_basis"] != "retrospective_capture" or _utc(row["available_at_utc"]) < stop
+                or row["usage"] not in {"historical_reconstruction", "validation_only"}
+                or (field == "rte_ech_physiques" and row["usage"] != "validation_only")
+                or (row["usage"] == "historical_reconstruction" and stop > pd.Timestamp("2026-03-23T00:00Z"))
+                or (stop - start) != pd.Timedelta(days=7) or start not in {
+                    pd.Timestamp("2026-03-16T00:00Z"), pd.Timestamp("2026-03-23T00:00Z")}):
+            raise ValueError("Invalid RTE regional time, geography or use")
+        return
     if field in ENTSOE_FIELDS:
         if (row["usage"] not in {"historical_reconstruction", "validation_only"}
                 or row["availability_basis"] != "retrospective_capture" or not row["document_revision"]

@@ -10,7 +10,7 @@ from euroenergy.planning_evidence import planning
 from euroenergy.source_contract import VERSION, digest, summarize
 
 
-def build(data, swedish, meters, development, weather_archive, case, hourly, output):
+def build(data, swedish, meters, development, weather_archive, case, hourly, output, *, france=None):
     if output.exists():
         raise FileExistsError(f"Use a new inventory output directory: {output}")
     raw = data / "raw"
@@ -25,8 +25,16 @@ def build(data, swedish, meters, development, weather_archive, case, hourly, out
     records.extend(forecasts)
     scenarios, inputs, planning_stats = planning(raw, case, hourly)
     records.extend(scenarios)
+    extra = {}
+    if france is not None:
+        from euroenergy.french_observations import read
+
+        _, regions, evidence = read(france)
+        records.extend(regions)
+        extra["french_regional"] = evidence
     report = {
         **summarize(records),
+        **extra,
         "entsoe": {key: inventory[key] for key in ("documents", "unique_delivery_scopes", "canonical_records_sha256")},
         "development": {"start_utc": clock.utc_start.min().isoformat(),
                         "end_exclusive_utc": "2026-04-12T22:00:00+00:00", "quarters": len(clock),
@@ -44,6 +52,7 @@ def build(data, swedish, meters, development, weather_archive, case, hourly, out
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--france", type=Path, help="Include the archived 2026 French regional evidence")
     for name in ("swedish", "meters", "development", "weather-archive", "case", "hourly", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     report = build(**vars(parser.parse_args()))
