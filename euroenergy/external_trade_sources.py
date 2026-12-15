@@ -65,15 +65,16 @@ def metadata():
                 usage={"A09": "validation_only", "A11": "validation_only"})
 
 
-def captures(root, attempts):
+def captures(root, attempts, *, tasks=None, spec=None):
     if attempts < 0:
         raise ValueError("Invalid attempt count")
-    pending, documents, failures = requests(), {}, {}
+    pending, documents, failures = requests() if tasks is None else dict(tasks), {}, {}
+    expected = metadata() if spec is None else spec
     for i in range(1, attempts+1):
         folder = root/f"capture-{i:02}"
         report = json.loads((folder/"source-receipt.json").read_bytes())
         files = report.pop("files")
-        if not pending or report != metadata() or set(files) != set(pending):
+        if not pending or report != expected or set(files) != set(pending):
             raise ValueError("Changed external trade receipt or retry scope")
         for key, entry in files.items():
             if entry["request"] != pending[key]:
@@ -87,15 +88,16 @@ def captures(root, attempts):
     return pending, documents, failures
 
 
-def acquire(root, attempt):
+def acquire(root, attempt, *, tasks=None, spec=None):
     token = os.environ.get("ENTSOE_API_KEY")
     if attempt < 1 or not token:
         raise ValueError("Provide a positive capture number and ENTSOE_API_KEY")
-    pending, _, _ = captures(root, attempt-1)
+    pending, _, _ = captures(root, attempt-1, tasks=tasks, spec=spec)
     if pending:
         folder = root/f"capture-{attempt:02}"
         folder.mkdir(parents=True, exist_ok=False)
-        report = _capture_zonal_documents(pending.items(), folder, dict(metadata(), files={}), token)
+        report = _capture_zonal_documents(pending.items(), folder, dict(metadata() if spec is None else spec,
+                                                                       files={}), token)
         for key, entry in report["files"].items():
             print(key, entry.get("issue", entry.get("native_resolutions")), entry.get("reasons", ""))
 

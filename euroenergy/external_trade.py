@@ -21,7 +21,7 @@ def national(pair):
     return tuple(z.split("-")[0] for z in pair)
 
 
-def perimeter(trade, included, minutes):
+def perimeter(trade, included, minutes, *, timeline=CLOCK):
     """Retain the reporter sign. Check every crossing, including partners absent from the model."""
     edges = {(a, b) for a, b in trade if a in included and b not in included}
     if edges != {national(p) for p in BORDERS}:
@@ -29,8 +29,8 @@ def perimeter(trade, included, minutes):
     records, values = {}, {}
     for pair in BORDERS:
         a, b = national(pair)
-        incoming = trade[a, b].loc[CLOCK]
-        if not incoming.index.equals(CLOCK) or not np.isfinite(incoming).all():
+        incoming = trade[a, b].loc[timeline]
+        if not incoming.index.equals(timeline) or not np.isfinite(incoming).all():
             raise ValueError("Missing or repeated external commercial values")
         details = {"reporter": a, "partner": b, "native_minutes": minutes[a],
                    "normalized_mw_sha256": api._values_digest(incoming),
@@ -38,8 +38,8 @@ def perimeter(trade, included, minutes):
                    "import_mwh": float(incoming.clip(lower=0.).sum()/4),
                    "export_mwh": float(-incoming.clip(upper=0.).sum()/4)}
         if (b, a) in trade:
-            opposite = trade[b, a].loc[CLOCK]
-            if not opposite.index.equals(CLOCK) or not np.allclose(incoming, -opposite, rtol=0, atol=1e-6):
+            opposite = trade[b, a].loc[timeline]
+            if not opposite.index.equals(timeline) or not np.allclose(incoming, -opposite, rtol=0, atol=1e-6):
                 raise ValueError("External trade reporters disagree")
             details["reciprocal_reporter"] = b
         records["--".join(pair)] = details
@@ -93,6 +93,27 @@ def commercial(data, reference, archive):
                     "links": records}
 
 
+def checked_direction(folder, entry, query, a, b, kind, timeline):
+    key = f"{kind}-{a}-to-{b}"
+    raw = api._checked_xml(folder, key, query, entry)
+    if (len(entry["native_resolutions"]) != 1 or entry["native_resolutions"][0] not in api.NATIVE
+            or api._utc(entry["retrieved_utc"]) < timeline[-1]+api.STEP
+            or not entry["document_id"] or not entry["revision"]):
+        raise ValueError("Invalid external receipt or native clock")
+    minutes = api.NATIVE[entry["native_resolutions"][0]]
+    observed = balkan.direction(raw, a, b, kind, minutes, clock=timeline)
+    if observed.empty or observed.lt(0.).any() or not np.isfinite(observed).all():
+        raise ValueError("Invalid directional schedule or meter")
+    native = observed.reindex(timeline[::minutes//15])
+    quarters = pd.Series(np.repeat(native.to_numpy(), minutes//15), index=timeline)
+    if max(api._utc(entry[k]) for k in ("created_utc", "requested_utc")) > api._utc(entry["retrieved_utc"]):
+        raise ValueError("External source time mismatch")
+    return quarters, {**entry, "receipt_sha256": _sha256(folder/"source-receipt.json"),
+                      "native_intervals": int(native.count()), "native_minutes": minutes,
+                      "missing_utc": api._spans(timeline[quarters.isna()]),
+                      "normalized_mw_sha256": api._values_digest(observed)}
+
+
 def validation(data, attempts):
     """Read only for diagnostics after clearing. Keep missing reported directions missing."""
     pending, docs, failures = captures(data/ROOT, attempts)
@@ -116,25 +137,11 @@ def validation(data, attempts):
                 else:
                     folder, entry = old_folder, old["files"][key]
                     query = balkan.requests()[key]
-                raw = api._checked_xml(folder, key, query, entry)
-                if (len(entry["native_resolutions"]) != 1 or api._utc(entry["retrieved_utc"]) < CLOCK[-1]+api.STEP
-                        or not entry["document_id"] or not entry["revision"]):
-                    raise ValueError("Invalid external receipt or native clock")
-                minutes = api.NATIVE[entry["native_resolutions"][0]]
-                observed = balkan.direction(raw, a, b, kind, minutes)
-                if observed.empty or observed.lt(0.).any() or not np.isfinite(observed).all():
-                    raise ValueError("Invalid directional schedule or meter")
-                native = observed.reindex(CLOCK[::minutes//15])
-                quarters = pd.Series(np.repeat(native.to_numpy(), minutes//15), index=CLOCK)
-                missing = api._spans(CLOCK[quarters.isna()])
+                quarters, rows[key] = checked_direction(folder, entry, query, a, b, kind, CLOCK)
+                missing = rows[key]["missing_utc"]
                 if missing and not (kind == "A09" and pair == ("BG", "TR")
                                     and missing == [["2026-03-26T23:00:00+00:00", "2026-03-27T23:00:00+00:00"]]):
                     raise ValueError(f"Unreviewed source gap for {key}")
-                if max(api._utc(entry[k]) for k in ("created_utc", "requested_utc")) > api._utc(entry["retrieved_utc"]):
-                    raise ValueError("External source time mismatch")
-                rows[key] = {**entry, "receipt_sha256": _sha256(folder/"source-receipt.json"),
-                             "native_intervals": int(native.count()), "native_minutes": minutes,
-                             "missing_utc": missing, "normalized_mw_sha256": api._values_digest(observed)}
                 parts.append(quarters)
             net[kind, pair] = parts[1]-parts[0]
     return net, {"source": balkan.API_URL, "terms": balkan.header()["terms"], "usage": "validation_only",

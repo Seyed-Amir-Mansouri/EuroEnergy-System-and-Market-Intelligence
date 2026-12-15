@@ -33,7 +33,7 @@ FOREIGN = {"Austria": "AT", "France": "FR", "Greece": "GR", "Slovenia": "SI", "S
            "Montenegro": "ME", "Malta": "MT", "Corsica": "Corsica"}
 
 
-MONTH_FOLDERS = {3: "march-2026", 5: "may-2026", 6: "june-2026", 7: "july-2026", 8: "august-2026",
+MONTH_FOLDERS = {1: "january-2026", 3: "march-2026", 5: "may-2026", 6: "june-2026", 7: "july-2026", 8: "august-2026",
                  9: "september-2026", 10: "october-2026", 11: "november-2026"}
 
 

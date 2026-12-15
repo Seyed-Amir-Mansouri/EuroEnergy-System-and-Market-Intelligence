@@ -14,8 +14,8 @@ from euroenergy.settlement import acquire_settlement
 from euroenergy.zonal_inputs import acquire_zonal_archive
 
 
-def acquire_terna(data):
-    for period in read_italian_plan()["windows"].values():
+def acquire_terna(data, *, plan=None):
+    for period in (read_italian_plan() if plan is None else plan)["windows"].values():
         clock = pd.date_range(period["calibration_start"], period["end_exclusive"], freq="15min", inclusive="left")
         for month in terna._months(clock):
             terna.acquire(data/"raw/terna", month, datasets=["TotalLoad", "MarketLoad",
@@ -25,8 +25,12 @@ def acquire_terna(data):
 def acquire_nordic(data):
     if list(may_inputs()[0]["windows"]) != ["may"]:
         raise ValueError("Unexpected validated window")
-    registry = data/"local"/STUDY/"may"
-    base = data/"raw/nordic-independent/may"
+    acquire_nordic_window(data, STUDY, "may")
+
+
+def acquire_nordic_window(data, study, window):
+    registry = data/"local"/study/window
+    base = data/"raw/nordic-independent"/window
     for zone, folder, acquire in (("SE", "se", acquire_settlement), ("DK", "dk", acquire_settlement),
                                   ("NO", "no-esett", acquire_settlement), ("NO", "no", acquire_zonal_archive)):
         if not (base/folder).exists():

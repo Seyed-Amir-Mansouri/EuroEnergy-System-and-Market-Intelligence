@@ -32,9 +32,14 @@ def missing(raw, key, clock):
     return _spans(covered.index[covered == 0])
 
 
-def inspect(data, report):
-    plan = read_italian_plan()
-    if report["plan_sha256"] != PIN or set(report["windows"]) != set(plan["windows"]):
+def inspect(data, report, *, external=False):
+    if external:
+        from euroenergy.external_validation_plan import ARCHIVE as archive, PIN as pin, read_external_plan
+
+        plan = read_external_plan()
+    else:
+        plan, pin, archive = read_italian_plan(), PIN, ARCHIVE
+    if report["plan_sha256"] != pin or set(report["windows"]) != set(plan["windows"]):
         raise ValueError("Different plan or missing study")
     issues, complete, restored = {}, {}, {}
     for name, window in report["windows"].items():
@@ -53,7 +58,7 @@ def inspect(data, report):
                     continue
                 issue = {"issue": record["issue"], "request": record["request"], "attempts": record["attempts"]}
                 if "sha256" in row:
-                    path = data/ARCHIVE/row["capture"]/f"{name}-{key}.xml"
+                    path = data/archive/row["capture"]/f"{name}-{key}.xml"
                     if _sha256(path) != row["sha256"]:
                         raise ValueError("Changed source for a blocked document")
                     issue["missing_utc"] = missing(path.read_bytes(), key, clock)
@@ -62,16 +67,16 @@ def inspect(data, report):
             complete[name] = window
     if report["requests"] != 108 or report["verified"] != 108-len(issues):
         raise ValueError("Delivery coverage totals do not reconcile")
-    coverage = {"schema_version": 1, "plan_sha256": PIN, "forecast_eligible": False, "periods": plan["windows"],
+    coverage = {"schema_version": 1, "plan_sha256": pin, "forecast_eligible": False, "periods": plan["windows"],
                 "requests": report["requests"], "verified": report["verified"], "verified_windows": list(complete),
                 "issues": issues, "recovered": restored}
     return complete, coverage
 
 
-def run(output, *, data=Path("data"), attempts=2):
+def run(output, *, data=Path("data"), attempts=2, external=False):
     # Rebuild from receipts. No document is refreshed during the check.
-    report = audit(data, attempts=attempts, italian=True)
-    complete, summary = inspect(data, report)
+    report = audit(data, attempts=attempts, italian=not external, external=external)
+    complete, summary = inspect(data, report, external=external)
     output.mkdir(parents=True, exist_ok=False)
     for name, window in complete.items():
         subset = dict(report, windows={name: window}, requests=54, verified=54)
@@ -86,4 +91,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--attempts", type=int, default=2)
+    parser.add_argument("--external", action="store_true")
     run(**vars(parser.parse_args()))
