@@ -42,55 +42,68 @@ def observations(root):
     return generation, load
 
 
-def allocate(code, actual, reference, *, independent_peaks=False):
+def allocate(code, actual, reference, *, independent_peaks=False, full=FULL):
     """Use a prior week for dispatchable peaks. Keep realized variable series conditional."""
-    if (not actual.index.equals(FULL) or not reference.index.equals(CLOCK)
+    study = full[672:]
+    if (len(full) != 1344 or not full.equals(pd.date_range(full[0], periods=1344, freq="15min", tz="UTC"))
+            or not actual.index.equals(full) or not reference.index.equals(study)
             or not set(actual).issubset(reference) or actual.columns.has_duplicates or reference.columns.has_duplicates):
         raise ValueError("Unexpected calibration window or offer inventory")
     if PRODUCTION[code] in AS_OBSERVED:
         if independent_peaks:
             raise ValueError("Realized production cannot be used as dispatchable capacity")
-        values = actual.loc[CLOCK]
+        values = actual.loc[study]
         if values.isna().any().any():
             raise ValueError("Missing conditional production")
         result = values.reindex(columns=reference.columns, fill_value=0.)
     else:
-        prior = actual.loc[FULL[:672]]
+        prior = actual.loc[full[:672]]
         if prior.isna().any().any():
             raise ValueError("Missing calibration data for dispatchable generation")
         peaks = prior.max().reindex(reference.columns, fill_value=0.)
         if peaks.sum() <= 0 or not np.isfinite(peaks).all() or peaks.min() < 0:
             raise ValueError("No valid preceding-week generation for this technology")
         if independent_peaks:
-            result = pd.DataFrame(np.tile(1.1*peaks, (len(CLOCK), 1)), index=CLOCK, columns=reference.columns)
+            result = pd.DataFrame(np.tile(1.1*peaks, (len(study), 1)), index=study, columns=reference.columns)
         else:
             result = pd.DataFrame(np.outer(reference.sum(axis=1), peaks/peaks.sum()),
-                                  index=CLOCK, columns=reference.columns)
+                                  index=study, columns=reference.columns)
     if (not np.isfinite(result).all().all() or result.min().min() < 0 or
             not independent_peaks and not np.allclose(result.sum(axis=1), reference.sum(axis=1), rtol=0, atol=TOL)):
         raise ValueError("Invalid Italian availability or changed national series")
     return result
 
 
-def variants(market, generation, load):
+def variants(market, generation, load, *, validation_clock=None):
     demand, offers, available, borders, lower, upper = market
     zones = list(ZONES)
-    if (set(offers.fuel[offers.country.eq("IT")]) != set(PRODUCTION.values())
-            or not available.columns.equals(offers.index) or not load.index.equals(FULL)
-            or set(load) != set(zones) or not generation.index.equals(FULL)
+    full = FULL if validation_clock is None else validation_clock
+    clock = full[672:]
+    codes = set(generation.columns.get_level_values(1))
+    expected = {k: v for k, v in PRODUCTION.items() if validation_clock is None or k in codes}
+    if (set(offers.fuel[offers.country.eq("IT")]) != set(expected.values())
+            or not available.columns.equals(offers.index) or not load.index.equals(full)
+            or not demand.index.equals(clock) or not available.index.equals(clock)
+            or set(load) != set(zones) or not generation.index.equals(full)
+            or any(k.endswith("-out") for k in codes)
             or not np.isfinite(load).all().all() or load.min().min() <= 0
-            or not np.allclose(demand[zones].sum(axis=1), load.loc[CLOCK].sum(axis=1), rtol=0, atol=TOL)):
+            or validation_clock is None and not np.allclose(demand[zones].sum(axis=1), load.loc[clock].sum(axis=1),
+                                                             rtol=0, atol=TOL)):
         raise ValueError("Inconsistent Italian market coverage or national demand")
     measured = demand.copy()
-    measured[zones] = load.loc[CLOCK, zones]
+    measured[zones] = load.loc[clock, zones]
+    if validation_clock is not None:
+        measured[zones] = measured[zones].div(measured[zones].sum(axis=1), axis=0).mul(demand[zones].sum(axis=1), axis=0)
+        if not np.allclose(measured[zones].sum(axis=1), demand[zones].sum(axis=1), rtol=0, atol=TOL):
+            raise ValueError("Changed national demand during independent allocation")
     charged = measured.copy()
-    for psr in CHARGE:
+    for psr in CHARGE if validation_clock is None else ():
         usage = generation.xs(psr+"-load", level=1, axis=1)
         if not set(usage).issubset(zones) or not np.isfinite(usage).all().all() or usage.min().min() < 0:
             raise ValueError("Invalid storage charging")
         charged[zones] += usage.loc[CLOCK].reindex(columns=zones, fill_value=0.)
     variable, geography, peaks = [available.copy() for _ in range(3)]
-    for code, fuel in PRODUCTION.items():
+    for code, fuel in expected.items():
         local = offers.loc[offers.country.eq("IT") & offers.fuel.eq(fuel)]
         if (local.area.duplicated().any() or local.price.nunique() != 1
                 or not local.index.equals(pd.Index(local.area+"/"+fuel)) or not set(local.area).issubset(zones)):
@@ -101,13 +114,18 @@ def variants(market, generation, load):
             continue
         base = available[local.index].set_axis(local.area, axis=1)
         actual = generation.xs(code, level=1, axis=1)
-        redistributed = allocate(code, actual, base)
+        redistributed = allocate(code, actual, base, full=full)
         geography[local.index] = redistributed.to_numpy()
+        if validation_clock is not None:
+            continue
         if fuel in AS_OBSERVED:
             variable[local.index] = redistributed.to_numpy()
             peaks[local.index] = redistributed.to_numpy()
         else:
             peaks[local.index] = allocate(code, actual, base, independent_peaks=True).to_numpy()
+    if validation_clock is not None:
+        return {"reference": market, "geography": (demand, offers, geography, borders, lower, upper),
+                "combined": (measured, offers, geography, borders, lower, upper)}
     models = [(demand, available), (measured, available), (demand, variable), (demand, geography),
               (measured, geography), (measured, peaks), (charged, peaks)]
     return {key: (d, offers, a, borders, lower, upper) for key, (d, a) in zip(CASES, models, strict=True)}
@@ -115,6 +133,7 @@ def variants(market, generation, load):
 
 def zonal_scores(dispatch, actual):
     """Exclude missing cells. Only inactive paired storage directions are inferred as zero."""
+    keep = pd.Series(True, index=actual.index)
     result = {}
     for kind, conditional in (("conditional", True), ("dispatchable", False)):
         columns = [(zone, code) for zone, code in actual if code in PRODUCTION
@@ -123,24 +142,24 @@ def zonal_scores(dispatch, actual):
         model = dispatch[[z+"/"+PRODUCTION[k] for z, k in columns]].set_axis(observed.columns, axis=1)
         if not model.index.equals(observed.index) or not np.isfinite(model).all().all():
             raise ValueError("Unmatched Italian dispatch or clock")
-        result[kind] = _metrics(model, observed, KEEP)
+        result[kind] = _metrics(model, observed, keep)
         result[kind]["by_psr"] = {
-            k: _metrics(model, observed.loc[:, observed.columns.get_level_values(1) == k], KEEP)
+            k: _metrics(model, observed.loc[:, observed.columns.get_level_values(1) == k], keep)
             for k in sorted({k for _, k in columns})}
     return result
 
 
-def evaluate(solution, model, obs, actual, pairs):
+def evaluate(solution, model, obs, actual, pairs, *, clock=CLOCK):
     demand, offers, available, *_ = model
-    checks = audit(solution, model, available)
-    aggregate = score(solution, offers, obs, available)
+    checks = audit(solution, model, available, clock=clock)
+    aggregate = score(solution, offers, obs, available, clock=clock)
     metrics = {k: checks[k] for k in ("max_balance_difference_mw", "unserved_mwh", "artificial_supply_mwh",
                                       "artificial_absorption_mwh")}
     metrics.update({k: aggregate[k] for k in ("price_eur_per_mwh", "spread_eur_per_mwh", "generation", "free_exchanges")})
     sim = solution["balance"].pivot(index="utc_start", columns="area", values="simulated_price_eur_per_mwh")
     zones = list(ZONES)
-    local = _price_metrics(obs[0][zones], sim[zones], pairs, KEEP)
-    local.update(zonal_scores(solution["dispatch"], actual.loc[CLOCK]))
+    local = _price_metrics(obs[0][zones], sim[zones], pairs, pd.Series(True, index=clock))
+    local.update(zonal_scores(solution["dispatch"], actual.loc[clock]))
     local["demand_mwh"] = float(demand[zones].to_numpy().sum()/4)
     local["dispatchable_ceiling_mw"] = float(
         available.loc[:, offers.country.eq("IT") & ~offers.fuel.isin(AS_OBSERVED)].sum(axis=1).mean())

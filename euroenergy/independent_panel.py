@@ -196,6 +196,11 @@ def select_panel(timeline, start):
     routing = routing_plan.read_routing_plan()
     if any(pd.Timestamp(w["start"]) == start for w in routing["windows"].values()):
         return _select_window(routing, timeline, start), routing_plan.load_routing_panel
+    if start == pd.Timestamp("2026-05-18T00:00Z"):
+        from euroenergy.italian_validation_plan import may_inputs
+
+        plan, loader, _ = may_inputs()
+        return _select_window(plan, timeline, start), loader
     return _select_window(read_plan(PLAN), timeline, start), load_panel
 
 

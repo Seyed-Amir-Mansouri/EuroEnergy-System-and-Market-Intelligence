@@ -15,6 +15,10 @@ from euroenergy.validation_plan import read_plan
 
 
 def _study(window):
+    if window == "may":
+        from euroenergy.italian_validation_plan import INVENTORY as MAY_INVENTORY, PLAN as MAY_PLAN, STUDY, may_inputs
+
+        return may_inputs()[0], MAY_PLAN, MAY_INVENTORY, STUDY
     if window in ("june", "september"):
         from euroenergy import routing_plan
 
@@ -87,7 +91,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data"))
     parser.add_argument("--output", type=Path, default=Path("outputs/data-foundation/independent-2026"))
-    parser.add_argument("--window", choices=("july", "november", "august", "october", "june", "september"),
+    parser.add_argument("--window", choices=("july", "november", "august", "october", "june", "september", "may"),
                         required=True)
     parser.add_argument("--case", choices=("national-eur", "joint", "sweden-italy", "compare"), required=True)
     parser.add_argument("--score-only", action="store_true", help="Resume at scoring after a completed solve")

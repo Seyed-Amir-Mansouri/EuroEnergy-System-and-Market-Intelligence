@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+  "forecast_eligible": false,
+  "validation_sha256": [
+    "3b3e693641f9933e4a8fa66a12dda6d535fb93bc507de86bede8edb03a580243",
+    "c58aa7eed4e43bf4e1394900029bb09a79ef160f7b1a660bbe2d00d741dc95f8"
+  ],
+  "identical_market_csv": 9,
+  "identical_grid_csv": 6,
+  "rechecked_per_run": {
+    "price": 76608,
+    "spread": 34272,
+    "schedule": 14112,
+    "meter": 14112
+  },
+  "seconds": [
+    {
+      "reference": {
+        "market": 9.328913000004832,
+        "grid": 171.97127019999607
+      },
+      "geography": {
+        "market": 10.420113300002413,
+        "grid": 172.97075339998992
+      },
+      "combined": {
+        "market": 10.627907599991886,
+        "grid": 174.21332589999656
+      }
+    },
+    {
+      "reference": {
+        "market": 8.699825400006375,
+        "grid": 173.33493270000326
+      },
+      "geography": {
+        "market": 10.390509199991357,
+        "grid": 172.3006333999947
+      },
+      "combined": {
+        "market": 10.232731800002512,
+        "grid": 172.2569313999993
+      }
+    }
+  ],
+  "energy_by_area": {
+    "reference": {
+      "unserved_mwh": {
+        "CH": {
+          "quarters": 99,
+          "mwh": 22525.18250000001
+        },
+        "IE": {
+          "quarters": 346,
+          "mwh": 30588.24999999999
+        },
+        "MD": {
+          "quarters": 244,
+          "mwh": 2060.7999999999997
+        },
+        "ME": {
+          "quarters": 80,
+          "mwh": 823.8999999999996
+        },
+        "XK": {
+          "quarters": 672,
+          "mwh": 53561.84
+        }
+      },
+      "artificial_supply_mwh": {},
+      "artificial_absorption_mwh": {
+        "MK": {
+          "quarters": 4,
+          "mwh": 24.90000000000001
+        }
+      }
+    },
+    "geography": {
+      "unserved_mwh": {
+        "CH": {
+          "quarters": 99,
+          "mwh": 22525.18250000001
+        },
+        "IE": {
+          "quarters": 346,
+          "mwh": 30588.24999999999
+        },
+        "MD": {
+          "quarters": 244,
+          "mwh": 2060.7999999999997
+        },
+        "ME": {
+          "quarters": 80,
+          "mwh": 823.8999999999996
+        },
+        "XK": {
+          "quarters": 672,
+          "mwh": 53561.84
+        }
+      },
+      "artificial_supply_mwh": {},
+      "artificial_absorption_mwh": {
+        "MK": {
+          "quarters": 4,
+          "mwh": 24.90000000000001
+        }
+      }
+    },
+    "combined": {
+      "unserved_mwh": {
+        "CH": {
+          "quarters": 99,
+          "mwh": 22525.18250000001
+        },
+        "IE": {
+          "quarters": 346,
+          "mwh": 30588.24999999999
+        },
+        "MD": {
+          "quarters": 244,
+          "mwh": 2060.7999999999997
+        },
+        "ME": {
+          "quarters": 80,
+          "mwh": 823.8999999999996
+        },
+        "XK": {
+          "quarters": 672,
+          "mwh": 53561.84
+        }
+      },
+      "artificial_supply_mwh": {},
+      "artificial_absorption_mwh": {
+        "MK": {
+          "quarters": 4,
+          "mwh": 24.90000000000001
+        }
+      }
+    }
+  },
+  "decision": {
+    "geography": {
+      "guardrail_changes": {
+        "price_eur_per_mwh": -0.5494141604010068,
+        "unserved_mwh": 0.0,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0
+      },
+      "guardrails_pass": true,
+      "primary_improved": true
+    },
+    "combined": {
+      "guardrail_changes": {
+        "price_eur_per_mwh": -0.42853696741855174,
+        "unserved_mwh": 0.0,
+        "artificial_supply_mwh": 0.0,
+        "artificial_absorption_mwh": 0.0,
+        "regional_artificial_mwh": 0.0,
+        "regional_unserved_mwh": 0.0
+      },
+      "guardrails_pass": true,
+      "primary_improved": true
+    },
+    "both_weeks_verified": false
+  }
+}

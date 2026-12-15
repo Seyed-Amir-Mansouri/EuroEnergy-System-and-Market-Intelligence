@@ -83,6 +83,25 @@ def test_cases_change_only_declared_inputs_without_mutating_reference():
         variants(market, actual, load)
 
 
+def test_independent_inputs_conserve_demand_and_ignore_evaluation_dispatch():
+    market, actual, load = inputs()
+    full = pd.date_range("2026-05-11", periods=1344, freq="15min", tz="UTC")
+    study = full[672:]
+    market = tuple(frame.set_axis(study) if i in (0, 2, 4, 5) else frame for i, frame in enumerate(market))
+    actual, load = actual.set_axis(full), load.set_axis(full)*1.5
+    actual.loc[study, ("IT-North", "B04")] = 9000.
+    cases = variants(market, actual, load, validation_clock=full)
+    assert list(cases) == ["reference", "geography", "combined"]
+    assert np.allclose(cases["combined"][0].sum(axis=1), market[0].sum(axis=1))
+    assert np.allclose(cases["combined"][0]["IT-North"], 11.)
+    assert cases["geography"][0].equals(market[0])
+    assert cases["geography"][2]["IT-North/Fossil gas"].eq(15.).all()
+    assert cases["geography"][2].equals(cases["combined"][2])
+    actual.loc[full[0], ("IT-North", "B04")] = np.nan
+    with pytest.raises(ValueError, match="calibration"):
+        variants(market, actual, load, validation_clock=full)
+
+
 def test_missing_outcomes_excluded_and_conditional_scores_separate():
     market, actual, _ = inputs()
     actual.loc[CLOCK[:4], ("IT-South", "B17")] = np.nan

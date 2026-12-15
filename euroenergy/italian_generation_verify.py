@@ -38,8 +38,8 @@ def repeated(first, second):
     return times
 
 
-def verify_errors(expected, actual, model, pairs):
-    if (not actual.index.equals(CLOCK) or not model.index.equals(CLOCK)
+def verify_errors(expected, actual, model, pairs, *, clock=CLOCK):
+    if (not actual.index.equals(clock) or not model.index.equals(clock)
             or set(actual) != set(pairs) or set(model) != set(pairs)):
         raise ValueError("Different metered geography or time axis")
     errors = []
@@ -47,13 +47,37 @@ def verify_errors(expected, actual, model, pairs):
         delta = model[pair].to_numpy()-actual[pair].to_numpy()
         errors.append(delta)
         stats = expected["by_cut"]["--".join(pair)]
-        if (stats["count"] != len(CLOCK) or not np.isfinite(delta).all() or not np.allclose(
+        if (stats["count"] != len(clock) or not np.isfinite(delta).all() or not np.allclose(
                 [np.abs(delta).mean(), delta.mean(), np.sqrt(np.mean(delta**2))],
                 [stats["mae"], stats["bias"], stats["rmse"]], atol=1e-6, rtol=0)):
             raise ValueError("Different signed Italian error statistics")
     if (expected["count"] != np.size(errors)
             or abs(np.abs(errors).mean()-expected["mae_mw"]) > 1e-6):
         raise ValueError("Different pooled Italian score")
+
+
+def verify_grid_exports(grid, market, checks, observations, pairs, clock):
+    files = {}
+    for name in ("flows", "diagnostics"):
+        path = grid/(name+".csv")
+        if _sha256(path) != checks[name+"_sha256"]:
+            raise ValueError("Changed Italian grid export")
+        files[name] = pd.read_csv(path, parse_dates=["utc_start"], index_col="utc_start")
+    flows, diagnostics = files["flows"], files["diagnostics"]
+    if (list(flows) != list(map(str, pairs)) or not diagnostics.index.equals(clock)
+            or not np.isfinite(diagnostics).all().all() or diagnostics.residual_mw.max() > 1e-4
+            or diagnostics.net_deviation_mw.max() > 1e-4):
+        raise ValueError("Unexpected Italian grid diagnostics")
+    for name, field in (("redispatch_mw", "redispatch_up_plus_down_mwh"), ("artificial_mw", "artificial_mwh"),
+                        ("unserved_mw", "unserved_mwh"), ("rerouted_border_mw", "rerouted_border_mwh")):
+        if abs(diagnostics[name].sum()/4-checks[field]) > 1e-5:
+            raise ValueError("Different Italian grid energy totals")
+    flows.columns = pd.MultiIndex.from_tuples(pairs)
+    transfers = pd.read_csv(market/"transfers.csv", parse_dates=["utc_start"], index_col="utc_start")
+    signed = pd.DataFrame({(a, b): transfers[a+"--"+b] if a+"--"+b in transfers else -transfers[b+"--"+a]
+                           for a, b in pairs})
+    verify_errors(checks["metered_flow_mw"], observations["PhysInternalFlow"], flows, pairs, clock=clock)
+    verify_errors(checks["internal_schedule_mw"], observations["SchedInternalExchg"], signed, pairs, clock=clock)
 
 
 def verify(first, second, grid, data=Path("data")):
@@ -73,28 +97,7 @@ def verify(first, second, grid, data=Path("data")):
     for key, entry in report["cases"].items():
         if {k: v for k, v in entry.items() if k != "grid"} != original["cases"][key]:
             raise ValueError("Changes to market metrics after clearing")
-        checks = entry["grid"]
-        files = {}
-        for name in ("flows", "diagnostics"):
-            path = grid/key/(name+".csv")
-            if _sha256(path) != checks[name+"_sha256"]:
-                raise ValueError("Changed Italian grid export")
-            files[name] = pd.read_csv(path, parse_dates=["utc_start"], index_col="utc_start")
-        flows, diagnostics = files["flows"], files["diagnostics"]
-        if (list(flows) != list(map(str, pairs)) or not diagnostics.index.equals(CLOCK)
-                or not np.isfinite(diagnostics).all().all() or diagnostics.residual_mw.max() > 1e-4
-                or diagnostics.net_deviation_mw.max() > 1e-4):
-            raise ValueError("Unexpected Italian grid diagnostics")
-        for name, field in (("redispatch_mw", "redispatch_up_plus_down_mwh"), ("artificial_mw", "artificial_mwh"),
-                            ("unserved_mw", "unserved_mwh"), ("rerouted_border_mw", "rerouted_border_mwh")):
-            if abs(diagnostics[name].sum()/4-checks[field]) > 1e-5:
-                raise ValueError("Different Italian grid energy totals")
-        flows.columns = pd.MultiIndex.from_tuples(pairs)
-        transfers = pd.read_csv(first/key/"transfers.csv", parse_dates=["utc_start"], index_col="utc_start")
-        signed = pd.DataFrame({(a, b): transfers[a+"--"+b] if a+"--"+b in transfers else -transfers[b+"--"+a]
-                               for a, b in pairs})
-        verify_errors(checks["metered_flow_mw"], observations["PhysInternalFlow"], flows, pairs)
-        verify_errors(checks["internal_schedule_mw"], observations["SchedInternalExchg"], signed, pairs)
+        verify_grid_exports(grid/key, first/key, entry["grid"], observations, pairs, CLOCK)
     print(f"{len(CASES)*len(TABLES)} identical market files")
     print(f"{len(CASES)*len(pairs)*len(CLOCK)} schedule and as many physical flow observations")
     print(f"Market runtimes in seconds {times}")

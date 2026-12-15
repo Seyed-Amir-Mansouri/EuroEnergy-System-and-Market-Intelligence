@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "6f778abf4bdb6680fe0fe684fc0f4bd5f637be2eab223f0894d7356eff1a0e7b",
+  "forecast_eligible": false,
+  "late_november": {
+    "window": {
+      "role": "independent",
+      "calibration_start": "2026-11-16T00:00Z",
+      "start": "2026-11-23T00:00Z",
+      "end_exclusive": "2026-11-30T00:00Z"
+    },
+    "manifest_sha256": "8056a69a86b1ea327d0b9e08dde3107c5af64bec928d750d1eb8adcf155e6954",
+    "status": {
+      "unavailable": 4,
+      "available": 73
+    },
+    "unavailable": [
+      {
+        "source_id": "cbet/AL.json",
+        "dataset": "reported_net_commercial_import",
+        "url": "https://api.energy-charts.info/cbet",
+        "parameters": {
+          "start": "2026-11-16T00:00Z",
+          "end": "2026-11-30T00:00Z",
+          "country": "al"
+        },
+        "unit": "GW",
+        "status": "unavailable",
+        "geography": "AL",
+        "issue": "HTTP 400"
+      },
+      {
+        "source_id": "public_power/AL.json",
+        "dataset": "country_demand_and_generation",
+        "url": "https://api.energy-charts.info/public_power",
+        "parameters": {
+          "start": "2026-11-16T00:00Z",
+          "end": "2026-11-30T00:00Z",
+          "country": "al"
+        },
+        "unit": "MW",
+        "status": "unavailable",
+        "geography": "AL",
+        "issue": "HTTP 400"
+      },
+      {
+        "source_id": "public_power/DK.json",
+        "dataset": "country_demand_and_generation",
+        "url": "https://api.energy-charts.info/public_power",
+        "parameters": {
+          "start": "2026-11-16T00:00Z",
+          "end": "2026-11-30T00:00Z",
+          "country": "dk"
+        },
+        "unit": "MW",
+        "status": "unavailable",
+        "geography": "DK",
+        "issue": "HTTP 404"
+      },
+      {
+        "source_id": "public_power/UA.json",
+        "dataset": "country_demand_and_generation",
+        "url": "https://api.energy-charts.info/public_power",
+        "parameters": {
+          "start": "2026-11-16T00:00Z",
+          "end": "2026-11-30T00:00Z",
+          "country": "ua"
+        },
+        "unit": "MW",
+        "status": "unavailable",
+        "geography": "UA",
+        "issue": "HTTP 404"
+      }
+    ],
+    "unit": "MW",
+    "public_power_load_gaps": {
+      "IE": {
+        "sha256": "44e9783d719fc6493be8f0ee7282b43b5c952d718d56c2dbe11a169526488e94",
+        "native_minutes": 30,
+        "missing_utc": [
+          [
+            "2026-11-17T10:00:00+00:00",
+            "2026-11-17T11:00:00+00:00"
+          ]
+        ],
+        "missing_calibration_quarters": 4,
+        "missing_replay_quarters": 0,
+        "interpolable_quarters": 4,
+        "remaining_missing_utc": []
+      },
+      "MD": {
+        "sha256": "b0ce96f933d0aa4e5be792a64eb4ed6f7e8ceffc37a4615a2bd3fe995e7e7e16",
+        "native_minutes": 60,
+        "missing_utc": [
+          [
+            "2026-11-29T10:00:00+00:00",
+            "2026-11-29T14:00:00+00:00"
+          ]
+        ],
+        "missing_calibration_quarters": 0,
+        "missing_replay_quarters": 16,
+        "interpolable_quarters": 0,
+        "remaining_missing_utc": [
+          [
+            "2026-11-29T10:00:00+00:00",
+            "2026-11-29T14:00:00+00:00"
+          ]
+        ]
+      }
+    },
+    "power_files_with_load": 32
+  }
+}

@@ -85,9 +85,9 @@ def audit(solution, market_inputs, available, *, clock=CLOCK):
     }
 
 
-def score(solution, offers, observations, available):
+def score(solution, offers, observations, available, *, clock=CLOCK):
     prices, pairs, generation, trades = observations
-    keep = pd.Series(True, index=CLOCK)
+    keep = pd.Series(True, index=clock)
     simulated = solution["balance"].pivot(index="utc_start", columns="area", values="simulated_price_eur_per_mwh")
     supplied = solution["dispatch"].T.groupby([offers.country, offers.fuel]).sum().T
     result = _price_metrics(prices, simulated[prices.columns], pairs, keep)

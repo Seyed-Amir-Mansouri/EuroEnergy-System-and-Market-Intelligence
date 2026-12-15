@@ -50,24 +50,25 @@ def network(data, reference, crosswalk, countries, proof):
 def regional_export(folder, model, solution):
     """Keep the original border sign and write only the regional solver's required fields."""
     _, offers, available, borders, lower, upper = model
+    clock = available.index
     folder.mkdir()
     solution["balance"].loc[lambda f: f.area.isin(ZONES)].to_csv(folder/"zonal_clearing.csv", index=False)
     supply = {}
     for key, frame in (("generation_mw", solution["dispatch"]), ("available_mw", available)):
         supply[key] = frame.T.groupby(offers.area).sum().T[list(ZONES)].to_numpy().ravel()
-    generation = pd.DataFrame(supply, index=pd.MultiIndex.from_product([CLOCK, ZONES], names=["utc_start", "area"]))
+    generation = pd.DataFrame(supply, index=pd.MultiIndex.from_product([clock, ZONES], names=["utc_start", "area"]))
     generation.to_csv(folder/"generation_dispatch.csv")
     selected = borders.loc[borders.origin.isin(ZONES) | borders.destination.isin(ZONES)]
     ids = selected.index
     values = {"simulated_exchange_mw": solution["transfers"], "lower_mw": lower, "upper_mw": upper}
     frame = pd.DataFrame({k: v[ids].to_numpy().ravel() for k, v in values.items()},
-                         index=pd.MultiIndex.from_product([CLOCK, ids], names=["utc_start", "border"]))
+                         index=pd.MultiIndex.from_product([clock, ids], names=["utc_start", "border"]))
     frame.join(selected, on="border", validate="many_to_one").to_csv(folder/"border_exchanges.csv")
 
 
-def solve(folder, grid, pairs, scheduled):
-    flows, diagnostics, checks = _flow_run(folder, grid, pairs, CLOCK, True, hvdc=scheduled)
-    if not flows.index.equals(CLOCK) or not np.isfinite(flows).all().all() or len(checks["fixed_hvdc"]) != 2:
+def solve(folder, grid, pairs, scheduled, *, clock=CLOCK):
+    flows, diagnostics, checks = _flow_run(folder, grid, pairs, clock, True, hvdc=scheduled)
+    if not flows.index.equals(clock) or not np.isfinite(flows).all().all() or len(checks["fixed_hvdc"]) != 2:
         raise ValueError("Expected complete metering traces and two modeled HVDC setpoints")
     for name, frame in (("flows", flows), ("diagnostics", diagnostics)):
         path = folder/(name+".csv")

@@ -64,9 +64,13 @@ def _assignments(source, output, windows, basis):
     pd.concat(inputs, ignore_index=True).to_csv(output, mode="x", index=False, lineterminator="\n")
 
 
-def _design(nordic, routing):
-    if nordic and routing:
+def _design(nordic, routing, italian_may=False):
+    if sum((nordic, routing, italian_may)) > 1:
         raise ValueError("Choose only one independent study")
+    if italian_may:
+        from euroenergy.italian_validation_plan import may_inputs
+
+        return may_inputs()
     if routing:
         from euroenergy.routing_plan import PLAN_DIGEST, load_routing_panel, read_routing_plan
 
@@ -76,8 +80,8 @@ def _design(nordic, routing):
     return read_plan(PLAN), load_panel, PLAN_SHA256
 
 
-def prepare(root, output, *, nordic=False, routing=False):
-    plan, loader, plan_hash = _design(nordic, routing)
+def prepare(root, output, *, nordic=False, routing=False, italian_may=False):
+    plan, loader, plan_hash = _design(nordic, routing, italian_may)
     windows = {n: v for n, v in plan["windows"].items() if v["role"] == "independent"}
     output.mkdir(parents=True, exist_ok=False)
     norwegian = root / "raw/pilot-market-geography/norway-march-2026"
@@ -110,8 +114,8 @@ def prepare(root, output, *, nordic=False, routing=False):
     return report
 
 
-def crosswalks(root, output, *, nordic=False, routing=False):
-    plan, _, _ = _design(nordic, routing)
+def crosswalks(root, output, *, nordic=False, routing=False, italian_may=False):
+    plan, _, _ = _design(nordic, routing, italian_may)
     for period, window in plan["windows"].items():
         if window["role"] != "independent":
             continue
@@ -123,11 +127,11 @@ def crosswalks(root, output, *, nordic=False, routing=False):
             )
 
 
-def verify_assignments(root, output, *, nordic=False, routing=False):
+def verify_assignments(root, output, *, nordic=False, routing=False, italian_may=False):
     """Rebuild the four assignments and distinguish evidence from network inference."""
     from euroenergy.italian_replay import italian_grid
 
-    plan, _, digest = _design(nordic, routing)
+    plan, _, digest = _design(nordic, routing, italian_may)
     correction = output / "country-assignments.csv"
     windows = {key: w for key, w in plan["windows"].items() if w["role"] == "independent"}
     registries = [output / w / f"{c}.json" for w in windows for c in COUNTRIES]
@@ -175,19 +179,21 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--nordic", action="store_true", help="Use the frozen August and October plan")
     group.add_argument("--routing", action="store_true", help="Use the frozen June and September plan")
+    group.add_argument("--italian-may", action="store_true", help="Prepare the verified May panel only")
     phase = parser.add_mutually_exclusive_group()
     phase.add_argument("--crosswalks", action="store_true", help="Build crosswalks from previously prepared inputs")
     phase.add_argument("--verify-assignments", type=Path, help="Write an offline assignment audit")
     args = parser.parse_args()
+    options = dict(nordic=args.nordic, routing=args.routing, italian_may=args.italian_may)
     if args.verify_assignments:
-        audit = verify_assignments(args.root, args.output, nordic=args.nordic, routing=args.routing)
+        audit = verify_assignments(args.root, args.output, **options)
         args.verify_assignments.parent.mkdir(exist_ok=True, parents=True)
         with args.verify_assignments.open("x", encoding="utf-8", newline="\n") as file:
             file.write(json.dumps(audit, indent=2, allow_nan=False, sort_keys=True) + "\n")
     elif args.crosswalks:
-        crosswalks(args.root, args.output, nordic=args.nordic, routing=args.routing)
+        crosswalks(args.root, args.output, **options)
     else:
-        audit = prepare(args.root, args.output, nordic=args.nordic, routing=args.routing)
+        audit = prepare(args.root, args.output, **options)
         with (args.output / "registry-check.json").open("x", encoding="utf-8") as file:
             file.write(json.dumps(audit, indent=2, allow_nan=False) + "\n")
         print({name: row["dated_metadata_complete"] for name, row in audit["windows"].items()})

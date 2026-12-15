@@ -29,6 +29,12 @@ FILES = ("balance", "dispatch", "transfers", "net_positions", "projected_flows")
 def _reference_study(window):
     from euroenergy.nordic_plan import NORDIC_SHA256
 
+    if window == "may":
+        from euroenergy.italian_validation_plan import may_inputs
+
+        plan, _, pin = may_inputs()
+        span = plan["windows"][window]
+        return pd.date_range(span["start"], span["end_exclusive"], freq="15min", inclusive="left"), pin
     if window in ("june", "september"):
         from euroenergy.routing_plan import PLAN_DIGEST, read_routing_plan
 
