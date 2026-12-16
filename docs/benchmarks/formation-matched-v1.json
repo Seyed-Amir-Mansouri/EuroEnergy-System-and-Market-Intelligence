@@ -1,0 +1,2089 @@
+{
+  "code_sha256": {
+    "criteria": "243377e1a408e1e939e857dca38aaa8cb8af6c9fdb64fc4d204d8bdde5e8a150",
+    "matched": "d0852233c310a918d6b698fa32eaedabea3f0101ca923cb53b7eed9f83458fef",
+    "native": "e8a096a039b5ee1c12cc74c9e343f9506674e6eb182a17351a69b021ee1d558d",
+    "native_replay": "fd4f24df67ab4be2240fe6a22f77e0dfc08166c1efed7ddb7f882ec92d8beecd",
+    "regression": "3f833972f159ab808911855c385db5acab63d08b12b6ec437cb3d2a5cc889f8d",
+    "scorecard": "7aef85664f53fcca7b6ff79f86ca380cf20e6f3fa45f6fc7b4166c452eb978f8",
+    "shortage": "b925ee88fe5d5c206f8ce3f6e320e9e5b89d4808cf87685ea5510e2b44600eb4"
+  },
+  "decisions": {
+    "eligible_to_score_fresh": false,
+    "fresh_blocks": 0,
+    "historical_review": {
+      "incomplete_utc": [
+        "2026-05-18T00:00:00+00:00",
+        "2026-07-06T00:00:00+00:00",
+        "2026-07-20T00:00:00+00:00",
+        "2026-08-24T00:00:00+00:00",
+        "2026-11-09T00:00:00+00:00"
+      ],
+      "qualified_regions": [],
+      "reason": "missing native observations",
+      "release_authority": false,
+      "status": "inconclusive"
+    },
+    "production": "retain_incumbent",
+    "qualified_regions": [],
+    "reason": "Incomplete native labels, known samples, no winter and unverified independence.",
+    "relative_interval_95": null
+  },
+  "design_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "environment": {
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "python": "3.11.9",
+    "scipy": "1.17.1"
+  },
+  "groups": {
+    "autumn": {
+      "coverage": {
+        "free_exchange": {
+          "expected": 18144,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 18144
+        },
+        "generation": {
+          "expected": 98952,
+          "missing_timestamps": 0,
+          "negative_net": 176,
+          "null_values": 2186,
+          "paired": 96590
+        }
+      },
+      "models": {
+        "candidate": {
+          "dk1_minus_dk2": {
+            "bias": 17.758110119047622,
+            "count": 672,
+            "mae": 29.115491071428572,
+            "pooled_bias": 17.758110119047622,
+            "pooled_mae": 29.115491071428572
+          },
+          "dk2_mae": 161.04611607142857,
+          "exchange_mw": {
+            "bias_mw": -237.6511803775563,
+            "mae_mw": 1227.341885178866
+          },
+          "generation_mw": {
+            "bias_mw": -2.274144867686732,
+            "mae_mw": 559.9504785611701
+          },
+          "physical": {
+            "artificial_absorption_mwh": 873.0000000000001,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 4.001776687800884e-11,
+            "solve_seconds": 7.978960599983111,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 34764.81
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 407,
+              "hits": 1609,
+              "hits_below_penalty": 1609,
+              "misses": 16704,
+              "observed": 18313,
+              "pooled_conditional_bias": -164.9396434227052,
+              "pooled_conditional_mae": 165.342431605963,
+              "pooled_error_share": 0.9176130234128111,
+              "precision": 0.7981150793650794,
+              "predicted": 2016,
+              "recall": 0.0878610822912685
+            },
+            "bias": -119.73014352286967,
+            "count": 25536,
+            "mae": 129.22048813439852,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 28,
+              "observed": 28,
+              "pooled_conditional_bias": 43.34428571428572,
+              "pooled_conditional_mae": 43.34428571428572,
+              "pooled_error_share": 0.0003677948424343563,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -119.73014352286967,
+            "pooled_mae": 129.22048813439852
+          },
+          "spreads": {
+            "bias": 13.503837535014005,
+            "count": 11424,
+            "mae": 28.62277048319328,
+            "pooled_bias": 13.503837535014005,
+            "pooled_mae": 28.62277048319328
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": -26.26814451919833,
+              "observed": 99.46426626549372,
+              "positive_quarters": 672,
+              "profile_mwh": 536427.0,
+              "simulated": 73.19612174629539
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -68.15039207336767,
+              "observed": 153.89045945365643,
+              "positive_quarters": 672,
+              "profile_mwh": 1942111.0,
+              "simulated": 85.74006738028876
+            }
+          },
+          "target_zone_mae": 77.71127976190476
+        },
+        "joint": {
+          "dk1_minus_dk2": {
+            "bias": 17.498392857142854,
+            "count": 672,
+            "mae": 22.06205357142857,
+            "pooled_bias": 17.498392857142854,
+            "pooled_mae": 22.06205357142857
+          },
+          "dk2_mae": 162.2113988095238,
+          "exchange_mw": {
+            "bias_mw": -232.22884090090017,
+            "mae_mw": 1186.8403590165046
+          },
+          "generation_mw": {
+            "bias_mw": 2.8002842066150033,
+            "mae_mw": 555.01973645644
+          },
+          "physical": {
+            "artificial_absorption_mwh": 873.0000000000001,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 4.4565240386873484e-11,
+            "solve_seconds": 7.743173299997579,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 34764.81
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 18313,
+              "observed": 18313,
+              "pooled_conditional_bias": -174.0658859826353,
+              "pooled_conditional_mae": 174.0658859826353,
+              "pooled_error_share": 0.9042042730629882,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -125.0172622963659,
+            "count": 25536,
+            "mae": 138.05550712719298,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 28,
+              "observed": 28,
+              "pooled_conditional_bias": 90.25178571428576,
+              "pooled_conditional_mae": 90.25178571428576,
+              "pooled_error_share": 0.0007168152391212444,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -125.0172622963659,
+            "pooled_mae": 138.05550712719298
+          },
+          "spreads": {
+            "bias": 13.131786589635851,
+            "count": 11424,
+            "mae": 36.93149597338936,
+            "pooled_bias": 13.131786589635851,
+            "pooled_mae": 36.93149597338936
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": -26.327024851470938,
+              "observed": 99.46426626549372,
+              "positive_quarters": 672,
+              "profile_mwh": 536427.0,
+              "simulated": 73.13724141402278
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -68.26168334353709,
+              "observed": 153.89045945365643,
+              "positive_quarters": 672,
+              "profile_mwh": 1942111.0,
+              "simulated": 85.62877611011935
+            }
+          },
+          "target_zone_mae": 77.83032738095237
+        },
+        "national": {
+          "dk1_minus_dk2": {
+            "bias": 9.263273809523811,
+            "count": 672,
+            "mae": 11.394970238095238,
+            "pooled_bias": 9.263273809523811,
+            "pooled_mae": 11.394970238095238
+          },
+          "dk2_mae": 153.9316369047619,
+          "exchange_mw": {
+            "bias_mw": -123.64828593672831,
+            "mae_mw": 1234.1311336647927
+          },
+          "generation_mw": {
+            "bias_mw": -2.3444131823661545,
+            "mae_mw": 563.652762302974
+          },
+          "physical": {
+            "artificial_absorption_mwh": 873.0000000000001,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 4.18367562815547e-11,
+            "solve_seconds": 6.701222100004088,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 34764.81
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 18313,
+              "observed": 18313,
+              "pooled_conditional_bias": -174.90086659749906,
+              "pooled_conditional_mae": 174.90086659749906,
+              "pooled_error_share": 0.8975759485573032,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -122.81206179511277,
+            "count": 25536,
+            "mae": 139.7421369830827,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 28,
+              "observed": 28,
+              "pooled_conditional_bias": 90.43035714285718,
+              "pooled_conditional_mae": 90.43035714285718,
+              "pooled_error_share": 0.0007095647418816842,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -122.81206179511277,
+            "pooled_mae": 139.7421369830827
+          },
+          "spreads": {
+            "bias": 12.287949054621846,
+            "count": 11424,
+            "mae": 35.890659138655465,
+            "pooled_bias": 12.287949054621846,
+            "pooled_mae": 35.890659138655465
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": -26.165660863453923,
+              "observed": 99.46426626549372,
+              "positive_quarters": 672,
+              "profile_mwh": 536427.0,
+              "simulated": 73.2986054020398
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -68.2182048811835,
+              "observed": 153.89045945365643,
+              "positive_quarters": 672,
+              "profile_mwh": 1942111.0,
+              "simulated": 85.67225457247294
+            }
+          },
+          "target_zone_mae": 77.88241071428571
+        }
+      },
+      "samples": {
+        "all": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 129.22048813439852,
+            "joint": 138.05550712719298,
+            "national": 139.7421369830827
+          },
+          "pooled_spread_mae": {
+            "candidate": 28.62277048319328,
+            "joint": 36.93149597338936,
+            "national": 35.890659138655465
+          },
+          "price_mae": {
+            "candidate": 129.22048813439852,
+            "joint": 138.05550712719298,
+            "national": 139.7421369830827
+          },
+          "quarters": 672,
+          "spread_mae": {
+            "candidate": 28.62277048319328,
+            "joint": 36.93149597338936,
+            "national": 35.890659138655465
+          },
+          "weeks_with_observations": 1
+        },
+        "clean": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 130.31338319265146,
+            "joint": 139.0481210691824,
+            "national": 140.7577279874214
+          },
+          "pooled_spread_mae": {
+            "candidate": 28.982068072512025,
+            "joint": 37.57815760266371,
+            "national": 36.41525342212356
+          },
+          "price_mae": {
+            "candidate": 130.31338319265146,
+            "joint": 139.0481210691824,
+            "national": 140.7577279874214
+          },
+          "quarters": 636,
+          "spread_mae": {
+            "candidate": 28.982068072512025,
+            "joint": 37.57815760266371,
+            "national": 36.41525342212356
+          },
+          "weeks_with_observations": 1
+        },
+        "flagged": {
+          "flagged_spreads": [
+            "DK1--DK2",
+            "NO3--NO5"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 109.9126754385965,
+            "joint": 120.5193274853801,
+            "national": 121.80002923976609
+          },
+          "pooled_spread_mae": {
+            "candidate": 22.27517973856209,
+            "joint": 25.507140522875815,
+            "national": 26.62282679738562
+          },
+          "price_mae": {
+            "candidate": 109.9126754385965,
+            "joint": 120.5193274853801,
+            "national": 121.80002923976609
+          },
+          "quarters": 36,
+          "spread_mae": {
+            "candidate": 22.27517973856209,
+            "joint": 25.507140522875815,
+            "national": 26.62282679738562
+          },
+          "weeks_with_observations": 1
+        }
+      },
+      "spreads_above_threshold": {
+        "DK1--DK2": {
+          "absolute": 7.053437500000001,
+          "flagged": true,
+          "relative": 0.3197090187984379
+        }
+      },
+      "weeks": 1,
+      "zones_above_threshold": {}
+    },
+    "regression": {
+      "coverage": {
+        "free_exchange": {
+          "expected": 90720,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 90720
+        },
+        "generation": {
+          "expected": 493080,
+          "missing_timestamps": 0,
+          "negative_net": 932,
+          "null_values": 6716,
+          "paired": 485432
+        }
+      },
+      "models": {
+        "candidate": {
+          "dk1_minus_dk2": {
+            "bias": 17.62239880952381,
+            "count": 3360,
+            "mae": 22.649077380952377,
+            "pooled_bias": 17.62239880952381,
+            "pooled_mae": 22.64907738095238
+          },
+          "dk2_mae": 78.7622113095238,
+          "exchange_mw": {
+            "bias_mw": -157.11183187289294,
+            "mae_mw": 1166.110995656002
+          },
+          "generation_mw": {
+            "bias_mw": -10.011863371615895,
+            "mae_mw": 496.51603237256023
+          },
+          "physical": {
+            "artificial_absorption_mwh": 994.6000000000001,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 4.001776687800884e-11,
+            "solve_seconds": 35.610875799990026,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 499031.30749999994
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 77,
+              "false_alarms": 407,
+              "hits": 1686,
+              "hits_below_penalty": 1609,
+              "misses": 37807,
+              "observed": 39493,
+              "pooled_conditional_bias": -117.88069923783962,
+              "pooled_conditional_mae": 132.6346895652394,
+              "pooled_error_share": 0.6096116376808816,
+              "precision": 0.8055422838031534,
+              "predicted": 2093,
+              "recall": 0.042691109816929584
+            },
+            "bias": -39.695860040726814,
+            "count": 127680,
+            "mae": 67.29784030388471,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 3238,
+              "observed": 3238,
+              "pooled_conditional_bias": 50.031893143916,
+              "pooled_conditional_mae": 50.031893143916,
+              "pooled_error_share": 0.01885383836470926,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -39.69586004072682,
+            "pooled_mae": 67.29784030388471
+          },
+          "spreads": {
+            "bias": 3.685203693977591,
+            "count": 57120,
+            "mae": 17.067512342436974,
+            "pooled_bias": 3.685203693977591,
+            "pooled_mae": 17.067512342436977
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 5.714702580137363,
+              "observed": 47.222934568748975,
+              "positive_quarters": 3358,
+              "profile_mwh": 7329571.0,
+              "simulated": 52.93763714888634
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -41.21207572233163,
+              "observed": 122.94554391355865,
+              "positive_quarters": 3359,
+              "profile_mwh": 4957626.0,
+              "simulated": 81.73346819122702
+            }
+          },
+          "target_zone_mae": 50.5235
+        },
+        "joint": {
+          "dk1_minus_dk2": {
+            "bias": 8.479459821428572,
+            "count": 3360,
+            "mae": 13.28563244047619,
+            "pooled_bias": 8.479459821428572,
+            "pooled_mae": 13.28563244047619
+          },
+          "dk2_mae": 75.31170089285715,
+          "exchange_mw": {
+            "bias_mw": -140.2613928648288,
+            "mae_mw": 1138.800012457266
+          },
+          "generation_mw": {
+            "bias_mw": -6.942499590223716,
+            "mae_mw": 496.4681145774481
+          },
+          "physical": {
+            "artificial_absorption_mwh": 994.6000000000001,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 4.4565240386873484e-11,
+            "solve_seconds": 35.20166419996531,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 499031.30749999994
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 77,
+              "false_alarms": 0,
+              "hits": 77,
+              "hits_below_penalty": 0,
+              "misses": 39416,
+              "observed": 39493,
+              "pooled_conditional_bias": -122.84570126351505,
+              "pooled_conditional_mae": 137.41291773225635,
+              "pooled_error_share": 0.5939746520401972,
+              "precision": 1.0,
+              "predicted": 77,
+              "recall": 0.0019497126072974959
+            },
+            "bias": -38.662998472744356,
+            "count": 127680,
+            "mae": 71.55778692825815,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 3238,
+              "observed": 3238,
+              "pooled_conditional_bias": 54.41707226683137,
+              "pooled_conditional_mae": 54.41707226683137,
+              "pooled_error_share": 0.019285559463581507,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -38.662998472744356,
+            "pooled_mae": 71.55778692825814
+          },
+          "spreads": {
+            "bias": 2.586462622549019,
+            "count": 57120,
+            "mae": 19.516036151960787,
+            "pooled_bias": 2.586462622549019,
+            "pooled_mae": 19.516036151960787
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 6.086412731386325,
+              "observed": 47.222934568748975,
+              "positive_quarters": 3358,
+              "profile_mwh": 7329571.0,
+              "simulated": 53.3093473001353
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -41.24502878797233,
+              "observed": 122.94554391355865,
+              "positive_quarters": 3359,
+              "profile_mwh": 4957626.0,
+              "simulated": 81.70051512558632
+            }
+          },
+          "target_zone_mae": 50.77851488095238
+        },
+        "national": {
+          "dk1_minus_dk2": {
+            "bias": 2.5251011904761906,
+            "count": 3360,
+            "mae": 4.682886904761904,
+            "pooled_bias": 2.5251011904761906,
+            "pooled_mae": 4.682886904761904
+          },
+          "dk2_mae": 67.44664880952381,
+          "exchange_mw": {
+            "bias_mw": -121.79224741221341,
+            "mae_mw": 1137.1959293652337
+          },
+          "generation_mw": {
+            "bias_mw": -7.260507031650644,
+            "mae_mw": 492.3739839688021
+          },
+          "physical": {
+            "artificial_absorption_mwh": 994.6000000000001,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 4.18367562815547e-11,
+            "solve_seconds": 29.753919499984477,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 499031.30749999994
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 77,
+              "false_alarms": 0,
+              "hits": 77,
+              "hits_below_penalty": 0,
+              "misses": 39416,
+              "observed": 39493,
+              "pooled_conditional_bias": -123.12755475653914,
+              "pooled_conditional_mae": 137.69477122528045,
+              "pooled_error_share": 0.5811192402401026,
+              "precision": 1.0,
+              "predicted": 77,
+              "recall": 0.0019497126072974959
+            },
+            "bias": -36.00619674185464,
+            "count": 127680,
+            "mae": 73.29079714912281,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 3238,
+              "observed": 3238,
+              "pooled_conditional_bias": 59.89449969116738,
+              "pooled_conditional_mae": 59.89449969116738,
+              "pooled_error_share": 0.020724853372048085,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -36.00619674185463,
+            "pooled_mae": 73.29079714912281
+          },
+          "spreads": {
+            "bias": 2.0211057422969185,
+            "count": 57120,
+            "mae": 19.07100210084034,
+            "pooled_bias": 2.0211057422969185,
+            "pooled_mae": 19.07100210084034
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 6.322044120999713,
+              "observed": 47.222934568748975,
+              "positive_quarters": 3358,
+              "profile_mwh": 7329571.0,
+              "simulated": 53.54497868974869
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -41.21137800431096,
+              "observed": 122.94554391355865,
+              "positive_quarters": 3359,
+              "profile_mwh": 4957626.0,
+              "simulated": 81.7341659092477
+            }
+          },
+          "target_zone_mae": 50.84328869047619
+        }
+      },
+      "samples": {
+        "all": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 67.29784030388471,
+            "joint": 71.55778692825814,
+            "national": 73.29079714912281
+          },
+          "pooled_spread_mae": {
+            "candidate": 17.067512342436977,
+            "joint": 19.516036151960787,
+            "national": 19.07100210084034
+          },
+          "price_mae": {
+            "candidate": 67.29784030388471,
+            "joint": 71.55778692825815,
+            "national": 73.29079714912281
+          },
+          "quarters": 3360,
+          "spread_mae": {
+            "candidate": 17.067512342436974,
+            "joint": 19.516036151960787,
+            "national": 19.07100210084034
+          },
+          "weeks_with_observations": 5
+        },
+        "clean": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 66.95548770022883,
+            "joint": 71.10650922482837,
+            "national": 72.8230284610984
+          },
+          "pooled_spread_mae": {
+            "candidate": 17.051932278346122,
+            "joint": 19.500811931656724,
+            "national": 19.03697286160841
+          },
+          "price_mae": {
+            "candidate": 67.56743201127459,
+            "joint": 71.7643239686123,
+            "national": 73.48186068626337
+          },
+          "quarters": 3312,
+          "spread_mae": {
+            "candidate": 17.16802569481808,
+            "joint": 19.678695125648876,
+            "national": 19.20734900733948
+          },
+          "weeks_with_observations": 5
+        },
+        "flagged": {
+          "flagged_spreads": null,
+          "flagged_zones": null,
+          "pooled_price_mae": {
+            "candidate": 90.92016995614036,
+            "joint": 102.69594846491226,
+            "national": 105.56683662280702
+          },
+          "pooled_spread_mae": {
+            "candidate": 18.14253676470588,
+            "joint": 20.566507352941176,
+            "national": 21.419019607843136
+          },
+          "price_mae": {
+            "candidate": null,
+            "joint": null,
+            "national": null
+          },
+          "quarters": 48,
+          "spread_mae": {
+            "candidate": null,
+            "joint": null,
+            "national": null
+          },
+          "weeks_with_observations": 3
+        }
+      },
+      "spreads_above_threshold": {
+        "DK1--DK2": {
+          "absolute": 9.363444940476187,
+          "flagged": true,
+          "relative": 0.7047797673484769
+        }
+      },
+      "weeks": 5,
+      "zones_above_threshold": {}
+    },
+    "separate_march": {
+      "coverage": {
+        "free_exchange": {
+          "expected": 18144,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 18144
+        },
+        "generation": {
+          "expected": 100632,
+          "missing_timestamps": 0,
+          "negative_net": 193,
+          "null_values": 1764,
+          "paired": 98675
+        }
+      },
+      "models": {
+        "candidate": {
+          "dk1_minus_dk2": {
+            "bias": 35.302403416666664,
+            "count": 672,
+            "mae": 36.469665324404765,
+            "pooled_bias": 35.302403416666664,
+            "pooled_mae": 36.469665324404765
+          },
+          "dk2_mae": 48.07999264285714,
+          "exchange_mw": {
+            "bias_mw": -82.19829060138483,
+            "mae_mw": 1437.653801402091
+          },
+          "generation_mw": {
+            "bias_mw": -9.273030331765122,
+            "mae_mw": 569.4139403694106
+          },
+          "physical": {
+            "artificial_absorption_mwh": 951.6773504273505,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 2.2737367544323206e-11,
+            "solve_seconds": 6.019861499982653,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 38471.787499999984
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 2336,
+              "observed": 2336,
+              "pooled_conditional_bias": -92.92410745291096,
+              "pooled_conditional_mae": 92.92410745291096,
+              "pooled_error_share": 0.21123766260992488,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -4.761057138001253,
+            "count": 25536,
+            "mae": 40.24176437413847,
+            "negative": {
+              "false_alarms": 25,
+              "hits": 0,
+              "misses": 601,
+              "observed": 601,
+              "pooled_conditional_bias": 54.5785690515807,
+              "pooled_conditional_mae": 54.5785690515807,
+              "pooled_error_share": 0.03192028303802299,
+              "precision": 0.0,
+              "predicted": 25,
+              "recall": 0.0
+            },
+            "pooled_bias": -4.761057138001253,
+            "pooled_mae": 40.24176437413847
+          },
+          "spreads": {
+            "bias": 8.59544775,
+            "count": 11424,
+            "mae": 15.961412386029412,
+            "pooled_bias": 8.59544775,
+            "pooled_mae": 15.961412386029412
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 53.27725846712636,
+              "observed": 1.56771430799446,
+              "positive_quarters": 672,
+              "profile_mwh": 1243899.0,
+              "simulated": 54.844972775120816
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": 66.35899703336656,
+              "observed": 15.998979051995157,
+              "positive_quarters": 672,
+              "profile_mwh": 1365858.0,
+              "simulated": 82.35797608536173
+            }
+          },
+          "target_zone_mae": 60.066413690476196
+        },
+        "joint": {
+          "dk1_minus_dk2": {
+            "bias": 20.95058794047619,
+            "count": 672,
+            "mae": 24.41627245833333,
+            "pooled_bias": 20.95058794047619,
+            "pooled_mae": 24.41627245833333
+          },
+          "dk2_mae": 47.1962724077381,
+          "exchange_mw": {
+            "bias_mw": -73.8503793101546,
+            "mae_mw": 1393.017184296129
+          },
+          "generation_mw": {
+            "bias_mw": -6.588442702334323,
+            "mae_mw": 573.8658888469408
+          },
+          "physical": {
+            "artificial_absorption_mwh": 951.6773504273505,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 2.1827872842550278e-11,
+            "solve_seconds": 6.442009499995038,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 38471.787499999984
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 2336,
+              "observed": 2336,
+              "pooled_conditional_bias": -93.44124786386986,
+              "pooled_conditional_mae": 93.44124786386986,
+              "pooled_error_share": 0.19380837488817057,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -1.2127347695802,
+            "count": 25536,
+            "mae": 44.10482045191102,
+            "negative": {
+              "false_alarms": 25,
+              "hits": 0,
+              "misses": 601,
+              "observed": 601,
+              "pooled_conditional_bias": 55.71698835274543,
+              "pooled_conditional_mae": 55.71698835274543,
+              "pooled_error_share": 0.029731935196598593,
+              "precision": 0.0,
+              "predicted": 25,
+              "recall": 0.0
+            },
+            "pooled_bias": -1.2127347695802,
+            "pooled_mae": 44.10482045191102
+          },
+          "spreads": {
+            "bias": 7.025258236694677,
+            "count": 11424,
+            "mae": 18.78216037219888,
+            "pooled_bias": 7.025258236694677,
+            "pooled_mae": 18.78216037219888
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 53.28896858989356,
+              "observed": 1.56771430799446,
+              "positive_quarters": 672,
+              "profile_mwh": 1243899.0,
+              "simulated": 54.856682897888014
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": 66.23084864605252,
+              "observed": 15.998979051995157,
+              "positive_quarters": 672,
+              "profile_mwh": 1365858.0,
+              "simulated": 82.22982769804767
+            }
+          },
+          "target_zone_mae": 60.050892857142856
+        },
+        "national": {
+          "dk1_minus_dk2": {
+            "bias": -2.6168450952380953,
+            "count": 672,
+            "mae": 6.973601476190477,
+            "pooled_bias": -2.6168450952380953,
+            "pooled_mae": 6.973601476190477
+          },
+          "dk2_mae": 46.35145838392857,
+          "exchange_mw": {
+            "bias_mw": -63.40355831128738,
+            "mae_mw": 1380.8783923059966
+          },
+          "generation_mw": {
+            "bias_mw": -7.0494625646482385,
+            "mae_mw": 594.6634068038173
+          },
+          "physical": {
+            "artificial_absorption_mwh": 951.6773504273505,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 2.3646862246096134e-11,
+            "solve_seconds": 5.256902599998284,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 38471.787499999984
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 2336,
+              "observed": 2336,
+              "pooled_conditional_bias": -92.12007277825342,
+              "pooled_conditional_mae": 92.12007277825342,
+              "pooled_error_share": 0.1722678514052666,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": 5.397847741384711,
+            "count": 25536,
+            "mae": 48.918147714599,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 601,
+              "observed": 601,
+              "pooled_conditional_bias": 56.499018302828624,
+              "pooled_conditional_mae": 56.499018302828624,
+              "pooled_error_share": 0.027182694237790454,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": 5.397847741384711,
+            "pooled_mae": 48.918147714599
+          },
+          "spreads": {
+            "bias": 5.288781521008403,
+            "count": 11424,
+            "mae": 18.092219904761905,
+            "pooled_bias": 5.288781521008403,
+            "pooled_mae": 18.092219904761905
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 53.44876452187839,
+              "observed": 1.56771430799446,
+              "positive_quarters": 672,
+              "profile_mwh": 1243899.0,
+              "simulated": 55.016478829872845
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": 66.50891928004228,
+              "observed": 15.998979051995157,
+              "positive_quarters": 672,
+              "profile_mwh": 1365858.0,
+              "simulated": 82.50789833203744
+            }
+          },
+          "target_zone_mae": 60.281547619047615
+        }
+      },
+      "samples": {
+        "all": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 40.24176437413847,
+            "joint": 44.10482045191102,
+            "national": 48.918147714599
+          },
+          "pooled_spread_mae": {
+            "candidate": 15.961412386029412,
+            "joint": 18.78216037219888,
+            "national": 18.092219904761905
+          },
+          "price_mae": {
+            "candidate": 40.24176437413847,
+            "joint": 44.10482045191102,
+            "national": 48.918147714599
+          },
+          "quarters": 672,
+          "spread_mae": {
+            "candidate": 15.961412386029412,
+            "joint": 18.78216037219888,
+            "national": 18.092219904761905
+          },
+          "weeks_with_observations": 1
+        },
+        "clean": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 40.217963708777226,
+            "joint": 44.092319727301636,
+            "national": 48.94256678486245
+          },
+          "pooled_spread_mae": {
+            "candidate": 15.900582468277944,
+            "joint": 18.725972995557132,
+            "national": 18.031657205615783
+          },
+          "price_mae": {
+            "candidate": 40.217963708777226,
+            "joint": 44.092319727301636,
+            "national": 48.94256678486245
+          },
+          "quarters": 662,
+          "spread_mae": {
+            "candidate": 15.900582468277944,
+            "joint": 18.725972995557132,
+            "national": 18.031657205615783
+          },
+          "weeks_with_observations": 1
+        },
+        "flagged": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [
+            "DK2",
+            "EE",
+            "LT",
+            "LV",
+            "PL",
+            "SE4"
+          ],
+          "pooled_price_mae": {
+            "candidate": 41.817368421052635,
+            "joint": 44.93236842105262,
+            "national": 47.301605263157896
+          },
+          "pooled_spread_mae": {
+            "candidate": 19.988352941176473,
+            "joint": 22.501764705882355,
+            "national": 22.101470588235294
+          },
+          "price_mae": {
+            "candidate": 41.817368421052635,
+            "joint": 44.93236842105262,
+            "national": 47.301605263157896
+          },
+          "quarters": 10,
+          "spread_mae": {
+            "candidate": 19.988352941176473,
+            "joint": 22.501764705882355,
+            "national": 22.101470588235294
+          },
+          "weeks_with_observations": 1
+        }
+      },
+      "spreads_above_threshold": {
+        "DK1--DK2": {
+          "absolute": 12.053392866071434,
+          "flagged": true,
+          "relative": 0.4936622855368565
+        }
+      },
+      "weeks": 1,
+      "zones_above_threshold": {}
+    },
+    "spring": {
+      "coverage": {
+        "free_exchange": {
+          "expected": 18144,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 18144
+        },
+        "generation": {
+          "expected": 97272,
+          "missing_timestamps": 0,
+          "negative_net": 192,
+          "null_values": 1017,
+          "paired": 96063
+        }
+      },
+      "models": {
+        "candidate": {
+          "dk1_minus_dk2": {
+            "bias": -1.2428645833333323,
+            "count": 672,
+            "mae": 9.360572916666667,
+            "pooled_bias": -1.2428645833333323,
+            "pooled_mae": 9.360572916666667
+          },
+          "dk2_mae": 41.901830357142856,
+          "exchange_mw": {
+            "bias_mw": -177.06392434546294,
+            "mae_mw": 1127.6731465935927
+          },
+          "generation_mw": {
+            "bias_mw": -21.376364433795764,
+            "mae_mw": 445.42196244527804
+          },
+          "physical": {
+            "artificial_absorption_mwh": 24.900000000000006,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 1.546140993013978e-11,
+            "solve_seconds": 6.014615599997342,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 109559.97249999999
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 2237,
+              "observed": 2237,
+              "pooled_conditional_bias": -73.57856057219492,
+              "pooled_conditional_mae": 73.57856057219492,
+              "pooled_error_share": 0.15711121956171434,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -1.8322730654761923,
+            "count": 25536,
+            "mae": 41.02581355733083,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 1521,
+              "observed": 1521,
+              "pooled_conditional_bias": 58.48597304404997,
+              "pooled_conditional_mae": 58.48597304404997,
+              "pooled_error_share": 0.08491235033226142,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -1.8322730654761923,
+            "pooled_mae": 41.02581355733083
+          },
+          "spreads": {
+            "bias": 2.1004617471988793,
+            "count": 11424,
+            "mae": 12.489420080532213,
+            "pooled_bias": 2.1004617471988793,
+            "pooled_mae": 12.489420080532213
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 32.315971818771104,
+              "observed": 13.035807034546163,
+              "positive_quarters": 670,
+              "profile_mwh": 1570478.0,
+              "simulated": 45.35177885331727
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": 21.23413350661516,
+              "observed": 57.35734881848422,
+              "positive_quarters": 671,
+              "profile_mwh": 653271.0,
+              "simulated": 78.59148232509938
+            }
+          },
+          "target_zone_mae": 26.190424107142857
+        },
+        "joint": {
+          "dk1_minus_dk2": {
+            "bias": 0.6994866071428577,
+            "count": 672,
+            "mae": 8.61061755952381,
+            "pooled_bias": 0.6994866071428577,
+            "pooled_mae": 8.61061755952381
+          },
+          "dk2_mae": 47.60749255952381,
+          "exchange_mw": {
+            "bias_mw": -155.77226601173672,
+            "mae_mw": 1108.7037168357438
+          },
+          "generation_mw": {
+            "bias_mw": -18.11338409440674,
+            "mae_mw": 434.9022791936903
+          },
+          "physical": {
+            "artificial_absorption_mwh": 24.900000000000006,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 9.094947017729282e-12,
+            "solve_seconds": 6.674273499986157,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 109559.97249999999
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 2237,
+              "observed": 2237,
+              "pooled_conditional_bias": -77.6436477425123,
+              "pooled_conditional_mae": 77.6436477425123,
+              "pooled_error_share": 0.15813339474438165,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -3.6656847196115283,
+            "count": 25536,
+            "mae": 43.01257577537594,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 1521,
+              "observed": 1521,
+              "pooled_conditional_bias": 60.08903024326101,
+              "pooled_conditional_mae": 60.08903024326101,
+              "pooled_error_share": 0.08321010859432061,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -3.6656847196115283,
+            "pooled_mae": 43.01257577537594
+          },
+          "spreads": {
+            "bias": 1.9445369397759107,
+            "count": 11424,
+            "mae": 13.177987570028012,
+            "pooled_bias": 1.9445369397759107,
+            "pooled_mae": 13.177987570028012
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 32.29237776014692,
+              "observed": 13.035807034546163,
+              "positive_quarters": 670,
+              "profile_mwh": 1570478.0,
+              "simulated": 45.32818479469308
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": 21.05359549099837,
+              "observed": 57.35734881848422,
+              "positive_quarters": 671,
+              "profile_mwh": 653271.0,
+              "simulated": 78.41094430948259
+            }
+          },
+          "target_zone_mae": 26.33026785714286
+        },
+        "national": {
+          "dk1_minus_dk2": {
+            "bias": -0.4178720238095238,
+            "count": 672,
+            "mae": 4.175669642857143,
+            "pooled_bias": -0.4178720238095238,
+            "pooled_mae": 4.175669642857143
+          },
+          "dk2_mae": 39.794375,
+          "exchange_mw": {
+            "bias_mw": -156.1101600970018,
+            "mae_mw": 1103.7964790123458
+          },
+          "generation_mw": {
+            "bias_mw": -16.785393488648058,
+            "mae_mw": 438.03457225530684
+          },
+          "physical": {
+            "artificial_absorption_mwh": 24.900000000000006,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 1.2732925824820995e-11,
+            "solve_seconds": 5.483863200002816,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 109559.9725
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 0,
+              "false_alarms": 0,
+              "hits": 0,
+              "hits_below_penalty": 0,
+              "misses": 2237,
+              "observed": 2237,
+              "pooled_conditional_bias": -77.05721502011622,
+              "pooled_conditional_mae": 77.05721502011622,
+              "pooled_error_share": 0.15350523726662152,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "bias": -2.2299772869674177,
+            "count": 25536,
+            "mae": 43.974734492481204,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 1521,
+              "observed": 1521,
+              "pooled_conditional_bias": 66.56021696252465,
+              "pooled_conditional_mae": 66.56021696252465,
+              "pooled_error_share": 0.09015459096872258,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -2.2299772869674177,
+            "pooled_mae": 43.974734492481204
+          },
+          "spreads": {
+            "bias": 1.9668942577030821,
+            "count": 11424,
+            "mae": 12.967067577030813,
+            "pooled_bias": 1.9668942577030821,
+            "pooled_mae": 12.967067577030813
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 32.2900090545681,
+              "observed": 13.035807034546163,
+              "positive_quarters": 670,
+              "profile_mwh": 1570478.0,
+              "simulated": 45.32581608911427
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": 21.011423100061073,
+              "observed": 57.35734881848422,
+              "positive_quarters": 671,
+              "profile_mwh": 653271.0,
+              "simulated": 78.36877191854529
+            }
+          },
+          "target_zone_mae": 26.352589285714288
+        }
+      },
+      "samples": {
+        "all": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 41.02581355733083,
+            "joint": 43.01257577537594,
+            "national": 43.974734492481204
+          },
+          "pooled_spread_mae": {
+            "candidate": 12.489420080532213,
+            "joint": 13.177987570028012,
+            "national": 12.967067577030813
+          },
+          "price_mae": {
+            "candidate": 41.02581355733083,
+            "joint": 43.01257577537594,
+            "national": 43.974734492481204
+          },
+          "quarters": 672,
+          "spread_mae": {
+            "candidate": 12.489420080532213,
+            "joint": 13.177987570028012,
+            "national": 12.967067577030813
+          },
+          "weeks_with_observations": 1
+        },
+        "clean": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 40.9370416404034,
+            "joint": 42.93570063819729,
+            "national": 43.90434959029309
+          },
+          "pooled_spread_mae": {
+            "candidate": 12.545417840789012,
+            "joint": 13.238108488904544,
+            "national": 13.024793941528706
+          },
+          "price_mae": {
+            "candidate": 40.9370416404034,
+            "joint": 42.93570063819729,
+            "national": 43.90434959029309
+          },
+          "quarters": 668,
+          "spread_mae": {
+            "candidate": 12.545417840789012,
+            "joint": 13.238108488904544,
+            "national": 13.024793941528706
+          },
+          "weeks_with_observations": 1
+        },
+        "flagged": {
+          "flagged_spreads": [],
+          "flagged_zones": [],
+          "pooled_price_mae": {
+            "candidate": 55.85072368421052,
+            "joint": 55.85072368421052,
+            "national": 55.729013157894734
+          },
+          "pooled_spread_mae": {
+            "candidate": 3.1377941176470583,
+            "joint": 3.1377941176470583,
+            "national": 3.326764705882353
+          },
+          "price_mae": {
+            "candidate": 55.85072368421052,
+            "joint": 55.85072368421052,
+            "national": 55.729013157894734
+          },
+          "quarters": 4,
+          "spread_mae": {
+            "candidate": 3.1377941176470583,
+            "joint": 3.1377941176470583,
+            "national": 3.326764705882353
+          },
+          "weeks_with_observations": 1
+        }
+      },
+      "spreads_above_threshold": {
+        "DK1--DK2": {
+          "absolute": 0.7499553571428574,
+          "flagged": true,
+          "relative": 0.0870965818605387
+        }
+      },
+      "weeks": 1,
+      "zones_above_threshold": {}
+    },
+    "summer": {
+      "coverage": {
+        "free_exchange": {
+          "expected": 54432,
+          "missing_timestamps": 0,
+          "negative_net": 0,
+          "null_values": 0,
+          "paired": 54432
+        },
+        "generation": {
+          "expected": 296856,
+          "missing_timestamps": 0,
+          "negative_net": 564,
+          "null_values": 3513,
+          "paired": 292779
+        }
+      },
+      "models": {
+        "candidate": {
+          "dk1_minus_dk2": {
+            "bias": 23.865582837301584,
+            "count": 2016,
+            "mae": 24.923107638888887,
+            "pooled_bias": 23.865582837301584,
+            "pooled_mae": 24.92310763888889
+          },
+          "dk2_mae": 63.62103670634921,
+          "exchange_mw": {
+            "bias_mw": -123.61468488048179,
+            "mae_mw": 1158.513315502517
+          },
+          "generation_mw": {
+            "bias_mw": -8.802935852198994,
+            "mae_mw": 492.40257361878434
+          },
+          "physical": {
+            "artificial_absorption_mwh": 96.69999999999999,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 2.9103830456733704e-11,
+            "solve_seconds": 21.617299600009574,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 354706.5249999999
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 77,
+              "false_alarms": 0,
+              "hits": 77,
+              "hits_below_penalty": 0,
+              "misses": 18866,
+              "observed": 18943,
+              "pooled_conditional_bias": -77.61851475479068,
+              "pooled_conditional_mae": 107.98873488887716,
+              "pooled_error_share": 0.4818714957320207,
+              "precision": 1.0,
+              "predicted": 77,
+              "recall": 0.004064826057118724
+            },
+            "bias": -25.638961205096074,
+            "count": 76608,
+            "mae": 55.414299942564746,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 1689,
+              "observed": 1689,
+              "pooled_conditional_bias": 42.52958259325044,
+              "pooled_conditional_mae": 42.52958259325044,
+              "pooled_error_share": 0.016920952036532533,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -25.638961205096074,
+            "pooled_mae": 55.41429994256474
+          },
+          "spreads": {
+            "bias": 0.9405730625583568,
+            "count": 34272,
+            "mae": 14.741790382819794,
+            "pooled_bias": 0.9405730625583567,
+            "pooled_mae": 14.741790382819795
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 1.000588104810845,
+              "observed": 52.137373063871976,
+              "positive_quarters": 2016,
+              "profile_mwh": 5222666.0,
+              "simulated": 53.13796116868282
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -36.33412790761666,
+              "observed": 115.6424900941647,
+              "positive_quarters": 2016,
+              "profile_mwh": 2362244.0,
+              "simulated": 79.30836218654804
+            }
+          },
+          "target_zone_mae": 49.5719320436508
+        },
+        "joint": {
+          "dk1_minus_dk2": {
+            "bias": 8.066473214285715,
+            "count": 2016,
+            "mae": 11.918497023809524,
+            "pooled_bias": 8.066473214285715,
+            "pooled_mae": 11.918497023809525
+          },
+          "dk2_mae": 55.57987103174603,
+          "exchange_mw": {
+            "bias_mw": -104.43528580383567,
+            "mae_mw": 1132.8186621446937
+          },
+          "generation_mw": {
+            "bias_mw": -6.466466021108947,
+            "mae_mw": 497.47285241237006
+          },
+          "physical": {
+            "artificial_absorption_mwh": 96.69999999999999,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 2.9103830456733704e-11,
+            "solve_seconds": 20.78421739998157,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 354706.5249999999
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 77,
+              "false_alarms": 0,
+              "hits": 77,
+              "hits_below_penalty": 0,
+              "misses": 18866,
+              "observed": 18943,
+              "pooled_conditional_bias": -78.6669413503669,
+              "pooled_conditional_mae": 109.03716148445336,
+              "pooled_error_share": 0.4577018109251484,
+              "precision": 1.0,
+              "predicted": 77,
+              "recall": 0.004064826057118724
+            },
+            "bias": -21.54401511591479,
+            "count": 76608,
+            "mae": 58.90695057957394,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 1689,
+              "observed": 1689,
+              "pooled_conditional_bias": 48.71522498519834,
+              "pooled_conditional_mae": 48.71522498519834,
+              "pooled_error_share": 0.01823281378620825,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -21.54401511591479,
+            "pooled_mae": 58.90695057957393
+          },
+          "spreads": {
+            "bias": -0.714670138888889,
+            "count": 34272,
+            "mae": 15.82356573879552,
+            "pooled_bias": -0.7146701388888888,
+            "pooled_mae": 15.823565738795518
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 1.5353944460549442,
+              "observed": 52.137373063871976,
+              "positive_quarters": 2016,
+              "profile_mwh": 5222666.0,
+              "simulated": 53.67276750992692
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -36.261861336085516,
+              "observed": 115.6424900941647,
+              "positive_quarters": 2016,
+              "profile_mwh": 2362244.0,
+              "simulated": 79.38062875807918
+            }
+          },
+          "target_zone_mae": 49.91065972222222
+        },
+        "national": {
+          "dk1_minus_dk2": {
+            "bias": 1.2600347222222221,
+            "count": 2016,
+            "mae": 2.614598214285714,
+            "pooled_bias": 1.2600347222222221,
+            "pooled_mae": 2.614598214285714
+          },
+          "dk2_mae": 47.83574404761905,
+          "exchange_mw": {
+            "bias_mw": -109.73426367577898,
+            "mae_mw": 1116.0173447163434
+          },
+          "generation_mw": {
+            "bias_mw": -5.72424282907967,
+            "mae_mw": 486.7275284285766
+          },
+          "physical": {
+            "artificial_absorption_mwh": 96.69999999999999,
+            "artificial_supply_mwh": 0.0,
+            "max_abs_balance_mw": 2.546585164964199e-11,
+            "solve_seconds": 17.568834199977573,
+            "unexplained_mwh": 0.0,
+            "unexplained_quarters": 0,
+            "unserved_mwh": 354706.5249999999
+          },
+          "prices": {
+            "above_160": {
+              "at_shortage_penalty": 77,
+              "false_alarms": 0,
+              "hits": 77,
+              "hits_below_penalty": 0,
+              "misses": 18866,
+              "observed": 18943,
+              "pooled_conditional_bias": -78.51660032729768,
+              "pooled_conditional_mae": 108.88682046138416,
+              "pooled_error_share": 0.4420225682893313,
+              "precision": 1.0,
+              "predicted": 77,
+              "recall": 0.004064826057118724
+            },
+            "bias": -18.329648209064327,
+            "count": 76608,
+            "mae": 60.912371423350045,
+            "negative": {
+              "false_alarms": 0,
+              "hits": 0,
+              "misses": 1689,
+              "observed": 1689,
+              "pooled_conditional_bias": 53.385583185316754,
+              "pooled_conditional_mae": 53.385583185316754,
+              "pooled_error_share": 0.019322975750159125,
+              "precision": null,
+              "predicted": 0,
+              "recall": 0.0
+            },
+            "pooled_bias": -18.329648209064327,
+            "pooled_mae": 60.912371423350045
+          },
+          "spreads": {
+            "bias": -1.3831048669467787,
+            "count": 34272,
+            "mae": 15.499094596171803,
+            "pooled_bias": -1.3831048669467787,
+            "pooled_mae": 15.499094596171801
+          },
+          "target_capture": {
+            "Solar": {
+              "bias": 1.850221586063519,
+              "observed": 52.137373063871976,
+              "positive_quarters": 2016,
+              "profile_mwh": 5222666.0,
+              "simulated": 53.987594649935495
+            },
+            "Wind offshore": {
+              "bias": null,
+              "observed": null,
+              "positive_quarters": 0,
+              "profile_mwh": 0.0,
+              "simulated": null
+            },
+            "Wind onshore": {
+              "bias": -36.2153216898847,
+              "observed": 115.6424900941647,
+              "positive_quarters": 2016,
+              "profile_mwh": 2362244.0,
+              "simulated": 79.42716840428
+            }
+          },
+          "target_zone_mae": 49.993814484126986
+        }
+      },
+      "samples": {
+        "all": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [
+            "DK2"
+          ],
+          "pooled_price_mae": {
+            "candidate": 55.41429994256474,
+            "joint": 58.90695057957393,
+            "national": 60.912371423350045
+          },
+          "pooled_spread_mae": {
+            "candidate": 14.741790382819795,
+            "joint": 15.823565738795518,
+            "national": 15.499094596171801
+          },
+          "price_mae": {
+            "candidate": 55.414299942564746,
+            "joint": 58.90695057957394,
+            "national": 60.912371423350045
+          },
+          "quarters": 2016,
+          "spread_mae": {
+            "candidate": 14.741790382819794,
+            "joint": 15.82356573879552,
+            "national": 15.499094596171803
+          },
+          "weeks_with_observations": 3
+        },
+        "clean": {
+          "flagged_spreads": [
+            "DK1--DK2"
+          ],
+          "flagged_zones": [
+            "DK2"
+          ],
+          "pooled_price_mae": {
+            "candidate": 55.54348592472217,
+            "joint": 58.958717891591526,
+            "national": 60.92621998846718
+          },
+          "pooled_spread_mae": {
+            "candidate": 14.772442875556596,
+            "joint": 15.858528093508323,
+            "national": 15.532764237168976
+          },
+          "price_mae": {
+            "candidate": 55.52891174110602,
+            "joint": 58.94593271189394,
+            "national": 60.91574195120079
+          },
+          "quarters": 2008,
+          "spread_mae": {
+            "candidate": 14.770880853596458,
+            "joint": 15.859069845558707,
+            "national": 15.53223255768171
+          },
+          "weeks_with_observations": 3
+        },
+        "flagged": {
+          "flagged_spreads": null,
+          "flagged_zones": null,
+          "pooled_price_mae": {
+            "candidate": 22.988618421052628,
+            "joint": 45.9133552631579,
+            "national": 57.43638157894737
+          },
+          "pooled_spread_mae": {
+            "candidate": 7.048014705882354,
+            "joint": 7.048014705882354,
+            "national": 7.048014705882354
+          },
+          "price_mae": {
+            "candidate": null,
+            "joint": null,
+            "national": null
+          },
+          "quarters": 8,
+          "spread_mae": {
+            "candidate": null,
+            "joint": null,
+            "national": null
+          },
+          "weeks_with_observations": 1
+        }
+      },
+      "spreads_above_threshold": {
+        "DK1--DK2": {
+          "absolute": 13.004610615079363,
+          "flagged": true,
+          "relative": 1.0911284022725445
+        }
+      },
+      "weeks": 3,
+      "zones_above_threshold": {
+        "DK2": {
+          "absolute": 8.041165674603178,
+          "flagged": true,
+          "relative": 0.1446776598313846
+        }
+      }
+    },
+    "winter": null
+  },
+  "groups_sha256": "37df0726a33d58785093084d35b4307336bfe39f701ce9cdd3a1a20976dd4118",
+  "matched_sha256": "52cbad4fe4375887e6a540a792ad3935ff97ca10d9cf81170195859a90988345",
+  "model_bias": "simulated minus observed",
+  "native_sha256": "657353c6f0f71170234e0dfaafa8c4510f309582e60ebdd38d1913d744324772",
+  "nomination_sha256": "0400d6b22e6f7770035c996083e3c8c6c4da276bc8d02337be3b617b3954c5a0",
+  "price_and_spread_units": "EUR/MWh",
+  "role_names": {
+    "candidate": "water_median",
+    "joint": "joint",
+    "national": "national-eur"
+  },
+  "sample_membership": {
+    "autumn": [
+      "november"
+    ],
+    "regression": [
+      "may",
+      "july",
+      "summer_trade",
+      "august",
+      "november"
+    ],
+    "separate_march": [
+      "march"
+    ],
+    "spring": [
+      "may"
+    ],
+    "summer": [
+      "july",
+      "summer_trade",
+      "august"
+    ],
+    "winter": []
+  },
+  "schema_version": 1,
+  "shortage_sha256": "200777f418b90d814df203a91f562d5f673d35f1d95e67b045461f43f497521a",
+  "target_provisional": "ES",
+  "use": "development_only",
+  "weekly_flags": {
+    "august": {
+      "spreads": [
+        "DK1--DK2",
+        "NO1--NO3",
+        "NO3--NO5"
+      ],
+      "start_utc": "2026-08-24T00:00:00+00:00",
+      "zones": []
+    },
+    "july": {
+      "spreads": [
+        "DK1--DK2"
+      ],
+      "start_utc": "2026-07-06T00:00:00+00:00",
+      "zones": [
+        "DK2",
+        "LT",
+        "LV",
+        "NO1",
+        "NO5",
+        "SE4"
+      ]
+    },
+    "march": {
+      "spreads": [
+        "DK1--DK2"
+      ],
+      "start_utc": "2026-03-23T00:00:00+00:00",
+      "zones": []
+    },
+    "may": {
+      "spreads": [
+        "DK1--DK2"
+      ],
+      "start_utc": "2026-05-18T00:00:00+00:00",
+      "zones": []
+    },
+    "november": {
+      "spreads": [
+        "DK1--DK2"
+      ],
+      "start_utc": "2026-11-09T00:00:00+00:00",
+      "zones": []
+    },
+    "summer_trade": {
+      "spreads": [
+        "DK1--DK2"
+      ],
+      "start_utc": "2026-07-20T00:00:00+00:00",
+      "zones": [
+        "DK2"
+      ]
+    }
+  },
+  "weights": "Equal weekly MAEs. Event rates by cell. Capture by positive profile MWh."
+}
