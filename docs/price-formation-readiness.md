@@ -1,5 +1,10 @@
 # G02 independent reproduction and trial readiness
 
+The [matched historical scorecard](price-formation-scorecard.md) combines the
+three frozen cases by week, season, price zone and signed spread. It also checks
+the candidate’s minimum shortfall quarter by quarter. Fresh evidence is still
+required for any qualification.
+
 The [native dispatch and shortage checks](price-formation-dispatch.md) compare
 generation on the original reporting intervals and quantify the system-wide
 effect of fixed schedules. These additional historical checks retain the incumbent.
