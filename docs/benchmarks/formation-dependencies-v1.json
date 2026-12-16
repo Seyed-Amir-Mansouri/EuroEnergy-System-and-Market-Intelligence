@@ -1,0 +1,1301 @@
+{
+  "code_sha256": {
+    "alternatives": "68123deed300485e5c4ab2cee4c19ea8b68e9a3964a1b4df678aa503f5d7698f",
+    "dependencies": "39b40bb5d6d33b33df10791c3295e2d3b7e9d6e19c5192c78ddca37864283d26",
+    "inputs": "41dfd0b7d07c792691c1d9fb8286388b77463cf5a4d95dd76514beb29cdbd7dd",
+    "reproduction": "3006caea1db83e90e8204c96637024d5d4baaa539cf392178ad4f00ca121da07"
+  },
+  "design_sha256": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+  "excluded_realised_proxy_fuels": [
+    "Hydro Run-of-River",
+    "Marine",
+    "Solar",
+    "Wind offshore",
+    "Wind onshore"
+  ],
+  "italian_load_check": "national_total_only",
+  "nomination_sha256": "0400d6b22e6f7770035c996083e3c8c6c4da276bc8d02337be3b617b3954c5a0",
+  "qualified_regions": [],
+  "schema_version": 1,
+  "trial_access": false,
+  "use": "historical_input_audit_only",
+  "weeks": {
+    "august": {
+      "comparison_sha256": "dd3c1ac554d44b769b0917c02b31885b6d07f2539513a75e23b30f4e2a79ac12",
+      "danish_missing_hour_comparison": {
+        "Solar": {
+          "partial_hour_missing_quarters": 14,
+          "positive_hours": 5,
+          "reported_mwh": 4.99911,
+          "whole_missing_hours": 5
+        },
+        "Wind offshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        },
+        "Wind onshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        }
+      },
+      "joint_and_candidate": {
+        "affected_outside_diagnostics": 1,
+        "affected_quarters": 1,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 39,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 1,
+        "interpolated_by_area": {
+          "EE": 1
+        },
+        "interpolated_dates_utc": {
+          "EE": [
+            "2026-08-28"
+          ]
+        },
+        "offers": 418,
+        "proxy_offers": 138,
+        "reconstructed_load_areas": 40
+      },
+      "national": {
+        "affected_outside_diagnostics": 1,
+        "affected_quarters": 1,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 16,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 1,
+        "interpolated_by_area": {
+          "EE": 1
+        },
+        "interpolated_dates_utc": {
+          "EE": [
+            "2026-08-28"
+          ]
+        },
+        "offers": 296,
+        "proxy_offers": 97,
+        "reconstructed_load_areas": 33
+      },
+      "national_gaps": {
+        "prior": {
+          "GR/Hydro pumped storage": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-08-17"
+            ],
+            "offered": true
+          },
+          "GR/Hydro water reservoir": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-08-17"
+            ],
+            "offered": true
+          },
+          "IT/Battery": {
+            "missing": 378,
+            "missing_dates_utc": [
+              "2026-08-17",
+              "2026-08-18",
+              "2026-08-19",
+              "2026-08-20",
+              "2026-08-21",
+              "2026-08-22",
+              "2026-08-23"
+            ],
+            "offered": true
+          },
+          "IT/Fossil oil": {
+            "missing": 70,
+            "missing_dates_utc": [
+              "2026-08-17",
+              "2026-08-18",
+              "2026-08-19",
+              "2026-08-20",
+              "2026-08-21",
+              "2026-08-22",
+              "2026-08-23"
+            ],
+            "offered": true
+          },
+          "IT/Hydro pumped storage": {
+            "missing": 494,
+            "missing_dates_utc": [
+              "2026-08-17",
+              "2026-08-18",
+              "2026-08-19",
+              "2026-08-20",
+              "2026-08-21",
+              "2026-08-22",
+              "2026-08-23"
+            ],
+            "offered": true
+          },
+          "NO/Hydro pumped storage": {
+            "missing": 251,
+            "missing_dates_utc": [
+              "2026-08-17",
+              "2026-08-18",
+              "2026-08-19",
+              "2026-08-20",
+              "2026-08-21",
+              "2026-08-22",
+              "2026-08-23"
+            ],
+            "offered": true
+          }
+        },
+        "proxy": {
+          "DK/Solar": {
+            "missing": 34,
+            "missing_dates_utc": [
+              "2026-08-24",
+              "2026-08-25",
+              "2026-08-26"
+            ],
+            "negative": 0
+          },
+          "SE/Solar": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-08-25"
+            ],
+            "negative": 0
+          },
+          "SE/Wind onshore": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-08-25"
+            ],
+            "negative": 0
+          }
+        }
+      },
+      "national_proxy_missing_outside_diagnostics": 42,
+      "national_proxy_missing_quarters": 42,
+      "norway_zonal_gaps": {
+        "prior": {},
+        "proxy": {}
+      },
+      "settlement_residuals": {
+        "DK": {},
+        "SE": {}
+      },
+      "source_manifest_sha256": "4781f2c703111eaae89d3c90575ace6edbdf5453296b91ab1c20973d08d607c9",
+      "start_utc": "2026-08-24T00:00:00+00:00"
+    },
+    "july": {
+      "comparison_sha256": "89bcca0ebef74916ceead0f57111d2bc51b4178345d13f979f945f9ad46f4d70",
+      "danish_missing_hour_comparison": {
+        "Solar": {
+          "partial_hour_missing_quarters": 26,
+          "positive_hours": 18,
+          "reported_mwh": 146.838031,
+          "whole_missing_hours": 18
+        },
+        "Wind offshore": {
+          "partial_hour_missing_quarters": 6,
+          "positive_hours": 2,
+          "reported_mwh": 264.326305,
+          "whole_missing_hours": 2
+        },
+        "Wind onshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        }
+      },
+      "joint_and_candidate": {
+        "affected_outside_diagnostics": 0,
+        "affected_quarters": 0,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 39,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 0,
+        "interpolated_by_area": {},
+        "interpolated_dates_utc": {},
+        "offers": 414,
+        "proxy_offers": 138,
+        "reconstructed_load_areas": 40
+      },
+      "national": {
+        "affected_outside_diagnostics": 0,
+        "affected_quarters": 0,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 16,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 0,
+        "interpolated_by_area": {},
+        "interpolated_dates_utc": {},
+        "offers": 293,
+        "proxy_offers": 97,
+        "reconstructed_load_areas": 33
+      },
+      "national_gaps": {
+        "prior": {
+          "BE/Nuclear": {
+            "missing": 184,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30"
+            ],
+            "offered": false
+          },
+          "IE/Fossil hard coal": {
+            "missing": 484,
+            "missing_dates_utc": [
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02",
+              "2026-07-03",
+              "2026-07-04",
+              "2026-07-05"
+            ],
+            "offered": false
+          },
+          "IT/Battery": {
+            "missing": 395,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02",
+              "2026-07-03",
+              "2026-07-04",
+              "2026-07-05"
+            ],
+            "offered": true
+          },
+          "IT/Fossil oil": {
+            "missing": 37,
+            "missing_dates_utc": [
+              "2026-06-30"
+            ],
+            "offered": true
+          },
+          "IT/Hydro pumped storage": {
+            "missing": 428,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02",
+              "2026-07-03",
+              "2026-07-04",
+              "2026-07-05"
+            ],
+            "offered": true
+          },
+          "MD/Biomass": {
+            "missing": 316,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02"
+            ],
+            "offered": true
+          },
+          "MD/Fossil gas": {
+            "missing": 316,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02"
+            ],
+            "offered": true
+          },
+          "MK/Fossil gas": {
+            "missing": 184,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30"
+            ],
+            "offered": false
+          },
+          "NO/Hydro pumped storage": {
+            "missing": 498,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02",
+              "2026-07-03",
+              "2026-07-04",
+              "2026-07-05"
+            ],
+            "offered": true
+          },
+          "SI/Fossil oil": {
+            "missing": 488,
+            "missing_dates_utc": [
+              "2026-06-30",
+              "2026-07-01",
+              "2026-07-02",
+              "2026-07-03",
+              "2026-07-04",
+              "2026-07-05"
+            ],
+            "offered": true
+          },
+          "SI/Others": {
+            "missing": 184,
+            "missing_dates_utc": [
+              "2026-06-29",
+              "2026-06-30"
+            ],
+            "offered": false
+          }
+        },
+        "proxy": {
+          "DK/Solar": {
+            "missing": 98,
+            "missing_dates_utc": [
+              "2026-07-08",
+              "2026-07-09",
+              "2026-07-10",
+              "2026-07-11",
+              "2026-07-12"
+            ],
+            "negative": 0
+          },
+          "DK/Wind offshore": {
+            "missing": 14,
+            "missing_dates_utc": [
+              "2026-07-11"
+            ],
+            "negative": 0
+          },
+          "IE/Hydro Run-of-River": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-07-08"
+            ],
+            "negative": 0
+          },
+          "IE/Wind onshore": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-07-08"
+            ],
+            "negative": 0
+          },
+          "SK/Hydro Run-of-River": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-07-08"
+            ],
+            "negative": 0
+          },
+          "SK/Solar": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-07-08"
+            ],
+            "negative": 0
+          },
+          "SK/Wind onshore": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-07-08"
+            ],
+            "negative": 0
+          }
+        }
+      },
+      "national_proxy_missing_outside_diagnostics": 120,
+      "national_proxy_missing_quarters": 120,
+      "norway_zonal_gaps": {
+        "prior": {},
+        "proxy": {}
+      },
+      "settlement_residuals": {
+        "DK": {},
+        "SE": {
+          "EXP16-SE3": {
+            "windOffshore": {
+              "basis": "Inferred zero residual from exact reported MWh total and other components",
+              "first_utc": "2026-07-01T22:00:00+00:00",
+              "last_utc": "2026-07-12T23:45:00+00:00",
+              "quarters": 1064
+            }
+          }
+        }
+      },
+      "source_manifest_sha256": "c280d486e23751964e5d00ea72c18484d0be13e8bb03aa99c94f6425a5b67a2a",
+      "start_utc": "2026-07-06T00:00:00+00:00"
+    },
+    "march": {
+      "comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "danish_missing_hour_comparison": {
+        "Solar": {
+          "partial_hour_missing_quarters": 15,
+          "positive_hours": 73,
+          "reported_mwh": 403.554703,
+          "whole_missing_hours": 73
+        },
+        "Wind offshore": {
+          "partial_hour_missing_quarters": 4,
+          "positive_hours": 1,
+          "reported_mwh": 320.789534,
+          "whole_missing_hours": 1
+        },
+        "Wind onshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        }
+      },
+      "joint_and_candidate": {
+        "affected_outside_diagnostics": 18,
+        "affected_quarters": 20,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 39,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 24,
+        "interpolated_by_area": {
+          "GR": 4,
+          "MD": 12,
+          "RS": 8
+        },
+        "interpolated_dates_utc": {
+          "GR": [
+            "2026-03-29"
+          ],
+          "MD": [
+            "2026-03-25"
+          ],
+          "RS": [
+            "2026-03-29"
+          ]
+        },
+        "offers": 427,
+        "proxy_offers": 137,
+        "reconstructed_load_areas": 40
+      },
+      "national": {
+        "affected_outside_diagnostics": 18,
+        "affected_quarters": 20,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 16,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 24,
+        "interpolated_by_area": {
+          "GR": 4,
+          "MD": 12,
+          "RS": 8
+        },
+        "interpolated_dates_utc": {
+          "GR": [
+            "2026-03-29"
+          ],
+          "MD": [
+            "2026-03-25"
+          ],
+          "RS": [
+            "2026-03-29"
+          ]
+        },
+        "offers": 297,
+        "proxy_offers": 96,
+        "reconstructed_load_areas": 33
+      },
+      "national_gaps": {
+        "prior": {
+          "DK/Fossil hard coal": {
+            "missing": 238,
+            "missing_dates_utc": [
+              "2026-03-16",
+              "2026-03-17",
+              "2026-03-18",
+              "2026-03-19",
+              "2026-03-20",
+              "2026-03-21",
+              "2026-03-22"
+            ],
+            "offered": true
+          },
+          "IT/Battery": {
+            "missing": 388,
+            "missing_dates_utc": [
+              "2026-03-16",
+              "2026-03-17",
+              "2026-03-18",
+              "2026-03-19",
+              "2026-03-20",
+              "2026-03-21",
+              "2026-03-22"
+            ],
+            "offered": true
+          },
+          "IT/Hydro pumped storage": {
+            "missing": 432,
+            "missing_dates_utc": [
+              "2026-03-16",
+              "2026-03-17",
+              "2026-03-18",
+              "2026-03-19",
+              "2026-03-20",
+              "2026-03-21",
+              "2026-03-22"
+            ],
+            "offered": true
+          },
+          "LU/Hydro water reservoir": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-03-16"
+            ],
+            "offered": true
+          },
+          "NO/Hydro pumped storage": {
+            "missing": 224,
+            "missing_dates_utc": [
+              "2026-03-16",
+              "2026-03-17",
+              "2026-03-18",
+              "2026-03-19",
+              "2026-03-20",
+              "2026-03-21",
+              "2026-03-22"
+            ],
+            "offered": true
+          }
+        },
+        "proxy": {
+          "DK/Solar": {
+            "missing": 307,
+            "missing_dates_utc": [
+              "2026-03-23",
+              "2026-03-24",
+              "2026-03-25",
+              "2026-03-26",
+              "2026-03-27",
+              "2026-03-28",
+              "2026-03-29"
+            ],
+            "negative": 0
+          },
+          "DK/Wind offshore": {
+            "missing": 8,
+            "missing_dates_utc": [
+              "2026-03-23"
+            ],
+            "negative": 0
+          },
+          "EE/Hydro Run-of-River": {
+            "missing": 8,
+            "missing_dates_utc": [
+              "2026-03-29"
+            ],
+            "negative": 0
+          },
+          "EE/Wind onshore": {
+            "missing": 8,
+            "missing_dates_utc": [
+              "2026-03-29"
+            ],
+            "negative": 0
+          },
+          "MD/Hydro Run-of-River": {
+            "missing": 12,
+            "missing_dates_utc": [
+              "2026-03-25"
+            ],
+            "negative": 0
+          },
+          "MD/Solar": {
+            "missing": 12,
+            "missing_dates_utc": [
+              "2026-03-25"
+            ],
+            "negative": 0
+          },
+          "MD/Wind onshore": {
+            "missing": 12,
+            "missing_dates_utc": [
+              "2026-03-25"
+            ],
+            "negative": 0
+          }
+        }
+      },
+      "national_proxy_missing_outside_diagnostics": 313,
+      "national_proxy_missing_quarters": 319,
+      "norway_zonal_gaps": {
+        "prior": {},
+        "proxy": {}
+      },
+      "settlement_residuals": {
+        "DK": {},
+        "SE": {}
+      },
+      "source_manifest_sha256": "db90bc7241e4e6e9ba7d5f617006a7dc682e63c70ef7088ec009d1b186d2556a",
+      "start_utc": "2026-03-23T00:00:00+00:00"
+    },
+    "may": {
+      "comparison_sha256": "2e2e0bd3eade5ef7fc7c50a633211a08e3318b88f14c50b5b39648cdfd169873",
+      "danish_missing_hour_comparison": {
+        "Solar": {
+          "partial_hour_missing_quarters": 21,
+          "positive_hours": 29,
+          "reported_mwh": 3033.547428,
+          "whole_missing_hours": 29
+        },
+        "Wind offshore": {
+          "partial_hour_missing_quarters": 5,
+          "positive_hours": 1,
+          "reported_mwh": 827.275982,
+          "whole_missing_hours": 1
+        },
+        "Wind onshore": {
+          "partial_hour_missing_quarters": 5,
+          "positive_hours": 1,
+          "reported_mwh": 1263.199732,
+          "whole_missing_hours": 1
+        }
+      },
+      "joint_and_candidate": {
+        "affected_outside_diagnostics": 16,
+        "affected_quarters": 16,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 39,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 28,
+        "interpolated_by_area": {
+          "DK1": 12,
+          "DK2": 12,
+          "MD": 4
+        },
+        "interpolated_dates_utc": {
+          "DK1": [
+            "2026-05-21"
+          ],
+          "DK2": [
+            "2026-05-21"
+          ],
+          "MD": [
+            "2026-05-21"
+          ]
+        },
+        "offers": 412,
+        "proxy_offers": 137,
+        "reconstructed_load_areas": 40
+      },
+      "national": {
+        "affected_outside_diagnostics": 16,
+        "affected_quarters": 16,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 16,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 16,
+        "interpolated_by_area": {
+          "DK": 12,
+          "MD": 4
+        },
+        "interpolated_dates_utc": {
+          "DK": [
+            "2026-05-21"
+          ],
+          "MD": [
+            "2026-05-21"
+          ]
+        },
+        "offers": 289,
+        "proxy_offers": 96,
+        "reconstructed_load_areas": 33
+      },
+      "national_gaps": {
+        "prior": {
+          "IT/Battery": {
+            "missing": 393,
+            "missing_dates_utc": [
+              "2026-05-11",
+              "2026-05-12",
+              "2026-05-13",
+              "2026-05-14",
+              "2026-05-15",
+              "2026-05-16",
+              "2026-05-17"
+            ],
+            "offered": true
+          },
+          "IT/Hydro pumped storage": {
+            "missing": 334,
+            "missing_dates_utc": [
+              "2026-05-11",
+              "2026-05-12",
+              "2026-05-13",
+              "2026-05-14",
+              "2026-05-15",
+              "2026-05-16",
+              "2026-05-17"
+            ],
+            "offered": true
+          },
+          "NO/Hydro pumped storage": {
+            "missing": 386,
+            "missing_dates_utc": [
+              "2026-05-12",
+              "2026-05-13",
+              "2026-05-14",
+              "2026-05-15",
+              "2026-05-16",
+              "2026-05-17"
+            ],
+            "offered": true
+          },
+          "SI/Others": {
+            "missing": 672,
+            "missing_dates_utc": [
+              "2026-05-11",
+              "2026-05-12",
+              "2026-05-13",
+              "2026-05-14",
+              "2026-05-15",
+              "2026-05-16",
+              "2026-05-17"
+            ],
+            "offered": false
+          }
+        },
+        "proxy": {
+          "DK/Solar": {
+            "missing": 137,
+            "missing_dates_utc": [
+              "2026-05-20",
+              "2026-05-21",
+              "2026-05-22",
+              "2026-05-23",
+              "2026-05-24"
+            ],
+            "negative": 0
+          },
+          "DK/Wind offshore": {
+            "missing": 9,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "DK/Wind onshore": {
+            "missing": 9,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "ES/Hydro Run-of-River": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "ES/Solar": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "ES/Wind onshore": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "MD/Hydro Run-of-River": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "MD/Solar": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          },
+          "MD/Wind onshore": {
+            "missing": 4,
+            "missing_dates_utc": [
+              "2026-05-21"
+            ],
+            "negative": 0
+          }
+        }
+      },
+      "national_proxy_missing_outside_diagnostics": 142,
+      "national_proxy_missing_quarters": 142,
+      "norway_zonal_gaps": {
+        "prior": {},
+        "proxy": {}
+      },
+      "settlement_residuals": {
+        "DK": {},
+        "SE": {}
+      },
+      "source_manifest_sha256": "8297cc2a4dcba9a8be842090a0eade5d0ac5d9a9eace7175d7614d12e8946177",
+      "start_utc": "2026-05-18T00:00:00+00:00"
+    },
+    "november": {
+      "comparison_sha256": "6cc7e02c5e9ea86112760b2938875114ff2cb2162c590532f35c9dccdd5cda2d",
+      "danish_missing_hour_comparison": {
+        "Solar": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        },
+        "Wind offshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        },
+        "Wind onshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        }
+      },
+      "joint_and_candidate": {
+        "affected_outside_diagnostics": 0,
+        "affected_quarters": 0,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 39,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 0,
+        "interpolated_by_area": {},
+        "interpolated_dates_utc": {},
+        "offers": 427,
+        "proxy_offers": 139,
+        "reconstructed_load_areas": 40
+      },
+      "national": {
+        "affected_outside_diagnostics": 0,
+        "affected_quarters": 0,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 16,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 0,
+        "interpolated_by_area": {},
+        "interpolated_dates_utc": {},
+        "offers": 303,
+        "proxy_offers": 97,
+        "reconstructed_load_areas": 33
+      },
+      "national_gaps": {
+        "prior": {
+          "DK/Biomass": {
+            "missing": 448,
+            "missing_dates_utc": [
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "DK/Fossil gas": {
+            "missing": 448,
+            "missing_dates_utc": [
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "DK/Fossil oil": {
+            "missing": 448,
+            "missing_dates_utc": [
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "DK/Waste": {
+            "missing": 448,
+            "missing_dates_utc": [
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "ES/Battery": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Biomass": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Fossil gas": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Fossil hard coal": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Fossil oil": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Hydro pumped storage": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Hydro water reservoir": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Nuclear": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Others": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "ES/Waste": {
+            "missing": 1,
+            "missing_dates_utc": [
+              "2026-11-07"
+            ],
+            "offered": true
+          },
+          "IT/Battery": {
+            "missing": 306,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "IT/Fossil coal-derived gas": {
+            "missing": 480,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "IT/Fossil hard coal": {
+            "missing": 481,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "IT/Fossil oil": {
+            "missing": 488,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "IT/Hydro pumped storage": {
+            "missing": 430,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": true
+          },
+          "LV/Battery": {
+            "missing": 672,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07",
+              "2026-11-08"
+            ],
+            "offered": false
+          },
+          "NO/Hydro pumped storage": {
+            "missing": 353,
+            "missing_dates_utc": [
+              "2026-11-02",
+              "2026-11-03",
+              "2026-11-04",
+              "2026-11-05",
+              "2026-11-06",
+              "2026-11-07"
+            ],
+            "offered": true
+          }
+        },
+        "proxy": {}
+      },
+      "national_proxy_missing_outside_diagnostics": 0,
+      "national_proxy_missing_quarters": 0,
+      "norway_zonal_gaps": {
+        "prior": {},
+        "proxy": {}
+      },
+      "settlement_residuals": {
+        "DK": {},
+        "SE": {
+          "EXP16-SE4": {
+            "nuclear": {
+              "basis": "Inferred zero residual from exact reported MWh total and other components",
+              "first_utc": "2026-11-02T00:00:00+00:00",
+              "last_utc": "2026-11-03T22:45:00+00:00",
+              "quarters": 188
+            }
+          }
+        }
+      },
+      "source_manifest_sha256": "bd229a0b3436e4ae8da4ffb96eb8f3c77c5ee17ab297ae6559fc3692aeefaa82",
+      "start_utc": "2026-11-09T00:00:00+00:00"
+    },
+    "summer_trade": {
+      "comparison_sha256": "ea1619e10756f684b575ea45509eb3c84d4db5ddb65667da1102f08179be9864",
+      "danish_missing_hour_comparison": {
+        "Solar": {
+          "partial_hour_missing_quarters": 14,
+          "positive_hours": 1,
+          "reported_mwh": 0.515,
+          "whole_missing_hours": 1
+        },
+        "Wind offshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        },
+        "Wind onshore": {
+          "partial_hour_missing_quarters": 0,
+          "positive_hours": 0,
+          "reported_mwh": 0.0,
+          "whole_missing_hours": 0
+        }
+      },
+      "joint_and_candidate": {
+        "affected_outside_diagnostics": 0,
+        "affected_quarters": 0,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 39,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 0,
+        "interpolated_by_area": {},
+        "interpolated_dates_utc": {},
+        "offers": 416,
+        "proxy_offers": 138,
+        "reconstructed_load_areas": 40
+      },
+      "national": {
+        "affected_outside_diagnostics": 0,
+        "affected_quarters": 0,
+        "exchange": {
+          "fixed_observed": 26,
+          "missing_prior": {},
+          "other_free_not_rebuilt": 16,
+          "scored_peak_bounds": 27
+        },
+        "interpolated_area_quarters": 0,
+        "interpolated_by_area": {},
+        "interpolated_dates_utc": {},
+        "offers": 295,
+        "proxy_offers": 97,
+        "reconstructed_load_areas": 33
+      },
+      "national_gaps": {
+        "prior": {
+          "IT/Battery": {
+            "missing": 427,
+            "missing_dates_utc": [
+              "2026-07-13",
+              "2026-07-14",
+              "2026-07-15",
+              "2026-07-16",
+              "2026-07-17",
+              "2026-07-18",
+              "2026-07-19"
+            ],
+            "offered": true
+          },
+          "IT/Fossil oil": {
+            "missing": 16,
+            "missing_dates_utc": [
+              "2026-07-17",
+              "2026-07-18",
+              "2026-07-19"
+            ],
+            "offered": true
+          },
+          "IT/Hydro pumped storage": {
+            "missing": 379,
+            "missing_dates_utc": [
+              "2026-07-13",
+              "2026-07-14",
+              "2026-07-15",
+              "2026-07-16",
+              "2026-07-17",
+              "2026-07-18",
+              "2026-07-19"
+            ],
+            "offered": true
+          },
+          "NO/Hydro pumped storage": {
+            "missing": 320,
+            "missing_dates_utc": [
+              "2026-07-13",
+              "2026-07-14",
+              "2026-07-15",
+              "2026-07-16",
+              "2026-07-17",
+              "2026-07-18",
+              "2026-07-19"
+            ],
+            "offered": true
+          }
+        },
+        "proxy": {
+          "DK/Solar": {
+            "missing": 18,
+            "missing_dates_utc": [
+              "2026-07-20",
+              "2026-07-21",
+              "2026-07-24",
+              "2026-07-26"
+            ],
+            "negative": 0
+          }
+        }
+      },
+      "national_proxy_missing_outside_diagnostics": 18,
+      "national_proxy_missing_quarters": 18,
+      "norway_zonal_gaps": {
+        "prior": {},
+        "proxy": {}
+      },
+      "settlement_residuals": {
+        "DK": {},
+        "SE": {
+          "EXP16-SE4": {
+            "nuclear": {
+              "basis": "Inferred zero residual from exact reported MWh total and other components",
+              "first_utc": "2026-07-22T22:00:00+00:00",
+              "last_utc": "2026-07-26T23:45:00+00:00",
+              "quarters": 392
+            }
+          }
+        }
+      },
+      "source_manifest_sha256": "1f1747cc1e42229bf3e3300b76de21270f41ccf822b9dbb4a674c75273001609",
+      "start_utc": "2026-07-20T00:00:00+00:00"
+    }
+  }
+}

@@ -1,5 +1,10 @@
 # G02 independent reproduction and trial readiness
 
+The [historical input audit](price-formation-dependencies.md) reconstructs the
+offer capacities and checks every scored trade limit and fixed schedule.
+It identifies gaps in demand and renewable inputs that remain outside the
+original diagnostic exclusions.
+
 The [matched historical scorecard](price-formation-scorecard.md) combines the
 three frozen cases by week, season, price zone and signed spread. It also checks
 the candidate’s minimum shortfall quarter by quarter. Fresh evidence is still
