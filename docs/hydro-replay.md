@@ -120,7 +120,40 @@ the conditioned electricity demand includes uses that can respond in a
 joint sector model. The replay holds them fixed. Allowing them to fall
 would confound the effect of water policy.
 
-### Recovery after an interruption
+## Recovery after an interruption
+
+The [recovery record](../data/validation/hydro-recovery-v1.json)
+preserves two interrupted attempts. The original worker stopped after
+2,293 days. Recovery verified every saved ZIP member and the complete
+index in 73.404 seconds. The 141 storage states and 24 response budgets
+matched the opening at 23:00 UTC on 14 March 2033. The checkpoint
+carries 9,464.452 seconds of solver work into the cumulative runtime.
+
+The first resumed worker reached day 4,252 before Windows denied the
+next journal replacement. A progress read shortly before the failure
+may have held the file open. The precise source of the conflict is
+unknown. Temporary directory cleanup removed that worker's staged data.
+It cost another 9,118.718 seconds and supplied no observations to the
+decision.
+
+The second retry, `resumed-02`, uses the registered `recovery-01`
+checkpoint and starts again on day 2,294. It keeps staged files on
+exception and retries only the original journal write on transient
+Windows file locks. No numerical code or scenario setting changes.
+During dispatch, use the worker handle and index file size for progress.
+Opening the live journal can interfere with atomic replacement.
+
+To reproduce the protected retry from this precise saved checkpoint
+in a fresh directory, use the following commands.
+
+```powershell
+python -B -m scripts.hydro_recovery repeat-01 recovery-01
+python -B -m scripts.hydro_replay audit repeat-01 native-01
+python -B -m scripts.hydro_decision repeat-01 native-01 pairs-01
+python -B -m scripts.hydro_handoff repeat-01 native-01 pairs-01 trace-01
+```
+
+### Recover a different stopped attempt
 
 Use recovery only after the worker stops. A complete native checkpoint
 with `checkpoint.json` can be used directly. If only a staged journal
@@ -130,19 +163,20 @@ there is one staging directory for this attempt before using it.
 
 ```powershell
 $base = 'outputs/data-foundation/g04/full-v1'
-$source = "$base/continuous-01"
+$source = "$base/continuous-02"
 $journal = @(Get-ChildItem -LiteralPath "$source/dispatch" -Filter committed_window.json -Recurse)
 if ($journal.Count -ne 1) { throw 'Expected one journal from the stopped attempt' }
 python -B -m euroenergy scenario-recover --staging-dir $journal[0].DirectoryName `
-    --inputs "$source/scenario.json" --output "$base/recovery-01"
+    --inputs "$source/scenario.json" --output "$base/rebuilt-01"
 if ($LASTEXITCODE) { throw 'Recovery failed' }
-python -B -m scripts.hydro_replay solve resumed-01 --resume "$base/recovery-01"
+python -B -m scripts.hydro_replay solve continued-01 --resume "$base/rebuilt-01"
 ```
 
-Reapply both audits to `resumed-01`. A partial window is solved again.
+Reapply both audits and the handoff check to `continued-01`.
+A partial window is solved again.
 Do not start a later year independently or initialize a new stock level.
 
-### Rollback
+## Rollback
 
 The original reference remains in place. To select it for downstream
 analysis and check its identity, use the following paths and commands.
