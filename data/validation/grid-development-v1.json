@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "study": "G03 v2 Nordic physical development",
+  "registered_date": "2026-12-18",
+  "purpose": "development_and_regression_only",
+  "trial_access": false,
+  "production_change": false,
+  "reference": "e1877cf6a7bc6994ee7c50c7ab5c13f6e292d5f2",
+  "question": "Which Norwegian generator or load locations materially change NO5 to NO2 power flow, and do grid assumptions explain discrepancies here or on SE3 to SE4?",
+  "sources": {
+    "design": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+    "baseline": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+    "five_country": "8bde27db1b43f033630576ffe8cd3a13e45d0217feab5182a9054b493e9c7c0c",
+    "march_registry": "3b7d43f1398257e1bc1470a96e1efe3f012a4015a5db3d7b732f1a20bd37dbe7",
+    "meter_plan": "099a059e024493a7739abd5c069590f005032eb58f03b8bad37aeb94ba7ecb86",
+    "physical_controls": "f63ada02394762fddadb13c4c4bad803fa69fef127aafa102d9f4094a72520ae"
+  },
+  "dates": {
+    "july": "2026-07-06",
+    "november": "2026-11-09"
+  },
+  "clock": "Seven days from Monday 00 UTC, end exclusive. Only the matching G01 replay, dated prior calibration metadata and March 23-29 grid proxies. No other weeks. Use pre-existing retrospective versions and traces only. No as-of, forecast, publication or commercial rights implied.",
+  "permissions": "Internal development. ENTSO-E A11 NO forward minus reverse and Svenska kraftnät CC BY 4.0 SE signed MW validation only. Energinet ProductionConsumptionSettlement MWh per native hour, west negated and east unchanged. No observations enter optimization. Retain the two existing archives and both controls. No sealed, future, mixed-window or trial files.",
+  "region": "NO5--NO2 is the Norwegian study region. Separate priority SE3--SE4, guard SE1--SE2 and SE2--SE3 unchanged. Also report two-priority and four-boundary Nordic panels. DK1--DK2 endpoints diagnostic only.",
+  "primary": "hydro",
+  "comparators": [
+    "joint",
+    "national-eur",
+    "schedule"
+  ],
+  "denominator": "All 672 native quarters per week per NO or SE cut. Use 168 paired native hours per terminal for DK, averaging four simulations. Report both observed study coverage and full calendar-month coverage. Unobserved parts of a month confer no credit. No filtering by event, congestion or sign. Also show the frozen common-clean diagnostic. No substitution, gap filling, or scoring partial runs.",
+  "design": "Hold G01 joint demand served, offer totals, hydro headroom, market trades and external path targets fixed. Preserve the existing national net constraint and separately report physical rerouting. Reconcile archived dispatch and both signed model scores. Never fit a schedule or a meter. Every experiment isolated, no combinations.",
+  "alternatives": {
+    "hydro": {
+      "module": "siting",
+      "purpose": "selection",
+      "method": "Allocate Norwegian hydro dispatch and headroom by March candidate MW / total inventory MW in each zone. Retain equal weights for unresolved shares.",
+      "reason": "Concentrated hydro supply may change cut loading."
+    },
+    "demand": {
+      "module": "load",
+      "purpose": "diagnostic",
+      "method": "March applied MWh by bus / March total served in zone, plus remaining fraction on control sites, applied to each fixed zonal load.",
+      "reason": "Separate load location from plant location without assuming later hourly demand measurements."
+    },
+    "transformer": {
+      "module": "transformer",
+      "purpose": "diagnostic",
+      "method": "Raise transformer leakage assumption from 0.12 to 0.15 pu, hold nameplate fixed.",
+      "reason": "Test transfer across voltage levels without adding fictitious lines."
+    },
+    "directional": {
+      "module": "rating",
+      "purpose": "diagnostic",
+      "method": "Reduce only forward thermal bounds on all signed priority-cut elements to 90%, respecting stored orientation.",
+      "reason": "Bound exposure to a directional derating. This is hypothetical."
+    },
+    "outage": {
+      "module": "availability",
+      "purpose": "diagnostic",
+      "method": "Open the highest rated Norwegian priority branch (lexicographically first on ties) or the single SE SouthWest DC link. Remove AC angle constraint as well as branch.",
+      "reason": "Test a missing path without imputing a historical outage."
+    },
+    "ties": {
+      "module": "solver",
+      "purpose": "diagnostic",
+      "method": "Joint and hydro NO, joint SE. Use existing cut_range at default action budgets, minimize path deviation and extremize signed cut at that optimum. Compare dual simplex and IPM.",
+      "reason": "Separate mapping effects from non-unique physical dispatch."
+    },
+    "loss": {
+      "module": "converter",
+      "purpose": "diagnostic",
+      "method": "Great Belt joint transfer as midpoint. Add 1% of absolute quarterly MW to west and subtract 1% from east before hourly aggregation. Compare endpoint MAE and paired loss balances.",
+      "reason": "Test a transparent 2% total terminal accounting sensitivity without estimating losses from observations. No feedback into dispatch."
+    }
+  },
+  "schedule": "Simulated joint domestic trade oriented to the signed cut. NO2--NO5 must be reversed. Use published national-eur physical and frozen joint physical as additional comparators. Strongest comparator is lowest pooled MAE in each comparison. Ties in listed order.",
+  "diagnostics": "Hydro and demand use all quarters. Transformer, rating, outage and solver ranges use every third UTC hour at minute zero, 56 samples per week on each priority cut. Include archived joint at those exact times and check default solver reproduction. DK uses all quarters and both ends. No inference from diagnostic subsamples to other intervals.",
+  "materiality": "Mean absolute change in modeled MW at least 1% of the nominal signed cut rating sum. Report paired MAE change separately. Test whether hydro minus joint error improvement can switch sign within per-quarter optimal cut envelopes. Never select solver solutions using meters.",
+  "uncertainty": "Report seasonal, UTC-day and pooled signed bias, absolute error and directional disagreement. Give descriptive 2.5/97.5 percentiles from paired whole-day resampling, stratified by week, 2000 repetitions with seed 303. These exposed weeks cannot establish generalization.",
+  "thresholds": {
+    "native_coverage": 0.98,
+    "regional_gain": 0.1,
+    "priority_max_worsening": 0.05,
+    "limit_mw": 0.00001,
+    "balance_mw": 0.0001,
+    "action_mw": 0.00001,
+    "schedule_budget_mw": 0.0001,
+    "trace_mw": 0.0001,
+    "material_fraction": 0.01
+  },
+  "decision": "Advance hydro for further development only if the Norwegian pooled MAE falls at least 10% against the best comparator, no priority cut deteriorates over 5% pooled or in either week against its best comparator, each scored border-month has 98% native coverage, balance, limits and no artificial power or shedding pass and independent topology and availability support the claim. Otherwise retain joint. Diagnostic alternatives ineligible. No site or congestion claims without independent terminal, limits, status and event labels. No qualification.",
+  "failure": "Fail closed on altered evidence, incomplete clocks, solver failure or unaccounted breach. Retain failed artifacts, record timing and cause, continue independent tasks. A changed study requires a new frozen version. Report missing sources, unmeasured intervals, timing and costs. Write only to unused versioned directories."
+}
