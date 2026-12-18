@@ -1,5 +1,7 @@
 """Synthetic tests for G04 planning guidance generation."""
 
+from hashlib import sha256
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -7,8 +9,19 @@ import pytest
 from euroenergy.chronological import ChronologicalMarket
 from euroenergy.routing_inventory import verified
 from euroenergy.scenario_run import _scenario_market, _stores
-from scripts.hydro_guidance import PLAN, SHA, limited_capacity, match_2050, policy, solve
+from scripts.hydro_guidance import PLAN, SHA, limited_capacity, match_2050, policy, raw_receipt, solve
 from scripts.hydro_reference import PIN
+
+
+def test_archived_receipt_keeps_original_byte_digest(tmp_path):
+    path = tmp_path/"receipt.json"
+    original = b'{"value": 2}\r\n'
+    path.write_bytes(original)
+    key = sha256(original).hexdigest()
+    assert raw_receipt(path, key) == {"value": 2}
+    path.write_bytes(original.replace(b"\r\n", b"\n"))
+    with pytest.raises(ValueError, match="receipt"):
+        raw_receipt(path, key)
 
 
 def test_daily_coverage_and_fractional_response():

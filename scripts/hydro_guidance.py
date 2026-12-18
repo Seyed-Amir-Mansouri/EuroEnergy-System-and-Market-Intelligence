@@ -169,6 +169,13 @@ def prepare(optimizer, arrays, initial, names, year):
     return np.array(rates), np.array(targets), report
 
 
+def raw_receipt(path, expected):
+    """Local source records use the original bytes, including CRLF, unlike Git text manifests."""
+    data = path.read_bytes()
+    require(sha256(data).hexdigest() == expected, "Different 2050 daily presolve receipt")
+    return json.loads(data)
+
+
 def match_2050(report, prior):
     require(report["reservoirs"].keys() == prior["reservoirs"].keys() and
             abs(report["daily_screen_unserved_mwh"]-prior["daily_screen_unserved_mwh"]) <= .001,
@@ -196,7 +203,10 @@ def run(name):
     costs = dict(completed=False, phases={}, external_requests=0, purchases_eur=0)
     try:
         control(review)
-        prior = verified(TARGET, TARGET_SHA)
+        prior = raw_receipt(TARGET, TARGET_SHA)
+        require(prior["control_config_sha256"] == review["scenario_sha256"]
+                and prior["control_archive_sha256"] == review["archive_sha256"]
+                and prior["control_index_sha256"] == review["index_sha256"], "Wrong source for 2050 guidance")
         config = json.loads(CONFIG.read_bytes())
         optimizer = ChronologicalMarket(_scenario_market(config, pd.Timestamp(review["start"])), _stores(config["storage"]))
         require(set(plan["years_by_profile"]) == set(config["profiles"]), "Missing planning phase")
