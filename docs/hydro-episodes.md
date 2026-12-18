@@ -90,3 +90,99 @@ costs and constraints that couple different hours.
 An import ceiling binding during a shortage cannot by itself establish
 the benefit of expanding a line. The optimistic gaps also overlap with
 the [local supply decomposition](hydro-reference-v1.md).
+
+## Results
+
+The [verified comparison](benchmarks/hydro-episodes-v2.json) covers
+8,064 committed quarters and 967,680 area-quarters per policy. The six
+opening controls matched every recorded field exactly. The largest
+numerical reserve adjustment was 0.000005046 MWh. Both policies
+completed all cases. Their combined solve and accounting time including
+opening controls was 1,156.984 worker seconds, with a further 74.631
+seconds for verification and reporting. No purchases or external
+requests were made.
+
+| Policy | Unserved GWh | System hours | Closing depletion GWh | Ranking total GWh |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 1,577.59 | 775.00 | 0.00 | 1,577.59 |
+| Water value | 1,555.78 | 780.25 | 1,109.82 | 2,665.60 |
+| Soft stock | 1,292.24 | 663.50 | 3,157.24 | 4,449.48 |
+
+Closing depletion counts each store's loss of deliverable energy once
+per episode. It ignores positive differences at other stores, so it
+can exceed the system's net reduction in stored energy. The ranking
+total is a conservative screening metric. Only the first column measures
+unserved demand.
+
+| Episode | Original GWh | Water value GWh | Soft stock GWh |
+| --- | ---: | ---: | ---: |
+| SE1 summer | 170.35 | 170.35 | 141.30 |
+| SE1 winter | 480.78 | 480.78 | 386.40 |
+| NO5 spring | 252.36 | 252.36 | 241.78 |
+| NO5 winter | 131.95 | 110.14 | 73.91 |
+| SE1 autumn | 402.07 | 402.07 | 405.00 |
+| Portugal | 140.08 | 140.08 | 43.86 |
+
+**Water value** reduced total shortages by 21.81 GWh (1.38%).
+Omitting the NO5 winter episode removes the entire net gain to numerical
+precision. System shortage duration increased by 5.25 hours. Summed
+over the six episodes, SE01 improved by 22.78 GWh and NOS3 by 13.56 GWh,
+while NOM1 worsened by 14.53 GWh. Across individual quarters and areas,
+194.33 GWh of decreases coincided with 172.52 GWh of increases elsewhere
+or at other times. Net savings were 9.94 GWh in the first weeks and
+11.87 GWh in the second weeks.
+
+**Soft stock** reduced shortages by 285.35 GWh (18.09%). The Portugal
+episode contributed 96.22 GWh. Swedish autumn worsened by 2.93 GWh.
+Leaving one case out at a time gives savings between 189.12 and
+288.28 GWh. The much larger closing depletion leaves the cost of
+replenishing stocks outside these short cases uncertain.
+
+With unlimited transfers, the optimistic calculation found enough
+instantaneous supply in every shortage quarter. Applying actual
+directional bounds left at least 0.133 GWh unmet under rated
+discharge. With inherited usable stocks and the same bounds, this rose
+to 30.062 GWh for the original, 56.926 GWh for water value and 4.247 GWh
+for soft stock. Most observed shortfalls cannot be attributed from
+these instantaneous limits alone.
+
+**Decision** — Keep the original as the incumbent. Water value ranked
+first among the two alternatives after accounting for closing depletion,
+so it proceeds to the [single continuous test](../data/validation/hydro-replay-v1.json).
+The alternative with the largest short-run raw improvement remains
+recorded. Neither policy has earned qualification.
+
+## Reproduce the comparisons
+
+Use the [documented environment](validation-protocol.md#reproduce-the-checks)
+and the private physical inputs specified in the [reference guide](hydro-reference-v1.md).
+The following preparation commands are needed only if the corresponding
+directories under `outputs/data-foundation/g04` are absent. They refuse
+to replace existing runs. The registered hashes apply to the solver and
+its numerical environment at the study revision.
+
+```powershell
+python -B -m scripts.hydro_reference baseline-01
+python -B -m scripts.hydro_guidance curves-02
+python -B -m scripts.hydro_floor reserve-01
+```
+
+Use a new name to solve the six cases, then reconstruct their ledgers and
+check the decision. To recheck the original second attempt, run the last
+two commands with `matched-01`. The control comes directly from the
+unchanged continuous archive. Selecting it requires no solver rollback.
+
+```powershell
+python -B -m scripts.hydro_episodes matched-02
+python -B -m scripts.hydro_episodes matched-02 --verify
+python -B -m scripts.hydro_episode_report matched-02
+python -B -m pytest -q -rs --tb=short tests/test_hydro_floor.py tests/test_hydro_episodes.py
+```
+
+The original run used three separate workers with independent output
+directories for the six cases. Summed worker time can exceed elapsed
+wall time. Running the cases in series uses the same clocks, inputs and
+decision rule. The first attempt can be traced in the history at
+`4167731`, including its [source manifest](../data/validation/hydro-episodes-lock-v1.json).
+The [rerun manifest](../data/validation/hydro-episodes-lock-v2.json)
+binds the updated code and unchanged engine.
