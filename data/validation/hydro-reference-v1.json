@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "study": "G04 v2 independent continuous reference ledger",
+  "registered_utc_date": "2026-12-18",
+  "reference_commit": "b300f18ccbb3acd7597f21a19e2b58973ef6e82e",
+  "question": "How much modeled shortage survives optimistic local power, import and stored-energy ceilings at each committed quarter?",
+  "permissions": "Offline development only. Use the existing ERAA and TYNDP NT+ conditioned simulation and reports, including simulated planning dates in 2027. No realized labels, trial inputs, historical meter files, or protected data. No redistribution of source payloads. The planning series are not a forecast vintage.",
+  "start_utc": "2026-12-03T23:00:00+00:00",
+  "end_exclusive_utc": "2050-12-31T23:00:00+00:00",
+  "hours_per_step": 0.25,
+  "commit_steps": 96,
+  "lookahead_steps": 192,
+  "windows": 8794,
+  "quarters": 844224,
+  "area_count": 120,
+  "offer_count": 1224,
+  "corridor_count": 192,
+  "store_count": 141,
+  "source_manifests_lf_sha256": {
+    "planning-bridge-2026-2050.json": "f96dab222f8c731df031b625625e95137f9dc91ad0e88c16a8ef13996e6e5da4",
+    "closed-loop-hours-8794.json": "4391ad9d1f639e5f720e5446770efaf7faef289f5e6d937c98cca42bf954c974",
+    "closed-loop-all-8794-days.json": "dd82c7c2e19f3c834c82adbce95db9aa5b25cdf408031a6f295e487af4d501d2"
+  },
+  "control": "Original 48-hour lookahead, 24-hour commitment, six dated planning phases and published storage split. Source digests and unrounded shortage from the planning bridge. Cross-check original allocation only against the completed duration and trajectory reports. Preserve the existing daily handoff and initial stock rule.",
+  "diagnostic": "Historical simulation reconstruction only. No alternative, tie-break or selection. At each area-quarter include all available offers ignoring daily activation coupling, simultaneous directional imports at their bounds and every turbine or battery at rated power. Report the unavoidable local power gap under these ceilings. Then restrict discharge first by inherited energy plus natural inflow, then by the existing minimum stock. Allocate incremental gaps in this order. The remainder is unresolved under these local tests. Separately flag shortages coincident with saturated net imports. Never sum this overlap with the mutually exclusive gaps. The bounds do not establish network deliverability, historical scarcity or causality.",
+  "balances": "Read raw committed slots only, validate all water and nodal identities, generation, exchanges, charge, release, state bounds, spill in MWh, and no new slack. Track system and regional duration separately. Day labels are the date of the fixed 23:00 UTC commitment plus one hour. No exclusions. Keep seasonal and annual sums, per-store and per-area daily ledgers and a hard-input fingerprint.",
+  "thresholds": {
+    "physical_mw_or_mwh": 0.00001,
+    "shortage_mw": 0.00001,
+    "rounded_report_mwh": 0.00051,
+    "control_mwh": 0.00001
+  },
+  "failure": "Reject altered hashes, incomplete clocks, nonfinite values, mismatched source totals, unexplained balances and limit violations. Preserve failed attempts and timings in fresh local folders. No eligibility or promotion decision. Freeze separate experiments before comparing policies."
+}
