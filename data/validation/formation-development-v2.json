@@ -1,0 +1,128 @@
+{
+  "study": "G02 historical price formation and generation economics",
+  "schema_version": 2,
+  "registered_utc_date": "2026-12-18",
+  "purpose": "development_and_regression_only",
+  "engineering_commit": "d228d38241628bec6f4f278717cd00f831acdc88",
+  "output_root": "outputs/data-foundation/g02-v2",
+  "trial_access": false,
+  "production_change": false,
+  "question": "Can correcting production or load inputs or changing the economics of supply reduce price MAE without compromising dispatch, the signed spreads or the physical balance?",
+  "evidence": {
+    "design": "1619392ddd56bb2b9c3d5fa4f435085f1cee535629fedb91fbba4a9b1f18b4a9",
+    "baseline": "bbd18c591d115ef8715790d0c3498a59193d08ce5237134a05d8ebf947ce5d8b",
+    "original_plan": "89aa59595e014d520147bbf1d07152dcbd7a612a99e5662a0d899ba9809ee096",
+    "nomination": "0400d6b22e6f7770035c996083e3c8c6c4da276bc8d02337be3b617b3954c5a0",
+    "dependencies": "96fa5336a59ccad56cf880898c0c1a97143249a5586233c891f1dae515b5a4b5",
+    "matched": "604f23f0e649ea43d4a249a8c60694517e854685f415b57c7d54040c43d94ff5",
+    "native": "657353c6f0f71170234e0dfaafa8c4510f309582e60ebdd38d1913d744324772",
+    "shortage": "200777f418b90d814df203a91f562d5f673d35f1d95e67b045461f43f497521a",
+    "sources": "b4741c551d623760562d050b90144362f8abca81702c5c6882c5e8539e9f721f",
+    "cost_extract": "1031e56d76bd94b56ad79c3bcd7c6539bb223127bf4a9cdff5f430a0cab5449d",
+    "reference_clearing": "4c9f41069b3b4f7351a9477dedcab38b0bbd86653b8eff3d6db3dbe0baa88529"
+  },
+  "controls": {"national-eur": 33, "joint": 47},
+  "reference": "joint",
+  "prior_nomination": "water_median",
+  "weeks": ["may", "july", "summer_trade", "august", "november"],
+  "separate_check": "march",
+  "start_dates_utc": {
+    "march": "2026-03-23",
+    "may": "2026-05-18",
+    "july": "2026-07-06",
+    "summer_trade": "2026-07-20",
+    "august": "2026-08-24",
+    "november": "2026-11-09"
+  },
+  "clocks": "Seven days starting at 00:00 UTC, end exclusive. Exactly 672 preceding quarters for calibration. Only the six named historical archives. Reject unverified or mixed protected periods before access, including upstream files. Only the pinned six-window cost extract may supply historical gas and auction prices. Never reopen the annual auction workbook.",
+  "inputs": "Historical controls use realized demand, renewable proxies, fixed exchanges and the verified comparison inventories, including their documented gaps. Price and dispatch outcomes are labels only. Preserve every fixed schedule. Local historical use only. Check version, units, receipt, revision, original publication and rights for each input before its use. No forecast, trial or commercial inference.",
+  "repair_gate": "Audit 729 missing production cells and the interpolated loads. For DK1 and DK2 compare Energy-Charts public_power and Energinet ProductionConsumptionSettlement by area, technology and complete native hour. Never distribute hourly MWh to unobserved quarters. Require permitted, equivalent, versioned quarter-hour data with matching boundaries and coverage before a repair. Log missing and ambiguous sources, leave controls fixed and proceed independently.",
+  "alternatives": {
+    "dk_generation": {
+      "module": "generation_input",
+      "purpose": "conditional",
+      "method": "Only for a verified native quarter replacement of all missing Danish solar and wind proxy cells. Preserve observed cells and all bids. Rebuild only affected area capacities from matching area values.",
+      "reason": "A missing reading converted to zero can remove supply. An hourly disagreement alone cannot identify the missing quarter."
+    },
+    "demand": {
+      "module": "demand_input",
+      "purpose": "conditional",
+      "method": "Only for verified original quarter loads for all interpolated national cells. Replace those cells alone, retaining the registered zonal shares and pumping.",
+      "reason": "Separate the effect of interpolation from changes to the generation proxies."
+    },
+    "gas": {
+      "module": "gas",
+      "purpose": "diagnostic",
+      "method": "Use the historical gas_single scope and formula with TYNDP CCGT present 1. Use only the admitted local extract for the six complete preceding THE gas days and successful T3PA auctions in those date ranges.",
+      "reason": "Reproduce the dated thermal sensitivity on the native dispatch denominator."
+    },
+    "without_carbon": {
+      "module": "carbon",
+      "purpose": "diagnostic",
+      "method": "Set the gas case allowance component to zero. Leave all other terms unchanged.",
+      "reason": "A paired subtraction from gas isolates the dated carbon component. This is a counterfactual."
+    },
+    "older_ccgt": {
+      "module": "efficiency",
+      "purpose": "diagnostic",
+      "method": "In the gas case substitute TYNDP CCGT old 2 at 48% NCV efficiency for CCGT present 1 at 56%. Hold VOM and carbon factor fixed.",
+      "reason": "Measure sensitivity to heat rate without inferring actual fleet efficiency."
+    },
+    "hard_coal": {
+      "module": "coal",
+      "purpose": "conditional",
+      "method": "In the same countries as gas, price hard coal from complete permitted preceding-week API 2 ARA daily assessments in USD per metric tonne at 6000 kcal/kg net as received. Use same-day ECB USD per EUR, divide EUR per tonne by 6.978 MWh thermal per tonne and take the weekday mean over the five dates. Apply the same T3PA cost per tonne as gas, the verified TYNDP Hard coal old 2 reference and no uplift. Require all five paired dates per week.",
+      "reason": "Test relative merit order with both fuels dated. If unavailable, report only the implied break-even delivered hard coal cost against gas and the unresolved fuel evidence. Never supply invented quotes."
+    },
+    "peak_only": {
+      "module": "availability",
+      "purpose": "diagnostic",
+      "method": "Remove only the 10% headroom in historical gas and hard coal profiles verified to use 1.10 times the prior peak. Preserve regional splits. Report true plant availability separately as unavailable unless unit revisions, dates and mappings are verifiable.",
+      "reason": "Measure the exposure of prices and shortfalls to the capacity proxy."
+    },
+    "low_tranche": {
+      "module": "bids",
+      "purpose": "selection",
+      "method": "Use the v1 baseload split with its prior tenth percentile, complete nonnegative histories and -5 EUR/MWh first tranche. Include fossil brown coal / lignite alongside nuclear, geothermal and waste. Keep residual bids and total MW. List incomplete pairs left unchanged.",
+      "reason": "Test whether historically persistent output explains part of the missed negative-price regime."
+    },
+    "reservoir": {
+      "module": "hydro",
+      "purpose": "reference",
+      "method": "Reproduce the frozen water_median change on B12 in NO1 to NO5 from the preceding week, unchanged as a reference.",
+      "reason": "Measure incremental changes against the existing hydro result while preserving the original nomination."
+    },
+    "westbound": {
+      "module": "transfer",
+      "purpose": "diagnostic",
+      "method": "Hold DK1 to DK2 at 180 MW and change only DK2 to DK1 from 180 to the 600 MW nominal envelope. Preserve all other directional limits.",
+      "reason": "The westbound constraint dominated the original signed spread error. Nominal capacity is not proof of available capacity."
+    }
+  },
+  "experiments": {
+    "dk_generation": ["dk_generation"],
+    "demand": ["demand"],
+    "gas": ["gas"],
+    "gas_no_carbon": ["gas", "without_carbon"],
+    "gas_old": ["gas", "older_ccgt"],
+    "coal": ["hard_coal"],
+    "gas_coal": ["gas", "hard_coal"],
+    "peak_only": ["peak_only"],
+    "low_tranche": ["low_tranche"],
+    "reservoir": ["reservoir"],
+    "reservoir_low": ["reservoir", "low_tranche"],
+    "westbound": ["westbound"],
+    "reservoir_westbound": ["reservoir", "westbound"]
+  },
+  "contrasts": "Compare all cases to joint and national. Compare gas_no_carbon and gas_old to gas, gas_coal to each single fuel, reservoir_low to each component, and reservoir_westbound to reservoir and westbound. No other combinations. A missing input blocks only dependent cases. No post-result substitutions.",
+  "eligible": ["dk_generation", "demand", "low_tranche", "reservoir_low"],
+  "eligibility": "A listed case requires complete permitted inputs for its change, 6 verified weeks, successful physical checks and all engineering screens. No diagnostic, unverified repair, protected, unavailable or rights-restricted case may advance. The original nominee cannot be selected here.",
+  "denominators": {"regression_quarters": 3360, "zones": 38, "spreads": 17, "commercial_corridors": 27, "prices": 127680, "spread_observations": 57120, "free_exchanges": 90720, "native_generation_expected": 493080, "native_generation_paired": 485432},
+  "metrics": "Use equal weights for five full weekly MAEs. Use one paired error per observed native interval, retaining null and negative net generation in coverage. Preserve v1 non-proxy membership and fixed-trade exclusions. Show separate March and seasonal results with winter absent. Retain the full primary denominator. Report common diagnostic exclusions separately on identical clocks per comparison, excluding an entire native observation if any constituent quarter is flagged.",
+  "diagnostics": "Report signed bias, negative prices, prices above 160 EUR/MWh, penalties, joint-profile capture, DK2 and signed DK1 minus DK2 by binding direction. Compare changes between adjacent native non-proxy observations and zero-to-positive transitions against model changes without crossing gaps or weeks. These residuals motivate G06 and cannot identify unit commitment. Reconcile load, storage, imports, fixed schedules, artificial terms and certified shortage separately. Report both observed and missing evidence for physical scarcity.",
+  "tolerance": {"price_eur_per_mwh": 1e-8, "power_mw": 1e-5, "energy_mwh": 1e-5, "relative_floor": 1e-8},
+  "screen": {"price_reduction_vs_joint": 0.15, "beat_national": true, "spread_no_worse_than_better_control": true, "max_generation_increase": 0.02, "max_exchange_increase": 0.02, "zone_warning": 0.05, "target_provisional": "ES"},
+  "physical": "Enforce LP bounds and area balances and unchanged schedules. For each week and total require no increase beyond numerical tolerance in artificial supply, absorption or unexplained shortage energy. Reject any new unexplained shortage quarter. Explain modeled shortages with boundary and capacity checks. Avoid inferring actual scarcity.",
+  "decision": "Apply the full screen and flag every zone worsening above 5%. Report provisional ES separately. Without an agreed target-zone gain, qualification remains withheld. Rank survivors by full price MAE, spread MAE, five-week total solve seconds and canonical configuration SHA-256, ascending. Advance at most one for separate review. Otherwise retain joint. Preserve the existing operating model in either case.",
+  "failure": "Freeze code, configuration and source hashes before comparison. Use fresh output folders. Retain failures, versions, wall times, costs, missing dates and permitted alternatives. Disclose excluded cases, never renormalize away a required week and do not tune on scores. Report delivery, performance and qualification separately. No fresh uncertainty interval or qualification on these historical weeks."
+}
