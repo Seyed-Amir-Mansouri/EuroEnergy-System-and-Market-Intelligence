@@ -23,16 +23,17 @@ from scripts.hydro_dispatch import (
     ROLES, Replay, carried, committed, guidance, metadata, payload, previous_usage, verify_response,
 )
 from scripts.hydro_ledger import check, require
+from scripts.hydro_floor import FLOOR, effective, read_floor, verify_floor
 from scripts.hydro_reference import ARCHIVE, BASE, HARD, PIN, control, evidence
 from scripts.hydro_transport import simultaneous
 from scripts.verify_hydro_guidance import GUIDANCE_SHA, read
 from scripts.verify_hydro_reference import REPORT_SHA, reference
 
 
-PLAN = Path("data/validation/hydro-episodes-v1.json")
-SHA = "7838112b56aecd08118f0dd6a130c41dc6e981341a89574cfd9428c7ce121e79"
-LOCK = PLAN.with_name("hydro-episodes-lock-v1.json")
-ROOT = BASE/"g04/episodes-v1"
+PLAN = Path("data/validation/hydro-episodes-v2.json")
+SHA = "cfdc0d9cb5d17b38072172e09b386c667a453057d7d58a8a32f22291a8eca56f"
+LOCK = PLAN.with_name("hydro-episodes-lock-v2.json")
+ROOT = BASE/"g04/episodes-v2"
 
 
 def fingerprint(file):
@@ -45,9 +46,10 @@ def manifest():
             and set(plan["alternatives"]) == set(ROLES[1:]) and len(plan["windows"]) == 6, "Wrong experiment")
     source = [Path("scripts")/(name+".py") for name in (
         "hydro_episodes", "hydro_dispatch", "hydro_comparison", "hydro_transport", "hydro_reference",
-        "hydro_ledger", "hydro_guidance", "verify_hydro_reference", "verify_hydro_guidance")]
+        "hydro_ledger", "hydro_guidance", "hydro_floor", "verify_hydro_reference", "verify_hydro_guidance")]
+    source.append(PLAN.with_name("hydro-reserve-v1.json"))
     source.extend(sorted(Path("euroenergy").glob("*.py")))
-    return dict(schema_version=1, plan=SHA, control=PIN, guidance=GUIDANCE_SHA, ledger=REPORT_SHA,
+    return dict(schema_version=2, plan=SHA, control=PIN, guidance=GUIDANCE_SHA, ledger=REPORT_SHA,
                 code={f.as_posix(): fingerprint(f) for f in source}, python=platform.python_version(),
                 numpy=np.__version__, scipy=scipy.__version__, pandas=pd.__version__)
 
@@ -76,14 +78,14 @@ def hard_fingerprint(digest, block):
         digest.update(block[k].astype("<f8", copy=False).tobytes())
 
 
-def episode(folder, window, review, book, replay, *, verify=False):
+def episode(folder, window, review, book, replay, floor, *, verify=False):
     first, number = horizon(window, review)
     started = perf_counter()
     if not verify:
         folder.mkdir(parents=True, exist_ok=False)
     progress = dict(completed=False, elapsed_by_day=[], external_requests=0, purchases_eur=0)
     try:
-        return evaluate(folder, first, number, book, replay, progress, verify)
+        return evaluate(folder, first, number, book, replay, floor, progress, verify)
     except Exception as exc:
         progress.update(error=str(exc), kind=type(exc).__name__)
         raise
@@ -93,7 +95,7 @@ def episode(folder, window, review, book, replay, *, verify=False):
             write(folder/"cost.json", progress)
 
 
-def evaluate(folder, start, number, book, replay, progress, verify):
+def evaluate(folder, start, number, book, replay, floor, progress, verify):
     rows = {r: [] for r in ROLES}
     bounds = {r: [] for r in ROLES}
     deficits = {r: np.zeros(len(book.names)) for r in ROLES}
@@ -110,7 +112,10 @@ def evaluate(folder, start, number, book, replay, progress, verify):
             inputs = replay.inputs(first)
             limits = inputs[3].get(inputs[1][0], {})
             hard_fingerprint(hard, source)
-            step = dict(date=first.isoformat(), expanded={})
+            offset = (number+day-1)*96
+            common = floor[offset:offset+192]
+            adjustment = verify_floor(common, source, book.charge_efficiency)
+            step = dict(date=first.isoformat(), expanded={}, roundoff_mwh={"control": adjustment})
             if day == 0:
                 opening, actual = source["initial_mwh"], prior["energy"][95]
                 check("first carry", abs(opening-actual))
@@ -124,26 +129,31 @@ def evaluate(folder, start, number, book, replay, progress, verify):
             for role in ROLES:
                 path = folder/f"{role}-{day:02d}.npz"
                 extras = {}
+                if role != "control":
+                    minimum, amount = effective(common, source, deployed[role], book.charge_efficiency)
+                    step["roundoff_mwh"][role] = amount
+                    adjusted = {**source, FLOOR: minimum}
                 if role == "control":
                     q = old
                     audit_response(inputs, source, budgets[role])
                 elif verify:
                     q = {k: old[k] for k in HARD}
                     with np.load(path, allow_pickle=False) as data:
-                        q.update({k: data[k] for k in ("initial_mwh", *WINDOW_FIELDS)})
+                        q.update({k: data[k] for k in ("initial_mwh", FLOOR, *WINDOW_FIELDS)})
                         extras = {k: data[k] for k in data.files if k not in q and k != "expanded"}
                         step["expanded"][role] = bool(data["expanded"])
                     validate_saved(replay, inputs, q, extras, budgets[role], role)
                 else:
-                    q, extras, expanded = replay.clear(inputs, source, role, deployed[role], budgets[role])
+                    q, extras, expanded = replay.clear(inputs, adjusted, role, deployed[role], budgets[role])
                     step["expanded"][role] = expanded
                     with path.open("xb") as out:
-                        np.savez_compressed(out, **{k: q[k] for k in ("initial_mwh", *WINDOW_FIELDS)},
+                        np.savez_compressed(out, **{k: q[k] for k in ("initial_mwh", FLOOR, *WINDOW_FIELDS)},
                                             **extras, expanded=expanded)
                 if role != "control":
                     info["files"][path.name] = _sha256(path)
                 check("transferred stock", abs(q["initial_mwh"]-deployed[role]))
-                require(all(np.array_equal(q[k], old[k]) for k in HARD), "Changed hard input")
+                physical = source if role == "control" else adjusted
+                require(all(np.array_equal(q[k], physical[k][:96]) for k in HARD), "Changed hard input")
                 rows[role].append(record(book, q, old, previous[role]))
                 bounds[role].append(simultaneous(book, q))
                 if role == "soft_stock":
@@ -194,12 +204,13 @@ def run(run_name, episodes, verify=False):
     _, review, _, _ = evidence()
     reference()
     _, book = control(review)
+    floor = read_floor("reserve-01", plan["reserve_sha256"], review, book)
     replay = Replay(metadata(), read("curves-02"), pd.Timestamp(review["start"]))
     root = destination(run_name)
     failures, cases = {}, {}
     for key in episodes or windows:
         try:
-            cases[key] = episode(root/key, windows[key], review, book, replay, verify=verify)
+            cases[key] = episode(root/key, windows[key], review, book, replay, floor, verify=verify)
         except Exception as error:
             failures[key] = str(error)
             print("Failure", key, str(error), flush=True)
