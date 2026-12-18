@@ -1,0 +1,56 @@
+{
+  "checkpoint": "444b7bef82c465bc83447e8ba928fe2dd06fff4df2d34e851b1b7f20b9635415",
+  "code": "a2684e147a1bb442e7549f62d4621d506ad1e9d0e97de782ed6d0cc84c028b58",
+  "correction": "Resume once from the last verified checkpoint. Recompute from 2033-03-14 23:00 UTC and retain every later day in the original sequence. Keep staging on exceptions. For file-access conflicts only, retry the same journal write, with at most seven retries. Monitor without opening the live journal. Keep the primary solver, policy, source and configuration digests, controls, denominators, audits, selection rule and permissions unchanged. No qualification. No additional policy comparison.",
+  "cost_scope": "The prefix runtime is included once in the successful cumulative solver time. Report the failed retry and recovery overhead separately. No outside access or purchases.",
+  "date_utc": "2026-12-18",
+  "history": [
+    {
+      "actual_first_resumed_window": 2294,
+      "checkpoint": "444b7bef82c465bc83447e8ba928fe2dd06fff4df2d34e851b1b7f20b9635415",
+      "committed_days": 2293,
+      "configuration": "f9e9e86c50a49bf9bdb31b8e2d1e34c4ffe86d1a494daae8d7306bad0c8e1f3b",
+      "control_and_resume_settings_identical": true,
+      "cumulative_solver_seconds": 9464.451952099975,
+      "details": "Monitor disconnected, original process handle missing and no active Python worker after 2293 days. Preserved original files and recovered the complete verified prefix with scenario-recover. No solver error was recorded. No ranking or timeline change.",
+      "external_requests": 0,
+      "last_payload_identical": true,
+      "lock": "0ef7c9efe56d9c25136241e2af98016d89834dfeea76de487ed157084fdda167",
+      "native_archive_checks": "index, size and CRC of each committed payload",
+      "opening_states_verified": 141,
+      "original_journal": "80628017b5101e91cfd3014e050058922c202162b6a37da512b1bb5d9bb5958b",
+      "original_manifest": "83616c391336c3aa7d42c04d14fb16ae935a9bca22ddb7d71ed6536e8d6bfaa9",
+      "purchases_eur": 0,
+      "quarters": 220128,
+      "recovered_files": {
+        "scenario_windows.zip": "edf145cd7dd6fb18bdee44964e6342c4b3aca50079233eb20e024dac0155d97b",
+        "window_index.csv": "ce7bb9c7c3ac9e9d7a1e98beeab912c2eccec0b8a60fb9817b5bacc81376f157"
+      },
+      "recovery_seconds": 73.4036325,
+      "rerun_days": 0,
+      "resume_utc": "2033-03-14T23:00:00+00:00",
+      "resumed": "resumed-01",
+      "schema_version": 1,
+      "solver_run": "continuous-01",
+      "status": "interrupted",
+      "weighted_response_entries_verified": 24
+    },
+    {
+      "cost": {
+        "completed": false,
+        "error": "[WinError 5] Access is denied: 'outputs\\\\data-foundation\\\\g04\\\\full-v1\\\\resumed-01\\\\dispatch\\\\scenario-prstc7dw\\\\committed_window.json.pending' -> 'outputs\\\\data-foundation\\\\g04\\\\full-v1\\\\resumed-01\\\\dispatch\\\\scenario-prstc7dw\\\\committed_window.json'",
+        "external_requests": 0,
+        "kind": "PermissionError",
+        "purchases_eur": 0,
+        "seconds": 9118.718
+      },
+      "latest_observed_days": 4252,
+      "latest_observed_quarters": 408192,
+      "manifest": "2ec8fb8cd93d2dac0ef38da8105aeff92d9befbfc4b2f90e71a243a0daf36cd5",
+      "run": "resumed-01"
+    }
+  ],
+  "reason": "The original tool session ended unexpectedly. A verified 2293-day checkpoint was recovered. During resumed-01 Windows denied atomic replacement of the journal shortly after a progress read. The precise source of the conflict is unknown. Ordinary temporary-directory cleanup removed that attempt's staging on exception. Do not rank, splice or use its partial results.",
+  "replay": "0ef7c9efe56d9c25136241e2af98016d89834dfeea76de487ed157084fdda167",
+  "schema_version": 1
+}
