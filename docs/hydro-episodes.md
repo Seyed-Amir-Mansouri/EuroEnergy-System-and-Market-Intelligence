@@ -148,7 +148,7 @@ these instantaneous limits alone.
 
 **Decision** — Keep the original as the incumbent. Water value ranked
 first among the two alternatives after accounting for closing depletion,
-so it proceeds to the [single continuous test](../data/validation/hydro-replay-v1.json).
+so it proceeds to the [single continuous test](hydro-replay.md).
 The alternative with the largest short-run raw improvement remains
 recorded. Neither policy has earned qualification.
 
