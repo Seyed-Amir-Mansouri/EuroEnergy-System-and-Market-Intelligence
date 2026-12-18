@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "study": "G04 v2 daily reservoir guidance construction",
+  "date": "2026-12-18",
+  "purpose": "Offline development using simulated planning inputs only. No trials, actual 2027 data, observations, prices from the TYNDP reference output, or independent qualification. No release of source series.",
+  "reference_plan_sha256": "872ead2649cb1cb9d1774f87e965295f3ef7f53df1cbc1a2097cacfcfcf1fc8d",
+  "source": "Same hashed physical planning archive and dated case as the G04 ledger. Use an entire UTC planning year per phase, including its initial stock and final energy as conditioned boundary assumptions. Use 2027 to represent the 2026 profile since only the final 28 days of 2026 are committed. The 2050 archive stops at 23:00 UTC on 31 December.",
+  "years_by_profile": {
+    "2026": 2027,
+    "2028": 2028,
+    "2030": 2030,
+    "2035": 2035,
+    "2040": 2040,
+    "2050": 2050
+  },
+  "reservoirs": [
+    "SE01:HRI",
+    "NON1:HRI",
+    "NOS3:HRI",
+    "FI00:HRI",
+    "PT00:HOL",
+    "PT00:HRI",
+    "PT00:HPI"
+  ],
+  "question": "Can the existing 2050 daily linear planning method supply consistent water values and checkpoint guidance in every planning phase?",
+  "method": "Solve all areas together on daily mean demand, inflows, directional transfer limits and generation bounds. Restrict response availability by the original weighted UTC daily activation budgets. Weight offer cost by available capacity. Keep all storage efficiencies and use end-of-day hard energy bounds. The final partial day uses energy-equivalent MW over 24 hours. Targeted stores must reach at least their original end-of-year stock in this daily calculation. Keep actual quarter-hour initial stock, capacity and chronology separate.",
+  "policy_options": {
+    "water_value": "Terminal values are the next UTC day's marginal stored energy cost clipped to [original retained value, value of lost load]. Last day uses original retained value. This is a separate alternative to checkpoint guidance.",
+    "soft_stock": "Use optimized end stock as a soft objective at 23:45 UTC interval start, 22:45 for the last day of 2050. Penalty equals original retained water value per missing MWh. Do not relax hard reserve or operating limits."
+  },
+  "rule": "One deterministic daily calculation per phase. Use scipy.optimize.linprog highs with recorded versions and original variable order. No selection, policy comparisons, tuning or eligibility for deployment at daily resolution. Reconcile 2050 to the existing seven-store receipt. Check feasibility within 1e-5 and previously reported aggregates within 0.001 MWh. Preserve failures and costs. Freeze all quarter-hour experiments separately before comparing any alternatives."
+}
