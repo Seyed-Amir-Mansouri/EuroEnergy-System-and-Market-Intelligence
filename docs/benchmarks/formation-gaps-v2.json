@@ -1,0 +1,463 @@
+{
+  "bias": "DK1 plus DK2 settlement minus public_power integrated over four observed quarters",
+  "code_sha256": "4a7f5e4f2c4409f262a5df912161f1c0be5b2635783e74fc2246818836cf9fc6",
+  "detail_sha256": "31d053c3b18267b254e7fbb4f0cad0d22c88464e5cda8db5995f1c47b3016d77",
+  "interpretation": "Allocated zonal proxies already use settlement shares. No independent zonal meter test.",
+  "plan_sha256": "b3e493f6234895b96e98cd410c4833302c9407d7b7fbedde0e432e2316e754ff",
+  "repairs": {
+    "demand": "excluded: interpolation endpoints only, original native loads unverified",
+    "dk_generation": "excluded: hourly only, unmatched coverage and unverified revisions"
+  },
+  "schema_version": 2,
+  "trial_access": false,
+  "use": "historical_input_audit_only",
+  "weeks": {
+    "august": {
+      "interpolated_load_cells": 1,
+      "missing_production_cells": 42,
+      "november_hourly_proxy": false,
+      "raw_danish_comparison": {
+        "Solar": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 36.3978420550812,
+            "DK2": 10.574483218804168
+          },
+          "complete_bias_mwh": -38.13835647133757,
+          "complete_hours": 157,
+          "complete_mae_mwh": 46.97232527388534,
+          "missing_hours": 5,
+          "missing_quarters": 34,
+          "national_mwh_complete_hours": 148729.375,
+          "partial_hours": 6,
+          "partial_missing_quarters": 14,
+          "settlement_mwh_complete_hours": {
+            "DK1": 111339.07485500003,
+            "DK2": 31402.578179000007
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 2.6583300000000003,
+            "DK2": 2.34078
+          },
+          "zero_quarters": 14
+        },
+        "Wind offshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 206.62791529911235,
+            "DK2": 84.72564354612572
+          },
+          "complete_bias_mwh": 291.09594380952376,
+          "complete_hours": 168,
+          "complete_mae_mwh": 291.35355884523807,
+          "missing_hours": 0,
+          "missing_quarters": 0,
+          "national_mwh_complete_hours": 172815.375,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 149564.639061,
+            "DK2": 72154.85449900001
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "zero_quarters": 4
+        },
+        "Wind onshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 49.32635008648735,
+            "DK2": 9.584559056369772
+          },
+          "complete_bias_mwh": -58.53242907142857,
+          "complete_hours": 168,
+          "complete_mae_mwh": 58.910909142857136,
+          "missing_hours": 0,
+          "missing_quarters": 0,
+          "national_mwh_complete_hours": 173862.3,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 135273.521116,
+            "DK2": 28755.3308
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        }
+      }
+    },
+    "july": {
+      "interpolated_load_cells": 0,
+      "missing_production_cells": 132,
+      "november_hourly_proxy": false,
+      "raw_danish_comparison": {
+        "Solar": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 44.20624995632313,
+            "DK2": 18.485852748712844
+          },
+          "complete_bias_mwh": -31.269804661870516,
+          "complete_hours": 139,
+          "complete_mae_mwh": 62.69210270503596,
+          "missing_hours": 18,
+          "missing_quarters": 98,
+          "national_mwh_complete_hours": 190851.65000000002,
+          "partial_hours": 11,
+          "partial_missing_quarters": 26,
+          "settlement_mwh_complete_hours": {
+            "DK1": 137403.53964000003,
+            "DK2": 49101.60751200001
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 126.48449900000001,
+            "DK2": 20.353531999999998
+          },
+          "zero_quarters": 0
+        },
+        "Wind offshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 172.45692429313874,
+            "DK2": 61.52272590198339
+          },
+          "complete_bias_mwh": 224.36101882926826,
+          "complete_hours": 164,
+          "complete_mae_mwh": 233.9796501951219,
+          "missing_hours": 2,
+          "missing_quarters": 14,
+          "national_mwh_complete_hours": 181403.75,
+          "partial_hours": 2,
+          "partial_missing_quarters": 6,
+          "settlement_mwh_complete_hours": {
+            "DK1": 151629.03868100006,
+            "DK2": 66569.91840699999
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 264.326305,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        },
+        "Wind onshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 50.61670627894558,
+            "DK2": 9.789217203197289
+          },
+          "complete_bias_mwh": -60.40592348214285,
+          "complete_hours": 168,
+          "complete_mae_mwh": 60.40592348214285,
+          "missing_hours": 0,
+          "missing_quarters": 0,
+          "national_mwh_complete_hours": 164753.625,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 128448.65999800002,
+            "DK2": 26156.769857
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        }
+      }
+    },
+    "march": {
+      "interpolated_load_cells": 24,
+      "missing_production_cells": 367,
+      "november_hourly_proxy": false,
+      "raw_danish_comparison": {
+        "Solar": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 50.2438694977548,
+            "DK2": 22.358064513739443
+          },
+          "complete_bias_mwh": -68.48953888505744,
+          "complete_hours": 87,
+          "complete_mae_mwh": 72.60193401149424,
+          "missing_hours": 73,
+          "missing_quarters": 307,
+          "national_mwh_complete_hours": 104335.02500000001,
+          "partial_hours": 8,
+          "partial_missing_quarters": 15,
+          "settlement_mwh_complete_hours": {
+            "DK1": 73839.46863500001,
+            "DK2": 24536.966482000007
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 349.423378,
+            "DK2": 54.13132499999999
+          },
+          "zero_quarters": 0
+        },
+        "Wind offshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 139.64145598064502,
+            "DK2": 49.90619986783989
+          },
+          "complete_bias_mwh": -188.64634072121214,
+          "complete_hours": 165,
+          "complete_mae_mwh": 189.54765584848482,
+          "missing_hours": 1,
+          "missing_quarters": 8,
+          "national_mwh_complete_hours": 274559.8,
+          "partial_hours": 2,
+          "partial_missing_quarters": 4,
+          "settlement_mwh_complete_hours": {
+            "DK1": 169991.33013200003,
+            "DK2": 73441.82364899998
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 320.789534,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        },
+        "Wind onshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 98.57135133629585,
+            "DK2": 12.913400354180377
+          },
+          "complete_bias_mwh": -111.21334958333335,
+          "complete_hours": 168,
+          "complete_mae_mwh": 111.48475169047622,
+          "missing_hours": 0,
+          "missing_quarters": 0,
+          "national_mwh_complete_hours": 349033.32500000007,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 287859.540379,
+            "DK2": 42489.941890999995
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        }
+      }
+    },
+    "may": {
+      "interpolated_load_cells": 16,
+      "missing_production_cells": 170,
+      "november_hourly_proxy": false,
+      "raw_danish_comparison": {
+        "Solar": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 120.83794780407277,
+            "DK2": 35.78300555251641
+          },
+          "complete_bias_mwh": 108.57667769767443,
+          "complete_hours": 129,
+          "complete_mae_mwh": 156.62095335658913,
+          "missing_hours": 29,
+          "missing_quarters": 137,
+          "national_mwh_complete_hours": 128790.475,
+          "partial_hours": 10,
+          "partial_missing_quarters": 21,
+          "settlement_mwh_complete_hours": {
+            "DK1": 103563.34081500006,
+            "DK2": 39233.525608000025
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 2380.286313999999,
+            "DK2": 653.2611140000001
+          },
+          "zero_quarters": 0
+        },
+        "Wind offshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 22.985786435096017,
+            "DK2": 8.940300643691849
+          },
+          "complete_bias_mwh": 12.374674799999996,
+          "complete_hours": 165,
+          "complete_mae_mwh": 31.926087078787862,
+          "missing_hours": 1,
+          "missing_quarters": 9,
+          "national_mwh_complete_hours": 106209.65,
+          "partial_hours": 2,
+          "partial_missing_quarters": 5,
+          "settlement_mwh_complete_hours": {
+            "DK1": 76427.129033,
+            "DK2": 31824.342309000007
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 629.611107,
+            "DK2": 197.664875
+          },
+          "zero_quarters": 0
+        },
+        "Wind onshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 81.58290965058254,
+            "DK2": 12.895890900932608
+          },
+          "complete_bias_mwh": 60.073681206060606,
+          "complete_hours": 165,
+          "complete_mae_mwh": 94.47880055151514,
+          "missing_hours": 1,
+          "missing_quarters": 9,
+          "national_mwh_complete_hours": 92428.04999999999,
+          "partial_hours": 2,
+          "partial_missing_quarters": 5,
+          "settlement_mwh_complete_hours": {
+            "DK1": 87635.82185199996,
+            "DK2": 14704.385547000003
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 1124.904159,
+            "DK2": 138.295573
+          },
+          "zero_quarters": 0
+        }
+      }
+    },
+    "november": {
+      "interpolated_load_cells": 0,
+      "missing_production_cells": 0,
+      "november_hourly_proxy": true,
+      "raw_danish_comparison": {
+        "Solar": {
+          "allocated_proxy_mae_mwh_complete_hours": null,
+          "complete_bias_mwh": null,
+          "complete_hours": 0,
+          "complete_mae_mwh": null,
+          "missing_hours": 168,
+          "missing_quarters": 672,
+          "national_mwh_complete_hours": null,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 24372.813564,
+            "DK2": 7797.260538
+          },
+          "zero_quarters": 0
+        },
+        "Wind offshore": {
+          "allocated_proxy_mae_mwh_complete_hours": null,
+          "complete_bias_mwh": null,
+          "complete_hours": 0,
+          "complete_mae_mwh": null,
+          "missing_hours": 168,
+          "missing_quarters": 672,
+          "national_mwh_complete_hours": null,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 239736.02094699998,
+            "DK2": 81121.372197
+          },
+          "zero_quarters": 0
+        },
+        "Wind onshore": {
+          "allocated_proxy_mae_mwh_complete_hours": null,
+          "complete_bias_mwh": null,
+          "complete_hours": 0,
+          "complete_mae_mwh": null,
+          "missing_hours": 168,
+          "missing_quarters": 672,
+          "national_mwh_complete_hours": null,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 179103.218947,
+            "DK2": 35718.539387
+          },
+          "zero_quarters": 0
+        }
+      }
+    },
+    "summer_trade": {
+      "interpolated_load_cells": 0,
+      "missing_production_cells": 18,
+      "november_hourly_proxy": false,
+      "raw_danish_comparison": {
+        "Solar": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 42.94969848451469,
+            "DK2": 17.05243691171172
+          },
+          "complete_bias_mwh": -45.212452855345894,
+          "complete_hours": 159,
+          "complete_mae_mwh": 60.00213539622641,
+          "missing_hours": 1,
+          "missing_quarters": 18,
+          "national_mwh_complete_hours": 158770.94999999995,
+          "partial_hours": 8,
+          "partial_missing_quarters": 14,
+          "settlement_mwh_complete_hours": {
+            "DK1": 116251.04613399996,
+            "DK2": 35331.123862
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.301216,
+            "DK2": 0.213784
+          },
+          "zero_quarters": 9
+        },
+        "Wind offshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 232.26853603311898,
+            "DK2": 71.62643203235719
+          },
+          "complete_bias_mwh": 303.66368913690474,
+          "complete_hours": 168,
+          "complete_mae_mwh": 303.8949680654762,
+          "missing_hours": 0,
+          "missing_quarters": 0,
+          "national_mwh_complete_hours": 181138.225,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 172762.29313099998,
+            "DK2": 59391.431644
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        },
+        "Wind onshore": {
+          "allocated_proxy_mae_mwh_complete_hours": {
+            "DK1": 56.58389569339894,
+            "DK2": 9.380421907791533
+          },
+          "complete_bias_mwh": -64.5280793154762,
+          "complete_hours": 168,
+          "complete_mae_mwh": 65.96431760119047,
+          "missing_hours": 0,
+          "missing_quarters": 0,
+          "national_mwh_complete_hours": 203713.6,
+          "partial_hours": 0,
+          "partial_missing_quarters": 0,
+          "settlement_mwh_complete_hours": {
+            "DK1": 162805.180084,
+            "DK2": 30067.702591
+          },
+          "settlement_mwh_missing_hours": {
+            "DK1": 0.0,
+            "DK2": 0.0
+          },
+          "zero_quarters": 0
+        }
+      }
+    }
+  }
+}

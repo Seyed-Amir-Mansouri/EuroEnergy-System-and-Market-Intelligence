@@ -1,0 +1,114 @@
+{
+  "configuration_sha256": {
+    "coal": "afbaa06c0808a170eaf4af1da3487e9c90d42acfb3589c95e81f9ffdd246eb49",
+    "demand": "30db6ed1a9a8e496c72242d06ce0f2192c9485d4a054b782636212ebd48dcb24",
+    "dk_generation": "87f3e991adb8e323711bde00e19a56467b8a19374850eeec1ea066e01f288705",
+    "gas": "c942ffe9a9ad1b6b97861df129bd36ea3355bc1d9cb6676db280aa6f38d382b4",
+    "gas_coal": "d7d5d639eea668fba52e57a5d375b7acb0fdc1088b12f9b45dd208ac471aca01",
+    "gas_no_carbon": "624e11022a1f2ff33df94f0a9871771fafd0aec6d400622748bc6fe747b59ed5",
+    "gas_old": "8213cb7bfdfa20a04605fa4663763370e7c490245fb7a966cf873b4af2fa48a0",
+    "low_tranche": "7bb1e4e0697e14358149c93d0e40ad8300d008faeebd978cc57d1a25be2eb07f",
+    "peak_only": "b82536f70d79c3854dd3bdb86b57e69dcca7fdffd72156274d0080a9a7f2fb24",
+    "reservoir": "013bc4e7a5b99469250ac72cbe88b0028d3f64defdcce678cb87797b61ff404b",
+    "reservoir_low": "02db125f97e99a6c4bc977ba0e59e5dc71397eec0e071161863bc26bcc9ebd2a",
+    "reservoir_westbound": "c4aa91c4971eda6f40e102516d4e7aff217809d3c73b749dea39f43792da3a4c",
+    "westbound": "08b4187a4fb5bab2d7a9a1a759a78ba5bacb2efdc70cca1fb7b4a7ef585fa406"
+  },
+  "control_sha256": "3a1d3194a11274ffef56dd68d95c31b5d68a1fd3e174ef4ce44981073afd0c4f",
+  "plan_sha256": "b3e493f6234895b96e98cd410c4833302c9407d7b7fbedde0e432e2316e754ff",
+  "trees": {
+    "candidate": {
+      "commit": "43413c226b9c6c508fcdb42a32f54cf440da82ec",
+      "source_sha256": "98b6aabd58c1fe66e97161ced99cf1fff3739b3ed310536ef77af9a57a693f5a"
+    },
+    "controls": {
+      "commit": "d2b07bccdc4fa1fcd9316fa977572dcc4e544413",
+      "source_sha256": "74fbc89b8d682611007ba9d47ef6ac3afbc1cf9b4e3ec4a416b5a1a077739526"
+    }
+  },
+  "trial_access": false,
+  "use": "historical_control_reproduction_only",
+  "verification": {
+    "clearing_seconds": {
+      "august": {
+        "joint": 2.148049400013406,
+        "national-eur": 1.8323569999774918
+      },
+      "july": {
+        "joint": 2.2835784999770112,
+        "national-eur": 5.98169800004689
+      },
+      "march": {
+        "joint": 7.1726926999981515,
+        "national-eur": 5.741836000001058
+      },
+      "may": {
+        "joint": 6.969841999991331,
+        "national-eur": 6.070330899965484
+      },
+      "november": {
+        "joint": 2.3046698000398465,
+        "national-eur": 1.8976441000122577
+      },
+      "summer_trade": {
+        "joint": 2.1753557000192814,
+        "national-eur": 1.8825683000031859
+      }
+    },
+    "maximum_absolute_differences": {
+      "balance_residual_mw": 2.9103830456733704e-11,
+      "generation_mw": 3.092281986027956e-11,
+      "simulated_exchange_mw": 3.092281986027956e-11,
+      "simulated_price_eur_per_mwh": 0,
+      "unmodelled_absorption_mw": 2.842170943040401e-14,
+      "unmodelled_generation_mw": 0,
+      "unserved_mw": 4.320099833421409e-12
+    },
+    "solves": 8064,
+    "untimed_sha256": "1c90e77a7809837607c49d1bb8c9a343f7119e00e14bb28aac509da870a23f34"
+  },
+  "windows": {
+    "august": {
+      "calibration_start": "2026-08-17T00:00:00+00:00",
+      "comparison_sha256": "dd3c1ac554d44b769b0917c02b31885b6d07f2539513a75e23b30f4e2a79ac12",
+      "end_exclusive": "2026-08-31T00:00:00+00:00",
+      "manifest_sha256": "4781f2c703111eaae89d3c90575ace6edbdf5453296b91ab1c20973d08d607c9",
+      "start": "2026-08-24T00:00:00+00:00"
+    },
+    "july": {
+      "calibration_start": "2026-06-29T00:00:00+00:00",
+      "comparison_sha256": "89bcca0ebef74916ceead0f57111d2bc51b4178345d13f979f945f9ad46f4d70",
+      "end_exclusive": "2026-07-13T00:00:00+00:00",
+      "manifest_sha256": "c280d486e23751964e5d00ea72c18484d0be13e8bb03aa99c94f6425a5b67a2a",
+      "start": "2026-07-06T00:00:00+00:00"
+    },
+    "march": {
+      "calibration_start": "2026-03-16T00:00:00+00:00",
+      "comparison_sha256": "39cded3ef5c4bfb60c486729b6ce29379c6a9af83f10dec4d035b36e2352d8d3",
+      "end_exclusive": "2026-03-30T00:00:00+00:00",
+      "manifest_sha256": "db90bc7241e4e6e9ba7d5f617006a7dc682e63c70ef7088ec009d1b186d2556a",
+      "start": "2026-03-23T00:00:00+00:00"
+    },
+    "may": {
+      "calibration_start": "2026-05-11T00:00:00+00:00",
+      "comparison_sha256": "2e2e0bd3eade5ef7fc7c50a633211a08e3318b88f14c50b5b39648cdfd169873",
+      "end_exclusive": "2026-05-25T00:00:00+00:00",
+      "manifest_sha256": "8297cc2a4dcba9a8be842090a0eade5d0ac5d9a9eace7175d7614d12e8946177",
+      "start": "2026-05-18T00:00:00+00:00"
+    },
+    "november": {
+      "calibration_start": "2026-11-02T00:00:00+00:00",
+      "comparison_sha256": "6cc7e02c5e9ea86112760b2938875114ff2cb2162c590532f35c9dccdd5cda2d",
+      "end_exclusive": "2026-11-16T00:00:00+00:00",
+      "manifest_sha256": "bd229a0b3436e4ae8da4ffb96eb8f3c77c5ee17ab297ae6559fc3692aeefaa82",
+      "start": "2026-11-09T00:00:00+00:00"
+    },
+    "summer_trade": {
+      "calibration_start": "2026-07-13T00:00:00+00:00",
+      "comparison_sha256": "ea1619e10756f684b575ea45509eb3c84d4db5ddb65667da1102f08179be9864",
+      "end_exclusive": "2026-07-27T00:00:00+00:00",
+      "manifest_sha256": "1f1747cc1e42229bf3e3300b76de21270f41ccf822b9dbb4a674c75273001609",
+      "start": "2026-07-20T00:00:00+00:00"
+    }
+  }
+}
