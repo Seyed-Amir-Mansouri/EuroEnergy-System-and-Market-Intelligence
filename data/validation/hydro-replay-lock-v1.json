@@ -1,0 +1,134 @@
+{
+  "code": {
+    "hydro_chronology.py": "ade0117a08c94f7c7335b019da8b6956aee6403f1ec1833f8b156b9fefd27511",
+    "hydro_decision.py": "a5e892ceb64d79921c9eac263123eb7ff082ba662e8f4238857d5a779af26a9c",
+    "hydro_episode_report.py": "020d3ea73092f581f442f3e2d352416b92bbb807e5795f41d89e6e9340f80ec5",
+    "hydro_replay.py": "a4363fe23e47b9d5ba53347560f2c4b83e1335f3e3db2a174eb342f6f9fd3909"
+  },
+  "hard_inputs_sha256": "b2580821887eb436af980848644c051515fb8ccaa055257a265ad3f4e18195ee",
+  "inherited_code_and_environment": "b9368b8dc99beec76f818ededb55787ef0a98a0051e584f3de553a9b5b5d7979",
+  "objective_keys": [
+    "reservoir_terminal_value_eur_per_mwh_by_profile"
+  ],
+  "plan": "2713c7e98d58739fa22ff2b69e486a36af859b9ce25ff77b3837a7740b3ee5e7",
+  "scenario_sha256": "f9e9e86c50a49bf9bdb31b8e2d1e34c4ffe86d1a494daae8d7306bad0c8e1f3b",
+  "schema_version": 1,
+  "selection": "ef01560fe18b7aacad4bc71048daa1de17535dec70760fe5a7377a15235220a2",
+  "sources": {
+    "archive_sha256": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325",
+    "areas": 120,
+    "assignment": {
+      "basis": "inferred_planning_correspondence",
+      "bidding_zone_to_node": {
+        "DK1": "DKW1",
+        "DK2": "DKE1",
+        "IT-Calabria": "ITCA",
+        "IT-Centre-North": "ITCN",
+        "IT-Centre-South": "ITCS",
+        "IT-North": "ITN1",
+        "IT-Sardinia": "ITSA",
+        "IT-Sicily": "ITSI",
+        "IT-South": "ITS1",
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3",
+        "SE1": "SE01",
+        "SE2": "SE02",
+        "SE3": "SE03",
+        "SE4": "SE04"
+      },
+      "canonical_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+      "historical_reference": {
+        "DK": {
+          "bidding_zone_eic": {
+            "DK1": "10YDK-1--------W",
+            "DK2": "10YDK-2--------M"
+          },
+          "capacity_calculation_region": "Nordic",
+          "control_area": "Energinet",
+          "coupling": "SDAC",
+          "file": "denmark-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "1353041b06e3d496c20ac799ae9da34e966301607df840f1b8c271b3331b1c41",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        },
+        "IT": {
+          "bidding_zone_eic": {
+            "IT-Calabria": "10Y1001C--00096J",
+            "IT-Centre-North": "10Y1001A1001A70O",
+            "IT-Centre-South": "10Y1001A1001A71M",
+            "IT-North": "10Y1001A1001A73I",
+            "IT-Sardinia": "10Y1001A1001A74G",
+            "IT-Sicily": "10Y1001A1001A75E",
+            "IT-South": "10Y1001A1001A788"
+          },
+          "capacity_calculation_region": "Italy North and Greece-Italy (external interfaces)",
+          "control_area": "Terna",
+          "coupling": "SDAC",
+          "file": "italy-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        },
+        "NO": {
+          "bidding_zone_eic": {
+            "NO1": "10YNO-1--------2",
+            "NO2": "10YNO-2--------T",
+            "NO3": "10YNO-3--------J",
+            "NO4": "10YNO-4--------9",
+            "NO5": "10Y1001A1001A48H"
+          },
+          "capacity_calculation_region": "Nordic",
+          "control_area": "Statnett",
+          "coupling": "SDAC",
+          "file": "norway-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        },
+        "SE": {
+          "bidding_zone_eic": {
+            "SE1": "10Y1001A1001A44P",
+            "SE2": "10Y1001A1001A45N",
+            "SE3": "10Y1001A1001A46L",
+            "SE4": "10Y1001A1001A47J"
+          },
+          "capacity_calculation_region": "Nordic",
+          "control_area": "Svenska kraftn\u00e4t",
+          "coupling": "SDAC",
+          "file": "sweden-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        }
+      },
+      "planning_phase_starts": [
+        "2026-01-01T00:00Z",
+        "2028-01-01T00:00Z",
+        "2030-01-01T00:00Z",
+        "2035-01-01T00:00Z",
+        "2040-01-01T00:00Z",
+        "2050-01-01T00:00Z"
+      ],
+      "schema_version": 1
+    },
+    "corridors": 192,
+    "end_exclusive": "2050-12-31T23:00:00+00:00",
+    "index_sha256": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+    "offers": 1224,
+    "quarters": 844224,
+    "scenario_sha256": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+    "schema_version": 1,
+    "start": "2026-12-03T23:00:00+00:00",
+    "storage_units": 141,
+    "summary_sha256": "78c72849efd4ca97d3288db2725d3a26f01858ee9ced670e04fd5772b3adcac4",
+    "unserved_mwh": 69563932.71094006,
+    "windows": 8794
+  }
+}
