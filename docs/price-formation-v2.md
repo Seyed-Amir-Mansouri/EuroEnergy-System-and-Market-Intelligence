@@ -4,8 +4,9 @@
 [registration](../data/validation/formation-development-v2.json) at `45f7c12`
 preserves the [original decision](price-formation-decision.md) and its
 `water_median` nomination. The 47-area joint model stays in use.
-The development comparison is in progress. No new candidate has been scored
-or qualified. The DE-LU forecast holdout and both 2027 panels remain sealed.
+The [completed development comparison](price-formation-v2-decision.md)
+retains the existing model. No new candidate qualified. The DE-LU
+forecast holdout and both 2027 panels remain sealed.
 
 ## Controls
 
@@ -87,9 +88,9 @@ interpolation across 41 national area-quarters, including the Danish totals
 after splitting demand across DK1 and DK2. This checks how the historical
 inputs were constructed. It cannot verify the missing readings.
 
-Keep both input corrections excluded. Continue the separate offer and
-constraint comparisons on the unchanged inputs. Check the admissibility
-of each cost and plant record before testing its dependent case.
+Both input corrections stayed excluded. The separate offer and constraint
+comparisons retained the original inputs. The [cost and availability
+review](price-formation-v2-sources.md) documents the remaining exclusions.
 No historical result can authorize commercial use or release.
 
 ## Reproduce locally

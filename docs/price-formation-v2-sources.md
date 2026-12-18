@@ -23,6 +23,31 @@ a missing daily input.
 | 9–15 November | 2–8 November | 2–7 November | 4 | 2–6 November |
 | 23–29 March, diagnostic | 16–22 March | 16–21 March | 5 | 16–20 March |
 
+### Historical controls and labels
+
+The six comparison and source-manifest hashes in the [input lock](benchmarks/formation-freeze-v2.json)
+bind the original versions. For each row above, the base-source and zonal
+price records span exactly the two weeks from calibration through replay.
+The historical NO, SE, DK and IT registry dates match all six intervals.
+Only the first week supplies prior peaks, persistent output quantiles and
+local reservoir medians. Realized demand, proxy production, regional
+allocation and fixed trades are retrospective inputs. Dispatch measurements
+remain separate from the offer changes.
+
+| Archive | Timing and access disposition |
+| --- | --- |
+| Energy-Charts public_power and cbet | The local unit and request checks admit the historical series for internal comparison. The timestamps on disk do not establish original publication. Across each two-week window the archive recorded HTTP 400 for Albania's production and exchanges and HTTP 404 for Ukraine's production. The historical matched panel remains fixed. No invented measurements or replacement zones enter it. |
+| Energy-Charts prices in the March base inventory | For 16–29 March the archive recorded HTTP 400 for AL, BA, GB, MD, MK and XK and HTTP 429 for GR and IT-Sicily. Of 41 successful receipts, 26 were marked private and internal and 15 carried CC BY 4.0. The comparison uses the separate pinned ENTSO-E panel. |
+| ENTSO-E A44 day-ahead prices, directional capacity, and Nordic zonal inputs | All six price panels report unverified first publication and incomplete revision history. Preserve the frozen auction choices, pre-week Nordic input slices and the distinct delivery labels. No redistribution clearance was established. |
+| NESO demand and Elexon FUELHH | Use historical demand and the last archived publication per half-hour fuel observation. Keep negative net production out of gross-output labels. Retrospective corrections and first-release evidence remain unresolved. |
+| eSett, Energinet and Terna | Use only the historical demand shares, reported pumping and allocation records in the frozen tables. Preserve the November Danish exception. No self-consumption adjustment, unverified revision substitution or reopening of monthly load files. Original vintages and expanded permissions remain unverified. |
+| Network and dispatch tables | Five grid receipts per window were marked ODbL 1.0 in the archive. Keep the 33-area and 47-area LP tables, 26 fixed schedules and 27 scored commercial borders on their historical masks. Grid ratings and bilateral commercial schedules cannot establish actual physical flows. |
+
+The base inventories flag 69 available records per period for provider
+terms review. No rights to circulate private source files or to use
+unverified streams for a commercial evaluation are assumed. The
+[historical exposure rules](validation-protocol.md) continue to apply.
+
 **Gas and carbon.** The [original cost review](price-formation-inputs.md)
 records the source terms, gas-day cutoffs and dates without auctions. G02 v2
 rechecked all 36 THE daily VTP index observations against six exact XML receipts.
