@@ -113,3 +113,43 @@ The reference remains available in place. No dispatch code, planning
 assumptions, release criteria, validation registrations or source files
 changed. This diagnostic cannot establish forecast accuracy, future
 scarcity or qualification for investment decisions.
+
+## Daily guidance for the next experiments
+
+The [daily planning specification](../data/validation/hydro-guidance-v1.json)
+uses seven reservoirs across SE01, NON1, NOS3, FI00 and PT00. Each
+phase uses one representative UTC year. The 2026 profile uses its first
+complete simulated year, 2027. The remaining profiles use 2028, 2030,
+2035, 2040 and 2050. Only modeled planning inputs and stock boundaries
+are used. No realized 2027 series enter the calculation.
+
+Each daily LP retains signed transfers, weighted demand-response limits,
+natural inflows, charging and release efficiencies, and all stores.
+For the seven reservoirs it requires at least the original closing stock
+of the representative year. The resulting daily marginal values and
+end-of-day stock preferences are separate policy inputs. Neither changes
+the initial water available to the actual chronological simulation.
+An annual policy can repeat within a phase. The subsequent quarter-hour
+tests must check actual limits and carryover, including leap days and
+phase transitions. Daily averaging obscures intraday shortfalls.
+
+The [preparation record](benchmarks/hydro-guidance-v1.json) retains
+both attempts. The first stopped in 7.861 seconds before any phase ran.
+The receipt reader normalized line endings when the archived checksum
+covered the original bytes. Commit `41ac4ea` corrected the reader.
+The second attempt completed in 266.479 seconds. The 2050 calculation
+reproduced all 2,555 end stocks and 2,548 next-day water values exactly.
+The final day uses the retained water value and ends at 23:00 UTC.
+These checks do not establish any improvement at quarter-hour resolution.
+
+The original daily archive and input receipt reside under
+`continuous-2050-nordic-seasonal-water-values` beside `continuous-inputs`.
+The following commands verify the existing evidence and rerun it in a
+fresh directory.
+
+```powershell
+python -B -m scripts.verify_hydro_guidance curves-02
+python -B -m scripts.hydro_guidance curves-03
+python -B -m scripts.verify_hydro_guidance curves-03
+python -B -m pytest -q -rs --tb=short tests/test_hydro_guidance.py tests/test_hydro_ledger.py tests/test_hydro_reference.py
+```

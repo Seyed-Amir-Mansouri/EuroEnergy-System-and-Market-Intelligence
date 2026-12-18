@@ -1,0 +1,575 @@
+{
+  "checks": {
+    "all_2050_nonterminal_values": 2548,
+    "all_2050_stock_checkpoints": 2555,
+    "max_stock_difference_mwh": 0,
+    "max_value_difference_eur_per_mwh": 0,
+    "prior_daily_archive_sha256": "415d01cadfa549bd7c50e71e6181ad959870c580e6c1fcf40753bbd685c6a26b"
+  },
+  "correction": "41ac4ea checks original Windows receipt bytes. No change to physical or economic settings. No phase solve ran in the first attempt.",
+  "costs": {
+    "completed": true,
+    "external_requests": 0,
+    "phases": {
+      "2026": 40.133,
+      "2028": 36.173,
+      "2030": 41.07,
+      "2035": 47.433,
+      "2040": 39.949,
+      "2050": 38.924
+    },
+    "purchases_eur": 0,
+    "seconds": 266.479
+  },
+  "first_attempt": {
+    "completed": false,
+    "error": "Different benchmark input-receipt.json",
+    "external_requests": 0,
+    "phases": {},
+    "purchases_eur": 0,
+    "seconds": 7.861
+  },
+  "manifest": {
+    "code": {
+      "chronological.py": "1223394c61622475dbb7cb78a694b7d3a7da181624b32ae61e7d4dab0700d941",
+      "clearing.py": "4dc0ac0e4bfbf7a20014eff0d8a809e269e001820515286ca12b496c3cb7cf81",
+      "day_ahead.py": "012043b32a5bcf8c1ec25a6efb2260276d3cee96e68ba4867aa1454e5da2a55a",
+      "hydro_guidance.py": "a5d42872b52c286994d1ce8fe0ebe6e6328079363349f191eb45074b004863dd",
+      "hydro_ledger.py": "28ba537b6c573ebe0e8e255159e9d7dd3b24e592ed583a09b5ff7991d8b0cb0e",
+      "hydro_reference.py": "b6f35cfb9eb1291c32ea2788fc006077b2a859aa77c36183c6ee836a731679cd",
+      "scenario_run.py": "f9c05a5042222962023633bcc930a56ff9e1b8a21ab5c034ad7f7aa94fe0997e"
+    },
+    "control": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325",
+    "numpy": "2.3.4",
+    "pandas": "2.3.3",
+    "plan": "305dc8d91e95d3e5511a56448cfa94d2795e45181a5e991a3da11b91ded9d01e",
+    "receipt": "0b6365465861d8002ecc606883b9044013d94a40c7d0accbf40668caf4512456",
+    "scipy": "1.17.1"
+  },
+  "phases": {
+    "2026": {
+      "daily_screen_unserved_mwh": 0.0,
+      "days": 365,
+      "max_balance_error": 1.7971615307033062e-09,
+      "max_bound_error": 2.0489096641540527e-08,
+      "reservoirs": {
+        "FI00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            75.39642857142844,
+            88.45699999999992
+          ],
+          "daily_screen_average_closing_mwh": 1934582.151272332,
+          "min_end_mwh": 100329.76707566297,
+          "opening_mwh": 2082210.680660682,
+          "optimized_end_mwh": 100329.76707566301
+        },
+        "NON1:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            75.39642857142844,
+            88.45699999999994
+          ],
+          "daily_screen_average_closing_mwh": 9141223.035285085,
+          "min_end_mwh": 10693187.271122912,
+          "opening_mwh": 10566234.512574336,
+          "optimized_end_mwh": 10693187.27112291
+        },
+        "NOS3:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            75.39642857142839,
+            75.39642857142844,
+            88.45699999999994
+          ],
+          "daily_screen_average_closing_mwh": 5167060.065528642,
+          "min_end_mwh": 4718255.823490632,
+          "opening_mwh": 3544945.225415758,
+          "optimized_end_mwh": 4718255.823490632
+        },
+        "PT00:HOL": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.999999999999996,
+            60.29714285714286,
+            75.39642857142869
+          ],
+          "daily_screen_average_closing_mwh": 808507.394273753,
+          "min_end_mwh": 488840.0,
+          "opening_mwh": 465235.4813763862,
+          "optimized_end_mwh": 488840.0
+        },
+        "PT00:HPI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            0.0,
+            60.29714285714286,
+            75.39642857142867
+          ],
+          "daily_screen_average_closing_mwh": 435.43616315711876,
+          "min_end_mwh": 0.0,
+          "opening_mwh": 0.0,
+          "optimized_end_mwh": 0.0
+        },
+        "PT00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            60.29714285714286,
+            75.39642857142869
+          ],
+          "daily_screen_average_closing_mwh": 653399.4219609062,
+          "min_end_mwh": 886424.3426580176,
+          "opening_mwh": 456074.8490581668,
+          "optimized_end_mwh": 937456.0619736826
+        },
+        "SE01:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            75.39642857142839,
+            75.39642857142844,
+            88.45699999999994
+          ],
+          "daily_screen_average_closing_mwh": 5423004.993304527,
+          "min_end_mwh": 6536790.0,
+          "opening_mwh": 6119381.472674757,
+          "optimized_end_mwh": 6536790.0
+        }
+      },
+      "sha256": "bb5ae42596b2efc7a279b52b1c7c9ab8cc88e364b02f1fcde7141df14af4da54",
+      "year": 2027
+    },
+    "2028": {
+      "daily_screen_unserved_mwh": 0.0,
+      "days": 366,
+      "max_balance_error": 1.82626536116004e-09,
+      "max_bound_error": 9.033828973770142e-08,
+      "reservoirs": {
+        "FI00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.99999999999999,
+            29.999999999999996,
+            80.55409761304301
+          ],
+          "daily_screen_average_closing_mwh": 1055803.9677890076,
+          "min_end_mwh": 90564.60697514824,
+          "opening_mwh": 100329.76707566297,
+          "optimized_end_mwh": 90564.60697514824
+        },
+        "NON1:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.99999999999999,
+            30.0,
+            80.554097613043
+          ],
+          "daily_screen_average_closing_mwh": 10404588.850966275,
+          "min_end_mwh": 10945921.074864153,
+          "opening_mwh": 10693187.271122912,
+          "optimized_end_mwh": 10945921.074864153
+        },
+        "NOS3:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.99999999999999,
+            29.999999999999996,
+            80.554097613043
+          ],
+          "daily_screen_average_closing_mwh": 5846743.013405508,
+          "min_end_mwh": 4540854.989959594,
+          "opening_mwh": 4718255.823490632,
+          "optimized_end_mwh": 4540854.989959594
+        },
+        "PT00:HOL": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            80.55409761304286,
+            80.55409761304288
+          ],
+          "daily_screen_average_closing_mwh": 757566.0253393365,
+          "min_end_mwh": 559076.7646045054,
+          "opening_mwh": 488840.0,
+          "optimized_end_mwh": 559076.7646045054
+        },
+        "PT00:HPI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            23.98,
+            80.55409761304284,
+            80.5540976130429
+          ],
+          "daily_screen_average_closing_mwh": 408.2362960383594,
+          "min_end_mwh": 580.6496744488454,
+          "opening_mwh": 0.0,
+          "optimized_end_mwh": 1852.530779753762
+        },
+        "PT00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.999999999999996,
+            80.55409761304284,
+            80.55409761304286
+          ],
+          "daily_screen_average_closing_mwh": 547369.8003940037,
+          "min_end_mwh": 474203.24233181577,
+          "opening_mwh": 886424.3426580176,
+          "optimized_end_mwh": 474203.24233181577
+        },
+        "SE01:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.99999999999999,
+            30.0,
+            80.55409761304301
+          ],
+          "daily_screen_average_closing_mwh": 7461660.2027943535,
+          "min_end_mwh": 9201724.304418556,
+          "opening_mwh": 6536790.0,
+          "optimized_end_mwh": 9201724.304418556
+        }
+      },
+      "sha256": "32b70770ce2fe8ce3c6bf1b8630b0ef92302e7d91bdf2b5c89f51d0daf7777d7",
+      "year": 2028
+    },
+    "2030": {
+      "daily_screen_unserved_mwh": 0.0,
+      "days": 365,
+      "max_balance_error": 5.413312464952469e-09,
+      "max_bound_error": 7.078051567077637e-08,
+      "reservoirs": {
+        "FI00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            35.408344733913054,
+            94.22981178426284
+          ],
+          "daily_screen_average_closing_mwh": 1051614.2417665487,
+          "min_end_mwh": 85490.06118090541,
+          "opening_mwh": 83504.482378705,
+          "optimized_end_mwh": 85490.06118090537
+        },
+        "NON1:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            35.40834473391305,
+            35.408344733913054,
+            40.86272116993768
+          ],
+          "daily_screen_average_closing_mwh": 10343774.850226106,
+          "min_end_mwh": 10821089.711109074,
+          "opening_mwh": 11453587.894915504,
+          "optimized_end_mwh": 10821089.711109074
+        },
+        "NOS3:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            35.408344733913054,
+            35.408344733913054,
+            107.11254935237396
+          ],
+          "daily_screen_average_closing_mwh": 5533307.8900778,
+          "min_end_mwh": 4555491.883081116,
+          "opening_mwh": 4551383.770071134,
+          "optimized_end_mwh": 4555491.883081116
+        },
+        "PT00:HOL": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            47.9313138710207,
+            55.38178864673913,
+            116.50733154029368
+          ],
+          "daily_screen_average_closing_mwh": 1534774.2928902365,
+          "min_end_mwh": 630781.8917550071,
+          "opening_mwh": 650472.4331749022,
+          "optimized_end_mwh": 630781.8917550071
+        },
+        "PT00:HPI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            32.55567715520001,
+            55.38178864673913,
+            96.45714613338606
+          ],
+          "daily_screen_average_closing_mwh": 1749.9256892527728,
+          "min_end_mwh": 0.0,
+          "opening_mwh": 955.5294860541127,
+          "optimized_end_mwh": 0.0
+        },
+        "PT00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            44.28543091739132,
+            55.38178864673913,
+            96.45714613338606
+          ],
+          "daily_screen_average_closing_mwh": 723871.0154350552,
+          "min_end_mwh": 292892.72124667466,
+          "opening_mwh": 344745.2046547286,
+          "optimized_end_mwh": 292892.72124667466
+        },
+        "SE01:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            35.408344733913054,
+            35.408344733913054,
+            40.86272116993768
+          ],
+          "daily_screen_average_closing_mwh": 7582179.707358329,
+          "min_end_mwh": 6500833.21704363,
+          "opening_mwh": 9353186.691469306,
+          "optimized_end_mwh": 6500833.21704363
+        }
+      },
+      "sha256": "a298ec14e2004f6e78e70079d67a18ba7640ef83a940d5469a17bd83b53943c8",
+      "year": 2030
+    },
+    "2035": {
+      "daily_screen_unserved_mwh": 13.409473684208706,
+      "days": 365,
+      "max_balance_error": 3.3251126296818256e-09,
+      "max_bound_error": 5.471520125865936e-08,
+      "reservoirs": {
+        "FI00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.999999999999996,
+            29.999999999999996,
+            119.48223571526461
+          ],
+          "daily_screen_average_closing_mwh": 967720.2299125583,
+          "min_end_mwh": 194037.9646099874,
+          "opening_mwh": 93489.55625209928,
+          "optimized_end_mwh": 194037.9646099874
+        },
+        "NON1:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.619945932752662,
+            15.619945932752662,
+            29.999999999999996
+          ],
+          "daily_screen_average_closing_mwh": 15214803.34342062,
+          "min_end_mwh": 17751236.445638232,
+          "opening_mwh": 14948165.292311555,
+          "optimized_end_mwh": 17751236.445638232
+        },
+        "NOS3:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.619945932752662,
+            15.61994593275267,
+            98.73000000000012
+          ],
+          "daily_screen_average_closing_mwh": 5923753.0544245755,
+          "min_end_mwh": 4746639.302479743,
+          "opening_mwh": 4571661.014160556,
+          "optimized_end_mwh": 6992273.88930362
+        },
+        "PT00:HOL": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            19.549932415940845,
+            29.99999999999999,
+            154.64084088136914
+          ],
+          "daily_screen_average_closing_mwh": 1572499.8134644893,
+          "min_end_mwh": 825732.5969895835,
+          "opening_mwh": 635245.3464285715,
+          "optimized_end_mwh": 1014565.2898474807
+        },
+        "PT00:HPI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.61994593275267,
+            29.999999999999993,
+            123.69267270509535
+          ],
+          "daily_screen_average_closing_mwh": 1847.4352777039467,
+          "min_end_mwh": 1051.6613656044638,
+          "opening_mwh": 712.6591128719424,
+          "optimized_end_mwh": 1339.4842038608986
+        },
+        "PT00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.999999999999996,
+            29.999999999999996,
+            123.71267270509534
+          ],
+          "daily_screen_average_closing_mwh": 703780.4292782033,
+          "min_end_mwh": 333723.3541172952,
+          "opening_mwh": 293931.9948502057,
+          "optimized_end_mwh": 955451.4862298854
+        },
+        "SE01:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            30.0,
+            119.48223571526462
+          ],
+          "daily_screen_average_closing_mwh": 7592995.909223589,
+          "min_end_mwh": 6506956.938703004,
+          "opening_mwh": 6500929.83026927,
+          "optimized_end_mwh": 7747074.641677193
+        }
+      },
+      "sha256": "f8ef2250964204f01a556c1d65f88950027e5c7d6968d7f8d1e3730068d19799",
+      "year": 2035
+    },
+    "2040": {
+      "daily_screen_unserved_mwh": 0.0,
+      "days": 366,
+      "max_balance_error": 3.5943230614066124e-09,
+      "max_bound_error": 8.149072527885437e-08,
+      "reservoirs": {
+        "FI00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            30.0,
+            31.07823329743998
+          ],
+          "daily_screen_average_closing_mwh": 1489602.2694160473,
+          "min_end_mwh": 146946.69883401756,
+          "opening_mwh": 240057.17001602717,
+          "optimized_end_mwh": 1660984.8654161543
+        },
+        "NON1:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.619945932752707,
+            15.619945932752707,
+            30.0
+          ],
+          "daily_screen_average_closing_mwh": 16553596.836442191,
+          "min_end_mwh": 15200928.001309616,
+          "opening_mwh": 16678545.415070107,
+          "optimized_end_mwh": 20050195.858628288
+        },
+        "NOS3:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.619945932752634,
+            15.619945932752648,
+            30.0
+          ],
+          "daily_screen_average_closing_mwh": 5981069.768369991,
+          "min_end_mwh": 6697661.445567605,
+          "opening_mwh": 5529939.650948982,
+          "optimized_end_mwh": 6697661.445567605
+        },
+        "PT00:HOL": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            19.54993241594079,
+            19.549932415940813,
+            121.41000000000015
+          ],
+          "daily_screen_average_closing_mwh": 1436945.4444348037,
+          "min_end_mwh": 630837.4207041418,
+          "opening_mwh": 842058.2897212682,
+          "optimized_end_mwh": 1932255.258452895
+        },
+        "PT00:HPI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            0.0,
+            19.54993241594079,
+            155.86313851393643
+          ],
+          "daily_screen_average_closing_mwh": 1957.5324013800875,
+          "min_end_mwh": 272.65076425744365,
+          "opening_mwh": 620.9626425472237,
+          "optimized_end_mwh": 272.65076425744365
+        },
+        "PT00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            19.54993241594079,
+            19.549932415940813,
+            121.41000000000015
+          ],
+          "daily_screen_average_closing_mwh": 680538.720889617,
+          "min_end_mwh": 293194.16833398695,
+          "opening_mwh": 293324.80000000005,
+          "optimized_end_mwh": 293194.16833398695
+        },
+        "SE01:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            30.0,
+            31.07823329743998
+          ],
+          "daily_screen_average_closing_mwh": 7602708.71755176,
+          "min_end_mwh": 6531375.772420614,
+          "opening_mwh": 6531114.8457402345,
+          "optimized_end_mwh": 8917477.17527541
+        }
+      },
+      "sha256": "70a17c8e3d41b147a13c1c7ccc7a9884cb7bc9f4010ea158af09b16431ab4553",
+      "year": 2040
+    },
+    "2050": {
+      "daily_screen_unserved_mwh": 0.0,
+      "days": 365,
+      "max_balance_error": 3.4924596548080444e-09,
+      "max_bound_error": 0.0,
+      "reservoirs": {
+        "FI00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            29.999999999999996,
+            29.999999999999996,
+            29.999999999999996
+          ],
+          "daily_screen_average_closing_mwh": 1800063.3419791993,
+          "min_end_mwh": 300771.3536498596,
+          "opening_mwh": 1982124.9770938826,
+          "optimized_end_mwh": 300771.3536498596
+        },
+        "NON1:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            30.0,
+            30.0
+          ],
+          "daily_screen_average_closing_mwh": 12993229.824596163,
+          "min_end_mwh": 13574125.937851079,
+          "opening_mwh": 11459516.449015873,
+          "optimized_end_mwh": 13574125.937851079
+        },
+        "NOS3:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            14.350350258132465,
+            14.350350258132465,
+            30.0
+          ],
+          "daily_screen_average_closing_mwh": 5314226.510590287,
+          "min_end_mwh": 5230858.811180889,
+          "opening_mwh": 5886752.951504036,
+          "optimized_end_mwh": 5230858.811180889
+        },
+        "PT00:HOL": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.619945932752666,
+            15.619945932752666,
+            30.0
+          ],
+          "daily_screen_average_closing_mwh": 1373567.3122085133,
+          "min_end_mwh": 574476.8675219713,
+          "opening_mwh": 633812.5611439694,
+          "optimized_end_mwh": 574476.8675219713
+        },
+        "PT00:HPI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            0.012499999999999995,
+            15.619945932752678,
+            108.84119293326513
+          ],
+          "daily_screen_average_closing_mwh": 1960.8491779644871,
+          "min_end_mwh": 0.0,
+          "opening_mwh": 116.83742038507187,
+          "optimized_end_mwh": 3700.0
+        },
+        "PT00:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            15.619945932752652,
+            15.619945932752666,
+            29.999999999999996
+          ],
+          "daily_screen_average_closing_mwh": 791365.6616867839,
+          "min_end_mwh": 338780.57435543067,
+          "opening_mwh": 420020.3658532506,
+          "optimized_end_mwh": 1078400.0
+        },
+        "SE01:HRI": {
+          "daily_marginal_min_median_max_eur_per_mwh": [
+            30.0,
+            30.0,
+            35.408344733913054
+          ],
+          "daily_screen_average_closing_mwh": 6696466.859200037,
+          "min_end_mwh": 6628361.835616639,
+          "opening_mwh": 6533647.976031802,
+          "optimized_end_mwh": 7492412.988409242
+        }
+      },
+      "sha256": "dcd3f1075370c93265398fae6924347beffc4712d12635a8e5d3d3ab1ff53751",
+      "year": 2050
+    }
+  },
+  "schema_version": 1,
+  "stage": "Daily guidance before quarter-hour comparisons"
+}
