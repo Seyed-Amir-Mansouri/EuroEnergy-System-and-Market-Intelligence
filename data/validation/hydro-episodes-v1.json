@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "study": "G04 v2 quarter-hour reservoir and transfer diagnostics",
+  "purpose": "planning_development_only",
+  "created_utc_date": "2026-12-18",
+  "question": "Do terminal water values or daily soft stock preferences reduce shortages after carrying water and response usage forward, and how much scarcity survives simultaneous directional imports?",
+  "source_commit": "58a321f5a5727e1bfe3867c25af063e6dfe9682f",
+  "baseline": "59aba805b8c1d4a4f03d3e974959cec571ddb651fa1f8d995d76a81dd2900d8d",
+  "guidance": "344d9b06596f91677e399f0f3bfdff274c978e4c635ac66c993733a4c1adb1fd",
+  "permissions": "Offline development only. Use immutable conditioned NT+ planning simulation inputs and the two pinned G04 ledgers. These are scenario vintages available for retrospective engineering. No external records, trial labels or prices, weather updates, held-out observations, mixed files or forecast use. Representative years only guide a simulation with the same replicated weather assumptions. These are known stress episodes, unsuitable for statistical validation.",
+  "controls": "G04 reference. Existing 48-hour solve inputs from each exact verified control window plus declared offer costs. Re-solve the first day of each study and compare all committed market outputs and stock variables to the archive. Keep the archived control for every matched quarter. Use the same native quarter or existing certified hourly-equivalent LP path for all roles. Use fixed LP and repricing fallbacks, no solution selection by outcomes.",
+  "windows": {
+    "se1_summer": {
+      "first": "2035-08-17T23:00Z",
+      "area": "SE01",
+      "reason": "Original 2035 maximum on 23 August in the archived Swedish peak factorial."
+    },
+    "se1_winter": {
+      "first": "2040-11-26T23:00Z",
+      "area": "SE01",
+      "reason": "Original 2040 maximum on 2 December in the archived Swedish peak factorial."
+    },
+    "no5_spring": {
+      "first": "2030-03-28T23:00Z",
+      "area": "NOS3",
+      "reason": "Previously documented 30–31 March and 6 April shortfalls."
+    },
+    "no5_winter": {
+      "first": "2043-02-06T23:00Z",
+      "area": "NOS3",
+      "reason": "February carryover study and the 11–12 and 18 February stress dates."
+    },
+    "se1_autumn": {
+      "first": "2050-09-01T23:00Z",
+      "area": "SE01",
+      "reason": "Existing 7 September lookahead episode."
+    },
+    "portugal": {
+      "first": "2050-10-08T23:00Z",
+      "area": "PT00",
+      "reason": "Existing 14 October lookahead episode."
+    }
+  },
+  "clock": "Each start includes the subsequent fourteen days, end exclusive, 96 committed quarters per day, 192 quarters per lookahead. Include 24 hours of unscored lookahead at the end and carry in all 141 stock levels plus usage since UTC midnight. First seven days and second seven days reported separately, every quarter primary. No resets or omitted dates. Each case is isolated.",
+  "alternatives": {
+    "water_value": {
+      "module": "reservoir_policy",
+      "reason": "An end-of-horizon water price can preserve water for demand beyond the lookahead.",
+      "method": "Use the previously verified next-day marginal prices at the final interval of each 48-hour window. Retain all other terminal values."
+    },
+    "soft_stock": {
+      "module": "reservoir_policy",
+      "reason": "Daily stock preferences can anticipate future drawdown over longer periods.",
+      "method": "Use only the seven verified daily checkpoint levels at the original 30 EUR per deficient MWh. Retain all terminal values and enforce all hard reserves."
+    }
+  },
+  "scope": "Change one objective mechanism per alternative. No interaction. Reproduce dated profile clocks with the existing leap-day rule. Require identical serving obligations, weather, offer availability, costs, turbine and pump bounds, inflow, reserve floors, directional market limits and build-out. Preserve all opening stocks, no slack or free imports. Check demand response budgets across UTC midnights. Keep solver actions in physical units. Count deficit MWh at soft checkpoints separately from involuntary load shedding.",
+  "denominators": "Six complete episodes, 8064 committed system quarters and 967680 area-quarters per case across 120 areas. Report system duration without double counting, per-area severity and duration, seven-day blocks, all changes by area including worsened quarters, peak, carryover and final energy by store. Attribute changes to local generation, net imports and net storage delivery on matched quarters with increased and decreased shortages. Report gross and net regional shifts. Case range and leave-one-episode-out sensitivity are descriptive only.",
+  "transmission": "At every shortage quarter compute an optimistic simultaneous transport lower bound with directed residual capacities and mandatory schedules. Keep native market demand and the same hard individual bounds. Credit all offers including hypothetical full response and instantaneous usable discharge after reserve. Compare unlimited transmission against actual directed capacities at both rated and inherited usable discharge. Relax intertemporal coupling in this diagnostic only. Round supply and links up, demand down in kW. Do not feed this bound to the policy or add it to the separate local ledger partition.",
+  "tolerance": {
+    "mw_mwh": 0.00001,
+    "response_h": 0.000001,
+    "first_day_trace": 0.00001,
+    "flow_rounding_kw": 1
+  },
+  "selection": "Choose one physically verified challenger for a single frozen full-horizon test, even when the incumbent leads. Rank by summed system unmet MWh plus positive terminal depletion relative to control at each store times discharge efficiency in each episode. Then use raw unmet energy, system hours, then water_value. Round ranking fields to 0.00001. Report unadjusted changes as primary physical evidence. Only full chronological evidence can decide advancement. No promotion using short cases.",
+  "failure": "Stop the dependent comparison on any failed or incomplete case, retain artifacts, causes and runtime, and proceed with independent work. Version and freeze corrections before rerunning. Never tune or replace the windows on the basis of results. Validate each source, code and configuration hash first."
+}
