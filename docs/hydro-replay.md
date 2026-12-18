@@ -49,6 +49,15 @@ Annual and seasonal differences and the effect of excluding each
 complete year describe sensitivity within this chronology. Repeated
 planning profiles limit inference about other weather histories.
 
+The [handoff check](../data/validation/hydro-handoff-v1.json) reads the
+two completed archives again. It assigns each change to named offers,
+corridors and stores using the declared endpoints. It totals the smaller
+of regional increases and decreases within each quarter, then compares
+the remaining increases and decreases across time. These two offsets
+show how a small net change can mask large regional gains and losses.
+They cannot identify the destination of individual MWh or establish
+which part of a reservoir release was shifted between days.
+
 ## Reproduction
 
 Use the [documented environment](validation-protocol.md#reproduce-the-checks)
@@ -64,6 +73,7 @@ $env:OMP_NUM_THREADS = '1'
 python -B -m scripts.hydro_replay solve continuous-02
 python -B -m scripts.hydro_replay audit continuous-02 native-01
 python -B -m scripts.hydro_decision continuous-02 native-01 pairs-01
+python -B -m scripts.hydro_handoff continuous-02 native-01 pairs-01 trace-01
 ```
 
 If reproducing the episodes in a fresh directory, add
@@ -80,6 +90,35 @@ compact chronology, `audits/<audit>` stores the native verification and
 with zero rows outside shortages, plus daily shortage duration and peak.
 Receipts and checksums identify all source files and results. The
 private archives stay local.
+
+`handoff/trace-01/handoff.json` binds the decision to the exact
+configuration, dispatch archive and index that G05 can use. The private
+`events.npz` contains one row per area and quarter where shortage
+changed. Its zero-based quarter index counts from the beginning of the
+simulation. The area index refers to the embedded `areas` vector. The
+four contributions are in MW, with positive values increasing unmet
+load. Multiply by 0.25 hours to convert to MWh. Counts above 0.00001 MW
+are separate from the complete signed accounting. The trace never
+changes the primary decision or starts G05.
+
+## Limits of the input evidence
+
+The [existing hydro checks](pilot-validation.md#dated-scenario-bridge-and-annual-calibration-checks)
+identify discrepancies that matter for interpreting the results.
+The annual reference dashboards are contextual evidence from other
+studies. They provide no new dispatch inputs here.
+
+| Planning area | Source comparison already on record | Treatment in G04 |
+| --- | --- | --- |
+| SE01 | In 2050 WS091 the dashboard exceeded the proposed weekly interpretation of `MAX_TURB_EN` in 10 of 53 weeks. Its hourly output stayed within turbine power. | Preserve installed power and the full dated reserve. A weekly energy cap inferred from this column could conflict with the source dispatch. |
+| NOS3 | The same weekly interpretation produced 7, 6, 7 and 7 exceedances in 2030 WS003, 2035 WS032, 2040 WS065 and 2050 WS091 respectively. Changing the week boundary alone did not settle the discrepancy. | Keep the original bounds. Effective units, timing and application need source clarification before changing them. |
+| PT00 | The 2050 dashboard reported 4,743 MW of open-loop generation against 4,469.4 MW of reported installed capacity. | Preserve the capacity input. The output discrepancy does not establish additional generation capability. |
+
+These are source interpretation limits. They cannot establish a volume
+of supply that the simulation should have made available. Likewise,
+the conditioned electricity demand includes uses that can respond in a
+joint sector model. The replay holds them fixed. Allowing them to fall
+would confound the effect of water policy.
 
 ### Recovery after an interruption
 
