@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "study": "G03 v2 Nordic physical development",
+  "freeze": "42faafd4667f6859b937a9cded117b76d6836234",
+  "development_only": true,
+  "trial_access": false,
+  "access": "Offline use of existing approved historical archives. No new remote inquiries. Missing from this evidence set does not establish that a publisher has no data.",
+  "delivery_windows_utc_half_open": [
+    [
+      "2026-07-06T00:00Z",
+      "2026-07-13T00:00Z"
+    ],
+    [
+      "2026-11-09T00:00Z",
+      "2026-11-16T00:00Z"
+    ]
+  ],
+  "missing_month_intervals_utc_half_open": [
+    [
+      "2026-07-01T00:00Z",
+      "2026-07-06T00:00Z"
+    ],
+    [
+      "2026-07-13T00:00Z",
+      "2026-08-01T00:00Z"
+    ],
+    [
+      "2026-11-01T00:00Z",
+      "2026-11-09T00:00Z"
+    ],
+    [
+      "2026-11-16T00:00Z",
+      "2026-12-01T00:00Z"
+    ]
+  ],
+  "meter_sources": [
+    {
+      "dataset": "ENTSO-E Transparency Platform A11 NO5 to NO2 and NO2 to NO5",
+      "usage": "validation_only",
+      "cadence_minutes": 15,
+      "sign": "forward minus reverse",
+      "versions": "All four response documents carry revision 1. Captured 2026-12-14 around 19:04 UTC. Creation times describe returned documents, no verified revision chain.",
+      "captures": [
+        "july/no-meters-retry-1",
+        "november/no-meters"
+      ]
+    },
+    {
+      "dataset": "Svenska kraftnät net_cross_border_physical_flows SE1 to SE2, SE2 to SE3 and SE3 to SE4",
+      "usage": "validation_only, CC BY 4.0",
+      "cadence_minutes": 15,
+      "sign": "positive from lower to higher numbered zone, negative in reverse. Stockholm and UTC clocks checked",
+      "versions": "14 twelve-hour payloads per week captured on 2026-12-14 at 19:03 UTC. No verified revision chain.",
+      "captures": [
+        "july/se-meters",
+        "november/se-meters"
+      ]
+    },
+    {
+      "dataset": "Energinet ProductionConsumptionSettlement ExchangeGreatBelt_MWh DK1 and DK2",
+      "usage": "internal historical terminal comparison",
+      "cadence_minutes": 60,
+      "sign": "DK1 negated, DK2 unchanged. UTC and Danish clocks checked",
+      "versions": "Weekly requests captured 2026-12-14 at 19:08 and 19:18 UTC respectively. No verified revision chain.",
+      "captures": [
+        "july/energinet",
+        "november/energinet"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "dataset": "ENTSO-E A09 NO2 to NO5",
+      "dates": "2026-07-06 through 2026-07-12 UTC",
+      "access": "HTTP 599 in initial archived request. Separate historical retry contains all four A09/A11 documents.",
+      "impact": "Initial batch incomplete. No missing A11 intervals in the retained retry.",
+      "alternative": "Keep failed receipt. Use only retry A11 for measured power. Benchmark is the simulated signed G01 schedule."
+    },
+    {
+      "dataset": "All three meter datasets and their paired frozen G01 market schedules",
+      "dates": "missing_month_intervals_utc_half_open",
+      "access": "No matched eligible monthly replay and meter panel under this registration.",
+      "impact": "No complete calendar-month validation, no annual or other-season inference.",
+      "alternative": "Report the entire native week and separately the lower-bound share of the calendar month. No extrapolation."
+    },
+    {
+      "dataset": "Statnett NO5–NO2 and Svenska kraftnät SE3–SE4 transmission-element unavailability, breaker state, directional ratings, actual losses and contingency labels including SouthWest Link",
+      "dates": "delivery_windows_utc_half_open",
+      "access": "No matching independently dated branch-level operational archive among the eligible G01 inputs. March Mauranger JAO base-case Fmax and historical Swedish NTC cannot supply these records.",
+      "impact": "No attribution to actual outages, thermal breaches, congestion, curtailment or historical losses on these cuts. Event denominator unknown.",
+      "alternative": "Model limits and residuals only. Report a forward derating and a separate open-path stress. Check paired Great Belt terminals separately without transferring losses between links."
+    },
+    {
+      "dataset": "NVE hydro station and generating unit to grid terminal and busbar assignments, Statnett and relevant DSO configuration and connection caps",
+      "dates": "2026-03-23 through 2026-03-29 UTC and delivery_windows_utc_half_open",
+      "access": "No dated operator unit-to-terminal record or independent injection voltage for the 1,787-plant cohort. Statnett confirms Mauranger station only.",
+      "impact": "All model bus placements remain inferred or unresolved. Capacity estimates differ across registers. No claim for a particular site.",
+      "alternative": "Retain one station inference, 294 geographic proxies and the uniform fallback. Check area, voltage and incident model branch ends in both networks."
+    },
+    {
+      "dataset": "Elhub served demand by transmission bus, including losses, pumping and unlocated customers",
+      "dates": "delivery_windows_utc_half_open",
+      "access": "Only a March municipal proxy allocation is bound to the dated register. No independently reconciled site-hour demand at these buses.",
+      "impact": "No claim of observed July or November nodal demand.",
+      "alternative": "Freeze March applied bus fractions and spread residual across control sites. Keep each served zonal total unchanged."
+    },
+    {
+      "dataset": "Original publication and full revision histories of A11, Svenska kraftnät and Energinet meters",
+      "dates": "delivery_windows_utc_half_open",
+      "access": "The archive supplies retrieval timestamps and response versions only where reported above.",
+      "impact": "No as-of, forecast or final settlement claim.",
+      "alternative": "Use single pinned retrospective vintages and reconcile to G01 reports."
+    }
+  ]
+}
