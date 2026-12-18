@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "study": "G04 v2 common physical minimum verification",
+  "date": "2026-12-18",
+  "scope": "Planning inputs only. No alternative, outcomes, new observations, data download, model change or qualification.",
+  "question": "Can the existing full production reserve calculation reconstruct the original hard minimum for each registered 48-hour solve including pre-solver roundoff?",
+  "control": "Pinned G04 reference through 2050 from hydro-reference-v1.json, configuration 7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7. Use its six phase clocks, unmodified storage interpolation, efficiency and future dated stock requirements for all 844224 quarters and all 141 stores.",
+  "failure": "In the first short study no5_spring soft_stock failed on 5 April 2030 at 23:00 UTC. Archived floors incorporate the control carry-in. The alternative had a maximum unreachable opening-dependent bound of 1.317821443080902e-7 MWh at FR00:HRI. Retain the first version without comparison. This preprocessing recovers the original common envelope before the standard numerical adjustment.",
+  "verification": "Require exact control reproduction from the common envelope plus the original native _reconcile_storage_roundoff at each control opening. No editing, opening stock adjustment or increase in tolerance. Check every registered control window before comparing new alternatives. Keep the receipt and costs. Freeze the resulting file identity before rerunning."
+}
