@@ -1,0 +1,168 @@
+{
+  "dispatch": "f14881b8b884ee4c9f2a3a31b0ef53742d0554b24146bb8150d378683778dab1",
+  "historical": "59aba805b8c1d4a4f03d3e974959cec571ddb651fa1f8d995d76a81dd2900d8d",
+  "schema_version": 1,
+  "scripts_lf_sha256": {
+    "scripts/scenario_accounts.py": "9eb35d75d8b72bd111b8c62bacb4121f2c70ad2c767098603a54b1d648627f0c",
+    "scripts/scenario_comparison.py": "ca12e86c149c685a855bfeb4b63c7594c1c700cd134fddbbea8d49f051f39f67",
+    "scripts/scenario_prices.py": "60053f597f5073d6848bfe75a6af35e2ad284e27dc4fd2a44bb03351155e3b7e",
+    "scripts/scenario_review.py": "b1c0601af6da2912bce3405be9214dce051c66ec1a89a96a1466f406ffe1c8f4",
+    "scripts/scenario_sources.py": "3832d9c3adc08699c1e78fab738819e7f75712f13e9227f964b4624fdef75b2a"
+  },
+  "source_profiles": {
+    "2026": {
+      "commodity_sources": {
+        "Common%20data.zip": "85c79d7937fa140ab498b6d0b3593df1d064246b33702e7a8076c27b48a14933",
+        "ERAA_2025_Dashboard_RawData.zip": "45e16e952b2548fd3a8f337f30c3662247ed921ad2d36d250c5bc3098865f636"
+      },
+      "exports": {
+        "eraa-2026/demand_hourly_mw.npz": "d699ecbcd40501003d07f0f796774150665fca99d87469e9b7bffb073df05f03",
+        "eraa-2026/explicit_dsr.csv": "1197c328dadd76d739703d61a745efcaaeabde4a347d8dfeed17ec2b45b61cc4",
+        "eraa-2026/generation_capacity.csv": "65aaa985589cda68ba8f25b67817906e44c499ec756ac1bd402f02e51fd9c2c1",
+        "eraa-2026/hydro_constraints.csv": "b467c1ef85df25eb0e7ff2cc7087a4da3e549513b7f6d2d36ea30f4d20b0c487",
+        "eraa-2026/hydro_inflows.csv": "bcfa273501544e8c6c3c96742f2efe5d34f4ff07cc666fa83ea74f536a795c67",
+        "eraa-2026/ntc_hourly_mw.npz": "ed24d6414889e1f7b9e11531a7d792aec6ed92f82a007ab55395fea7263afaa5",
+        "eraa-2026/renewable_capacity_factors.npz": "2bad6635daf66c9b15d2f8906c06434329d336867c3daca439bbee55502ad898",
+        "eraa-2026/storage_capacity.csv": "3c2efb398f535735144abfdb7ed00401b2195ca4da04de993d929e83bc9f6da9",
+        "eraa-2026/summary.json": "35d82197d0f9816acc8fe98bc0734198cfa28fd35491a0d23ef34480b97d7381",
+        "eraa-2026/thermal_costs.csv": "f9e13d1a45a1af3adb0dbfb027b10ee89203044293b3bcebd21477cdc4c268d9"
+      },
+      "weather": "WS1"
+    },
+    "2028": {
+      "commodity_sources": {
+        "ERAA_2025_CommonData.zip": "443f146aa75930df0c4dd92fb96f25cfbedda4da64435ff55ae83d2adb89eceb",
+        "ERAA_2025_Dashboard_RawData.zip": "45e16e952b2548fd3a8f337f30c3662247ed921ad2d36d250c5bc3098865f636"
+      },
+      "exports": {
+        "eraa-2028/demand_hourly_mw.npz": "e2f684a0bc63f9ff67a28e740c4e9cb34fa3565fe73d32842206b1d71fec4b19",
+        "eraa-2028/explicit_dsr.csv": "b5d38675ffda7d618d7cae9f3f57f4ceb05b3b48a44f225137da6763ebd3799f",
+        "eraa-2028/generation_capacity.csv": "b5e730366c1e9dbff188b63b717dd7901a80a7404173a9ecd673647395d4fc6f",
+        "eraa-2028/hydro_constraints.csv": "98b3102b847ca4bdd9831cde43c5c359beb7a07c254ca6993fd2520292c6e302",
+        "eraa-2028/hydro_inflows.csv": "054a7966d05ee677a45a932bf5923f40437aedff4b7344dea28831fcc52cfc53",
+        "eraa-2028/ntc_hourly_mw.npz": "bf7915bee9c533f39615af4b900d8858468e3724243c50588b8602b410684a34",
+        "eraa-2028/renewable_capacity_factors.npz": "2201b28d75350646a9d31cf8ea8912e521bc5eac455dfa55999179aa216994ea",
+        "eraa-2028/storage_capacity.csv": "82121e91548f6a861a62e7c46da3787612d250254b5e9e7ee4b19ac06261c12e",
+        "eraa-2028/summary.json": "54c9668d3615c22ff971903fe4ffd07df9eac8b5bcae195fc7d18e1f485239fa",
+        "eraa-2028/thermal_costs.csv": "44eda5e12bf0706f8246b925af5026a27781fbacb9c8e9d79494b7a0d46899f9"
+      },
+      "weather": "WS01"
+    },
+    "2030": {
+      "conditioning": {
+        "extra_other_non_res_series": 27,
+        "identical_series": 418,
+        "receipt": "b616675150b5f831c54460784af143980a2cad60f5be760c876a25cdda372540",
+        "sha256": "ead80ed78be149c56f8aad9be39c5dc4df3227c82733b036912087f6413d9913"
+      },
+      "exports": {
+        "tyndp-2030-ws003/corridors.csv": "407ca531034689e91aa445f2704b3cba162e051205ac64bbcaa82c387365265e",
+        "tyndp-2030-ws003/demand_hourly_mw.npz": "1f5c763c0c2aecc8a411cede3d81a2cb56ab622fbc0f1df72bcb11873555cf57",
+        "tyndp-2030-ws003/fixed_ev_hourly_mw.npz": "9efd5ab242c423a1c827af0f42182e7d65c5f0f81292cc6275f23f83697a66c3",
+        "tyndp-2030-ws003/nodes.csv": "d5dd22597c7c2cb42674a368664e7be8611a669d7ae7710d887779048cbdea29",
+        "tyndp-2030-ws003/summary.json": "89c112800b359fdd58381345cf50bd2e570e1cc03163e6b420d226d70c98051b",
+        "tyndp-supply-2030/limited_demand_response_hourly_mw.npz": "40d5c84fc17cea3487c614df307918308e4e73d1509877db1cf927c0aca1415e",
+        "tyndp-supply-2030/limited_demand_response_offers.csv": "7358115e68ec83662e5c000a3690e429cadb6e5a9bb15156849012f457177640",
+        "tyndp-supply-2030/other_supply_hourly_mw.npz": "f24b26c881c57ae5e7e746263c01a9eef834b35727de0fba282578a6319ba9c9",
+        "tyndp-supply-2030/other_supply_offers.csv": "e913e582cdf057f9230a268ef7016606122f191b09c9db82f7fda849193bff5e",
+        "tyndp-supply-2030/renewable_capacity.csv": "fbe63b909354cc18c9e79869bbda142a088d3c3809fe9cee56a4044dace88c0a",
+        "tyndp-supply-2030/storage_capacity.csv": "99d9c4c62d61eb18102bef23e59e51e99299fecbe88223cf22eae1cd88dc8b2d",
+        "tyndp-supply-2030/summary.json": "7a7541e89b05453453507911c029851a1e56d88850de849c58c3963cd6dd29d8",
+        "tyndp-supply-2030/thermal_offers.csv": "34a1f29e9cae84bc17d3221678f9850bbc2c8e046bf62cb963b4df0e35002ba2",
+        "tyndp-weather-2030-ws003/hydro_constraints.csv": "1e11b5b2bdccb98366bcc72bfb31a3794a2463d95fb0189282ca3468b20135d7",
+        "tyndp-weather-2030-ws003/hydro_inflows.csv": "19924cc8cf953943203a773dbc54f2347e38c0556ee04604e7e3f99dcd31dec3",
+        "tyndp-weather-2030-ws003/renewable_capacity_factors.npz": "8b080889a17aac83b466cc22f24ea0885e119151fadeab06a127a83adc137cd5",
+        "tyndp-weather-2030-ws003/shared_renewable_surplus_mw.npz": "6c0cc6d1f32d206c47ac2631d8b56d6b895aaa9f9a822653556e940cd99c05a0",
+        "tyndp-weather-2030-ws003/summary.json": "04719b6c3adc51d51019695037ee1ec98ee3a0748272552c86317681e75da789"
+      },
+      "weather": "ws003"
+    },
+    "2035": {
+      "conditioning": {
+        "extra_other_non_res_series": 24,
+        "identical_series": 427,
+        "receipt": "8316b642ebfbae7f2de6c61123352165cf7b46ca6ed42afeda7d8d60eeef9531",
+        "sha256": "8d77cdccac7b40e5d7d0bafc082df18d7cd45c576fea5cd758b1a74380848b11"
+      },
+      "exports": {
+        "tyndp-2035-ws032/corridors.csv": "f0f195f93735e6a0065d5d68f72fa9e0cf1f2143997b14972d6a3811279289e7",
+        "tyndp-2035-ws032/demand_hourly_mw.npz": "52088d69bd505bf841960477ae2ad69e0ff98e3e7b1383de0cab8af2c3d96436",
+        "tyndp-2035-ws032/fixed_ev_hourly_mw.npz": "d5d82b6fc435f14d6b3e2c3d6b2b9f7fc3f301bc703e136962676acb98b126f7",
+        "tyndp-2035-ws032/nodes.csv": "d5dd22597c7c2cb42674a368664e7be8611a669d7ae7710d887779048cbdea29",
+        "tyndp-2035-ws032/summary.json": "4301942322c7fbef752b8f739fc31871dc6fb0a83727cd59df3be20641b9d60b",
+        "tyndp-supply-2035/limited_demand_response_hourly_mw.npz": "5443613741722cb08ebea700c2b6a9f031fee6376963be0de32a3948cdbd3480",
+        "tyndp-supply-2035/limited_demand_response_offers.csv": "566e6f426a769fdd2c7a654f414d15ba72de3d21d483fc747e5d4715ad621d0e",
+        "tyndp-supply-2035/other_supply_hourly_mw.npz": "cfd22711ad688e8e8450f622c068ad4bc4557f3aff83baad6c5a723975454592",
+        "tyndp-supply-2035/other_supply_offers.csv": "f84b97b79a68da5e635bd4102c3e8d6bb8a17a1f73a5bf33ee5c47970687b51f",
+        "tyndp-supply-2035/renewable_capacity.csv": "c09f45a37ede674ea936be943291e62b6df7ec1fc574a3faad3d3be94a34471b",
+        "tyndp-supply-2035/storage_capacity.csv": "6f57331a3946f92e3b9656a624acc51d284b7afd34b50a41b86a4228080d2e9b",
+        "tyndp-supply-2035/summary.json": "33b85297cb781b8dbc9fcc7f95e1f90d3e0cdb288e6411daca468adf392038e1",
+        "tyndp-supply-2035/thermal_offers.csv": "fdfcb25ad309c7777f250307acffbfbbeaf10c5af170a69a890599d518326e08",
+        "tyndp-weather-2035-ws032/hydro_constraints.csv": "62f572cd31e322849acad9ad8e3a92dc66d63664f9bb74a5436e09323237120e",
+        "tyndp-weather-2035-ws032/hydro_inflows.csv": "b0272154754944dd0d789a72a04b02c19b55db19f4afd82585f6ab5e7f74b9ba",
+        "tyndp-weather-2035-ws032/renewable_capacity_factors.npz": "4938125037c5d29fbb9bbf96338c58b816f36f4df78e22b723c372024dc09f7b",
+        "tyndp-weather-2035-ws032/shared_renewable_surplus_mw.npz": "c51c8d47717dc0b822553d517acf6df5b70559859c30ff320600e5d9f1ebf333",
+        "tyndp-weather-2035-ws032/summary.json": "252ba8814bcdd3d583e28c18f852405eb5921acffaeca49862bfd916e67c5ebb"
+      },
+      "weather": "ws032"
+    },
+    "2040": {
+      "conditioning": {
+        "extra_other_non_res_series": 24,
+        "identical_series": 432,
+        "receipt": "588062f7148ef1bd2923a140c369cf5cfaca1f8ff5952558b602e5742052cdd0",
+        "sha256": "b1e70c74f63147dfb9e73e02c995e167df93b70e79e675316d45d9cd43ba2047"
+      },
+      "exports": {
+        "tyndp-2040-ws065/corridors.csv": "b2d2c92ab0c7510d9ad7b80d4717d1544994c5b0e7c2a1b053d08c24a7d6c129",
+        "tyndp-2040-ws065/demand_hourly_mw.npz": "14ed1714e6bdcbcdfb15876c8ad8c9b6216b871675ca56de1312d45c42802679",
+        "tyndp-2040-ws065/fixed_ev_hourly_mw.npz": "16b8b68d02ffe6f01104d0f1cd95e4e93e763944222d798acca815412a04e584",
+        "tyndp-2040-ws065/nodes.csv": "d5dd22597c7c2cb42674a368664e7be8611a669d7ae7710d887779048cbdea29",
+        "tyndp-2040-ws065/summary.json": "6ca9b92275b39081115ce0c1aa674b21edfcde19293f3e49601e8b0e0eda5f95",
+        "tyndp-supply-2040/limited_demand_response_hourly_mw.npz": "91a5b0467383af2e390447c1c2b7214acf9293fe906be2a9a05158a11039e37a",
+        "tyndp-supply-2040/limited_demand_response_offers.csv": "abbc9d2a6bc9bc68ae449a1173532b8ba79e0c00e012ce3484cbcb9a016b6fb3",
+        "tyndp-supply-2040/other_supply_hourly_mw.npz": "3464069c8f37409ab858faf4756b0d1125daa4f843077760ec856a8472aad655",
+        "tyndp-supply-2040/other_supply_offers.csv": "f52d4b9b8c935bc3e5ab3471d7b3af04b5818ee8e8c111dad0044757765c11e5",
+        "tyndp-supply-2040/renewable_capacity.csv": "25614c0a2cd19596e43a5d8817da011a5fcfd67e2d88d1230fb2fc42600f9628",
+        "tyndp-supply-2040/storage_capacity.csv": "5a332936742d54ac00461e3a4b824a5e49551e2da79a803b90a8f5937ccf83a2",
+        "tyndp-supply-2040/summary.json": "c5958dec632ec668b126b934518de2a1f22fe8e7f98890f5338bd8d600a36184",
+        "tyndp-supply-2040/thermal_offers.csv": "d0b828e72f97c2acd032005758523308040b5765a56efd23a3c0544ae1e86e84",
+        "tyndp-weather-2040-ws065/hydro_constraints.csv": "cb68b19f109c4884e7dc24b49e60a6ff04cad5fedd08f38f09a7bb44590c249d",
+        "tyndp-weather-2040-ws065/hydro_inflows.csv": "eb6860049b86a4e6cf3a20bdb83b0920613c15fa0a0978cf150c34a5ca0f8840",
+        "tyndp-weather-2040-ws065/renewable_capacity_factors.npz": "809bc2ee1a13928408c6b18d087a65165838aa4065adcd50dc4f644ce58bbc2b",
+        "tyndp-weather-2040-ws065/shared_renewable_surplus_mw.npz": "6b2ce6e1b12ba4530a9db6eb2f520ce4593c63557063e3c9fae8fc95076adbae",
+        "tyndp-weather-2040-ws065/summary.json": "794d81857791984dfce69234a06d170f70c3f9f284969f9a77677b1db99e45e2"
+      },
+      "weather": "ws065"
+    },
+    "2050": {
+      "conditioning": {
+        "extra_other_non_res_series": 16,
+        "identical_series": 385,
+        "receipt": "82256e31742d8cdebbb17e698a67a3089dfc7c4926305e0bd6ed0f7e999e422a",
+        "sha256": "f064c6e7738db8e6df429969a4b47d85cd41ab62ff8939d62342b913a5787778"
+      },
+      "exports": {
+        "tyndp-2050-ws091/corridors.csv": "de3e285ec44f0d8dc41137291d047d76a1aed9ec0cf297b8acbd453a4a0213f4",
+        "tyndp-2050-ws091/demand_hourly_mw.npz": "9570258d79d64caefcafa007ed03c8cbe672df1acf5ce1a99e0207448b75ff7d",
+        "tyndp-2050-ws091/fixed_ev_hourly_mw.npz": "96f560ffdd8c33555e907d8208743d72d64af69d4b4169b75c63bf5879062425",
+        "tyndp-2050-ws091/nodes.csv": "d5dd22597c7c2cb42674a368664e7be8611a669d7ae7710d887779048cbdea29",
+        "tyndp-2050-ws091/summary.json": "d48bc6c8827dc2d9a3992b1af15f87d16a3976e8b501d44c9e8e8784bc45fc9c",
+        "tyndp-supply-2050/limited_demand_response_hourly_mw.npz": "dc3e32be4cd60c82f02b5f4c784504cedbd86db5bcf91b037d69b80457393cc7",
+        "tyndp-supply-2050/limited_demand_response_offers.csv": "f0363763b311e628939731d5d3284b1c9c5293f03b30ce063639103a19dce966",
+        "tyndp-supply-2050/other_supply_hourly_mw.npz": "d51611fa60331b1001b2cf39f5722ed7ecfb6c6f1cdc7a8380c258d2b8c5a3fb",
+        "tyndp-supply-2050/other_supply_offers.csv": "da2c4fc3ff462fcc83c8221956551b1f3d3d488c15a6390370217ea196ee28a9",
+        "tyndp-supply-2050/renewable_capacity.csv": "18e76fc513d253f8a5982c8afbfb8cb1d9bff574fe91afeddfe7c36cee4af097",
+        "tyndp-supply-2050/storage_capacity.csv": "765bada649f68433a83f87e0dccd52f4f63b8f6d3de6b5ba275fce62c89e16df",
+        "tyndp-supply-2050/summary.json": "0ff4a69188af69a756374ee4e3dcf644ff190f5eade4cd0de1308880ba2c4405",
+        "tyndp-supply-2050/thermal_offers.csv": "558cb9e4384329e23a1712e73cbfa7ef74f0fcab21da173e9686e653ece1c7a8",
+        "tyndp-weather-2050-ws091/hydro_constraints.csv": "3ca82be78d10436920b76f5b50329d5435f1574fd8da826e8b3f7b5edbffa921",
+        "tyndp-weather-2050-ws091/hydro_inflows.csv": "eb0481544bb69f098d9ab9ecf245e5b01250934e67026d76d72aaa6a1d08f65b",
+        "tyndp-weather-2050-ws091/renewable_capacity_factors.npz": "c171d8c3cd450ef24623761f33b14958523e2cf0757b0f1aed1455214e6f9edb",
+        "tyndp-weather-2050-ws091/shared_renewable_surplus_mw.npz": "974523785ece5c8abb47e48877221f2c93ec962987386bf34648c098ca138269",
+        "tyndp-weather-2050-ws091/summary.json": "5050fd2696574d489f75fe9fea3b663cbe832b7f1f27f528e346190ec57bcaf5"
+      },
+      "weather": "ws091"
+    }
+  }
+}
