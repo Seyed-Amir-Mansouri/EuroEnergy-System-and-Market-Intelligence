@@ -1,0 +1,23 @@
+{
+  "analysis": "b513195026ca6a1475735b780b5c52887323f4d6906376fe930df395685bac6a",
+  "code": "fc5469d1f3b55170fe4e322c1e2f1455041970e2ad667367a2cc2aa3944d4434",
+  "coverage": "Each year and every matched price zone. Include zero EU weight zones with no weighted loss. Reconcile all MWh and weighted absolute error to G05 before reporting. No row exclusions.",
+  "disclosure": "Secondary diagnostic after original panels and prior G04 sensitivities. No candidate read, selection, parameter change, causality or qualification. Same G05 sources, clocks and weights.",
+  "failure": "Preserve costs and partial attempts. No effect on the primary rule or sample.",
+  "graph": "Undirected price components require slack at both flow bounds and equal endpoint prices.",
+  "meaning": "Local unmet load first, then any shortage in a slack component. The scarcity-price category uses EUR 4000/MWh. Offers inside both power limits must match price. Record generation and response overlap explicitly. Active storage includes bound assets. Other includes ties, inactive capacity and intertemporal effects. Keep national aggregate prices separate.",
+  "priority_highest_first": [
+    "aggregate_price",
+    "local_shortage",
+    "connected_shortage",
+    "scarcity_price",
+    "multiple_offer_types",
+    "response_offer",
+    "generation_offer",
+    "active_storage",
+    "other"
+  ],
+  "question": "How much matched price error coincides with local or connected shortfalls and interior offers?",
+  "schema_version": 1,
+  "tolerance": 1e-05
+}
