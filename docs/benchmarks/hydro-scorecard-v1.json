@@ -1,0 +1,252 @@
+{
+  "completed_costs": {
+    "dispatch": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 20021.769
+    },
+    "handoff": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 205.107
+    },
+    "native": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 155.7
+    },
+    "paired": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 555.549
+    }
+  },
+  "coverage": {
+    "areas": 120,
+    "days": 8794,
+    "missing": 0,
+    "quarters": 844224,
+    "stores": 141
+  },
+  "decision": {
+    "challenge_mwh": 54474964.70570261,
+    "control_mwh": 69563932.71094006,
+    "improvement_fraction": 0.21690792077464688,
+    "met": false,
+    "qualification": "pending",
+    "saved_mwh": 15088968.005237453,
+    "scope": "planning engineering only",
+    "selected": "control",
+    "threshold_mwh": 34781966.35547003
+  },
+  "dispatch": "outputs/data-foundation/g04/full-v1/resumed-02",
+  "failed_attempt_seconds": 9118.718,
+  "handoff": {
+    "activated": false,
+    "archive": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325",
+    "configuration": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+    "dispatch": "outputs/data-foundation/commodities/other-non-res/continuous-2026-2050-resumed",
+    "end_exclusive": "2050-12-31T23:00:00+00:00",
+    "goal": "G05",
+    "index": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+    "inputs": "outputs/data-foundation/commodities/other-non-res/continuous-inputs/scenario.json",
+    "quarters": 844224,
+    "start": "2026-12-03T23:00:00+00:00"
+  },
+  "native": {
+    "archive_sha256": "f2b09ef6a5171666d923bd4e879d254593bb908add79f79ca626964f054a7ec9",
+    "areas": 120,
+    "committed_windows": 8794,
+    "configuration_sha256": "f9e9e86c50a49bf9bdb31b8e2d1e34c4ffe86d1a494daae8d7306bad0c8e1f3b",
+    "demand_response_budgets": {
+      "duration": {
+        "checked_offer_days": 0,
+        "maximum_budget_excess_hours": 0.0,
+        "used_hours_by_offer": {}
+      },
+      "partial_utc_days": [
+        "2026-12-03",
+        "2050-12-31"
+      ],
+      "weighted": {
+        "checked_offer_days": 173852,
+        "maximum_budget_excess_hours": 1.7674386398880415e-09,
+        "used_hours_by_offer": {
+          "BE00:dsr:Price Band 1": 44.59093961484979,
+          "BE00:dsr:Price Band 2": 5.0,
+          "BE00:dsr:Price Band 3": 1.5100878558504152,
+          "BE00:dsr:Price Band 4": 0.0,
+          "BE00:dsr:Price Band 5": 227.038809339186,
+          "BE00:dsr:Price Band 7": 0.0,
+          "CZ00:dsr:Price Band 1": 190.27890392069565,
+          "DE00:dsr:Price Band 1": 335.0,
+          "DE00:dsr:Price Band 3": 355.5009737721602,
+          "DE00:dsr:Price Band 4": 4.157013903961048,
+          "DE00:dsr:Price Band 7": 7266.752578625651,
+          "DE00:dsr:Price Band 8": 185.81393794038564,
+          "EE00:dsr:Price Band 1": 173.5804601181253,
+          "FI00:dsr:Price Band 3": 3161.559153819681,
+          "FR00:dsr:Price Band 1": 529.7796429331569,
+          "GR00:dsr:Price Band 1": 8.422219634217225,
+          "GR00:dsr:Price Band 2": 7.0,
+          "GR00:dsr:Price Band 3": 0.0,
+          "IE00:dsr:Price Band 1": 7850.795165541511,
+          "LT00:dsr:Price Band 1": 0.0,
+          "NL00:dsr:Price Band 1": 0.0,
+          "NL00:dsr:Price Band 2": 0.0,
+          "NL00:dsr:Price Band 3": 0.0,
+          "NL00:dsr:Price Band 4": 125.0,
+          "UK00:dsr:Price Band 1": 522.2728680429456,
+          "UK00:dsr:Price Band 2": 8888.995158275511,
+          "UKNI:dsr:Price Band 1": 0.0
+        }
+      }
+    },
+    "end_exclusive": "2050-12-31T23:00:00+00:00",
+    "index_sha256": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+    "market_artificial_mwh": {
+      "unmodelled_absorption_mwh": 0.0,
+      "unmodelled_generation_mwh": 0.0
+    },
+    "market_unserved_mwh": 54474964.70570261,
+    "max_energy_bound_difference_mwh": 9.988434612751007e-08,
+    "max_interwindow_energy_difference_mwh": 7.697735782130621e-09,
+    "max_market_balance_residual_mw": 1.5061232261359692e-09,
+    "max_market_bound_difference_mw": 9.576194770488655e-08,
+    "max_simultaneous_storage_mw": 0.0,
+    "max_storage_balance_residual_mwh": 1.3008502719458193e-08,
+    "max_storage_power_bound_difference_mw": 9.984751159208827e-08,
+    "planning_assignment": {
+      "basis": "inferred_planning_correspondence",
+      "bidding_zone_to_node": {
+        "DK1": "DKW1",
+        "DK2": "DKE1",
+        "IT-Calabria": "ITCA",
+        "IT-Centre-North": "ITCN",
+        "IT-Centre-South": "ITCS",
+        "IT-North": "ITN1",
+        "IT-Sardinia": "ITSA",
+        "IT-Sicily": "ITSI",
+        "IT-South": "ITS1",
+        "NO1": "NOS1",
+        "NO2": "NOS2",
+        "NO3": "NOM1",
+        "NO4": "NON1",
+        "NO5": "NOS3",
+        "SE1": "SE01",
+        "SE2": "SE02",
+        "SE3": "SE03",
+        "SE4": "SE04"
+      },
+      "canonical_sha256": "b5cdd84e2d9b7240ba2a3cb16cacd615640fce7022246bc45ef30c005a61eb5f",
+      "historical_reference": {
+        "DK": {
+          "bidding_zone_eic": {
+            "DK1": "10YDK-1--------W",
+            "DK2": "10YDK-2--------M"
+          },
+          "capacity_calculation_region": "Nordic",
+          "control_area": "Energinet",
+          "coupling": "SDAC",
+          "file": "denmark-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "1353041b06e3d496c20ac799ae9da34e966301607df840f1b8c271b3331b1c41",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        },
+        "IT": {
+          "bidding_zone_eic": {
+            "IT-Calabria": "10Y1001C--00096J",
+            "IT-Centre-North": "10Y1001A1001A70O",
+            "IT-Centre-South": "10Y1001A1001A71M",
+            "IT-North": "10Y1001A1001A73I",
+            "IT-Sardinia": "10Y1001A1001A74G",
+            "IT-Sicily": "10Y1001A1001A75E",
+            "IT-South": "10Y1001A1001A788"
+          },
+          "capacity_calculation_region": "Italy North and Greece-Italy (external interfaces)",
+          "control_area": "Terna",
+          "coupling": "SDAC",
+          "file": "italy-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "d4b87f62c2bd3cd145ec1d3ada3e4ce9e2bee90d4e350097d60569c47e88ce4a",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        },
+        "NO": {
+          "bidding_zone_eic": {
+            "NO1": "10YNO-1--------2",
+            "NO2": "10YNO-2--------T",
+            "NO3": "10YNO-3--------J",
+            "NO4": "10YNO-4--------9",
+            "NO5": "10Y1001A1001A48H"
+          },
+          "capacity_calculation_region": "Nordic",
+          "control_area": "Statnett",
+          "coupling": "SDAC",
+          "file": "norway-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "bcfb30e36f8068215d2110abc479f15ccd3366c79d3792e50f45ca7537c43b99",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        },
+        "SE": {
+          "bidding_zone_eic": {
+            "SE1": "10Y1001A1001A44P",
+            "SE2": "10Y1001A1001A45N",
+            "SE3": "10Y1001A1001A46L",
+            "SE4": "10Y1001A1001A47J"
+          },
+          "capacity_calculation_region": "Nordic",
+          "control_area": "Svenska kraftn\u00e4t",
+          "coupling": "SDAC",
+          "file": "sweden-market-march-2026.json",
+          "market_time_unit_minutes": 15,
+          "sha256": "8756df6feb591e4cf97f6261a1dace1a360c4027714a3aa92aa25aa61e82a861",
+          "valid_from_utc": "2026-03-16T00:00Z",
+          "valid_to_utc": "2026-03-30T00:00Z"
+        }
+      },
+      "planning_phase_starts": [
+        "2026-01-01T00:00Z",
+        "2028-01-01T00:00Z",
+        "2030-01-01T00:00Z",
+        "2035-01-01T00:00Z",
+        "2040-01-01T00:00Z",
+        "2050-01-01T00:00Z"
+      ],
+      "schema_version": 1
+    },
+    "quarters": 844224,
+    "start": "2026-12-03T23:00:00+00:00",
+    "storage_units": 141,
+    "study": "committed_scenario_physical_audit",
+    "terminal_water_value_windows_checked": 8794
+  },
+  "prefix_seconds": 9464.451952099975,
+  "primary": "6644a0511df1ee6efc95ae1921a0ececa15cc515dad2c9238262855a37b39fd1",
+  "recorded_replay_and_audit_seconds": 39594.69858459997,
+  "recovery_seconds": 73.4036325,
+  "restored": {
+    "matched_days": 2293,
+    "matched_prefix_bytes": 1484093935,
+    "prefix_sha256": "0f4801eab5debd97996119f0fadc34c32130b642d6e5a8a550b1539d16d8ca42",
+    "receipt": {
+      "checkpoint": "444b7bef82c465bc83447e8ba928fe2dd06fff4df2d34e851b1b7f20b9635415",
+      "lock": "7e90e0fab6b0a7b455fa85264ff3f2c80190933ba653ce3f2ee6d10f57acc61d",
+      "retries": [],
+      "source": "recovery-01"
+    },
+    "resumed_utc": "2033-03-14T23:00:00+00:00",
+    "storage_states": 141,
+    "weighted_budgets": 24
+  },
+  "schema_version": 1,
+  "scope": "G04 planning engineering only",
+  "solver_seconds": 29480.627151399967,
+  "trace": "9c872535bc2f72637d72b7c7ab6e2eb77a9c5ac56f940d37a615d40ce4aa5938"
+}

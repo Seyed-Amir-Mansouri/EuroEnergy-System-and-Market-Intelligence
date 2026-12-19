@@ -1,0 +1,3508 @@
+{
+  "costs": {
+    "dispatch": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 20021.769
+    },
+    "native": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 155.7
+    },
+    "paired": {
+      "completed": true,
+      "external_requests": 0,
+      "purchases_eur": 0,
+      "seconds": 555.549
+    }
+  },
+  "coverage": {
+    "areas": 120,
+    "days": 8794,
+    "missing": 0,
+    "quarters": 844224,
+    "stores": 141
+  },
+  "daily_maximum_residuals": {
+    "continuity_mwh": 7.697735782130621e-09,
+    "nodal_mwh": 5.558831617236137e-09,
+    "partition_mwh": 5.666151992045343e-10,
+    "water_mwh": 1.30385160446167e-08
+  },
+  "decision": {
+    "challenge_mwh": 54474964.70570261,
+    "control_mwh": 69563932.71094006,
+    "improvement_fraction": 0.21690792077464688,
+    "met": false,
+    "qualification": "pending",
+    "saved_mwh": 15088968.005237453,
+    "scope": "planning engineering only",
+    "selected": "control",
+    "threshold_mwh": 34781966.35547003
+  },
+  "exports": {
+    "energy.npz": "97f06e2cb1336ce9f9ed316222cc0eb6a64543a33a3684f830b85c3ae86d846d",
+    "network.npz": "cae8c3e9c39263df3e316daa2a52f8da90b36270bc5d9bec44fc7a4bc91313de",
+    "water.npz": "e9ee02362052070eab0e5f261bd9b9c9ce4e626751c89017e0ee30066976bdc9"
+  },
+  "handoff": {
+    "activated": false,
+    "archive": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325",
+    "configuration": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+    "dispatch": "outputs/data-foundation/commodities/other-non-res/continuous-2026-2050-resumed",
+    "end_exclusive": "2050-12-31T23:00:00+00:00",
+    "goal": "G05",
+    "index": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+    "inputs": "outputs/data-foundation/commodities/other-non-res/continuous-inputs/scenario.json",
+    "quarters": 844224,
+    "start": "2026-12-03T23:00:00+00:00"
+  },
+  "lock": "bf09b44f7109d77e53f6474689b021b9b494d2d8db9fb88cc7850c3d3c6e3a50",
+  "native_sha256": "ff62ba05bf15ccaa8efd77a25b331167e2c1a33ab78318e3f7d2ee71455a89dc",
+  "primary_sha256": "6644a0511df1ee6efc95ae1921a0ececa15cc515dad2c9238262855a37b39fd1",
+  "roles": {
+    "challenge": {
+      "archive": "f2b09ef6a5171666d923bd4e879d254593bb908add79f79ca626964f054a7ec9",
+      "configuration": "f9e9e86c50a49bf9bdb31b8e2d1e34c4ffe86d1a494daae8d7306bad0c8e1f3b",
+      "errors": {
+        "artificial_mwh": 0.0,
+        "attribution_mw": 2.1947812456346583e-09,
+        "dispatch_mw": 1.5061232261359692e-09,
+        "energy_bound_mwh": 9.988434612751007e-08,
+        "handoff_mwh": 7.697735782130621e-09,
+        "market_bound_mw": 9.576194770488655e-08,
+        "power_bound_mw": 9.984751159208827e-08,
+        "stock_mwh": 1.4901161193847656e-08
+      },
+      "index": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+      "summary": "3ebef52608360930d9fa2cd1e3af09c88b671a97bb82638847251d3158c9334f",
+      "system_hours": 34190.0
+    },
+    "control": {
+      "archive": "e1f4329fe4e26faedd057e786dd8e0594d12f0f8d3b3b60e26cffbcfc8eed325",
+      "configuration": "7605663eef69d71a863cbd62632864975414990bdcd2f6ea7c264955193ed4d7",
+      "errors": {
+        "artificial_mwh": 0.0,
+        "dispatch_mw": 2.1973391994833946e-09,
+        "energy_bound_mwh": 9.96515154838562e-08,
+        "handoff_mwh": 7.648191058251541e-08,
+        "market_bound_mw": 9.82977326202672e-08,
+        "power_bound_mw": 9.988752935896628e-08,
+        "stock_mwh": 1.4901161193847656e-08
+      },
+      "index": "4b3afca5c6471af38fc28bf7382839f0ec2c6c5141f03c652ca56762be92aa10",
+      "summary": "78c72849efd4ca97d3288db2725d3a26f01858ee9ced670e04fd5772b3adcac4",
+      "system_hours": 42322.25
+    }
+  },
+  "schema_version": 1,
+  "source": "59aba805b8c1d4a4f03d3e974959cec571ddb651fa1f8d995d76a81dd2900d8d",
+  "trace": {
+    "changed_area_quarters": 138860,
+    "events_sha256": "8e8da418de2b330788d3afafaf2671fbd3b8029b818d1c14b2fb71203ab7d99f",
+    "offsets": {
+      "gross_higher_mwh": 16958771.159540698,
+      "gross_lower_mwh": 32047739.16477834,
+      "higher_system_quarters": 36540,
+      "lower_system_quarters": 75208,
+      "net_increase_mwh": -15088968.005237643,
+      "offset_across_quarters_mwh": 13968951.52387594,
+      "offset_same_quarter_mwh": 2989819.6356647573,
+      "quarters_with_both": 9098,
+      "system_higher_mwh": 13968951.52387594,
+      "system_lower_mwh": 29057919.529113583
+    },
+    "regional": {
+      "AL00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "AT00": {
+        "higher": {
+          "change_mwh": 56853.560103429,
+          "contributions_mwh": {
+            "generation": {
+              "AT00:dsr:Price Band 1": -500.0
+            },
+            "imports": {
+              "AT00--CH00": 12000.0,
+              "AT00--CZ00": 10800.0,
+              "AT00--DE00": 16593.444434102377
+            },
+            "pumping": {},
+            "release": {
+              "AT00:Battery": 2468.192008435153,
+              "AT00:HOL": 9205.306956067308,
+              "AT00:HPI": 6028.382698720281,
+              "AT00:HRI": 258.2340061038806
+            }
+          },
+          "quarters": 50,
+          "quarters_above_tolerance": 50
+        },
+        "lower": {
+          "change_mwh": -116141.65049394357,
+          "contributions_mwh": {
+            "generation": {
+              "AT00:eraa-dsr:500.0": 1080.0
+            },
+            "imports": {
+              "AT00--CH00": -26849.461715975718,
+              "AT00--CZ00": -11422.451588937276,
+              "AT00--DE00": -39782.35655824251
+            },
+            "pumping": {},
+            "release": {
+              "AT00:Battery": -2335.7504772435595,
+              "AT00:HOL": -18905.470460157932,
+              "AT00:HPI": -7083.857080042452,
+              "AT00:HRI": -10842.30261334412
+            }
+          },
+          "quarters": 84,
+          "quarters_above_tolerance": 84
+        }
+      },
+      "BA00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "BE00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": -1938.2823772824186,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "BE00--DE00": -568.4909418880816
+            },
+            "pumping": {},
+            "release": {
+              "BE00:Battery": -951.9382244701919,
+              "BE00:HCL": -417.85321092414506
+            }
+          },
+          "quarters": 8,
+          "quarters_above_tolerance": 8
+        }
+      },
+      "BEO1_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "BEO2_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "BG00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "CH00": {
+        "higher": {
+          "change_mwh": 346152.5120197009,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "AT00--CH00": -4799.999999999779,
+              "CH00--DE00": 2982.533337817158,
+              "CH00--FR00": 86176.71848741783
+            },
+            "pumping": {
+              "CH00:HCL": 55240.077326309205,
+              "CH00:HOL": 90371.62430230771,
+              "CH00:HRI": 4.1909515857696533e-07
+            },
+            "release": {
+              "CH00:Battery": 397.0671561389412,
+              "CH00:HCL": 28894.726651689918,
+              "CH00:HOL": 9500.232427733743,
+              "CH00:HRI": 77389.5323298671
+            }
+          },
+          "quarters": 666,
+          "quarters_above_tolerance": 604
+        },
+        "lower": {
+          "change_mwh": -266407.21234563534,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "AT00--CH00": 2973.4453332081043,
+              "CH00--DE00": -33838.25758837675,
+              "CH00--FR00": -35569.36270650908
+            },
+            "pumping": {
+              "CH00:HCL": -52001.918918258496,
+              "CH00:HOL": -62984.184164165286,
+              "CH00:HRI": -4.480825737118721e-07
+            },
+            "release": {
+              "CH00:Battery": -193.06369679553487,
+              "CH00:HCL": -25228.399137038716,
+              "CH00:HOL": -7127.9851856184,
+              "CH00:HRI": -52437.48628163311
+            }
+          },
+          "quarters": 584,
+          "quarters_above_tolerance": 512
+        }
+      },
+      "CY00": {
+        "higher": {
+          "change_mwh": 154.56735489606623,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {
+              "CY00:Battery": 154.5673548960662
+            }
+          },
+          "quarters": 21,
+          "quarters_above_tolerance": 21
+        },
+        "lower": {
+          "change_mwh": -154.56735489606626,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {
+              "CY00:Battery": -154.56735489606623
+            }
+          },
+          "quarters": 19,
+          "quarters_above_tolerance": 19
+        }
+      },
+      "CZ00": {
+        "higher": {
+          "change_mwh": 25238.930217572593,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "CZ00--DE00": 22735.716854737846
+            },
+            "pumping": {},
+            "release": {
+              "CZ00:Battery": 2534.149315068493,
+              "CZ00:HCL": 16.577499999999986,
+              "CZ00:HOL": 14.004794167032644,
+              "CZ00:HRI": -61.51824640077618
+            }
+          },
+          "quarters": 36,
+          "quarters_above_tolerance": 36
+        },
+        "lower": {
+          "change_mwh": -41491.861188949,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "AT00--CZ00": -5400.0,
+              "CZ00--DE00": -32165.658917229895
+            },
+            "pumping": {},
+            "release": {
+              "CZ00:Battery": -2871.4601299214637,
+              "CZ00:HCL": -611.3179771160585,
+              "CZ00:HOL": -404.39462189020236,
+              "CZ00:HRI": -39.02954279137812
+            }
+          },
+          "quarters": 80,
+          "quarters_above_tolerance": 80
+        }
+      },
+      "DE00": {
+        "higher": {
+          "change_mwh": 180869.53320195607,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "AT00--DE00": 33096.869497175394,
+              "BE00--DE00": 926.6567644864199,
+              "CH00--DE00": 47790.786225103904,
+              "CZ00--DE00": 4234.637021759097,
+              "DE00--DEKF": -795.3631999999999,
+              "DE00--DKE1": 641.9285524783179,
+              "DE00--DKW1": 14013.519984482751,
+              "DE00--LUG1": -10960.987625398959,
+              "DE00--LUV1": 1125.6268735241238,
+              "DE00--NL00": 5957.344132805447,
+              "DE00--NOS2": 10411.346774139794,
+              "DE00--SE04": 3090.728022232686
+            },
+            "pumping": {},
+            "release": {
+              "DE00:Battery": 23625.12248253841,
+              "DE00:HCL": 37967.37560209741,
+              "DE00:HOL": 8692.737121554122,
+              "DE00:HRI": 1051.2049729771538
+            }
+          },
+          "quarters": 60,
+          "quarters_above_tolerance": 60
+        },
+        "lower": {
+          "change_mwh": -256343.01017553543,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "AT00--DE00": -39757.339683935075,
+              "BE00--DE00": -1999.973390199404,
+              "CH00--DE00": -55233.00437360866,
+              "CZ00--DE00": -13655.862456737868,
+              "DE00--DEKF": -8999.7696,
+              "DE00--DKE1": -3002.402767160885,
+              "DE00--DKW1": -48286.54071965925,
+              "DE00--LUG1": 15460.022353012726,
+              "DE00--LUV1": -5330.093119964642,
+              "DE00--NL00": -526.9165553771927,
+              "DE00--NOS2": -15202.487429535018,
+              "DE00--SE04": -4461.277561602492
+            },
+            "pumping": {},
+            "release": {
+              "DE00:Battery": -54375.14025048626,
+              "DE00:HCL": -1211.4379306976866,
+              "DE00:HOL": -15090.821626436524,
+              "DE00:HRI": -4669.965063147205
+            }
+          },
+          "quarters": 92,
+          "quarters_above_tolerance": 92
+        }
+      },
+      "DEKF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DEKF_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKB2_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKBF_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKBH_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKE1": {
+        "higher": {
+          "change_mwh": 41960.31656550102,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DE00--DKE1": 4176.96544168959,
+              "DKE1--DKKF": 2585.3452344882417,
+              "DKE1--DKW1": 3570.0,
+              "DKE1--SE04": 31628.00588932319
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 131,
+          "quarters_above_tolerance": 131
+        },
+        "lower": {
+          "change_mwh": -83771.70641002493,
+          "contributions_mwh": {
+            "generation": {
+              "DKE1:Heavy oil": 40.0,
+              "DKE1:Light oil": 686.25,
+              "DKE1:Oil": 5004.0
+            },
+            "imports": {
+              "DE00--DKE1": -7844.051265826917,
+              "DKE1--DKKF": -1826.3070362627418,
+              "DKE1--DKW1": -6762.76109045026,
+              "DKE1--SE04": -72478.71098649572
+            },
+            "pumping": {
+              "DKE1:Battery": 220.38046747693562
+            },
+            "release": {
+              "DKE1:Battery": -810.5064984662322
+            }
+          },
+          "quarters": 289,
+          "quarters_above_tolerance": 289
+        }
+      },
+      "DKHE_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKK2_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKKA_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKKF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKKF_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN1_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN2_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN3_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN4_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN5_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN6_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN7_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN8_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKN9_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKNS_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "DKW1": {
+        "higher": {
+          "change_mwh": 25485.456249187984,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DE00--DKW1": 21771.87528364272,
+              "DKE1--DKW1": 1190.0,
+              "DKW1--NOS2": 1031.9615163130325,
+              "DKW1--SE03": 1491.6194492322338
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 28,
+          "quarters_above_tolerance": 28
+        },
+        "lower": {
+          "change_mwh": -49557.50052668231,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DE00--DKW1": -24826.323820069243,
+              "DKW1--NL00": -443.94110819537127,
+              "DKW1--NOS2": -11903.282403688969,
+              "DKW1--SE03": -12176.915751806351
+            },
+            "pumping": {},
+            "release": {
+              "DKW1:Battery": -207.03744292237442
+            }
+          },
+          "quarters": 56,
+          "quarters_above_tolerance": 56
+        }
+      },
+      "EE00": {
+        "higher": {
+          "change_mwh": 53282.44130031589,
+          "contributions_mwh": {
+            "generation": {
+              "EE00:dsr:Price Band 1": 156.0139904249978
+            },
+            "imports": {
+              "EE00--FI00": 31630.97233927939,
+              "EE00--LV00": 15993.223928914804
+            },
+            "pumping": {},
+            "release": {
+              "EE00:Battery": 5502.231041696701
+            }
+          },
+          "quarters": 380,
+          "quarters_above_tolerance": 380
+        },
+        "lower": {
+          "change_mwh": -118714.12530910692,
+          "contributions_mwh": {
+            "generation": {
+              "EE00:Gas:ocgt new": 5139.911300089366,
+              "EE00:Natural gas": 33.75,
+              "EE00:Oil": 10536.538288414642,
+              "EE00:Shale oil": 1276.0,
+              "EE00:dsr:Price Band 1": 932.0945873684176
+            },
+            "imports": {
+              "EE00--FI00": -144813.01334490062,
+              "EE00--LV00": 13856.773561520626
+            },
+            "pumping": {
+              "EE00:Battery": 1985.1566089697833
+            },
+            "release": {
+              "EE00:Battery": -7661.336310569132
+            }
+          },
+          "quarters": 813,
+          "quarters_above_tolerance": 813
+        }
+      },
+      "ES00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ESA1_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ESA2_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ESAS_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ESC1_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ESG1_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ESG2_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "FI00": {
+        "higher": {
+          "change_mwh": 466089.67295123264,
+          "contributions_mwh": {
+            "generation": {
+              "FI00:dsr:Price Band 3": 7246.025571356447
+            },
+            "imports": {
+              "EE00--FI00": 28804.250030892163,
+              "FI00--NON1": 800.0,
+              "FI00--SE01": 155157.3915338355,
+              "FI00--SE03": 17423.25359267692
+            },
+            "pumping": {},
+            "release": {
+              "FI00:Battery": 33452.6629481229,
+              "FI00:HRI": 223206.08927434875
+            }
+          },
+          "quarters": 762,
+          "quarters_above_tolerance": 760
+        },
+        "lower": {
+          "change_mwh": -1237242.3115802607,
+          "contributions_mwh": {
+            "generation": {
+              "FI00:Gas:ccgt old 2": 23802.750979048553,
+              "FI00:Gas:ccgt present 1": 5997.486842710287,
+              "FI00:Gas:ocgt new": 9667.83974160019,
+              "FI00:Gas:ocgt old": 2861.5,
+              "FI00:Hard coal": 2066.413759583432,
+              "FI00:Hard coal:new": 208.7763622197017,
+              "FI00:Hard coal:old 1": 7829.446503056211,
+              "FI00:Hard coal:old 2": 912.2008581417066,
+              "FI00:Heavy oil": 82.0,
+              "FI00:Oil": 932.75,
+              "FI00:dsr:Price Band 1": 18101.1301369863,
+              "FI00:dsr:Price Band 2": 12165.24120787255,
+              "FI00:dsr:Price Band 3": -6526.114863241792,
+              "FI00:dsr:Price Band 4": 12991.933893966152,
+              "FI00:dsr:Price Band 5": 17769.52737719783,
+              "FI00:dsr:Price Band 6": 18042.42294520548,
+              "FI00:dsr:Price Band 7": 10857.337843180827,
+              "FI00:eraa-dsr:150.0": 4103.444458612574,
+              "FI00:eraa-dsr:1500.0": 7073.090755039384,
+              "FI00:eraa-dsr:250.0": 6310.189786819435,
+              "FI00:eraa-dsr:375.0": 8500.856165073972,
+              "FI00:eraa-dsr:500.0": 8755.037011554616,
+              "FI00:eraa-dsr:700.0": 5541.866161838102
+            },
+            "imports": {
+              "EE00--FI00": 14439.612204559211,
+              "FI00--NON1": -5721.226350272751,
+              "FI00--SE01": -608608.5819612965,
+              "FI00--SE03": 3014.3553654636744
+            },
+            "pumping": {
+              "FI00:Battery": 6725.733508243139
+            },
+            "release": {
+              "FI00:Battery": -48061.464324206485,
+              "FI00:HRI": -777077.8679492165
+            }
+          },
+          "quarters": 1471,
+          "quarters_above_tolerance": 1471
+        }
+      },
+      "FR00": {
+        "higher": {
+          "change_mwh": 186141.08257919105,
+          "contributions_mwh": {
+            "generation": {
+              "FR00:dsr:Price Band 1": 15164.160779750993
+            },
+            "imports": {
+              "BE00--FR00": -982.9335607105122,
+              "CH00--FR00": 48762.4688016073,
+              "FR00--ITN1": -6711.792731409397
+            },
+            "pumping": {},
+            "release": {
+              "FR00:Battery": 6440.607148800486,
+              "FR00:HCL": 7999.382925450347,
+              "FR00:HOL": 16612.96484721373,
+              "FR00:HRI": 98856.22436848818
+            }
+          },
+          "quarters": 95,
+          "quarters_above_tolerance": 95
+        },
+        "lower": {
+          "change_mwh": -142575.29663053915,
+          "contributions_mwh": {
+            "generation": {
+              "FR00:dsr:Price Band 1": -10974.945347062305
+            },
+            "imports": {
+              "CH00--FR00": -53075.77913791547
+            },
+            "pumping": {},
+            "release": {
+              "FR00:Battery": -3532.305085790484,
+              "FR00:HCL": -14498.528951789029,
+              "FR00:HOL": -38415.3346102393,
+              "FR00:HRI": -22078.40349774259
+            }
+          },
+          "quarters": 74,
+          "quarters_above_tolerance": 73
+        }
+      },
+      "FR15": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "GR00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "GR03": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "HR00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "HU00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "IE00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITCA": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITCN": {
+        "higher": {
+          "change_mwh": 1254.7804324107572,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "ITCN--ITN1": 1254.7804324107572
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 3,
+          "quarters_above_tolerance": 3
+        },
+        "lower": {
+          "change_mwh": -2511.1240674839987,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "ITCN--ITN1": -2511.1240674839987
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 8,
+          "quarters_above_tolerance": 8
+        }
+      },
+      "ITCO": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITCS": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITN1": {
+        "higher": {
+          "change_mwh": 2511.1240674839987,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "ITCN--ITN1": 2511.1240674839987
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 8,
+          "quarters_above_tolerance": 8
+        },
+        "lower": {
+          "change_mwh": -1254.7804324107572,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "ITCN--ITN1": -1254.7804324107572
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 3,
+          "quarters_above_tolerance": 3
+        }
+      },
+      "ITS1": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITSA": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITSI": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ITVI": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "LT00": {
+        "higher": {
+          "change_mwh": 34936.661700355595,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "LT00--LV00": 14954.28625351794,
+              "LT00--SE04": 17753.29674957309
+            },
+            "pumping": {},
+            "release": {
+              "LT00:Battery": 1326.0705706553545,
+              "LT00:HCL": 903.0081266092094
+            }
+          },
+          "quarters": 112,
+          "quarters_above_tolerance": 112
+        },
+        "lower": {
+          "change_mwh": -115864.17611101491,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "LT00--LV00": -76196.50442465028,
+              "LT00--SE04": -31424.011895361113
+            },
+            "pumping": {
+              "LT00:Battery": 335.09802683414125,
+              "LT00:HCL": 643.7267599784877
+            },
+            "release": {
+              "LT00:Battery": -3729.960009686371,
+              "LT00:HCL": -5492.52456812977
+            }
+          },
+          "quarters": 364,
+          "quarters_above_tolerance": 364
+        }
+      },
+      "LTH1_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "LUB1": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "LUF1": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "LUG1": {
+        "higher": {
+          "change_mwh": 10960.9878443867,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DE00--LUG1": 10960.987625398959
+            },
+            "pumping": {},
+            "release": {
+              "LUG1:Battery": 0.00021898774079054313
+            }
+          },
+          "quarters": 56,
+          "quarters_above_tolerance": 56
+        },
+        "lower": {
+          "change_mwh": -16061.958145792196,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DE00--LUG1": -16061.808248683627
+            },
+            "pumping": {},
+            "release": {
+              "LUG1:Battery": -0.14989710857112112
+            }
+          },
+          "quarters": 84,
+          "quarters_above_tolerance": 84
+        }
+      },
+      "LUV1": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "LV00": {
+        "higher": {
+          "change_mwh": 5493.0473061703005,
+          "contributions_mwh": {
+            "generation": {
+              "LV00:eraa-dsr:200.0": -20.0,
+              "LV00:eraa-dsr:300.0": -40.0,
+              "LV00:eraa-dsr:500.0": -80.0
+            },
+            "imports": {
+              "EE00--LV00": 515.8773262847678,
+              "LT00--LV00": 3219.393878780842
+            },
+            "pumping": {},
+            "release": {
+              "LV00:HPI": 1897.7761011046912
+            }
+          },
+          "quarters": 27,
+          "quarters_above_tolerance": 27
+        },
+        "lower": {
+          "change_mwh": -46026.834027125595,
+          "contributions_mwh": {
+            "generation": {
+              "LV00:eraa-dsr:150.0": 5.0,
+              "LV00:eraa-dsr:200.0": 290.0,
+              "LV00:eraa-dsr:300.0": 620.0,
+              "LV00:eraa-dsr:500.0": 1375.9243834501078
+            },
+            "imports": {
+              "EE00--LV00": -32260.873531986177,
+              "LT00--LV00": -564.0464403771405
+            },
+            "pumping": {
+              "LV00:Battery": 222.0326072886697
+            },
+            "release": {
+              "LV00:Battery": -510.2403373419874,
+              "LV00:HPI": -15204.630708159068
+            }
+          },
+          "quarters": 215,
+          "quarters_above_tolerance": 215
+        }
+      },
+      "MD00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "ME00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "MK00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "MT00": {
+        "higher": {
+          "change_mwh": 266.5223084335981,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {
+              "MT00:Battery": 266.5223084335981
+            }
+          },
+          "quarters": 188,
+          "quarters_above_tolerance": 184
+        },
+        "lower": {
+          "change_mwh": -266.52230843359797,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {
+              "MT00:Battery": -266.52230843359814
+            }
+          },
+          "quarters": 182,
+          "quarters_above_tolerance": 173
+        }
+      },
+      "NL00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0B_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0C_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0D_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0E_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0F_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0G_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0J_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0K_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0L_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0M_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0N_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0P_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0Q_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0R_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0S_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0T_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0U_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0V_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0W_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0X_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NL0Y_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NLLL_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NOM1": {
+        "higher": {
+          "change_mwh": 1096643.2318577142,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "NOM1--NON1": 28506.617512186796,
+              "NOM1--NOS1": -86253.01396870027,
+              "NOM1--NOS3": 8683.047286098634,
+              "NOM1--SE02": -138619.31292561023
+            },
+            "pumping": {
+              "NOM1:HOL": -570.0000001077043,
+              "NOM1:HRI": 1.862645149230957e-08
+            },
+            "release": {
+              "NOM1:HOL": 5723.385386129864,
+              "NOM1:HRI": 1279172.5085676985
+            }
+          },
+          "quarters": 4296,
+          "quarters_above_tolerance": 4269
+        },
+        "lower": {
+          "change_mwh": -1488702.9187702313,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "NOM1--NON1": -434795.82006633165,
+              "NOM1--NOS1": -50578.15649709474,
+              "NOM1--NOS3": -506380.0998010395,
+              "NOM1--SE02": -71094.31804706964
+            },
+            "pumping": {
+              "NOM1:HOL": 1260.4720778223623,
+              "NOM1:HRI": 5.3551048040390015e-09
+            },
+            "release": {
+              "NOM1:HOL": -4451.382586092399,
+              "NOM1:HRI": -422663.61385043105
+            }
+          },
+          "quarters": 4594,
+          "quarters_above_tolerance": 4532
+        }
+      },
+      "NON1": {
+        "higher": {
+          "change_mwh": 1326557.335198503,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "FI00--NON1": -196973.16803872838,
+              "NOM1--NON1": -1016135.0818389679,
+              "NON1--SE01": -883574.9934095447,
+              "NON1--SE02": -120711.83761605778
+            },
+            "pumping": {
+              "NON1:HRI": 7.096678018569946e-07
+            },
+            "release": {
+              "NON1:HRI": 3543952.416101092
+            }
+          },
+          "quarters": 7477,
+          "quarters_above_tolerance": 7249
+        },
+        "lower": {
+          "change_mwh": -1239274.913696227,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "FI00--NON1": 148042.63668919576,
+              "NOM1--NON1": 1313939.74741307,
+              "NON1--SE01": 735842.4078408019,
+              "NON1--SE02": 366725.48543741775
+            },
+            "pumping": {
+              "NON1:HRI": -5.401670932769775e-07
+            },
+            "release": {
+              "NON1:HRI": -3803825.191076172
+            }
+          },
+          "quarters": 9068,
+          "quarters_above_tolerance": 8792
+        }
+      },
+      "NONC_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NOND_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NOS1": {
+        "higher": {
+          "change_mwh": 128336.77513113925,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "NOM1--NOS1": 5881.343486306781,
+              "NOS1--NOS2": 74402.79095205084,
+              "NOS1--NOS3": 1151.5198713382033,
+              "NOS1--SE03": 46901.12082144344
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 169,
+          "quarters_above_tolerance": 169
+        },
+        "lower": {
+          "change_mwh": -323784.55758800387,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "NOM1--NOS1": -5922.433402895425,
+              "NOS1--NOS2": -82566.19724803427,
+              "NOS1--NOS3": -21657.407096523595,
+              "NOS1--SE03": -213638.51984055055
+            },
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 393,
+          "quarters_above_tolerance": 393
+        }
+      },
+      "NOS2": {
+        "higher": {
+          "change_mwh": 116308.21456430339,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DE00--NOS2": 14566.286684337421,
+              "DKW1--NOS2": 21022.0802417709,
+              "NOS1--NOS2": 43164.51415647528,
+              "NOS2--NOS3": 4025.215319622679
+            },
+            "pumping": {},
+            "release": {
+              "NOS2:HRI": 33530.11816209711
+            }
+          },
+          "quarters": 175,
+          "quarters_above_tolerance": 175
+        },
+        "lower": {
+          "change_mwh": -366121.63927824574,
+          "contributions_mwh": {
+            "generation": {
+              "NOS2:Gas:conventional old 1": 3.54
+            },
+            "imports": {
+              "DE00--NOS2": -2823.8639314631255,
+              "DKW1--NOS2": 2754.1394429632296,
+              "NL00--NOS2": 1032.9946510011923,
+              "NOS1--NOS2": -210646.57084152676,
+              "NOS2--NOS3": -17155.66302876651
+            },
+            "pumping": {},
+            "release": {
+              "NOS2:HRI": -139286.21557045373
+            }
+          },
+          "quarters": 414,
+          "quarters_above_tolerance": 414
+        }
+      },
+      "NOS3": {
+        "higher": {
+          "change_mwh": 2053813.2651490883,
+          "contributions_mwh": {
+            "generation": {
+              "NOS3:Gas:conventional old 2": -2167.500000004938
+            },
+            "imports": {
+              "NOM1--NOS3": 509226.9275738386,
+              "NOS1--NOS3": -12174.145485719571,
+              "NOS2--NOS3": 10426.513170369317
+            },
+            "pumping": {
+              "NOS3:HRI": 4.6798959374427795e-08
+            },
+            "release": {
+              "NOS3:HOL": 293338.2142785652,
+              "NOS3:HRI": 1255163.2556119931
+            }
+          },
+          "quarters": 10661,
+          "quarters_above_tolerance": 10625
+        },
+        "lower": {
+          "change_mwh": -6455089.95018942,
+          "contributions_mwh": {
+            "generation": {
+              "NOS3:Gas:conventional old 2": 39470.6,
+              "NOS3:Natural gas": 803.25
+            },
+            "imports": {
+              "NOM1--NOS3": 1900651.3478955366,
+              "NOS1--NOS3": 6429803.129675384,
+              "NOS2--NOS3": 3627536.76781706
+            },
+            "pumping": {
+              "NOS3:HOL": 50724.56400770281,
+              "NOS3:HRI": 2.955785021185875e-07
+            },
+            "release": {
+              "NOS3:HOL": -736723.7627251843,
+              "NOS3:HRI": -17767355.846860215
+            }
+          },
+          "quarters": 36566,
+          "quarters_above_tolerance": 36515
+        }
+      },
+      "NOSF_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NOWB_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "NOWF_OFF": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "PL00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "PL00E": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "PL00I": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "PLE0": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "PLI0": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "PT00": {
+        "higher": {
+          "change_mwh": 1469037.7556528037,
+          "contributions_mwh": {
+            "generation": {
+              "PT00:Gas:ccgt present 1": -5499.846281450239
+            },
+            "imports": {
+              "ES00--PT00": -10337.37607074729
+            },
+            "pumping": {
+              "PT00:Battery": -619.5934848070078,
+              "PT00:HOL": 1180956.8786775598,
+              "PT00:HRI": 9.061041055247188e-07
+            },
+            "release": {
+              "PT00:Battery": 148493.20130588126,
+              "PT00:HOL": 10904.266249716948,
+              "PT00:HPI": 46541.459311190745,
+              "PT00:HRI": 98598.76594455344
+            }
+          },
+          "quarters": 2643,
+          "quarters_above_tolerance": 2248
+        },
+        "lower": {
+          "change_mwh": -2556106.252098432,
+          "contributions_mwh": {
+            "generation": {
+              "PT00:Gas:ccgt present 1": 451681.8340402844,
+              "PT00:Natural gas": 1317.057159649316,
+              "PT00:other-non-res:Price Band 1": 30283.68275
+            },
+            "imports": {
+              "ES00--PT00": 1498399.6269792037
+            },
+            "pumping": {
+              "PT00:Battery": 15538.543603334589,
+              "PT00:HOL": -2582946.318177419,
+              "PT00:HRI": -5.261099431663752e-07
+            },
+            "release": {
+              "PT00:Battery": -338671.1728237308,
+              "PT00:HOL": -1012291.1672680733,
+              "PT00:HPI": -67595.31800887563,
+              "PT00:HRI": -551823.0203522795
+            }
+          },
+          "quarters": 4359,
+          "quarters_above_tolerance": 4031
+        }
+      },
+      "RO00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "RS00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "SE01": {
+        "higher": {
+          "change_mwh": 9001310.041392345,
+          "contributions_mwh": {
+            "generation": {
+              "SE01:dsr:Price Band 1": -34763.00089997235,
+              "SE01:dsr:Price Band 2": -41477.06189070648,
+              "SE01:dsr:Price Band 3": -52615.694105898714
+            },
+            "imports": {
+              "FI00--SE01": 187416.43474723693,
+              "NON1--SE01": 513551.6343144926,
+              "SE01--SE02": 81839.60857207669
+            },
+            "pumping": {
+              "SE01:Battery": -175.0322054802303,
+              "SE01:HRI": 2.3867469280958176e-06
+            },
+            "release": {
+              "SE01:Battery": 2713.9769509331045,
+              "SE01:HRI": 8344819.1759072775
+            }
+          },
+          "quarters": 19232,
+          "quarters_above_tolerance": 18706
+        },
+        "lower": {
+          "change_mwh": -15718306.10888432,
+          "contributions_mwh": {
+            "generation": {
+              "SE01:Gas": 194.0,
+              "SE01:Natural gas": 24.25,
+              "SE01:dsr:Price Band 1": 259493.8871319629,
+              "SE01:dsr:Price Band 2": 280790.3388588443,
+              "SE01:dsr:Price Band 3": 294618.84370818525,
+              "SE01:eraa-dsr:150.0": 765.4172006482191,
+              "SE01:eraa-dsr:244.0": 2062.6571912158356,
+              "SE01:eraa-dsr:376.0": 2694.0257678066164
+            },
+            "imports": {
+              "FI00--SE01": 1916486.5291908165,
+              "NON1--SE01": 822260.8329762962,
+              "SE01--SE02": 681709.4296892785
+            },
+            "pumping": {
+              "SE01:Battery": 1542.2522051333995,
+              "SE01:HRI": -1.8209684640169144e-06
+            },
+            "release": {
+              "SE01:Battery": -3992.0949140038338,
+              "SE01:HRI": -19976956.47788868
+            }
+          },
+          "quarters": 30178,
+          "quarters_above_tolerance": 29696
+        }
+      },
+      "SE02": {
+        "higher": {
+          "change_mwh": 47797.74590310986,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "NOM1--SE02": 5975.017824461323,
+              "NON1--SE02": 5.629376566847554,
+              "SE01--SE02": -66417.19159378795,
+              "SE02--SE03": 89186.55028377593
+            },
+            "pumping": {},
+            "release": {
+              "SE02:HRI": 19047.740012093724
+            }
+          },
+          "quarters": 87,
+          "quarters_above_tolerance": 87
+        },
+        "lower": {
+          "change_mwh": -174865.71381703654,
+          "contributions_mwh": {
+            "generation": {
+              "SE02:eraa-dsr:150.0": 129.1377778041096,
+              "SE02:eraa-dsr:244.0": 1076.2377778041096,
+              "SE02:eraa-dsr:376.0": 1527.2377778041096
+            },
+            "imports": {
+              "NOM1--SE02": 18077.03271928902,
+              "NON1--SE02": -3325.19404612345,
+              "SE01--SE02": -280913.72481468733,
+              "SE02--SE03": 144408.25436021766
+            },
+            "pumping": {
+              "SE02:Battery": 47.58929031284846
+            },
+            "release": {
+              "SE02:Battery": -60.95747716894978,
+              "SE02:HRI": -55831.3271822887
+            }
+          },
+          "quarters": 341,
+          "quarters_above_tolerance": 341
+        }
+      },
+      "SE03": {
+        "higher": {
+          "change_mwh": 169875.48697707985,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {
+              "DKW1--SE03": 10010.0,
+              "FI00--SE03": -3417.9612022544266,
+              "NOS1--SE03": 81896.11634034161,
+              "SE02--SE03": 18318.8016903446,
+              "SE03--SE04": 33974.78971726576
+            },
+            "pumping": {},
+            "release": {
+              "SE03:HRI": 29093.7404313823
+            }
+          },
+          "quarters": 97,
+          "quarters_above_tolerance": 97
+        },
+        "lower": {
+          "change_mwh": -914379.8366916224,
+          "contributions_mwh": {
+            "generation": {
+              "SE03:Light oil": 177.5,
+              "SE03:Oil": 926.25,
+              "SE03:eraa-dsr:150.0": 1334.9554399520546,
+              "SE03:eraa-dsr:244.0": 5057.462989952054,
+              "SE03:eraa-dsr:376.0": 6624.834589952055
+            },
+            "imports": {
+              "DKW1--SE03": 595.3303183267462,
+              "FI00--SE03": -141865.2649054201,
+              "NOS1--SE03": -37917.31365185722,
+              "SE02--SE03": -664428.1535067975,
+              "SE03--SE04": -527.9479539209565
+            },
+            "pumping": {
+              "SE03:Battery": 222.08404680365297
+            },
+            "release": {
+              "SE03:Battery": -394.53239155251146,
+              "SE03:HRI": -84185.04166706062
+            }
+          },
+          "quarters": 436,
+          "quarters_above_tolerance": 436
+        }
+      },
+      "SE04": {
+        "higher": {
+          "change_mwh": 90974.53435522351,
+          "contributions_mwh": {
+            "generation": {
+              "SE04:eraa-dsr:244.0": -147.6,
+              "SE04:eraa-dsr:376.0": -147.6
+            },
+            "imports": {
+              "DE00--SE04": 3120.345880691316,
+              "DKE1--SE04": 4398.832197000027,
+              "LT00--SE04": 3806.919784251238,
+              "SE03--SE04": 78757.92912760457
+            },
+            "pumping": {},
+            "release": {
+              "SE04:Battery": 49.198059360730596,
+              "SE04:HRI": 1136.5093063156373
+            }
+          },
+          "quarters": 121,
+          "quarters_above_tolerance": 121
+        },
+        "lower": {
+          "change_mwh": -294464.9172149735,
+          "contributions_mwh": {
+            "generation": {
+              "SE04:eraa-dsr:150.0": 341.85088614246575,
+              "SE04:eraa-dsr:244.0": 1411.9508861424656,
+              "SE04:eraa-dsr:376.0": 1854.7508861424658
+            },
+            "imports": {
+              "DE00--SE04": -2999.199715395951,
+              "DKE1--SE04": 10183.6443728735,
+              "LT00--SE04": -24919.95913600631,
+              "SE03--SE04": -275154.0358057696
+            },
+            "pumping": {
+              "SE04:Battery": 130.77340182648402,
+              "SE04:HRI": -2.637534635141492e-10
+            },
+            "release": {
+              "SE04:Battery": -286.46700057978967,
+              "SE04:HRI": -5028.225990348923
+            }
+          },
+          "quarters": 414,
+          "quarters_above_tolerance": 414
+        }
+      },
+      "SI00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "SK00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "TR00": {
+        "higher": {
+          "change_mwh": 20465.577157162556,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {
+              "TR00:HRI": 20465.577157162552
+            }
+          },
+          "quarters": 44,
+          "quarters_above_tolerance": 44
+        },
+        "lower": {
+          "change_mwh": -20319.43706471075,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {
+              "TR00:HRI": -20319.437064710746
+            }
+          },
+          "quarters": 46,
+          "quarters_above_tolerance": 46
+        }
+      },
+      "UA00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "UK00": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      },
+      "UKNI": {
+        "higher": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        },
+        "lower": {
+          "change_mwh": 0.0,
+          "contributions_mwh": {
+            "generation": {},
+            "imports": {},
+            "pumping": {},
+            "release": {}
+          },
+          "quarters": 0,
+          "quarters_above_tolerance": 0
+        }
+      }
+    }
+  }
+}
