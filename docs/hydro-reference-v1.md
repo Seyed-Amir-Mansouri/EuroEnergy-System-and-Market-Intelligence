@@ -3,7 +3,8 @@
 The original allocation left **69.563933 TWh** of modeled demand unserved
 during **42,322.25 system hours**. The 50% target is **34,781,966.35547003 MWh**
 using the unrounded planning audit. This is the starting condition for the
-engineering study. No policy change has been selected.
+engineering study. The [completed G04 comparison](hydro-decision.md)
+retained this configuration after the water-value replay missed its target.
 
 ## Independent accounting
 

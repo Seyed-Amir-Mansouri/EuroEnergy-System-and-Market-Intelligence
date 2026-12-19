@@ -1,5 +1,9 @@
 # G04 · Continuous water-value replay through 2050
 
+The [completed comparison](hydro-decision.md) reduced unserved energy
+by 21.69%. The original configuration remains selected for G05 under
+the 50% advancement rule.
+
 The [six-episode comparison](hydro-episodes.md) selected terminal water
 values for a single challenge against the [original allocation](hydro-reference-v1.md).
 The [study plan](../data/validation/hydro-replay-v1.json) and
